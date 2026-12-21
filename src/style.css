@@ -46,12 +46,10 @@ summary {
   cursor: pointer;
 }
 button,
-button em,
 h2,
 .brand,
 .search,
 header .wrap,
-footer,
 .panelBar,
 .center,
 .resources,
@@ -83,7 +81,7 @@ svg {
 .stage {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: radial-gradient(
@@ -198,21 +196,6 @@ main {
   justify-content: space-between;
   align-items: flex-start;
 }
-h1 button {
-  font-size: clamp(36px, 3.3vw, 56px);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.055em;
-  gap: 12px;
-}
-h1 svg {
-  color: #9395aa;
-  transition: transform 0.2s;
-}
-h1 button:hover svg {
-  transform: translate(2px, -2px);
-  color: white;
-}
 .heading p {
   color: #c6c7d4;
   font-size: 16px;
@@ -248,19 +231,6 @@ h1 button:hover svg {
 .glass button:hover {
   color: white;
   background: #ffffff0d;
-}
-.glass button[aria-pressed="true"] {
-  color: white;
-  background: #ffffff19;
-  box-shadow: inset 0 0 0 1px #ffffff12;
-}
-.tabs button[aria-pressed="true"] {
-  background: #f1f1f6;
-  color: #11121a;
-  font-weight: 500;
-}
-.grouping {
-  margin: 8px auto 28px;
 }
 .legend,
 .zoom {
@@ -467,34 +437,12 @@ h1 button:hover svg {
 .distant-node:hover .core {
   transform: scale(0.85);
 }
-footer {
-  padding: 22px var(--pad);
-  font-size: 13px;
-  align-items: flex-start;
-  border-top: 1px solid var(--line);
-  background: #08090f;
-  color: var(--muted);
-}
-footer svg {
-  margin-top: 2px;
-}
-footer strong {
-  color: #e2e2f0;
-  font-weight: 500;
-}
-footer p {
-  margin-top: 4px;
-}
-footer span {
-  white-space: nowrap;
-  margin-left: auto;
-}
 body:has(dialog[open]) {
   overflow: hidden;
 }
 dialog {
   max-width: 100%;
-  width: 490px;
+  width: 100%;
   max-height: none;
   height: 100dvh;
   border: 0;
@@ -523,12 +471,11 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
   font-size: 14px;
   color: #c1c2d2;
-  background: #151623f5;
+  background: #151623;
   box-shadow: 0 0 0 1px #151623f5;
 }
 .panelBar button,
-.outline,
-.chips button {
+.outline {
   border: 1px solid var(--line);
   border-radius: 28px;
   padding: 8px 14px;
@@ -568,7 +515,6 @@ h3 {
 }
 dl,
 .balance,
-.equation,
 article {
   background: #ffffff05;
   border: 1px solid var(--line);
@@ -619,22 +565,11 @@ dd {
 dl div + div {
   margin-top: 16px;
 }
-.chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.chips button {
-  font-size: 14px;
-  padding: 7px 12px;
-  font-weight: 450;
-}
 article {
   margin: 10px 0;
   font-size: 14px;
 }
-article a,
-.member {
+article a {
   color: #c3baff;
   font-weight: 500;
   text-decoration: none;
@@ -652,17 +587,6 @@ details {
   margin-top: 12px;
   font-size: 13px;
   color: var(--muted);
-}
-.member {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 11px 0;
-  width: 100%;
-  flex-wrap: wrap;
-}
-.member span {
-  color: white;
-  font-weight: 450;
 }
 @media (min-width: 881px) and (max-width: 1050px) {
   .legend {
@@ -776,21 +700,12 @@ details {
     padding-top: 18px;
     flex-wrap: wrap;
   }
-  h1 button {
-    font-size: 30px;
-  }
   .heading p {
     font-size: 14px;
     margin: 3px 0 7px;
   }
   .date {
     font-size: 12px;
-  }
-  .tabs {
-    margin: 0 auto;
-  }
-  .grouping {
-    margin: 7px auto 13px;
   }
   .legend,
   .zoom {
@@ -808,15 +723,6 @@ details {
   .zoom button {
     padding: 7px 12px;
   }
-  footer {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    font-size: 12px;
-  }
-  footer span {
-    grid-column: 2;
-    margin: 0;
-  }
   .panel {
     padding: 0 20px 36px;
   }
@@ -825,10 +731,6 @@ details {
   }
 }
 @media (max-width: 540px) {
-  .map .heading,
-  .data .heading {
-    display: block;
-  }
   .heading p {
     display: none;
   }
@@ -844,9 +746,6 @@ details {
   }
   .date svg {
     display: none;
-  }
-  .tabs {
-    margin: 15px auto 0;
   }
   .glass button {
     font-size: 12px;
@@ -883,9 +782,6 @@ details {
     width: 6px;
     height: 6px;
   }
-  .grouping {
-    margin: 7px auto 12px;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .space {
@@ -912,7 +808,7 @@ details {
 }
 @media (min-width: 761px) {
   dialog {
-    width: min(490px, 44vw);
+    width: min(570px, 48vw);
   }
 }
 @media (max-width: 360px) {
@@ -951,10 +847,6 @@ details {
   }
 }
 @media (max-width: 360px) {
-  h1 button {
-    font-size: 25px;
-    gap: 4px;
-  }
   .date {
     font-size: 10px;
     gap: 3px;
@@ -1030,9 +922,6 @@ details {
     padding-top: 10px;
   }
 
-  .map .tabs {
-    margin: 5px auto 0;
-  }
   .preview {
     padding-right: 104px;
   }
@@ -1076,44 +965,156 @@ details {
   .map .zoom button {
     padding: 7px;
   }
-  .map .grouping {
-    margin-left: 12px;
-  }
-  .map .grouping button {
-    padding: 7px 10px;
-  }
 }
 @media (max-width: 375px) {
   .map .zoom {
     right: 7px;
     padding: 4px;
   }
-  .map .grouping {
-    margin-left: 7px;
-  }
-  .map .grouping button {
-    padding: 7px;
-  }
 }
-@media (max-width: 350px) {
-  .map .grouping svg {
-    display: none;
-  }
-}
-.summary {
-  margin: 10px auto 0;
-  color: #d1e8ff;
-  font-size: 14px;
-}
+
 @media (min-width: 761px) and (max-width: 950px) {
   .map .legend {
     position: static;
     height: auto;
     margin: 8px auto;
   }
-  .map .summary {
-    font-size: 13px;
+}
+
+.map main {
+  padding-bottom: 86px;
+}
+.date i,
+.legend i {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+}
+.coverage {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 7px;
+}
+.panel {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.panelBar {
+  gap: 5px;
+}
+.panelBar button:first-child {
+  padding-inline: 12px;
+}
+.panelBar span {
+  font-size: 13px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+.identity small {
+  color: var(--muted);
+}
+.identity .badge {
+  margin: 0;
+}
+.outline {
+  font-size: 14px;
+  margin: 14px 0;
+}
+.proof {
+  margin: 7px 0 0;
+}
+.proof > summary {
+  color: var(--blue);
+  width: fit-content;
+}
+.proof article {
+  overflow-wrap: anywhere;
+}
+.panel dl > div + div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.connection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+.connection button:last-child {
+  color: #e6e5f4;
+  gap: 5px;
+  font-size: 14px;
+}
+.name {
+  color: #c8d6ff;
+  display: inline;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.name:hover {
+  text-decoration: underline;
+}
+h2 .name {
+  letter-spacing: inherit;
+}
+@media (max-width: 930px) {
+  .coverage span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .map main {
+    padding-bottom: 62px;
+  }
+  .map .legend {
+    margin-bottom: 0;
+  }
+  .panelBar {
+    padding: 12px 0;
+    margin-bottom: 18px;
+  }
+  .map .heading > div:first-child {
+    min-height: 98px;
+  }
+  .resources {
+    gap: 11px;
+  }
+  .coverage {
+    font-size: 12px;
     gap: 4px;
-    white-space: nowrap;
+  }
+}
+@media (max-width: 400px) {
+  .coverage svg {
+    display: none;
+  }
+  .legend {
+    gap: 10px;
+    font-size: 11px;
+  }
+  .panel {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .coverage svg {
+    display: block;
+  }
+  .coverage {
+    font-size: 0;
+  }
+  .legend {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .panelBar span {
+    font-size: 11px;
   }
 }

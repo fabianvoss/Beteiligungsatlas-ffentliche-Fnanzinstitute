@@ -1,63 +1,66 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
-import snapshot from "../data/nordlb-2025-12-31.json" with { type: "json" };
+import { example } from "./example.ts";
+import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
 test("Acht unmittelbare Träger gemäß Satzung vom 20.06.2025, §§ 2 und 3", () => {
-  const view = loadAtlas(snapshot).capital(false);
+  const view = loadAtlas(snapshot).profile("nordlb").structure;
   assert.equal(view.total, 318216497531n);
-  assert.deepEqual(Object.fromEntries(view.rows.map((r) => [r.id, r.cents])), {
-    ni: 29010710731n,
-    st: 19800000006n,
-    svn: 28253943226n,
-    sbv: 5654985405n,
-    szv: 3924404704n,
-    hanbg: 155905786859n,
-    gamma: 37833333300n,
-    delta: 37833333300n,
-  });
+  assert.deepEqual(
+    Object.fromEntries(view.rows.map((r) => [r.source, r.cents])),
+    {
+      ni: 29010710731n,
+      st: 19800000006n,
+      svn: 28253943226n,
+      sbv: 5654985405n,
+      szv: 3924404704n,
+      hanbg: 155905786859n,
+      gamma: 37833333300n,
+      delta: 37833333300n,
+    },
+  );
 });
 
-test("Niedersachsen ersetzt Land und HanBG ohne Doppelzählung", () => {
+test("Niedersachsen ergänzt Land und HanBG ohne Doppelzählung", () => {
   const atlas = loadAtlas(snapshot);
-  const { rows } = atlas.capital(false);
-  assert.equal(rows.find((r) => r.id === "ni")?.bp, 912);
-  assert.equal(rows.find((r) => r.id === "hanbg")?.bp, 4899);
-  const grouped = atlas.capital(true);
-  assert.equal(grouped.rows.length, 7);
-  assert.equal(grouped.rows[0].bp, 5811);
-  assert.equal(grouped.rows[0].cents, 184916497590n);
-  assert.equal(grouped.total, 318216497531n);
-  assert.ok(!grouped.rows.some((r) => r.id === "ni" || r.id === "hanbg"));
+  const { rows } = atlas.profile("nordlb").structure;
+  assert.equal(rows.find((r) => r.source === "ni")?.bp, 912);
+  assert.equal(rows.find((r) => r.source === "hanbg")?.bp, 4899);
+  const { groups, total } = atlas.profile("nordlb").structure;
+  assert.equal(rows.length, 8);
+  assert.equal(groups[0].bp, 5811);
+  assert.equal(groups[0].cents, 184916497590n);
+  assert.equal(total, 318216497531n);
 });
 
 test("Fehlende Belege lassen nur die betroffenen Aussagen und Folgerechnungen offen", () => {
   const data = structuredClone(snapshot);
-  data.holders[0].capital.evidence = [];
-  data.bank.seats.evidence = [];
+  data.relationships[0].capital.evidence = [];
+  data.institutions[0].seats!.evidence = [];
   const atlas = loadAtlas(data);
-  assert.equal(atlas.profile.seats.value, null);
-  assert.equal(atlas.capital(false).rows[0].cents, null);
-  assert.equal(atlas.capital(true).rows[0].bp, null);
-  assert.equal(atlas.capital(true).total, null);
-  assert.equal(atlas.capital(false).rows[1].bp, 1189);
+  assert.equal(atlas.profile("nordlb").seats!.value, null);
+  assert.equal(atlas.profile("nordlb").structure.rows[0].cents, null);
+  assert.equal(atlas.profile("nordlb").structure.groups[0].bp, null);
+  assert.equal(atlas.profile("nordlb").structure.total, null);
+  assert.equal(atlas.profile("nordlb").structure.rows[1].bp, 1189);
 });
 
 for (const [reason, change] of Object.entries<(data: typeof snapshot) => void>({
   "unbekannte Quelle": (d) => {
-    d.holders[1].role.evidence[0].source = "fehlt";
+    d.relationships[1].role.evidence[0].source = "fehlt";
   },
   "unbekanntes Ziel": (d) => {
-    d.holders[0].target = "andere-bank";
+    d.relationships[0].target = "andere-bank";
   },
   "unbekanntes Gruppenmitglied": (d) => {
-    d.group.members[0] = "falsch";
+    d.groups[0].members[0] = "falsch";
   },
   "doppeltes Gruppenmitglied": (d) => {
-    d.group.members.push("ni");
+    d.groups[0].members.push("ni");
   },
   "doppelte Kennung": (d) => {
-    d.holders[1].id = d.holders[0].id;
+    d.relationships[1].id = d.relationships[0].id;
   },
   "doppelte Quelle": (d) => {
     d.sources.push(d.sources[0]);
@@ -70,16 +73,16 @@ for (const [reason, change] of Object.entries<(data: typeof snapshot) => void>({
     d.sources[3].from = "2025-10-01";
   },
   "Differenz von einem Cent": (d) => {
-    d.holders[0].capital.value = "155905786858";
+    d.relationships[0].capital.value = "155905786858";
   },
   "abweichende veröffentlichte Zusammenfassung": (d) => {
-    d.group.published.value = 5900;
+    d.groups[0].published.value = 5900;
   },
   "ungültiges Datumsformat": (d) => {
     d.asOf = "31.12.2025";
   },
   "gebrochene Cent": (d) => {
-    d.holders[0].capital.value = "0.5";
+    d.relationships[0].capital.value = "0.5";
   },
 })) {
   test("Import verwirft Fehler – " + reason, () => {
@@ -115,8 +118,8 @@ test("Die Suche bevorzugt passende Namen unabhängig von der Institution", () =>
 
 test("Auch die belegte Teilsumme darf das Stammkapital nicht überschreiten", () => {
   const data = structuredClone(snapshot);
-  data.holders[1].capital.evidence = [];
-  data.holders[2].capital.value = data.bank.capital.value;
+  data.relationships[1].capital.evidence = [];
+  data.relationships[2].capital.value = data.institutions[0].capital!.value;
   assert.throws(() => loadAtlas(data), /Stammkapital/);
 });
 
@@ -128,52 +131,125 @@ test("Ein Dokumentstand nach dem Abruf ist widersprüchlich", () => {
 
 test("Ohne Identitätsnachweis erscheint der Langname auch in der Suche nicht", () => {
   const data = structuredClone(snapshot);
-  data.bank.identity = [];
+  data.institutions[0].identity = [];
   const atlas = loadAtlas(data);
-  assert.equal(atlas.profile.name, null);
+  assert.equal(atlas.profile("nordlb").name, null);
   assert.deepEqual(atlas.search("Norddeutsche Landesbank"), []);
   assert.equal(atlas.search("NORD/LB")[0].name, null);
 });
 
 test("Die Aufschlüsselung belegt für sich keine veröffentlichte Gruppenquote", () => {
   const data = structuredClone(snapshot);
-  data.group.published.evidence = data.group.published.evidence.filter(
+  data.groups[0].published.evidence = data.groups[0].published.evidence.filter(
     (e) => e.source !== "bericht",
   );
   const atlas = loadAtlas(data);
-  assert.equal(atlas.group.published.value, null);
-  assert.equal(atlas.combined.bp, 5811);
+  assert.equal(
+    atlas.profile("nordlb").structure.groups[0].published.value,
+    null,
+  );
+  assert.equal(atlas.profile("nordlb").structure.groups[0].bp, 5811);
 });
 
 test("Der Staatsvertrag allein belegt nicht den Bereich der einzelnen FIDES-Gesellschaft", () => {
   const data = structuredClone(snapshot);
-  data.holders[1].note.evidence = data.holders[1].note.evidence.filter(
-    (e) => e.source !== "bank",
+  data.relationships[1].note.evidence =
+    data.relationships[1].note.evidence.filter((e) => e.source !== "bank");
+  assert.equal(
+    loadAtlas(data).relationship(data.relationships[1].id).note!.value,
+    null,
   );
-  assert.equal(loadAtlas(data).holders[1].note.value, null);
 });
 
 test("Das Beziehungsnetz behält Institutionen ohne belegte Trägerschaft oder Kapitalbeteiligung einzeln bei", () => {
   const data = structuredClone(snapshot);
-  const [unconnected, onlyRole, onlyCapital] = data.holders;
+  const [unconnected, onlyRole, onlyCapital] = data.relationships;
   unconnected.role.evidence = [];
   unconnected.capital.evidence = [];
   onlyRole.capital.evidence = [];
   onlyCapital.role.evidence = [];
-  const { graph, holderCount } = loadAtlas(data);
-  assert.equal(holderCount, 6);
-  assert.ok(graph.institutions.some((h) => h.id === unconnected.id));
-  assert.ok(!graph.relationships.some((r) => r.source === unconnected.id));
+  const atlas = loadAtlas(data);
+  const { graph } = atlas;
   assert.equal(
-    graph.relationships.find((r) => r.source === onlyRole.id)?.kind,
+    atlas.profile("nordlb").incoming.filter((r) => r.role?.value).length,
+    6,
+  );
+  assert.ok(graph.institutions.some((h) => h.id === unconnected.source));
+  assert.ok(!graph.relationships.some((r) => r.source === unconnected.source));
+  assert.equal(
+    graph.relationships.find((r) => r.source === onlyRole.source)?.kind,
     "Trägerschaft",
   );
   assert.equal(
-    graph.relationships.find((r) => r.source === onlyCapital.id)?.kind,
+    graph.relationships.find((r) => r.source === onlyCapital.source)?.kind,
     "Kapitalbeteiligung",
   );
   assert.equal(
     graph.relationships.find((r) => r.source === "ni")?.kind,
     "Trägerschaft und Kapitalbeteiligung",
   );
+});
+
+test("Jedes Profil trennt seine Kapitalstruktur von den eigenen Beteiligungen auch über mehrere Ebenen", () => {
+  const atlas = loadAtlas(example);
+  const holding = atlas.profile("Holding");
+  assert.deepEqual(
+    holding.structure.rows.map((r) => [r.source, r.bp]),
+    [["Land", 10000]],
+  );
+  assert.deepEqual(
+    holding.outgoing.map((r) => [r.target, r.bp]),
+    [
+      ["Bank A", 7500],
+      ["Bank B", 10000],
+    ],
+  );
+  assert.equal(atlas.profile("Bank A").structure.total, 40000n);
+  assert.equal(atlas.profile("Bank B").structure.total, 20000n);
+  assert.equal(atlas.profile("Verband").connections, 0);
+  assert.equal(atlas.profile("Verband").structure.total, null);
+});
+
+test("Eine Teilerhebung gibt belegte Beträge ohne fiktive Gesamtsumme aus", () => {
+  const data = structuredClone(example);
+  data.institutions[2].structure = "teilweise";
+  data.relationships.splice(2, 1);
+  const { structure } = loadAtlas(data).profile("Bank A");
+  assert.equal(structure.known, 30000n);
+  assert.equal(structure.total, null);
+  assert.equal(structure.complete, false);
+  assert.equal(structure.rows[0].bp, 7500);
+});
+
+test("Zusammenfassungen dürfen keine Anteile anderer Ziele einbeziehen", () => {
+  const group = {
+    ...snapshot.groups[0],
+    target: "Bank B",
+    members: ["Holding", "Land"],
+  };
+  assert.throws(
+    () =>
+      loadAtlas({
+        ...example,
+        groups: [
+          { ...group, published: { value: 0, evidence: [] }, breakdown: [] },
+        ],
+      }),
+    /Gruppenmitglied/,
+  );
+});
+test("Eine reine Trägerschaft hat weder Kapitalquote noch Kapitalzeile", () => {
+  const role = {
+    id: "traeger",
+    source: "Land",
+    target: "Verband",
+    role: { value: "Trägerschaft", evidence: example.institutions[0].identity },
+  };
+  const atlas = loadAtlas({
+    ...example,
+    relationships: [...example.relationships, role],
+  });
+  assert.equal(atlas.profile("Verband").structure.rows.length, 0);
+  assert.equal(atlas.relationship("traeger").bp, null);
+  assert.equal(atlas.profile("Verband").incoming[0].kind, "Trägerschaft");
 });

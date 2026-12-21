@@ -9,6 +9,9 @@ Der Beteiligungsatlas beschreibt die öffentlich nachweisbaren Verbindungen der 
 **Institution**:
 Ein im Beteiligungsatlas erfasster **Rechtsträger** oder eine gesondert untersuchte **unselbstständige Einheit** innerhalb ihres Rechtsträgers. Eine Institution behält ihre Identität über Länder, Verbünde und Rollen hinweg.
 
+**Institutionenprofil**:
+Die erfassten Angaben zu einer **Institution**, ihren **Beziehungen** und den zugehörigen Nachweisen zu einem bestimmten **Stichtag**.
+
 **Beziehungsnetz**:
 Die Gesamtheit der erfassten **Institutionen** und ihrer **Beziehungen** zu einem bestimmten **Datenstand**. Es umfasst auch Institutionen, für die bislang keine Verbindung zum übrigen Bestand belegt ist.
 
@@ -53,6 +56,12 @@ Die belegte Zuordnung eines von einem formellen Inhaber gehaltenen Rechts oder V
 Die Sicherungsbeziehungen innerhalb der Sparkassen-Finanzgruppe einschließlich der Teilfonds, des überregionalen Ausgleichs und der konkreten Stützungsmaßnahmen.
 
 ### Kapital und Entscheidungsrechte
+
+**Kapitalstruktur**:
+Die Verteilung des Kapitals eines **Rechtsträgers** auf die unmittelbar an ihm Beteiligten zu einem bestimmten **Stichtag**. Die Beträge und **Kapitalquoten** beziehen sich jeweils auf dieselbe Bezugsgröße.
+
+**Eigene Beteiligungen**:
+Die **Kapitalbeteiligungen**, die eine **Institution** an anderen **Rechtsträgern** hält. Die jeweilige **Kapitalquote** bezieht sich auf das Kapital des anderen Rechtsträgers.
 
 **Kapitalquote**:
 Der Anteil einer **Kapitalbeteiligung** an ihrer angegebenen Bezugsgröße.

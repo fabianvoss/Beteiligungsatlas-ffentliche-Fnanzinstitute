@@ -206,6 +206,10 @@ export function Network({
               </svg>
               {links.map(({ edge, from, to, direct, label }) => {
                 if (!direct || !detailed) return null;
+                const caption =
+                  edge.kind === "Trägerschaft"
+                    ? "Trägerschaft"
+                    : percent(edge.bp);
                 return (
                   <button
                     key={edge.id}
@@ -223,12 +227,11 @@ export function Network({
                       to.short +
                       " · " +
                       edge.kind +
-                      " · " +
-                      percent(edge.bp)
+                      (edge.kind === "Trägerschaft" ? "" : " · " + caption)
                     }
                     onClick={() => select(edge.id)}
                   >
-                    {percent(edge.bp)}
+                    {caption}
                   </button>
                 );
               })}

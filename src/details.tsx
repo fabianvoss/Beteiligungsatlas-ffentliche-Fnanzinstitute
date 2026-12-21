@@ -1,267 +1,287 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
+  ArrowLeft,
   ArrowRight,
-  X,
-  BookOpen,
   CircleHelp,
-  Layers,
+  Database,
+  MapPin,
+  X,
+  ChevronRight,
 } from "lucide-react";
+import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
-import type { Evidence } from "./atlas.ts";
-import { atlas, date, euro, percent, singles } from "./model.ts";
+import { atlas, date, euro, percent } from "./model.ts";
+import { Proof } from "./evidence.tsx";
+import { Capital } from "./capital.tsx";
+import { Name, type Select, type Selection } from "./links.tsx";
 
-const { profile, holders, group, combined, sources, asOf } = atlas;
-type Source = (typeof sources)[number];
-export const sourcePanel = Symbol("Quellen");
-export const helpPanel = Symbol("Hilfe");
-export const calculationPanel = Symbol("Rechenweg");
-export type Selection =
-  | { kind: "profile" | "relationship"; id: string }
-  | typeof calculationPanel
-  | typeof sourcePanel
-  | typeof helpPanel;
-export function capitalSelection(id: string): Selection {
-  return id === group.id ? calculationPanel : { kind: "relationship", id };
-}
-export type Select = (id: Selection) => void;
-
-function Reference({
-  source,
-  referral,
-}: {
-  source: Source;
-  referral?: Evidence[number];
-}) {
-  const page = referral?.location.match(/S\. (\d+)/);
-  const href = page
-    ? source.url.split("#")[0] + "#page=" + page[1]
-    : source.url;
-  return (
-    <article>
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {source.title} <ArrowUpRight size={16} />
-      </a>
-      {referral && (
-        <>
-          <strong>{referral.location}</strong>
-          <q>{referral.extract}</q>
-        </>
-      )}
-      <details>
-        <summary>
-          {source.publisher} · Dokumentstand {date(source.version)}
-        </summary>
-        <p>
-          {source.announcement ? (
-            <a
-              href={source.announcement}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Angekündigte Veröffentlichung {date(source.published)}
-            </a>
-          ) : (
-            <>Veröffentlichung {date(source.published)}</>
-          )}{" "}
-          · Abruf {date(source.retrieved)}
-          <br />
-          Gültig ab {date(source.from)} · bis {date(source.to)}
-        </p>
-      </details>
-    </article>
-  );
-}
-
-function Proof({ items }: { items: Evidence }) {
-  if (!items.length) return <p>Offen · Nachweis fehlt</p>;
-  return items.map((item, i) => (
-    <Reference
-      key={i}
-      source={sources.find((s) => s.id === item.source)!}
-      referral={item}
-    />
-  ));
-}
-
-function InstitutionBadge({ id }: { id: string }) {
-  const { color, Icon } = category(id);
-  return <Icon className="badge" size={52} style={{ color }} />;
-}
-
-function Profile({ select }: { select: Select }) {
-  return (
-    <>
-      <InstitutionBadge id={profile.id} />
-      <h2>{profile.short}</h2>
-      <p>{profile.name ?? "Name offen"}</p>
-      <dl>
-        {atlas.fields.map(([label, f]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{f.value ?? "offen"}</dd>
-          </div>
-        ))}
-      </dl>
-      <h3>Unmittelbare Träger</h3>
-      <div className="chips">
-        {holders.map((h) => (
-          <button
-            key={h.id}
-            onClick={() => select({ kind: "relationship", id: h.id })}
-          >
-            {h.short}
-            {!h.role.value && " · offen"}
-          </button>
-        ))}
-      </div>
-      <h3>Nachweise</h3>
-      <Proof
-        items={[
-          ...profile.identity,
-          ...atlas.fields.flatMap(([, field]) => field.evidence),
-          ...profile.context,
-        ]}
-      />
-    </>
-  );
-}
-
-function Calculation({ select }: { select: Select }) {
-  return (
-    <>
-      <Layers className="badge" size={50} />
-      <h2>{group.short}</h2>
-      <p>Zusammengefasster Kapitalanteil am Stammkapital der {profile.short}</p>
-      <h3>Rechenweg</h3>
-      {atlas.members.map((r) => (
-        <button
-          key={r.id}
-          className="member"
-          onClick={() => select({ kind: "relationship", id: r.id })}
-        >
-          {r.short}
-          <span>
-            {euro(r.cents)} · {percent(r.bp)}
-          </span>
-        </button>
-      ))}
-      <div className="equation">
-        {euro(combined.cents)} ÷ {euro(profile.capital.value)} × 100 ≈{" "}
-        <b>{percent(combined.bp)}</b>
-      </div>
-      <p>
-        Die Summe der Centbeträge ersetzt die Einzelwerte. Erst die Anzeige
-        rundet auf zwei Nachkommastellen.
-      </p>
-      <h3>Veröffentlicht · {percent(group.published.value)}</h3>
-      <Proof items={group.published.evidence} />
-      <h3>Aufschlüsselung der Bank · Anm. 1–9</h3>
-      <Proof items={group.breakdown} />
-      {holders
-        .filter((h) => !group.members.includes(h.id))
-        .map((h) => (
-          <div key={h.id}>
-            <strong>{h.short}</strong>
-            <Proof items={h.note.evidence} />
-          </div>
-        ))}
-      <h3>Stammkapital</h3>
-      <Proof items={profile.capital.evidence} />
-    </>
-  );
-}
-
-function Holder({
-  id,
+function Connections({
+  title,
+  rows,
+  outgoing = false,
   select,
-  asProfile = false,
 }: {
-  id: string;
+  title: string;
+  rows: Connection[];
+  outgoing?: boolean;
   select: Select;
-  asProfile?: boolean;
 }) {
-  const h = holders.find((h) => h.id === id)!;
-  const row = singles.find((r) => r.id === id)!;
-  const { color } = category(id);
+  if (!rows.length) return null;
+  return (
+    <section>
+      <h3>{title}</h3>
+      {rows.map((r) => {
+        const id = outgoing ? r.target : r.source;
+        return (
+          <div key={r.id} className="connection">
+            <Name id={id} select={select} />
+            <button
+              aria-label={"Beziehung zu " + atlas.profile(id).short}
+              onClick={() => select({ kind: "relationship", id: r.id })}
+            >
+              {r.capital ? percent(r.bp) : r.kind} <ChevronRight size={15} />
+            </button>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+function Profile({
+  profile: p,
+  select,
+  show,
+}: {
+  profile: ProfileData;
+  select: Select;
+  show: () => void;
+}) {
+  const { Icon, color } = category(p.id);
+  const fields = [
+    ["Rechtsform", p.form],
+    ["Sitz", p.seats],
+    ["Funktion", p.function],
+    ["Rechtsgrundlagen", p.basis],
+  ] as const;
   return (
     <>
-      <InstitutionBadge id={id} />
-      {asProfile ? (
-        <>
-          <h2>{h.short}</h2>
-          <p>
-            {h.kind}
-            {h.name !== h.short && " · " + h.name}
-          </p>
-          <h3>
-            {row.cents === null
-              ? "Kapitalbeteiligung offen"
-              : "Unmittelbare Beteiligung"}{" "}
-            an {profile.short}
-          </h3>
-        </>
-      ) : (
-        <>
-          <h2>
-            {h.short} <ArrowRight size={22} /> {profile.short}
-          </h2>
-          {h.name !== h.short && <p>{h.name}</p>}
-        </>
-      )}
-      <div
-        className="balance"
-        style={{ "--tint": color } as React.CSSProperties}
-      >
-        <span>Kapitalquote</span>
-        <strong>{percent(row.bp)}</strong>
-        <div className="bar">
-          <div style={{ width: (row.bp ?? 0) / 100 + "%" }} />
+      <div className="identity">
+        <Icon className="badge" size={52} style={{ color }} />
+        <div>
+          <small>{p.kind}</small>
+          <h2>{p.short}</h2>
         </div>
-        <b>{euro(row.cents)}</b> von {euro(profile.capital.value)} Stammkapital
       </div>
-      <h3>
-        {h.role.value ?? "Trägerschaft offen"} und Kapitalbeteiligung
-        {row.cents === null ? " offen" : ""}
-      </h3>
-      <p>{h.note.value ?? "Einordnung offen"}</p>
-      {group.members.includes(id) && (
-        <button className="outline" onClick={() => select(calculationPanel)}>
-          Rechenweg {group.label} <ArrowRight size={16} />
-        </button>
+      {p.name !== p.short && <p>{p.name ?? "Name offen"}</p>}
+      <button className="outline" onClick={show}>
+        <MapPin size={16} />
+        Auf Karte zeigen
+      </button>
+      <Proof items={p.identity} label="Identitätsnachweis" />
+      {fields.some(([, field]) => field) && (
+        <dl>
+          {fields.map(
+            ([label, field]) =>
+              field && (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    {field.value ?? "offen"}
+                    <Proof
+                      items={field.evidence}
+                      label={"Nachweise · " + label}
+                    />
+                  </dd>
+                </div>
+              ),
+          )}
+        </dl>
       )}
-      <h3>Offene Punkte</h3>
-      <p>{h.open}</p>
-      <h3>Trägerschaft</h3>
-      <Proof items={h.role.evidence} />
-      <h3>Kapitalbeteiligung</h3>
-      <Proof items={h.capital.evidence} />
-      <h3>Einordnung</h3>
-      <Proof items={h.note.evidence} />
-      {h.context.length > 0 && <Proof items={h.context} />}
-      <h3>Stammkapital</h3>
-      <Proof items={profile.capital.evidence} />
+      {p.context.length > 0 && (
+        <Proof items={p.context} label="Weitere Grundlagen" />
+      )}
+      <Connections
+        title="Unmittelbare Träger"
+        rows={p.incoming.filter((r) => r.role?.value)}
+        select={select}
+      />
+      <Capital profile={p} select={select} />
+      <Connections
+        title="Eigene Beteiligungen"
+        rows={p.outgoing.filter((r) => r.cents !== null)}
+        outgoing
+        select={select}
+      />
+      <Connections
+        title="Weitere Trägerschaften"
+        rows={p.outgoing.filter((r) => r.cents === null)}
+        outgoing
+        select={select}
+      />
+      {!p.outgoing.length && (
+        <p>Eigene Beteiligungen sind in diesem Datenstand nicht erfasst.</p>
+      )}
+    </>
+  );
+}
+
+function Relationship({ row: r, select }: { row: Connection; select: Select }) {
+  const target = atlas.profile(r.target);
+  return (
+    <>
+      <h2>
+        <Name id={r.source} select={select} />
+        <ArrowRight size={20} />
+        <Name id={r.target} select={select} />
+      </h2>
+      <p>{r.kind ?? "Beziehung noch offen"}</p>
+      {r.capital && (
+        <div
+          className="balance"
+          style={{ "--tint": category(r.source).color } as React.CSSProperties}
+        >
+          Kapitalquote<strong>{percent(r.bp)}</strong>
+          {r.bp !== null && (
+            <div className="bar">
+              <div style={{ width: r.bp / 100 + "%" }} />
+            </div>
+          )}
+          <b>{euro(r.cents)}</b> von {euro(target.structure.base)} Stammkapital
+        </div>
+      )}
+      {r.role && (
+        <>
+          <h3>Trägerschaft{!r.role.value && " offen"}</h3>
+          <Proof items={r.role.evidence} label="Nachweise zur Trägerschaft" />
+        </>
+      )}
+      {r.capital && (
+        <>
+          <h3>Kapitalbeteiligung{r.cents === null && " offen"}</h3>
+          <Proof
+            items={r.capital.evidence}
+            label="Nachweise zur Kapitalbeteiligung"
+          />
+          {target.capital && (
+            <Proof
+              items={target.capital.evidence}
+              label="Nachweise zum Stammkapital"
+            />
+          )}
+        </>
+      )}
+      {r.note && (
+        <>
+          <h3>Einordnung</h3>
+          <p>{r.note.value ?? "offen"}</p>
+          <Proof items={r.note.evidence} label="Nachweise zur Einordnung" />
+        </>
+      )}
+      {!!r.context.length && (
+        <Proof items={r.context} label="Weitere Nachweise" />
+      )}
+      {r.open && (
+        <>
+          <h3>Offene Punkte</h3>
+          <p>{r.open}</p>
+        </>
+      )}
+    </>
+  );
+}
+
+function Help() {
+  return (
+    <>
+      <CircleHelp className="badge" size={50} />
+      <h2>Den Atlas erkunden</h2>
+      <h3>Im Netz navigieren</h3>
+      <p>
+        Wähle eine Institution auf der Karte oder über die Suche. Die
+        Kurzvorschau zeigt, mit wie vielen Institutionen sie direkt verbunden
+        ist. Über „Profil öffnen“ erfährst du mehr. Mit der Taste / gelangst du
+        zur Suche.
+      </p>
+      <p>
+        Verschiebe die Karte durch Ziehen. Zoome mit Mausrad, zwei Fingern oder
+        Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt wieder her.
+        „Gesamtansicht“ zeigt alle Institutionen.
+      </p>
+      <h3>Verbindungen lesen</h3>
+      <p>
+        Die Pfeile zeigen vom Träger oder Kapitalgeber zur betreffenden
+        Institution. Eine Prozentzahl gibt den Anteil am Stammkapital des Ziels
+        an. Wähle eine Linie oder eine Quote für die einzelnen Rollen und
+        Nachweise.
+      </p>
+      <h3>Profile und Nachweise</h3>
+      <p>
+        Über verlinkte Namen wechselst du zwischen Profilen. „Auf Karte zeigen“
+        führt zur gewählten Institution. Schließen oder Escape führt zurück zum
+        bisherigen Kartenausschnitt.
+      </p>
+      <p>
+        Klappe die Nachweise an der jeweiligen Angabe auf. Auszüge sind offline
+        verfügbar. Für die Originaldokumente brauchst du eine
+        Internetverbindung.
+      </p>
+    </>
+  );
+}
+function Coverage() {
+  return (
+    <>
+      <Database className="badge" size={50} />
+      <h2>Datenstand und Abdeckung</h2>
+      <p>Recherchestand {date(atlas.updated)}</p>
+      <h3>Erfasster Bestand</h3>
+      <p>{atlas.scope}</p>
+      <dl>
+        <div>
+          <dt>Institutionen</dt>
+          <dd>{atlas.graph.institutions.length}</dd>
+        </div>
+        <div>
+          <dt>Belegte Verbindungen</dt>
+          <dd>{atlas.graph.relationships.length}</dd>
+        </div>
+      </dl>
+      <h3>Stand der Recherche</h3>
+      <p>{atlas.gaps}</p>
     </>
   );
 }
 
 export function Panel({
-  selection,
-  select,
+  initial,
   close,
+  focus,
 }: {
-  selection: Selection;
-  select: Select;
+  initial: Selection;
   close: () => void;
+  focus: (id: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    ref.current!.showModal();
+  const [stack, setStack] = useState([{ selection: initial, scroll: 0 }]);
+  const { selection, scroll } = stack.at(-1)!;
+  const select: Select = (next) => {
+    const previous = stack.slice(0, -1);
+    setStack([
+      ...previous,
+      { selection, scroll: ref.current!.scrollTop },
+      { selection: next, scroll: 0 },
+    ]);
+  };
+  useLayoutEffect(() => {
+    const dialog = ref.current!;
+    dialog.showModal();
+    return () => dialog.close();
   }, []);
-  useEffect(() => {
-    ref.current!.scrollTop = 0;
-    ref.current!.querySelector("button")?.focus();
-  }, [selection]);
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    el.querySelector("button")?.focus({ preventScroll: true });
+    el.scrollTop = scroll;
+  }, [stack, scroll]);
   return (
     <dialog
       ref={ref}
@@ -273,64 +293,37 @@ export function Panel({
     >
       <div className="panel">
         <div className="panelBar">
-          Stichtag {date(asOf)}
+          {stack.length > 1 && (
+            <button onClick={() => setStack(stack.slice(0, -1))}>
+              <ArrowLeft size={16} /> Zurück
+            </button>
+          )}
+          <span>Stichtag {date(atlas.asOf)}</span>
           <button aria-label="Schließen" onClick={close}>
             <X size={21} />
           </button>
         </div>
-        {selection === helpPanel ? (
-          <>
-            <CircleHelp className="badge" size={50} />
-            <h2>Den Atlas erkunden</h2>
-            <h3>Verbindungen lesen</h3>
-            <p>
-              Die Pfeile zeigen vom jeweiligen Träger zum Institut. Die
-              Prozentwerte geben den Anteil am Stammkapital an. Wähle eine
-              Institution für die Kurzvorschau und öffne dort ihr Profil. Eine
-              Linie oder Quote führt zu den Nachweisen der Beziehung.
-            </p>
-            <h3>Ansicht wechseln</h3>
-            <p>
-              „Zusammengefasst“ zeigt den gemeinsamen Kapitalanteil von{" "}
-              {atlas.members.map((r) => r.short).join(" und ")}. Im Netz bleiben
-              beide erreichbar. In der Kapitalstruktur ersetzt die Summe die
-              Einzelwerte.
-            </p>
-            <h3>Navigieren</h3>
-            <p>
-              Ziehe das Netz zum Verschieben. Zoome mit dem Mausrad, zwei
-              Fingern oder Plus und Minus. Wähle einen Nachbarn, um
-              weiterzugehen. „Zurück“ stellt den vorigen Ausschnitt wieder her.
-              „Gesamtansicht“ zeigt alle Institutionen. Die Taste / öffnet die
-              Suche. Escape schließt die Detailansicht.
-            </p>
-            <h3>{atlas.scope}</h3>
-            <p>{atlas.gaps}</p>
-            <p>Datenstand {date(atlas.updated)}</p>
-          </>
-        ) : selection === sourcePanel ? (
-          <>
-            <BookOpen className="badge" size={50} />
-            <h2>Quellen</h2>
-            <p>
-              Die Belegauszüge sind offline verfügbar. Die Originale öffnen sich
-              mit Internetzugang.
-            </p>
-            {sources.map((s) => (
-              <Reference key={s.id} source={s} />
-            ))}
-          </>
-        ) : selection === calculationPanel ? (
-          <Calculation select={select} />
-        ) : selection.kind === "profile" && selection.id === profile.id ? (
-          <Profile select={select} />
-        ) : (
-          <Holder
-            id={selection.id}
-            asProfile={selection.kind === "profile"}
-            select={select}
-          />
-        )}
+        <div key={stack.length}>
+          {selection.kind === "help" ? (
+            <Help />
+          ) : selection.kind === "coverage" ? (
+            <Coverage />
+          ) : selection.kind === "relationship" ? (
+            <Relationship
+              row={atlas.relationship(selection.id)}
+              select={select}
+            />
+          ) : (
+            <Profile
+              profile={atlas.profile(selection.id)}
+              select={select}
+              show={() => {
+                close();
+                focus(selection.id);
+              }}
+            />
+          )}
+        </div>
       </div>
     </dialog>
   );

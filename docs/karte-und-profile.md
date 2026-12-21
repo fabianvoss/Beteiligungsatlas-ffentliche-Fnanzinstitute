@@ -1,0 +1,39 @@
+# Karte und Institutionenprofile
+
+Diese Festlegungen beschreiben die Bereinigung des ersten NORD/LB-Durchlaufs. Die fachliche Grundlage steht in [ADR-0005](adr/0005-institutionen-und-kapitalstruktur.md).
+
+## Auf der Karte
+
+Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom, Hilfe und ein dezenter Zugang zum Datenstand. Die bisherige Fußzeile und die globale Quellenliste entfallen. Die Hilfe erklärt die Bedienung unabhängig vom aktuellen Datenbestand.
+
+Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Kapitalquoten stehen an den jeweiligen Verbindungen. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails.
+
+Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
+
+## Im Profil
+
+Das Profil öffnet sich auf dem Desktop seitlich neben der sichtbaren Karte und auf dem Smartphone bildschirmfüllend. Alle Institutionen verwenden denselben Aufbau. Aus den erfassten Angaben ergeben sich die relevanten Abschnitte für Stammdaten, Träger, Kapitalstruktur, eigene Beteiligungen und weitere Beziehungen.
+
+Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institution. Zusammengefasste Kapitalanteile stehen ergänzend mit Rechenweg und Nachweisen dabei. So erscheint „Niedersachsen gesamt“ bei der Kapitalstruktur der NORD/LB. Im Profil der HanBG gehört ihr Anteil an der NORD/LB unter „Eigene Beteiligungen“.
+
+## Zwischen Profilen und Karte wechseln
+
+Verlinkte Institutionsnamen öffnen das jeweilige Profil. „Zurück“ im Detailfenster führt zum vorherigen Inhalt. So lässt sich von der HanBG über die NORD/LB zum Land Niedersachsen und wieder zurück navigieren, während der Kartenausschnitt erhalten bleibt.
+
+Schließen kehrt zum unveränderten Kartenausschnitt mit dem bisherigen Fokus zurück. „Auf Karte zeigen“ fokussiert ausdrücklich die gerade betrachtete Institution im Netz. „Zurück“ auf der Karte stellt den vorherigen Fokus samt Ausschnitt wieder her.
+
+## Nachweise und Datenlücken
+
+Nachweise lassen sich direkt bei der jeweiligen Angabe, Beziehung oder Berechnung aufklappen. Fundstellen und Belegauszüge bleiben offline lesbar. Ein zusammengefasster Kapitalanteil weist die veröffentlichte Quote und die Berechnung aus den Einzelbeträgen getrennt aus.
+
+Der Datenstand öffnet eine Übersicht über Recherchefortschritt und Abdeckung. Der fachliche Stichtag bleibt vom Stand der Recherche unterscheidbar. Nicht zutreffende Abschnitte entfallen. Für noch nicht recherchierte Bereiche genügt ein kurzer Hinweis. Konkrete offene Fragen stehen bei der betroffenen Institution oder Beziehung, etwa die ungeklärten Weisungsrechte bei FIDES Gamma und FIDES Delta. Fehlende Angaben lassen keinen Schluss auf eine Quote von null oder das Fehlen einer Beziehung zu.
+
+## Beträge, Quoten und mehrere Rollen
+
+Bei vollständiger und belegter Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Bei einer Teilerhebung oder fehlenden Nachweisen zeigt die Tabelle die belegten Beträge mit einer Teilsumme und kennzeichnet offene Angaben. Ein Ring oder eine ausgewiesene Gesamtquote von 100 Prozent setzt eine vollständige, mit dem Stammkapital abgeglichene Aufstellung voraus.
+
+Eine Linie kann sowohl eine Trägerschaft als auch eine Kapitalbeteiligung in derselben Richtung darstellen. Die Details unterscheiden beide Rollen und ihre Rechtsgrundlagen. Eine Trägerschaft allein begründet keine Kapitalquote.
+
+## Abnahme
+
+Die neun Institutionen des ersten Datenstands bleiben mit ihren Belegen erhalten. Ein zusätzlicher Testbestand mit zwei Banken, einem gemeinsamen Kapitalgeber, einer mehrstufigen Beteiligung und einer isolierten Institution prüft die Unabhängigkeit vom Referenzfall. Synthetische Daten bleiben außerhalb der Veröffentlichung. Die lokale Einzeldatei und die Veröffentlichung auf GitHub Pages durchlaufen dieselben Bedienabläufe auf Desktop- und Handybreite.

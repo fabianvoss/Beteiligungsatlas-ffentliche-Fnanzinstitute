@@ -23,11 +23,35 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     await expect(panel).toContainText("Staatsvertrag");
     await panel.getByRole("button", { name: "Schließen" }).click();
   }
-  await page
-    .getByRole("button", { name: "Kapitalstruktur", exact: true })
-    .click();
-  const table = page.getByRole("table");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const table = panel.getByRole("table");
+  await expect(
+    panel.getByRole("img", { name: /Kapitalstruktur/ }),
+  ).toBeVisible();
   await expect(table).toContainText("3.182.164.975,31");
+  await expect(table).toContainText("48,99 %");
+  await expect(table).not.toContainText("58,11 %");
+  await expect(panel.getByText(/Niedersachsen gesamt/).first()).toBeVisible();
+  await panel
+    .getByText(/Rechenweg/)
+    .first()
+    .click();
+  await expect(panel).toContainText("1.849.164.975,90");
+  await expect(panel).toContainText("58,11 %");
+  await panel.getByText("Nachweise zur Zusammenfassung").click();
+  await expect(
+    panel.getByRole("link", { name: /Geschäftsbericht/i }).first(),
+  ).toHaveAttribute("href", /#page=14/);
+  for (let i = 1; i <= 9; i++)
+    await expect(
+      panel.getByText(new RegExp("^Anm\\. " + i + "(?:$| ·)")).first(),
+    ).toBeVisible();
+  await expect(panel).toContainText("Sparkassenverband Niedersachsen");
+  await expect(panel).toContainText("Stand: 20. Juni 2025");
+  await expect(panel).toContainText("(HanBG): 48,99 Prozent");
+  expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
   for (const name of [
     "HanBG",
     "Land Niedersachsen",
@@ -38,10 +62,14 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     "FIDES Gamma",
     "FIDES Delta",
   ]) {
-    await table.getByRole("button", { name, exact: true }).click();
+    await table
+      .getByRole("button", { name: "Beziehung zu " + name, exact: true })
+      .click();
     await expect(panel).toContainText(name);
-    await expect(panel).toContainText("§ 2 Abs. 1");
-    await expect(panel).toContainText("§ 3 Abs. 1");
+    await panel.getByText("Nachweise zur Trägerschaft").click();
+    await panel.getByText("Nachweise zur Kapitalbeteiligung").click();
+    await expect(panel.getByText(/§ 2 Abs. 1/).first()).toBeVisible();
+    await expect(panel.getByText(/§ 3 Abs. 1/).first()).toBeVisible();
     await expect(panel.getByRole("link").first()).toHaveAttribute(
       "href",
       /Satzung.pdf/,
@@ -50,33 +78,9 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
       await expect(panel).toContainText(
         "Weisungsrechte und weitere Vertragsinhalte sind nicht belegt",
       );
-    await page.keyboard.press("Escape");
+    await panel.getByRole("button", { name: "Zurück" }).click();
   }
-  await page.getByRole("button", { name: "Zusammengefasst" }).click();
-  await expect(table).toContainText("58,11 %");
-  await expect(table).not.toContainText("HanBG");
-  await expect(table).toContainText("3.182.164.975,31");
-  await table.getByRole("button", { name: "Niedersachsen gesamt" }).click();
-  await expect(panel).toContainText("9,12 %");
-  await expect(panel).toContainText("48,99 %");
-  await expect(panel).toContainText("1.849.164.975,90");
-  await expect(
-    panel.getByRole("link", { name: /Geschäftsbericht/i }),
-  ).toHaveAttribute("href", /#page=14/);
-  await expect(panel).toContainText("Anm. 1–9");
-  for (let i = 1; i <= 9; i++)
-    await expect(
-      panel.getByText(new RegExp("^Anm\\. " + i + "(?:$| ·)")),
-    ).toBeVisible();
-  await expect(panel).toContainText("Sparkassenverband Niedersachsen");
-  await expect(panel).toContainText("Stand: 20. Juni 2025");
-  await expect(panel).toContainText("(HanBG): 48,99 Prozent");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Einzeln" }).click();
-  await expect(table).toContainText("48,99 %");
-  await expect(
-    page.getByText("NORD/LB und unmittelbare Träger", { exact: true }),
-  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -85,7 +89,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   if (!process.env.ATLAS_URL) expect(requests).toEqual([]);
 });
 
-test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen und behält die Gruppierung beim Ansichtswechsel", async ({
+test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", async ({
   page,
 }) => {
   await page.goto(
@@ -119,15 +123,6 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen und behält die Grupp
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(dialog).toContainText("Magdeburg");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Zusammengefasst" }).click();
-  await expect(links).toHaveCount(8);
-  const summary = page.getByRole("button", {
-    name: /Niedersachsen gesamt.*58,11/,
-  });
-  await expect(summary).toBeVisible();
-  await summary.click();
-  await expect(dialog).toContainText("1.849.164.975,90");
-  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Vergrößern" }).click();
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
   for (const name of [
@@ -137,22 +132,27 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen und behält die Grupp
     "FIDES Delta",
   ]) {
     const node = graph.getByRole("button", { name, exact: true });
+    await expect(
+      page.getByRole("region", { name: "Kurzvorschau" }),
+    ).toHaveCount(0);
+    // Finish the return to the overview before clicking a moving target.
+    await graph.evaluate(async (el) => {
+      await Promise.all(
+        el
+          .getAnimations({ subtree: true })
+          .filter((a) => a instanceof CSSTransition)
+          .map((a) => a.finished),
+      );
+    });
     await node.click();
     await expect(node).toHaveAttribute("aria-pressed", "true");
-    await expect(summary).toBeVisible();
+    await expect(page.getByText(/Niedersachsen gesamt/)).toHaveCount(0);
     await page.getByRole("button", { name: "Gesamtansicht" }).click();
     await page.getByRole("searchbox").fill(name);
     await page.getByRole("searchbox").press("Enter");
     await expect(node).toHaveAttribute("aria-pressed", "true");
     await page.getByRole("button", { name: "Gesamtansicht" }).click();
   }
-  await page
-    .getByRole("button", { name: "Kapitalstruktur", exact: true })
-    .click();
-  await expect(page.getByRole("table")).toContainText("58,11 %");
-  await page.getByRole("button", { name: "Netzwerk", exact: true }).click();
-  await expect(links).toHaveCount(8);
-  await expect(summary).toBeVisible();
 });
 
 test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
@@ -204,7 +204,8 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
     panel.getByRole("heading", { name: "HanBG", exact: true }),
   ).toBeVisible();
   await expect(panel).toContainText("Gesellschaft");
-  await expect(panel).toContainText("§ 3 Abs. 1");
+  await expect(panel).toContainText("Eigene Beteiligungen");
+  await expect(panel).toContainText("48,99 %");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await expect(preview).toContainText("HanBG");
   expect(await position(hanbg)).toEqual([0, 0]);
@@ -305,4 +306,67 @@ test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
   await expect(page).toHaveTitle(
     "Beteiligungsatlas öffentlicher Finanzinstitute",
   );
+});
+test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  await expect(
+    page.getByRole("button", {
+      name: /Kapitalstruktur|Zusammengefasst|Einzeln|Quellen|Netzwerk/,
+    }),
+  ).toHaveCount(0);
+  await expect(page.getByText(/Weisungsrechte/)).toHaveCount(0);
+  await page.getByRole("button", { name: /Datenstand/ }).click();
+  const panel = page.getByRole("dialog");
+  await expect(panel).toContainText("NORD/LB und unmittelbare Träger");
+  await expect(panel).toContainText("21.12.2026");
+  await expect(panel).toContainText("31.12.2025");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Hilfe" }).click();
+  await expect(panel).not.toContainText(/NORD|HanBG|Zusammengefasst/);
+});
+
+test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
+  page,
+}, info) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const preview = page.getByRole("region", { name: "Kurzvorschau" });
+  const panel = page.getByRole("dialog");
+  const button = (name: string) =>
+    panel.getByRole("button", { name, exact: true });
+  await page.getByRole("searchbox").fill("HanBG");
+  await page.getByRole("searchbox").press("Enter");
+  await expect(preview).toContainText("1 erfasste Verbindung");
+  await expect(preview).not.toContainText("NORD/LB");
+  await preview.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel).toContainText("Kapitalstruktur noch nicht erfasst");
+  await expect(panel.getByRole("table")).toHaveCount(0);
+  await expect(panel).not.toContainText("Niedersachsen gesamt");
+  expect(await panel.evaluate((el) => el.clientWidth >= innerWidth - 1)).toBe(
+    info.project.name === "Mobil",
+  );
+  await button("NORD/LB").click();
+  await panel
+    .getByRole("table")
+    .getByRole("button", { name: "Land Niedersachsen", exact: true })
+    .click();
+  await expect(
+    panel.getByRole("heading", { name: "Land Niedersachsen" }),
+  ).toBeVisible();
+  await expect(panel).not.toContainText("Kapitalstruktur");
+  await button("Zurück").click();
+  await expect(panel.getByRole("table")).toBeVisible();
+  await button("Schließen").click();
+  await expect(preview).toContainText("HanBG");
+  await preview.getByRole("button", { name: "Profil öffnen" }).click();
+  await button("NORD/LB").click();
+  await button("Auf Karte zeigen").click();
+  await expect(preview).toContainText("8 erfasste Verbindungen");
+  await preview.getByRole("button", { name: "Zurück" }).click();
+  await expect(preview).toContainText("HanBG");
 });

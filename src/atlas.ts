@@ -30,47 +30,48 @@ const money = fact(
     .regex(/^[1-9]\d*$/)
     .transform(BigInt),
 );
+const institution = z.strictObject({
+  ...entity,
+  name: text,
+  kind: z.enum(["Bank", "Gesellschaft", "Land", "Verband"]),
+  aliases: z.array(text).default([]),
+  identity: evidence,
+  context: evidence,
+  form: fact(text).optional(),
+  seats: fact(text).optional(),
+  function: fact(text).optional(),
+  basis: fact(text).optional(),
+  structure: z.enum(["vollständig", "teilweise", "nicht erfasst", "entfällt"]),
+  capital: money.optional(),
+});
+const relationship = z.strictObject({
+  id: text,
+  source: text,
+  target: text,
+  role: fact(z.literal("Trägerschaft")).optional(),
+  capital: money.optional(),
+  note: fact(text).optional(),
+  context: evidence,
+  open: text.optional(),
+});
+const group = z.strictObject({
+  ...entity,
+  target: text,
+  label: text,
+  breakdown: evidence,
+  members: z.array(text).min(2),
+  published: fact(z.int().min(0).max(10000)),
+});
 const schema = z.strictObject({
-  version: z.literal(1),
+  version: z.literal(2),
   asOf: date,
   updated: date,
   scope: text,
   gaps: text,
   sources: z.array(source),
-  bank: z.strictObject({
-    ...entity,
-    name: text,
-    identity: evidence,
-    context: evidence,
-    form: fact(text),
-    seats: fact(text),
-    function: fact(text),
-    basis: fact(text),
-    capital: money,
-  }),
-  holders: z
-    .array(
-      z.strictObject({
-        ...entity,
-        name: text,
-        kind: z.enum(["Land", "Verband", "Gesellschaft"]),
-        aliases: z.array(text),
-        target: text,
-        role: fact(z.literal("Trägerschaft")),
-        capital: money,
-        note: fact(text),
-        context: evidence,
-        open: text,
-      }),
-    )
-    .min(1),
-  group: z.strictObject({
-    ...entity,
-    label: text,
-    breakdown: evidence,
-    members: z.array(text).min(2),
-    published: fact(z.int().min(0).max(10000)),
-  }),
+  institutions: z.array(institution),
+  relationships: z.array(relationship),
+  groups: z.array(group).default([]),
 });
 type Snapshot = z.output<typeof schema>;
 type Amount = { cents: bigint | null };
@@ -79,26 +80,21 @@ function unique(ids: string[]) {
     throw Error("Doppelte Kennung: " + ids.join(", "));
 }
 
-function profileFields(bank: Snapshot["bank"]) {
-  return [
-    ["Rechtsform", bank.form],
-    ["Sitz", bank.seats],
-    ["Funktion", bank.function],
-    ["Rechtsgrundlagen", bank.basis],
-  ] as const;
-}
-
 function validate(data: Snapshot) {
-  const { bank, holders, sources, group, asOf, updated } = data;
-  unique([bank.id, group.id, ...holders.map((h) => h.id)]);
-  unique(holders.map((h) => h.name));
-  unique(group.members);
+  const { institutions, relationships, groups, sources, asOf, updated } = data;
+  unique([...institutions, ...groups, ...relationships].map((i) => i.id));
   unique(sources.map((s) => s.id));
-  if (
-    holders.some((h) => h.target !== bank.id) ||
-    group.members.some((id) => !holders.some((h) => h.id === id))
-  )
-    throw Error("Unbekannter Rechtsträger");
+  unique(relationships.map((r) => JSON.stringify([r.source, r.target])));
+  const ids = new Set(institutions.map((i) => i.id));
+  for (const r of relationships) {
+    if (!ids.has(r.source) || !ids.has(r.target) || r.source === r.target)
+      throw Error("Ungültige Beziehung: " + r.id);
+    if (!r.role && !r.capital) throw Error("Beziehungsart fehlt: " + r.id);
+  }
+  for (const g of groups) {
+    unique(g.members);
+    if (!ids.has(g.target)) throw Error("Unbekanntes Ziel: " + g.target);
+  }
   if (updated < asOf) throw Error("Stichtag nach Datenstand");
   for (const s of sources) {
     if (
@@ -111,21 +107,25 @@ function validate(data: Snapshot) {
       throw Error("Widersprüchliche Zeitangaben: " + s.id);
   }
   const references = [
-    bank.identity,
-    bank.context,
-    ...profileFields(bank).map(([, field]) => field.evidence),
-    bank.capital.evidence,
-    group.published.evidence,
-    group.breakdown,
-    ...holders.flatMap((h) => [
-      h.role.evidence,
-      h.capital.evidence,
-      h.note.evidence,
-      h.context,
+    ...institutions.flatMap((i) => [
+      i.identity,
+      i.context,
+      i.form?.evidence,
+      i.seats?.evidence,
+      i.function?.evidence,
+      i.basis?.evidence,
+      i.capital?.evidence,
     ]),
+    ...relationships.flatMap((r) => [
+      r.role?.evidence,
+      r.capital?.evidence,
+      r.note?.evidence,
+      r.context,
+    ]),
+    ...groups.flatMap((g) => [g.breakdown, g.published.evidence]),
   ];
   for (const ref of references.flat()) {
-    if (!sources.some((s) => s.id === ref.source))
+    if (ref && !sources.some((s) => s.id === ref.source))
       throw Error("Unbekannte Quelle: " + ref.source);
   }
 }
@@ -159,57 +159,133 @@ export type Graph = {
   relationships: Relationship[];
 };
 
+function quote(cents: bigint | null, base: bigint | null) {
+  return cents === null || base === null
+    ? null
+    : Number((cents * 10000n + base / 2n) / base);
+}
+function resolve(r: Snapshot["relationships"][number], base: bigint | null) {
+  const cents = r.capital?.value ?? null;
+  const kind: Relationship["kind"] | null = r.role?.value
+    ? cents === null
+      ? "Trägerschaft"
+      : "Trägerschaft und Kapitalbeteiligung"
+    : cents !== null
+      ? "Kapitalbeteiligung"
+      : null;
+  return { ...r, kind, cents, bp: quote(cents, base) };
+}
+export type Connection = ReturnType<typeof resolve>;
+
+function capitalStructure(
+  target: Pick<
+    Snapshot["institutions"][number],
+    "structure" | "capital" | "id"
+  >,
+  incoming: Connection[],
+  summaries: Snapshot["groups"],
+) {
+  const base = target.capital?.value ?? null;
+  const rows = incoming.filter((r) => r.capital);
+  const status = target.structure;
+  if (
+    (status === "entfällt" || status === "nicht erfasst") &&
+    (rows.length || target.capital)
+  )
+    throw Error("Widersprüchliche Kapitalstruktur: " + target.id);
+  const known = rows.reduce((s, r) => s + (r.cents ?? 0n), 0n);
+  if (base !== null && known > base)
+    throw Error("Belegte Beträge übersteigen das Stammkapital");
+  const total = status === "vollständig" && rows.length ? sum(rows) : null;
+  if (status === "vollständig" && !rows.length)
+    throw Error("Kapitalbeteiligungen fehlen");
+  if (base !== null && total !== null && total !== base)
+    throw Error("Abweichung vom Stammkapital");
+  const groups = summaries.map((g) => {
+    const members = rows.filter((r) => g.members.includes(r.source));
+    if (members.length !== g.members.length)
+      throw Error("Unbekanntes Gruppenmitglied: " + g.id);
+    const cents = sum(members);
+    const bp = quote(cents, base);
+    if (bp !== null && g.published.value !== null && bp !== g.published.value)
+      throw Error("Abweichung vom veröffentlichten Gruppenwert");
+    return { ...g, members, cents, bp };
+  });
+  return {
+    status,
+    base,
+    rows,
+    total,
+    known,
+    complete: total !== null && base !== null,
+    groups,
+  };
+}
+
+function indexByTarget<T extends { target: string }>(rows: T[]) {
+  const index = new Map<string, T[]>();
+  for (const row of rows) {
+    if (!index.has(row.target)) index.set(row.target, []);
+    index.get(row.target)!.push(row);
+  }
+  return index;
+}
+
 export function loadAtlas(input: unknown) {
   const data = schema.parse(input);
   validate(data);
-  const { bank, group, holders } = data;
-  const profile = { ...bank, name: bank.identity.length ? bank.name : null };
-  const base = profile.capital.value;
-  function row(
-    { id, short }: { id: string; short: string },
-    cents: bigint | null,
-  ) {
-    const bp =
-      cents === null || base === null
-        ? null
-        : Number((cents * 10000n + base / 2n) / base);
-    return { id, short, cents, bp };
-  }
-  const singles = holders.map((h) => row(h, h.capital.value));
-  const members = singles.filter((r) => group.members.includes(r.id));
-  const combined = row(group, sum(members));
-  const total = sum(singles);
-  const known = singles.reduce(
-    (subtotal, row) => subtotal + (row.cents ?? 0n),
-    0n,
+  const institutions = data.institutions.map((i) => ({
+    ...i,
+    name: i.identity.length ? i.name : null,
+  }));
+  const byId = new Map(institutions.map((i) => [i.id, i]));
+  const connections = data.relationships.map((r) =>
+    resolve(r, byId.get(r.target)!.capital?.value ?? null),
   );
-  if (base !== null && known > base)
-    throw Error("Belegte Beträge übersteigen das Stammkapital");
-  if (base !== null && total !== null && total !== base)
-    throw Error("Abweichung vom Stammkapital");
-  if (
-    combined.bp !== null &&
-    group.published.value !== null &&
-    combined.bp !== group.published.value
-  )
-    throw Error("Abweichung vom veröffentlichten Gruppenwert");
-  function capital(grouped: boolean) {
-    const rows = grouped
-      ? [combined, ...singles.filter((r) => !members.includes(r))]
-      : singles;
-    return { rows, total: sum(rows) };
+  const byConnection = new Map(connections.map((r) => [r.id, r]));
+  const incoming = indexByTarget(connections);
+  const groups = indexByTarget(data.groups);
+  const outgoing = new Map<string, Connection[]>();
+  const graph: Graph = { institutions, relationships: [] };
+  for (const r of connections) {
+    if (!r.kind) continue;
+    graph.relationships.push({ ...r, kind: r.kind });
+    if (!outgoing.has(r.source)) outgoing.set(r.source, []);
+    outgoing.get(r.source)!.push(r);
   }
+  const profiles = new Map(
+    institutions.map((i) => {
+      const all = incoming.get(i.id) ?? [];
+      const received = all.filter((r) => r.kind);
+      const sent = outgoing.get(i.id) ?? [];
+      const neighbors = new Set([
+        ...received.map((r) => r.source),
+        ...sent.map((r) => r.target),
+      ]);
+      const structure = capitalStructure(i, all, groups.get(i.id) ?? []);
+      return [
+        i.id,
+        {
+          ...i,
+          incoming: received,
+          outgoing: sent,
+          connections: neighbors.size,
+          structure,
+        },
+      ];
+    }),
+  );
   function search(term: string) {
     const normalize = (s: string) =>
       s.toLowerCase().replace(/[^a-zäöüß0-9]/g, "");
     const query = normalize(term);
     if (!query) return [];
-    return [profile, ...holders]
+    return institutions
       .flatMap((institution) => {
         const labels = [
           institution.short,
           institution.name,
-          ...("aliases" in institution ? institution.aliases : []),
+          ...institution.aliases,
         ];
         const matches = labels
           .filter((label) => label !== null)
@@ -230,39 +306,27 @@ export function loadAtlas(input: unknown) {
       )
       .map(({ institution }) => institution);
   }
-  const quotes = new Map(singles.map((r) => [r.id, r.bp]));
-  const graph: Graph = {
-    institutions: [
-      { id: bank.id, short: bank.short, kind: "Bank" },
-      ...holders.map(({ id, short, kind }) => ({ id, short, kind })),
-    ],
-    relationships: [],
-  };
-  for (const { id, target, role, capital } of holders) {
-    if (!role.value && capital.value === null) continue;
-    graph.relationships.push({
-      id,
-      source: id,
-      target,
-      bp: quotes.get(id)!,
-      kind: !role.value
-        ? "Kapitalbeteiligung"
-        : capital.value === null
-          ? "Trägerschaft"
-          : "Trägerschaft und Kapitalbeteiligung",
-    });
+  function profile(id: string) {
+    const value = profiles.get(id);
+    if (!value) throw Error("Unbekannte Institution: " + id);
+    return value;
   }
-  const fields = profileFields(bank);
+  function relationship(id: string) {
+    const value = byConnection.get(id);
+    if (!value) throw Error("Unbekannte Beziehung: " + id);
+    return value;
+  }
+  const { asOf, updated, scope, gaps, sources } = data;
   return {
-    ...data,
-    bank: profile,
+    asOf,
+    updated,
+    scope,
+    gaps,
+    sources,
     graph,
-    holderCount: holders.filter((h) => h.role.value).length,
-    capital,
     profile,
-    fields,
-    combined,
-    members,
+    relationship,
     search,
   };
 }
+export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
