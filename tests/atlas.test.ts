@@ -99,9 +99,18 @@ test("Suche trennt die FIDES-Gesellschaften und erkennt Langnamen und Kürzel", 
   assert.equal(search("Sparkassenverband Niedersachsen")[0].id, "svn");
   assert.deepEqual(
     search("fides").map((h) => h.id),
-    ["gamma", "delta"],
+    ["delta", "gamma"],
   );
   assert.deepEqual(search("Deka"), []);
+});
+
+test("Die Suche bevorzugt passende Namen unabhängig von der Institution", () => {
+  const { search } = loadAtlas(snapshot);
+  assert.deepEqual(search(""), []);
+  assert.deepEqual(search(" / "), []);
+  assert.equal(search("Land")[0].short, "Land Niedersachsen");
+  assert.equal(search("Landesbank")[0].short, "NORD/LB");
+  assert.equal(search("de")[0].short, "FIDES Delta");
 });
 
 test("Auch die belegte Teilsumme darf das Stammkapital nicht überschreiten", () => {

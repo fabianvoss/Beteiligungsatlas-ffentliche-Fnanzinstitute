@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   ArrowRight,
   X,
-  Landmark,
   BookOpen,
   CircleHelp,
   Layers,
@@ -85,10 +84,15 @@ function Proof({ items }: { items: Evidence }) {
   ));
 }
 
+function InstitutionBadge({ id }: { id: string }) {
+  const { color, Icon } = category(id);
+  return <Icon className="badge" size={52} style={{ color }} />;
+}
+
 function Profile({ select }: { select: Select }) {
   return (
     <>
-      <Landmark className="badge" size={50} />
+      <InstitutionBadge id={profile.id} />
       <h2>{profile.short}</h2>
       <p>{profile.name ?? "Name offen"}</p>
       <dl>
@@ -179,10 +183,10 @@ function Holder({
 }) {
   const h = holders.find((h) => h.id === id)!;
   const row = singles.find((r) => r.id === id)!;
-  const { color, Icon } = category(id);
+  const { color } = category(id);
   return (
     <>
-      <Icon className="badge" size={52} style={{ color }} />
+      <InstitutionBadge id={id} />
       {asProfile ? (
         <>
           <h2>{h.short}</h2>
@@ -280,7 +284,7 @@ export function Panel({
             <h2>Den Atlas erkunden</h2>
             <h3>Verbindungen lesen</h3>
             <p>
-              Die Pfeile zeigen vom jeweiligen Träger zur {profile.short}. Die
+              Die Pfeile zeigen vom jeweiligen Träger zum Institut. Die
               Prozentwerte geben den Anteil am Stammkapital an. Wähle eine
               Institution für die Kurzvorschau und öffne dort ihr Profil. Eine
               Linie oder Quote führt zu den Nachweisen der Beziehung.

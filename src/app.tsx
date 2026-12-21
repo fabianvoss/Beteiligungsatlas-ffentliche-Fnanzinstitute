@@ -10,7 +10,6 @@ import {
   ArrowLeft,
   CircleHelp,
   Share2,
-  Landmark,
   Network,
   Search,
   Calculator,
@@ -153,6 +152,7 @@ function Chart({
   hover: (row?: Row) => void;
   select: Select;
 }) {
+  const { Icon } = category(profile.id);
   let start = -Math.PI / 2;
   const point = (angle: number) =>
     [160 + 132 * Math.cos(angle), 160 + 132 * Math.sin(angle)].join(" ");
@@ -198,7 +198,7 @@ function Chart({
           </>
         ) : (
           <>
-            <Landmark size={26} />
+            <Icon size={26} />
             <span>Stammkapital</span>
             <strong>{euro(profile.capital.value)}</strong>
           </>

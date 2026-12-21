@@ -56,8 +56,7 @@ export function Lights({
     ctx.globalCompositeOperation = "lighter";
     for (const { x, y, kind } of nodes.values()) {
       if (x < -10 || x > width + 10 || y < -10 || y > height + 10) continue;
-      const r = kind === "Bank" ? 9 : 5;
-      ctx.drawImage(halos[kind], x - r, y - r, 2 * r, 2 * r);
+      ctx.drawImage(halos[kind], x - 5, y - 5, 10, 10);
     }
   }, [width, height, nodes, relationships]);
   return (

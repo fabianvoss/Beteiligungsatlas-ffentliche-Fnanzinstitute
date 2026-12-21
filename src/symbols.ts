@@ -10,6 +10,6 @@ export const categories = {
 const group = { label: "Zusammenfassung", Icon: Layers, color: "#dbbcff" };
 export function category(id: string) {
   if (id === atlas.group.id) return group;
-  const holder = atlas.holders.find((h) => h.id === id)!;
-  return categories[holder.kind];
+  const institution = atlas.graph.institutions.find((h) => h.id === id)!;
+  return categories[institution.kind];
 }

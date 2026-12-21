@@ -274,3 +274,35 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
     ).toContainText("NORD/LB");
   }
 });
+
+test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const institutions = graph.locator('button[aria-pressed="false"]');
+  await expect(institutions).toHaveCount(9);
+  const sizes = () =>
+    institutions.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { width, height } = button.getBoundingClientRect();
+        const symbol = button.firstElementChild!.getBoundingClientRect();
+        return [width, height, symbol.width, symbol.height].map(Math.round);
+      }),
+    );
+  const detail = await sizes();
+  for (const size of detail) expect(size).toEqual(detail[0]);
+  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await expect(graph.getByText("NORD/LB", { exact: true })).toHaveCount(0);
+  const lights = await sizes();
+  expect(lights[0][0]).toBeLessThan(detail[0][0]);
+  for (const size of lights) expect(size).toEqual(lights[0]);
+  await page.getByRole("searchbox").press("Enter");
+  await expect(institutions).toHaveCount(9);
+  await expect(page).toHaveTitle(
+    "Beteiligungsatlas öffentlicher Finanzinstitute",
+  );
+});

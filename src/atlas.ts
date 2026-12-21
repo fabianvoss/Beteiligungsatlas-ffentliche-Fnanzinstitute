@@ -203,11 +203,32 @@ export function loadAtlas(input: unknown) {
     const normalize = (s: string) =>
       s.toLowerCase().replace(/[^a-zäöüß0-9]/g, "");
     const query = normalize(term);
-    return [profile, ...holders].filter((h) =>
-      [h.short, h.name, ...("aliases" in h ? h.aliases : [])].some(
-        (label) => label !== null && normalize(label).includes(query),
-      ),
-    );
+    if (!query) return [];
+    return [profile, ...holders]
+      .flatMap((institution) => {
+        const labels = [
+          institution.short,
+          institution.name,
+          ...("aliases" in institution ? institution.aliases : []),
+        ];
+        const matches = labels
+          .filter((label) => label !== null)
+          .map(normalize)
+          .filter((label) => label.includes(query));
+        if (!matches.length) return [];
+        const rank = Math.min(
+          ...matches.map((label) =>
+            label === query ? 0 : label.startsWith(query) ? 1 : 2,
+          ),
+        );
+        return [{ institution, rank }];
+      })
+      .sort(
+        (a, b) =>
+          a.rank - b.rank ||
+          a.institution.short.localeCompare(b.institution.short, "de"),
+      )
+      .map(({ institution }) => institution);
   }
   const quotes = new Map(singles.map((r) => [r.id, r.bp]));
   const graph: Graph = {

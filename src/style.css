@@ -332,8 +332,6 @@ h1 button:hover svg {
   pointer-events: visiblePainted;
 }
 .edge,
-.planet,
-.sun,
 .quote {
   transition: opacity 0.25s;
 }
@@ -341,14 +339,12 @@ h1 button:hover svg {
   opacity: 0.36;
 }
 .planet,
-.quote,
-.sun {
+.quote {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 100%;
 }
-.planet,
-.sun {
+.planet {
   --tint: #c1c5ff;
   --soft: color-mix(in srgb, var(--tint) 35%, transparent);
   --haze: color-mix(in srgb, var(--tint) 15%, transparent);
@@ -361,12 +357,11 @@ h1 button:hover svg {
     0 0 65px var(--haze);
   border: 1px solid var(--tint);
   color: var(--tint);
-}
-.planet {
   height: clamp(54px, 7.8vh, 70px);
   aspect-ratio: 1;
 
   transition:
+    opacity 0.25s,
     box-shadow 0.3s,
     background-color 0.3s;
 }
@@ -374,9 +369,7 @@ h1 button:hover svg {
   width: 42%;
   height: 42%;
 }
-.planet:before,
-.sun:before,
-.sun:after {
+.planet:before {
   content: "";
   position: absolute;
   inset: -6px;
@@ -421,44 +414,6 @@ h1 button:hover svg {
 .quote:hover {
   border-color: var(--tint);
 }
-.sun {
-  color: #14162d;
-  background: radial-gradient(
-    circle at 42% 35%,
-    #fff 10%,
-    #ecefff 54%,
-    #bdc1ff 82%
-  );
-  flex-direction: column;
-  font-size: clamp(20px, 1.8vw, 28px);
-  font-weight: 600;
-  letter-spacing: -0.9px;
-  gap: 6px;
-  line-height: 1.1;
-  box-shadow:
-    inset 0 0 12px white,
-    0 0 15px #e6e3ffb0,
-    0 0 50px #8792ff73,
-    0 0 90px #7f74ff59,
-    0 0 130px #6766fd52;
-  transition: filter 0.25s;
-}
-.sun:hover {
-  filter: brightness(1.12);
-  color: #14162d;
-}
-.sun svg {
-  width: 26%;
-  height: 26%;
-}
-.sun:before {
-  inset: -10px;
-  border-color: #bde3ff99;
-}
-.sun:after {
-  inset: -21px;
-  border-color: #ffffff30;
-}
 .core {
   display: block;
   position: relative;
@@ -483,16 +438,6 @@ h1 button:hover svg {
 .core:after {
   transform: rotate(90deg);
 }
-.sun .core {
-  width: 20px;
-  height: 20px;
-  box-shadow:
-    0 0 8px 4px white,
-    0 0 20px 10px var(--tint),
-    0 0 50px 20px #569aff88,
-    0 0 110px 50px #326ab24a;
-}
-
 .space .previous:before {
   border: 1px dashed var(--tint);
   opacity: 1;
@@ -769,6 +714,21 @@ details {
     line-height: 1.25;
     font-size: 14px;
   }
+  .planet.branching span {
+    width: max-content;
+    max-width: 110px;
+    transform: none;
+    text-shadow:
+      0 0 3px #030a16,
+      0 0 5px #030a16;
+  }
+  .planet.branching.left span {
+    left: auto;
+    right: calc(100% + 13px);
+  }
+  .planet.branching.right span {
+    left: calc(100% + 13px);
+  }
   .planet.north span {
     bottom: calc(100% + 10px);
   }
@@ -904,21 +864,6 @@ details {
   }
   .planet:before {
     inset: -4px;
-  }
-  .sun {
-    font-size: 17px;
-    gap: 4px;
-  }
-  .sun:before {
-    inset: -6px;
-  }
-  .sun:after {
-    inset: -12px;
-  }
-
-  .sun .core {
-    width: 13px;
-    height: 13px;
   }
   .planet .core {
     width: 8px;
@@ -1170,10 +1115,5 @@ details {
     font-size: 13px;
     gap: 4px;
     white-space: nowrap;
-  }
-}
-@media (max-width: 360px) {
-  .sun {
-    font-size: 15px;
   }
 }

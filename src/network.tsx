@@ -60,7 +60,6 @@ export function Network({
     ? Math.min(width / 2 - 42, 280)
     : Math.min(width / 2 - 196, 510);
   const ry = Math.min(height * (narrow ? 0.36 : 0.385), 390);
-  const hub = Math.min(width * 0.22, height * 0.235, 130);
   const nodes = new Map(
     graph.institutions.map((node) => {
       const point = positions.get(node.id)!;
@@ -115,13 +114,7 @@ export function Network({
           return [];
         const direct =
           !active || edge.source === active || edge.target === active;
-        const clearance = distant
-          ? 6
-          : to.kind === "Bank"
-            ? hub / 2 + 9
-            : narrow
-              ? 28
-              : 40;
+        const clearance = distant ? 6 : narrow ? 28 : 40;
         return [{ edge, from, to, direct, ...connection(from, to, clearance) }];
       });
   return (
@@ -241,10 +234,14 @@ export function Network({
               })}
               {visible.map(({ id, short, kind, x, y }) => {
                 const { Icon, color } = categories[kind];
-                const bank = kind === "Bank";
 
+                const branching = base.neighbors.get(id)!.size > 1;
                 const left =
-                  parent && id === active ? parent.x > x : x < width / 2;
+                  branching && narrow
+                    ? x > width / 2
+                    : parent && id === active
+                      ? parent.x > x
+                      : x < width / 2;
                 const north =
                   parent && id === active ? parent.y > y : y < height / 2;
                 const dim = active && id !== active && !neighbors?.has(id);
@@ -252,9 +249,9 @@ export function Network({
                   <button
                     key={id}
                     className={
-                      (bank ? "sun" : "planet") +
+                      "planet" +
                       (left ? " left" : " right") +
-                      (north ? " north" : " south") +
+                      (branching ? " branching" : north ? " north" : " south") +
                       (dim ? " fade" : "") +
                       (id === previous ? " previous" : "") +
                       (distant ? " distant-node" : "")
@@ -264,9 +261,6 @@ export function Network({
                         left: x,
                         top: y,
                         "--tint": color,
-                        ...(bank && !distant
-                          ? { width: hub, height: hub }
-                          : {}),
                       } as CSSProperties
                     }
                     aria-label={short}
@@ -278,7 +272,7 @@ export function Network({
                     ) : (
                       <>
                         <Icon strokeWidth={1.6} />
-                        {bank ? short : <span>{short}</span>}
+                        <span>{short}</span>
                       </>
                     )}
                   </button>

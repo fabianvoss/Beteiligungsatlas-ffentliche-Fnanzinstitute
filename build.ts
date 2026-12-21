@@ -1,6 +1,6 @@
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { atlas } from "./src/model.ts";
+import "./src/model.ts"; // Validate the data before bundling.
 
 const { outputFiles } = await build({
   entryPoints: ["src/app.tsx", "src/style.css"],
@@ -25,7 +25,7 @@ await writeFile(
   "dist/index.html",
   `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beteiligungsatlas · ${atlas.profile.short.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</title><link rel="icon" href="data:,">
+<title>Beteiligungsatlas öffentlicher Finanzinstitute</title><link rel="icon" href="data:,">
 <style>/* ${fontLicense} */${content(".css")}</style></head>
 <body><div id="root"></div><script>${content(".js")}</script></body></html>`,
 );
