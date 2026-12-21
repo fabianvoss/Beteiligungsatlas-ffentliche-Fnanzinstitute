@@ -148,7 +148,9 @@ export function Capital({
         <p>
           {s.status === "teilweise"
             ? "Die Kapitalstruktur ist erst teilweise erfasst."
-            : "Einzelne Nachweise fehlen."}{" "}
+            : s.rows.every((r) => r.bp !== null)
+              ? "Kapitalquoten sind belegt. Exakte Einzelbeträge sind teilweise offen."
+              : "Einzelne Nachweise fehlen."}{" "}
           Stammkapital · {euro(s.base)}
         </p>
       )}

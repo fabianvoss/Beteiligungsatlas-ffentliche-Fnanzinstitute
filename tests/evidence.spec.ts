@@ -32,6 +32,24 @@ test("Abdeckung und historischer NORD/LB-Fall sind offline nachvollziehbar", asy
   await expect(hanbg).toContainText("Stichtag 31.12.2025");
   await panel.getByRole("button", { name: "Zurück" }).click();
   await expect(panel).toContainText("Datenstand und Abdeckung");
+  await panel
+    .getByRole("link", { name: "Historisches Beziehungsnetz öffnen" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: /Historischer Datenstand/ }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Beteiligungsnetz" })
+      .getByRole("button", { name: "NORD/LB", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Historischer Datenstand/ }).click();
+  await panel
+    .getByRole("link", { name: "Zum aktuellen Beziehungsnetz" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: /Historischer Datenstand/ }),
+  ).toHaveCount(0);
 });
 
 test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", async ({
@@ -72,6 +90,10 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
         setup(builder) {
           builder.onLoad({ filter: /atlas-2025-12-31\.json$/ }, () => ({
             contents: JSON.stringify(fixture),
+            loader: "json",
+          }));
+          builder.onLoad({ filter: /[\\/]data[\\/].*\.json$/ }, () => ({
+            contents: "{}",
             loader: "json",
           }));
         },
