@@ -1,0 +1,29 @@
+{
+  "name": "beteiligungsatlas",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:domain": "node --test tests/atlas.test.ts",
+    "build": "node build.ts",
+    "test:browser": "playwright test",
+    "test": "pnpm typecheck && pnpm test:domain && pnpm build && pnpm test:browser"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

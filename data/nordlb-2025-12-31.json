@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-21",
+  "scope": "NORD/LB und unmittelbare Träger",
+  "gaps": "Weitere Beteiligungsebenen, Stimmrechte und Organrechte sind noch nicht erfasst. Weisungsrechte bei FIDES bleiben offen.",
+  "sources": [
+    {
+      "id": "satzung",
+      "title": "Satzung der NORD/LB",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Rechtliche_Hinweise/pdf/Satzung.pdf",
+      "version": "2025-06-20",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-06-20",
+      "to": null
+    },
+    {
+      "id": "vertrag",
+      "title": "Staatsvertrag über die NORD/LB",
+      "publisher": "Land Niedersachsen · Nds. GVBl. Nr. 23/2019",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Rechtliche_Hinweise/pdf/Staatsvertrag.pdf",
+      "version": "2019-12-06",
+      "published": "2019-12-19",
+      "retrieved": "2026-12-21",
+      "from": "2019-12-21",
+      "to": null
+    },
+    {
+      "id": "bank",
+      "title": "Gremien und Organe",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/die-nordlb/gremien-und-organe",
+      "version": "2025-06-20",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bericht",
+      "title": "Konzerngeschäftsbericht 2025",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf#page=14",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "recht",
+      "title": "Staatsvertrag und Satzung",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/rechtliche-hinweise/staatsvertrag-und-satzung",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    }
+  ],
+  "bank": {
+    "id": "nordlb",
+    "short": "NORD/LB",
+    "name": "Norddeutsche Landesbank – Girozentrale –",
+    "identity": [
+      {
+        "source": "satzung",
+        "location": "§ 1 Abs. 1",
+        "extract": "Norddeutsche Landesbank"
+      }
+    ],
+    "form": {
+      "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+      "evidence": [
+        {
+          "source": "vertrag",
+          "location": "§ 1 Abs. 1",
+          "extract": "rechtsfähige Anstalt des öffentlichen Rechts"
+        }
+      ]
+    },
+    "seats": {
+      "value": "Hannover, Braunschweig und Magdeburg",
+      "evidence": [
+        {
+          "source": "satzung",
+          "location": "§ 1 Abs. 3",
+          "extract": "Hannover, Braunschweig und Magdeburg"
+        }
+      ]
+    },
+    "function": {
+      "value": "Landesbank, Sparkassenzentralbank und Geschäftsbank",
+      "evidence": [
+        {
+          "source": "bericht",
+          "location": "S. 14",
+          "extract": "Landesbank, Sparkassenzentralbank und Geschäftsbank"
+        }
+      ]
+    },
+    "basis": {
+      "value": "Staatsvertrag vom 06.12.2019 und Satzung vom 20.06.2025",
+      "evidence": [
+        {
+          "source": "vertrag",
+          "location": "§ 3 Abs. 9",
+          "extract": "Die jeweiligen Träger der Bank sind in der Satzung auszuweisen."
+        },
+        {
+          "source": "recht",
+          "location": "Downloads · Inkrafttreten",
+          "extract": "21. Dezember 2019 […] 20. Juni 2025"
+        }
+      ]
+    },
+    "capital": {
+      "value": "318216497531",
+      "evidence": [
+        {
+          "source": "satzung",
+          "location": "§ 3 Abs. 1 · S. 3",
+          "extract": "EUR 3.182.164.975,31"
+        }
+      ]
+    }
+  },
+  "holders": [
+    {
+      "id": "hanbg",
+      "short": "HanBG",
+      "name": "Hannoversche Beteiligungsgesellschaft Niedersachsen mbH",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "HanBG"
+          }
+        ]
+      },
+      "capital": {
+        "value": "155905786859",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 1.559.057.868,59"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank fasst Land und HanBG in der Darstellung für Niedersachsen zusammen.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 3",
+            "extract": "48,99 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    },
+    {
+      "id": "gamma",
+      "short": "FIDES Gamma",
+      "name": "FIDES Gamma GmbH",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "FIDES Gamma"
+          }
+        ]
+      },
+      "capital": {
+        "value": "37833333300",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 378.333.333,00"
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhandgesellschaft des DSGV für den Bereich Sparkassen.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 4",
+            "extract": "DSGV/Sparkassen"
+          },
+          {
+            "source": "vertrag",
+            "location": "§ 3 Abs. 3",
+            "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+          }
+        ]
+      },
+      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt."
+    },
+    {
+      "id": "delta",
+      "short": "FIDES Delta",
+      "name": "FIDES Delta GmbH",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "FIDES Delta"
+          }
+        ]
+      },
+      "capital": {
+        "value": "37833333300",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 378.333.333,00"
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhandgesellschaft des DSGV für den Bereich Landesbanken.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 5",
+            "extract": "DSGV/Landesbanken"
+          },
+          {
+            "source": "vertrag",
+            "location": "§ 3 Abs. 3",
+            "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+          }
+        ]
+      },
+      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt."
+    },
+    {
+      "id": "ni",
+      "short": "Land Niedersachsen",
+      "name": "Land Niedersachsen",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "Land Niedersachsen"
+          }
+        ]
+      },
+      "capital": {
+        "value": "29010710731",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 290.107.107,31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank fasst Land und HanBG in der Darstellung für Niedersachsen zusammen.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 3",
+            "extract": "9,12 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    },
+    {
+      "id": "svn",
+      "short": "SVN",
+      "name": "Niedersächsischer Sparkassen- und Giroverband",
+      "aliases": [
+        "Sparkassenverband Niedersachsen",
+        "NSGV"
+      ],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "SVN"
+          }
+        ]
+      },
+      "capital": {
+        "value": "28253943226",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 282.539.432,26"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank führt den SVN auch als Sparkassenverband Niedersachsen.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 6",
+            "extract": "8,88 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    },
+    {
+      "id": "st",
+      "short": "Land Sachsen-Anhalt",
+      "name": "Land Sachsen-Anhalt",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "Land Sachsen-Anhalt"
+          }
+        ]
+      },
+      "capital": {
+        "value": "19800000006",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 198.000.000,06"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank weist diesen Anteil einzeln aus.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 7",
+            "extract": "6,22 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    },
+    {
+      "id": "sbv",
+      "short": "SBV",
+      "name": "Sparkassenbeteiligungsverband Sachsen-Anhalt",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "SBV"
+          }
+        ]
+      },
+      "capital": {
+        "value": "5654985405",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 56.549.854,05"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank weist diesen Anteil einzeln aus.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 8",
+            "extract": "1,78 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    },
+    {
+      "id": "szv",
+      "short": "SZV",
+      "name": "Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern",
+      "aliases": [],
+      "target": "nordlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 2 Abs. 1 · S. 2",
+            "extract": "SZV"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3924404704",
+        "evidence": [
+          {
+            "source": "satzung",
+            "location": "§ 3 Abs. 1 · S. 3",
+            "extract": "EUR 39.244.047,04"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Bank weist diesen Anteil einzeln aus.",
+        "evidence": [
+          {
+            "source": "bank",
+            "location": "Anm. 9",
+            "extract": "1,23 Prozent"
+          }
+        ]
+      },
+      "open": "Stimmrechte und Organrechte wurden für diese Beziehung nicht geprüft."
+    }
+  ],
+  "group": {
+    "id": "ni-gruppe",
+    "short": "Niedersachsen gesamt",
+    "members": [
+      "ni",
+      "hanbg"
+    ],
+    "published": {
+      "value": 5811,
+      "evidence": [
+        {
+          "source": "bericht",
+          "location": "S. 14 · Stammkapital",
+          "extract": "Land Niedersachsen mit 58,11 Prozent"
+        },
+        {
+          "source": "bank",
+          "location": "Anm. 1–9, insbesondere 3",
+          "extract": "Land Niedersachsen: 9,12 Prozent […] (HanBG): 48,99 Prozent"
+        }
+      ]
+    }
+  }
+}

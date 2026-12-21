@@ -1,0 +1,13 @@
+import { defineConfig } from "@playwright/test";
+export default defineConfig({
+  testMatch: "**/*.spec.ts",
+  use: {
+    channel: process.env.CHROME_CHANNEL,
+    offline: !process.env.ATLAS_URL,
+    locale: "de-DE",
+  },
+  projects: [
+    { name: "Desktop" },
+    { name: "Mobil", use: { viewport: { width: 375, height: 812 } } },
+  ],
+});

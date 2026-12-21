@@ -1,0 +1,170 @@
+import { z } from "zod";
+
+const text = z.string().trim().min(1);
+const entity = { id: text, short: text };
+const date = z.iso.date();
+const source = z.strictObject({
+  id: text,
+  title: text,
+  publisher: text,
+  url: z.url({ protocol: /^https$/ }),
+  version: date.nullable(),
+  published: date.nullable(),
+  retrieved: date,
+  from: date.nullable(),
+  to: date.nullable(),
+});
+const evidence = z
+  .array(z.strictObject({ source: text, location: text, extract: text }))
+  .default([]);
+export type Evidence = z.output<typeof evidence>;
+function fact<T>(value: z.ZodType<T>) {
+  return z
+    .strictObject({ value, evidence })
+    .transform((f) => ({ ...f, value: f.evidence.length ? f.value : null }));
+}
+const money = fact(
+  z
+    .string()
+    .regex(/^[1-9]\d*$/)
+    .transform(BigInt),
+);
+const schema = z.strictObject({
+  version: z.literal(1),
+  asOf: date,
+  updated: date,
+  scope: text,
+  gaps: text,
+  sources: z.array(source),
+  bank: z.strictObject({
+    ...entity,
+    name: text,
+    identity: evidence,
+    form: fact(text),
+    seats: fact(text),
+    function: fact(text),
+    basis: fact(text),
+    capital: money,
+  }),
+  holders: z
+    .array(
+      z.strictObject({
+        ...entity,
+        name: text,
+        aliases: z.array(text),
+        target: text,
+        role: fact(z.literal("Trägerschaft")),
+        capital: money,
+        note: fact(text),
+        open: text,
+      }),
+    )
+    .min(1),
+  group: z.strictObject({
+    ...entity,
+    members: z.array(text).min(2),
+    published: fact(z.int().min(0).max(10000)),
+  }),
+});
+type Snapshot = z.output<typeof schema>;
+type Amount = { cents: bigint | null };
+function unique(ids: string[]) {
+  if (new Set(ids).size !== ids.length)
+    throw Error("Doppelte Kennung: " + ids.join(", "));
+}
+
+function validate(data: Snapshot) {
+  const { bank, holders, sources, group, asOf, updated } = data;
+  unique([bank.id, group.id, ...holders.map((h) => h.id)]);
+  unique(holders.map((h) => h.name));
+  unique(group.members);
+  unique(sources.map((s) => s.id));
+  if (
+    holders.some((h) => h.target !== bank.id) ||
+    group.members.some((id) => !holders.some((h) => h.id === id))
+  )
+    throw Error("Unbekannter Rechtsträger");
+  if (updated < asOf) throw Error("Stichtag nach Datenstand");
+  for (const s of sources) {
+    if (
+      (s.from && s.from > asOf) ||
+      (s.to && s.to < asOf) ||
+      (s.published && s.published > s.retrieved) ||
+      s.retrieved > updated
+    )
+      throw Error("Widersprüchliche Zeitangaben: " + s.id);
+  }
+  const references = [
+    bank.identity,
+    bank.form.evidence,
+    bank.seats.evidence,
+    bank.function.evidence,
+    bank.basis.evidence,
+    bank.capital.evidence,
+    group.published.evidence,
+    ...holders.flatMap((h) => [
+      h.role.evidence,
+      h.capital.evidence,
+      h.note.evidence,
+    ]),
+  ];
+  for (const ref of references.flat()) {
+    if (!sources.some((s) => s.id === ref.source))
+      throw Error("Unbekannte Quelle: " + ref.source);
+  }
+}
+
+function sum(rows: Amount[]) {
+  let total = 0n;
+  for (const { cents } of rows) {
+    if (cents === null) return null;
+    total += cents;
+  }
+  return total;
+}
+
+export function loadAtlas(input: unknown) {
+  const data = schema.parse(input);
+  validate(data);
+  const { bank: profile, group, holders } = data;
+  const base = profile.capital.value;
+  function row(
+    { id, short }: { id: string; short: string },
+    cents: bigint | null,
+  ) {
+    const bp =
+      cents === null || base === null
+        ? null
+        : Number((cents * 10000n + base / 2n) / base);
+    return { id, short, cents, bp };
+  }
+  const singles = holders.map((h) => row(h, h.capital.value));
+  const members = singles.filter((r) => group.members.includes(r.id));
+  const combined = row(group, sum(members));
+  const total = sum(singles);
+  if (base !== null && total !== null && total !== base)
+    throw Error("Abweichung vom Stammkapital");
+  if (
+    combined.bp !== null &&
+    group.published.value !== null &&
+    combined.bp !== group.published.value
+  )
+    throw Error("Abweichung vom veröffentlichten Gruppenwert");
+  function capital(grouped: boolean) {
+    const rows = grouped
+      ? [combined, ...singles.filter((r) => !members.includes(r))]
+      : singles;
+    return { rows, total: sum(rows) };
+  }
+  function search(term: string) {
+    const normalize = (s: string) =>
+      s.toLowerCase().replace(/[^a-zäöüß0-9]/g, "");
+    const query = normalize(term);
+    return [profile, ...holders].filter((h) =>
+      [h.short, h.name, ...("aliases" in h ? h.aliases : [])].some((label) =>
+        normalize(label).includes(query),
+      ),
+    );
+  }
+  return { ...data, capital, profile, combined, members, search };
+}

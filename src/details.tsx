@@ -1,0 +1,233 @@
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, ArrowRight, X } from "lucide-react";
+import type { Evidence } from "./atlas.ts";
+import { atlas, date, euro, percent, singles } from "./model.ts";
+
+const { profile, holders, group, combined, sources, asOf } = atlas;
+type Source = (typeof sources)[number];
+type Select = (id: string) => void;
+
+function Reference({
+  source,
+  referral,
+}: {
+  source: Source;
+  referral?: Evidence[number];
+}) {
+  const page = referral?.location.match(/S\. (\d+)/);
+  const href = page
+    ? source.url.split("#")[0] + "#page=" + page[1]
+    : source.url;
+  return (
+    <article>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {source.title} <ArrowUpRight size={16} />
+      </a>
+      {referral && (
+        <>
+          <strong>{referral.location}</strong>
+          <q>{referral.extract}</q>
+        </>
+      )}
+      <details>
+        <summary>
+          {source.publisher} · Dokumentstand {date(source.version)}
+        </summary>
+        <p>
+          Veröffentlichung {date(source.published)} · Abruf{" "}
+          {date(source.retrieved)}
+          <br />
+          Gültig ab {date(source.from)} · bis {date(source.to)}
+        </p>
+      </details>
+    </article>
+  );
+}
+
+function Proof({ items }: { items: Evidence }) {
+  if (!items.length) return <p>Offen · Nachweis fehlt</p>;
+  return items.map((item, i) => (
+    <Reference
+      key={i}
+      source={sources.find((s) => s.id === item.source)!}
+      referral={item}
+    />
+  ));
+}
+
+function Profile({ select }: { select: Select }) {
+  return (
+    <>
+      <h2>{profile.short}</h2>
+      <p>{profile.identity.length ? profile.name : "Name offen"}</p>
+      <dl>
+        {(
+          [
+            ["Rechtsform", profile.form],
+            ["Sitz", profile.seats],
+            ["Funktion", profile.function],
+            ["Rechtsgrundlagen", profile.basis],
+          ] as const
+        ).map(([label, f]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{f.value ?? "offen"}</dd>
+          </div>
+        ))}
+      </dl>
+      <h3>Unmittelbare Träger</h3>
+      <div className="chips">
+        {holders.map((h) => (
+          <button key={h.id} onClick={() => select(h.id)}>
+            {h.short}
+            {!h.role.value && " · offen"}
+          </button>
+        ))}
+      </div>
+      <h3>Nachweise</h3>
+      <Proof
+        items={[
+          ...profile.identity,
+          ...profile.form.evidence,
+          ...profile.seats.evidence,
+          ...profile.function.evidence,
+          ...profile.basis.evidence,
+        ]}
+      />
+    </>
+  );
+}
+
+function Calculation({ select }: { select: Select }) {
+  return (
+    <>
+      <h2>{group.short}</h2>
+      <p>Zusammengefasster Kapitalanteil am Stammkapital der {profile.short}</p>
+      <h3>Rechenweg</h3>
+      {atlas.members.map((r) => (
+        <button key={r.id} className="member" onClick={() => select(r.id)}>
+          {r.short}
+          <span>
+            {euro(r.cents)} · {percent(r.bp)}
+          </span>
+        </button>
+      ))}
+      <div className="equation">
+        {euro(combined.cents)} ÷ {euro(profile.capital.value)} × 100 ≈{" "}
+        <b>{percent(combined.bp)}</b>
+      </div>
+      <p>
+        Die Summe der Centbeträge ersetzt beide Einzelwerte. Erst die Anzeige
+        rundet auf zwei Nachkommastellen.
+      </p>
+      <h3>Veröffentlicht · {percent(group.published.value)}</h3>
+      <Proof items={group.published.evidence} />
+      <h3>Stammkapital</h3>
+      <Proof items={profile.capital.evidence} />
+    </>
+  );
+}
+
+function Relationship({ id, select }: { id: string; select: Select }) {
+  const h = holders.find((h) => h.id === id)!;
+  const row = singles.find((r) => r.id === id)!;
+  return (
+    <>
+      <h2>
+        {h.short} <ArrowRight size={24} /> {profile.short}
+      </h2>
+      <p>{h.name}</p>
+      <dl>
+        <div>
+          <dt>Beziehungsart</dt>
+          <dd>
+            {h.role.value ?? "Trägerschaft offen"} und Kapitalbeteiligung
+            {row.cents === null ? " offen" : ""}
+          </dd>
+        </div>
+        <div>
+          <dt>Kapitalbetrag</dt>
+          <dd>
+            {euro(row.cents)} · {percent(row.bp)}
+          </dd>
+        </div>
+        <div>
+          <dt>Bezugsgröße</dt>
+          <dd>Stammkapital · {euro(profile.capital.value)}</dd>
+        </div>
+      </dl>
+      <p>{h.note.value ?? "Einordnung offen"}</p>
+      {group.members.includes(id) && (
+        <button className="outline" onClick={() => select(group.id)}>
+          Rechenweg Niedersachsen <ArrowRight size={16} />
+        </button>
+      )}
+      <h3>Offene Punkte</h3>
+      <p>{h.open}</p>
+      <h3>Trägerschaft</h3>
+      <Proof items={h.role.evidence} />
+      <h3>Kapitalbeteiligung</h3>
+      <Proof items={h.capital.evidence} />
+      <h3>Einordnung</h3>
+      <Proof items={h.note.evidence} />
+      <h3>Stammkapital</h3>
+      <Proof items={profile.capital.evidence} />
+    </>
+  );
+}
+
+export function Panel({
+  id,
+  select,
+  close,
+}: {
+  id: string;
+  select: Select;
+  close: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current!.showModal();
+  }, []);
+  useEffect(() => {
+    ref.current!.scrollTop = 0;
+    ref.current!.querySelector("button")?.focus();
+  }, [id]);
+  return (
+    <dialog
+      ref={ref}
+      aria-label="Detailansicht"
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+    >
+      <div className="panel">
+        <div className="panelBar">
+          Stichtag {date(asOf)}
+          <button aria-label="Schließen" onClick={close}>
+            <X size={21} />
+          </button>
+        </div>
+        {id === "sources" ? (
+          <>
+            <h2>Quellen</h2>
+            <p>
+              Die Belegauszüge sind offline verfügbar. Die Originale öffnen sich
+              mit Internetzugang.
+            </p>
+            {sources.map((s) => (
+              <Reference key={s.id} source={s} />
+            ))}
+          </>
+        ) : id === profile.id ? (
+          <Profile select={select} />
+        ) : id === group.id ? (
+          <Calculation select={select} />
+        ) : (
+          <Relationship id={id} select={select} />
+        )}
+      </div>
+    </dialog>
+  );
+}
