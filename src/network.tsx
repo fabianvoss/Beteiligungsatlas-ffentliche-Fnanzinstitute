@@ -31,6 +31,7 @@ const filterKinds = [
   "Zentralbankfunktion",
   "Organisatorische Zuordnung",
   "Treuhand",
+  "Komplementärstellung",
 ] as const;
 
 function includesKind(edge: Relationship, kind: string) {
@@ -51,8 +52,12 @@ export function Network({
   select: (id: string) => void;
 }) {
   const [hiddenKinds, setHiddenKinds] = useState<string[]>([]);
-  const availableKinds = filterKinds.filter((kind) =>
-    fullGraph.relationships.some((edge) => includesKind(edge, kind)),
+  const availableKinds = useMemo(
+    () =>
+      filterKinds.filter((kind) =>
+        fullGraph.relationships.some((edge) => includesKind(edge, kind)),
+      ),
+    [fullGraph],
   );
   const graph = useMemo(
     () => ({
@@ -151,7 +156,7 @@ export function Network({
       });
   return (
     <>
-      {availableKinds.length > 0 && (
+      {availableKinds.length > 1 && (
         <details className="relationship-filters">
           <summary>
             <SlidersHorizontal size={16} /> Beziehungen filtern

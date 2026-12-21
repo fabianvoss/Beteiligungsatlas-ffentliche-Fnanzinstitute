@@ -12,7 +12,7 @@ import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import { atlas, date } from "./model.ts";
+import { atlas, date, historical } from "./model.ts";
 
 const { graph } = atlas;
 function Header({
@@ -109,7 +109,9 @@ function Header({
             title="Datenstand und Abdeckung"
             onClick={() => select({ kind: "coverage" })}
           >
-            <Database size={16} /> Datenstand <span>{date(atlas.updated)}</span>
+            <Database size={16} />{" "}
+            {historical ? "Historischer Datenstand" : "Datenstand"}{" "}
+            <span>{date(atlas.updated)}</span>
           </button>
           <button
             aria-label="Hilfe"

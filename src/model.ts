@@ -1,6 +1,16 @@
-import { loadAtlas } from "./atlas.ts";
+import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
-export const atlas = loadAtlas(snapshot);
+import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
+const versions = loadAtlasVersions([
+  { id: "nordlb-2025-12-31", snapshot },
+  { id: "aktuell", snapshot: composeSnapshot(snapshot, lbbw) },
+]);
+export const reference = versions.at("nordlb-2025-12-31");
+export const historical =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("datenstand") ===
+    "nordlb-2025-12-31";
+export const atlas = historical ? reference : versions.current;
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

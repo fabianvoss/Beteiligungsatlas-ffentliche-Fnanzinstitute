@@ -1024,6 +1024,28 @@ details {
   font-size: 14px;
   margin: 14px 0;
 }
+.coverageEntry {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.coverageEntry h3 {
+  margin: 0 0 6px;
+}
+.coverageEntry p {
+  margin: 5px 0;
+}
+.conflict {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.conflict strong {
+  color: #f7c37e;
+}
+.conflict dl {
+  margin: 8px 0;
+}
 .proof {
   margin: 7px 0 0;
 }

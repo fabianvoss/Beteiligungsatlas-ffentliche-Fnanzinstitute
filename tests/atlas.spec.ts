@@ -1,6 +1,11 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 
+const historicalUrl = new URL(
+  process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+);
+historicalUrl.searchParams.set("datenstand", "nordlb-2025-12-31");
+
 test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   page,
 }) => {
@@ -92,9 +97,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
 test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", async ({
   page,
 }) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const dialog = page.getByRole("dialog");
   await expect(graph).toBeVisible();
@@ -163,9 +166,7 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
 test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   page,
 }) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = (name: string) =>
     graph.getByRole("button", { name, exact: true });
@@ -225,9 +226,7 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
 test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht", async ({
   page,
 }, info) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = graph.getByRole("button", { name: "NORD/LB", exact: true });
   await expect(node).toBeVisible();
@@ -284,9 +283,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
   page,
 }) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
   await expect(institutions).toHaveCount(9);
@@ -337,9 +334,7 @@ test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
 test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
   page,
 }, info) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
   const panel = page.getByRole("dialog");
   const button = (name: string) =>
@@ -379,9 +374,7 @@ test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
 test("Zurück erhält den aufgeklappten Rechenweg und den gezoomten Kartenausschnitt", async ({
   page,
 }) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(historicalUrl.href);
   const search = page.getByRole("searchbox");
   await search.fill("NORD/LB");
   await search.press("Enter");

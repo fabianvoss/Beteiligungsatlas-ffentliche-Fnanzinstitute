@@ -23,6 +23,10 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
             contents: JSON.stringify(fixture),
             loader: "json",
           }));
+          builder.onLoad({ filter: /[\\/]data[\\/].*\.json$/ }, () => ({
+            contents: "{}",
+            loader: "json",
+          }));
         },
       },
     ],

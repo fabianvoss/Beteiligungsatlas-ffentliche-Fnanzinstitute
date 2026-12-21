@@ -41,7 +41,7 @@
       "title": "Beteiligungsbericht 2025 des Landes Baden-Württemberg (Berichtsjahr 2024)",
       "publisher": "Ministerium für Finanzen Baden-Württemberg",
       "url": "https://fm.baden-wuerttemberg.de/fileadmin/redaktion/m-fm/intern/Dateien_Downloads/Beteiligungen/260130_Beteiligungsbericht_2025.pdf",
-      "version": "2024-12-31",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-21",
       "from": null,
@@ -220,7 +220,7 @@
         {
           "source": "lbbw-bericht2025",
           "location": "S. 15 · Eigentümerstruktur",
-          "extract": "Stammkapitalquoten: SVBW 40,534118 %; Land 24,988379 %; Stadt 18,931764 %; Landesbeteiligungen BW 15,545739 %."
+          "extract": "der Sparkassenverband Baden-Württemberg (SVBW) mit einer Beteiligung am Stammkapital in Höhe von 40,534118 %; das Land Baden-Württemberg (Land) mit einer Beteiligung am Stammkapital in Höhe von 24,988379 %; die Landeshauptstadt Stuttgart (Stadt) mit einer Beteiligung am Stammkapital in Höhe von 18,931764 % und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW) mit einer Beteiligung am Stammkapital in Höhe von 15,545739 %."
         }
       ]
     },
@@ -465,7 +465,7 @@
         {
           "source": "lbbw-hgb2025",
           "location": "S. 12 · Nr. 2 Abspaltung zum 1. August 2025",
-          "extract": "Übertragung nahezu des gesamten Vermögens der bisherigen Berlin Hyp AG auf die LBBW zum 01.08.2025 mit Wirkung zum 01.04.2025."
+          "extract": "Am 1. August 2025 hat die LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank), im Rahmen einer Abspaltung zur Aufnahme nach dem Umwandlungsgesetz ihr Vermögen rückwirkend zum 1. April 2025 nahezu vollständig auf die LBBW (Bank) übertragen."
         }
       ]
     },
@@ -928,7 +928,7 @@
           {
             "source": "lbbw-hgb2025",
             "location": "S. 12 · Nr. 2",
-            "extract": "Abspaltung zur Aufnahme nach dem Umwandlungsgesetz am 1. August 2025"
+            "extract": "Am 1. August 2025 hat die LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank), im Rahmen einer Abspaltung zur Aufnahme nach dem Umwandlungsgesetz ihr Vermögen rückwirkend zum 1. April 2025 nahezu vollständig auf die LBBW (Bank) übertragen."
           }
         ]
       }
@@ -944,6 +944,11 @@
             "source": "lbbw-hgb2025",
             "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
             "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 44 · Anteilsbesitz, Nr. 26 (Fn. 18)",
+            "extract": "LBBW Berlin Beteiligungs-AG · Berlin · 100,00 [Kapitalanteil]"
           }
         ]
       },

@@ -122,6 +122,7 @@ function Summary({
       <Proof
         label="Nachweise zur Zusammenfassung"
         items={[...group.published.evidence, ...group.breakdown]}
+        conflict={group.published.conflict}
       />
     </details>
   );
@@ -156,6 +157,7 @@ export function Capital({
       {profile.capital && (
         <Proof
           items={profile.capital.evidence}
+          conflict={profile.capital.conflict}
           label="Nachweise zum Stammkapital"
         />
       )}

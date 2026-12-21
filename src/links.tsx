@@ -4,7 +4,8 @@ export type Selection =
   | { kind: "profile"; id: string }
   | { kind: "relationship"; id: string }
   | { kind: "help" }
-  | { kind: "coverage" };
+  | { kind: "coverage" }
+  | { kind: "historical" };
 export type Select = (next: Selection) => void;
 export function Name({ id, select }: { id: string; select: Select }) {
   const profile = atlas.profile(id);
