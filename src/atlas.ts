@@ -10,6 +10,7 @@ const source = z.strictObject({
   url: z.url({ protocol: /^https$/ }),
   version: date.nullable(),
   published: date.nullable(),
+  announcement: z.url({ protocol: /^https$/ }).optional(),
   retrieved: date,
   from: date.nullable(),
   to: date.nullable(),
@@ -40,6 +41,7 @@ const schema = z.strictObject({
     ...entity,
     name: text,
     identity: evidence,
+    context: evidence,
     form: fact(text),
     seats: fact(text),
     function: fact(text),
@@ -56,12 +58,15 @@ const schema = z.strictObject({
         role: fact(z.literal("Trägerschaft")),
         capital: money,
         note: fact(text),
+        context: evidence,
         open: text,
       }),
     )
     .min(1),
   group: z.strictObject({
     ...entity,
+    label: text,
+    breakdown: evidence,
     members: z.array(text).min(2),
     published: fact(z.int().min(0).max(10000)),
   }),
@@ -71,6 +76,15 @@ type Amount = { cents: bigint | null };
 function unique(ids: string[]) {
   if (new Set(ids).size !== ids.length)
     throw Error("Doppelte Kennung: " + ids.join(", "));
+}
+
+function profileFields(bank: Snapshot["bank"]) {
+  return [
+    ["Rechtsform", bank.form],
+    ["Sitz", bank.seats],
+    ["Funktion", bank.function],
+    ["Rechtsgrundlagen", bank.basis],
+  ] as const;
 }
 
 function validate(data: Snapshot) {
@@ -89,6 +103,7 @@ function validate(data: Snapshot) {
     if (
       (s.from && s.from > asOf) ||
       (s.to && s.to < asOf) ||
+      (s.version && s.version > s.retrieved) ||
       (s.published && s.published > s.retrieved) ||
       s.retrieved > updated
     )
@@ -96,16 +111,16 @@ function validate(data: Snapshot) {
   }
   const references = [
     bank.identity,
-    bank.form.evidence,
-    bank.seats.evidence,
-    bank.function.evidence,
-    bank.basis.evidence,
+    bank.context,
+    ...profileFields(bank).map(([, field]) => field.evidence),
     bank.capital.evidence,
     group.published.evidence,
+    group.breakdown,
     ...holders.flatMap((h) => [
       h.role.evidence,
       h.capital.evidence,
       h.note.evidence,
+      h.context,
     ]),
   ];
   for (const ref of references.flat()) {
@@ -126,7 +141,8 @@ function sum(rows: Amount[]) {
 export function loadAtlas(input: unknown) {
   const data = schema.parse(input);
   validate(data);
-  const { bank: profile, group, holders } = data;
+  const { bank, group, holders } = data;
+  const profile = { ...bank, name: bank.identity.length ? bank.name : null };
   const base = profile.capital.value;
   function row(
     { id, short }: { id: string; short: string },
@@ -142,6 +158,12 @@ export function loadAtlas(input: unknown) {
   const members = singles.filter((r) => group.members.includes(r.id));
   const combined = row(group, sum(members));
   const total = sum(singles);
+  const known = singles.reduce(
+    (subtotal, row) => subtotal + (row.cents ?? 0n),
+    0n,
+  );
+  if (base !== null && known > base)
+    throw Error("Belegte Beträge übersteigen das Stammkapital");
   if (base !== null && total !== null && total !== base)
     throw Error("Abweichung vom Stammkapital");
   if (
@@ -161,10 +183,20 @@ export function loadAtlas(input: unknown) {
       s.toLowerCase().replace(/[^a-zäöüß0-9]/g, "");
     const query = normalize(term);
     return [profile, ...holders].filter((h) =>
-      [h.short, h.name, ...("aliases" in h ? h.aliases : [])].some((label) =>
-        normalize(label).includes(query),
+      [h.short, h.name, ...("aliases" in h ? h.aliases : [])].some(
+        (label) => label !== null && normalize(label).includes(query),
       ),
     );
   }
-  return { ...data, capital, profile, combined, members, search };
+  const fields = profileFields(bank);
+  return {
+    ...data,
+    bank: profile,
+    capital,
+    profile,
+    fields,
+    combined,
+    members,
+    search,
+  };
 }

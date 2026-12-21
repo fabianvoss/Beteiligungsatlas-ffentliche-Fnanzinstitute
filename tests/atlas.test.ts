@@ -103,3 +103,43 @@ test("Suche trennt die FIDES-Gesellschaften und erkennt Langnamen und Kürzel", 
   );
   assert.deepEqual(search("Deka"), []);
 });
+
+test("Auch die belegte Teilsumme darf das Stammkapital nicht überschreiten", () => {
+  const data = structuredClone(snapshot);
+  data.holders[1].capital.evidence = [];
+  data.holders[2].capital.value = data.bank.capital.value;
+  assert.throws(() => loadAtlas(data), /Stammkapital/);
+});
+
+test("Ein Dokumentstand nach dem Abruf ist widersprüchlich", () => {
+  const data = structuredClone(snapshot);
+  data.sources[0].version = "2028-01-01";
+  assert.throws(() => loadAtlas(data), /Zeitangaben/);
+});
+
+test("Ohne Identitätsnachweis erscheint der Langname auch in der Suche nicht", () => {
+  const data = structuredClone(snapshot);
+  data.bank.identity = [];
+  const atlas = loadAtlas(data);
+  assert.equal(atlas.profile.name, null);
+  assert.deepEqual(atlas.search("Norddeutsche Landesbank"), []);
+  assert.equal(atlas.search("NORD/LB")[0].name, null);
+});
+
+test("Die Aufschlüsselung belegt für sich keine veröffentlichte Gruppenquote", () => {
+  const data = structuredClone(snapshot);
+  data.group.published.evidence = data.group.published.evidence.filter(
+    (e) => e.source !== "bericht",
+  );
+  const atlas = loadAtlas(data);
+  assert.equal(atlas.group.published.value, null);
+  assert.equal(atlas.combined.bp, 5811);
+});
+
+test("Der Staatsvertrag allein belegt nicht den Bereich der einzelnen FIDES-Gesellschaft", () => {
+  const data = structuredClone(snapshot);
+  data.holders[1].note.evidence = data.holders[1].note.evidence.filter(
+    (e) => e.source !== "bank",
+  );
+  assert.equal(loadAtlas(data).holders[1].note.value, null);
+});

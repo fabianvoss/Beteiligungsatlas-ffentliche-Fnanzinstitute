@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Database,
 } from "lucide-react";
-import { Panel } from "./details.tsx";
+import { Panel, sourcePanel, type Select, type Selection } from "./details.tsx";
 import { atlas, date, euro, percent, singles, type Row } from "./model.ts";
 
 const { profile, group, combined } = atlas;
@@ -31,7 +31,6 @@ const color = (id: string) =>
   colors[
     id === group.id ? 0 : singles.findIndex((r) => r.id === id) % colors.length
   ];
-type Select = (id: string) => void;
 
 function Header({ select }: { select: Select }) {
   const [query, setQuery] = useState("");
@@ -84,7 +83,7 @@ function Header({ select }: { select: Select }) {
             </div>
           )}
         </div>
-        <button className="sources" onClick={() => select("sources")}>
+        <button className="sources" onClick={() => select(sourcePanel)}>
           <BookOpen size={19} />
           Quellen
         </button>
@@ -235,7 +234,7 @@ function Structure({ select }: { select: Select }) {
       </div>
       <button className="calc" onClick={() => select(group.id)}>
         <Calculator size={19} />
-        <strong>Niedersachsen</strong>
+        <strong>{group.label}</strong>
         <span>
           {atlas.members
             .map((r) => r.short + " " + percent(r.bp))
@@ -251,7 +250,7 @@ function Structure({ select }: { select: Select }) {
 }
 
 function App() {
-  const [selected, select] = useState("");
+  const [selected, select] = useState<Selection>();
   return (
     <>
       <Header select={select} />
@@ -259,7 +258,7 @@ function App() {
         <div className="intro">
           <div>
             <h1>{profile.short}</h1>
-            <p>{profile.identity.length ? profile.name : "Name offen"}</p>
+            <p>{profile.name ?? "Name offen"}</p>
           </div>
           <div className="actions">
             <span>
@@ -282,7 +281,7 @@ function App() {
         </footer>
       </main>
       {selected && (
-        <Panel id={selected} select={select} close={() => select("")} />
+        <Panel id={selected} select={select} close={() => select(undefined)} />
       )}
     </>
   );

@@ -5,7 +5,9 @@ import { atlas, date, euro, percent, singles } from "./model.ts";
 
 const { profile, holders, group, combined, sources, asOf } = atlas;
 type Source = (typeof sources)[number];
-type Select = (id: string) => void;
+export const sourcePanel = Symbol("Quellen");
+export type Selection = string | typeof sourcePanel;
+export type Select = (id: Selection) => void;
 
 function Reference({
   source,
@@ -34,8 +36,18 @@ function Reference({
           {source.publisher} · Dokumentstand {date(source.version)}
         </summary>
         <p>
-          Veröffentlichung {date(source.published)} · Abruf{" "}
-          {date(source.retrieved)}
+          {source.announcement ? (
+            <a
+              href={source.announcement}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Angekündigte Veröffentlichung {date(source.published)}
+            </a>
+          ) : (
+            <>Veröffentlichung {date(source.published)}</>
+          )}{" "}
+          · Abruf {date(source.retrieved)}
           <br />
           Gültig ab {date(source.from)} · bis {date(source.to)}
         </p>
@@ -59,16 +71,9 @@ function Profile({ select }: { select: Select }) {
   return (
     <>
       <h2>{profile.short}</h2>
-      <p>{profile.identity.length ? profile.name : "Name offen"}</p>
+      <p>{profile.name ?? "Name offen"}</p>
       <dl>
-        {(
-          [
-            ["Rechtsform", profile.form],
-            ["Sitz", profile.seats],
-            ["Funktion", profile.function],
-            ["Rechtsgrundlagen", profile.basis],
-          ] as const
-        ).map(([label, f]) => (
+        {atlas.fields.map(([label, f]) => (
           <div key={label}>
             <dt>{label}</dt>
             <dd>{f.value ?? "offen"}</dd>
@@ -88,10 +93,8 @@ function Profile({ select }: { select: Select }) {
       <Proof
         items={[
           ...profile.identity,
-          ...profile.form.evidence,
-          ...profile.seats.evidence,
-          ...profile.function.evidence,
-          ...profile.basis.evidence,
+          ...atlas.fields.flatMap(([, field]) => field.evidence),
+          ...profile.context,
         ]}
       />
     </>
@@ -117,11 +120,21 @@ function Calculation({ select }: { select: Select }) {
         <b>{percent(combined.bp)}</b>
       </div>
       <p>
-        Die Summe der Centbeträge ersetzt beide Einzelwerte. Erst die Anzeige
+        Die Summe der Centbeträge ersetzt die Einzelwerte. Erst die Anzeige
         rundet auf zwei Nachkommastellen.
       </p>
       <h3>Veröffentlicht · {percent(group.published.value)}</h3>
       <Proof items={group.published.evidence} />
+      <h3>Aufschlüsselung der Bank · Anm. 1–9</h3>
+      <Proof items={group.breakdown} />
+      {holders
+        .filter((h) => !group.members.includes(h.id))
+        .map((h) => (
+          <div key={h.id}>
+            <strong>{h.short}</strong>
+            <Proof items={h.note.evidence} />
+          </div>
+        ))}
       <h3>Stammkapital</h3>
       <Proof items={profile.capital.evidence} />
     </>
@@ -159,7 +172,7 @@ function Relationship({ id, select }: { id: string; select: Select }) {
       <p>{h.note.value ?? "Einordnung offen"}</p>
       {group.members.includes(id) && (
         <button className="outline" onClick={() => select(group.id)}>
-          Rechenweg Niedersachsen <ArrowRight size={16} />
+          Rechenweg {group.label} <ArrowRight size={16} />
         </button>
       )}
       <h3>Offene Punkte</h3>
@@ -170,6 +183,7 @@ function Relationship({ id, select }: { id: string; select: Select }) {
       <Proof items={h.capital.evidence} />
       <h3>Einordnung</h3>
       <Proof items={h.note.evidence} />
+      {h.context.length > 0 && <Proof items={h.context} />}
       <h3>Stammkapital</h3>
       <Proof items={profile.capital.evidence} />
     </>
@@ -181,7 +195,7 @@ export function Panel({
   select,
   close,
 }: {
-  id: string;
+  id: Selection;
   select: Select;
   close: () => void;
 }) {
@@ -209,7 +223,7 @@ export function Panel({
             <X size={21} />
           </button>
         </div>
-        {id === "sources" ? (
+        {id === sourcePanel ? (
           <>
             <h2>Quellen</h2>
             <p>

@@ -60,6 +60,13 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     panel.getByRole("link", { name: /Geschäftsbericht/i }),
   ).toHaveAttribute("href", /#page=14/);
   await expect(panel).toContainText("Anm. 1–9");
+  for (let i = 1; i <= 9; i++)
+    await expect(
+      panel.getByText(new RegExp("^Anm\\. " + i + "(?:$| ·)")),
+    ).toBeVisible();
+  await expect(panel).toContainText("Sparkassenverband Niedersachsen");
+  await expect(panel).toContainText("Stand: 20. Juni 2025");
+  await expect(panel).toContainText("(HanBG): 48,99 Prozent");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Einzeln" }).click();
   await expect(table).toContainText("48,99 %");

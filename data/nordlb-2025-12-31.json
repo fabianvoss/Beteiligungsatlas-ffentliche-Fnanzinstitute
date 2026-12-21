@@ -44,10 +44,11 @@
       "publisher": "NORD/LB",
       "url": "https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf#page=14",
       "version": "2025-12-31",
-      "published": null,
+      "published": "2026-04-28",
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
-      "to": "2025-12-31"
+      "to": "2025-12-31",
+      "announcement": "https://www.eqs-news.com/de/news/vorabbekanntmachung-finanzberichte/norddeutsche-landesbank-girozentrale-vorabbekanntmachung-ueber-die-veroeffentlichung-von-finanzberichten-gemaess-c2a7c2a7-114-115-117-wphg/1396b088-e2b4-45f3-b7f5-71594026a756"
     },
     {
       "id": "recht",
@@ -106,14 +107,9 @@
       "value": "Staatsvertrag vom 06.12.2019 und Satzung vom 20.06.2025",
       "evidence": [
         {
-          "source": "vertrag",
-          "location": "§ 3 Abs. 9",
-          "extract": "Die jeweiligen Träger der Bank sind in der Satzung auszuweisen."
-        },
-        {
-          "source": "recht",
-          "location": "Downloads · Inkrafttreten",
-          "extract": "21. Dezember 2019 […] 20. Juni 2025"
+          "source": "satzung",
+          "location": "Präambel · S. 1",
+          "extract": "6. Dezember 2019 […] 20. Juni 2025"
         }
       ]
     },
@@ -126,7 +122,19 @@
           "extract": "EUR 3.182.164.975,31"
         }
       ]
-    }
+    },
+    "context": [
+      {
+        "source": "vertrag",
+        "location": "§ 3 Abs. 9",
+        "extract": "Die jeweiligen Träger der Bank sind in der Satzung auszuweisen."
+      },
+      {
+        "source": "recht",
+        "location": "Downloads · Inkrafttreten",
+        "extract": "21. Dezember 2019 […] 20. Juni 2025"
+      }
+    ]
   },
   "holders": [
     {
@@ -161,7 +169,7 @@
           {
             "source": "bank",
             "location": "Anm. 3",
-            "extract": "48,99 Prozent"
+            "extract": "Land Niedersachsen: 9,12 Prozent […] (HanBG): 48,99 Prozent"
           }
         ]
       },
@@ -199,16 +207,18 @@
           {
             "source": "bank",
             "location": "Anm. 4",
-            "extract": "DSGV/Sparkassen"
-          },
-          {
-            "source": "vertrag",
-            "location": "§ 3 Abs. 3",
-            "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+            "extract": "Fides Gamma: […] DSGV/Sparkassen"
           }
         ]
       },
-      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt."
+      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt.",
+      "context": [
+        {
+          "source": "vertrag",
+          "location": "§ 3 Abs. 3",
+          "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+        }
+      ]
     },
     {
       "id": "delta",
@@ -242,16 +252,18 @@
           {
             "source": "bank",
             "location": "Anm. 5",
-            "extract": "DSGV/Landesbanken"
-          },
-          {
-            "source": "vertrag",
-            "location": "§ 3 Abs. 3",
-            "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+            "extract": "Fides Delta: […] DSGV/Landesbanken"
           }
         ]
       },
-      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt."
+      "open": "Konkrete Weisungsrechte und weitere Vertragsinhalte sind nicht belegt.",
+      "context": [
+        {
+          "source": "vertrag",
+          "location": "§ 3 Abs. 3",
+          "extract": "FIDES Gamma GmbH und die FIDES Delta GmbH (die Treuhandgesellschaften)"
+        }
+      ]
     },
     {
       "id": "ni",
@@ -285,7 +297,7 @@
           {
             "source": "bank",
             "location": "Anm. 3",
-            "extract": "9,12 Prozent"
+            "extract": "Land Niedersachsen: 9,12 Prozent […] (HanBG): 48,99 Prozent"
           }
         ]
       },
@@ -326,7 +338,7 @@
           {
             "source": "bank",
             "location": "Anm. 6",
-            "extract": "8,88 Prozent"
+            "extract": "Sparkassenverband Niedersachsen (8,88 Prozent)"
           }
         ]
       },
@@ -461,13 +473,26 @@
           "source": "bericht",
           "location": "S. 14 · Stammkapital",
           "extract": "Land Niedersachsen mit 58,11 Prozent"
-        },
-        {
-          "source": "bank",
-          "location": "Anm. 1–9, insbesondere 3",
-          "extract": "Land Niedersachsen: 9,12 Prozent […] (HanBG): 48,99 Prozent"
         }
       ]
-    }
+    },
+    "label": "Niedersachsen",
+    "breakdown": [
+      {
+        "source": "bank",
+        "location": "Anm. 1 · Rundung",
+        "extract": "geringfügige Abweichungen"
+      },
+      {
+        "source": "bank",
+        "location": "Anm. 2",
+        "extract": "Stand: 20. Juni 2025"
+      },
+      {
+        "source": "bank",
+        "location": "Anm. 3",
+        "extract": "Land Niedersachsen: 9,12 Prozent […] (HanBG): 48,99 Prozent"
+      }
+    ]
   }
 }
