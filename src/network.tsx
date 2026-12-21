@@ -6,7 +6,7 @@ import {
   type CSSProperties,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { percent } from "./model.ts";
+import { connectionLabel } from "./model.ts";
 import type { Graph } from "./atlas.ts";
 import { Lights } from "./lights.tsx";
 import { categories } from "./symbols.ts";
@@ -206,10 +206,7 @@ export function Network({
               </svg>
               {links.map(({ edge, from, to, direct, label }) => {
                 if (!direct || !detailed) return null;
-                const caption =
-                  edge.kind === "Trägerschaft"
-                    ? "Trägerschaft"
-                    : percent(edge.bp);
+                const caption = connectionLabel(edge);
                 return (
                   <button
                     key={edge.id}
@@ -227,7 +224,7 @@ export function Network({
                       to.short +
                       " · " +
                       edge.kind +
-                      (edge.kind === "Trägerschaft" ? "" : " · " + caption)
+                      (edge.kind === caption ? "" : " · " + caption)
                     }
                     onClick={() => select(edge.id)}
                   >

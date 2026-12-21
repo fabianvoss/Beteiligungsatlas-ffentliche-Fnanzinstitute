@@ -12,3 +12,14 @@ export const euro = (cents: bigint | null) =>
       " €";
 export const percent = (bp: number | null) =>
   bp === null ? "offen" : (bp / 100).toFixed(2).replace(".", ",") + " %";
+
+export function connectionLabel({
+  kind,
+  bp,
+}: {
+  kind: string | null;
+  bp: number | null;
+}) {
+  if (!kind) return "Prüfung offen";
+  return kind === "Trägerschaft" ? kind : percent(bp);
+}

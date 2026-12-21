@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
-import { atlas, date, euro, percent } from "./model.ts";
+import { atlas, date, euro, percent, connectionLabel } from "./model.ts";
 import { Proof } from "./evidence.tsx";
 import { Capital } from "./capital.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
@@ -18,12 +18,12 @@ import { Name, type Select, type Selection } from "./links.tsx";
 function Connections({
   title,
   rows,
-  outgoing = false,
+  current,
   select,
 }: {
   title: string;
   rows: Connection[];
-  outgoing?: boolean;
+  current: string;
   select: Select;
 }) {
   if (!rows.length) return null;
@@ -31,7 +31,7 @@ function Connections({
     <section>
       <h3>{title}</h3>
       {rows.map((r) => {
-        const id = outgoing ? r.target : r.source;
+        const id = r.source === current ? r.target : r.source;
         return (
           <div key={r.id} className="connection">
             <Name id={id} select={select} />
@@ -39,7 +39,7 @@ function Connections({
               aria-label={"Beziehung zu " + atlas.profile(id).short}
               onClick={() => select({ kind: "relationship", id: r.id })}
             >
-              {r.capital ? percent(r.bp) : r.kind} <ChevronRight size={15} />
+              {connectionLabel(r)} <ChevronRight size={15} />
             </button>
           </div>
         );
@@ -102,23 +102,30 @@ function Profile({
       )}
       <Connections
         title="Unmittelbare Träger"
-        rows={p.incoming.filter((r) => r.role?.value)}
+        rows={p.holders}
+        current={p.id}
         select={select}
       />
       <Capital profile={p} select={select} />
       <Connections
         title="Eigene Beteiligungen"
-        rows={p.outgoing.filter((r) => r.cents !== null)}
-        outgoing
+        rows={p.investments}
+        current={p.id}
         select={select}
       />
       <Connections
         title="Weitere Trägerschaften"
-        rows={p.outgoing.filter((r) => r.cents === null)}
-        outgoing
+        rows={p.sponsorships}
+        current={p.id}
         select={select}
       />
-      {!p.outgoing.length && (
+      <Connections
+        title="Offene Fragen"
+        rows={p.pending}
+        current={p.id}
+        select={select}
+      />
+      {!p.investments.length && (
         <p>Eigene Beteiligungen sind in diesem Datenstand nicht erfasst.</p>
       )}
     </>
@@ -262,14 +269,22 @@ export function Panel({
   focus: (id: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [stack, setStack] = useState([{ selection: initial, scroll: 0 }]);
-  const { selection, scroll } = stack.at(-1)!;
+  const [stack, setStack] = useState<
+    { selection: Selection; scroll: number; expanded: boolean[] }[]
+  >([{ selection: initial, scroll: 0, expanded: [] }]);
+  const { selection, scroll, expanded } = stack.at(-1)!;
   const select: Select = (next) => {
     const previous = stack.slice(0, -1);
+    const dialog = ref.current!;
+    // Each entry renders the same ordered disclosures from the immutable snapshot.
+    const expanded = Array.from(
+      dialog.querySelectorAll("details"),
+      (item) => item.open,
+    );
     setStack([
       ...previous,
-      { selection, scroll: ref.current!.scrollTop },
-      { selection: next, scroll: 0 },
+      { selection, scroll: dialog.scrollTop, expanded },
+      { selection: next, scroll: 0, expanded: [] },
     ]);
   };
   useLayoutEffect(() => {
@@ -280,8 +295,11 @@ export function Panel({
   useLayoutEffect(() => {
     const el = ref.current!;
     el.querySelector("button")?.focus({ preventScroll: true });
+    el.querySelectorAll("details").forEach((item, index) => {
+      item.open = expanded[index] ?? false;
+    });
     el.scrollTop = scroll;
-  }, [stack, scroll]);
+  }, [stack, scroll, expanded]);
   return (
     <dialog
       ref={ref}

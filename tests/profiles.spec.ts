@@ -1,14 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { build } from "esbuild";
-import { example } from "./example.ts";
+import { partialExample } from "./example.ts";
 
 test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", async ({
   page,
 }) => {
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
-  const fixture = structuredClone(example);
-  fixture.institutions[2].structure = "teilweise";
-  fixture.relationships.splice(2, 1);
+  const fixture = partialExample();
   const { outputFiles } = await build({
     entryPoints: ["src/app.tsx", "src/style.css"],
     bundle: true,
@@ -47,6 +45,10 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
   await expect(table).toContainText("100,00 €");
   await panel.getByRole("button", { name: "Bank A", exact: true }).click();
   await expect(panel).toContainText("teilweise");
+  await expect(
+    panel.getByRole("button", { name: "Beziehung zu Land" }).first(),
+  ).toHaveText("Trägerschaft");
+  await expect(table).toContainText("offen");
   await expect(table).toContainText("75,00 %");
   await expect(table).not.toContainText("100,00 %");
   await expect(panel.getByRole("img")).toHaveCount(0);

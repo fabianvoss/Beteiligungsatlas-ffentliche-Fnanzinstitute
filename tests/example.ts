@@ -53,3 +53,12 @@ export const example = {
   ],
   groups: [],
 };
+
+export function partialExample() {
+  const data = structuredClone(example);
+  data.institutions.find((i) => i.id === "Bank A")!.structure = "teilweise";
+  const pending = data.relationships.find((r) => r.id === "Land-Bank A")!;
+  pending.capital = { ...pending.capital, evidence: [] };
+  Object.assign(pending, { role: { value: "Trägerschaft", evidence } });
+  return data;
+}

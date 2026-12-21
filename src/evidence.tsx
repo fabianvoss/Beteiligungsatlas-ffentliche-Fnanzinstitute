@@ -8,9 +8,9 @@ function Reference({
   referral,
 }: {
   source: Source;
-  referral?: Evidence[number];
+  referral: Evidence[number];
 }) {
-  const page = referral?.location.match(/S\. (\d+)/);
+  const page = referral.location.match(/S\. (\d+)/);
   const href = page
     ? source.url.split("#")[0] + "#page=" + page[1]
     : source.url;
@@ -19,12 +19,8 @@ function Reference({
       <a href={href} target="_blank" rel="noopener noreferrer">
         {source.title} <ArrowUpRight size={16} />
       </a>
-      {referral && (
-        <>
-          <strong>{referral.location}</strong>
-          <q>{referral.extract}</q>
-        </>
-      )}
+      <strong>{referral.location}</strong>
+      <q>{referral.extract}</q>
       <details>
         <summary>
           {source.publisher} · Dokumentstand {date(source.version)}

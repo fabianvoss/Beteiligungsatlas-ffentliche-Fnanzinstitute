@@ -24,7 +24,8 @@ export function useNavigation() {
   }
   const [history, setHistory] = useState<View[]>([]);
   function focus(id: string) {
-    if (view.focus !== id) setHistory([...history, view]);
+    if (view.focus !== id || view.zoom !== 1 || view.x !== 0 || view.y !== 0)
+      setHistory([...history, view]);
     visit({ ...overview, focus: id });
   }
   function back() {

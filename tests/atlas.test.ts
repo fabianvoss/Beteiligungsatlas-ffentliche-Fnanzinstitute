@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
-import { example } from "./example.ts";
+import { example, partialExample } from "./example.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
 test("Acht unmittelbare Träger gemäß Satzung vom 20.06.2025, §§ 2 und 3", () => {
@@ -170,10 +170,7 @@ test("Das Beziehungsnetz behält Institutionen ohne belegte Trägerschaft oder K
   onlyCapital.role.evidence = [];
   const atlas = loadAtlas(data);
   const { graph } = atlas;
-  assert.equal(
-    atlas.profile("nordlb").incoming.filter((r) => r.role?.value).length,
-    6,
-  );
+  assert.equal(atlas.profile("nordlb").holders.length, 6);
   assert.ok(graph.institutions.some((h) => h.id === unconnected.source));
   assert.ok(!graph.relationships.some((r) => r.source === unconnected.source));
   assert.equal(
@@ -198,7 +195,7 @@ test("Jedes Profil trennt seine Kapitalstruktur von den eigenen Beteiligungen au
     [["Land", 10000]],
   );
   assert.deepEqual(
-    holding.outgoing.map((r) => [r.target, r.bp]),
+    holding.investments.map((r) => [r.target, r.bp]),
     [
       ["Bank A", 7500],
       ["Bank B", 10000],
@@ -211,9 +208,7 @@ test("Jedes Profil trennt seine Kapitalstruktur von den eigenen Beteiligungen au
 });
 
 test("Eine Teilerhebung gibt belegte Beträge ohne fiktive Gesamtsumme aus", () => {
-  const data = structuredClone(example);
-  data.institutions[2].structure = "teilweise";
-  data.relationships.splice(2, 1);
+  const data = partialExample();
   const { structure } = loadAtlas(data).profile("Bank A");
   assert.equal(structure.known, 30000n);
   assert.equal(structure.total, null);
@@ -251,5 +246,23 @@ test("Eine reine Trägerschaft hat weder Kapitalquote noch Kapitalzeile", () => 
   });
   assert.equal(atlas.profile("Verband").structure.rows.length, 0);
   assert.equal(atlas.relationship("traeger").bp, null);
-  assert.equal(atlas.profile("Verband").incoming[0].kind, "Trägerschaft");
+  assert.equal(atlas.profile("Verband").holders[0].kind, "Trägerschaft");
+});
+
+test("Offene Prüfungen bleiben in beiden Profilen sichtbar, ohne eine Verbindung zu behaupten", () => {
+  const pending = {
+    id: "frage",
+    source: "Land",
+    target: "Verband",
+    role: { value: "Trägerschaft", evidence: [] },
+    open: "Wer ist der Träger?",
+  };
+  const atlas = loadAtlas({
+    ...example,
+    relationships: [...example.relationships, pending],
+  });
+  for (const id of ["Land", "Verband"])
+    assert.equal(atlas.profile(id).pending[0].open, pending.open);
+  assert.equal(atlas.profile("Verband").connections, 0);
+  assert.ok(!atlas.graph.relationships.some((r) => r.id === pending.id));
 });

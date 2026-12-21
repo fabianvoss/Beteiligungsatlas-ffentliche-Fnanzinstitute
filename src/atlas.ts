@@ -57,7 +57,6 @@ const relationship = z.strictObject({
 const group = z.strictObject({
   ...entity,
   target: text,
-  label: text,
   breakdown: evidence,
   members: z.array(text).min(2),
   published: fact(z.int().min(0).max(10000)),
@@ -246,9 +245,16 @@ export function loadAtlas(input: unknown) {
   const incoming = indexByTarget(connections);
   const groups = indexByTarget(data.groups);
   const outgoing = new Map<string, Connection[]>();
+  const pending = new Map<string, Connection[]>();
   const graph: Graph = { institutions, relationships: [] };
   for (const r of connections) {
-    if (!r.kind) continue;
+    if (!r.kind) {
+      for (const id of [r.source, r.target]) {
+        if (!pending.has(id)) pending.set(id, []);
+        pending.get(id)!.push(r);
+      }
+      continue;
+    }
     graph.relationships.push({ ...r, kind: r.kind });
     if (!outgoing.has(r.source)) outgoing.set(r.source, []);
     outgoing.get(r.source)!.push(r);
@@ -267,8 +273,10 @@ export function loadAtlas(input: unknown) {
         i.id,
         {
           ...i,
-          incoming: received,
-          outgoing: sent,
+          holders: received.filter((r) => r.role?.value),
+          investments: sent.filter((r) => r.kind !== "Trägerschaft"),
+          sponsorships: sent.filter((r) => r.kind === "Trägerschaft"),
+          pending: pending.get(i.id) ?? [],
           connections: neighbors.size,
           structure,
         },

@@ -136,14 +136,19 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
       page.getByRole("region", { name: "Kurzvorschau" }),
     ).toHaveCount(0);
     // Finish the return to the overview before clicking a moving target.
-    await graph.evaluate(async (el) => {
-      await Promise.all(
-        el
-          .getAnimations({ subtree: true })
-          .filter((a) => a instanceof CSSTransition)
-          .map((a) => a.finished),
-      );
-    });
+    await expect
+      .poll(() =>
+        node.evaluate((el) =>
+          el
+            .getAnimations()
+            .some(
+              (a) =>
+                a instanceof CSSTransition &&
+                ["left", "top"].includes(a.transitionProperty),
+            ),
+        ),
+      )
+      .toBe(false);
     await node.click();
     await expect(node).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText(/Niedersachsen gesamt/)).toHaveCount(0);
@@ -369,4 +374,39 @@ test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
   await expect(preview).toContainText("8 erfasste Verbindungen");
   await preview.getByRole("button", { name: "Zurück" }).click();
   await expect(preview).toContainText("HanBG");
+});
+
+test("Zurück erhält den aufgeklappten Rechenweg und den gezoomten Kartenausschnitt", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const search = page.getByRole("searchbox");
+  await search.fill("NORD/LB");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Vergrößern" }).click();
+  const panel = page.getByRole("dialog");
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const neighbor = graph.getByRole("button", { name: "HanBG", exact: true });
+  await neighbor.hover();
+  const position = async () => Math.round((await neighbor.boundingBox())!.y);
+  const before = await position();
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await panel.getByText("Rechenweg").click();
+  const proof = panel.getByText("Nachweise zur Zusammenfassung");
+  await proof.click();
+  await panel
+    .getByRole("button", { name: "HanBG", exact: true })
+    .last()
+    .click();
+  await panel.getByRole("button", { name: "Zurück" }).click();
+  await expect.soft(proof).toBeVisible();
+  await expect.soft(panel.getByText("Anm. 1 · Rundung")).toBeVisible();
+  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(
+    page.getByRole("region", { name: "Kurzvorschau" }),
+  ).toContainText("NORD/LB");
+  await expect.poll(position).toBe(before);
 });
