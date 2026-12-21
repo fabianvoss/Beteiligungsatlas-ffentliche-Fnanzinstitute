@@ -628,5 +628,87 @@
       ],
       "target": "nordlb"
     }
+  ],
+  "coverage": [
+    {
+      "region": "Niedersachsen, Sachsen-Anhalt",
+      "group": "Landesbanken · NORD/LB",
+      "relationship": "Trägerschaft",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "Acht unmittelbare Träger der NORD/LB gemäß § 2 Abs. 1 der Satzung vom 20.06.2025",
+      "reason": "Alle acht unmittelbaren Träger gegen Satzung und Staatsvertrag abgeglichen.",
+      "evidence": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "HanBG"
+        }
+      ]
+    },
+    {
+      "region": "Niedersachsen, Sachsen-Anhalt",
+      "group": "Landesbanken · NORD/LB",
+      "relationship": "Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "Acht Kapitalbeträge der NORD/LB nach § 3 Abs. 1 der Satzung vom 20.06.2025",
+      "reason": "Sämtliche Einzelbeträge und das Stammkapital sind erfasst und summengleich.",
+      "evidence": [
+        {
+          "source": "satzung",
+          "location": "§ 3 Abs. 1 · S. 3",
+          "extract": "EUR 3.182.164.975,31"
+        }
+      ]
+    },
+    {
+      "region": "Niedersachsen, Sachsen-Anhalt",
+      "group": "Landesbanken · NORD/LB",
+      "relationship": "Weitere Beteiligungsebenen",
+      "status": "offen",
+      "checked": "2026-12-21",
+      "reason": "Die Kapitalstrukturen der unmittelbaren Träger und weitere Beteiligungen sind noch nicht untersucht."
+    },
+    {
+      "region": "Niedersachsen, Sachsen-Anhalt",
+      "group": "Landesbanken · NORD/LB",
+      "relationship": "Stimmrechte und Organrechte",
+      "status": "offen",
+      "checked": "2026-12-21",
+      "reason": "Die einzelnen Zuordnungen und Beschlussregeln sind noch zu untersuchen."
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken",
+      "relationship": "Trägerschaft und Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "reason": "Der NORD/LB-Referenzfall ist geprüft; ein Abgleich der Grundgesamtheit aller Landesbanken ist noch erforderlich."
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Sparkassen, Verbundunternehmen und öffentliche Versicherer",
+      "relationship": "Trägerschaft, Kapitalbeteiligung und Mitgliedschaft",
+      "status": "offen",
+      "checked": "2026-12-21",
+      "reason": "Die jeweiligen Grundgesamtheiten und institutionellen Beziehungen sind noch abzugleichen."
+    },
+    {
+      "region": "Bund und Länder",
+      "group": "Öffentliche Förderinstitute",
+      "relationship": "Trägerschaft und organisatorische Zuordnung",
+      "status": "offen",
+      "checked": "2026-12-21",
+      "reason": "Die bundesweite Grundgesamtheit samt Rechtsformen und Trägern ist noch abzugleichen."
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Sparkassen-Finanzgruppe",
+      "relationship": "Institutssicherung",
+      "status": "offen",
+      "checked": "2026-12-21",
+      "reason": "Die Teilfonds und Sicherungsbeziehungen sind noch zu untersuchen."
+    }
   ]
 }

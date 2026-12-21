@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test:domain": "node --test tests/atlas.test.ts",
+    "test:domain": "node --test tests/*.test.ts",
     "build": "node build.ts",
     "test:browser": "playwright test",
     "test": "pnpm typecheck && pnpm test:domain && pnpm build && pnpm test:browser"
