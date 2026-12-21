@@ -22,6 +22,9 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     await expect(panel).toContainText("Staatsvertrag");
     await panel.getByRole("button", { name: "Schließen" }).click();
   }
+  await page
+    .getByRole("button", { name: "Kapitalstruktur", exact: true })
+    .click();
   const table = page.getByRole("table");
   await expect(table).toContainText("3.182.164.975,31");
   for (const name of [
@@ -79,4 +82,55 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     ),
   ).toBe(true);
   if (!process.env.ATLAS_URL) expect(requests).toEqual([]);
+});
+
+test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen und behält die Gruppierung beim Ansichtswechsel", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const dialog = page.getByRole("dialog");
+  await expect(graph).toBeVisible();
+  const links = graph.getByRole("button", { name: /→ NORD\/LB/ });
+  await expect(links).toHaveCount(8);
+  for (const name of [
+    "HanBG",
+    "Land Niedersachsen",
+    "Land Sachsen-Anhalt",
+    "SVN",
+    "SZV",
+    "SBV",
+    "FIDES Gamma",
+    "FIDES Delta",
+  ]) {
+    const node = graph.getByRole("button", {
+      name: new RegExp("^" + name + " →"),
+    });
+    await expect(node).toBeInViewport({ ratio: 0.99 });
+    await node.click({ timeout: 3000 });
+    await expect(dialog).toContainText(name);
+    await expect(dialog).toContainText("Stammkapital");
+    await dialog.getByRole("button", { name: "Schließen" }).click();
+  }
+  await graph.getByRole("button", { name: "Profil NORD/LB" }).click();
+  await expect(dialog).toContainText("Magdeburg");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Zusammengefasst" }).click();
+  await expect(links).toHaveCount(7);
+  await expect(graph).not.toContainText("HanBG");
+  await graph
+    .getByRole("button", { name: /Niedersachsen gesamt → NORD\/LB.*58,11/ })
+    .click();
+  await expect(dialog).toContainText("1.849.164.975,90");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Vergrößern" }).click();
+  await page.getByRole("button", { name: "Ansicht einpassen" }).click();
+  await page
+    .getByRole("button", { name: "Kapitalstruktur", exact: true })
+    .click();
+  await expect(page.getByRole("table")).toContainText("58,11 %");
+  await page.getByRole("button", { name: "Netzwerk", exact: true }).click();
+  await expect(links).toHaveCount(7);
 });

@@ -53,6 +53,7 @@ const schema = z.strictObject({
       z.strictObject({
         ...entity,
         name: text,
+        kind: z.enum(["Land", "Verband", "Gesellschaft"]),
         aliases: z.array(text),
         target: text,
         role: fact(z.literal("Trägerschaft")),

@@ -1,12 +1,22 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, ArrowRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  X,
+  Landmark,
+  BookOpen,
+  CircleHelp,
+  Layers,
+} from "lucide-react";
+import { category } from "./symbols.ts";
 import type { Evidence } from "./atlas.ts";
 import { atlas, date, euro, percent, singles } from "./model.ts";
 
 const { profile, holders, group, combined, sources, asOf } = atlas;
 type Source = (typeof sources)[number];
 export const sourcePanel = Symbol("Quellen");
-export type Selection = string | typeof sourcePanel;
+export const helpPanel = Symbol("Hilfe");
+export type Selection = string | typeof sourcePanel | typeof helpPanel;
 export type Select = (id: Selection) => void;
 
 function Reference({
@@ -70,6 +80,7 @@ function Proof({ items }: { items: Evidence }) {
 function Profile({ select }: { select: Select }) {
   return (
     <>
+      <Landmark className="badge" size={50} />
       <h2>{profile.short}</h2>
       <p>{profile.name ?? "Name offen"}</p>
       <dl>
@@ -104,6 +115,7 @@ function Profile({ select }: { select: Select }) {
 function Calculation({ select }: { select: Select }) {
   return (
     <>
+      <Layers className="badge" size={50} />
       <h2>{group.short}</h2>
       <p>Zusammengefasster Kapitalanteil am Stammkapital der {profile.short}</p>
       <h3>Rechenweg</h3>
@@ -144,31 +156,29 @@ function Calculation({ select }: { select: Select }) {
 function Relationship({ id, select }: { id: string; select: Select }) {
   const h = holders.find((h) => h.id === id)!;
   const row = singles.find((r) => r.id === id)!;
+  const { color, Icon } = category(id);
   return (
     <>
+      <Icon className="badge" size={52} style={{ color }} />
       <h2>
-        {h.short} <ArrowRight size={24} /> {profile.short}
+        {h.short} <ArrowRight size={22} /> {profile.short}
       </h2>
-      <p>{h.name}</p>
-      <dl>
-        <div>
-          <dt>Beziehungsart</dt>
-          <dd>
-            {h.role.value ?? "Trägerschaft offen"} und Kapitalbeteiligung
-            {row.cents === null ? " offen" : ""}
-          </dd>
+      {h.name !== h.short && <p>{h.name}</p>}
+      <div
+        className="balance"
+        style={{ "--tint": color } as React.CSSProperties}
+      >
+        <span>Kapitalquote</span>
+        <strong>{percent(row.bp)}</strong>
+        <div className="bar">
+          <div style={{ width: (row.bp ?? 0) / 100 + "%" }} />
         </div>
-        <div>
-          <dt>Kapitalbetrag</dt>
-          <dd>
-            {euro(row.cents)} · {percent(row.bp)}
-          </dd>
-        </div>
-        <div>
-          <dt>Bezugsgröße</dt>
-          <dd>Stammkapital · {euro(profile.capital.value)}</dd>
-        </div>
-      </dl>
+        <b>{euro(row.cents)}</b> von {euro(profile.capital.value)} Stammkapital
+      </div>
+      <h3>
+        {h.role.value ?? "Trägerschaft offen"} und Kapitalbeteiligung
+        {row.cents === null ? " offen" : ""}
+      </h3>
       <p>{h.note.value ?? "Einordnung offen"}</p>
       {group.members.includes(id) && (
         <button className="outline" onClick={() => select(group.id)}>
@@ -223,8 +233,38 @@ export function Panel({
             <X size={21} />
           </button>
         </div>
-        {id === sourcePanel ? (
+        {id === helpPanel ? (
           <>
+            <CircleHelp className="badge" size={50} />
+            <h2>Den Atlas erkunden</h2>
+            <h3>Verbindungen lesen</h3>
+            <p>
+              Die Pfeile zeigen vom jeweiligen Träger zur {profile.short}. Die
+              Prozentwerte geben den Anteil am Stammkapital an. Wähle eine
+              Gesellschaft, eine Linie oder eine Quote für die Einzelheiten und
+              Belege.
+            </p>
+            <h3>Ansicht wechseln</h3>
+            <p>
+              Mit „Zusammengefasst“ ersetzt du die Einzelwerte für{" "}
+              {atlas.members.map((r) => r.short).join(" und ")} durch den
+              gemeinsamen Kapitalanteil. „Kapitalstruktur“ zeigt die genauen
+              Beträge.
+            </p>
+            <h3>Navigieren</h3>
+            <p>
+              Ziehe den Hintergrund zum Verschieben. Mit Plus und Minus änderst
+              du die Größe, mit „Ansicht einpassen“ kehrst du zum Ausgangspunkt
+              zurück. Die Taste / öffnet die Suche. Escape schließt die
+              Detailansicht.
+            </p>
+            <h3>{atlas.scope}</h3>
+            <p>{atlas.gaps}</p>
+            <p>Datenstand {date(atlas.updated)}</p>
+          </>
+        ) : id === sourcePanel ? (
+          <>
+            <BookOpen className="badge" size={50} />
             <h2>Quellen</h2>
             <p>
               Die Belegauszüge sind offline verfügbar. Die Originale öffnen sich

@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BookOpen,
   CalendarDays,
   ChartPie,
   ChevronRight,
-  FileText,
+  Layers,
+  ArrowUpRight,
+  CircleHelp,
+  Share2,
   Landmark,
   Network,
   Search,
@@ -13,27 +16,39 @@ import {
   ArrowRight,
   Database,
 } from "lucide-react";
-import { Panel, sourcePanel, type Select, type Selection } from "./details.tsx";
-import { atlas, date, euro, percent, singles, type Row } from "./model.ts";
+import { Network as Galaxy } from "./network.tsx";
+import { category } from "./symbols.ts";
+import { Sky } from "./sky.tsx";
+import {
+  Panel,
+  sourcePanel,
+  helpPanel,
+  type Select,
+  type Selection,
+} from "./details.tsx";
+import { atlas, date, euro, percent, type Row } from "./model.ts";
 
 const { profile, group, combined } = atlas;
-const colors = [
-  "#2659b7",
-  "#15968f",
-  "#7356b4",
-  "#ea9142",
-  "#5399d9",
-  "#c75579",
-  "#8da749",
-  "#536079",
-];
-const color = (id: string) =>
-  colors[
-    id === group.id ? 0 : singles.findIndex((r) => r.id === id) % colors.length
-  ];
-
+const color = (id: string) => category(id).color;
 function Header({ select }: { select: Select }) {
   const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.key === "/" &&
+        !document.querySelector("dialog") &&
+        document.activeElement !== input.current &&
+        !e.metaKey &&
+        !e.ctrlKey
+      ) {
+        e.preventDefault();
+        input.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, []);
   const results = atlas.search(query);
   function open(id: string) {
     setQuery("");
@@ -43,10 +58,22 @@ function Header({ select }: { select: Select }) {
     <header>
       <div className="wrap">
         <div className="brand">
-          <Network size={29} />
-          <div>
-            Beteiligungsatlas<small>Öffentliche Finanzinstitute</small>
-          </div>
+          <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+            <g stroke="currentColor" fill="none" strokeWidth="1.5">
+              {[0, 60, 120].map((a) => (
+                <ellipse
+                  key={a}
+                  cx="18"
+                  cy="18"
+                  rx="8"
+                  ry="16"
+                  transform={"rotate(" + a + " 18 18)"}
+                />
+              ))}
+            </g>
+            <circle cx="18" cy="18" r="2.75" fill="currentColor" />
+          </svg>
+          Beteiligungsatlas
         </div>
         <div
           className="search"
@@ -57,7 +84,8 @@ function Header({ select }: { select: Select }) {
           <Search size={19} />
           <input
             type="search"
-            placeholder="Institution oder Kürzel suchen"
+            ref={input}
+            placeholder="Name oder Kürzel suchen"
             aria-label="Institution oder Kürzel suchen"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -69,6 +97,7 @@ function Header({ select }: { select: Select }) {
               if (e.key === "Escape") setQuery("");
             }}
           />
+          {!query && <kbd>/</kbd>}
           {query.trim() && (
             <div className="results">
               {results.length ? (
@@ -83,10 +112,19 @@ function Header({ select }: { select: Select }) {
             </div>
           )}
         </div>
-        <button className="sources" onClick={() => select(sourcePanel)}>
-          <BookOpen size={19} />
-          Quellen
-        </button>
+        <div className="resources">
+          <button className="sources" onClick={() => select(sourcePanel)}>
+            <BookOpen size={19} />
+            Quellen
+          </button>
+          <button
+            aria-label="Hilfe"
+            title="Hilfe"
+            onClick={() => select(helpPanel)}
+          >
+            <CircleHelp size={20} />
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -158,32 +196,11 @@ function Chart({
   );
 }
 
-function Structure({ select }: { select: Select }) {
-  const [grouped, setGrouped] = useState(false);
+function Structure({ select, grouped }: { select: Select; grouped: boolean }) {
   const [hovered, hover] = useState<Row>();
   const { rows, total } = atlas.capital(grouped);
   return (
     <section>
-      <div className="sectionHead">
-        <h2>
-          <ChartPie />
-          Trägerstruktur
-        </h2>
-        <div className="switch">
-          {["Einzeln", "Zusammengefasst"].map((label, i) => (
-            <button
-              key={label}
-              aria-pressed={grouped === !!i}
-              onClick={() => {
-                hover(undefined);
-                setGrouped(!!i);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
       <div className="content">
         <Chart rows={rows} active={hovered} hover={hover} select={select} />
         <table>
@@ -251,35 +268,75 @@ function Structure({ select }: { select: Select }) {
 
 function App() {
   const [selected, select] = useState<Selection>();
+  const [grouped, setGrouped] = useState(false);
+  const [network, setNetwork] = useState(true);
   return (
     <>
-      <Header select={select} />
-      <main className="wrap">
-        <div className="intro">
-          <div>
-            <h1>{profile.short}</h1>
-            <p>{profile.name ?? "Name offen"}</p>
+      <div className={"stage " + (network ? "map" : "data")}>
+        <Sky />
+        <Header select={select} />
+        <main>
+          <div className="heading">
+            <div>
+              <h1>
+                <button
+                  onClick={() => select(profile.id)}
+                  title="Institutsprofil"
+                >
+                  {profile.short}
+                  <ArrowUpRight size={22} />
+                </button>
+              </h1>
+              <p>{profile.name ?? "Name offen"}</p>
+              <div className="date">
+                <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
+                {atlas.holders.length} Träger
+              </div>
+            </div>
+            <div className="tabs glass">
+              <button aria-pressed={network} onClick={() => setNetwork(true)}>
+                <Share2 size={16} />
+                Netzwerk
+              </button>
+              <button aria-pressed={!network} onClick={() => setNetwork(false)}>
+                <ChartPie size={16} />
+                Kapitalstruktur
+              </button>
+            </div>
           </div>
-          <div className="actions">
-            <span>
-              <CalendarDays size={17} /> Stichtag {date(atlas.asOf)}
-            </span>
-            <button className="outline" onClick={() => select(profile.id)}>
-              <FileText size={17} />
-              Institutsprofil
+          {network ? (
+            <Galaxy
+              rows={atlas.capital(grouped).rows}
+              select={select}
+              selected={selected}
+            />
+          ) : (
+            <Structure
+              key={String(grouped)}
+              select={select}
+              grouped={grouped}
+            />
+          )}
+          <div className="grouping glass">
+            <button aria-pressed={!grouped} onClick={() => setGrouped(false)}>
+              <Network size={16} />
+              Einzeln
+            </button>
+            <button aria-pressed={grouped} onClick={() => setGrouped(true)}>
+              <Layers size={16} />
+              Zusammengefasst
             </button>
           </div>
+        </main>
+      </div>
+      <footer>
+        <Database size={16} />
+        <div>
+          <strong>{atlas.scope}</strong>
+          <p>{atlas.gaps}</p>
         </div>
-        <Structure select={select} />
-        <footer>
-          <Database size={17} />
-          <div>
-            <strong>{atlas.scope}</strong>
-            <p>{atlas.gaps}</p>
-          </div>
-          <span>Datenstand {date(atlas.updated)}</span>
-        </footer>
-      </main>
+        <span>Datenstand {date(atlas.updated)}</span>
+      </footer>
       {selected && (
         <Panel id={selected} select={select} close={() => select(undefined)} />
       )}

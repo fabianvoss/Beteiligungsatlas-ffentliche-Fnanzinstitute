@@ -139,6 +139,7 @@
   "holders": [
     {
       "id": "hanbg",
+      "kind": "Gesellschaft",
       "short": "HanBG",
       "name": "Hannoversche Beteiligungsgesellschaft Niedersachsen mbH",
       "aliases": [],
@@ -177,6 +178,7 @@
     },
     {
       "id": "gamma",
+      "kind": "Gesellschaft",
       "short": "FIDES Gamma",
       "name": "FIDES Gamma GmbH",
       "aliases": [],
@@ -222,6 +224,7 @@
     },
     {
       "id": "delta",
+      "kind": "Gesellschaft",
       "short": "FIDES Delta",
       "name": "FIDES Delta GmbH",
       "aliases": [],
@@ -267,6 +270,7 @@
     },
     {
       "id": "ni",
+      "kind": "Land",
       "short": "Land Niedersachsen",
       "name": "Land Niedersachsen",
       "aliases": [],
@@ -305,6 +309,7 @@
     },
     {
       "id": "svn",
+      "kind": "Verband",
       "short": "SVN",
       "name": "Niedersächsischer Sparkassen- und Giroverband",
       "aliases": [
@@ -346,6 +351,7 @@
     },
     {
       "id": "st",
+      "kind": "Land",
       "short": "Land Sachsen-Anhalt",
       "name": "Land Sachsen-Anhalt",
       "aliases": [],
@@ -384,6 +390,7 @@
     },
     {
       "id": "sbv",
+      "kind": "Verband",
       "short": "SBV",
       "name": "Sparkassenbeteiligungsverband Sachsen-Anhalt",
       "aliases": [],
@@ -422,6 +429,7 @@
     },
     {
       "id": "szv",
+      "kind": "Verband",
       "short": "SZV",
       "name": "Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern",
       "aliases": [],
