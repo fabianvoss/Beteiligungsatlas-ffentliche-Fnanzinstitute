@@ -1,0 +1,960 @@
+{
+  "scope": "Helaba und ihre sieben unmittelbaren Träger",
+  "gaps": "Geprüft sind die sieben unmittelbaren Trägerschaften und Stammkapitalbeteiligungen der Helaba zum 31.12.2025. Treuhandverhältnisse sind grundsätzlich belegt; Gesellschafterketten, Weisungsrechte und einzelne wirtschaftliche Zuordnungen sowie weitere Beteiligungen und Organe sind noch zu erschließen.",
+  "updated": "2026-12-21",
+  "sources": [
+    {
+      "id": "helaba-satzung-2024-en",
+      "title": "Satzung der Helaba – englische konsolidierte Fassung nach der Änderung vom 12.07.2024",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/media/docs/int/about-us/profil/charter-english.pdf",
+      "version": "2024-07-12",
+      "published": "2024-08-05",
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null,
+      "announcement": "https://www.staatsanzeiger-hessen.de/browse/document/1f912444-dc04-358f-9b24-89d8c7e43f34"
+    },
+    {
+      "id": "helaba-satzung-2026",
+      "title": "Satzung der Helaba – konsolidierte Fassung 2026",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/media/docs/de/ueber-uns/profil/helaba-satzung_de_2026-06-24.pdf",
+      "version": "2026-03-30",
+      "published": "2026-05-25",
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-satzung-aenderung-2026",
+      "title": "Bekanntmachung der Änderung der Helaba-Satzung",
+      "publisher": "Thüringer Staatsanzeiger Nr. 20/2026, 18.05.2026",
+      "url": "https://regionalplanung.thueringen.de/fileadmin/user_upload/Suedwestthueringen/Dokumente/RPSW-Aend25/RPSW26-OffzDok/RPSW26-02-BekM2Bet-Korr.pdf#page=1",
+      "version": "2026-03-30",
+      "published": "2026-05-18",
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-staatsvertrag",
+      "title": "Staatsvertrag über die Bildung einer gemeinsamen Sparkassenorganisation Hessen-Thüringen",
+      "publisher": "Land Hessen und Freistaat Thüringen · konsolidierte Fassung der Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/staatsvertrag-deutsch.pdf",
+      "version": "2008-06-20",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-bericht-2025",
+      "title": "Jahresfinanzbericht 2025 der Helaba",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/jahresfinanzbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-03-31",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "helaba-he-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Landes Hessen 2025",
+      "publisher": "Hessisches Ministerium der Finanzen",
+      "url": "https://finanzen.hessen.de/sites/finanzen.hessen.de/files/2026-12/beteiligungsbericht_des_landes_hessen_2025.pdf#page=129",
+      "version": "2025-12-31",
+      "published": "2026-12-18",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31",
+      "announcement": "https://finanzen.hessen.de/presse/hessens-beteiligungen-erwirtschaften-2025-rund-zwei-milliarden-euro"
+    },
+    {
+      "id": "helaba-rsgv-satzung",
+      "title": "Satzung des Rheinischen Sparkassen- und Giroverbandes vom 12.05.2020",
+      "publisher": "Rheinischer Sparkassen- und Giroverband",
+      "url": "https://www.rsgv.de/fileadmin/rsgv/dateien/ueber_uns/geschaeftsstelle/Verbandssatzung-2020-Broschuere.pdf#page=5",
+      "version": "2020-05-12",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2020-05-12",
+      "to": null
+    },
+    {
+      "id": "helaba-svwl-satzung",
+      "title": "Satzung des Westfälisch-Lippischen Sparkassen- und Giroverbandes",
+      "publisher": "Sparkassenverband Westfalen-Lippe",
+      "url": "https://www.svwl.eu/fileadmin/content/mediathek/rechtsgrundlagen/Satzung_2022_finale_Fassung.pdf#page=5",
+      "version": "2021-06-16",
+      "published": "2021-07-16",
+      "retrieved": "2026-12-21",
+      "from": "2022-01-01",
+      "to": null
+    },
+    {
+      "id": "helaba-dsgv-ev-satzung",
+      "title": "Satzung des Deutschen Sparkassen- und Giroverbandes e. V.",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/uploads/Satzung_DSGV_e_V_1_1419250d4c.pdf",
+      "version": "2022-12-07",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "helaba",
+      "short": "Helaba",
+      "name": "Landesbank Hessen-Thüringen Girozentrale",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "helaba-staatsvertrag",
+          "location": "Art. 4, S. 12",
+          "extract": "Landesbank Hessen-Thüringen – Girozentrale –"
+        },
+        {
+          "source": "helaba-bericht-2025",
+          "location": "S. 4, Geschäftsmodell der Helaba",
+          "extract": "Landesbank Hessen-Thüringen Girozentrale (Helaba)"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["Hessische Landesbank", "Landesbank Hessen Thüringen"],
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "Art. 4, S. 12",
+            "extract": "Sie ist eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main und Erfurt",
+        "evidence": [
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "Art. 4, S. 12",
+            "extract": "Ihr Sitz ist in Frankfurt am Main und in Erfurt."
+          }
+        ]
+      },
+      "function": {
+        "value": "Geschäftsbank, Sparkassenzentralbank und Förderbank; Zentralbankfunktion in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 4, Geschäftsmodell der Helaba",
+            "extract": "Geschäftsbank, als Sparkassenzentralbank und als Förderbank"
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 4, Geschäftsmodell der Helaba",
+            "extract": "Sparkassenzentralbank und Verbundbank für die Sparkassen in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Staatsvertrag vom 10.03.1992 (Änderungsstand 20.06.2008) und Satzung vom 14.11.1990 (Rechtsstand 2024; Änderung 12.07.2024, bekannt gemacht am 05.08.2024). Die Änderung 2026 betrifft § 12 Abs. 2.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "S. 2, Änderungsstand 2024",
+            "extract": "Official Gazette for the Federal State of Hesse dated 5 August 2024, p. 713"
+          },
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "S. 2, Änderungsstand",
+            "extract": "zuletzt geändert durch den Staatsvertrag vom 20. Juni 2008"
+          },
+          {
+            "source": "helaba-satzung-aenderung-2026",
+            "location": "S. 627 (PDF-S. 1), Bekanntmachung 1112",
+            "extract": "§ 12 (2) Ziffern 3 bis 5 der Satzung werden aufgehoben und wie folgt neu gefasst"
+          }
+        ]
+      },
+      "capital": {
+        "value": "77395763968",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt",
+            "extract": "773.957.639,68 EUR"
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Eigene Mittel (in Mio. €)",
+            "extract": "Stammkapital 774; Einlagen stiller Gesellschafter 18; Gezeichnetes Kapital 792"
+          }
+        ]
+      }
+    },
+    {
+      "id": "he",
+      "short": "Land Hessen",
+      "name": "Land Hessen",
+      "kind": "Land",
+      "identity": [
+        {
+          "source": "helaba-staatsvertrag",
+          "location": "S. 2, Vertragsparteien",
+          "extract": "dem Land Hessen"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "aliases": ["Hessen"]
+    },
+    {
+      "id": "th",
+      "short": "Freistaat Thüringen",
+      "name": "Freistaat Thüringen",
+      "kind": "Land",
+      "identity": [
+        {
+          "source": "helaba-staatsvertrag",
+          "location": "S. 2, Vertragsparteien",
+          "extract": "dem Freistaat Thüringen"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "aliases": ["Thüringen", "Land Thüringen"]
+    },
+    {
+      "id": "sgvht",
+      "short": "SGVHT",
+      "name": "Sparkassen- und Giroverband Hessen-Thüringen",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "helaba-staatsvertrag",
+          "location": "Art. 1 Abs. 2, S. 6",
+          "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "Art. 1 Abs. 1, S. 6",
+            "extract": "Körperschaft des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main und Erfurt",
+        "evidence": [
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "Art. 1 Abs. 2, S. 6",
+            "extract": "Der Verband hat seinen Sitz in Frankfurt am Main und Erfurt."
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Sparkassen- und Giroverband für Hessen und Thüringen",
+        "evidence": [
+          {
+            "source": "helaba-staatsvertrag",
+            "location": "Art. 1 Abs. 2, S. 6",
+            "extract": "Sein Verbandsgebiet umfasst die Länder Hessen und Thüringen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsgv",
+      "short": "RSGV",
+      "name": "Rheinischer Sparkassen- und Giroverband",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "helaba-rsgv-satzung",
+          "location": "§ 1 Abs. 1, S. 5",
+          "extract": "Rheinische Sparkassen- und Giroverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "helaba-rsgv-satzung",
+            "location": "§ 1 Abs. 1, S. 5",
+            "extract": "Körperschaft des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "helaba-rsgv-satzung",
+            "location": "§ 1 Abs. 1, S. 5",
+            "extract": "mit dem Sitz in Düsseldorf"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Sparkassen- und Giroverband für den Landesteil Nordrhein",
+        "evidence": [
+          {
+            "source": "helaba-rsgv-satzung",
+            "location": "§ 1 Abs. 1, S. 5",
+            "extract": "Sparkassen und ihren kommunalen Trägern im Landesteil Nordrhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svwl",
+      "short": "SVWL",
+      "name": "Westfälisch-Lippischer Sparkassen- und Giroverband",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "helaba-svwl-satzung",
+          "location": "§ 1 Abs. 1, S. 5",
+          "extract": "Westfälisch-Lippischen Sparkassen- und Giroverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["Sparkassenverband Westfalen-Lippe"],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "helaba-svwl-satzung",
+            "location": "§ 1 Abs. 2, S. 5",
+            "extract": "Körperschaft des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "helaba-svwl-satzung",
+            "location": "§ 1 Abs. 1, S. 5",
+            "extract": "mit dem Sitz in Münster"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Sparkassenverband für den Landesteil Westfalen-Lippe",
+        "evidence": [
+          {
+            "source": "helaba-svwl-satzung",
+            "location": "§ 1 Abs. 1, S. 5",
+            "extract": "Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alpha",
+      "short": "FIDES Alpha",
+      "name": "FIDES Alpha GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "helaba-satzung-2024-en",
+          "location": "§ 3 Abs. 1, S. 6",
+          "extract": "FIDES Alpha GmbH"
+        },
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 3 Abs. 1, S. 6",
+          "extract": "FIDES Alpha GmbH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Alpha GmbH"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Alpha GmbH"
+          }
+        ]
+      },
+      "function": {
+        "value": "Treuhänderin der Sparkassen-Regionalverbände in Bezug auf die Trägerschaft an der Helaba",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH as trustee of the regional Sparkasse associations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beta",
+      "short": "FIDES Beta",
+      "name": "FIDES Beta GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "helaba-satzung-2024-en",
+          "location": "§ 3 Abs. 1, S. 6",
+          "extract": "FIDES Beta GmbH"
+        },
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 3 Abs. 1, S. 6",
+          "extract": "FIDES Beta GmbH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Beta GmbH"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Beta GmbH"
+          }
+        ]
+      },
+      "function": {
+        "value": "Treuhänderin des DSGV e.V. in Bezug auf die Trägerschaft an der Helaba",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dsgv-ev",
+      "short": "DSGV e.V.",
+      "name": "Deutscher Sparkassen- und Giroverband e.V.",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "helaba-dsgv-ev-satzung",
+          "location": "S. 1, Titel",
+          "extract": "Deutscher Sparkassen- und Giroverband e. V."
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "form": {
+        "value": "Rechtsfähiger Verein",
+        "evidence": [
+          {
+            "source": "helaba-dsgv-ev-satzung",
+            "location": "§ 1 Abs. 1, S. 3",
+            "extract": "rechtsfähiger Verein im Sinne des § 21 BGB"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "helaba-dsgv-ev-satzung",
+            "location": "§ 1 Abs. 2, S. 3",
+            "extract": "Der Verband hat seinen Sitz in Berlin."
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sgvht-helaba",
+      "source": "sgvht",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "the Association"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "der Verband"
+          }
+        ]
+      },
+      "capital": {
+        "value": "38697881984",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassen- und Giroverband Hessen-Thüringen",
+            "extract": "386.978.819,84 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen: 50.000 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen 50,000 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "50,000 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
+    },
+    {
+      "id": "he-helaba",
+      "source": "he",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "the State of Hesse"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "das Land Hessen"
+          }
+        ]
+      },
+      "capital": {
+        "value": "23276776011",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen",
+            "extract": "232.767.760,11 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "State of Hesse: 30.075 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Land Hessen 30,075 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "30,075 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst.",
+      "note": {
+        "value": "Satzungsmäßige Quote 30,075 %. Der Beteiligungsbericht rundet auf 30,08 %. Aus den Cent-Beträgen folgen rechnerisch 30,074999997 % (Anzeige mit zwei Dezimalstellen: 30,07 %). Die Differenz ist rundungsbedingt.",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen",
+            "extract": "232.767.760,11 EUR"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Land Hessen 30,075 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "30,075 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsgv-helaba",
+      "source": "rsgv",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "RSGV"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "der RSGV"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3177870069",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Rheinischer Sparkassen- und Giroverband (RSGV)",
+            "extract": "31.778.700,69 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Rheinischer Sparkassen- und Giroverband (RSGV): 4.106 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Rheinischer Sparkassen- und Giroverband (RSGV) 4,106 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "4,106 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
+    },
+    {
+      "id": "svwl-helaba",
+      "source": "svwl",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "SVWL"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "der SVWL"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3177870069",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassenverband Westfalen-Lippe (SVWL)",
+            "extract": "31.778.700,69 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Sparkassenverband Westfalen-Lippe (SVWL): 4.106 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Sparkassenverband Westfalen-Lippe (SVWL) 4,106 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "4,106 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
+    },
+    {
+      "id": "alpha-helaba",
+      "source": "alpha",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3177870069",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Alpha GmbH",
+            "extract": "31.778.700,69 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Alpha GmbH: 4.106 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Alpha GmbH 4,106 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "4,106 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Gesellschafterkette der FIDES Alpha GmbH, einzelne wirtschaftliche Zuordnungen, konkrete Weisungsbefugnisse und Organrechte sind noch offen.",
+      "note": {
+        "value": "Treuhandschaft für die Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beta-helaba",
+      "source": "beta",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          }
+        ]
+      },
+      "capital": {
+        "value": "3177870069",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Beta GmbH",
+            "extract": "31.778.700,69 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Beta GmbH: 4.106 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "FIDES Beta GmbH 4,106 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "4,106 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Gesellschafterkette der FIDES Beta GmbH, konkrete Weisungsbefugnisse, wirtschaftliche Einzelzuordnungen und Organrechte sind noch offen.",
+      "note": {
+        "value": "Treuhandschaft für den DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          }
+        ]
+      }
+    },
+    {
+      "id": "th-helaba",
+      "source": "th",
+      "target": "helaba",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "the Free State of Thuringia"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "der Freistaat Thüringen"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2709625697",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Freistaat Thüringen",
+            "extract": "27.096.256,97 EUR"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Free State of Thuringia: 3.501 per cent"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 3 Abs. 1, S. 6",
+            "extract": "Freistaat Thüringen 3,501 v.H."
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
+            "extract": "3,501 %"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
+    },
+    {
+      "id": "beta-dsgv-ev-treuhand",
+      "source": "beta",
+      "target": "dsgv-ev",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhand bezogen auf die Trägerstellung der FIDES Beta GmbH an der Helaba für den DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          },
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Treuhandvertrag, Weisungsrechte und Gesellschafterverhältnisse bleiben offen."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Hessen, Thüringen, Nordrhein-Westfalen",
+      "group": "Helaba",
+      "relationship": "Unmittelbare Trägerschaft und Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "Sieben Träger nach §§ 3 und 4 der Satzung; Anteilseigner am 31.12.2025 gemäß Jahresfinanzbericht und Beteiligungsbericht Hessen 2025",
+      "reason": "Die sieben Cent-Beträge ergeben die vollständige Summe von 773.957.639,68 Euro Stammkapital. Der Beteiligungsbericht des Landes bezeichnet die Summe als gezeichnetes Kapital. Der Jahresfinanzbericht der Helaba weist unter (29) das Stammkapital mit gerundet 774 Mio. Euro gesondert von 18 Mio. Euro Einlagen stiller Gesellschafter aus. Die Bezugsgröße der Trägeranteile ist das Stammkapital.",
+      "evidence": [
+        {
+          "source": "helaba-he-beteiligungsbericht-2025",
+          "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt",
+          "extract": "773.957.639,68 EUR"
+        },
+        {
+          "source": "helaba-bericht-2025",
+          "location": "S. 80, Anhang (29) Eigene Mittel (in Mio. €)",
+          "extract": "Stammkapital 774; Einlagen stiller Gesellschafter 18; Gezeichnetes Kapital 792"
+        },
+        {
+          "source": "helaba-satzung-2024-en",
+          "location": "§ 4 Abs. 1, S. 7",
+          "extract": "The Owners of the Bank are the Association, the State of Hesse, the Free State of Thuringia, RSGV, SVWL, FIDES Beta GmbH ... and FIDES Alpha GmbH"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Helaba",
+      "relationship": "Treuhand",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "reason": "Die FIDES Alpha GmbH und FIDES Beta GmbH sind als unmittelbare Träger und Treuhänderinnen belegt. Einzelzuordnungen und Weisungsrechte stehen noch aus.",
+      "evidence": [
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 4 Abs. 1, S. 7",
+          "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+        },
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 4 Abs. 1, S. 7",
+          "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände"
+        }
+      ]
+    }
+  ]
+}
