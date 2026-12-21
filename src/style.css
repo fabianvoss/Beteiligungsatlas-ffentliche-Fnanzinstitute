@@ -1118,3 +1118,46 @@ h2 .name {
     font-size: 11px;
   }
 }
+
+.relationship-filters {
+  position: relative;
+  align-self: flex-start;
+  margin: 0 var(--pad) 4px;
+  font-size: 13px;
+  z-index: 3;
+  color: #c5c6d3;
+}
+.relationship-filters summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+}
+.relationship-filters > div {
+  position: absolute;
+  min-width: max-content;
+  display: grid;
+  gap: 8px;
+  padding: 13px;
+  background: #232638;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.relationship-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.legend {
+  flex-wrap: wrap;
+  max-width: calc(100% - var(--pad) - 155px);
+  gap: 5px 16px;
+}
+@media (max-width: 760px) {
+  .map .legend {
+    max-width: calc(100% - 24px);
+    gap: 3px 10px;
+  }
+}

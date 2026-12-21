@@ -266,3 +266,76 @@ test("Offene Prüfungen bleiben in beiden Profilen sichtbar, ohne eine Verbindun
   assert.equal(atlas.profile("Verband").connections, 0);
   assert.ok(!atlas.graph.relationships.some((r) => r.id === pending.id));
 });
+
+test("Verband und Zentralbank führen unabhängig zur selben Sparkasse ohne Kapitalquote", () => {
+  const evidence = example.institutions[0].identity;
+  const atlas = loadAtlas({
+    ...example,
+    relationships: [
+      ...example.relationships,
+      {
+        id: "mitglied",
+        source: "Bank A",
+        target: "Verband",
+        role: { value: "Mitgliedschaft", evidence },
+      },
+      {
+        id: "zentralbank",
+        source: "Bank B",
+        target: "Bank A",
+        role: { value: "Zentralbankfunktion", evidence },
+      },
+    ],
+  });
+  assert.deepEqual(
+    atlas
+      .profile("Bank A")
+      .institutionalConnections.map((r) => r.kind)
+      .sort(),
+    ["Mitgliedschaft", "Zentralbankfunktion"],
+  );
+  assert.equal(atlas.profile("Bank A").structure.rows.length, 2);
+  assert.equal(atlas.profile("Bank A").investments.length, 0);
+  for (const id of ["mitglied", "zentralbank"]) {
+    assert.equal(atlas.relationship(id).bp, null);
+    assert.equal(atlas.relationship(id).cents, null);
+    assert.ok(atlas.graph.relationships.some((r) => r.id === id));
+  }
+});
+
+test("Veröffentlichte Kapitalquoten bleiben bei fehlenden Centbeträgen nutzbar", () => {
+  const evidence = example.institutions[0].identity;
+  const atlas = loadAtlas({
+    ...example,
+    relationships: [
+      ...example.relationships.filter((r) => r.target !== "Bank A"),
+      {
+        id: "holding-quote",
+        source: "Holding",
+        target: "Bank A",
+        quote: { value: 7500, evidence },
+      },
+      {
+        id: "land-quote",
+        source: "Land",
+        target: "Bank A",
+        quote: { value: 2500, evidence },
+      },
+    ],
+  });
+  const structure = atlas.profile("Bank A").structure;
+  assert.deepEqual(
+    structure.rows.map((r) => [r.cents, r.bp]),
+    [
+      [null, 7500],
+      [null, 2500],
+    ],
+  );
+  assert.equal(structure.total, null);
+  assert.equal(structure.complete, false);
+  assert.equal(
+    atlas.profile("Holding").investments.find((r) => r.target === "Bank A")?.bp,
+    7500,
+  );
+  assert.equal(atlas.relationship("holding-quote").kind, "Kapitalbeteiligung");
+});

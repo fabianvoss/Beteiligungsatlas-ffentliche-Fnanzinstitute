@@ -120,6 +120,12 @@ function Profile({
         select={select}
       />
       <Connections
+        title="Weitere institutionelle Beziehungen"
+        rows={p.institutionalConnections}
+        current={p.id}
+        select={select}
+      />
+      <Connections
         title="Offene Fragen"
         rows={p.pending}
         current={p.id}
@@ -142,7 +148,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
         <Name id={r.target} select={select} />
       </h2>
       <p>{r.kind ?? "Beziehung noch offen"}</p>
-      {r.capital && (
+      {(r.capital || r.quote) && (
         <div
           className="balance"
           style={{ "--tint": category(r.source).color } as React.CSSProperties}
@@ -154,19 +160,35 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
             </div>
           )}
           <b>{euro(r.cents)}</b> von {euro(target.structure.base)} Stammkapital
+          {r.quote?.value != null && r.cents === null && (
+            <p>Veröffentlichte Kapitalquote · Betrag offen</p>
+          )}
         </div>
       )}
       {r.role && (
         <>
-          <h3>Trägerschaft{!r.role.value && " offen"}</h3>
-          <Proof items={r.role.evidence} label="Nachweise zur Trägerschaft" />
+          <h3>{r.role.value ?? "Institutionelle Beziehung offen"}</h3>
+          <Proof
+            items={r.role.evidence}
+            label={
+              "Nachweise zur " +
+              (r.role.value === "Organisatorische Zuordnung"
+                ? "organisatorischen Zuordnung"
+                : (r.role.value ?? "Beziehungsart"))
+            }
+          />
         </>
       )}
-      {r.capital && (
+      {(r.capital || r.quote) && (
         <>
-          <h3>Kapitalbeteiligung{r.cents === null && " offen"}</h3>
+          <h3>
+            Kapitalbeteiligung{r.cents === null && r.bp === null && " offen"}
+          </h3>
           <Proof
-            items={r.capital.evidence}
+            items={[
+              ...(r.capital?.evidence ?? []),
+              ...(r.quote?.evidence ?? []),
+            ]}
             label="Nachweise zur Kapitalbeteiligung"
           />
           {target.capital && (
@@ -216,10 +238,11 @@ function Help() {
       </p>
       <h3>Verbindungen lesen</h3>
       <p>
-        Die Pfeile zeigen vom Träger oder Kapitalgeber zur betreffenden
-        Institution. Eine Prozentzahl gibt den Anteil am Stammkapital des Ziels
-        an. Wähle eine Linie oder eine Quote für die einzelnen Rollen und
-        Nachweise.
+        Pfeile führen vom Träger bzw. Kapitalgeber zur betreffenden Institution,
+        vom Mitglied zum Verband, von der Zentralbank zur Sparkasse und vom
+        Rechtsträger zu seinen unselbstständigen Einheiten. Eine Prozentzahl
+        bezeichnet einen Kapitalanteil. Wähle eine Linie oder eine Quote für die
+        einzelnen Rollen und Nachweise.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>

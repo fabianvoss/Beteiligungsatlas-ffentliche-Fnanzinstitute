@@ -21,5 +21,5 @@ export function connectionLabel({
   bp: number | null;
 }) {
   if (!kind) return "Prüfung offen";
-  return kind === "Trägerschaft" ? kind : percent(bp);
+  return kind.includes("Kapitalbeteiligung") ? percent(bp) : kind;
 }

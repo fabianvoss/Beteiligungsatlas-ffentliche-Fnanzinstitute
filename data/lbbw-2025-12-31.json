@@ -1,0 +1,1169 @@
+{
+  "updated": "2026-12-21",
+  "scope": "LBBW und ihre satzungsmäßigen Träger, Landesbeteiligungen BW, BW-Bank, Berlin Hyp und Sparkasse Leipzig; gemeinsame Beteiligungen von LBBW und L-Bank an Austria Beteiligungsgesellschaft und BWK",
+  "gaps": "Einzelne Beiträge der SVBW-Mitgliedssparkassen zum LBBW-Stammkapital, die exakten Beteiligungsbeträge bei der Landesbeteiligungen BW GmbH und die Vollerhebung der Sparkassen- und Beteiligungsbeziehungen bleiben offen.",
+  "sources": [
+    {
+      "id": "lbbw-satzung",
+      "title": "Satzung der Landesbank Baden-Württemberg",
+      "publisher": "LBBW",
+      "url": "https://www.lbbw.de/rechts-und-kundeninformationen/satzung-der-landesbank-baden-wuerttemberg_7xuk17wej_md.pdf",
+      "version": "2025-07-26",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-07-26",
+      "to": null
+    },
+    {
+      "id": "lbbw-bericht2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "LBBW",
+      "url": "https://www.lbbw.de/konzern/investor-relations/finanzberichte/geschaeftsberichte/2025/lbbw-geschaeftsbericht-2025_ampzkh6sv2_m.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lbbw-hgb2025",
+      "title": "Jahresabschluss 2025 (HGB)",
+      "publisher": "LBBW",
+      "url": "https://www.lbbw.de/konzern/investor-relations/finanzberichte/einzelabschluesse/2025/lbbw-jahresabschluss-hgb-2025_ampzkhfjhr_m.pdf",
+      "version": "2026-03-10",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lbbw-landesbericht2025",
+      "title": "Beteiligungsbericht 2025 des Landes Baden-Württemberg (Berichtsjahr 2024)",
+      "publisher": "Ministerium für Finanzen Baden-Württemberg",
+      "url": "https://fm.baden-wuerttemberg.de/fileadmin/redaktion/m-fm/intern/Dateien_Downloads/Beteiligungen/260130_Beteiligungsbericht_2025.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-lbank-gesetz",
+      "title": "Gesetz über die L-Bank, zuletzt geändert am 07.02.2023",
+      "publisher": "Land Baden-Württemberg / L-Bank",
+      "url": "https://www.l-bank.info/download/version/f52b2022-a70d-4c87-94dd-3b262acd5c34/br_076-03_148x210_gesetz_2023_02-08-2023.pdf",
+      "version": "2023-02-07",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-lbank-bericht2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "L-Bank",
+      "url": "https://www.l-bank.info/download/version/5cb44fdd-545b-44ed-b07a-f15c6212e58f/l-bank_gb2025_08_gesamt_24-04-2026.pdf",
+      "version": "2025-12-31",
+      "published": "2026-04-24",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lbbw-osv-mitglieder",
+      "title": "Die Mitgliedssparkassen des OSV",
+      "publisher": "OSV",
+      "url": "https://osv-online.de/ueber-uns/unsere-sparkassen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-osv-jahresbericht2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "OSV",
+      "url": "https://osv-online.de/wp-content/uploads/OSV-Jahresbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lbbw-osv-rechtsgrundlagen",
+      "title": "Rechtliche Grundlagen",
+      "publisher": "OSV",
+      "url": "https://osv-online.de/ueber-uns/ostdeutscher-sparkassenverband/rechtliche-grundlagen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-svbw-satzung",
+      "title": "Satzung des Sparkassenverbandes Baden-Württemberg",
+      "publisher": "SVBW",
+      "url": "https://www.sv-bw.de/fileadmin/verband/dateien/publikationen/rechtliche-grundlagen/SVBW_Satzung_21-07-2020-22.07.2020-SEBINGER.PDF",
+      "version": "2020-07-21",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-svbw-transparenz2025",
+      "title": "Transparenzbericht 2025 gemäß Art. 13 VO (EU) Nr. 537/2014",
+      "publisher": "SVBW, Prüfungsstelle",
+      "url": "https://www.sv-bw.de/fileadmin/verband/dateien/pruefungsstelle/SVBW_Transparenzbericht_2025_nach_Art_13_VO__EU__Nr_537_2014.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lbbw-sparkasse-leipzig-2025",
+      "title": "Jahresbilanz 2025",
+      "publisher": "Stadt- und Kreissparkasse Leipzig",
+      "url": "https://www.sparkasse-leipzig.de/content/dam/myif/sksk-leipzig/work/dokumente/content/ihre-sparkasse/kurzbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lbbw-ergebnis2025",
+      "title": "LBBW-Konzern: Ergebnis zum 31. Dezember 2025",
+      "publisher": "LBBW",
+      "url": "https://www.lbbw.de/konzern/investor-relations/finanzberichte/praesentationen/2025/praesentation-ergebnis-zum-31-dezember-2025-lbbw-konzern_amk7246ck6_m.pdf",
+      "version": "2026-03-25",
+      "published": "2026-03-25",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "lbbw",
+      "short": "LBBW",
+      "name": "Landesbank Baden-Württemberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 1 · Seite 1",
+          "extract": "Die Landesbank Baden-Württemberg ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitzen in Stuttgart, Karlsruhe, Mannheim und Mainz."
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 1 · Seite 1",
+            "extract": "Die Landesbank Baden-Württemberg ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitzen in Stuttgart, Karlsruhe, Mannheim und Mainz."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart, Karlsruhe, Mannheim und Mainz",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 1 · Seite 1",
+            "extract": "Die Landesbank Baden-Württemberg ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitzen in Stuttgart, Karlsruhe, Mannheim und Mainz."
+          }
+        ]
+      },
+      "function": {
+        "value": "Universalbank und internationale Geschäftsbank; Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und Sachsen",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 3–4 · Seite 2",
+            "extract": "Die Landesbank ist Universalbank und internationale Geschäftsbank."
+          },
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 4 · Seite 2",
+            "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Gesetz über die Landesbank Baden-Württemberg und Satzung der LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "Präambel · Seite 1",
+            "extract": "Gesetzliche Grundlage der Landesbank ist das Gesetz über die Landesbank Baden-Württemberg vom 11. November 1998"
+          }
+        ]
+      },
+      "capital": {
+        "value": "348391286765",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 1 · Seite 2",
+            "extract": "Die Landesbank ist mit einem Stammkapital von 3.483.912.867,65 EUR ausgestattet."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "lbbw-bericht2025",
+          "location": "S. 15 · Eigentümerstruktur",
+          "extract": "Stammkapitalquoten: SVBW 40,534118 %; Land 24,988379 %; Stadt 18,931764 %; Landesbeteiligungen BW 15,545739 %."
+        }
+      ]
+    },
+    {
+      "id": "bw",
+      "short": "Land Baden-Württemberg",
+      "name": "Land Baden-Württemberg",
+      "kind": "Land",
+      "identity": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 2 Abs. 1 · Seite 1",
+          "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "svbw",
+      "short": "SVBW",
+      "name": "Sparkassenverband Baden-Württemberg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "lbbw-svbw-transparenz2025",
+          "location": "S. 1 · Nr. 2 Rechts- und Trägerstruktur",
+          "extract": "Der SVBW ist eine Körperschaft des öffentlichen Rechts (§ 35 SpG) mit Sitz in Stuttgart."
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "lbbw-svbw-transparenz2025",
+            "location": "S. 1 · Nr. 2 Rechts- und Trägerstruktur",
+            "extract": "Der SVBW ist eine Körperschaft des öffentlichen Rechts (§ 35 SpG) mit Sitz in Stuttgart."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-svbw-transparenz2025",
+            "location": "S. 1 · Nr. 2 Rechts- und Trägerstruktur",
+            "extract": "Der SVBW ist eine Körperschaft des öffentlichen Rechts (§ 35 SpG) mit Sitz in Stuttgart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stuttgart",
+      "short": "Stadt Stuttgart",
+      "name": "Landeshauptstadt Stuttgart",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 2 Abs. 1 · Seite 1",
+          "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "landesbeteiligungen-bw",
+      "short": "Landesbeteiligungen BW",
+      "name": "Landesbeteiligungen Baden-Württemberg GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbbw-landesbericht2025",
+          "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+        },
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 · Anteilsbesitz nach HGB Nr. 11",
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Stuttgart · 12,14 [Anteile in %]"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "lbbw-landesbericht2025",
+            "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
+            "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Anteilsbesitz nach HGB Nr. 11",
+            "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Stuttgart · 12,14 [Anteile in %]"
+          }
+        ]
+      },
+      "function": {
+        "value": "Halten und Verwalten der Beteiligung an der LBBW für eigene Rechnung",
+        "evidence": [
+          {
+            "source": "lbbw-landesbericht2025",
+            "location": "S. 347 · Gegenstand des Unternehmens",
+            "extract": "Finanzierung, das Halten sowie das Verwalten einer Kapitalbeteiligung an der Landesbank Baden-Württemberg im eigenen Namen und für eigene Rechnung."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbank",
+      "short": "L-Bank",
+      "name": "Landeskreditbank Baden-Württemberg – Förderbank –",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "lbbw-lbank-gesetz",
+          "location": "§ 1 Abs. 2–3 · Seite 2",
+          "extract": "Die Bank ist eine rechtsfähige Anstalt des öffentlichen Rechts. Sie führt den Namen „Landeskreditbank Baden-Württemberg – Förderbank –“."
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 1 Abs. 2–3 · Seite 2",
+            "extract": "Die Bank ist eine rechtsfähige Anstalt des öffentlichen Rechts. Sie führt den Namen „Landeskreditbank Baden-Württemberg – Förderbank –“."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 1 Abs. 3 · Seite 2",
+            "extract": "Sitz der Bank ist Karlsruhe. Sie hat eine Niederlassung in Stuttgart."
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentliches Förderinstitut des Landes Baden-Württemberg",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 208 · Allgemeine Grundsätze",
+            "extract": "Sie ist das Förderinstitut des Landes Baden-Württemberg."
+          }
+        ]
+      },
+      "capital": {
+        "value": "25000000000",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 203 · Passivseite zum 31.12.2025, Nr. 10 a",
+            "extract": "gezeichnetes Kapital 250.000.000,00"
+          },
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 2 Abs. 1 · Seite 2",
+            "extract": "Das Grundkapital der Bank beträgt 450 Millionen Deutsche Mark, ab dem 1. Januar 1999 250 Millionen Euro. Es gehört dem Land."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bw-bank",
+      "short": "BW-Bank",
+      "name": "Baden-Württembergische Bank",
+      "kind": "Unselbstständige Einheit",
+      "identity": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 4 Abs. 8 · Seite 3",
+          "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 8 · Seite 3",
+            "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
+          }
+        ]
+      },
+      "function": {
+        "value": "Kundenbank in Baden-Württemberg und Ausübung der Sparkassenfunktion in Stuttgart für die LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 8 · Seite 3",
+            "extract": "Sie erfüllt dabei auf dem Gebiet der Landeshauptstadt Stuttgart für die Landesbank auch die der Landesbank nach Absatz 5 zugewiesenen Aufgaben einer Sparkasse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "berlin-hyp",
+      "short": "Berlin Hyp",
+      "name": "Berlin Hyp",
+      "kind": "Unselbstständige Einheit",
+      "identity": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 4 Abs. 9 · Seite 3",
+          "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 9 · Seite 3",
+            "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gewerbliche Immobilienfinanzierung der LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 9 · Seite 3",
+            "extract": "Die Berlin Hyp übernimmt das Geschäftsfeld der gewerblichen Immobilienfinanzierung der Landesbank und der bisherigen Berlin Hyp AG"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 12 · Nr. 2 Abspaltung zum 1. August 2025",
+          "extract": "Übertragung nahezu des gesamten Vermögens der bisherigen Berlin Hyp AG auf die LBBW zum 01.08.2025 mit Wirkung zum 01.04.2025."
+        }
+      ]
+    },
+    {
+      "id": "lbbw-berlin-beteiligungs-ag",
+      "short": "LBBW Berlin Beteiligungs-AG",
+      "name": "LBBW Berlin Beteiligungs-AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+          "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+        }
+      ],
+      "structure": "vollständig",
+      "aliases": ["Berlin Hyp AG"],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+            "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 44 · Anteilsbesitz, Nr. 26",
+            "extract": "LBBW Berlin Beteiligungs-AG · Berlin · 100,00 [Kapitalanteil]"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 12 · Nr. 2 Abspaltung zum 1. August 2025",
+          "extract": "ehemals firmierend als Berlin Hyp AG"
+        }
+      ]
+    },
+    {
+      "id": "osv",
+      "short": "OSV",
+      "name": "Ostdeutscher Sparkassenverband",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "lbbw-osv-rechtsgrundlagen",
+          "location": "Rechtliche Grundlagen",
+          "extract": "Der OSV ist eine Körperschaft öffentlichen Rechts."
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "lbbw-osv-rechtsgrundlagen",
+            "location": "Rechtliche Grundlagen",
+            "extract": "Der OSV ist eine Körperschaft öffentlichen Rechts."
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderung und Beratung der Mitgliedssparkassen",
+        "evidence": [
+          {
+            "source": "lbbw-osv-rechtsgrundlagen",
+            "location": "Rechtliche Grundlagen",
+            "extract": "Er hat den Auftrag, das Sparkassenwesen zu fördern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-leipzig",
+      "short": "Sparkasse Leipzig",
+      "name": "Stadt- und Kreissparkasse Leipzig",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "lbbw-osv-mitglieder",
+          "location": "Sachsen · Mitgliedssparkassen",
+          "extract": "Stadt- und Kreissparkasse Leipzig"
+        },
+        {
+          "source": "lbbw-osv-jahresbericht2025",
+          "location": "PDF-Seite 49 · Sparkassen im Freistaat Sachsen",
+          "extract": "Stadt- und Kreissparkasse Leipzig · Humboldtstraße 25 · 04105 Leipzig"
+        },
+        {
+          "source": "lbbw-sparkasse-leipzig-2025",
+          "location": "S. 4 · Impressum",
+          "extract": "Herausgeber: Stadt- und Kreissparkasse Leipzig, Anstalt des öffentlichen Rechts"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "lbbw-sparkasse-leipzig-2025",
+            "location": "S. 4 · Impressum",
+            "extract": "Herausgeber: Stadt- und Kreissparkasse Leipzig, Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Leipzig",
+        "evidence": [
+          {
+            "source": "lbbw-osv-jahresbericht2025",
+            "location": "PDF-Seite 49 · Sparkassen im Freistaat Sachsen",
+            "extract": "Stadt- und Kreissparkasse Leipzig · Humboldtstraße 25 · 04105 Leipzig"
+          }
+        ]
+      }
+    },
+    {
+      "id": "austria-beteiligung",
+      "short": "Austria Beteiligung",
+      "name": "Austria Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 44 · Nr. 3",
+          "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 66,67 [Kapitalanteil]"
+        },
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 · Nr. 1",
+          "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 33,33 [Anteile in %]"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 44 · Nr. 3",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 66,67 [Kapitalanteil]"
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 1",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 33,33 [Anteile in %]"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 44 · Nr. 3",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 66,67 [Kapitalanteil]"
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 1",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 33,33 [Anteile in %]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bwk",
+      "short": "BWK",
+      "name": "BWK GmbH Unternehmensbeteiligungsgesellschaft",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 46 · Nr. 90",
+          "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 40,00 [Kapitalanteil]"
+        },
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 · Nr. 4",
+          "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 46 · Nr. 90",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 40,00 [Kapitalanteil]"
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 4",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 46 · Nr. 90",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 40,00 [Kapitalanteil]"
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 4",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "svbw-lbbw",
+      "source": "svbw",
+      "target": "lbbw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 2 Abs. 1 · Seite 1",
+            "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+          }
+        ]
+      },
+      "capital": {
+        "value": "141217335177",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. a · Seite 2",
+            "extract": "der SVBW mit 1.412.173.351,77 EUR (40,534118 vom Hundert)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Satzung rechnet gegebenenfalls direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu.",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 3 · Seite 2",
+            "extract": "Wenn und soweit die Satzung des SVBW bestimmt, dass seine Mitgliedssparkassen Anteile am Stammkapital unmittelbar aufbringen, werden diese Anteile ihm zugerechnet."
+          },
+          {
+            "source": "lbbw-svbw-satzung",
+            "location": "§ 23 Abs. 8 · Seite 17",
+            "extract": "Stammkapital wird in dem von der Verbandsversammlung bestimmten Umfang von den Mitgliedssparkassen unmittelbar aufgebracht"
+          }
+        ]
+      },
+      "open": "Aufteilung tatsächlich unmittelbar von einzelnen Sparkassen aufgebrachter Beträge am Stichtag nicht überprüft; keine Doppelzählung der zugerechneten Anteile."
+    },
+    {
+      "id": "bw-lbbw",
+      "source": "bw",
+      "target": "lbbw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 2 Abs. 1 · Seite 1",
+            "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+          }
+        ]
+      },
+      "capital": {
+        "value": "87057335177",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. b · Seite 2",
+            "extract": "das Land mit 870.573.351,77 EUR (24,988379 vom Hundert)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stuttgart-lbbw",
+      "source": "stuttgart",
+      "target": "lbbw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 2 Abs. 1 · Seite 1",
+            "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+          }
+        ]
+      },
+      "capital": {
+        "value": "65956616411",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. c · Seite 2",
+            "extract": "die Stadt mit 659.566.164,11 EUR (18,931764 vom Hundert)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landesbeteiligungen-bw-lbbw",
+      "source": "landesbeteiligungen-bw",
+      "target": "lbbw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 2 Abs. 1 · Seite 1",
+            "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+          }
+        ]
+      },
+      "capital": {
+        "value": "54160000000",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. d · Seite 2",
+            "extract": "die Landesbeteiligungen BW mit 541.600.000,00 EUR (15,545739 vom Hundert)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bw-lbank",
+      "source": "bw",
+      "target": "lbank",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 5 Abs. 1 · Seite 6",
+            "extract": "Gewährträger der Bank ist das Land Baden-Württemberg. Es trägt die Anstaltslast."
+          }
+        ]
+      },
+      "capital": {
+        "value": "25000000000",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 2 Abs. 1 · Seite 2",
+            "extract": "Das Grundkapital der Bank beträgt 450 Millionen Deutsche Mark, ab dem 1. Januar 1999 250 Millionen Euro. Es gehört dem Land."
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 203 · Passivseite zum 31.12.2025, Nr. 10 a",
+            "extract": "gezeichnetes Kapital 250.000.000,00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bw-landesbeteiligungen-bw",
+      "source": "bw",
+      "target": "landesbeteiligungen-bw",
+      "quote": {
+        "value": 8786,
+        "evidence": []
+      },
+      "note": {
+        "value": "Angabe aus Beteiligungsbericht 2025, dessen Jahresabschlussangaben sich auf 2024 beziehen; exakter Stichtag für die Beteiligungsverhältnisse nicht ausgewiesen.",
+        "evidence": [
+          {
+            "source": "lbbw-landesbericht2025",
+            "location": "S. 9 · Allgemeines",
+            "extract": "Die Angaben zu den Jahresabschlüssen und zur Besetzung der Geschäftsführungs- und der Überwachungsorgane beziehen sich auf den Stichtag 31. Dezember 2024"
+          }
+        ]
+      },
+      "open": "Der amtliche Bericht zum Berichtsjahr 2024 nennt beim Land 87,86 % (S. 347) und in der Übersicht 87,6 % (S. 373). Eine gesonderte stichtagsbezogene Bestätigung und der exakte Betrag fehlen. L-Bank ist mit 12,14 % zum 31.12.2025 belegt.",
+      "context": [
+        {
+          "source": "lbbw-landesbericht2025",
+          "location": "S. 347 · Beteiligungsverhältnisse",
+          "extract": "Land Baden-Württemberg · 21,96 T€ · 87,86 v. H."
+        },
+        {
+          "source": "lbbw-landesbericht2025",
+          "location": "S. 373 · Unternehmensbeteiligungen des Landes",
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH, Stuttgart (87,6 %)"
+        },
+        {
+          "source": "lbbw-ergebnis2025",
+          "location": "S. 42 · Eigentümer der LBBW",
+          "extract": "Das Land Baden-Württemberg ist direkt mit 24,988 % und über die Landesbeteiligungen Baden-Württemberg GmbH indirekt mit 15,546 % an der LBBW beteiligt."
+        }
+      ]
+    },
+    {
+      "id": "lbank-landesbeteiligungen-bw",
+      "source": "lbank",
+      "target": "landesbeteiligungen-bw",
+      "quote": {
+        "value": 1214,
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Anteilsbesitz nach HGB Nr. 11",
+            "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Stuttgart · 12,14 [Anteile in %]"
+          },
+          {
+            "source": "lbbw-landesbericht2025",
+            "location": "S. 347 · Beteiligungsverhältnisse",
+            "extract": "Landeskreditbank Baden-Württemberg - Förderbank – (L-Bank) · 3,04 T€ · 12,14 v. H."
+          }
+        ]
+      },
+      "open": "Exakter Beteiligungsbetrag und exaktes Stammkapital zum 31.12.2025 offen; Bericht des Finanzministeriums weist Beträge gerundet in T€ aus."
+    },
+    {
+      "id": "lbbw-bw-bank",
+      "source": "lbbw",
+      "target": "bw-bank",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 8 · Seite 3",
+            "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-berlin-hyp",
+      "source": "lbbw",
+      "target": "berlin-hyp",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 9 · Seite 3",
+            "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
+          }
+        ]
+      },
+      "note": {
+        "value": "Operative Einheit ab 1. August 2025 nach Ausgliederung des Geschäfts der vormaligen Berlin Hyp AG.",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 12 · Nr. 2",
+            "extract": "Abspaltung zur Aufnahme nach dem Umwandlungsgesetz am 1. August 2025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-capital-berlin-beteiligungs-ag",
+      "source": "lbbw",
+      "target": "lbbw-berlin-beteiligungs-ag",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+            "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+          }
+        ]
+      },
+      "open": "Exakter Betrag des Grundkapitals am Stichtag nicht erfasst."
+    },
+    {
+      "id": "sparkasse-leipzig-osv",
+      "source": "sparkasse-leipzig",
+      "target": "osv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lbbw-osv-mitglieder",
+            "location": "Sachsen · Mitgliedssparkassen",
+            "extract": "Stadt- und Kreissparkasse Leipzig"
+          },
+          {
+            "source": "lbbw-osv-jahresbericht2025",
+            "location": "PDF-Seite 49 · Sparkassen im Freistaat Sachsen",
+            "extract": "Stadt- und Kreissparkasse Leipzig · Humboldtstraße 25 · 04105 Leipzig"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-sparkasse-leipzig",
+      "source": "lbbw",
+      "target": "sparkasse-leipzig",
+      "role": {
+        "value": "Zentralbankfunktion",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 4 Abs. 4 · Seite 2",
+            "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+          },
+          {
+            "source": "lbbw-osv-jahresbericht2025",
+            "location": "PDF-Seite 49 · Sparkassen im Freistaat Sachsen",
+            "extract": "Stadt- und Kreissparkasse Leipzig · Humboldtstraße 25 · 04105 Leipzig"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-austria-beteiligung",
+      "source": "lbbw",
+      "target": "austria-beteiligung",
+      "quote": {
+        "value": 6667,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 44 · Nr. 3",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 66,67 [Kapitalanteil]"
+          }
+        ]
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+    },
+    {
+      "id": "lbank-austria-beteiligung",
+      "source": "lbank",
+      "target": "austria-beteiligung",
+      "quote": {
+        "value": 3333,
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 1",
+            "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 33,33 [Anteile in %]"
+          }
+        ]
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+    },
+    {
+      "id": "lbbw-bwk",
+      "source": "lbbw",
+      "target": "bwk",
+      "quote": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 46 · Nr. 90",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 40,00 [Kapitalanteil]"
+          }
+        ]
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+    },
+    {
+      "id": "lbank-bwk",
+      "source": "lbank",
+      "target": "bwk",
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 · Nr. 4",
+            "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+          }
+        ]
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Baden-Württemberg, Rheinland-Pfalz, Sachsen",
+      "group": "LBBW",
+      "relationship": "Trägerschaft und Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "Vier in § 2 Abs. 1 und § 3 Abs. 2 LBBW-Satzung genannte Trägerpositionen",
+      "reason": "Alle vier Beträge ergeben exakt das satzungsmäßige Stammkapital. Etwaige unmittelbar von Mitgliedssparkassen aufgebrachte und dem SVBW zugerechnete Teilbeträge sind offen.",
+      "evidence": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 2 Abs. 1 · Seite 1",
+          "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+        },
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 3 Abs. 1 · Seite 2",
+          "extract": "Die Landesbank ist mit einem Stammkapital von 3.483.912.867,65 EUR ausgestattet."
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "Landesbeteiligungen BW",
+      "relationship": "Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Zwei im Beteiligungsbericht 2025 genannte Gesellschafter",
+      "reason": "L-Bank-Anteil stichtagsbezogen bestätigt. Landeseinzelanteil aus dem jüngsten Beteiligungsbericht, stichtagsbezogene Bestätigung und exakte Beträge offen.",
+      "evidence": [
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 · Anteilsbesitz nach HGB Nr. 11",
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Stuttgart · 12,14 [Anteile in %]"
+        },
+        {
+          "source": "lbbw-landesbericht2025",
+          "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg, Berlin",
+      "group": "LBBW",
+      "relationship": "Organisatorische Zuordnung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "Einheiten nach § 4 Abs. 8 und 9 LBBW-Satzung",
+      "reason": "BW-Bank und Berlin Hyp am Stichtag als unselbstständige Einheiten erfasst. Der verbliebene frühere Rechtsträger der Berlin Hyp AG ist separat auffindbar.",
+      "evidence": [
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 4 Abs. 8 · Seite 3",
+          "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
+        },
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 4 Abs. 9 · Seite 3",
+          "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+          "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "OSV und LBBW",
+      "relationship": "Mitgliedschaft und Zentralbankfunktion",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Sächsische Mitgliedssparkassen des OSV, 12 Institute laut Mitgliedsliste",
+      "reason": "Referenzfall Sparkasse Leipzig mit zwei belegten Beziehungen; die übrigen Institute sind noch nicht im Detail erfasst.",
+      "evidence": [
+        {
+          "source": "lbbw-osv-mitglieder",
+          "location": "Sachsen · Mitgliedssparkassen",
+          "extract": "Stadt- und Kreissparkasse Leipzig"
+        },
+        {
+          "source": "lbbw-satzung",
+          "location": "§ 4 Abs. 4 · Seite 2",
+          "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "LBBW und L-Bank",
+      "relationship": "Eigene Beteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Anteilsbesitzlisten der LBBW und L-Bank zum 31.12.2025",
+      "reason": "Zwei gemeinsame Beteiligungen mit belegten unmittelbaren Quoten und der frühere Rechtsträger der Berlin Hyp AG sind aufgenommen. Vollständige Prüfung der Anteilsbesitzlisten und weiterer Gesellschafter offen.",
+      "evidence": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 44 · Nr. 40",
+          "extract": "Aufstellung des Anteilsbesitzes zum Jahresabschluss per 31. Dezember 2025"
+        },
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 · Anteilsbesitz",
+          "extract": "ANTEILSBESITZ GEMÄSS § 285 NR. 11 HGB/§ 340A ABS. 4 NR. 2 HGB"
+        }
+      ]
+    }
+  ]
+}
