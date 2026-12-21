@@ -1,0 +1,108 @@
+# Beteiligungsatlas öffentlicher Finanzinstitute
+
+Der Beteiligungsatlas beschreibt die öffentlich nachweisbaren Verbindungen der Institutionen der Sparkassen-Finanzgruppe, der öffentlichen Förderinstitute des Bundes und der Länder sowie ihrer Träger und relevanten Verbund- und Beteiligungsgesellschaften. Er macht Umfang, Rechtsgrundlage und Beleglage der Verbindungen nachvollziehbar.
+
+## Sprache
+
+### Institutionen und Beziehungen
+
+**Institution**:
+Ein im Beteiligungsatlas erfasster **Rechtsträger** oder eine gesondert untersuchte **unselbstständige Einheit** innerhalb ihres Rechtsträgers. Eine Institution behält ihre Identität über Länder, Verbünde und Rollen hinweg.
+
+**Beziehungsnetz**:
+Die Gesamtheit der erfassten **Institutionen** und ihrer **Beziehungen** zu einem bestimmten **Datenstand**. Es umfasst auch Institutionen, für die bislang keine Verbindung zum übrigen Bestand belegt ist.
+
+**Sparkassen-Finanzgruppe**:
+Der Verbund aus Sparkassen, Landesbanken, Landesbausparkassen, DekaBank, öffentlichen Versicherern und weiteren Verbundpartnern. Die tatsächlichen Beziehungen zwischen den beteiligten Institutionen werden jeweils einzeln nachgewiesen.
+
+**Öffentliches Förderinstitut**:
+Eine Institution, die einen öffentlichen Förderauftrag des Bundes oder eines Landes wahrnimmt. Sie kann ein eigenständiger **Rechtsträger** oder eine **unselbstständige Einheit** innerhalb eines anderen Rechtsträgers sein.
+
+**Förderauftrag**:
+Die auf einer rechtlichen Grundlage beruhende Aufgabe eines **öffentlichen Förderinstituts**, bestimmte öffentliche Förderziele zu verwirklichen.
+
+**Rechtsträger**:
+Eine rechtlich eigenständige Einheit. Ein Rechtsträger hat eine eigene Identität, die bei Namenswechseln und länderübergreifenden Aufgaben bestehen bleibt.
+
+**Unselbstständige Einheit**:
+Eine organisatorische Einheit innerhalb eines **Rechtsträgers**, die separat auffindbar sein kann.
+
+**Beziehung**:
+Eine fachlich bestimmte Verbindung mit Richtung und Bedeutung zwischen Institutionen der Karte. Zwischen denselben Institutionen können mehrere Beziehungen bestehen.
+_Avoid_: Beteiligung als Sammelbegriff für alle Beziehungen
+
+**Trägerschaft**:
+Die rechtlich begründete Stellung eines **Rechtsträgers** als Träger einer Institution. Eine Trägerschaft kann auch ohne Kapitalquote bestehen.
+
+**Kapitalbeteiligung**:
+Eine Beteiligung am Kapital eines **Rechtsträgers** mit einer belegten oder offenen Quote und einer bestimmten Bezugsgröße.
+
+**Mitgliedschaft**:
+Die Zugehörigkeit eines Mitglieds zu einem Verband.
+
+**Zentralbankfunktion**:
+Die Zuständigkeit einer Landesbank für die zentralbankbezogene Betreuung bestimmter Sparkassen.
+
+**Treuhand**:
+Eine Beziehung, bei der ein formeller Inhaber für fremde Rechnung oder im fremden Interesse handelt, soweit dies belegt ist. Die konkreten Rechte und wirtschaftlichen Zuordnungen ergeben sich aus den jeweils nachgewiesenen Grundlagen.
+
+**Wirtschaftliche Zuordnung**:
+Die belegte Zuordnung eines von einem formellen Inhaber gehaltenen Rechts oder Vermögensanteils zu einer anderen Einheit.
+
+**Institutssicherung**:
+Die Sicherungsbeziehungen innerhalb der Sparkassen-Finanzgruppe einschließlich der Teilfonds, des überregionalen Ausgleichs und der konkreten Stützungsmaßnahmen.
+
+### Kapital und Entscheidungsrechte
+
+**Kapitalquote**:
+Der Anteil einer **Kapitalbeteiligung** an ihrer angegebenen Bezugsgröße.
+
+**Unmittelbare Beteiligung**:
+Eine **Kapitalbeteiligung** am Ziel ohne dazwischenliegenden **Rechtsträger**.
+
+**Mittelbare Beteiligung**:
+Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**.
+
+**Zusammengefasster Kapitalanteil**:
+Der Kapitalanteil mehrerer bestimmter Beteiligter am selben Ziel, unter Berücksichtigung der zugrunde liegenden Einzelanteile und Bezugsgröße. Veröffentlichte Zusammenfassungen und berechnete Summen sind unterscheidbar. Die Zusammenfassung begründet keine eigene **Institution**.
+
+**Stimmrecht**:
+Das Recht eines Berechtigten, in einem bestimmten Organ nach den anwendbaren Abstimmungsregeln Stimmen auszuüben.
+
+**Stimmrechtszuordnung**:
+Ein belegter Anteil an Stimmrechten, der einer Einheit zugerechnet wird. Ein solcher Anteil kann über andere Rechtsträger vermittelt sein.
+
+**Organrecht**:
+Ein Recht zur Besetzung eines bestimmten Organs, etwa durch Vorschlag, Wahl, Entsendung, Berufung oder Mitgliedschaft kraft Amtes.
+
+**Verbindungspfad**:
+Eine Folge verbundener **Beziehungen** mit erhaltener Richtung und Beziehungsart. Die enthaltenen Beziehungen bestimmen, welche fachlichen Schlüsse aus dem Pfad gezogen werden können.
+
+### Nachweise und Zeitbezug
+
+**Fachliche Aussage**:
+Eine bestimmbare Angabe über eine Institution, eine **Beziehung**, ein Recht oder einen daraus abgeleiteten Wert.
+
+**Fundstelle**:
+Der konkrete Abschnitt einer Quelle, auf den sich eine **fachliche Aussage** stützt, beispielsweise ein Paragraph oder eine Seite.
+
+**Belegauszug**:
+Die für eine **fachliche Aussage** maßgebliche Passage aus einer bestimmten Dokumentfassung, die zusammen mit der **Fundstelle** nachvollziehbar bleibt.
+
+**Stichtag**:
+Der Zeitpunkt, auf den sich eine fachliche Angabe oder die Betrachtung der Verflechtungen bezieht.
+
+**Dokumentstand**:
+Die Fassung beziehungsweise das Datum des als Beleg verwendeten Dokuments.
+
+**Abrufdatum**:
+Der Zeitpunkt, an dem eine Quelle für die Recherche abgerufen wurde.
+
+**Gültigkeitszeitraum**:
+Der soweit nachgewiesene Zeitraum, für den eine **fachliche Aussage** gilt.
+
+**Datenstand**:
+Die konkrete Fassung des erfassten und verifizierten Bestands an **fachlichen Aussagen** einschließlich ihrer Nachweise und des **Abdeckungsstatus**.
+
+**Abdeckungsstatus**:
+Der dokumentierte Stand der Recherche je Region, Gruppe oder Beziehungsart. Eine vollständige Abdeckung setzt einen datierten Abgleich gegen eine benannte Grundgesamtheit voraus.
