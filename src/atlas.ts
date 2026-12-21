@@ -16,13 +16,42 @@ const source = z.strictObject({
   to: date.nullable(),
 });
 const evidence = z
-  .array(z.strictObject({ source: text, location: text, extract: text }))
+  .array(
+    z.strictObject({
+      source: text,
+      location: text,
+      extract: text,
+      asOf: date.optional(),
+      from: date.nullable().optional(),
+      to: date.nullable().optional(),
+    }),
+  )
   .default([]);
 export type Evidence = z.output<typeof evidence>;
+const conflict = z.strictObject({
+  question: text,
+  checks: z.strictObject({
+    entity: text,
+    asOf: text,
+    basis: text,
+    rounding: text,
+  }),
+});
+export type SourceConflict = z.output<typeof conflict>;
 function fact<T>(value: z.ZodType<T>) {
   return z
-    .strictObject({ value, evidence })
-    .transform((f) => ({ ...f, value: f.evidence.length ? f.value : null }));
+    .strictObject({ value, evidence, conflict: conflict.optional() })
+    .refine(
+      (f) =>
+        !f.conflict ||
+        new Set(f.evidence.map((e) => JSON.stringify([e.source, e.location])))
+          .size >= 2,
+      "Ein Quellenkonflikt benötigt mindestens zwei Fundstellen",
+    )
+    .transform((f) => ({
+      ...f,
+      value: f.evidence.length && !f.conflict ? f.value : null,
+    }));
 }
 const money = fact(
   z
@@ -61,6 +90,20 @@ const group = z.strictObject({
   members: z.array(text).min(2),
   published: fact(z.int().min(0).max(10000)),
 });
+const coverage = z
+  .array(
+    z.strictObject({
+      region: text,
+      group: text,
+      relationship: text,
+      status: z.enum(["geprüft", "teilweise erfasst", "offen"]),
+      checked: date,
+      universe: text.optional(),
+      reason: text,
+      evidence,
+    }),
+  )
+  .default([]);
 const schema = z.strictObject({
   version: z.literal(2),
   asOf: date,
@@ -71,6 +114,7 @@ const schema = z.strictObject({
   institutions: z.array(institution),
   relationships: z.array(relationship),
   groups: z.array(group).default([]),
+  coverage,
 });
 type Snapshot = z.output<typeof schema>;
 type Amount = { cents: bigint | null };
@@ -80,7 +124,27 @@ function unique(ids: string[]) {
 }
 
 function validate(data: Snapshot) {
-  const { institutions, relationships, groups, sources, asOf, updated } = data;
+  const {
+    institutions,
+    relationships,
+    groups,
+    sources,
+    asOf,
+    updated,
+    coverage,
+  } = data;
+  unique(
+    coverage.map((c) => JSON.stringify([c.region, c.group, c.relationship])),
+  );
+  for (const row of coverage) {
+    if (row.checked > updated)
+      throw Error("Abdeckungsprüfung nach Datenstand: " + row.region);
+    if (row.status === "geprüft" && !row.universe)
+      throw Error(
+        "Geprüfte Abdeckung benötigt eine benannte Grundgesamtheit: " +
+          row.region,
+      );
+  }
   unique([...institutions, ...groups, ...relationships].map((i) => i.id));
   unique(sources.map((s) => s.id));
   unique(relationships.map((r) => JSON.stringify([r.source, r.target])));
@@ -122,10 +186,20 @@ function validate(data: Snapshot) {
       r.context,
     ]),
     ...groups.flatMap((g) => [g.breakdown, g.published.evidence]),
+    ...coverage.map((c) => c.evidence),
   ];
   for (const ref of references.flat()) {
-    if (ref && !sources.some((s) => s.id === ref.source))
+    if (!ref) continue;
+    if (!sources.some((s) => s.id === ref.source))
       throw Error("Unbekannte Quelle: " + ref.source);
+    if (
+      (ref.asOf && ref.asOf !== asOf) ||
+      (ref.from && ref.from > asOf) ||
+      (ref.to && ref.to < asOf)
+    )
+      throw Error(
+        "Widersprüchliche Zeitangaben: " + ref.source + " · " + ref.location,
+      );
   }
 }
 
@@ -324,13 +398,14 @@ export function loadAtlas(input: unknown) {
     if (!value) throw Error("Unbekannte Beziehung: " + id);
     return value;
   }
-  const { asOf, updated, scope, gaps, sources } = data;
+  const { asOf, updated, scope, gaps, sources, coverage } = data;
   return {
     asOf,
     updated,
     scope,
     gaps,
     sources,
+    coverage,
     graph,
     profile,
     relationship,
@@ -338,3 +413,93 @@ export function loadAtlas(input: unknown) {
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
+
+/** An ordered collection of verified data stands. A later entry supersedes
+ * an earlier entry with the same Stichtag and Recherchestand. */
+export function loadAtlasVersions(
+  entries: { id: string; snapshot: unknown }[],
+) {
+  unique(entries.map((entry) => entry.id));
+  const versions = new Map(
+    entries.map(({ id, snapshot }) => [id, loadAtlas(snapshot)]),
+  );
+  const chronological = [...versions.values()].sort(
+    (a, b) =>
+      a.asOf.localeCompare(b.asOf) || a.updated.localeCompare(b.updated),
+  );
+  const current = chronological.at(-1);
+  if (!current) throw Error("Kein verifizierter Datenstand");
+  return {
+    current,
+    at(id: string) {
+      const atlas = versions.get(id);
+      if (!atlas) throw Error("Unbekannter Datenstand: " + id);
+      return atlas;
+    },
+  };
+}
+
+const rawRecords = z.array(z.looseObject({ id: text }));
+const rawSnapshot = z.strictObject({
+  version: z.literal(2),
+  asOf: date,
+  updated: date,
+  scope: text,
+  gaps: text,
+  sources: rawRecords,
+  institutions: rawRecords,
+  relationships: rawRecords,
+  groups: rawRecords.default([]),
+  coverage,
+});
+const fragmentSchema = rawSnapshot.partial();
+function mergeRecords<T extends { id: string }>(...lists: T[][]) {
+  const records = new Map<string, T>();
+  for (const list of lists) unique(list.map((item) => item.id));
+  for (const item of lists.flat()) {
+    const existing = records.get(item.id);
+    if (existing && JSON.stringify(existing) !== JSON.stringify(item))
+      throw Error("Widersprüchliche Einträge: " + item.id);
+    records.set(item.id, item);
+  }
+  return [...records.values()];
+}
+
+/** Combine research fragments at exactly one Stichtag, before validation. */
+export function composeSnapshot(base: unknown, ...fragments: unknown[]) {
+  const result = rawSnapshot.parse(base);
+  for (const input of fragments) {
+    const fragment = fragmentSchema.parse(input);
+    if (fragment.asOf && fragment.asOf !== result.asOf)
+      throw Error("Abweichender Stichtag im Datenbestand");
+    if (fragment.updated && fragment.updated > result.updated)
+      result.updated = fragment.updated;
+    if (fragment.scope) result.scope += " · " + fragment.scope;
+    if (fragment.gaps) result.gaps += " " + fragment.gaps;
+    for (const key of [
+      "sources",
+      "institutions",
+      "relationships",
+      "groups",
+    ] as const)
+      result[key] = mergeRecords(result[key], fragment[key] ?? []);
+    unique(
+      (fragment.coverage ?? []).map((row) =>
+        JSON.stringify([row.region, row.group, row.relationship]),
+      ),
+    );
+    const rows = new Map(
+      result.coverage.map((row) => [
+        JSON.stringify([row.region, row.group, row.relationship]),
+        row,
+      ]),
+    );
+    for (const row of fragment.coverage ?? []) {
+      const key = JSON.stringify([row.region, row.group, row.relationship]);
+      if (!rows.has(key) || rows.get(key)!.checked <= row.checked)
+        rows.set(key, row);
+    }
+    result.coverage = [...rows.values()];
+  }
+  return result;
+}

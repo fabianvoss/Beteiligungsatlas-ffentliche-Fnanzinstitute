@@ -1,6 +1,11 @@
-import { loadAtlas } from "./atlas.ts";
+import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
-export const atlas = loadAtlas(snapshot);
+const versions = loadAtlasVersions([
+  { id: "nordlb-2025-12-31", snapshot },
+  { id: "aktuell", snapshot: composeSnapshot(snapshot) },
+]);
+export const atlas = versions.current;
+export const reference = versions.at("nordlb-2025-12-31");
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

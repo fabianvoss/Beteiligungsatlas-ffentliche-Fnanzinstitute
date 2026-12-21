@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadAtlas } from "../src/atlas.ts";
+import { composeSnapshot, loadAtlas, loadAtlasVersions } from "../src/atlas.ts";
 import { example, partialExample } from "./example.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
@@ -265,4 +265,126 @@ test("Offene Prüfungen bleiben in beiden Profilen sichtbar, ohne eine Verbindun
     assert.equal(atlas.profile(id).pending[0].open, pending.open);
   assert.equal(atlas.profile("Verband").connections, 0);
   assert.ok(!atlas.graph.relationships.some((r) => r.id === pending.id));
+});
+
+test("Eine neue Dokumentfassung lässt den datierten Referenzfall unverändert nachvollziehen", () => {
+  const revised = structuredClone(snapshot);
+  revised.updated = "2026-12-22";
+  revised.sources[0].id = "satzung-neu";
+  revised.sources[0].version = "2025-12-20";
+  revised.sources[0].retrieved = revised.updated;
+  const replaceSource = (key: string, value: unknown) =>
+    key === "source" && value === "satzung" ? "satzung-neu" : value;
+  const current = JSON.parse(JSON.stringify(revised, replaceSource));
+  const versions = loadAtlasVersions([
+    { id: "referenz", snapshot },
+    { id: "revision", snapshot: current },
+  ]);
+  const latest = versions.current;
+  const historical = versions.at("referenz");
+  assert.equal(latest.updated, "2026-12-22");
+  assert.equal(
+    latest.profile("nordlb").capital!.evidence[0].source,
+    "satzung-neu",
+  );
+  assert.equal(historical.profile("nordlb").structure.total, 318216497531n);
+  assert.equal(
+    historical.profile("nordlb").capital!.evidence[0].source,
+    "satzung",
+  );
+  assert.equal(
+    historical.sources.find((s) => s.id === "satzung")!.version,
+    "2025-06-20",
+  );
+  assert.ok(
+    historical
+      .profile("nordlb")
+      .capital!.evidence[0].extract.includes("3.182.164.975,31"),
+  );
+});
+
+test("Ein ungeklärter Quellenkonflikt hält die betroffene Aussage und Folgerechnungen offen", () => {
+  const data = structuredClone(snapshot);
+  const original = data.relationships[0].capital;
+  const alternative = {
+    source: "bericht",
+    location: "S. 1 · Testkonflikt",
+    extract: "Alternativer Betrag im synthetischen Test",
+  };
+  const question = "Welcher Betrag ist nach Prüfung maßgeblich?";
+  Object.assign(original, {
+    evidence: [...original.evidence, alternative],
+    conflict: {
+      question,
+      checks: {
+        entity: "Derselbe Rechtsträger",
+        asOf: "Derselbe Stichtag",
+        basis: "Dasselbe Stammkapital",
+        rounding: "Keine Rundungsdifferenz",
+      },
+    },
+  });
+  const atlas = loadAtlas(data);
+  const r = atlas.relationship(data.relationships[0].id);
+  assert.equal(r.capital!.conflict?.question, question);
+  assert.equal(r.capital!.evidence.length, original.evidence.length);
+  assert.equal(r.capital!.value, null);
+  assert.equal(r.bp, null);
+  assert.equal(atlas.profile("nordlb").structure.total, null);
+  assert.equal(atlas.profile("nordlb").structure.groups[0].bp, null);
+  assert.equal(atlas.profile("nordlb").structure.rows[1].bp, 1189);
+});
+
+test("Ein Beleg zum abweichenden Stichtag darf nicht in die Kapitalrechnung eingehen", () => {
+  const data = structuredClone(snapshot);
+  Object.assign(data.relationships[0].capital.evidence[0], {
+    asOf: "2025-12-30",
+  });
+  assert.throws(() => loadAtlas(data), /Zeitangaben/);
+});
+
+test("Ergänzende Recherche wird im aktuellen Datenstand mit den Abdeckungslücken ausgewiesen", () => {
+  const extraInstitution = {
+    id: "offene-region",
+    short: "Offen",
+    name: "Offen",
+    kind: "Land",
+    structure: "entfällt",
+  };
+  const coverage = [
+    {
+      region: "Niedersachsen",
+      group: "Landesbanken",
+      relationship: "Organrechte",
+      status: "offen",
+      checked: "2026-12-22",
+      reason: "Rechtsgrundlagen noch nicht ausgewertet.",
+    },
+  ];
+  const updated = composeSnapshot(snapshot, {
+    updated: "2026-12-22",
+    institutions: [extraInstitution],
+    coverage,
+  });
+  const atlas = loadAtlas(updated);
+  assert.equal(atlas.updated, "2026-12-22");
+  assert.equal(atlas.profile("offene-region").name, null);
+  assert.deepEqual(
+    atlas.coverage.find((row) => row.relationship === "Organrechte"),
+    { ...coverage[0], evidence: [] },
+  );
+  assert.throws(
+    () => composeSnapshot(snapshot, { asOf: "2025-12-30" }),
+    /Stichtag/,
+  );
+  assert.throws(
+    () =>
+      loadAtlas({
+        ...snapshot,
+        coverage: [
+          { ...coverage[0], checked: snapshot.updated, status: "geprüft" },
+        ],
+      }),
+    /Grundgesamtheit/,
+  );
 });

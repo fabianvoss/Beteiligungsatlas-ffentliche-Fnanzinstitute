@@ -10,7 +10,14 @@ import {
 } from "lucide-react";
 import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
-import { atlas, date, euro, percent, connectionLabel } from "./model.ts";
+import {
+  atlas,
+  reference,
+  date,
+  euro,
+  percent,
+  connectionLabel,
+} from "./model.ts";
 import { Proof } from "./evidence.tsx";
 import { Capital } from "./capital.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
@@ -89,6 +96,7 @@ function Profile({
                     {field.value ?? "offen"}
                     <Proof
                       items={field.evidence}
+                      conflict={field.conflict}
                       label={"Nachweise · " + label}
                     />
                   </dd>
@@ -159,7 +167,11 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
       {r.role && (
         <>
           <h3>Trägerschaft{!r.role.value && " offen"}</h3>
-          <Proof items={r.role.evidence} label="Nachweise zur Trägerschaft" />
+          <Proof
+            items={r.role.evidence}
+            conflict={r.role.conflict}
+            label="Nachweise zur Trägerschaft"
+          />
         </>
       )}
       {r.capital && (
@@ -167,11 +179,13 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           <h3>Kapitalbeteiligung{r.cents === null && " offen"}</h3>
           <Proof
             items={r.capital.evidence}
+            conflict={r.capital.conflict}
             label="Nachweise zur Kapitalbeteiligung"
           />
           {target.capital && (
             <Proof
               items={target.capital.evidence}
+              conflict={target.capital.conflict}
               label="Nachweise zum Stammkapital"
             />
           )}
@@ -181,7 +195,11 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
         <>
           <h3>Einordnung</h3>
           <p>{r.note.value ?? "offen"}</p>
-          <Proof items={r.note.evidence} label="Nachweise zur Einordnung" />
+          <Proof
+            items={r.note.evidence}
+            conflict={r.note.conflict}
+            label="Nachweise zur Einordnung"
+          />
         </>
       )}
       {!!r.context.length && (
@@ -235,7 +253,7 @@ function Help() {
     </>
   );
 }
-function Coverage() {
+function Coverage({ select }: { select: Select }) {
   return (
     <>
       <Database className="badge" size={50} />
@@ -255,6 +273,103 @@ function Coverage() {
       </dl>
       <h3>Stand der Recherche</h3>
       <p>{atlas.gaps}</p>
+      {atlas.coverage.map((row) => (
+        <section
+          key={JSON.stringify([row.region, row.group, row.relationship])}
+          className="coverageEntry"
+        >
+          <h3>{row.region}</h3>
+          <p>
+            {row.group} · {row.relationship}
+          </p>
+          <strong>
+            {row.status} · {date(row.checked)}
+          </strong>
+          {row.universe && <p>Grundgesamtheit – {row.universe}</p>}
+          <p>{row.reason}</p>
+          {row.evidence.length > 0 && <Proof items={row.evidence} />}
+        </section>
+      ))}
+      {reference.graph.institutions.some((i) => i.id === "nordlb") && (
+        <section>
+          <h3>Historischer Referenzfall</h3>
+          <button
+            className="outline"
+            onClick={() => select({ kind: "historical" })}
+          >
+            NORD/LB · {date(reference.asOf)} <ChevronRight size={16} />
+          </button>
+        </section>
+      )}
+    </>
+  );
+}
+
+function HistoricalReference() {
+  const p = reference.profile("nordlb");
+  const s = p.structure;
+  const archive = { sourceList: reference.sources, asOf: reference.asOf };
+  return (
+    <>
+      <h2>Historischer Referenzfall NORD/LB</h2>
+      <p>
+        Stichtag {date(reference.asOf)} · Recherchestand{" "}
+        {date(reference.updated)}
+      </p>
+      <h3>Kapitalstruktur</h3>
+      <p>Stammkapital {euro(s.base)}</p>
+      {p.capital && <Proof items={p.capital.evidence} {...archive} />}
+      <table aria-label="Historische Kapitalstruktur">
+        <thead>
+          <tr>
+            <th>Träger</th>
+            <th>Betrag</th>
+            <th>Quote</th>
+          </tr>
+        </thead>
+        <tbody>
+          {s.rows.map((r) => (
+            <tr key={r.id}>
+              <td>{reference.profile(r.source).short}</td>
+              <td>{euro(r.cents)}</td>
+              <td>{percent(r.bp)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>Summe</th>
+            <td>{euro(s.total)}</td>
+            <td>{s.complete ? "100,00 %" : "offen"}</td>
+          </tr>
+        </tfoot>
+      </table>
+      <h3>Belege zu den Trägern</h3>
+      {s.rows.map((r) => (
+        <Proof
+          key={r.id}
+          label={"Nachweise · " + reference.profile(r.source).short}
+          items={[...(r.role?.evidence ?? []), ...(r.capital?.evidence ?? [])]}
+          {...archive}
+        />
+      ))}
+      {s.groups.map((g) => (
+        <section key={g.id}>
+          <h3>
+            {g.short} · {percent(g.bp)}
+          </h3>
+          <p>
+            {g.members.map((r) => euro(r.cents)).join(" + ")} = {euro(g.cents)}
+          </p>
+          <p>
+            {euro(g.cents)} ÷ {euro(s.base)} × 100 ≈ {percent(g.bp)}
+          </p>
+          <Proof
+            items={[...g.published.evidence, ...g.breakdown]}
+            {...archive}
+          />
+        </section>
+      ))}
     </>
   );
 }
@@ -316,7 +431,12 @@ export function Panel({
               <ArrowLeft size={16} /> Zurück
             </button>
           )}
-          <span>Stichtag {date(atlas.asOf)}</span>
+          <span>
+            Stichtag{" "}
+            {date(
+              selection.kind === "historical" ? reference.asOf : atlas.asOf,
+            )}
+          </span>
           <button aria-label="Schließen" onClick={close}>
             <X size={21} />
           </button>
@@ -325,7 +445,9 @@ export function Panel({
           {selection.kind === "help" ? (
             <Help />
           ) : selection.kind === "coverage" ? (
-            <Coverage />
+            <Coverage select={select} />
+          ) : selection.kind === "historical" ? (
+            <HistoricalReference />
           ) : selection.kind === "relationship" ? (
             <Relationship
               row={atlas.relationship(selection.id)}
