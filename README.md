@@ -6,16 +6,16 @@ Der Ausschnitt **NORD/LB und unmittelbare Träger** zeigt die Kapitalstruktur am
 
 ## Das Netzwerk erkunden
 
-Die Pfeile führen vom Träger zur NORD/LB. Die Zahl auf der Verbindung ist die Kapitalquote. Farbe und Symbol unterscheiden Länder, Gesellschaften und Verbände. Ein Klick auf einen Träger, eine Linie oder eine Quote öffnet die zugehörigen Belege. Die NORD/LB in der Mitte öffnet das Institutsprofil.
+Der Atlas startet in der Gesamtansicht. Ein Klick oder Tipp auf eine Institution zentriert sie und zeigt eine Kurzvorschau. Wähle einen Nachbarn, um weiterzugehen. Die Pfeile zeigen immer vom Träger zur Bank. Eine Linie oder Quote öffnet die Nachweise. „Profil öffnen“ zeigt alle erfassten Angaben zur ausgewählten Institution. Escape schließt die Detailansicht.
 
-Mit Plus und Minus lässt sich der Ausschnitt vergrößern und verkleinern. Den Hintergrund zum Verschieben ziehen, auf dem Handy dazu zuerst vergrößern. „Ansicht einpassen“ setzt Größe und Position zurück. Mit `/` zur Suche wechseln und mit Escape die Detailansicht schließen.
+Ziehe das Netz zum Verschieben. Zoome mit Mausrad, zwei Fingern oder Plus und Minus. Beim Herauszoomen werden die Symbole zu Lichtpunkten. Nur erfasste Beziehungen verbinden die Institutionen. „Zurück“ stellt den vorigen Fokus samt Ausschnitt wieder her. „Gesamtansicht“ setzt die Navigation zurück und behält die Gruppierung bei. Mit `/` zur Suche wechseln.
 
 ## Realtest ohne Entwicklungsumgebung
 
 1. Den Atlas öffnen oder den Link „Einzeldatei herunterladen“ per Rechtsklick als `index.html` sichern. Die gespeicherte Datei bei abgeschaltetem Netz per Doppelklick öffnen. Suche, Rechnungen und Auszüge funktionieren lokal. Zum Aufrufen der Originale ist eine Verbindung nötig.
-2. Nach „Norddeutsche Landesbank“ und anschließend „NORD/LB“ suchen. Jeweils die Eingabetaste drücken oder den Treffer auswählen. Im Profil Rechtsform, drei Sitze, Funktion, Rechtsgrundlagen und Träger prüfen. Mit Escape oder dem Kreuz schließen.
-3. In „Einzeln“ alle acht Träger im Netzwerk öffnen. Unter „Kapitalstruktur“ die Zeilen oder Kreissegmente auswählen. Je Beziehung Richtung, Bezugsgröße, Datum und Belegauszüge prüfen. Die Summe muss 3.182.164.975,31 € betragen. FIDES Gamma und Delta halten je rund 11,89 %. Konkrete Weisungsrechte Dritter bleiben offen.
-4. „Zusammengefasst“ wählen. „Niedersachsen gesamt“ ersetzt die zwei Einzelpositionen. Beim Wechsel zum Netzwerk bleibt die Gruppierung erhalten. Die Summe bleibt gleich. Ein Klick auf die Gruppe oder auf „Rechenweg“ in der Kapitalstruktur öffnet die Einzelwerte für das Land (9,12 %) und HanBG (48,99 %). 1.849.164.975,90 € geteilt durch das Stammkapital ergeben rund 58,11 %. Die [Aufschlüsselung, Anmerkungen 1–9](https://www.nordlb.de/die-nordlb/gremien-und-organe) und den [Geschäftsbericht 2025, S. 14](https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf#page=14) vergleichen.
+2. Ohne Suche Land Niedersachsen, NORD/LB und HanBG nacheinander auswählen. Das Profil der HanBG öffnen und schließen. Der Ausschnitt bleibt gleich. „Zurück“ führt zur NORD/LB, „Gesamtansicht“ zeigt wieder alle neun Institutionen ohne Vorauswahl. Nach „Norddeutsche Landesbank“ und anschließend „NORD/LB“ suchen. Jeweils die Eingabetaste drücken oder den Treffer auswählen. In der Kurzvorschau „Profil öffnen“ wählen. Im Profil Rechtsform, drei Sitze, Funktion, Rechtsgrundlagen und Träger prüfen. Mit Escape oder dem Kreuz schließen.
+3. In „Einzeln“ die acht Quoten im Netzwerk öffnen. Unter „Kapitalstruktur“ die Zeilen oder Kreissegmente auswählen. Je Beziehung Richtung, Bezugsgröße, Datum und Belegauszüge prüfen. Die Summe muss 3.182.164.975,31 € betragen. FIDES Gamma und Delta halten je rund 11,89 %. Konkrete Weisungsrechte Dritter bleiben offen.
+4. „Zusammengefasst“ wählen. „Niedersachsen gesamt“ ersetzt in der Kapitalstruktur die zwei Einzelpositionen. Im Netz bleiben das Land und die HanBG einzeln auswählbar und über die Suche erreichbar. Beim Wechsel zum Netzwerk bleibt die Gruppierung erhalten. Die Summe bleibt gleich. Ein Klick auf „Niedersachsen gesamt“ oder auf „Rechenweg“ in der Kapitalstruktur öffnet die Einzelwerte für das Land (9,12 %) und HanBG (48,99 %). 1.849.164.975,90 € geteilt durch das Stammkapital ergeben rund 58,11 %. Die [Aufschlüsselung, Anmerkungen 1–9](https://www.nordlb.de/die-nordlb/gremien-und-organe) und den [Geschäftsbericht 2025, S. 14](https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf#page=14) vergleichen.
 5. Dasselbe über den öffentlichen Link wiederholen. Sind bei schmalem Fenster auch die kleinsten Anteile über die Tabelle erreichbar, Beträge eindeutig zugeordnet und die Belege lesbar?
 
 ## Erzeugen und testen
@@ -41,6 +41,8 @@ Bei einem Push auf `main` veröffentlicht GitHub Actions die geprüfte Datei üb
 ```sh
 ATLAS_URL=https://fabianvoss.github.io/Beteiligungsatlas-ffentliche-Fnanzinstitute/ pnpm test:browser
 ```
+
+Der [Browser-Test mit 4.410 synthetischen Institutionen](docs/netztest.md) läuft lokal im Desktop-Projekt. Die Testdaten gelangen nicht in die HTML-Datei.
 
 ## Daten aktualisieren
 

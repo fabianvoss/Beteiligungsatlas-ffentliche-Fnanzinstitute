@@ -16,7 +16,8 @@ const { profile, holders, group, combined, sources, asOf } = atlas;
 type Source = (typeof sources)[number];
 export const sourcePanel = Symbol("Quellen");
 export const helpPanel = Symbol("Hilfe");
-export type Selection = string | typeof sourcePanel | typeof helpPanel;
+export type Selection =
+  string | { institution: string } | typeof sourcePanel | typeof helpPanel;
 export type Select = (id: Selection) => void;
 
 function Reference({
@@ -153,17 +154,38 @@ function Calculation({ select }: { select: Select }) {
   );
 }
 
-function Relationship({ id, select }: { id: string; select: Select }) {
+function Holder({
+  id,
+  select,
+  asProfile = false,
+}: {
+  id: string;
+  select: Select;
+  asProfile?: boolean;
+}) {
   const h = holders.find((h) => h.id === id)!;
   const row = singles.find((r) => r.id === id)!;
   const { color, Icon } = category(id);
   return (
     <>
       <Icon className="badge" size={52} style={{ color }} />
-      <h2>
-        {h.short} <ArrowRight size={22} /> {profile.short}
-      </h2>
-      {h.name !== h.short && <p>{h.name}</p>}
+      {asProfile ? (
+        <>
+          <h2>{h.short}</h2>
+          <p>
+            {h.kind}
+            {h.name !== h.short && " · " + h.name}
+          </p>
+          <h3>Unmittelbare Beteiligung an {profile.short}</h3>
+        </>
+      ) : (
+        <>
+          <h2>
+            {h.short} <ArrowRight size={22} /> {profile.short}
+          </h2>
+          {h.name !== h.short && <p>{h.name}</p>}
+        </>
+      )}
       <div
         className="balance"
         style={{ "--tint": color } as React.CSSProperties}
@@ -241,22 +263,23 @@ export function Panel({
             <p>
               Die Pfeile zeigen vom jeweiligen Träger zur {profile.short}. Die
               Prozentwerte geben den Anteil am Stammkapital an. Wähle eine
-              Gesellschaft, eine Linie oder eine Quote für die Einzelheiten und
-              Belege.
+              Institution für die Kurzvorschau und öffne dort ihr Profil. Eine
+              Linie oder Quote führt zu den Nachweisen der Beziehung.
             </p>
             <h3>Ansicht wechseln</h3>
             <p>
-              Mit „Zusammengefasst“ ersetzt du die Einzelwerte für{" "}
-              {atlas.members.map((r) => r.short).join(" und ")} durch den
-              gemeinsamen Kapitalanteil. „Kapitalstruktur“ zeigt die genauen
-              Beträge.
+              „Zusammengefasst“ zeigt den gemeinsamen Kapitalanteil von{" "}
+              {atlas.members.map((r) => r.short).join(" und ")}. Im Netz bleiben
+              beide erreichbar. In der Kapitalstruktur ersetzt die Summe die
+              Einzelwerte.
             </p>
             <h3>Navigieren</h3>
             <p>
-              Ziehe den Hintergrund zum Verschieben. Mit Plus und Minus änderst
-              du die Größe, mit „Ansicht einpassen“ kehrst du zum Ausgangspunkt
-              zurück. Die Taste / öffnet die Suche. Escape schließt die
-              Detailansicht.
+              Ziehe das Netz zum Verschieben. Zoome mit dem Mausrad, zwei
+              Fingern oder Plus und Minus. Wähle einen Nachbarn, um
+              weiterzugehen. „Zurück“ stellt den vorigen Ausschnitt wieder her.
+              „Gesamtansicht“ zeigt alle Institutionen. Die Taste / öffnet die
+              Suche. Escape schließt die Detailansicht.
             </p>
             <h3>{atlas.scope}</h3>
             <p>{atlas.gaps}</p>
@@ -279,7 +302,11 @@ export function Panel({
         ) : id === group.id ? (
           <Calculation select={select} />
         ) : (
-          <Relationship id={id} select={select} />
+          <Holder
+            id={typeof id === "string" ? id : id.institution}
+            asProfile={typeof id === "object"}
+            select={select}
+          />
         )}
       </div>
     </dialog>

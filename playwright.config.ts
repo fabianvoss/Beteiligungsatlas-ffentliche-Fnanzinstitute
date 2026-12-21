@@ -8,6 +8,9 @@ export default defineConfig({
   },
   projects: [
     { name: "Desktop" },
-    { name: "Mobil", use: { viewport: { width: 375, height: 812 } } },
+    {
+      name: "Mobil",
+      use: { hasTouch: true, viewport: { width: 375, height: 812 } },
+    },
   ],
 });

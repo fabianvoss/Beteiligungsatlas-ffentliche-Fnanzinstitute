@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Layers,
   ArrowUpRight,
+  ArrowLeft,
   CircleHelp,
   Share2,
   Landmark,
@@ -18,7 +19,7 @@ import {
 } from "lucide-react";
 import { Network as Galaxy } from "./network.tsx";
 import { category } from "./symbols.ts";
-import { Sky } from "./sky.tsx";
+import { useNavigation } from "./navigation.ts";
 import {
   Panel,
   sourcePanel,
@@ -26,11 +27,25 @@ import {
   type Select,
   type Selection,
 } from "./details.tsx";
-import { atlas, date, euro, percent, type Row } from "./model.ts";
+import {
+  atlas,
+  graph,
+  singles,
+  date,
+  euro,
+  percent,
+  type Row,
+} from "./model.ts";
 
 const { profile, group, combined } = atlas;
 const color = (id: string) => category(id).color;
-function Header({ select }: { select: Select }) {
+function Header({
+  select,
+  openResult,
+}: {
+  select: Select;
+  openResult: (id: string) => void;
+}) {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -52,7 +67,7 @@ function Header({ select }: { select: Select }) {
   const results = atlas.search(query);
   function open(id: string) {
     setQuery("");
-    select(id);
+    openResult(id);
   }
   return (
     <header>
@@ -270,46 +285,117 @@ function App() {
   const [selected, select] = useState<Selection>();
   const [grouped, setGrouped] = useState(false);
   const [network, setNetwork] = useState(true);
+  const navigation = useNavigation();
+  const current = [profile, ...atlas.holders].find(
+    (h) => h.id === navigation.view.focus,
+  );
+  const previous = graph.institutions.find(
+    (h) => h.id === navigation.history.at(-1)?.focus,
+  );
   return (
     <>
       <div className={"stage " + (network ? "map" : "data")}>
-        <Sky />
-        <Header select={select} />
+        <Header
+          select={select}
+          openResult={network ? navigation.focus : select}
+        />
         <main>
           <div className="heading">
-            <div>
-              <h1>
-                <button
-                  onClick={() => select(profile.id)}
-                  title="Institutsprofil"
+            {network ? (
+              current ? (
+                <div
+                  className="preview"
+                  role="region"
+                  aria-label="Kurzvorschau"
                 >
-                  {profile.short}
-                  <ArrowUpRight size={22} />
-                </button>
-              </h1>
-              <p>{profile.name ?? "Name offen"}</p>
-              <div className="date">
-                <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
-                {atlas.holders.length} Träger
+                  <button
+                    className="back"
+                    onClick={navigation.back}
+                    aria-label="Zurück"
+                  >
+                    <ArrowLeft size={16} /> Zurück{" "}
+                    {previous && " · " + previous.short}
+                  </button>
+                  <h1>{current.short}</h1>
+                  <p>
+                    {"kind" in current
+                      ? current.kind +
+                        " · " +
+                        (current.role.value ?? "Trägerschaft offen") +
+                        " · " +
+                        percent(singles.find((r) => r.id === current.id)!.bp) +
+                        " an " +
+                        profile.short
+                      : profile.form.value +
+                        " · " +
+                        atlas.holders.length +
+                        " Träger"}
+                  </p>
+                  <button
+                    className="profile"
+                    onClick={() =>
+                      select(
+                        current.id === profile.id
+                          ? profile.id
+                          : { institution: current.id },
+                      )
+                    }
+                  >
+                    Profil öffnen <ArrowUpRight size={16} />
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <h1>Beziehungsnetz</h1>
+                  <div className="date">
+                    <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
+                    {graph.institutions.length} Institutionen
+                  </div>
+                </div>
+              )
+            ) : (
+              <div>
+                <h1>
+                  <button
+                    onClick={() => select(profile.id)}
+                    title="Institutsprofil"
+                  >
+                    {profile.short}
+                    <ArrowUpRight size={22} />
+                  </button>
+                </h1>
+                <p>{profile.name ?? "Name offen"}</p>
+                <div className="date">
+                  <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
+                  {atlas.holders.length} Träger
+                </div>
               </div>
-            </div>
-            <div className="tabs glass">
-              <button aria-pressed={network} onClick={() => setNetwork(true)}>
-                <Share2 size={16} />
-                Netzwerk
-              </button>
-              <button aria-pressed={!network} onClick={() => setNetwork(false)}>
-                <ChartPie size={16} />
-                Kapitalstruktur
-              </button>
+            )}
+            <div>
+              <div className="tabs glass">
+                <button aria-pressed={network} onClick={() => setNetwork(true)}>
+                  <Share2 size={16} />
+                  Netzwerk
+                </button>
+                <button
+                  aria-pressed={!network}
+                  onClick={() => setNetwork(false)}
+                >
+                  <ChartPie size={16} />
+                  Kapitalstruktur
+                </button>
+              </div>
+              {network && grouped && (
+                <button className="summary" onClick={() => select(group.id)}>
+                  <Calculator size={15} />
+                  {group.short} · {percent(combined.bp)}{" "}
+                  <ChevronRight size={15} />
+                </button>
+              )}
             </div>
           </div>
           {network ? (
-            <Galaxy
-              rows={atlas.capital(grouped).rows}
-              select={select}
-              selected={selected}
-            />
+            <Galaxy graph={graph} navigation={navigation} select={select} />
           ) : (
             <Structure
               key={String(grouped)}
