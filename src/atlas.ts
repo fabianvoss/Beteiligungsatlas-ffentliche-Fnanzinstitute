@@ -139,6 +139,26 @@ function sum(rows: Amount[]) {
   return total;
 }
 
+export type Institution = {
+  id: string;
+  short: string;
+  kind: "Land" | "Gesellschaft" | "Verband" | "Bank";
+};
+export type Relationship = {
+  id: string;
+  source: string;
+  target: string;
+  kind:
+    | "Trägerschaft"
+    | "Kapitalbeteiligung"
+    | "Trägerschaft und Kapitalbeteiligung";
+  bp: number | null;
+};
+export type Graph = {
+  institutions: Institution[];
+  relationships: Relationship[];
+};
+
 export function loadAtlas(input: unknown) {
   const data = schema.parse(input);
   validate(data);
@@ -189,10 +209,34 @@ export function loadAtlas(input: unknown) {
       ),
     );
   }
+  const quotes = new Map(singles.map((r) => [r.id, r.bp]));
+  const graph: Graph = {
+    institutions: [
+      { id: bank.id, short: bank.short, kind: "Bank" },
+      ...holders.map(({ id, short, kind }) => ({ id, short, kind })),
+    ],
+    relationships: [],
+  };
+  for (const { id, target, role, capital } of holders) {
+    if (!role.value && capital.value === null) continue;
+    graph.relationships.push({
+      id,
+      source: id,
+      target,
+      bp: quotes.get(id)!,
+      kind: !role.value
+        ? "Kapitalbeteiligung"
+        : capital.value === null
+          ? "Trägerschaft"
+          : "Trägerschaft und Kapitalbeteiligung",
+    });
+  }
   const fields = profileFields(bank);
   return {
     ...data,
     bank: profile,
+    graph,
+    holderCount: holders.filter((h) => h.role.value).length,
     capital,
     profile,
     fields,

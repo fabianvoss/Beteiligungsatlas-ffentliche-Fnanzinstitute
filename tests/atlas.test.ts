@@ -143,3 +143,28 @@ test("Der Staatsvertrag allein belegt nicht den Bereich der einzelnen FIDES-Gese
   );
   assert.equal(loadAtlas(data).holders[1].note.value, null);
 });
+
+test("Das Beziehungsnetz behält Institutionen ohne belegte Trägerschaft oder Kapitalbeteiligung einzeln bei", () => {
+  const data = structuredClone(snapshot);
+  const [unconnected, onlyRole, onlyCapital] = data.holders;
+  unconnected.role.evidence = [];
+  unconnected.capital.evidence = [];
+  onlyRole.capital.evidence = [];
+  onlyCapital.role.evidence = [];
+  const { graph, holderCount } = loadAtlas(data);
+  assert.equal(holderCount, 6);
+  assert.ok(graph.institutions.some((h) => h.id === unconnected.id));
+  assert.ok(!graph.relationships.some((r) => r.source === unconnected.id));
+  assert.equal(
+    graph.relationships.find((r) => r.source === onlyRole.id)?.kind,
+    "Trägerschaft",
+  );
+  assert.equal(
+    graph.relationships.find((r) => r.source === onlyCapital.id)?.kind,
+    "Kapitalbeteiligung",
+  );
+  assert.equal(
+    graph.relationships.find((r) => r.source === "ni")?.kind,
+    "Trägerschaft und Kapitalbeteiligung",
+  );
+});

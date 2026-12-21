@@ -15,17 +15,3 @@ export const euro = (cents: bigint | null) =>
       " €";
 export const percent = (bp: number | null) =>
   bp === null ? "offen" : (bp / 100).toFixed(2).replace(".", ",") + " %";
-
-const quotes = new Map(singles.map((r) => [r.id, r.bp]));
-export const graph = {
-  institutions: [
-    { id: atlas.profile.id, short: atlas.profile.short, kind: "Bank" as const },
-    ...atlas.holders,
-  ],
-  relationships: atlas.holders.map(({ id, target }) => ({
-    id,
-    source: id,
-    target,
-    bp: quotes.get(id)!,
-  })),
-};

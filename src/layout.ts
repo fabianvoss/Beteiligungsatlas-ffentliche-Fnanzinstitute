@@ -1,20 +1,5 @@
+import type { Graph } from "./atlas.ts";
 export type Point = { x: number; y: number };
-export type Institution = {
-  id: string;
-  short: string;
-  kind: "Land" | "Gesellschaft" | "Verband" | "Bank";
-};
-export type Relationship = {
-  id: string;
-  source: string;
-  target: string;
-  bp: number | null;
-};
-export type Graph = {
-  institutions: Institution[];
-  relationships: Relationship[];
-};
-
 const origin = { x: 0, y: 0 };
 
 function ring(
@@ -88,7 +73,7 @@ export function layout(graph: Graph) {
 }
 
 export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
-  if (!focus) return base.positions;
+  if (!focus) return base;
   const positions = new Map(base.positions);
   const center = positions.get(focus)!;
   const angle = (id: string) => {
@@ -98,18 +83,44 @@ export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
   const ids = [...base.neighbors.get(focus)!].sort(
     (a, b) => angle(a) - angle(b),
   );
+  const extent = Math.max(1, ids.length / 8);
   if (ids.length === 1) {
     const direction = angle(ids[0]);
     positions.set(ids[0], {
       x: center.x + 0.9 * Math.cos(direction),
       y: center.y + 0.9 * Math.sin(direction),
     });
-    return positions;
+  } else {
+    // Preserve circular order, starting at the top, so a change of focus
+    // doesn't unnecessarily swap the two sides of the network.
+    const start = ids.findIndex((id) => angle(id) >= -Math.PI / 2);
+    if (start > 0) ids.push(...ids.splice(0, start));
+    ring(ids, center, extent, positions);
   }
-  // Preserve circular order, starting at the top, so a change of focus
-  // doesn't unnecessarily swap the two sides of the network.
-  const start = ids.findIndex((id) => angle(id) >= -Math.PI / 2);
-  if (start > 0) ids.push(...ids.splice(0, start));
-  ring(ids, center, Math.max(1, ids.length / 8), positions);
-  return positions;
+  // Keep the new neighborhood clear. Only move a background institution
+  // if it would otherwise obscure a direct neighbor.
+  const neighbors = base.neighbors.get(focus)!;
+  const nearby = [...positions.keys()].filter((id) => {
+    const p = positions.get(id)!;
+    return Math.hypot(p.x - center.x, p.y - center.y) < extent + 2;
+  });
+  const overlaps = (a: Point, b: Point) =>
+    Math.hypot(a.x - b.x, a.y - b.y) < 0.48;
+  for (const id of nearby) {
+    if (id === focus || neighbors.has(id)) continue;
+    const point = positions.get(id)!;
+    if (!ids.some((n) => overlaps(point, positions.get(n)!))) continue;
+    const direction = angle(id);
+    for (let i = 1; ; i++) {
+      const delta = Math.ceil(i / 2) * 0.5 * (i % 2 ? 1 : -1);
+      const candidate = {
+        x: point.x + Math.cos(direction) * delta,
+        y: point.y + Math.sin(direction) * delta,
+      };
+      if ([...positions.values()].some((p) => overlaps(candidate, p))) continue;
+      positions.set(id, candidate);
+      break;
+    }
+  }
+  return { positions, extent };
 }

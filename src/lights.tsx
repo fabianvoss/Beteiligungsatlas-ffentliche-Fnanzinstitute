@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
-import type { Institution, Point, Relationship } from "./layout.ts";
+import type { Institution, Relationship } from "./atlas.ts";
+import type { Point } from "./layout.ts";
 import { categories } from "./symbols.ts";
 
 export type Placed = Institution & Point;

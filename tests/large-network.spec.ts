@@ -1,14 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import type { Graph } from "../src/atlas.ts";
 
-test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen", async ({
-  page,
-  browser,
-}, info) => {
-  test.skip(
-    info.project.name !== "Desktop" || !!process.env.ATLAS_URL,
-    "Nur lokale Testdaten",
-  );
+async function renderNetwork(page: Page, fixture?: Graph) {
   const { outputFiles } = await build({
     entryPoints: ["tests/large-network.tsx", "src/style.css"],
     bundle: true,
@@ -19,11 +13,29 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
     define: { "process.env.NODE_ENV": '"production"' },
   });
   await page.setContent('<div id="root"></div>');
+  if (fixture)
+    await page
+      .locator("#root")
+      .evaluate(
+        (root, data) => root.setAttribute("data-graph", JSON.stringify(data)),
+        fixture,
+      );
   for (const file of outputFiles) {
     if (file.path.endsWith(".css"))
       await page.addStyleTag({ content: file.text });
     else await page.addScriptTag({ content: file.text });
   }
+}
+
+test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen", async ({
+  page,
+  browser,
+}, info) => {
+  test.skip(
+    info.project.name !== "Desktop" || !!process.env.ATLAS_URL,
+    "Nur lokale Testdaten",
+  );
+  await renderNetwork(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = (name: string) =>
     graph.getByRole("button", { name, exact: true });
@@ -88,4 +100,81 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
         .map((e) => [e.name, Math.round(e.duration)]),
     ),
   );
+});
+
+test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen getrennt", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur lokale Testdaten");
+  await renderNetwork(page, {
+    institutions: [..."XABCDEF"].map((id) => ({ id, short: id, kind: "Land" })),
+    relationships: ["AX", "BX", "CX", "DX", "AE", "BF"].map(
+      ([source, target]) => ({
+        source,
+        target,
+        id: source + target,
+        bp: null,
+        kind: "Trägerschaft",
+      }),
+    ),
+  });
+  const node = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await node("X").click();
+  await node("B").click();
+  await node("B").hover();
+  const previous = (await node("X").boundingBox())!;
+  const other = (await node("E").boundingBox())!;
+  expect(
+    Math.hypot(previous.x - other.x, previous.y - other.y),
+  ).toBeGreaterThan(previous.width);
+  await node("X").click();
+  await expect(node("X")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
+  page,
+}, info) => {
+  test.skip(
+    info.project.name !== "Desktop" || !!process.env.ATLAS_URL,
+    "Nur lokale Testdaten",
+  );
+  await renderNetwork(page);
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  await expect(graph).toBeVisible();
+  const box = (await graph.boundingBox())!;
+  const x = box.width / 2,
+    y = box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 150, y, { steps: 5 });
+  await page.mouse.up();
+  const path = await page.evaluateHandle(() => ({
+    positions: new Promise<number[]>((resolve) => {
+      document.addEventListener(
+        "click",
+        () => {
+          const samples: number[] = [];
+          const start = performance.now();
+          function read() {
+            const focus = document
+              .querySelector('[aria-pressed="true"]')
+              ?.getBoundingClientRect();
+            if (focus) samples.push(focus.x + focus.width / 2);
+            if (performance.now() - start < 550) requestAnimationFrame(read);
+            else resolve(samples);
+          }
+          requestAnimationFrame(read);
+        },
+        { once: true, capture: true },
+      );
+    }),
+  }));
+  await page.mouse.click(x + 150, y);
+  await expect(
+    graph.getByRole("button", { name: "000-0", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const samples = await path.evaluate((recording) => recording.positions);
+  expect(samples.some((left) => left > x + 5 && left < x + 149)).toBe(true);
+  expect(samples.at(-1)).toBeCloseTo(x, 0);
 });

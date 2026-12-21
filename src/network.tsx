@@ -7,9 +7,10 @@ import {
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
 import { percent } from "./model.ts";
+import type { Graph } from "./atlas.ts";
 import { Lights } from "./lights.tsx";
 import { categories } from "./symbols.ts";
-import { layout, neighborhood, type Graph, type Point } from "./layout.ts";
+import { layout, neighborhood, type Point } from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 
 function connection(from: Point, to: Point, clearance: number) {
@@ -44,7 +45,7 @@ export function Network({
   }, []);
   const { view, focus, animate, history, reset } = navigation;
   const base = useMemo(() => layout(graph), [graph]);
-  const positions = useMemo(
+  const { positions, extent: fit } = useMemo(
     () => neighborhood(base, view.focus),
     [base, view.focus],
   );
@@ -52,7 +53,7 @@ export function Network({
   const previous = history.at(-1)?.focus;
   const neighbors = active ? base.neighbors.get(active)! : undefined;
   const center = active ? positions.get(active)! : { x: 0, y: 0 };
-  const fit = neighbors ? Math.max(1, neighbors.size / 8) : base.extent;
+
   const scale = view.zoom / fit;
   const narrow = width <= 880;
   const rx = narrow
@@ -72,6 +73,29 @@ export function Network({
   const detailed = scale >= 0.72;
   const distant = scale < 0.66;
   const compact = distant && nodes.size > 100;
+  // The detailed view mounts after a canvas overview, so it has no prior
+  // DOM positions for the usual focus transition.
+  const space = useRef<HTMLDivElement>(null);
+  const overview = useRef<Map<string, Point> | null>(null);
+  useLayoutEffect(() => {
+    const start = active && overview.current?.get(active);
+    overview.current = compact ? nodes : null;
+    if (
+      !start ||
+      !animate ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    space.current?.animate(
+      [
+        {
+          transform: `translate(${start.x - width / 2}px,${start.y - height / 2}px) scale(.15)`,
+        },
+        { transform: "none" },
+      ],
+      { duration: 350, easing: "ease-out" },
+    );
+  });
   const visible = [...nodes.values()].filter(
     ({ x, y }) => x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90,
   );
@@ -120,6 +144,7 @@ export function Network({
             />
           ) : (
             <div
+              ref={space}
               className={
                 "space" +
                 (animate ? " moving" : "") +
@@ -198,11 +223,15 @@ export function Network({
                         "--tint": categories[from.kind].color,
                       } as CSSProperties
                     }
-                    title={
-                      "Kapitalbeteiligung · " + from.short + " → " + to.short
-                    }
+                    title={edge.kind + " · " + from.short + " → " + to.short}
                     aria-label={
-                      from.short + " → " + to.short + " · " + percent(edge.bp)
+                      from.short +
+                      " → " +
+                      to.short +
+                      " · " +
+                      edge.kind +
+                      " · " +
+                      percent(edge.bp)
                     }
                     onClick={() => select(edge.id)}
                   >

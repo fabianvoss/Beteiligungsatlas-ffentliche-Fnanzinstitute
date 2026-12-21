@@ -16,8 +16,15 @@ const { profile, holders, group, combined, sources, asOf } = atlas;
 type Source = (typeof sources)[number];
 export const sourcePanel = Symbol("Quellen");
 export const helpPanel = Symbol("Hilfe");
+export const calculationPanel = Symbol("Rechenweg");
 export type Selection =
-  string | { institution: string } | typeof sourcePanel | typeof helpPanel;
+  | { kind: "profile" | "relationship"; id: string }
+  | typeof calculationPanel
+  | typeof sourcePanel
+  | typeof helpPanel;
+export function capitalSelection(id: string): Selection {
+  return id === group.id ? calculationPanel : { kind: "relationship", id };
+}
 export type Select = (id: Selection) => void;
 
 function Reference({
@@ -95,7 +102,10 @@ function Profile({ select }: { select: Select }) {
       <h3>Unmittelbare Träger</h3>
       <div className="chips">
         {holders.map((h) => (
-          <button key={h.id} onClick={() => select(h.id)}>
+          <button
+            key={h.id}
+            onClick={() => select({ kind: "relationship", id: h.id })}
+          >
             {h.short}
             {!h.role.value && " · offen"}
           </button>
@@ -121,7 +131,11 @@ function Calculation({ select }: { select: Select }) {
       <p>Zusammengefasster Kapitalanteil am Stammkapital der {profile.short}</p>
       <h3>Rechenweg</h3>
       {atlas.members.map((r) => (
-        <button key={r.id} className="member" onClick={() => select(r.id)}>
+        <button
+          key={r.id}
+          className="member"
+          onClick={() => select({ kind: "relationship", id: r.id })}
+        >
           {r.short}
           <span>
             {euro(r.cents)} · {percent(r.bp)}
@@ -176,7 +190,12 @@ function Holder({
             {h.kind}
             {h.name !== h.short && " · " + h.name}
           </p>
-          <h3>Unmittelbare Beteiligung an {profile.short}</h3>
+          <h3>
+            {row.cents === null
+              ? "Kapitalbeteiligung offen"
+              : "Unmittelbare Beteiligung"}{" "}
+            an {profile.short}
+          </h3>
         </>
       ) : (
         <>
@@ -203,7 +222,7 @@ function Holder({
       </h3>
       <p>{h.note.value ?? "Einordnung offen"}</p>
       {group.members.includes(id) && (
-        <button className="outline" onClick={() => select(group.id)}>
+        <button className="outline" onClick={() => select(calculationPanel)}>
           Rechenweg {group.label} <ArrowRight size={16} />
         </button>
       )}
@@ -223,11 +242,11 @@ function Holder({
 }
 
 export function Panel({
-  id,
+  selection,
   select,
   close,
 }: {
-  id: Selection;
+  selection: Selection;
   select: Select;
   close: () => void;
 }) {
@@ -238,7 +257,7 @@ export function Panel({
   useEffect(() => {
     ref.current!.scrollTop = 0;
     ref.current!.querySelector("button")?.focus();
-  }, [id]);
+  }, [selection]);
   return (
     <dialog
       ref={ref}
@@ -255,7 +274,7 @@ export function Panel({
             <X size={21} />
           </button>
         </div>
-        {id === helpPanel ? (
+        {selection === helpPanel ? (
           <>
             <CircleHelp className="badge" size={50} />
             <h2>Den Atlas erkunden</h2>
@@ -285,7 +304,7 @@ export function Panel({
             <p>{atlas.gaps}</p>
             <p>Datenstand {date(atlas.updated)}</p>
           </>
-        ) : id === sourcePanel ? (
+        ) : selection === sourcePanel ? (
           <>
             <BookOpen className="badge" size={50} />
             <h2>Quellen</h2>
@@ -297,14 +316,14 @@ export function Panel({
               <Reference key={s.id} source={s} />
             ))}
           </>
-        ) : id === profile.id ? (
-          <Profile select={select} />
-        ) : id === group.id ? (
+        ) : selection === calculationPanel ? (
           <Calculation select={select} />
+        ) : selection.kind === "profile" && selection.id === profile.id ? (
+          <Profile select={select} />
         ) : (
           <Holder
-            id={typeof id === "string" ? id : id.institution}
-            asProfile={typeof id === "object"}
+            id={selection.id}
+            asProfile={selection.kind === "profile"}
             select={select}
           />
         )}

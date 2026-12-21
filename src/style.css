@@ -1160,3 +1160,20 @@ details {
   color: #d1e8ff;
   font-size: 14px;
 }
+@media (min-width: 761px) and (max-width: 950px) {
+  .map .legend {
+    position: static;
+    height: auto;
+    margin: 8px auto;
+  }
+  .map .summary {
+    font-size: 13px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .sun {
+    font-size: 15px;
+  }
+}

@@ -23,21 +23,18 @@ import { useNavigation } from "./navigation.ts";
 import {
   Panel,
   sourcePanel,
+  calculationPanel,
+  capitalSelection,
   helpPanel,
   type Select,
   type Selection,
 } from "./details.tsx";
-import {
-  atlas,
-  graph,
-  singles,
-  date,
-  euro,
-  percent,
-  type Row,
-} from "./model.ts";
+import { atlas, singles, date, euro, percent, type Row } from "./model.ts";
 
-const { profile, group, combined } = atlas;
+const { profile, group, combined, graph, holderCount } = atlas;
+const openRoles = atlas.holders.length - holderCount;
+const holderSummary =
+  holderCount + " Träger" + (openRoles ? " · " + openRoles + " offen" : "");
 const color = (id: string) => category(id).color;
 function Header({
   select,
@@ -183,7 +180,7 @@ function Chart({
               opacity={active && active !== r ? 0.55 : 1}
               onMouseEnter={() => hover(r)}
               onMouseLeave={() => hover()}
-              onClick={() => select(r.id)}
+              onClick={() => select(capitalSelection(r.id))}
             >
               <title>
                 {r.short} · {percent(r.bp)}
@@ -232,7 +229,7 @@ function Structure({ select, grouped }: { select: Select; grouped: boolean }) {
               <tr
                 key={r.id}
                 className={hovered === r ? "active" : ""}
-                onClick={() => select(r.id)}
+                onClick={() => select(capitalSelection(r.id))}
                 onMouseEnter={() => hover(r)}
                 onMouseLeave={() => hover(undefined)}
               >
@@ -264,7 +261,7 @@ function Structure({ select, grouped }: { select: Select; grouped: boolean }) {
           </tfoot>
         </table>
       </div>
-      <button className="calc" onClick={() => select(group.id)}>
+      <button className="calc" onClick={() => select(calculationPanel)}>
         <Calculator size={19} />
         <strong>{group.label}</strong>
         <span>
@@ -297,7 +294,9 @@ function App() {
       <div className={"stage " + (network ? "map" : "data")}>
         <Header
           select={select}
-          openResult={network ? navigation.focus : select}
+          openResult={
+            network ? navigation.focus : (id) => select({ kind: "profile", id })
+          }
         />
         <main>
           <div className="heading">
@@ -326,20 +325,13 @@ function App() {
                         percent(singles.find((r) => r.id === current.id)!.bp) +
                         " an " +
                         profile.short
-                      : profile.form.value +
+                      : (profile.form.value ?? "Rechtsform offen") +
                         " · " +
-                        atlas.holders.length +
-                        " Träger"}
+                        holderSummary}
                   </p>
                   <button
                     className="profile"
-                    onClick={() =>
-                      select(
-                        current.id === profile.id
-                          ? profile.id
-                          : { institution: current.id },
-                      )
-                    }
+                    onClick={() => select({ kind: "profile", id: current.id })}
                   >
                     Profil öffnen <ArrowUpRight size={16} />
                   </button>
@@ -357,7 +349,7 @@ function App() {
               <div>
                 <h1>
                   <button
-                    onClick={() => select(profile.id)}
+                    onClick={() => select({ kind: "profile", id: profile.id })}
                     title="Institutsprofil"
                   >
                     {profile.short}
@@ -367,7 +359,7 @@ function App() {
                 <p>{profile.name ?? "Name offen"}</p>
                 <div className="date">
                   <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
-                  {atlas.holders.length} Träger
+                  {holderSummary}
                 </div>
               </div>
             )}
@@ -386,7 +378,10 @@ function App() {
                 </button>
               </div>
               {network && grouped && (
-                <button className="summary" onClick={() => select(group.id)}>
+                <button
+                  className="summary"
+                  onClick={() => select(calculationPanel)}
+                >
                   <Calculator size={15} />
                   {group.short} · {percent(combined.bp)}{" "}
                   <ChevronRight size={15} />
@@ -395,7 +390,11 @@ function App() {
             </div>
           </div>
           {network ? (
-            <Galaxy graph={graph} navigation={navigation} select={select} />
+            <Galaxy
+              graph={graph}
+              navigation={navigation}
+              select={(id) => select({ kind: "relationship", id })}
+            />
           ) : (
             <Structure
               key={String(grouped)}
@@ -424,7 +423,11 @@ function App() {
         <span>Datenstand {date(atlas.updated)}</span>
       </footer>
       {selected && (
-        <Panel id={selected} select={select} close={() => select(undefined)} />
+        <Panel
+          selection={selected}
+          select={select}
+          close={() => select(undefined)}
+        />
       )}
     </>
   );

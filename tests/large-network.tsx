@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { Network } from "../src/network.tsx";
 import { useNavigation } from "../src/navigation.ts";
-import type { Graph } from "../src/layout.ts";
+import type { Graph } from "../src/atlas.ts";
 
 const graph: Graph = { institutions: [], relationships: [] };
 for (let i = 0; i < 441; i++) {
@@ -18,6 +18,7 @@ for (let i = 0; i < 441; i++) {
       graph.relationships.push({
         id: id + "-" + target,
         source: id,
+        kind: "Kapitalbeteiligung",
         target: prefix + target,
         bp: target === 0 ? 1250 : 5000,
       });
@@ -25,11 +26,13 @@ for (let i = 0; i < 441; i++) {
   }
 }
 
+const fixture = document.getElementById("root")!.dataset.graph;
+const network: Graph = fixture ? JSON.parse(fixture) : graph;
 function Example() {
   const navigation = useNavigation();
   return (
     <main className="map" style={{ height: "100vh" }}>
-      <Network graph={graph} navigation={navigation} select={() => {}} />
+      <Network graph={network} navigation={navigation} select={() => {}} />
     </main>
   );
 }
