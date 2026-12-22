@@ -43,6 +43,8 @@ test("BayernLB Holding AG zum 31.12.2025: mittelbare Träger und veröffentlicht
     10000,
   );
   assert.equal(holding.structure.total, null);
+  assert.equal(holding.structure.quoteTotal, 10000);
+  assert.equal(holding.structure.conflicted, false);
   assert.ok(
     holding.structure.rows.every((row) =>
       row.quote?.evidence.some(

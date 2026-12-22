@@ -84,3 +84,42 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
   }
   await expect(dialog).toContainText("Treuhand");
 });
+
+test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf", async ({
+  page,
+}, info) => {
+  const url = new URL(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  url.searchParams.set("datenstand", "nordlb-2025-12-31");
+  await page.goto(url.href);
+  const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const bank = network.getByRole("button", { name: "NORD/LB", exact: true });
+  const zoom = page.getByRole("button", { name: "Verkleinern" });
+  for (let i = 0; i < 4; i++) await zoom.click();
+  await expect(bank.locator(".core")).toBeVisible();
+  const label = bank.locator(".map-tooltip");
+  await expect(label).not.toBeVisible();
+  if (info.project.name === "Mobil") await bank.tap();
+  else {
+    await bank.hover();
+    await expect(label).toHaveText("NORD/LB");
+    await expect(label).toBeVisible();
+    await zoom.hover();
+    await expect(label).not.toBeVisible();
+    await page.keyboard.press("Tab");
+    await bank.focus();
+    await expect(label).toBeVisible();
+    await page.keyboard.press("Enter");
+  }
+  await expect(bank).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("region", { name: "Kurzvorschau" }),
+  ).toContainText("NORD/LB");
+  for (let i = 0; i < 4; i++) await zoom.click();
+  await expect(bank.locator(".core")).toBeVisible();
+  if (info.project.name !== "Mobil") {
+    await bank.hover();
+    await expect(label).toBeVisible();
+  } else await bank.tap();
+});

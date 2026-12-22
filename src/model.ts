@@ -1,6 +1,7 @@
 import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
 import { loadRegionalOverview } from "./regions.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
+import hanbg from "../data/hanbg-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
 import helaba from "../data/helaba-2025-12-31.json" with { type: "json" };
 import bayernlb from "../data/bayernlb-2025-12-31.json" with { type: "json" };
@@ -16,8 +17,17 @@ const versions = loadAtlasVersions([
     snapshot: composeSnapshot(
       {
         ...snapshot,
+        // Keep the historical profile intact and use its researched successor
+        // only in the current snapshot.
+        institutions: snapshot.institutions.map((institution) =>
+          institution.id === "hanbg"
+            ? (hanbg.institutions?.find((i) => i.id === institution.id) ??
+              institution)
+            : institution,
+        ),
         gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen, Stimmrechte und Organrechte noch nicht untersucht.",
       },
+      hanbg,
       lbbw,
       helaba,
       bayernlb,

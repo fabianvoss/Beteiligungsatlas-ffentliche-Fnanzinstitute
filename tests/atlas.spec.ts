@@ -30,9 +30,16 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   }
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const table = panel.getByRole("table");
-  await expect(
-    panel.getByRole("img", { name: /Kapitalstruktur/ }),
-  ).toBeVisible();
+  const ring = panel.getByRole("img", { name: /Kapitalstruktur/ });
+  await expect(ring).toBeVisible();
+  const hanbgArc = await ring
+    .locator("circle")
+    .first()
+    .getAttribute("stroke-dasharray");
+  expect(Number(hanbgArc!.split(" ")[0])).toBeCloseTo(
+    (155905786859 / 318216497531) * 100 - 0.35,
+    8,
+  );
   await expect(table).toContainText("3.182.164.975,31");
   await expect(table).toContainText("48,99 %");
   await expect(table).not.toContainText("58,11 %");
@@ -265,7 +272,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
     await page.mouse.wheel(0, 480);
   }
   await expect(graph.getByText("48,99 %")).toHaveCount(0);
-  await expect(graph.getByText("HanBG", { exact: true })).toHaveCount(0);
+  await expect(graph.getByText("HanBG", { exact: true })).not.toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const reset = page.getByRole("button", { name: "Gesamtansicht" });
   if (mobile) await reset.tap();
@@ -302,7 +309,7 @@ test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
   await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Verkleinern" }).click();
   await page.getByRole("button", { name: "Verkleinern" }).click();
-  await expect(graph.getByText("NORD/LB", { exact: true })).toHaveCount(0);
+  await expect(graph.getByText("NORD/LB", { exact: true })).not.toBeVisible();
   const lights = await sizes();
   expect(lights[0][0]).toBeLessThan(detail[0][0]);
   for (const size of lights) expect(size).toEqual(lights[0]);
@@ -327,7 +334,7 @@ test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   await page.getByRole("button", { name: /Datenstand/ }).click();
   const panel = page.getByRole("dialog");
   await expect(panel).toContainText("NORD/LB und unmittelbare Träger");
-  await expect(panel).toContainText("21.12.2026");
+  await expect(panel).toContainText("22.12.2026");
   await expect(panel).toContainText("31.12.2025");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Hilfe" }).click();
@@ -405,4 +412,54 @@ test("Zurück erhält den aufgeklappten Rechenweg und den gezoomten Kartenaussch
     page.getByRole("region", { name: "Kurzvorschau" }),
   ).toContainText("NORD/LB");
   await expect.poll(position).toBe(before);
+});
+
+test("HanBG zeigt das Stammkapital des Landes Niedersachsen im aktuellen Profil", async ({
+  page,
+}, info) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const search = page.getByRole("searchbox");
+  await search.fill("HanBG");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const panel = page.getByRole("dialog");
+  const ring = panel.getByRole("img", {
+    name: "Kapitalstruktur nach Anteilen",
+  });
+  const table = panel.getByRole("table");
+  await expect(ring.locator("circle")).toHaveCount(1);
+  await expect(
+    table.getByRole("row", { name: /Land Niedersachsen/ }),
+  ).toContainText("315.978.000,00 €");
+  await expect(table).toContainText("100,00 %");
+  await expect(table.locator("i")).toHaveCSS(
+    "background-color",
+    "rgb(157, 202, 255)",
+  );
+  await expect(panel).toContainText("48,99 %");
+  await ring.scrollIntoViewIfNeeded();
+  const box = (await ring.boundingBox())!;
+  const x = box.x + box.width * 0.9,
+    y = box.y + box.height * 0.5;
+  if (info.project.name === "Mobil") await page.touchscreen.tap(x, y);
+  else {
+    await page.mouse.move(x, y);
+    await expect(panel.locator(".chart .center")).toContainText(
+      "Land Niedersachsen",
+    );
+    await page.mouse.click(x, y);
+  }
+  await expect(panel).toContainText(
+    "315.978.000,00 € von 315.978.000,00 € Stammkapital",
+  );
+  await panel
+    .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })
+    .click();
+  await expect(
+    panel
+      .getByRole("link", { name: /Geschäftsbericht 2025 der HanBG/ })
+      .first(),
+  ).toHaveAttribute("href", /#page=15$/);
 });

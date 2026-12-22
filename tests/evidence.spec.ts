@@ -111,6 +111,10 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
   await expect(table.getByRole("row", { name: /HanBG/ })).toContainText(
     "offen",
   );
+  await expect(panel.getByRole("img", { name: /Kapitalstruktur/ })).toHaveCount(
+    0,
+  );
+  await expect(panel).toContainText("Quellenkonflikt in der Kapitalstruktur");
   await table.getByRole("button", { name: "Beziehung zu HanBG" }).click();
   await expect(panel).toContainText("Welcher Betrag ist maßgeblich?");
   await expect(panel).toContainText("Keine Rundungsdifferenz");

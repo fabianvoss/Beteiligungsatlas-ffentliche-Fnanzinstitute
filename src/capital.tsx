@@ -36,7 +36,9 @@ function Chart({
         aria-label="Kapitalstruktur nach Anteilen"
       >
         {structure.rows.map((r, i) => {
-          const share = Number(r.cents) / Number(structure.base);
+          const share = structure.complete
+            ? Number(r.cents) / Number(structure.base)
+            : r.bp! / structure.quoteTotal!;
           const length = share * 100;
           const gap = Math.min(0.35, length / 5);
           const start = offset;
@@ -73,10 +75,15 @@ function Chart({
             <b>{percent(active.bp)}</b>
             <span>{euro(active.cents)}</span>
           </>
-        ) : (
+        ) : structure.complete ? (
           <>
             <span>{structure.basisLabel}</span>
             <strong>{euro(structure.base)}</strong>
+          </>
+        ) : (
+          <>
+            <span>Kapitalquoten (gerundet)</span>
+            <strong>{percent(structure.quoteTotal)}</strong>
           </>
         )}
       </div>
@@ -136,21 +143,32 @@ export function Capital({
 }) {
   const [active, hover] = useState<Connection>();
   const { structure: s } = profile;
+  const showChart = !s.conflicted && (s.complete || (s.quoteTotal ?? 0) > 0);
   if (s.status === "entfällt") return null;
   if (s.status === "nicht erfasst")
     return <p>Kapitalstruktur noch nicht erfasst.</p>;
   return (
     <section>
       <h3>Kapitalstruktur</h3>
-      {s.complete ? (
-        <Chart structure={s} hover={hover} active={active} select={select} />
+      {showChart ? (
+        <>
+          {!s.complete && (
+            <p>
+              Ring nach belegten, gerundeten Kapitalquoten. {s.basisLabel} ·{" "}
+              {euro(s.base)}
+            </p>
+          )}
+          <Chart structure={s} hover={hover} active={active} select={select} />
+        </>
       ) : (
         <p>
-          {s.status === "teilweise"
-            ? "Die Kapitalstruktur ist erst teilweise erfasst."
-            : s.rows.every((r) => r.bp !== null)
-              ? "Kapitalquoten sind belegt. Exakte Einzelbeträge sind teilweise offen."
-              : "Einzelne Nachweise fehlen."}{" "}
+          {s.conflicted
+            ? "Quellenkonflikt in der Kapitalstruktur."
+            : s.status === "teilweise"
+              ? "Die Kapitalstruktur ist erst teilweise erfasst."
+              : s.rows.every((r) => r.bp !== null)
+                ? "Kapitalquoten sind belegt. Exakte Einzelbeträge sind teilweise offen."
+                : "Einzelne Nachweise fehlen."}{" "}
           {s.basisLabel} · {euro(s.base)}
         </p>
       )}
@@ -186,7 +204,7 @@ export function Capital({
             >
               <td>
                 <div>
-                  {s.complete && (
+                  {showChart && (
                     <i style={{ background: colors[i % colors.length] }} />
                   )}
                   <Name id={r.source} select={select} />

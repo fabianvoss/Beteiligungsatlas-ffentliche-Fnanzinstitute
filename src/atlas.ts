@@ -442,6 +442,16 @@ function capitalStructure(
     : !open && status === "vollständig" && rows.every((r) => r.bp !== null)
       ? rows.reduce((sum, r) => sum + r.bp!, 0)
       : null;
+  const conflicted = Boolean(
+    target.capital?.conflict ||
+    target.capitalBasis?.conflict ||
+    rows.some(
+      (r) =>
+        r.capital?.conflict ||
+        r.quote?.conflict ||
+        r.capitalParticipation?.conflict,
+    ),
+  );
   const groups = summaries.map((g) => {
     const members = rows.filter((r) => g.members.includes(r.source));
     if (members.length !== g.members.length)
@@ -467,6 +477,7 @@ function capitalStructure(
     known,
     complete,
     quoteTotal,
+    conflicted,
     groups,
   };
 }

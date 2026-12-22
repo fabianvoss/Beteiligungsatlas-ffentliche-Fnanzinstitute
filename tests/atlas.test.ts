@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { composeSnapshot, loadAtlas, loadAtlasVersions } from "../src/atlas.ts";
 import { example, partialExample } from "./example.ts";
+import { atlas, reference } from "../src/model.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
 test("Acht unmittelbare Träger gemäß Satzung vom 20.06.2025, §§ 2 und 3", () => {
@@ -502,6 +503,7 @@ test("Eine offene Bezugsgröße hält abhängige Einzel- und Gruppenquoten offen
   });
   const conflicted = loadAtlas(data).profile("nordlb").structure;
   assert.equal(conflicted.complete, false);
+  assert.equal(conflicted.conflicted, true);
   assert.equal(conflicted.quoteTotal, null);
   assert.equal(conflicted.groups[0].published.value, null);
   assert.ok(conflicted.rows.every((r) => r.bp === null));
@@ -622,4 +624,30 @@ test("Historische Fundstellen bleiben als Kontext mit tatsächlichem Datum verf�
   assert.equal(atlas.profile("nordlb").structure.complete, true);
   data.relationships[0].capital.evidence.push(historic);
   assert.throws(() => loadAtlas(data), /Zeitangaben/);
+});
+
+test("HanBG: Alleingesellschafter und Stammkapital im aktuellen Datenstand; historischer Referenzfall erhalten", () => {
+  const profile = atlas.profile("hanbg");
+  assert.equal(profile.structure.complete, true);
+  assert.equal(profile.structure.base, 31597800000n);
+  assert.deepEqual(
+    profile.structure.rows.map((r) => [r.id, r.source, r.cents, r.bp]),
+    [["ni-hanbg", "ni", 31597800000n, 10000]],
+  );
+  assert.ok(
+    profile.structure.rows[0].capital?.evidence.some((e) =>
+      e.location.includes("S. 15"),
+    ),
+  );
+  assert.ok(
+    profile.structure.rows[0].quote?.evidence.some((e) =>
+      e.location.includes("S. 21"),
+    ),
+  );
+  assert.equal(
+    profile.investments.find((r) => r.target === "nordlb")?.bp,
+    4899,
+  );
+  assert.equal(reference.profile("hanbg").structure.status, "nicht erfasst");
+  assert.ok(!reference.graph.relationships.some((r) => r.id === "ni-hanbg"));
 });

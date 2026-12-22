@@ -1384,3 +1384,50 @@ h2 .name {
     padding: 14px;
   }
 }
+
+.map-tooltip {
+  position: absolute;
+  z-index: 4;
+  width: max-content;
+  max-width: 240px;
+  white-space: normal;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 5px 9px;
+  border: 1px solid #53667c;
+  border-radius: 8px;
+  background: #06101e;
+  color: #fff;
+  pointer-events: none;
+}
+.planet .map-tooltip {
+  display: none;
+  left: calc(50% + var(--tooltip-shift, 0px));
+  right: auto;
+  top: auto;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 240px;
+  white-space: normal;
+  font-size: 13px;
+}
+.planet .map-tooltip[data-below="true"] {
+  top: calc(100% + 9px);
+  bottom: auto;
+}
+.planet:is(:hover, :focus-visible):has(.map-tooltip) {
+  opacity: 1;
+  z-index: 4;
+}
+.planet:is(:hover, :focus-visible) .map-tooltip {
+  display: block;
+}
+.light-tooltip {
+  transform: translate(-50%, calc(-100% - 9px));
+}
+.light-tooltip[data-below="true"] {
+  transform: translate(-50%, 9px);
+}

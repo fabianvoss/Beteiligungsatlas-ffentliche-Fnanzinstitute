@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { Institution, Relationship } from "./atlas.ts";
 import type { Point } from "./layout.ts";
 import { categories } from "./symbols.ts";
@@ -37,7 +37,22 @@ export function Lights({
   focus: (id: string) => void;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [hovered, setHovered] = useState<Placed>();
+  function nearest(e: MouseEvent<HTMLCanvasElement>) {
+    let match: Placed | undefined;
+    let distance = 9 ** 2;
+    const { offsetX, offsetY } = e.nativeEvent;
+    for (const node of nodes.values()) {
+      const d = (node.x - offsetX) ** 2 + (node.y - offsetY) ** 2;
+      if (d < distance) {
+        match = node;
+        distance = d;
+      }
+    }
+    return match;
+  }
   useLayoutEffect(() => {
+    setHovered(undefined);
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const ratio = Math.min(2, window.devicePixelRatio);
@@ -59,25 +74,35 @@ export function Lights({
       ctx.drawImage(halos[kind], x - 5, y - 5, 10, 10);
     }
   }, [width, height, nodes, relationships]);
+  const margin = Math.min(width / 2, 130);
   return (
-    <canvas
-      ref={ref}
-      style={{ width, height }}
-      onClick={(e) => {
-        let nearest,
-          distance = 9;
-        for (const node of nodes.values()) {
-          const d = Math.hypot(
-            node.x - e.nativeEvent.offsetX,
-            node.y - e.nativeEvent.offsetY,
-          );
-          if (d < distance) {
-            nearest = node;
-            distance = d;
-          }
-        }
-        if (nearest) focus(nearest.id);
-      }}
-    />
+    <>
+      <canvas
+        ref={ref}
+        style={{ width, height }}
+        onPointerMove={(e) => {
+          if (!e.buttons && e.pointerType !== "touch") setHovered(nearest(e));
+        }}
+        onPointerLeave={() => setHovered(undefined)}
+        onPointerDown={() => setHovered(undefined)}
+        onClick={(e) => {
+          const node = nearest(e);
+          if (node) focus(node.id);
+        }}
+      />
+      {hovered && (
+        <div
+          className="map-tooltip light-tooltip"
+          role="tooltip"
+          data-below={hovered.y < 42}
+          style={{
+            left: Math.min(width - margin, Math.max(margin, hovered.x)),
+            top: hovered.y,
+          }}
+        >
+          {hovered.short}
+        </div>
+      )}
+    </>
   );
 }

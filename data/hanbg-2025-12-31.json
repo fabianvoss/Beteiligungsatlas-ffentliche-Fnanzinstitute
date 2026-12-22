@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-22",
+  "scope": "Kapitalstruktur der HanBG",
+  "gaps": "Weitere eigene Beteiligungen der HanBG sind noch nicht erfasst.",
+  "sources": [
+    {
+      "id": "hanbg-bericht-2025",
+      "title": "Geschäftsbericht 2025 der HanBG",
+      "publisher": "Hannoversche Beteiligungsgesellschaft Niedersachsen mbH",
+      "url": "https://www.mf.niedersachsen.de/download/89481/Geschaeftsbericht_2025_nicht_barrierefrei_wird_nachgeliefert_.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "to": null,
+      "from": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "hanbg",
+      "short": "HanBG",
+      "name": "Hannoversche Beteiligungsgesellschaft Niedersachsen mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "HanBG"
+        }
+      ],
+      "structure": "vollständig",
+      "capital": {
+        "value": "31597800000",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 15 · Bilanz zum 31.12.2025 · Passiva",
+            "extract": "Gezeichnetes Kapital 315.978.000,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 4 · B. Struktur der Gesellschaft",
+            "extract": "Stammkapital der Gesellschaft beträgt € 315.978.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 4 · B. Struktur der Gesellschaft",
+            "extract": "Stammkapital der Gesellschaft beträgt € 315.978.000",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 15 · Bilanz zum 31.12.2025 · Passiva",
+            "extract": "Gezeichnetes Kapital 315.978.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ni-hanbg",
+      "source": "ni",
+      "target": "hanbg",
+      "capital": {
+        "value": "31597800000",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 15 · Bilanz zum 31.12.2025 · Passiva",
+            "extract": "Gezeichnetes Kapital 315.978.000,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 21 · Anhang · V. Sonstige Angaben · Gesellschafter",
+            "extract": "Alleingesellschafter ist das Land Niedersachsen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 6 · D. Übersicht der Beteiligungsverhältnisse",
+            "extract": "Land Niedersachsen · 100 % · HanBG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "S. 21 · Anhang · V. Sonstige Angaben · Gesellschafter",
+            "extract": "Alleingesellschafter ist das Land Niedersachsen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Niedersachsen",
+      "group": "HanBG",
+      "institutions": ["hanbg"],
+      "relationship": "Unmittelbare Kapitalbeteiligungen",
+      "status": "geprüft",
+      "checked": "2026-12-22",
+      "universe": "Geschäftsbericht 2025 der HanBG, Beteiligungsübersicht, Bilanz und Anhang",
+      "reason": "Das Land Niedersachsen hält als Alleingesellschafter das vollständige Stammkapital. Beteiligungsübersicht und Jahresabschluss stimmen überein.",
+      "evidence": [
+        {
+          "source": "hanbg-bericht-2025",
+          "location": "S. 6 · D. Übersicht der Beteiligungsverhältnisse",
+          "extract": "Land Niedersachsen · 100 % · HanBG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hanbg-bericht-2025",
+          "location": "S. 15 · Bilanz zum 31.12.2025 · Passiva",
+          "extract": "Gezeichnetes Kapital 315.978.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hanbg-bericht-2025",
+          "location": "S. 21 · Anhang · V. Sonstige Angaben · Gesellschafter",
+          "extract": "Alleingesellschafter ist das Land Niedersachsen.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

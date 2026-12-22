@@ -288,6 +288,10 @@ export function Network({
                     ? parent.y > y
                     : y < height / 2;
                 const dim = active && id !== active && !neighbors?.has(id);
+                const tooltip = distant || dim;
+                const margin = Math.min(width / 2, 130);
+                const tooltipShift =
+                  Math.min(width - margin, Math.max(margin, x)) - x;
                 return (
                   <button
                     key={id}
@@ -322,8 +326,22 @@ export function Network({
                     ) : (
                       <>
                         <Icon strokeWidth={1.6} />
-                        <span>{short}</span>
+                        {!tooltip && <span>{short}</span>}
                       </>
+                    )}
+                    {tooltip && (
+                      <span
+                        className="map-tooltip"
+                        aria-hidden="true"
+                        data-below={y < 65}
+                        style={
+                          {
+                            "--tooltip-shift": `${tooltipShift}px`,
+                          } as CSSProperties
+                        }
+                      >
+                        {short}
+                      </span>
                     )}
                   </button>
                 );

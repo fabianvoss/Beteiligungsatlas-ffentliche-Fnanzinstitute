@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 
 test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Anteilen", async ({
   page,
-}) => {
+}, info) => {
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
@@ -30,15 +30,43 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await panel
     .getByRole("button", { name: "BayernLB Holding AG", exact: true })
     .click();
+  const ring = panel.getByRole("img", {
+    name: "Kapitalstruktur nach Anteilen",
+  });
+  await expect(ring.locator("circle")).toHaveCount(2);
+  await expect(panel.locator(".chart .center")).toContainText("100,00 %");
+  await expect(panel).toContainText(
+    "Ring nach belegten, gerundeten Kapitalquoten",
+  );
+  await expect(table.locator("i")).toHaveCount(2);
+  await expect(ring.locator("circle").first()).toHaveAttribute(
+    "stroke",
+    "#9dcaff",
+  );
+  await expect(table.locator("i").first()).toHaveCSS(
+    "background-color",
+    "rgb(157, 202, 255)",
+  );
   await expect(table).toContainText("80,17 %");
   await expect(table).toContainText("19,83 %");
   await expect(table.getByRole("row", { name: /Summe/ })).toContainText(
     "100,00 %",
   );
   await expect(table).toContainText("offen");
-  await table
-    .getByRole("button", { name: "Beziehung zu Freistaat Bayern" })
-    .click();
+  await ring.scrollIntoViewIfNeeded();
+  const box = (await ring.boundingBox())!;
+  const x = box.x + box.width * 0.9,
+    y = box.y + box.height * 0.5;
+  if (info.project.name === "Mobil") await page.touchscreen.tap(x, y);
+  else {
+    await page.mouse.move(x, y);
+    await expect(panel.locator(".chart .center")).toContainText(
+      "Freistaat Bayern",
+    );
+    await expect(panel.locator(".chart .center")).toContainText("80,17 %");
+    await expect(panel.locator(".chart .center")).toContainText("offen");
+    await page.mouse.click(x, y);
+  }
   await expect(panel).toContainText("mittelbarer Träger");
   await panel
     .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })

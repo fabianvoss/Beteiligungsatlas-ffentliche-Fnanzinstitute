@@ -6,7 +6,7 @@ Diese Festlegungen beschreiben die Bereinigung des ersten NORD/LB-Durchlaufs. Di
 
 Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom, Hilfe und ein dezenter Zugang zum Datenstand. Die bisherige Fußzeile und die globale Quellenliste entfallen. Die Hilfe erklärt die Bedienung unabhängig vom aktuellen Datenbestand.
 
-Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten stehen an den jeweiligen Verbindungen. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
+Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Lichtpunkte und verblasste Piktogramme zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung. Bei einzeln dargestellten Institutionen zeigt auch der Tastaturfokus den Namen. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten stehen an den jeweiligen Verbindungen. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
 Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
@@ -38,7 +38,7 @@ Der Datenstand öffnet eine Übersicht über Recherchefortschritt und Abdeckung.
 
 ## Beträge, Quoten und mehrere Rollen
 
-Bei vollständiger und belegter Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Bei einer Teilerhebung oder fehlenden Nachweisen zeigt die Tabelle die belegten Beträge mit einer Teilsumme und kennzeichnet offene Angaben. Ein Ring setzt eine vollständige Aufstellung mit centgenauen, gegen die belegte Bezugsgröße abgestimmten Kapitalbeträgen voraus. Sind bei vollständiger Aufstellung veröffentlichte Quoten belegt, wird ihre Summe unter Berücksichtigung der quellenseitigen Rundung unabhängig von der Verfügbarkeit centgenauer Beträge ausgewiesen.
+Bei vollständiger, belegter und widerspruchsfreier Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Mit centgenauen, gegen die belegte Bezugsgröße abgestimmten Kapitalbeträgen richten sich die Segmente nach diesen Beträgen. Sind sämtliche Kapitalquoten belegt und unter Berücksichtigung der quellenseitigen Rundung abgestimmt, kann die Kapitalstruktur auch bei offenen Beträgen als Ring erscheinen. Die Beschriftung weist die gerundeten Quoten und ihre veröffentlichte bzw. berechnete Summe aus. Bei einer Teilerhebung, fehlenden Quoten oder einem Quellenkonflikt zeigt die Tabelle die belegten Angaben und kennzeichnet offene Werte.
 
 Eine Linie kann sowohl eine Trägerschaft als auch eine Kapitalbeteiligung in derselben Richtung darstellen. Die Details unterscheiden beide Rollen und ihre Rechtsgrundlagen. Eine Trägerschaft allein begründet keine Kapitalquote.
 

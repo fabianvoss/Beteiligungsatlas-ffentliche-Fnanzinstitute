@@ -171,6 +171,12 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
       );
     }),
   }));
+  await page.mouse.move(x + 150, y);
+  await expect(graph.getByRole("tooltip")).toHaveText("000-0");
+  await page.mouse.move(x + 150, 0);
+  await expect(graph.getByRole("tooltip")).toHaveCount(0);
+  await page.mouse.move(x + 150, y);
+  await expect(graph.getByRole("tooltip")).toHaveText("000-0");
   await page.mouse.click(x + 150, y);
   await expect(
     graph.getByRole("button", { name: "000-0", exact: true }),
@@ -178,4 +184,47 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
   const samples = await path.evaluate((recording) => recording.positions);
   expect(samples.some((left) => left > x + 5 && left < x + 149)).toBe(true);
   expect(samples.at(-1)).toBeCloseTo(x, 0);
+});
+
+test("Verblasste Piktogramme zeigen beim Überfahren und Tastaturfokus ihren Namen", async ({
+  page,
+}, info) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur lokale Testdaten");
+  await renderNetwork(page, {
+    institutions: [..."XABCD"].map((id) => ({ id, short: id, kind: "Land" })),
+    relationships: ["AX", "BX", "CX", "DX"].map(([source, target]) => ({
+      source,
+      target,
+      id: source + target,
+      bp: null,
+      kind: "Trägerschaft",
+      kinds: ["Trägerschaft"],
+    })),
+  });
+  const node = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await node("A").click();
+  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await page.getByRole("button", { name: "Verkleinern" }).click();
+  const dim = node("B");
+  await expect(dim).toHaveClass(/fade/);
+  await expect(dim.locator("svg")).toBeVisible();
+  const label = dim.locator(".map-tooltip");
+  await expect(label).not.toBeVisible();
+  if (info.project.name === "Mobil") {
+    await dim.tap();
+    await expect(dim).toHaveAttribute("aria-pressed", "true");
+    await expect(dim.getByText("B", { exact: true })).toBeVisible();
+  } else {
+    await dim.hover();
+    await expect(label).toBeVisible();
+    await expect(label).toHaveText("B");
+    await page.getByRole("button", { name: "Gesamtansicht" }).hover();
+    await expect(label).not.toBeVisible();
+    await page.keyboard.press("Tab");
+    await dim.focus();
+    await expect(label).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(dim).toHaveAttribute("aria-pressed", "true");
+  }
 });
