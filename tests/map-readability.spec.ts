@@ -123,3 +123,116 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
     await expect(label).toBeVisible();
   } else await bank.tap();
 });
+
+test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const search = page.getByRole("searchbox");
+  const dialog = page.getByRole("dialog");
+  const cases = [
+    {
+      focus: "HanBG",
+      title:
+        "Land Niedersachsen → NORD/LB · Trägerschaft und Kapitalbeteiligung",
+      names: ["Land Niedersachsen", "NORD/LB"],
+      quota: "9,12 %",
+    },
+    {
+      focus: "Land Niedersachsen",
+      title: "HanBG → NORD/LB · Trägerschaft und Kapitalbeteiligung",
+      names: ["HanBG", "NORD/LB"],
+      quota: "48,99 %",
+    },
+    {
+      focus: "NORD/LB",
+      title: "Land Niedersachsen → HanBG · Kapitalbeteiligung",
+      names: ["Land Niedersachsen", "HanBG"],
+      quota: "100,00 %",
+    },
+  ];
+  for (const { focus, title, names, quota } of cases) {
+    await search.fill(focus);
+    await search.press("Enter");
+    const active = network.getByRole("button", { name: focus, exact: true });
+    await expect(active).toHaveAttribute("aria-pressed", "true");
+    for (const name of names)
+      await expect(
+        network.getByRole("button", { name, exact: true }),
+      ).toBeVisible();
+    const arrow = network.locator(".edge.fade").filter({
+      has: page.locator("title", { hasText: title }),
+    });
+    const path = arrow.locator("path[marker-end]");
+    // Horizontal SVG paths can have a zero-height bounding box even
+    // though their stroke is painted and selectable.
+    await expect(path).toHaveCount(1);
+    expect(
+      await path.evaluate((el: SVGPathElement) => el.getTotalLength()),
+    ).toBeGreaterThan(0);
+    await expect(arrow.locator("title")).toHaveText(title);
+    await expect(arrow).toHaveCSS("opacity", "0.36");
+    // Secondary connections remain unlabeled and selectable on the line.
+    await expect(
+      network.getByRole("button", { name: title + " · " + quota, exact: true }),
+    ).toHaveCount(0);
+    const activeBox = (await active.boundingBox())!;
+    // The middle of the connecting path must lie clear of the focused
+    // symbol, including when the focus has exactly two neighbors.
+    const middle = await path.evaluate((el: SVGPathElement) => {
+      const p = el
+        .getPointAtLength(el.getTotalLength() / 2)
+        .matrixTransform(el.getScreenCTM()!);
+      return { x: p.x, y: p.y };
+    });
+    expect(
+      Math.hypot(
+        middle.x - activeBox.x - activeBox.width / 2,
+        middle.y - activeBox.y - activeBox.height / 2,
+      ),
+    ).toBeGreaterThan(activeBox.width / 2 + 8);
+    // Find a real, exposed point of the arrow to verify that the SVG
+    // connection itself can be opened.
+    const point = await path.evaluate((el: SVGPathElement) => {
+      for (let i = 3; i <= 17; i++) {
+        const p = el
+          .getPointAtLength((el.getTotalLength() * i) / 20)
+          .matrixTransform(el.getScreenCTM()!);
+        if (
+          document.elementFromPoint(p.x, p.y)?.closest(".edge") ===
+          el.parentElement
+        )
+          return { x: p.x, y: p.y };
+      }
+      return null;
+    });
+    expect(point).not.toBeNull();
+    if (info.project.name === "Mobil")
+      await page.touchscreen.tap(point!.x, point!.y);
+    else {
+      await page.mouse.move(point!.x, point!.y);
+      await expect(arrow).toHaveCSS("cursor", "pointer");
+      await page.mouse.click(point!.x, point!.y);
+    }
+    for (const name of names) await expect(dialog).toContainText(name);
+    await expect(dialog).toContainText(quota);
+    await dialog.getByRole("button", { name: "Schließen" }).click();
+    await expect(active).toHaveAttribute("aria-pressed", "true");
+  }
+  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  const capital = page.getByRole("checkbox", {
+    name: "Kapitalbeteiligung",
+    exact: true,
+  });
+  const cross = network.locator(".edge.fade").filter({
+    has: page.locator("title", { hasText: /Land Niedersachsen → HanBG/ }),
+  });
+  await capital.uncheck();
+  await expect(cross).toHaveCount(0);
+  await capital.check();
+  await expect(cross).toHaveCount(1);
+});

@@ -95,7 +95,19 @@ export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
     // doesn't unnecessarily swap the two sides of the network.
     const start = ids.findIndex((id) => angle(id) >= -Math.PI / 2);
     if (start > 0) ids.push(...ids.splice(0, start));
-    ring(ids, center, extent, positions);
+    if (ids.length === 2) {
+      // Leave space between the two neighbors and the center for the
+      // relationship between them. An opposite pair would hide that link.
+      ids.forEach((id, i) => {
+        const angle = Math.PI / 4 + i * (Math.PI / 2);
+        positions.set(id, {
+          x: center.x + extent * Math.cos(angle),
+          y: center.y + extent * Math.sin(angle),
+        });
+      });
+    } else {
+      ring(ids, center, extent, positions);
+    }
   }
   // Keep the new neighborhood clear. Only move a background institution
   // if it would otherwise obscure a direct neighbor.

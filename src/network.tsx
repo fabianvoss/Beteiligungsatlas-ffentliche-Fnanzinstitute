@@ -31,14 +31,65 @@ function markerId(kind: RelationshipKind) {
   return "tip-" + relationshipKinds.indexOf(kind);
 }
 
-function connection(from: Point, to: Point, clearance: number) {
+function between(from: Point, to: Point, t: number): Point {
+  return {
+    x: from.x + (to.x - from.x) * t,
+    y: from.y + (to.y - from.y) * t,
+  };
+}
+
+function connection(from: Point, to: Point, clearance: number, around?: Point) {
   const x = to.x - from.x,
     y = to.y - from.y;
   const length = Math.hypot(x, y) || 1;
   const end = Math.max(0, 1 - clearance / length);
+  const label = { left: from.x + x * end * 0.46, top: from.y + y * end * 0.46 };
+  if (around) {
+    const nx = -y / length,
+      ny = x / length;
+    const dx = around.x - from.x,
+      dy = around.y - from.y;
+    const t = (dx * x + dy * y) / length ** 2;
+    const signedDistance = dx * nx + dy * ny;
+    const margin = clearance + 16;
+    if (t > 0 && t < 1 && Math.abs(signedDistance) < margin) {
+      // Bend the chord away from the focused institution. For an exactly
+      // opposite pair, prefer the left side, away from its usual label.
+      const side =
+        Math.abs(signedDistance) < 0.01
+          ? nx > 0 || (nx === 0 && ny < 0)
+            ? -1
+            : 1
+          : -Math.sign(signedDistance);
+      const offset = Math.min(
+        length * 0.55,
+        (margin - Math.abs(signedDistance)) / (2 * t * (1 - t)),
+      );
+      const control = {
+        x: from.x + x / 2 + nx * side * offset,
+        y: from.y + y / 2 + ny * side * offset,
+      };
+      // Shorten the quadratic curve along its final tangent so the arrow
+      // reaches the rim of the target symbol even on a curved connection.
+      const tangent = Math.hypot(to.x - control.x, to.y - control.y) || 1;
+      const fraction = Math.max(0, 1 - clearance / (2 * tangent));
+      const clippedControl = between(from, control, fraction);
+      const clippedEnd = between(
+        clippedControl,
+        between(control, to, fraction),
+        fraction,
+      );
+      return {
+        path: `M ${from.x} ${from.y} Q ${clippedControl.x} ${clippedControl.y} ${clippedEnd.x} ${clippedEnd.y}`,
+        control: clippedControl,
+        label,
+      };
+    }
+  }
   return {
     path: `M ${from.x} ${from.y} L ${from.x + x * end} ${from.y + y * end}`,
-    label: { left: from.x + x * end * 0.46, top: from.y + y * end * 0.46 },
+    control: from,
+    label,
   };
 }
 
@@ -127,16 +178,22 @@ export function Network({
         .flatMap((edge) => {
           const from = nodes.get(edge.source)!,
             to = nodes.get(edge.target)!;
-          if (
-            Math.max(from.x, to.x) < 0 ||
-            Math.min(from.x, to.x) > width ||
-            Math.max(from.y, to.y) < 0 ||
-            Math.min(from.y, to.y) > height
-          )
-            return [];
           const direct =
             !active || edge.source === active || edge.target === active;
           const clearance = distant ? 6 : narrow ? 28 : 40;
+          const { path, label, control } = connection(
+            from,
+            to,
+            clearance,
+            direct ? undefined : nodes.get(active!),
+          );
+          if (
+            Math.max(from.x, to.x, control.x) < 0 ||
+            Math.min(from.x, to.x, control.x) > width ||
+            Math.max(from.y, to.y, control.y) < 0 ||
+            Math.min(from.y, to.y, control.y) > height
+          )
+            return [];
           const kind = edge.kinds.includes("Kapitalbeteiligung")
             ? "Kapitalbeteiligung"
             : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
@@ -149,7 +206,8 @@ export function Network({
               kind,
               caption,
               title,
-              ...connection(from, to, clearance),
+              path,
+              label,
             },
           ];
         })
@@ -267,15 +325,16 @@ export function Network({
                 const { Icon, color } = categories[kind];
 
                 const branching = base.neighbors.get(id)!.size > 1;
-                // Near the top and bottom of a crowded mobile neighborhood,
-                // keep labels outside the ring so adjacent symbols stay clear.
+                // Keep mobile labels clear of the line between a pair of
+                // neighbors and of the top and bottom of a crowded ring.
                 const verticalLabel =
                   narrow &&
                   neighbors &&
-                  neighbors.size >= 8 &&
                   neighbors.has(id) &&
-                  Math.abs((y - height / 2 - view.y) / ry) >
-                    Math.abs((x - width / 2 - view.x) / rx);
+                  (neighbors.size === 2 ||
+                    (neighbors.size >= 8 &&
+                      Math.abs((y - height / 2 - view.y) / ry) >
+                        Math.abs((x - width / 2 - view.x) / rx)));
                 const left =
                   branching && narrow
                     ? x > width / 2
