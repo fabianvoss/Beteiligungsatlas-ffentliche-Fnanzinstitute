@@ -1,0 +1,180 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-21",
+  "groups": [
+    {
+      "name": "Landesbank-Konzerne",
+      "sources": [
+        "dsgv-finanzgruppe-in-zahlen-2025",
+        "dsgv-landesbanken-liste"
+      ],
+      "basis": "Fünf Landesbank-Konzerne laut DSGV-Verbundstatistik 2025. Die DSGV-Webseite nennt zusätzlich die ehemalige Landesbank Berlin/Berliner Sparkasse. Die fünf Konzerne sind in separaten Tickets geprüft.",
+      "entries": [
+        {
+          "id": "nordlb",
+          "name": "Norddeutsche Landesbank – Girozentrale –",
+          "status": "erfasst",
+          "ticket": 2,
+          "region": "Niedersachsen, Sachsen-Anhalt"
+        },
+        {
+          "id": "lbbw",
+          "name": "Landesbank Baden-Württemberg",
+          "status": "erfasst",
+          "ticket": 4,
+          "region": "Baden-Württemberg"
+        },
+        {
+          "id": "helaba",
+          "name": "Landesbank Hessen-Thüringen Girozentrale",
+          "status": "erfasst",
+          "ticket": 5,
+          "region": "Hessen, Thüringen"
+        },
+        {
+          "id": "bayernlb",
+          "name": "Bayerische Landesbank",
+          "status": "erfasst",
+          "ticket": 6,
+          "region": "Bayern"
+        },
+        {
+          "id": "saarlb",
+          "name": "Landesbank Saar",
+          "status": "erfasst",
+          "ticket": 6,
+          "region": "Saarland"
+        }
+      ],
+      "missing": [],
+      "boundaries": [
+        {
+          "id": "bsk1818",
+          "name": "BSK 1818 AG (Landesbank Berlin AG bis 15.07.2025)",
+          "status": "erfasst",
+          "ticket": 7,
+          "reason": "Im Jahresbericht 2025 nicht unter den fünf Konzernen des DSGV; in dessen aktueller Landesbanken-Übersicht gesondert geführt. Der namentlich identische Rechtsträger ist als Berliner Sonderfall einbezogen."
+        },
+        {
+          "name": "DekaBank Deutsche Girozentrale",
+          "status": "abgegrenzt",
+          "reason": "Die DSGV-Statistik führt die DekaBank getrennt als eigenes Spitzeninstitut; die DekaBank gehört zur gesonderten Grundgesamtheit der Verbundunternehmen."
+        },
+        {
+          "name": "Ehemalige Beteiligungsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+          "status": "abgegrenzt",
+          "reason": "Am 31.05.2024 ohne Liquidation erloschen, Gesamtrechtsnachfolge durch die Erwerbsgesellschaft laut BSK-Lagebericht 2025, S. 5."
+        }
+      ]
+    },
+    {
+      "name": "Regionale Sparkassen- und Giroverbände",
+      "sources": [
+        "dsgv-finanzgruppe-in-zahlen-2025",
+        "dsgv-regionalverbaende-liste",
+        "bsk-jahresabschluss-2025"
+      ],
+      "basis": "Zwölf Regionalverbandsfunktionen laut DSGV-Verbundstatistik und aktueller Namensliste vom Abrufdatum. Berlin zählt als Funktion der BSK 1818 AG kraft § 3 Abs. 5 Berliner Sparkassengesetz und § 2 Abs. 6 der BSK-Satzung.",
+      "entries": [
+        {
+          "id": "svbw",
+          "name": "Sparkassenverband Baden-Württemberg",
+          "status": "erfasst",
+          "ticket": 4,
+          "region": "Baden-Württemberg"
+        },
+        {
+          "id": "svb",
+          "name": "Sparkassenverband Bayern",
+          "status": "erfasst",
+          "ticket": 6,
+          "region": "Bayern"
+        },
+        {
+          "id": "hsgv",
+          "name": "Hanseatischer Sparkassen- und Giroverband",
+          "status": "erfasst",
+          "ticket": 7,
+          "region": "Hamburg, Bremen, Bremerhaven"
+        },
+        {
+          "id": "sgvht",
+          "name": "Sparkassen- und Giroverband Hessen-Thüringen",
+          "status": "erfasst",
+          "ticket": 5,
+          "region": "Hessen, Thüringen"
+        },
+        {
+          "id": "svn",
+          "name": "Sparkassenverband Niedersachsen",
+          "status": "erfasst",
+          "ticket": 2,
+          "region": "Niedersachsen"
+        },
+        {
+          "id": "osv",
+          "name": "Ostdeutscher Sparkassenverband",
+          "status": "erfasst",
+          "ticket": 4,
+          "region": "Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt"
+        },
+        {
+          "id": "rsgv",
+          "name": "Rheinischer Sparkassen- und Giroverband",
+          "status": "erfasst",
+          "ticket": 5,
+          "region": "Nordrhein-Westfalen (Rheinland)"
+        },
+        {
+          "id": "svrp",
+          "name": "Sparkassenverband Rheinland-Pfalz",
+          "status": "erfasst",
+          "ticket": 7,
+          "region": "Rheinland-Pfalz"
+        },
+        {
+          "id": "svsaar",
+          "name": "Sparkassenverband Saar",
+          "status": "erfasst",
+          "ticket": 6,
+          "region": "Saarland"
+        },
+        {
+          "id": "sgvsh",
+          "name": "Sparkassen- und Giroverband für Schleswig-Holstein",
+          "status": "erfasst",
+          "ticket": 7,
+          "region": "Schleswig-Holstein"
+        },
+        {
+          "id": "svwl",
+          "name": "Sparkassenverband Westfalen-Lippe",
+          "status": "erfasst",
+          "ticket": 5,
+          "region": "Nordrhein-Westfalen (Westfalen-Lippe)"
+        },
+        {
+          "id": "bsk1818",
+          "name": "Sparkassenverband Berlin",
+          "status": "erfasst",
+          "ticket": 7,
+          "region": "Berlin"
+        }
+      ],
+      "missing": [],
+      "boundaries": [
+        {
+          "id": "bsk1818",
+          "name": "Sparkassenverband Berlin",
+          "status": "abgegrenzt",
+          "reason": "Als Regionalverbandsfunktion enthalten; kein eigener Rechtsträger neben der BSK 1818 AG. Deshalb 12 Funktionen, 11 selbstständige Regionalverbände."
+        },
+        {
+          "name": "Sparkassenbeteiligungsverband Sachsen-Anhalt und Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern",
+          "status": "abgegrenzt",
+          "reason": "Kapitalbeteiligte der NORD/LB, in deren Bestand mit eigenen Identitäten erfasst; nicht in der Liste der 12 Regionalverbände des DSGV. Zuständiger Regionalverband ist der OSV."
+        }
+      ]
+    }
+  ]
+}

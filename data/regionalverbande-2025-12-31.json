@@ -1,0 +1,1370 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-22",
+  "scope": "BSK 1818 AG und regionale Sparkassenverbände",
+  "sources": [
+    {
+      "id": "bsk-satzung",
+      "title": "Satzung der BSK 1818 AG",
+      "publisher": "BSK 1818 AG",
+      "url": "https://www.berliner-sparkasse.de/content/dam/myif/berliner-sk/work/dokumente/pdf/allgemein/2025_Satzung_BSK1818AG_clean.pdf",
+      "version": "2025-07-15",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-07-15",
+      "to": null
+    },
+    {
+      "id": "bsk-jahresabschluss-2025",
+      "title": "Jahresabschluss und Lagebericht 2025 der BSK 1818 AG",
+      "publisher": "BSK 1818 AG",
+      "url": "https://www.berliner-sparkasse.de/content/dam/myif/berliner-sk/work/dokumente/pdf/content/Investor-relations/Berichte/Jahresabschluss-und-Lagebericht-2025-der-BSK-1818-AG-HGB.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "dsgv-landesbanken-liste",
+      "title": "Landesbanken · aktuelle Institutsübersicht",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/organisation-und-struktur/landesbanken.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "dsgv-regionalverbaende-liste",
+      "title": "Regionalverbände · aktuelle Übersicht",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/organisation-und-struktur/verbaende.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hsgv-satzung",
+      "title": "Satzung des Hanseatischen Sparkassen- und Giroverbandes",
+      "publisher": "Hanseatischer Sparkassen- und Giroverband",
+      "url": "https://www.hsgv.de/fileadmin/download/pdf/HSGV-satzung.pdf",
+      "version": "2015-11-27",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2015-12-11",
+      "to": null
+    },
+    {
+      "id": "hsgv-jahresbericht-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Hanseatischer Sparkassen- und Giroverband",
+      "url": "https://www.hsgv.de/fileadmin/download/pdf/hsgv-jahresbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "svrp-satzung",
+      "title": "Satzung des Sparkassenverbandes Rheinland-Pfalz",
+      "publisher": "Sparkassenverband Rheinland-Pfalz",
+      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/dateien/200101_Satzung_SVRP_von_2019.pdf",
+      "version": "2019-12-17",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svrp-ksk-kusel-2025",
+      "title": "Jahresabschluss 2025 der Kreissparkasse Kusel",
+      "publisher": "Kreissparkasse Kusel",
+      "url": "https://www.ksk-kusel.de/content/dam/myif/ksk-kusel/work/dokumente/pdf/geschaeftszahlen-berichte/Jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sgvsh-satzung",
+      "title": "Satzung des Sparkassen- und Giroverbandes für Schleswig-Holstein",
+      "publisher": "Sparkassen- und Giroverband für Schleswig-Holstein",
+      "url": "https://www.sgvsh.de/fileadmin/dokumente-verband/Verband/Satzung_SGVSH.pdf",
+      "version": "2021-05-28",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sgvsh-verband",
+      "title": "Der Sparkassen- und Giroverband für Schleswig-Holstein",
+      "publisher": "Sparkassen- und Giroverband für Schleswig-Holstein",
+      "url": "https://www.sgvsh.de/verband",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svbw-mitglied-satzung",
+      "title": "Satzung des Sparkassenverbands Baden-Württemberg",
+      "publisher": "Sparkassenverband Baden-Württemberg",
+      "url": "https://www.sv-bw.de/fileadmin/verband/dateien/publikationen/rechtliche-grundlagen/SVBW_Satzung_21-07-2020-22.07.2020-SEBINGER.PDF",
+      "version": "2020-07-21",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svb-mitglied-geschaeftszahlen-2025",
+      "title": "Sparkassen-Finanzgruppe Bayern · Geschäftszahlen 2025",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://sparkassenverband-bayern.de/Presse/Geschaeftszahlen/Geschaeftszahlen-2025/%28Download%29/1/%28v%29/22/%28f%29/Gesch%C3%A4ftszahlen%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sgvht-mitglied-quelle",
+      "title": "Sparkasse Langen-Seligenstadt · Ihre Sparkasse vor Ort",
+      "publisher": "Sparkasse Langen-Seligenstadt",
+      "url": "https://www.sls-direkt.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html?lightbox=%2Fde%2Fhome%2Fihre-sparkasse%2Fihre-sparkasse-vor-ort%2Flightboxes%2Fwichtig-fuer-mensch-und-wirtschaft%3Fn%3Dtrue%26stref%3Diconbox",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svn-strukturen-mitglied",
+      "title": "Strukturen, Rechtsgrundlage und Gremien",
+      "publisher": "Sparkassenverband Niedersachsen",
+      "url": "https://svn.sparkasse.de/verband/organe-und-gremien.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "osv-mitglied-uebersicht",
+      "title": "Übersicht · Ostdeutscher Sparkassenverband",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/ueber-uns/uebersicht",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rsgv-mitglied-satzung",
+      "title": "Satzung des Rheinischen Sparkassen- und Giroverbandes",
+      "publisher": "Rheinischer Sparkassen- und Giroverband",
+      "url": "https://www.rsgv.de/fileadmin/rsgv/dateien/ueber_uns/rechtliche_grundlagen/2024_01_08_Satzung_RSGV_2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svwl-mitglied-satzung",
+      "title": "Satzung des Westfälisch-Lippischen Sparkassen- und Giroverbandes",
+      "publisher": "Land Nordrhein-Westfalen / amtliche Bekanntmachung",
+      "url": "https://recht.nrw.de/lrmb/bekanntmachung/satzung-des-westfaelisch-lippischen-sparkassen-und-giroverbandes/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svsaar-mitglied-jahresbericht-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/fileadmin/IF6/dateien/presse/jahresbericht_2025_svsaar.pdf#page=40",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "dsgv-finanzgruppe-in-zahlen-2025",
+      "title": "Sparkassen-Finanzgruppe in Zahlen 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/api/download/7879/SFG_in_Zahlen_2025.pdf?hash=SFG_in_Zahlen_2025_0d32bb8069",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "bsk1818",
+      "short": "BSK 1818 AG",
+      "name": "BSK 1818 AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bsk-satzung",
+          "location": "§ 1 Abs. 1 · S. 1",
+          "extract": "Die Gesellschaft führt die Firma „BSK 1818 AG“."
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Anhang · S. 90",
+          "extract": "am 15. Juli 2025 wurde der Name der Gesellschaft von Landesbank Berlin AG in BSK 1818 AG geändert",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "context": [],
+      "aliases": [
+        "Landesbank Berlin AG",
+        "LBB",
+        "Sparkassenverband Berlin",
+        "Landesbank Berlin",
+        "SV Berlin"
+      ],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · S. 90",
+            "extract": "Aktiengesellschaft BSK 1818 AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 1 Abs. 2 · S. 1",
+            "extract": "Sie hat ihren Sitz in Berlin."
+          }
+        ]
+      },
+      "function": {
+        "value": "Trägerin der Berliner Sparkasse, Girozentrale und Sparkassenverband Berlin in einem Rechtsträger",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 3 · S. 2",
+            "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+          },
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 6 · S. 2",
+            "extract": "Aufgabe einer Sparkassenzentralbank (Girozentrale) und gilt als eigener Sparkassenverband"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Satzung vom 15.07.2025 und Berliner Sparkassengesetz",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 6 · S. 2",
+            "extract": "Aufgabe einer Sparkassenzentralbank (Girozentrale) und gilt als eigener Sparkassenverband"
+          }
+        ]
+      },
+      "capital": {
+        "value": "120000000000",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 3 Abs. 1 · S. 2",
+            "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-holding",
+      "short": "BSK 1818 Holding",
+      "name": "BSK 1818 Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+          "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "context": [],
+      "aliases": ["Landesbank Berlin Holding AG", "LBBH"],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · S. 90",
+            "extract": "BSK 1818 Holding AG, Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Finanzholding der BSK 1818 AG",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 29 · C.1 Rahmenbedingungen",
+            "extract": "Finanzholding-Gesellschaft",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: BSK 1818 Holding AG → 100 % → BSK 1818 AG / Berliner Sparkasse (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seg",
+      "short": "SEG",
+      "name": "Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+          "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "extract": "Mit Ablauf des 31. Mai 2024 ist die Beteiligungsgesellschaft der S-Finanzgruppe mbH Co. KG ohne Liquidation erloschen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "aliases": [
+        "S-Erwerbsgesellschaft",
+        "Erwerbsgesellschaft der Sparkassen-Finanzgruppe"
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neuhardenberg",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · S. 90",
+            "extract": "Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG, Neuhardenberg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Obergesellschaft im BSK-Konzern",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "berliner-sparkasse",
+      "short": "Berliner Sparkasse",
+      "name": "Berliner Sparkasse",
+      "kind": "Unselbstständige Einheit",
+      "identity": [
+        {
+          "source": "bsk-satzung",
+          "location": "§ 2 Abs. 3 · S. 2",
+          "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+        }
+      ],
+      "structure": "entfällt",
+      "context": [],
+      "aliases": [],
+      "form": {
+        "value": "Teilrechtsfähige Anstalt des öffentlichen Rechts (Zweigniederlassung der BSK 1818 AG)",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · S. 90",
+            "extract": "Die Berliner Sparkasse ist eine teilrechtsfähige Anstalt des öffentlichen Rechts.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 3 · S. 2",
+            "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · S. 90",
+            "extract": "als Zweigniederlassung der Aktiengesellschaft BSK 1818 AG geführt",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-satzung",
+            "location": "§ 1 Abs. 2 · S. 1",
+            "extract": "Sie hat ihren Sitz in Berlin."
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentlich-rechtliche Sparkasse des Landes Berlin",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 4–5 · S. 2",
+            "extract": "Förderung des Sparens und die Befriedigung des örtlichen Kreditbedarfs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regionalverbandsgesellschaft",
+      "short": "Regionalverbandsgesellschaft",
+      "name": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+          "extract": "HSGV: Beteiligungen zum 31. Dezember 2025 u. a. an der Regionalverbandsgesellschaft (zusammengefasste Wiedergabe)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "aliases": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Komplementärin der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG; Beteiligungsquote bzw. Kapitalbetrag offen",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv",
+      "short": "HSGV",
+      "name": "Hanseatischer Sparkassen- und Giroverband",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "hsgv-satzung",
+          "location": "§ 1 Abs. 1",
+          "extract": "Hanseatischer Sparkassen- und Giroverband (HSGV)"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+          "extract": "Zum 31. Dezember 2025 […] Beteiligungen […] Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "aliases": [],
+      "form": {
+        "value": "Rechtsfähiger wirtschaftlicher Verein gemäß § 22 BGB",
+        "evidence": [
+          {
+            "source": "hsgv-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "wirtschaftlicher Verein gem. § 22 BGB"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "hsgv-satzung",
+            "location": "§ 2 Abs. 1",
+            "extract": "Der Sitz des Verbandes ist Hamburg."
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionalverband für die Länder Bremen und Hamburg",
+        "evidence": [
+          {
+            "source": "hsgv-satzung",
+            "location": "§ 2 Abs. 2",
+            "extract": "Verbandsgebiet sind die Länder Bremen und Hamburg."
+          }
+        ]
+      },
+      "basis": {
+        "value": "Verbandssatzung in der Fassung vom 27.11.2015",
+        "evidence": [
+          {
+            "source": "hsgv-satzung",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die öffentlichen Sparkassen in den Ländern Bremen und Hamburg (Mitgliedssparkassen) bilden einen Verband"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp",
+      "short": "SVRP",
+      "name": "Sparkassenverband Rheinland-Pfalz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "svrp-satzung",
+          "location": "§ 1 Abs. 1",
+          "extract": "Sparkassenverband Rheinland-Pfalz"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [],
+      "aliases": [],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Verband ist eine Körperschaft des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 2 Abs. 1",
+            "extract": "Der Verband hat seinen Sitz in Mainz."
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionalverband für Rheinland-Pfalz, Mitglieder sind die öffentlich-rechtlichen Sparkassen und ihre Träger",
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 2 Abs. 2",
+            "extract": "Das Verbandsgebiet umfasst das Land Rheinland-Pfalz."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "basis": {
+        "value": "Verbandssatzung vom 17.12.2019",
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "Deckblatt",
+            "extract": "zuletzt geändert am 17. Dezember 2019"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh",
+      "short": "SGVSH",
+      "name": "Sparkassen- und Giroverband für Schleswig-Holstein",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sgvsh-satzung",
+          "location": "§ 1 Abs. 1",
+          "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [],
+      "aliases": [],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Körperschaft des öffentlichen Rechts mit Dienstherrenfähigkeit"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung",
+            "location": "§ 2 Abs. 1",
+            "extract": "Der Sitz des Verbandes ist Kiel."
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionalverband für Schleswig-Holstein, gemeinsame Angelegenheiten seiner Mitgliedssparkassen und Prüfungen",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung",
+            "location": "§ 2 Abs. 2",
+            "extract": "Das Verbandsgebiet umfasst das Land Schleswig-Holstein."
+          },
+          {
+            "source": "sgvsh-satzung",
+            "location": "§ 6",
+            "extract": "die Vertretung der gemeinsamen Angelegenheiten der Sparkassen"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Verbandssatzung zuletzt geändert am 28.05.2021",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung",
+            "location": "Deckblatt",
+            "extract": "zuletzt geändert am 28. Mai 2021"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ksk-kusel",
+      "short": "Kreissparkasse Kusel",
+      "name": "Kreissparkasse Kusel",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "svrp-ksk-kusel-2025",
+          "location": "Lagebericht · S. 28 · 1. Grundlagen",
+          "extract": "Kreissparkasse Kusel, Amtsgericht Kaiserslautern A 21265 (Transkription)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "context": [],
+      "aliases": [],
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Lagebericht · S. 28 · 1. Grundlagen",
+            "extract": "Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "bsk1818-holding-bsk1818",
+      "source": "bsk1818-holding",
+      "target": "bsk1818",
+      "context": [],
+      "capital": {
+        "value": "120000000000",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 3 Abs. 1 · S. 2",
+            "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: BSK 1818 Holding AG → 100 % → BSK 1818 AG / Berliner Sparkasse (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "100 % des Grundkapitals von 1,2 Mrd. EUR gemäß Konzernstruktur und Satzung",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: BSK 1818 Holding AG → 100 % → BSK 1818 AG / Berliner Sparkasse (Transkription)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-satzung",
+            "location": "§ 3 Abs. 1 · S. 2",
+            "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-berliner-sparkasse",
+      "source": "bsk1818",
+      "target": "berliner-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 3 · S. 2",
+            "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+          }
+        ]
+      },
+      "note": {
+        "value": "Berliner Sparkasse als öffentlich-rechtliche Zweigniederlassung der BSK 1818 AG",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 3 · S. 2",
+            "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seg-bsk1818-holding",
+      "source": "seg",
+      "target": "bsk1818-holding",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 29 · C.1 Rahmenbedingungen",
+            "extract": "Die S-Erwerbsgesellschaft hält per 31.12.2025 100 % der Anteile an der BSK 1818 Holding AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Das Grundkapital und der Kapitalbetrag der BSK 1818 Holding AG sind in der geprüften Quelle nicht beziffert."
+    },
+    {
+      "id": "bsk1818-mitglied-dsgv-ev",
+      "source": "bsk1818",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 3 · A.1 Organisation und Struktur",
+            "extract": "Der Sparkassenverband Berlin ist Mitglied im Deutschen Sparkassen- und Giroverband (DSGV)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Berlin.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Berlin",
+            "extract": "Interessen der Berliner Sparkasse und der Landesbank Berlin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-mitglied-dsgv-ev",
+      "source": "hsgv",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+            "extract": "Der Verband ist ordentliches Mitglied des Deutschen Sparkassen- und Giroverbandes e.V.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Hamburg und Bremen.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Hanseatischer Sparkassen- und Giroverband",
+            "extract": "Interessen seiner Mitgliedssparkassen in Bremen, Bremerhaven und Hamburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-mitglied-dsgv-ev",
+      "source": "sgvsh",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-verband",
+            "location": "Der Sparkassen- und Giroverband für Schleswig-Holstein",
+            "extract": "Er ist Mitglied im Deutschen Sparkassen- und Giroverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Schleswig-Holstein.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassen- und Giroverband für Schleswig-Holstein",
+            "extract": "Interessen der elf schleswig-holsteinischen Sparkassen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-mitglied-dsgv-ev",
+      "source": "svrp",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Lagebericht · S. 28 · 1. Grundlagen",
+            "extract": "Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz, und über diesen dem Deutschen Sparkassen- und Giroverband e. V. (DSGV), Berlin, angeschlossen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Rheinland-Pfalz.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Rheinland-Pfalz",
+            "extract": "Mitgliedssparkassen und deren kommunaler Träger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ksk-kusel-mitglied-svrp",
+      "source": "ksk-kusel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Lagebericht · S. 28 · 1. Grundlagen",
+            "extract": "Sie ist Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svbw-mitglied-dsgv-ev",
+      "source": "svbw",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svbw-mitglied-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Verband ist Mitglied des Deutschen Sparkassen- und Giroverbands e. V."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Baden-Württemberg.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Baden-Württemberg",
+            "extract": "baden-württembergischen Sparkassen und ihrer kommunalen Träger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-mitglied-dsgv-ev",
+      "source": "svb",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svb-mitglied-geschaeftszahlen-2025",
+            "location": "S. 22 · Partner und Beteiligungen des Sparkassenverbands Bayern",
+            "extract": "Der Sparkassenverband Bayern ist Mitglied des Deutschen Sparkassen- und Giroverbands e. V.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Bayern.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Bayern",
+            "extract": "bayerischen Sparkassen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvht-mitglied-dsgv-ev",
+      "source": "sgvht",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvht-mitglied-quelle",
+            "location": "Wichtig für Mensch und Wirtschaft",
+            "extract": "Mitglied des Sparkassen- und Giroverbandes Hessen-Thüringen, Frankfurt am Main und Erfurt, und über diesen dem Deutschen Sparkassen- und Giroverband e.V."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Hessen und Thüringen.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassen- und Giroverband Hessen-Thüringen",
+            "extract": "Interessen der Sparkassen in Hessen und Thüringen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svn-mitglied-dsgv-ev",
+      "source": "svn",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svn-strukturen-mitglied",
+            "location": "Verfassung und Gremien",
+            "extract": "Spitzenverband ist der Deutsche Sparkassen- und Giroverband e.V. mit Sitz in Berlin."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Niedersachsen.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Niedersachsen",
+            "extract": "kommunalen Sparkassen, der Braunschweigischen Landessparkasse und deren kommunalen Trägern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "osv-mitglied-dsgv-ev",
+      "source": "osv",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "osv-mitglied-uebersicht",
+            "location": "Teil der Sparkassenorganisation",
+            "extract": "ist als Regionalverband Mitglied im Deutschen Sparkassen- und Giroverband (DSGV)."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Ostdeutscher Sparkassenverband",
+            "extract": "Dachverband […] öffentlich-rechtlichen Sparkassen in Brandenburg, Mecklenburg-Vorpommern, Sachsen und Sachsen-Anhalt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsgv-mitglied-dsgv-ev",
+      "source": "rsgv",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rsgv-mitglied-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Verband ist Mitglied des Deutschen Sparkassen- und Giroverbandes."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Nordrhein-Westfalen (Rheinland).",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Rheinischer Sparkassen- und Giroverband",
+            "extract": "Sparkassen im Rheinland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svwl-mitglied-dsgv-ev",
+      "source": "svwl",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svwl-mitglied-satzung",
+            "location": "§ 1 Abs. 3",
+            "extract": "Der Verband ist Mitglied des Deutschen Sparkassen- und Giroverbands e.V."
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Nordrhein-Westfalen (Westfalen und Lippe).",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Westfalen-Lippe",
+            "extract": "Mitgliedssparkassen und deren kommunaler Träger in Westfalen und dem Lipperland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svsaar-mitglied-dsgv-ev",
+      "source": "svsaar",
+      "target": "dsgv-ev",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-mitglied-jahresbericht-2025",
+            "location": "S. 40 · Der Verband und seine Organe",
+            "extract": "Der Verband ist Mitglied des Deutschen Sparkassen- und Giroverbandes e. V., Berlin.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Regionalverbandsfunktion für Saarland.",
+        "evidence": [
+          {
+            "source": "dsgv-regionalverbaende-liste",
+            "location": "Sparkassenverband Saar",
+            "extract": "koordiniert die Aktivitäten der Institute der Sparkassenorganisation im Saarland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regionalverbandsgesellschaft-seg",
+      "source": "regionalverbandsgesellschaft",
+      "target": "seg",
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kapitalanteil und konkrete Gesellschaftsrechte sind nicht beziffert."
+    }
+  ],
+  "gaps": "Die Beteiligungsbeträge bei der BSK 1818 Holding AG und die Kapitalstruktur der Erwerbsgesellschaft bleiben offen. Die einzelnen Sparkassen und ihre kommunalen Träger sowie die eigenen Beteiligungen der Regionalverbände sind noch nicht systematisch erfasst. Die Stellung der Regionalverbandsgesellschaft als Komplementärin ist belegt; ein Kapitalbetrag oder eine Trägerschaft wird daraus nicht abgeleitet.",
+  "coverage": [
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken",
+      "relationship": "Institutionen",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "DSGV: 5 Landesbank-Konzerne zum 31.12.2025; aktuelles Portal, abgerufen 21.12.2026: zusätzlich Landesbank Berlin / Berliner Sparkasse.",
+      "reason": "5/5 Landesbank-Konzerne erfasst: NORD/LB, LBBW, Helaba, BayernLB, SaarLB. Der Berliner Sonderfall ist unter BSK 1818 AG erfasst (Namensänderung 15.07.2025); die DekaBank gehört laut DSGV zu einer gesonderten Gruppe. Keine fehlenden Institute dieser Grundgesamtheit.",
+      "evidence": [
+        {
+          "source": "dsgv-finanzgruppe-in-zahlen-2025",
+          "location": "S. 1 · Auszug Verbandsstruktur",
+          "extract": "5 Landesbank-Konzerne + DekaBank (datiertes Schaubild)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dsgv-landesbanken-liste",
+          "location": "Landesbanken · Mehr Informationen",
+          "extract": "LBBW, BayernLB, LB Berlin, Helaba, Nord/LB, SaarLB (Transkription der Einträge)"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Anhang · S. 90",
+          "extract": "am 15. Juli 2025 wurde der Name der Gesellschaft von Landesbank Berlin AG in BSK 1818 AG geändert",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken",
+      "relationship": "Trägerschaft und Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "5 Landesbank-Konzerne und Berliner Sonderfall laut DSGV (31.12.2025 sowie Abruf 21.12.2026).",
+      "reason": "Alle sechs Institutsidentitäten und die unmittelbaren Kapitalstrukturen der Landesbanken sind im Bestand zugänglich. Weitere Beteiligungsebenen und teilweise Einzelbeträge sind offen. Die Detailabdeckung je Institut ist maßgeblich.",
+      "evidence": [
+        {
+          "source": "dsgv-finanzgruppe-in-zahlen-2025",
+          "location": "S. 1 · Auszug Verbandsstruktur",
+          "extract": "5 Landesbank-Konzerne + DekaBank (datiertes Schaubild)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dsgv-landesbanken-liste",
+          "location": "Landesbanken · Mehr Informationen",
+          "extract": "LBBW, BayernLB, LB Berlin, Helaba, Nord/LB, SaarLB (Transkription der Einträge)"
+        }
+      ]
+    },
+    {
+      "region": "Berlin",
+      "group": "BSK 1818 AG",
+      "relationship": "Trägerschaft und Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "BSK 1818 AG, Alleingesellschafterin und Trägerfunktion gemäß Satzung 15.07.2025 und Jahresabschluss 2025.",
+      "reason": "Alle unmittelbaren Kapitalanteile der BSK 1818 AG (ein Anteil in Höhe von 100 % an 1,2 Mrd. EUR) und die Trägerschaft der Berliner Sparkasse sind erfasst.",
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+          "extract": "Organigramm: BSK 1818 Holding AG → 100 % → BSK 1818 AG / Berliner Sparkasse (Transkription)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-satzung",
+          "location": "§ 3 Abs. 1 · S. 2",
+          "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
+        },
+        {
+          "source": "bsk-satzung",
+          "location": "§ 2 Abs. 3 · S. 2",
+          "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+        }
+      ]
+    },
+    {
+      "region": "Berlin",
+      "group": "BSK 1818 AG",
+      "relationship": "Weitere Beteiligungsebenen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Konzernstruktur zum 31.12.2025 im Jahresabschluss der BSK 1818 AG.",
+      "reason": "BSK 1818 Holding und Erwerbsgesellschaft als Rechtsträger erfasst. Holding-Anteil 100 %; Grundkapital und Gesellschafterstruktur der Erwerbsgesellschaft offen. Regionalverbandsgesellschaft mit belegter Komplementärstellung erfasst; Beteiligungsquote, Kapitalbetrag und Rechte fehlen. Grundstücksgesellschaft und operative Service-Tochter liegen außerhalb des Trägerkettenabgleichs.",
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+          "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 29 · C.1 Rahmenbedingungen",
+          "extract": "Die S-Erwerbsgesellschaft hält per 31.12.2025 100 % der Anteile an der BSK 1818 Holding AG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Regionalverbände",
+      "relationship": "Institutionen und Zuständigkeit",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "DSGV: 12 Regionalverbände in der Übersicht (Abruf 21.12.2026) und Verbandsstruktur 2025.",
+      "reason": "12/12 Verbandsfunktionen erfasst, darunter 11 eigenständige Regionalverbände und die BSK 1818 AG als Sparkassenverband Berlin. Keine fehlende Verbandsfunktion. Der regionale Zuständigkeitsbereich ist je Eintrag im Abgleich der Grundgesamtheiten dokumentiert.",
+      "evidence": [
+        {
+          "source": "dsgv-finanzgruppe-in-zahlen-2025",
+          "location": "S. 1 · Auszug Verbandsstruktur",
+          "extract": "12 regionale Sparkassen- und Giroverbände",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dsgv-regionalverbaende-liste",
+          "location": "Regionalverbände",
+          "extract": "Zwölf regionale Sparkassen- und Giroverbände"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Regionalverbände",
+      "relationship": "Mitgliedschaft im DSGV e.V.",
+      "status": "geprüft",
+      "checked": "2026-12-22",
+      "universe": "12 Regionalverbandsfunktionen laut DSGV, abgerufen 21.12.2026.",
+      "reason": "Für jede der 12 Funktionen ist eine Mitgliedschaft im Dachverband belegt. Für Berlin führt die BSK 1818 AG diese Funktion kraft Berliner Sparkassengesetz; aus der Mitgliedschaft folgt keine Kapitalquote.",
+      "evidence": [
+        {
+          "source": "dsgv-finanzgruppe-in-zahlen-2025",
+          "location": "S. 1 · Auszug Verbandsstruktur",
+          "extract": "12 regionale Sparkassen- und Giroverbände",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dsgv-regionalverbaende-liste",
+          "location": "Regionalverbände",
+          "extract": "Zwölf regionale Sparkassen- und Giroverbände"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "Lagebericht · S. 3 · A.1",
+          "extract": "Sparkassenverband Berlin ist Mitglied im Deutschen Sparkassen- und Giroverband (DSGV)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+          "extract": "Der Verband ist ordentliches Mitglied des Deutschen Sparkassen- und Giroverbandes e.V.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Regionalverbände",
+      "relationship": "Mitgliedssparkassen und weitere Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Regionale Sparkassen und kommunale Träger der 12 Verbandsfunktionen gemäß DSGV-Übersicht, abgerufen 21.12.2026.",
+      "reason": "Beispiele und Beziehungen zu Landesbanken sowie DSGV sind erfasst. Die einzelnen Mitgliedssparkassen, kommunalen Träger und eigenen Kapitalstrukturen der Regionalverbände sind noch nicht vollständig abgeglichen.",
+      "evidence": [
+        {
+          "source": "dsgv-finanzgruppe-in-zahlen-2025",
+          "location": "S. 1 · Auszug Verbandsstruktur",
+          "extract": "12 regionale Sparkassen- und Giroverbände",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dsgv-regionalverbaende-liste",
+          "location": "Regionalverbände",
+          "extract": "Zwölf regionale Sparkassen- und Giroverbände"
+        }
+      ]
+    }
+  ]
+}
