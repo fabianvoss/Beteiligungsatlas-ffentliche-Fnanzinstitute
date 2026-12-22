@@ -384,6 +384,30 @@ main {
 .quote:hover {
   border-color: var(--tint);
 }
+.quote.unlabeled {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.quote.unlabeled:focus-visible {
+  z-index: 3;
+}
+.quote.unlabeled:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 210px;
+  white-space: normal;
+  padding: 4px 10px;
+  border: 1px solid var(--tint);
+  border-radius: 12px;
+  background: #06101e;
+  color: var(--tint);
+  pointer-events: none;
+}
 .core {
   display: block;
   position: relative;
@@ -632,7 +656,7 @@ details {
   .planet span {
     left: 50%;
     right: auto;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% + var(--label-shift, 0px)));
     white-space: normal;
     width: 136px;
     line-height: 1.25;

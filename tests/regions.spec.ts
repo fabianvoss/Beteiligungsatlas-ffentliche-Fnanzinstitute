@@ -82,6 +82,14 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
   const search = page.getByRole("searchbox");
   await search.fill("Helaba");
   await search.press("Enter");
+  const arrow = network.locator(".edge").filter({
+    has: page.locator("title", { hasText: /Land Hessen → Helaba/ }),
+  });
+  const stroke = arrow.locator("path[marker-end]");
+  const capitalColor = await stroke.getAttribute("stroke");
+  await expect(arrow.locator("title")).toHaveText(
+    "Land Hessen → Helaba · Trägerschaft und Kapitalbeteiligung",
+  );
   await page.getByText("Beziehungen filtern", { exact: false }).click();
   const capital = page.getByRole("checkbox", {
     name: "Kapitalbeteiligung",
@@ -97,7 +105,13 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
     name: "Land Hessen → Helaba · Trägerschaft",
     exact: true,
   });
-  await expect(edge).toHaveText("Trägerschaft");
+  await expect(edge).toBeVisible();
+  await expect(edge).toBeEmpty();
+  await expect(stroke).not.toHaveAttribute("stroke", capitalColor!);
+  await expect(edge).toHaveAttribute(
+    "title",
+    "Land Hessen → Helaba · Trägerschaft",
+  );
   await page
     .getByRole("button", { name: "Länderübersicht", exact: true })
     .click();

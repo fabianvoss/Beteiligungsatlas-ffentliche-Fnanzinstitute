@@ -61,8 +61,10 @@ test("Die FIDES Alpha und Beta bleiben unmittelbare Träger, die belegte Treuhan
   assert.ok(!holders.some((r) => r.source === "dsgv-ev"));
   const treuhand = atlas.relationship("beta-dsgv-ev-treuhand");
   assert.equal(treuhand.kind, "Treuhand");
-  assert.equal(treuhand.source, "beta");
-  assert.equal(treuhand.target, "dsgv-ev");
+  assert.equal(treuhand.source, "dsgv-ev");
+  assert.equal(treuhand.target, "beta");
+  assert.ok(treuhand.role?.evidence.length);
+  assert.match(treuhand.open ?? "", /Weisungsrechte/);
   assert.equal(treuhand.bp, null);
   assert.equal(treuhand.cents, null);
 });

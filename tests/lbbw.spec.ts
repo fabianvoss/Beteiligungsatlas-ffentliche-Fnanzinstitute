@@ -109,6 +109,9 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
     await expect(dialog.getByRole("table")).toHaveCount(0);
     await dialog.getByRole("button", { name: "Beziehung zu LBBW" }).click();
     await expect(dialog).toContainText("Organisatorische Zuordnung");
+    await expect(dialog).toContainText(
+      "Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die organisatorische Zuordnung begründet keine Kapitalbeteiligung.",
+    );
     await dialog.getByText("Nachweise zur organisatorischen Zuordnung").click();
     await expect(dialog).toContainText(section);
     await dialog.getByRole("button", { name: "Schließen" }).click();

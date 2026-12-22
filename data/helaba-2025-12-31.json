@@ -873,8 +873,8 @@
     },
     {
       "id": "beta-dsgv-ev-treuhand",
-      "source": "beta",
-      "target": "dsgv-ev",
+      "source": "dsgv-ev",
+      "target": "beta",
       "role": {
         "value": "Treuhand",
         "evidence": [

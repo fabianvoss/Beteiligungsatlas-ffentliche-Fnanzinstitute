@@ -6,7 +6,7 @@ Diese Festlegungen beschreiben die Bereinigung des ersten NORD/LB-Durchlaufs. Di
 
 Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom, Hilfe und ein dezenter Zugang zum Datenstand. Die bisherige Fußzeile und die globale Quellenliste entfallen. Die Hilfe erklärt die Bedienung unabhängig vom aktuellen Datenbestand.
 
-Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Kapitalquoten stehen an den jeweiligen Verbindungen. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails.
+Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten stehen an den jeweiligen Verbindungen. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
 Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 

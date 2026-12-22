@@ -299,6 +299,9 @@ test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
   for (const size of detail) expect(size).toEqual(detail[0]);
   await page.getByRole("button", { name: "Verkleinern" }).click();
   await page.getByRole("button", { name: "Verkleinern" }).click();
+  await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await page.getByRole("button", { name: "Verkleinern" }).click();
   await expect(graph.getByText("NORD/LB", { exact: true })).toHaveCount(0);
   const lights = await sizes();
   expect(lights[0][0]).toBeLessThan(detail[0][0]);

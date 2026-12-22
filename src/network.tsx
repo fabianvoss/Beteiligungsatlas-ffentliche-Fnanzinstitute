@@ -6,12 +6,30 @@ import {
   type CSSProperties,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { connectionLabel } from "./model.ts";
-import type { Graph } from "./atlas.ts";
+import { percent } from "./model.ts";
+import {
+  relationshipKinds,
+  type Graph,
+  type RelationshipKind,
+} from "./atlas.ts";
 import { Lights } from "./lights.tsx";
 import { categories } from "./symbols.ts";
 import { layout, neighborhood, type Point } from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
+
+const relationshipColors: Record<RelationshipKind, string> = {
+  Kapitalbeteiligung: "#76b8ff",
+  Trägerschaft: "#ffc46d",
+  Mitgliedschaft: "#6de6bc",
+  Zentralbankfunktion: "#de9bfd",
+  "Organisatorische Zuordnung": "#aeb8d2",
+  Treuhand: "#ff8da0",
+  Komplementärstellung: "#d6e87a",
+};
+
+function markerId(kind: RelationshipKind) {
+  return "tip-" + relationshipKinds.indexOf(kind);
+}
 
 function connection(from: Point, to: Point, clearance: number) {
   const x = to.x - from.x,
@@ -69,9 +87,12 @@ export function Network({
     }),
   );
   const { zoom, handlers } = useGestures(ref, navigation, fit);
-  const detailed = scale >= 0.72;
-  const distant = scale < 0.66;
-  const compact = distant && nodes.size > 100;
+  // In a fitted neighborhood the extent reflects the number of neighbors,
+  // not the user's distance from them. Keep their symbols at normal zoom.
+  const detailScale = active ? view.zoom : scale;
+  const detailed = detailScale >= 0.72;
+  const distant = detailScale < 0.5;
+  const compact = nodes.size > 100 && (active ? distant : scale < 0.66);
   // The detailed view mounts after a canvas overview, so it has no prior
   // DOM positions for the usual focus transition.
   const space = useRef<HTMLDivElement>(null);
@@ -102,21 +123,37 @@ export function Network({
     neighbors?.size === 1 ? nodes.get([...neighbors][0]) : undefined;
   const links = compact
     ? []
-    : graph.relationships.flatMap((edge) => {
-        const from = nodes.get(edge.source)!,
-          to = nodes.get(edge.target)!;
-        if (
-          Math.max(from.x, to.x) < 0 ||
-          Math.min(from.x, to.x) > width ||
-          Math.max(from.y, to.y) < 0 ||
-          Math.min(from.y, to.y) > height
-        )
-          return [];
-        const direct =
-          !active || edge.source === active || edge.target === active;
-        const clearance = distant ? 6 : narrow ? 28 : 40;
-        return [{ edge, from, to, direct, ...connection(from, to, clearance) }];
-      });
+    : graph.relationships
+        .flatMap((edge) => {
+          const from = nodes.get(edge.source)!,
+            to = nodes.get(edge.target)!;
+          if (
+            Math.max(from.x, to.x) < 0 ||
+            Math.min(from.x, to.x) > width ||
+            Math.max(from.y, to.y) < 0 ||
+            Math.min(from.y, to.y) > height
+          )
+            return [];
+          const direct =
+            !active || edge.source === active || edge.target === active;
+          const clearance = distant ? 6 : narrow ? 28 : 40;
+          const kind = edge.kinds.includes("Kapitalbeteiligung")
+            ? "Kapitalbeteiligung"
+            : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
+          const caption = edge.bp === null ? "" : percent(edge.bp);
+          const title = `${from.short} → ${to.short} · ${edge.kind}`;
+          return [
+            {
+              edge,
+              direct,
+              kind,
+              caption,
+              title,
+              ...connection(from, to, clearance),
+            },
+          ];
+        })
+        .sort((a, b) => Number(a.direct) - Number(b.direct));
   return (
     <>
       <div
@@ -150,10 +187,10 @@ export function Network({
                 height={height}
                 aria-hidden="true"
               >
-                {Object.entries(categories).map(([kind, { color }]) => (
+                {relationshipKinds.map((kind) => (
                   <marker
                     key={kind}
-                    id={"tip" + kind}
+                    id={markerId(kind)}
                     markerWidth="10"
                     markerHeight="10"
                     markerUnits="userSpaceOnUse"
@@ -163,32 +200,33 @@ export function Network({
                   >
                     <path
                       d="M1 1 L9 5 L1 9"
-                      stroke={color}
+                      stroke={relationshipColors[kind]}
                       fill="none"
                       strokeWidth="1.45"
                     />
                   </marker>
                 ))}
-                {links.map(({ edge, from, direct, path }, i) => {
+                {links.map(({ edge, kind, direct, path, title }, i) => {
                   return (
                     <g
                       key={edge.id}
                       className={"edge " + (direct ? "" : "fade")}
                       onClick={() => select(edge.id)}
                     >
+                      <title>{title}</title>
                       <path
                         d={path}
                         fill="none"
                         stroke="transparent"
-                        strokeWidth="22"
+                        strokeWidth="24"
                       />
                       <path
                         d={path}
                         fill="none"
-                        stroke={categories[from.kind].color}
+                        stroke={relationshipColors[kind]}
                         strokeWidth="1.1"
                         opacity={distant ? 0.25 : 0.72}
-                        markerEnd={"url(#tip" + from.kind + ")"}
+                        markerEnd={`url(#${markerId(kind)})`}
                       />
                       <path
                         className="glint"
@@ -204,31 +242,24 @@ export function Network({
                   );
                 })}
               </svg>
-              {links.map(({ edge, from, to, direct, label }) => {
-                if (!direct || !detailed) return null;
-                const caption = connectionLabel(edge);
+              {links.map(({ edge, direct, kind, caption, title, label }) => {
+                if (!direct || distant) return null;
+                const displayed = detailed && caption;
                 return (
                   <button
                     key={edge.id}
-                    className="quote"
+                    className={"quote" + (displayed ? "" : " unlabeled")}
                     style={
                       {
                         ...label,
-                        "--tint": categories[from.kind].color,
+                        "--tint": relationshipColors[kind],
                       } as CSSProperties
                     }
-                    title={edge.kind + " · " + from.short + " → " + to.short}
-                    aria-label={
-                      from.short +
-                      " → " +
-                      to.short +
-                      " · " +
-                      edge.kind +
-                      (edge.kind === caption ? "" : " · " + caption)
-                    }
+                    title={title}
+                    aria-label={title + (caption ? " · " + caption : "")}
                     onClick={() => select(edge.id)}
                   >
-                    {caption}
+                    {displayed}
                   </button>
                 );
               })}
@@ -236,14 +267,26 @@ export function Network({
                 const { Icon, color } = categories[kind];
 
                 const branching = base.neighbors.get(id)!.size > 1;
+                // Near the top and bottom of a crowded mobile neighborhood,
+                // keep labels outside the ring so adjacent symbols stay clear.
+                const verticalLabel =
+                  narrow &&
+                  neighbors &&
+                  neighbors.size >= 8 &&
+                  neighbors.has(id) &&
+                  Math.abs((y - height / 2 - view.y) / ry) >
+                    Math.abs((x - width / 2 - view.x) / rx);
                 const left =
                   branching && narrow
                     ? x > width / 2
                     : parent && id === active
                       ? parent.x > x
                       : x < width / 2;
-                const north =
-                  parent && id === active ? parent.y > y : y < height / 2;
+                const north = verticalLabel
+                  ? y < height / 2 + view.y
+                  : parent && id === active
+                    ? parent.y > y
+                    : y < height / 2;
                 const dim = active && id !== active && !neighbors?.has(id);
                 return (
                   <button
@@ -251,7 +294,11 @@ export function Network({
                     className={
                       "planet" +
                       (left ? " left" : " right") +
-                      (branching ? " branching" : north ? " north" : " south") +
+                      (branching && !verticalLabel
+                        ? " branching"
+                        : north
+                          ? " north"
+                          : " south") +
                       (dim ? " fade" : "") +
                       (id === previous ? " previous" : "") +
                       (distant ? " distant-node" : "")
@@ -261,6 +308,9 @@ export function Network({
                         left: x,
                         top: y,
                         "--tint": color,
+                        "--label-shift": verticalLabel
+                          ? Math.sign(x - width / 2 - view.x) * 10 + "px"
+                          : undefined,
                       } as CSSProperties
                     }
                     aria-label={short}

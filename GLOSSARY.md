@@ -46,8 +46,11 @@ Die Zugehörigkeit eines Mitglieds zu einem Verband.
 **Zentralbankfunktion**:
 Die Zuständigkeit einer Landesbank für die zentralbankbezogene Betreuung bestimmter Sparkassen.
 
+**Organisatorische Zuordnung**:
+Die Zugehörigkeit einer **unselbstständigen Einheit** zu ihrem **Rechtsträger**. Sie begründet keine Kapitalbeteiligung.
+
 **Treuhand**:
-Eine Beziehung, bei der ein formeller Inhaber für fremde Rechnung oder im fremden Interesse handelt, soweit dies belegt ist. Die konkreten Rechte und wirtschaftlichen Zuordnungen ergeben sich aus den jeweils nachgewiesenen Grundlagen.
+Eine Beziehung, bei der ein formeller Inhaber für fremde Rechnung oder im fremden Interesse handelt, soweit dies belegt ist. Der Pfeil führt vom Treugeber zum Treuhänder. Die konkreten Rechte und wirtschaftlichen Zuordnungen ergeben sich aus den jeweils nachgewiesenen Grundlagen.
 
 **Wirtschaftliche Zuordnung**:
 Die belegte Zuordnung eines von einem formellen Inhaber gehaltenen Rechts oder Vermögensanteils zu einer anderen Einheit.

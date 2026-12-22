@@ -222,6 +222,12 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
       {r.roles.map((role, i) => (
         <section key={i}>
           <h3>{role.value ?? "Institutionelle Beziehung offen"}</h3>
+          {role.value === "Organisatorische Zuordnung" && (
+            <p>
+              Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die
+              organisatorische Zuordnung begründet keine Kapitalbeteiligung.
+            </p>
+          )}
           <Proof
             items={role.evidence}
             conflict={role.conflict}
@@ -329,9 +335,11 @@ function Help() {
       <p>
         Pfeile führen vom Träger bzw. Kapitalgeber zur betreffenden Institution,
         vom Mitglied zum Verband, von der Zentralbank zur Sparkasse und vom
-        Rechtsträger zu seinen unselbstständigen Einheiten. Eine Prozentzahl
-        bezeichnet einen Kapitalanteil. Wähle eine Linie oder eine Quote für die
-        einzelnen Rollen und Nachweise.
+        Rechtsträger zu seinen unselbstständigen Einheiten. Bei Treuhand führt
+        der Pfeil vom Treugeber zum Treuhänder. Eine Prozentzahl bezeichnet
+        einen Kapitalanteil. Die Pfeilfarben kennzeichnen die Beziehungsarten.
+        Mit der Maus über einem Pfeil erscheint ein Hinweis. Wähle eine Linie
+        oder eine Quote für die einzelnen Rollen und Nachweise.
       </p>
       {!historical && (
         <>
