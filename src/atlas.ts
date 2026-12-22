@@ -79,6 +79,7 @@ const institution = z.strictObject({
   basis: fact(text).optional(),
   structure: z.enum(["vollständig", "teilweise", "nicht erfasst", "entfällt"]),
   capital: money.optional(),
+  capitalBasis: fact(text).optional(),
 });
 const role = z.enum([
   "Trägerschaft",
@@ -202,6 +203,7 @@ function validate(data: Snapshot) {
       i.function?.evidence,
       i.basis?.evidence,
       i.capital?.evidence,
+      i.capitalBasis?.evidence,
     ]),
     ...relationships.flatMap((r) => [
       r.role?.evidence,
@@ -284,12 +286,15 @@ export type Connection = ReturnType<typeof resolve>;
 function capitalStructure(
   target: Pick<
     Snapshot["institutions"][number],
-    "structure" | "capital" | "id"
+    "structure" | "capital" | "capitalBasis" | "id"
   >,
   incoming: Connection[],
   summaries: Snapshot["groups"],
 ) {
   const base = target.capital?.value ?? null;
+  const basisLabel = target.capitalBasis
+    ? (target.capitalBasis.value ?? "Kapital (Bezugsgröße offen)")
+    : "Stammkapital";
   const rows = incoming.filter((r) => r.capital || r.quote);
   const status = target.structure;
   if (
@@ -299,12 +304,12 @@ function capitalStructure(
     throw Error("Widersprüchliche Kapitalstruktur: " + target.id);
   const known = rows.reduce((s, r) => s + (r.cents ?? 0n), 0n);
   if (base !== null && known > base)
-    throw Error("Belegte Beträge übersteigen das Stammkapital");
+    throw Error("Belegte Beträge übersteigen das " + basisLabel);
   const total = status === "vollständig" && rows.length ? sum(rows) : null;
   if (status === "vollständig" && !rows.length)
     throw Error("Kapitalbeteiligungen fehlen");
   if (base !== null && total !== null && total !== base)
-    throw Error("Abweichung vom Stammkapital");
+    throw Error("Abweichung vom " + basisLabel);
   const groups = summaries.map((g) => {
     const members = rows.filter((r) => g.members.includes(r.source));
     if (members.length !== g.members.length)
@@ -318,6 +323,7 @@ function capitalStructure(
   return {
     status,
     base,
+    basisLabel,
     rows,
     total,
     known,

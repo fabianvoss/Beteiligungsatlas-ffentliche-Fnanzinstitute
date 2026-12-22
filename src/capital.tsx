@@ -75,7 +75,7 @@ function Chart({
           </>
         ) : (
           <>
-            <span>Stammkapital</span>
+            <span>{structure.basisLabel}</span>
             <strong>{euro(structure.base)}</strong>
           </>
         )}
@@ -151,14 +151,21 @@ export function Capital({
             : s.rows.every((r) => r.bp !== null)
               ? "Kapitalquoten sind belegt. Exakte Einzelbeträge sind teilweise offen."
               : "Einzelne Nachweise fehlen."}{" "}
-          Stammkapital · {euro(s.base)}
+          {s.basisLabel} · {euro(s.base)}
         </p>
       )}
       {profile.capital && (
         <Proof
           items={profile.capital.evidence}
           conflict={profile.capital.conflict}
-          label="Nachweise zum Stammkapital"
+          label={"Nachweise zum " + s.basisLabel}
+        />
+      )}
+      {profile.capitalBasis && (
+        <Proof
+          items={profile.capitalBasis.evidence}
+          conflict={profile.capitalBasis.conflict}
+          label="Nachweise zur Bezugsgröße"
         />
       )}
       <table aria-label="Unmittelbare Kapitalbeteiligungen">

@@ -1,0 +1,1066 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-22",
+  "scope": "SaarLB, Träger und SRV-Gesellschaften",
+  "gaps": "Der centgenaue Kapitalabgleich der SaarLB zum Stichtag sowie die Beteiligungen an den vorgelagerten SRV-GmbHs sind offen. Die vollständige Satzungsfassung der SaarLB zum Stichtag war unter der bisherigen Fundstelle nicht mehr abrufbar; die Rechtsgrundlagen der Trägerschaft sind durch die genannten Quellen nachgewiesen.",
+  "sources": [
+    {
+      "id": "saarlb-bericht",
+      "title": "Finanzbericht 2025",
+      "publisher": "SaarLB",
+      "url": "https://saarlb.de/wp-content/uploads/2026/04/Finanzbericht_2025_SaarLB_D.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "saarlb-satzung-hinweis",
+      "title": "Hinweise zur Satzung der Landesbank Saar (Fassung 01.05.2023)",
+      "publisher": "SaarLB",
+      "url": "https://saarlb.de/footer/rechtliche-hinweise/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "saarlb-satzung-2013",
+      "title": "Bekanntmachung der Änderung der Satzung der Landesbank Saar vom 12.09.2013",
+      "publisher": "Amtsblatt des Saarlandes, Teil II",
+      "url": "https://lik-nord.de/wp-content/uploads/2024/06/satzung-zv-auszug-amtsblatt-4-2014-ohne-deckblatt.pdf#page=7",
+      "version": "2013-09-12",
+      "published": "2014-01-30",
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svsaar-satzung",
+      "title": "Satzung des Sparkassenverbandes Saar",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/fileadmin/IF6/dateien/verband/Satzung_SVSaar_01.09.24.pdf#page=3",
+      "version": "2024-09-01",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": "2024-09-01",
+      "to": null
+    },
+    {
+      "id": "saarland-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht des Saarlandes 2024 für 2021/2022",
+      "publisher": "Ministerium der Finanzen und für Wissenschaft des Saarlandes",
+      "url": "https://www.saarland.de/SharedDocs/Downloads/DE/mfw/Beteiligungen/Beteiligungsbericht-2023.pdf?__blob=publicationFile&v=2#page=48",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rlp-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht 2025 für 2022–2024",
+      "publisher": "Ministerium der Finanzen Rheinland-Pfalz",
+      "url": "https://fm.rlp.de/fileadmin/04/Themen/Finanzen/Beteiligungen_des_Landes/Beteiligungsbericht_2025_23.pdf#page=164",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rlp-beteiligungsbericht-2026",
+      "title": "Beteiligungsbericht 2026 für 2023–2025 (LT-Drs. 19/1109)",
+      "publisher": "Ministerium der Finanzen Rheinland-Pfalz",
+      "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/1109-19.pdf#page=158",
+      "version": "2026-11-25",
+      "published": "2026-11-25",
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "saarland-beteiligungsbericht-2022",
+      "title": "Beteiligungsbericht des Saarlandes 2022 (2019/2020)",
+      "publisher": "Ministerium der Finanzen und für Europa des Saarlandes",
+      "url": "https://www.saarland.de/SharedDocs/Downloads/DE/mfe/Beteiligungen/Beteiligungsbericht_2022.pdf?__blob=publicationFile&v=2#page=186",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "regionalverband-saarbruecken-bericht-2022",
+      "title": "Beteiligungsbericht 2022",
+      "publisher": "Regionalverband Saarbrücken",
+      "url": "https://www.regionalverband-saarbruecken.de/fileadmin/RVSBR/Service/Downloads/Broschueren/Allgemein/beteiligungsbericht_regionalverband.pdf#page=78",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svsaar-bericht-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/fileadmin/IF6/dateien/presse/jahresbericht_2025_svsaar.pdf#page=40",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "saarlb",
+      "short": "SaarLB",
+      "name": "Landesbank Saar",
+      "kind": "Bank",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtsform und Eigentümerstruktur",
+          "extract": "Die Landesbank Saar (im Folgenden „SaarLB“ genannt) ist eine rechtsfähige Anstalt des öffentlichen Rechts",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtsform und Eigentümerstruktur",
+            "extract": "Die Landesbank Saar (im Folgenden „SaarLB“ genannt) ist eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtsform und Eigentümerstruktur",
+            "extract": "mit Sitz in Saarbrücken",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Sparkassenzentralbank, Geschäfts-, Außenhandels-, Staats- und Kommunalbank",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Geschäftsmodell und Strategie",
+            "extract": "Zentralbank der Sparkassen und darüber hinaus Geschäfts-, Außenhandels-, Staats- sowie Kommunalbank",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Saarländisches Sparkassengesetz und Satzung vom 05.12.2001, Fassung vom 01.05.2023",
+        "evidence": [
+          {
+            "source": "saarlb-satzung-hinweis",
+            "location": "Satzung der Landesbank Saar",
+            "extract": "zuletzt geändert mit Wirkung zum 01.05.2023, veröffentlicht im Amtsblatt des Saarlandes Nr. 22 vom 07.06.2023"
+          },
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Geschäftsmodell und Strategie",
+            "extract": "Gemäß dem Saarländischen Sparkassengesetz und der Satzung der Bank",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+          "extract": "Saarland: 74,9 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+          "extract": "Sparkassenverband Saar, Saarbrücken: 25,1 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 61 · Jahresabschluss, Passiva 12 a aa (Mio. EUR)",
+          "extract": "Stammkapital 254,6 254,6",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarland-beteiligungsbericht-2024",
+          "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+          "extract": "INSGESAMT 254.619.407,03 EUR, 100,00 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+        },
+        {
+          "source": "saarlb-satzung-2013",
+          "location": "Amtsbl. II 2014 S. 105 · § 2 Abs. 3",
+          "extract": "Beteiligte am Stammkapital, die keine Träger sind, werden als „sonstige Anteilsinhaber“ bezeichnet."
+        }
+      ]
+    },
+    {
+      "id": "sl",
+      "short": "Land Saarland",
+      "name": "Saarland",
+      "kind": "Land",
+      "structure": "entfällt",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+          "extract": "Saarland: 74,9 %",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "svsaar",
+      "short": "SV Saar",
+      "name": "Sparkassenverband Saar",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "svsaar-satzung",
+          "location": "§ 1 Abs. 1",
+          "extract": "Sparkassenverband Saar"
+        }
+      ],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Verband ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 2 Abs. 1",
+            "extract": "Der Sitz des Verbandes ist Saarbrücken."
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderung des Sparkassenwesens",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 4 Abs. 1",
+            "extract": "das Sparkassenwesen zu fördern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "srv-kg",
+      "short": "SRV GmbH & Co. KG",
+      "name": "SRV GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Allgemeine Angaben · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "SRV GmbH & Co. KG"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Allgemeine Angaben · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV GmbH & Co. KG"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Adresse · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Europaallee 3, 66113 Saarbrücken"
+          }
+        ]
+      },
+      "function": {
+        "value": "Halten und Verwalten von Anteilen am Stammkapital der SaarLB",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Gegenstand des Unternehmens · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Erwerb und Verwaltung von Anteilen am Stammkapital der Landesbank Saar"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 158 · Geschäftsverlauf 2025 · PDF-S. 160",
+          "extract": "Gewinnausschüttung an die SRV GmbH & Co. KG"
+        }
+      ],
+      "capital": {
+        "value": "2500000",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Allgemeine Angaben zum Unternehmen · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Haftkapital 25.000 €"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Allgemeine Angaben zum Unternehmen · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Haftkapital 25.000 €"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Haftkapital",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Allgemeine Angaben zum Unternehmen · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Haftkapital 25.000 €"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Allgemeine Angaben zum Unternehmen · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Haftkapital 25.000 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp",
+      "short": "Land Rheinland-Pfalz",
+      "name": "Rheinland-Pfalz",
+      "kind": "Land",
+      "structure": "entfällt",
+      "identity": [
+        {
+          "source": "rlp-beteiligungsbericht-2025",
+          "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+          "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+        }
+      ]
+    },
+    {
+      "id": "srv-beteiligungs-gmbh",
+      "short": "SRV Beteiligungs-GmbH",
+      "name": "SRV Beteiligungs-GmbH",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 183 · B.8.1 · PDF-S. 186",
+          "extract": "SRV Beteiligungs-GmbH"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2025",
+          "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+          "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 183 · B.8.1 · PDF-S. 186",
+            "extract": "SRV Beteiligungs-GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 183 · Adresse · PDF-S. 186",
+            "extract": "66111 Saarbrücken"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungsgesellschaft der SRV GmbH & Co. KG, Kommanditistin",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 183 · Anteil am gezeichneten Kapital (älterer Bericht) · PDF-S. 186",
+          "extract": "Stammkapital 25.000 €"
+        }
+      ]
+    },
+    {
+      "id": "srv-komplementaer",
+      "short": "SRV Komplementär-GmbH",
+      "name": "SRV Beteiligungskomplementärgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "rlp-beteiligungsbericht-2025",
+          "location": "S. 163 · Komplementärin · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+          "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Beteiligungsgesellschaften · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH · Sitz: Saarbrücken"
+          }
+        ]
+      },
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin und Geschäftsführung der SRV GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Geschäftsführung · PDF-S. 160",
+            "extract": "Die Geschäftsführung der Gesellschaft obliegt der Komplementärin SRV Beteiligungskomplementärgesellschaft mbH."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 189 · B.8.3, Anteil am gezeichneten Kapital · PDF-S. 192",
+          "extract": "SRV GmbH & Co. KG 25.000 € 100,00 %"
+        }
+      ]
+    },
+    {
+      "id": "sparkassen-srv",
+      "short": "Sparkassen SRV",
+      "name": "Sparkassen SRV Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 183 · Gesellschafter · PDF-S. 186",
+          "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 183 · Gesellschafter · PDF-S. 186",
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "regionalverband-saarbruecken-bericht-2022",
+            "location": "S. 78 · Beteiligungen (31.12.2022)",
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "regionalverband-saarbruecken-bericht-2022",
+          "location": "S. 78 · Beteiligungen (31.12.2022)",
+          "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken 100,00 %"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sl-saarlb",
+      "source": "sl",
+      "target": "saarlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+            "extract": "Saarland: 74,9 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 4 Abs. 2",
+            "extract": "Der Verband ist zusammen mit dem Saarland Träger der Landesbank Saar (Bank)."
+          },
+          {
+            "source": "svsaar-bericht-2025",
+            "location": "S. 40 · Der Verband und seine Organe",
+            "extract": "Das Saarland und der Verband sind Träger der SaarLB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "11242930787",
+        "evidence": []
+      },
+      "quote": {
+        "value": 4416,
+        "evidence": []
+      },
+      "note": {
+        "value": "Veröffentlichte Trägerstruktur 74,9 %. Frühere unmittelbare Kapitalbeteiligung am gesamten Stammkapital: 44,16 % (31.12.2022).",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+            "extract": "Saarland: 74,9 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "saarland-beteiligungsbericht-2024",
+            "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+            "extract": "Land Saarland 112.429.307,87 EUR, 44,16 %"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2024",
+          "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+          "extract": "Land Saarland 112.429.307,87 EUR, 44,16 %"
+        }
+      ],
+      "open": "Centbetrag und Quote am gesamten Stammkapital 31.12.2025 offen; Trägerstruktur hat eine andere Bezugsgröße."
+    },
+    {
+      "id": "svsaar-saarlb",
+      "source": "svsaar",
+      "target": "saarlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+            "extract": "Sparkassenverband Saar, Saarbrücken: 25,1 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 4 Abs. 2",
+            "extract": "Der Verband ist zusammen mit dem Saarland Träger der Landesbank Saar (Bank)."
+          },
+          {
+            "source": "svsaar-bericht-2025",
+            "location": "S. 40 · Der Verband und seine Organe",
+            "extract": "Das Saarland und der Verband sind Träger der SaarLB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "4217116309",
+        "evidence": []
+      },
+      "quote": {
+        "value": 1656,
+        "evidence": []
+      },
+      "note": {
+        "value": "Veröffentlichte Trägerstruktur 25,1 %. Frühere unmittelbare Kapitalbeteiligung am gesamten Stammkapital: 16,56 % (31.12.2022).",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+            "extract": "Sparkassenverband Saar, Saarbrücken: 25,1 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "saarland-beteiligungsbericht-2024",
+            "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+            "extract": "Sparkassenverband Saar 42.171.163,09 EUR, 16,56 %"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2024",
+          "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+          "extract": "Sparkassenverband Saar 42.171.163,09 EUR, 16,56 %"
+        }
+      ],
+      "open": "Centbetrag und Quote am gesamten Stammkapital 31.12.2025 offen; Trägerstruktur hat eine andere Bezugsgröße."
+    },
+    {
+      "id": "srv-kg-saarlb",
+      "source": "srv-kg",
+      "target": "saarlb",
+      "quote": {
+        "value": 3928,
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Geschäftsverlauf 2025 · PDF-S. 160",
+            "extract": "Gewinnausschüttung an die SRV GmbH & Co. KG"
+          }
+        ]
+      },
+      "note": {
+        "value": "Sonstige Anteilsinhaberin. Der veröffentlichte Anteil am Stammkapital von 39,28 % wird vor und nach dem Stichtag bestätigt. Beteiligungsbetrag in den Berichten Rheinland-Pfalz: 100.018 T€. Die Gesellschaft wurde 2014 bei Umwandlung des PLP in stimmrechtsloses Stammkapital gegründet. Stimmrechte und Sonderrechte der konkreten Anteile am 31.12.2025 bedürfen der Prüfung des Anteilsregisters.",
+        "evidence": [
+          {
+            "source": "saarlb-satzung-2013",
+            "location": "Amtsbl. II 2014 S. 105 · § 2 Abs. 3",
+            "extract": "Beteiligte am Stammkapital, die keine Träger sind, werden als „sonstige Anteilsinhaber“ bezeichnet."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Geschäftsverlauf 2025 · PDF-S. 160",
+            "extract": "Gewinnausschüttung an die SRV GmbH & Co. KG"
+          },
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 183 · Gründe für die Beteiligung · PDF-S. 186",
+            "extract": "Finanzinstrument 'PLP' in stimmrechtsloses Stammkapital und damit in hartes Kernkapital gewandelt."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2024",
+          "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+          "extract": "SRV GmbH & Co. KG 100.018.936,07 EUR, 39,28 %"
+        }
+      ],
+      "open": "Centgenauer Beteiligungsbetrag am 31.12.2025 offen; zuletzt für 2022 exakt in der saarländischen Veröffentlichung aufgeschlüsselt. Die beiden ausgewiesenen Trägeranteile 74,9 % und 25,1 % sind keine Quoten am gesamten Stammkapital."
+    },
+    {
+      "id": "srv-beteiligungs-gmbh-srv-kg",
+      "source": "srv-beteiligungs-gmbh",
+      "target": "srv-kg",
+      "capital": {
+        "value": "1375000",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5500,
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kommanditistin mit 55 % am Haftkapital. Beteiligungsberichte vor und nach dem Stichtag weisen dieselbe Haftsumme aus.",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungsgesellschaft mbH 13.750 € 55,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp-srv-kg",
+      "source": "rp",
+      "target": "srv-kg",
+      "capital": {
+        "value": "1125000",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          }
+        ]
+      },
+      "quote": {
+        "value": 4500,
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kommanditist mit 45 % am Haftkapital. Die frühere PLP Management GmbH & Co. KG wurde mit Ablauf des 31.01.2019 aufgelöst; ihre Beteiligung ging auf das Land Rheinland-Pfalz über.",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Gründe für die Beteiligung · PDF-S. 160 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Mit der Auflösung der PLP-KG mit Ablauf des 31. Januar 2019 gingen die Rechte und Pflichten dieser Gesellschaft im Wege der Gesamtrechtsnachfolge auf das Land Rheinland-Pfalz über."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Kommanditisten · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Kommanditisten · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "srv-komplementaer-srv-kg",
+      "source": "srv-komplementaer",
+      "target": "srv-kg",
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Komplementärin · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Geschäftsführung · PDF-S. 160",
+            "extract": "Die Geschäftsführung der Gesellschaft obliegt der Komplementärin SRV Beteiligungskomplementärgesellschaft mbH."
+          }
+        ]
+      },
+      "note": {
+        "value": "Persönlich haftende Gesellschafterin und Geschäftsführung der KG. Die Berichte weisen 0 EUR Haftkapital für die Komplementärin aus.",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 · Komplementärin · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 158 · Geschäftsführung · PDF-S. 160",
+            "extract": "Die Geschäftsführung der Gesellschaft obliegt der Komplementärin SRV Beteiligungskomplementärgesellschaft mbH."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sl-srv-beteiligungs-gmbh",
+      "source": "sl",
+      "target": "srv-beteiligungs-gmbh",
+      "capital": {
+        "value": "1872500",
+        "evidence": []
+      },
+      "quote": {
+        "value": 7490,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 183 · B.8.1, Gesellschafter (älterer Bericht) · PDF-S. 186",
+          "extract": "Land Saarland 18.725 € 74,90 %"
+        }
+      ],
+      "open": "Älterer Beteiligungsbericht weist 74,90 % und 18.725 € am Stammkapital aus. Stichtag 31.12.2025 noch nicht bestätigt."
+    },
+    {
+      "id": "sparkassen-srv-srv-beteiligungs-gmbh",
+      "source": "sparkassen-srv",
+      "target": "srv-beteiligungs-gmbh",
+      "capital": {
+        "value": "627500",
+        "evidence": []
+      },
+      "quote": {
+        "value": 2510,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 183 · B.8.1, Gesellschafter (älterer Bericht) · PDF-S. 186",
+          "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH 6.275 € 25,10 %"
+        }
+      ],
+      "open": "Älterer Beteiligungsbericht weist 25,10 % und 6.275 € am Stammkapital aus. Stichtag 31.12.2025 noch nicht bestätigt."
+    },
+    {
+      "id": "svsaar-sparkassen-srv",
+      "source": "svsaar",
+      "target": "sparkassen-srv",
+      "quote": {
+        "value": 10000,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "regionalverband-saarbruecken-bericht-2022",
+          "location": "S. 78 · Beteiligungen (31.12.2022)",
+          "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken 100,00 %"
+        }
+      ],
+      "open": "Die Beteiligung von 100 % ist zum 31.12.2022 nachgewiesen. Bestätigung am 31.12.2025 sowie Kapitalbezug offen."
+    },
+    {
+      "id": "srv-kg-srv-komplementaer",
+      "source": "srv-kg",
+      "target": "srv-komplementaer",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 189 · B.8.3, Gesellschafter · PDF-S. 192",
+            "extract": "SRV GmbH & Co. KG 25.000,00 EUR 100,00 %"
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2026",
+            "location": "S. 156 · Beteiligungsgesellschaften · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH; Stammkapital 25 T€; Anteil 11,25 T€; 45,00 %"
+          }
+        ],
+        "conflict": {
+          "question": "Welche unmittelbare Beteiligung hält die SRV GmbH & Co. KG am Stammkapital der Komplementär-GmbH zum Stichtag?",
+          "checks": {
+            "entity": "Beide Quellen nennen die SRV Beteiligungskomplementärgesellschaft mbH.",
+            "asOf": "Beteiligungsbericht Saarland 2022 (älterer Stand) und Beteiligungsbericht Rheinland-Pfalz 2026 (Berichtsjahre 2023–2025), abweichende Berichtszeitpunkte.",
+            "basis": "Saarland weist 100 % der KG am Stammkapital aus. Rheinland-Pfalz nennt in der Beteiligungsliste der KG 45 % am Stammkapital. Ob 45 % dem unmittelbaren KG-Anteil oder dem mittelbaren Landesanteil entsprechen, bleibt offen.",
+            "rounding": "100 % und 45 % lassen sich nicht durch Rundung vereinbaren."
+          }
+        }
+      },
+      "open": "Das Verhältnis von unmittelbar gehaltenen Anteilen und der wirtschaftlichen Zuordnung zum Land Rheinland-Pfalz ist offen."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Saarland",
+      "group": "Landesbanken (SaarLB)",
+      "relationship": "Unmittelbare Trägerschaft",
+      "status": "geprüft",
+      "checked": "2026-12-22",
+      "universe": "Finanzbericht 2025, S. 7 und Satzung des Sparkassenverbands Saar § 4 Abs. 2",
+      "reason": "Saarland und Sparkassenverband Saar sind Träger der Bank. Der dritte Kapitalgeber SRV GmbH & Co. KG ist als eigener Rechtsträger erfasst. Die 2023 geltende SaarLB-Satzungsfassung ist in den Rechtshinweisen nachgewiesen; der vollständige historische Wortlaut war nicht mehr verfügbar.",
+      "evidence": [
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+          "extract": "Saarland: 74,9 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 7 · Rechtliche Verhältnisse, Trägerstruktur",
+          "extract": "Sparkassenverband Saar, Saarbrücken: 25,1 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svsaar-satzung",
+          "location": "§ 4 Abs. 2",
+          "extract": "Der Verband ist zusammen mit dem Saarland Träger der Landesbank Saar (Bank)."
+        }
+      ]
+    },
+    {
+      "region": "Saarland",
+      "group": "Landesbanken (SaarLB)",
+      "relationship": "Unmittelbare Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-22",
+      "universe": "Finanzbericht 2025, S. 7, S. 61, Beteiligungsbericht Saarland 2024, Beteiligungsberichte Rheinland-Pfalz 2025 und 2026",
+      "reason": "Die Bank gibt 254,6 Mio. € Stammkapital gerundet und 74,9 % / 25,1 % Trägerstruktur an. Die SRV-Quote am gesamten Stammkapital ist 39,28 %. Die centgenauen Zahlen der drei Anteilsinhaber für 2022 sind separat nachgewiesen. Der Abgleich mit dem Anteilsregister 31.12.2025 ist offen.",
+      "evidence": [
+        {
+          "source": "saarlb-bericht",
+          "location": "S. 61 · Jahresabschluss, Passiva 12 a aa (Mio. EUR)",
+          "extract": "Stammkapital 254,6 254,6",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarland-beteiligungsbericht-2024",
+          "location": "S. 45 · B.2.2, Anteil am gezeichneten Kapital (31.12.2022)",
+          "extract": "INSGESAMT 254.619.407,03 EUR, 100,00 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2025",
+          "location": "S. 163 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+          "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
+        }
+      ]
+    },
+    {
+      "region": "Saarland / Rheinland-Pfalz",
+      "group": "SRV-Gesellschaften",
+      "relationship": "Kapitalbeteiligungen und Komplementärstellung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-22",
+      "universe": "Beteiligungsberichte Rheinland-Pfalz 2025 S. 163–165 und 2026 S. 156–158, Beteiligungsbericht Saarland 2022 S. 183–189; Regionalverband Saarbrücken 2022 S. 78",
+      "reason": "Die Verteilung des Haftkapitals der KG (55/45) und die Komplementärstellung sind vor und nach dem Stichtag übereinstimmend veröffentlicht. Die unmittelbare Kapitalbeteiligung an den vorgelagerten GmbHs und der Komplementär-GmbH ist wegen fehlender aktueller Aufschlüsselung bzw. abweichender Angaben offen.",
+      "evidence": [
+        {
+          "source": "rlp-beteiligungsbericht-2025",
+          "location": "S. 163 · Allgemeine Angaben zum Unternehmen · PDF-S. 164 (Bestandsstichtag des Berichts 30.09.2025)",
+          "extract": "Haftkapital 25.000 €"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Allgemeine Angaben zum Unternehmen · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "Haftkapital 25.000 €"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Komplementärin · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "SRV Beteiligungskomplementärgesellschaft mbH 0 € 0,0 %"
+        },
+        {
+          "source": "rlp-beteiligungsbericht-2026",
+          "location": "S. 156 · Beteiligungsgesellschaften · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
+          "extract": "SRV Beteiligungskomplementärgesellschaft mbH; 45,00 %"
+        },
+        {
+          "source": "saarland-beteiligungsbericht-2022",
+          "location": "S. 189 · Gesellschafter · PDF-S. 192",
+          "extract": "SRV GmbH & Co. KG 100,00 %"
+        }
+      ]
+    }
+  ]
+}

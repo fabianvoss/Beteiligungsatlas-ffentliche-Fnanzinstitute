@@ -168,7 +168,8 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
               <div style={{ width: r.bp / 100 + "%" }} />
             </div>
           )}
-          <b>{euro(r.cents)}</b> von {euro(target.structure.base)} Stammkapital
+          <b>{euro(r.cents)}</b> von {euro(target.structure.base)}{" "}
+          {target.structure.basisLabel}
           {r.quote?.value != null && r.cents === null && (
             <p>Veröffentlichte Kapitalquote · Betrag offen</p>
           )}
@@ -209,11 +210,18 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
               label="Nachweise zur veröffentlichten Kapitalquote"
             />
           )}
+          {target.capitalBasis && (
+            <Proof
+              items={target.capitalBasis.evidence}
+              conflict={target.capitalBasis.conflict}
+              label="Nachweise zur Bezugsgröße"
+            />
+          )}
           {target.capital && (
             <Proof
               items={target.capital.evidence}
               conflict={target.capital.conflict}
-              label="Nachweise zum Stammkapital"
+              label={"Nachweise zum " + target.structure.basisLabel}
             />
           )}
         </>
