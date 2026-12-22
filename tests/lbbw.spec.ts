@@ -113,4 +113,7 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
     await expect(dialog).toContainText(section);
     await dialog.getByRole("button", { name: "Schließen" }).click();
   }
+  await open("Landeskreditbank Baden-Württemberg");
+  await expect(dialog).toContainText("Grundkapital");
+  await expect(table).toContainText("250.000.000,00 €");
 });

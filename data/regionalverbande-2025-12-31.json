@@ -296,6 +296,16 @@
             "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
           }
         ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 3 Abs. 1 · S. 2",
+            "extract": "Das Grundkapital der Gesellschaft beträgt EUR 1.200.000.000,00"
+          }
+        ]
       }
     },
     {

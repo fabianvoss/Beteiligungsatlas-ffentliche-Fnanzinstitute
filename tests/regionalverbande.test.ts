@@ -8,6 +8,7 @@ test("Die ehemalige Landesbank Berlin behält nach der Umfirmierung ihre Identit
   assert.equal(atlas.search("Sparkassenverband Berlin")[0]?.id, "bsk1818");
   const profile = atlas.profile("bsk1818");
   assert.equal(profile.name, "BSK 1818 AG");
+  assert.equal(profile.structure.basisLabel, "Grundkapital");
   assert.equal(profile.structure.total, 120000000000n);
   assert.equal(profile.structure.rows.length, 1);
   assert.equal(profile.structure.rows[0].source, "bsk1818-holding");

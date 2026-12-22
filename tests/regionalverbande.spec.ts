@@ -23,6 +23,7 @@ test("Regionalverband und Berliner Landesbank-Nachfolger sind offline auffindbar
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(panel).toContainText("BSK 1818 AG");
+  await expect(panel).toContainText("Grundkapital");
   await expect(panel.getByRole("table")).toContainText("1.200.000.000,00 €");
   await expect(panel.getByRole("table")).toContainText("100,00 %");
   await panel

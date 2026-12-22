@@ -392,6 +392,16 @@
             "extract": "Das Grundkapital der Bank beträgt 450 Millionen Deutsche Mark, ab dem 1. Januar 1999 250 Millionen Euro. Es gehört dem Land."
           }
         ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "lbbw-lbank-gesetz",
+            "location": "§ 2 Abs. 1 · Seite 2",
+            "extract": "Das Grundkapital der Bank beträgt 450 Millionen Deutsche Mark, ab dem 1. Januar 1999 250 Millionen Euro. Es gehört dem Land."
+          }
+        ]
       }
     },
     {
