@@ -2,6 +2,8 @@ import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
 import helaba from "../data/helaba-2025-12-31.json" with { type: "json" };
+import bayernlb from "../data/bayernlb-2025-12-31.json" with { type: "json" };
+import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   { id: "nordlb-2025-12-31", snapshot },
   {
@@ -13,6 +15,8 @@ const versions = loadAtlasVersions([
       },
       lbbw,
       helaba,
+      bayernlb,
+      saarlb,
     ),
   },
 ]);

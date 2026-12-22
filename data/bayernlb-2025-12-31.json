@@ -1,0 +1,484 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-21",
+  "scope": "BayernLB und mittelbare Träger über die BayernLB Holding AG",
+  "gaps": "Nennbeträge des Grundkapitals und der Anteile an der BayernLB Holding AG zum Stichtag sind offen. Die unmittelbare Bankbeteiligung ist exakt belegt.",
+  "sources": [
+    {
+      "id": "bayernlb-satzung",
+      "title": "Satzung der Bayerischen Landesbank vom 24. Juni 2013, geändert 2024",
+      "publisher": "BayernLB",
+      "url": "https://www.bayernlb.de/internet/media/de/ir/downloads_1/investor_relations_3/satzung_gesetz_1/Satzung.pdf#page=3",
+      "version": "2024-12-20",
+      "published": "2024-12-20",
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bayernlb-bericht",
+      "title": "Geschäftsbericht 2025, Konzernabschluss",
+      "publisher": "BayernLB",
+      "url": "https://bayernlb.de/internet/media/de/ir/downloads_1/investor_relations_3/finanzberichte/2025_21/konzernabschluss_2025.pdf#page=17",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bayernlb-nachhaltigkeit",
+      "title": "Nachhaltigkeitsbericht 2025",
+      "publisher": "BayernLB",
+      "url": "https://www.bayernlb.de/internet/media/de/ir/downloads_1/verantwortung_1/nachhaltigkeitsbericht/Sustainability_Report_2025.pdf#page=80",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bayernlb-holding-portal",
+      "title": "BayernLB Holding AG",
+      "publisher": "Freistaat Bayern",
+      "url": "https://www.bayernportal.de/dokumente/behoerde/8353612041117",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svb-impressum",
+      "title": "Impressum des Sparkassenverbandes Bayern",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://sparkassenverband-bayern.de/Impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "svb-funktion",
+      "title": "Sparkassenverband Bayern",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://sparkassenverband-bayern.de/Ueber-uns/Sparkassenverband-Bayern",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bayern-haushalt-2026",
+      "title": "Staatshaushalt 2026/2027, Entwurf",
+      "publisher": "Bayerisches Staatsministerium der Finanzen und für Heimat",
+      "url": "https://www.stmfh.bayern.de/haushalt/20262027e/haushaltsplan/Gesamthaushalt.pdf#page=3558",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "bayernlb",
+      "short": "BayernLB",
+      "name": "Bayerische Landesbank",
+      "kind": "Bank",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "Titel",
+          "extract": "Satzung der Bayerischen Landesbank"
+        }
+      ],
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 1 Abs. 1",
+            "extract": "rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 1 Abs. 2",
+            "extract": "Die Bank hat ihren Sitz in München."
+          }
+        ]
+      },
+      "function": {
+        "value": "Landesbank, Sparkassenzentralbank und Geschäftsbank",
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 19 · Operative Segmente des Konzerns · PDF-S. 19",
+            "extract": "Als Geschäftsbank, Sparkassenzentralbank, Hausbank des Freistaats Bayern und Förderbank",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Bayerisches Landesbank-Gesetz (BayLaBG), Satzung vom 24.06.2013 in der Fassung der Veröffentlichung vom 20.12.2024",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 und § 3",
+            "extract": "Art. 3 Abs. 1 Satz 2 BayLaBG; Art. 2 BayLaBG"
+          }
+        ]
+      },
+      "capital": {
+        "value": "280000000000",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 1",
+            "extract": "Grundkapital von Euro 2.800.000.000"
+          },
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+            "extract": "2.800.000.000 Euro steht weiterhin der BayernLB Holding AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 3",
+          "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+        },
+        {
+          "source": "bayernlb-bericht",
+          "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+          "extract": "Zum 1. Januar 2025 […] 19,83 Prozent […] 80,17 Prozent",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bayernlb-bericht",
+          "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+          "extract": "Stille Einlage mit Ablauf des 31. Dezember 2024 aufzuheben",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 1",
+            "extract": "Grundkapital von Euro 2.800.000.000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-holding",
+      "short": "BayernLB Holding AG",
+      "name": "BayernLB Holding AG",
+      "kind": "Gesellschaft",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 2",
+          "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+        }
+      ],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+            "extract": "BayernLB Holding AG, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungsgesellschaft und beliehener Träger der BayernLB",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+          },
+          {
+            "source": "bayernlb-holding-portal",
+            "location": "Weitere Informationen",
+            "extract": "Übernahme der Trägerschaft an der BayernLB im Wege der Beleihung"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 3",
+          "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+        },
+        {
+          "source": "bayern-haushalt-2026",
+          "location": "Anlage D · Nr. 2.2, Spalte Grundkapital 31.12.2024 · PDF-S. 3558",
+          "extract": "1.201.139,5 Tsd. € (Vorjahresstichtag; exakter Betrag 31.12.2025 offen)"
+        }
+      ],
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "bayernlb-nachhaltigkeit",
+            "location": "S. 80 · Organisationsprofil",
+            "extract": "Das Grundkapital der BayernLB Holding AG wird in voller Höhe […] gehalten",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by",
+      "short": "Freistaat Bayern",
+      "name": "Freistaat Bayern",
+      "kind": "Land",
+      "structure": "entfällt",
+      "identity": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 3",
+          "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+        }
+      ]
+    },
+    {
+      "id": "svb",
+      "short": "SVB",
+      "name": "Sparkassenverband Bayern",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 3",
+          "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+        }
+      ],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "svb-impressum",
+            "location": "Anbieterkennzeichnung",
+            "extract": "Der Sparkassenverband Bayern ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "svb-impressum",
+            "location": "Anbieterkennzeichnung",
+            "extract": "Karolinenplatz 5, 80333 München"
+          }
+        ]
+      },
+      "function": {
+        "value": "Interessenvertretung der bayerischen Sparkassen und ihrer Träger",
+        "evidence": [
+          {
+            "source": "svb-funktion",
+            "location": "Wir vertreten die bayerischen Sparkassen",
+            "extract": "zentraler Dienstleister und Interessenvertreter"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "bayernlb-holding-bayernlb",
+      "source": "bayernlb-holding",
+      "target": "bayernlb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+          }
+        ]
+      },
+      "capital": {
+        "value": "280000000000",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 1",
+            "extract": "Grundkapital von Euro 2.800.000.000"
+          },
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+          },
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+            "extract": "2.800.000.000 Euro steht weiterhin der BayernLB Holding AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Beliehener Träger mit dem gesamten Grundkapital der Bank. Freistaat Bayern und Sparkassenverband Bayern sind mittelbare Träger.",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+          },
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 3",
+            "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-bayernlb-holding",
+      "source": "by",
+      "target": "bayernlb-holding",
+      "quote": {
+        "value": 8017,
+        "evidence": [
+          {
+            "source": "bayernlb-nachhaltigkeit",
+            "location": "S. 80 · Organisationsprofil",
+            "extract": "Freistaat Bayern hielt zum 31. Dezember 2025 80,17 Prozent",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+            "extract": "mittelbare Beteiligungsquote des Freistaats Bayern auf 80,17 Prozent",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Anteilseigner der Holding und damit mittelbarer Träger der BayernLB.",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 3",
+            "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+          }
+        ]
+      },
+      "open": "Exakter Nennbetrag und Grundkapital der Holding zum Stichtag bleiben offen."
+    },
+    {
+      "id": "svb-bayernlb-holding",
+      "source": "svb",
+      "target": "bayernlb-holding",
+      "quote": {
+        "value": 1983,
+        "evidence": [
+          {
+            "source": "bayernlb-nachhaltigkeit",
+            "location": "S. 80 · Organisationsprofil",
+            "extract": "Sparkassenverband Bayern 19,83 Prozent",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bayernlb-bericht",
+            "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+            "extract": "mittelbare Beteiligung des Sparkassenverbands Bayern […] 19,83 Prozent",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Anteilseigner der Holding und damit mittelbarer Träger der BayernLB.",
+        "evidence": [
+          {
+            "source": "bayernlb-satzung",
+            "location": "§ 2 Abs. 1 Satz 3",
+            "extract": "Mittelbare Träger sind der Freistaat Bayern und der Sparkassenverband Bayern"
+          }
+        ]
+      },
+      "open": "Exakter Nennbetrag und Grundkapital der Holding zum Stichtag bleiben offen."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bayern",
+      "group": "Landesbanken (BayernLB)",
+      "relationship": "Unmittelbare Trägerschaft und Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-21",
+      "universe": "BayernLB-Satzung § 2 Abs. 1 und Geschäftsbericht 2025 S. 17",
+      "reason": "Beliehener Träger und gesamtes Grundkapital stimmen überein.",
+      "evidence": [
+        {
+          "source": "bayernlb-satzung",
+          "location": "§ 2 Abs. 1 Satz 2",
+          "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+        },
+        {
+          "source": "bayernlb-bericht",
+          "location": "S. 17 · Rechtliche Konzernstruktur · PDF-S. 17",
+          "extract": "2.800.000.000 Euro steht weiterhin der BayernLB Holding AG",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bayern",
+      "group": "BayernLB Holding AG",
+      "relationship": "Unmittelbare Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-21",
+      "universe": "Nachhaltigkeitsbericht 2025, Organisationsprofil",
+      "reason": "Beide Anteile am Grundkapital der Holding sind veröffentlicht und ergeben 100 %. Centgenaue Beträge zum Stichtag fehlen.",
+      "evidence": [
+        {
+          "source": "bayernlb-nachhaltigkeit",
+          "location": "S. 80 · Organisationsprofil",
+          "extract": "Freistaat Bayern hielt zum 31. Dezember 2025 80,17 Prozent",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bayernlb-nachhaltigkeit",
+          "location": "S. 80 · Organisationsprofil",
+          "extract": "Sparkassenverband Bayern 19,83 Prozent",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

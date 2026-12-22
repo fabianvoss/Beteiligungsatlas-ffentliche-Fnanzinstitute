@@ -1,0 +1,114 @@
+import { test, expect } from "@playwright/test";
+import { pathToFileURL } from "node:url";
+
+test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Anteilen", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const panel = page.getByRole("dialog");
+  const search = page.getByRole("searchbox");
+  await search.fill("BayernLB");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel).toContainText("Grundkapital");
+  const table = panel.getByRole("table");
+  await expect(table).toContainText("2.800.000.000,00 €");
+  await table
+    .getByRole("button", { name: "Beziehung zu BayernLB Holding AG" })
+    .click();
+  await expect(panel).toContainText(
+    "2.800.000.000,00 € von 2.800.000.000,00 € Grundkapital",
+  );
+  await panel.getByText("Nachweise zur Trägerschaft", { exact: true }).click();
+  await expect(
+    panel
+      .getByRole("link", { name: /Satzung der Bayerischen Landesbank/ })
+      .first(),
+  ).toHaveAttribute("href", /#page=3$/);
+  await panel
+    .getByRole("button", { name: "BayernLB Holding AG", exact: true })
+    .click();
+  await expect(table).toContainText("80,17 %");
+  await expect(table).toContainText("19,83 %");
+  await expect(table).toContainText("offen");
+  await table
+    .getByRole("button", { name: "Beziehung zu Freistaat Bayern" })
+    .click();
+  await expect(panel).toContainText("mittelbarer Träger");
+  await panel
+    .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })
+    .click();
+  await expect(
+    panel.getByRole("link", { name: /Nachhaltigkeitsbericht 2025/ }),
+  ).toHaveAttribute("href", /#page=80$/);
+});
+
+test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const panel = page.getByRole("dialog");
+  const search = page.getByRole("searchbox");
+  await search.fill("SaarLB");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel).toContainText("Unmittelbare Träger");
+  await expect(panel).toContainText("Trägerschaft");
+  const table = panel.getByRole("table");
+  await expect(table).toContainText("39,28 %");
+  await expect(table).toContainText("offen");
+  await panel.getByText("Weitere Grundlagen", { exact: true }).click();
+  await expect(panel.getByText(/Stammkapital 254,6/)).toBeVisible();
+  await table
+    .getByRole("button", { name: "Beziehung zu Land Saarland" })
+    .click();
+  await expect(panel).toContainText("74,9 %");
+  await expect(panel).toContainText("31.12.2025 offen");
+  await panel.getByRole("button", { name: "Zurück" }).click();
+  await table
+    .getByRole("button", { name: "SRV GmbH & Co. KG", exact: true })
+    .click();
+  await expect(panel).toContainText("Haftkapital");
+  await expect(table).toContainText("25.000,00 €");
+  await expect(table).toContainText("55,00 %");
+  await expect(table).toContainText("45,00 %");
+  await table
+    .getByRole("button", { name: "Beziehung zu Land Rheinland-Pfalz" })
+    .click();
+  await expect(panel).toContainText("11.250,00 € von 25.000,00 € Haftkapital");
+  await panel.getByText("Nachweise zur Bezugsgröße", { exact: true }).click();
+  await expect(
+    panel
+      .getByRole("link", { name: /Beteiligungsbericht 2026 für 2023–2025/ })
+      .first(),
+  ).toHaveAttribute("href", /#page=158$/);
+  await panel.getByRole("button", { name: "Zurück" }).click();
+  await expect(panel).toContainText("Komplementärstellung");
+  await panel
+    .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
+    .filter({ hasText: "Komplementärstellung" })
+    .click();
+  await expect(panel).toContainText("0 EUR Haftkapital");
+  await expect(panel.getByText("Kapitalquote", { exact: true })).toHaveCount(0);
+  await panel.getByRole("button", { name: "Zurück" }).click();
+  await panel
+    .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
+    .filter({ hasText: "Prüfung offen" })
+    .click();
+  await expect(panel).toContainText("Quellenkonflikt · Aussage offen");
+  await panel
+    .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })
+    .click();
+  await expect(
+    panel.getByRole("link", { name: /Beteiligungsbericht 2026 für 2023–2025/ }),
+  ).toHaveAttribute("href", /#page=158$/);
+  await expect(
+    panel.getByRole("link", {
+      name: /Beteiligungsbericht des Saarlandes 2022/,
+    }),
+  ).toHaveAttribute("href", /#page=192$/);
+});
