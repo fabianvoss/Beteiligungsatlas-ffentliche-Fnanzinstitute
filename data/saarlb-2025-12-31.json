@@ -992,7 +992,8 @@
           "location": "§ 4 Abs. 2",
           "extract": "Der Verband ist zusammen mit dem Saarland Träger der Landesbank Saar (Bank)."
         }
-      ]
+      ],
+      "institutions": ["saarlb"]
     },
     {
       "region": "Saarland",
@@ -1024,7 +1025,8 @@
           "location": "S. 156 · Beteiligungsgesellschaften, Landesbank Saar · PDF-S. 158 (Bestandsstichtag des Berichts 30.09.2026)",
           "extract": "Stammkapital 254.619 T€; Anteil 100.018 T€; 39,28 %"
         }
-      ]
+      ],
+      "institutions": ["saarlb"]
     },
     {
       "region": "Saarland / Rheinland-Pfalz",
@@ -1060,7 +1062,9 @@
           "location": "S. 189 · Gesellschafter · PDF-S. 192",
           "extract": "SRV GmbH & Co. KG 100,00 %"
         }
-      ]
+      ],
+      "institutions": ["saarlb", "srv-kg"],
+      "regions": ["sl", "rp"]
     }
   ]
 }

@@ -1,0 +1,639 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-22",
+  "basis": "Die 16 Länder gemäß Präambel des Grundgesetzes",
+  "sources": ["gg-praeambel"],
+  "regions": [
+    {
+      "id": "bw",
+      "name": "Baden-Württemberg",
+      "associations": [
+        {
+          "id": "lbbw",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 4 Abs. 4 · Seite 2",
+              "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+            }
+          ]
+        },
+        {
+          "id": "svbw",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "lbbw-svbw-satzung",
+              "location": "§ 2 · Nr. 1 Mitglieder",
+              "extract": "die Sparkassen in Baden-Württemberg"
+            }
+          ]
+        },
+        {
+          "id": "bw-bank",
+          "roles": ["Weitere Institution"],
+          "label": "Unselbstständige Einheit der LBBW",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 4 Abs. 8 · Seite 3",
+              "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
+            }
+          ]
+        },
+        {
+          "id": "lbank",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasstes öffentliches Förderinstitut",
+          "evidence": [
+            {
+              "source": "lbbw-lbank-gesetz",
+              "location": "§ 1 Abs. 2–3 · Seite 2",
+              "extract": "Die Bank ist eine rechtsfähige Anstalt des öffentlichen Rechts. Sie führt den Namen „Landeskreditbank Baden-Württemberg – Förderbank –“."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "by",
+      "name": "Bayern",
+      "associations": [
+        {
+          "id": "bayernlb",
+          "roles": ["Landesbank"],
+          "label": "Landesbank und Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "bayernlb-bericht",
+              "location": "S. 19 · Operative Segmente des Konzerns · PDF-S. 19",
+              "extract": "Als Geschäftsbank, Sparkassenzentralbank, Hausbank des Freistaats Bayern und Förderbank",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "svb",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "svb-mitglied-geschaeftszahlen-2025",
+              "location": "S. 17 · Verbandsversammlung",
+              "extract": "den zum Geschäftsbereich des Verbands gehörenden 55 bayerischen Sparkassen und deren Trägern"
+            }
+          ]
+        },
+        {
+          "id": "bayernlb-holding",
+          "roles": ["Weitere Institution"],
+          "label": "Unmittelbare Trägergesellschaft der BayernLB",
+          "evidence": [
+            {
+              "source": "bayernlb-satzung",
+              "location": "§ 2 Abs. 1 Satz 2",
+              "extract": "BayernLB Holding AG als beliehenem Träger gemäß Art. 3 Abs. 1 Satz 2 BayLaBG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be",
+      "name": "Berlin",
+      "associations": [
+        {
+          "id": "bsk1818",
+          "roles": ["Landesbank", "Regionalverband"],
+          "label": "Berliner Sonderfall · Girozentrale und Sparkassenverband",
+          "evidence": [
+            {
+              "source": "bsk-satzung",
+              "location": "§ 2 Abs. 6 · S. 2",
+              "extract": "Aufgabe einer Sparkassenzentralbank (Girozentrale) und gilt als eigener Sparkassenverband"
+            }
+          ]
+        },
+        {
+          "id": "berliner-sparkasse",
+          "roles": ["Weitere Institution"],
+          "label": "Sparkasse der BSK 1818 AG",
+          "evidence": [
+            {
+              "source": "bsk-satzung",
+              "location": "§ 2 Abs. 3 · S. 2",
+              "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+            }
+          ]
+        },
+        {
+          "id": "berlin-hyp",
+          "roles": ["Weitere Institution"],
+          "label": "Unselbstständige Einheit der LBBW",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 4 Abs. 9 · Seite 3",
+              "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb",
+      "name": "Brandenburg",
+      "associations": [
+        {
+          "id": "helaba",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "helaba-bericht-2025",
+              "location": "S. 4, Geschäftsmodell der Helaba",
+              "extract": "Sparkassenzentralbank und Verbundbank für die Sparkassen in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg"
+            }
+          ]
+        },
+        {
+          "id": "nordlb",
+          "roles": ["Weitere Institution"],
+          "label": "Erweiterter Verbund",
+          "evidence": [
+            {
+              "source": "bericht",
+              "location": "S. 14",
+              "extract": "erweiterten Verbundes auch mit den Sparkassen in Schleswig-Holstein und Brandenburg"
+            }
+          ]
+        },
+        {
+          "id": "osv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "osv-satzung-2024",
+              "location": "§ 2 · Verbandsgebiet",
+              "extract": "Das Verbandsgebiet umfasst die Länder Brandenburg, Mecklenburg-Vorpommern, den Freistaat Sachsen und das Land Sachsen-Anhalt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hb",
+      "name": "Bremen",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Weitere Institution"],
+          "label": "Niederlassung",
+          "evidence": [
+            {
+              "source": "bericht",
+              "location": "S. 14",
+              "extract": "mit inländischen Niederlassungen unter anderem in Bremen, Düsseldorf, Frankfurt, Hamburg"
+            }
+          ]
+        },
+        {
+          "id": "hsgv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "hsgv-satzung",
+              "location": "§ 2 Abs. 2",
+              "extract": "Verbandsgebiet sind die Länder Bremen und Hamburg."
+            }
+          ]
+        }
+      ],
+      "bankGap": "Die HSH Nordbank wurde 2018 privatisiert. Die Zentralbankzuständigkeit der jeweiligen Sparkassen ist am Stichtag noch nicht abgeglichen; die NORD/LB-Niederlassung ist belegt."
+    },
+    {
+      "id": "hh",
+      "name": "Hamburg",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Weitere Institution"],
+          "label": "Niederlassung",
+          "evidence": [
+            {
+              "source": "bericht",
+              "location": "S. 14",
+              "extract": "mit inländischen Niederlassungen unter anderem in Bremen, Düsseldorf, Frankfurt, Hamburg"
+            }
+          ]
+        },
+        {
+          "id": "hsgv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "hsgv-satzung",
+              "location": "§ 2 Abs. 2",
+              "extract": "Verbandsgebiet sind die Länder Bremen und Hamburg."
+            }
+          ]
+        }
+      ],
+      "bankGap": "Die HSH Nordbank wurde 2018 privatisiert. Die Zentralbankzuständigkeit der jeweiligen Sparkassen ist am Stichtag noch nicht abgeglichen; die NORD/LB-Niederlassung ist belegt."
+    },
+    {
+      "id": "he",
+      "name": "Hessen",
+      "associations": [
+        {
+          "id": "helaba",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "helaba-bericht-2025",
+              "location": "S. 4, Geschäftsmodell der Helaba",
+              "extract": "Sparkassenzentralbank und Verbundbank für die Sparkassen in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg"
+            }
+          ]
+        },
+        {
+          "id": "sgvht",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "helaba-staatsvertrag",
+              "location": "Art. 1 Abs. 2, S. 6",
+              "extract": "Sein Verbandsgebiet umfasst die Länder Hessen und Thüringen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv",
+      "name": "Mecklenburg-Vorpommern",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "vertrag",
+              "location": "§ 4 Abs. 3",
+              "extract": "Die Bank hat in den Ländern Niedersachsen, Sachsen-Anhalt und Mecklenburg-Vorpommern die Aufgaben einer Sparkassenzentralbank (Girozentrale)."
+            }
+          ]
+        },
+        {
+          "id": "osv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "osv-satzung-2024",
+              "location": "§ 2 · Verbandsgebiet",
+              "extract": "Das Verbandsgebiet umfasst die Länder Brandenburg, Mecklenburg-Vorpommern, den Freistaat Sachsen und das Land Sachsen-Anhalt."
+            }
+          ]
+        },
+        {
+          "id": "szv",
+          "roles": ["Weitere Institution"],
+          "label": "Kapitalbeteiligter der NORD/LB",
+          "evidence": [
+            {
+              "source": "satzung",
+              "location": "§ 2 Abs. 1 · S. 2",
+              "extract": "SZV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ni",
+      "name": "Niedersachsen",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "vertrag",
+              "location": "§ 4 Abs. 3",
+              "extract": "Die Bank hat in den Ländern Niedersachsen, Sachsen-Anhalt und Mecklenburg-Vorpommern die Aufgaben einer Sparkassenzentralbank (Girozentrale)."
+            }
+          ]
+        },
+        {
+          "id": "svn",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "svn-strukturen-mitglied",
+              "location": "Verfassung · Mitglieder",
+              "extract": "Die niedersächsischen Sparkassen und ihre Träger bilden den Niedersächsischen Sparkassen- und Giroverband"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nw",
+      "name": "Nordrhein-Westfalen",
+      "associations": [
+        {
+          "id": "helaba",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "helaba-bericht-2025",
+              "location": "S. 4, Geschäftsmodell der Helaba",
+              "extract": "Sparkassenzentralbank und Verbundbank für die Sparkassen in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg"
+            }
+          ]
+        },
+        {
+          "id": "rsgv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband · Nordrhein",
+          "evidence": [
+            {
+              "source": "helaba-rsgv-satzung",
+              "location": "§ 1 Abs. 1, S. 5",
+              "extract": "Sparkassen und ihren kommunalen Trägern im Landesteil Nordrhein"
+            }
+          ]
+        },
+        {
+          "id": "svwl",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband · Westfalen-Lippe",
+          "evidence": [
+            {
+              "source": "helaba-svwl-satzung",
+              "location": "§ 1 Abs. 1, S. 5",
+              "extract": "Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rp",
+      "name": "Rheinland-Pfalz",
+      "associations": [
+        {
+          "id": "lbbw",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 4 Abs. 4 · Seite 2",
+              "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+            }
+          ]
+        },
+        {
+          "id": "svrp",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "svrp-satzung",
+              "location": "§ 2 Abs. 2",
+              "extract": "Das Verbandsgebiet umfasst das Land Rheinland-Pfalz."
+            }
+          ]
+        },
+        {
+          "id": "srv-kg",
+          "roles": ["Weitere Institution"],
+          "label": "Kapitalbeteiligung des Landes an der SRV",
+          "evidence": [
+            {
+              "source": "rlp-beteiligungsbericht-2026",
+              "location": "S. 156 · Kommanditisten",
+              "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+            }
+          ]
+        },
+        {
+          "id": "ksk-kusel",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Mitgliedssparkasse",
+          "evidence": [
+            {
+              "source": "svrp-ksk-kusel-2025",
+              "location": "Lagebericht · S. 28 · 1. Grundlagen",
+              "extract": "Sie ist Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sl",
+      "name": "Saarland",
+      "associations": [
+        {
+          "id": "saarlb",
+          "roles": ["Landesbank"],
+          "label": "Landesbank und Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "saarlb-bericht",
+              "location": "S. 7 · Geschäftsmodell und Strategie",
+              "extract": "Zentralbank der Sparkassen und darüber hinaus Geschäfts-, Außenhandels-, Staats- sowie Kommunalbank",
+              "asOf": "2025-12-31"
+            },
+            {
+              "source": "svsaar-satzung",
+              "location": "§ 3 Abs. 3",
+              "extract": "Die Mitglieder sollen sich bei Erledigung ihrer bankmäßigen Geschäfte der Landesbank Saar bedienen."
+            }
+          ]
+        },
+        {
+          "id": "svsaar",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "svsaar-satzung",
+              "location": "§ 2 Abs. 2",
+              "extract": "Verbandsgebiet ist das Saarland."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sn",
+      "name": "Sachsen",
+      "associations": [
+        {
+          "id": "lbbw",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 4 Abs. 4 · Seite 2",
+              "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
+            }
+          ]
+        },
+        {
+          "id": "osv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "osv-satzung-2024",
+              "location": "§ 2 · Verbandsgebiet",
+              "extract": "Das Verbandsgebiet umfasst die Länder Brandenburg, Mecklenburg-Vorpommern, den Freistaat Sachsen und das Land Sachsen-Anhalt."
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-leipzig",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Mitgliedssparkasse",
+          "evidence": [
+            {
+              "source": "lbbw-osv-mitglieder",
+              "location": "Sachsen · Mitgliedssparkassen",
+              "extract": "Stadt- und Kreissparkasse Leipzig"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st",
+      "name": "Sachsen-Anhalt",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "vertrag",
+              "location": "§ 4 Abs. 3",
+              "extract": "Die Bank hat in den Ländern Niedersachsen, Sachsen-Anhalt und Mecklenburg-Vorpommern die Aufgaben einer Sparkassenzentralbank (Girozentrale)."
+            }
+          ]
+        },
+        {
+          "id": "osv",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "osv-satzung-2024",
+              "location": "§ 2 · Verbandsgebiet",
+              "extract": "Das Verbandsgebiet umfasst die Länder Brandenburg, Mecklenburg-Vorpommern, den Freistaat Sachsen und das Land Sachsen-Anhalt."
+            }
+          ]
+        },
+        {
+          "id": "sbv",
+          "roles": ["Weitere Institution"],
+          "label": "Kapitalbeteiligter der NORD/LB",
+          "evidence": [
+            {
+              "source": "satzung",
+              "location": "§ 2 Abs. 1 · S. 2",
+              "extract": "SBV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh",
+      "name": "Schleswig-Holstein",
+      "associations": [
+        {
+          "id": "nordlb",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank; erweiterter Verbund",
+          "evidence": [
+            {
+              "source": "bericht",
+              "location": "S. 14",
+              "extract": "erweiterten Verbundes auch mit den Sparkassen in Schleswig-Holstein und Brandenburg"
+            },
+            {
+              "source": "nordlb-research-2025",
+              "location": "S. 1 · Issuer View, Unternehmensprofil",
+              "extract": "Für die rund 70 regionalen Sparkassen in Niedersachsen (NI), Sachsen-Anhalt (ST), Mecklenburg-Vorpommern (MV) und Schleswig-Holstein agiert die NORD/LB als Sparkassenzentralbank."
+            },
+            {
+              "source": "nordlb-portraet",
+              "location": "Porträt · Sparkassenzentralbank",
+              "extract": "in den Bundesländern Niedersachsen, Sachsen-Anhalt, Mecklenburg-Vorpommern und Schleswig-Holstein die Aufgabe einer Sparkassenzentralbank"
+            }
+          ]
+        },
+        {
+          "id": "sgvsh",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "sgvsh-satzung",
+              "location": "§ 2 Abs. 2",
+              "extract": "Das Verbandsgebiet umfasst das Land Schleswig-Holstein."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "th",
+      "name": "Thüringen",
+      "associations": [
+        {
+          "id": "helaba",
+          "roles": ["Landesbank"],
+          "label": "Sparkassenzentralbank",
+          "evidence": [
+            {
+              "source": "helaba-bericht-2025",
+              "location": "S. 4, Geschäftsmodell der Helaba",
+              "extract": "Sparkassenzentralbank und Verbundbank für die Sparkassen in Hessen, Thüringen, Nordrhein-Westfalen und Brandenburg"
+            }
+          ]
+        },
+        {
+          "id": "sgvht",
+          "roles": ["Regionalverband"],
+          "label": "Regionalverband",
+          "evidence": [
+            {
+              "source": "helaba-staatsvertrag",
+              "location": "Art. 1 Abs. 2, S. 6",
+              "extract": "Sein Verbandsgebiet umfasst die Länder Hessen und Thüringen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import "./src/model.ts"; // Validate the data before bundling.
+import { regionalOverview } from "./src/model.ts"; // Validate the data before bundling.
+
+if (!regionalOverview) throw Error("Der aktuelle Länderabgleich fehlt.");
 
 const { outputFiles } = await build({
   entryPoints: ["src/app.tsx", "src/style.css"],

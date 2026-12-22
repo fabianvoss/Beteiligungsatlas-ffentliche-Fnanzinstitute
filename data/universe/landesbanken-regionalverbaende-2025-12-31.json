@@ -4,6 +4,7 @@
   "groups": [
     {
       "name": "Landesbank-Konzerne",
+      "role": "Landesbank",
       "sources": [
         "dsgv-finanzgruppe-in-zahlen-2025",
         "dsgv-landesbanken-liste"
@@ -69,6 +70,7 @@
     },
     {
       "name": "Regionale Sparkassen- und Giroverbände",
+      "role": "Regionalverband",
       "sources": [
         "dsgv-finanzgruppe-in-zahlen-2025",
         "dsgv-regionalverbaende-liste",

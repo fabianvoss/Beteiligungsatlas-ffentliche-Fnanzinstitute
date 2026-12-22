@@ -15,7 +15,7 @@ const source = z.strictObject({
   from: date.nullable(),
   to: date.nullable(),
 });
-const evidence = z
+export const evidence = z
   .array(
     z.strictObject({
       source: text,
@@ -113,6 +113,8 @@ const coverage = z
     z.strictObject({
       region: text,
       group: text,
+      institutions: z.array(text).min(1).optional(),
+      regions: z.array(text).min(1).optional(),
       relationship: text,
       status: z.enum(["geprüft", "teilweise erfasst", "offen"]),
       checked: date,
@@ -167,6 +169,16 @@ function validate(data: Snapshot) {
   unique(sources.map((s) => s.id));
   unique(relationships.map((r) => JSON.stringify([r.source, r.target])));
   const ids = new Set(institutions.map((i) => i.id));
+  for (const row of coverage) {
+    unique(row.institutions ?? []);
+    unique(row.regions ?? []);
+    for (const id of row.regions ?? [])
+      if (!institutions.some((i) => i.id === id && i.kind === "Land"))
+        throw Error("Unbekannte Region der Abdeckung: " + id);
+    for (const id of row.institutions ?? [])
+      if (!ids.has(id))
+        throw Error("Unbekannte Institution der Abdeckung: " + id);
+  }
   for (const r of relationships) {
     if (!ids.has(r.source) || !ids.has(r.target) || r.source === r.target)
       throw Error("Ungültige Beziehung: " + r.id);

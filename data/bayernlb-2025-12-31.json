@@ -455,7 +455,8 @@
           "extract": "2.800.000.000 Euro steht weiterhin der BayernLB Holding AG",
           "asOf": "2025-12-31"
         }
-      ]
+      ],
+      "institutions": ["bayernlb"]
     },
     {
       "region": "Bayern",
@@ -478,7 +479,8 @@
           "extract": "Sparkassenverband Bayern 19,83 Prozent",
           "asOf": "2025-12-31"
         }
-      ]
+      ],
+      "institutions": ["bayernlb", "bayernlb-holding"]
     }
   ]
 }

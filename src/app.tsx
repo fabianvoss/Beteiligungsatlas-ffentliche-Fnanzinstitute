@@ -12,7 +12,9 @@ import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import { atlas, date, historical } from "./model.ts";
+import { atlas, date, historical, regionalOverview } from "./model.ts";
+import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
+import { Regions } from "./regional-view.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -129,13 +131,15 @@ function Header({
 function App() {
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
+  const [view, setView] = useState<"network" | "regions">("network");
+  const filters = useRelationshipFilters(graph);
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
   const previous = navigation.history.at(-1)?.focus;
   return (
     <>
-      <div className="stage map">
+      <div className={`stage map ${view === "regions" ? "region-stage" : ""}`}>
         <Header select={select} openResult={navigation.focus} />
         <main>
           <div className="heading">
@@ -171,7 +175,9 @@ function App() {
               </div>
             ) : (
               <div>
-                <h1>Beziehungsnetz</h1>
+                <h1>
+                  {view === "regions" ? "Länderübersicht" : "Beziehungsnetz"}
+                </h1>
                 <div className="date">
                   <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
                   {graph.institutions.length} Institutionen
@@ -179,18 +185,54 @@ function App() {
               </div>
             )}
           </div>
-          <Network
-            graph={graph}
-            navigation={navigation}
-            select={(id) => select({ kind: "relationship", id })}
-          />
+          <div className="view-toolbar">
+            {regionalOverview && (
+              <div
+                className="view-switch glass"
+                role="group"
+                aria-label="Ansicht"
+              >
+                <button
+                  aria-pressed={view === "network"}
+                  onClick={() => setView("network")}
+                >
+                  Netz
+                </button>
+                <button
+                  aria-pressed={view === "regions"}
+                  onClick={() => setView("regions")}
+                >
+                  Länderübersicht
+                </button>
+              </div>
+            )}
+            <RelationshipFilters filters={filters} />
+          </div>
+          {view === "regions" && regionalOverview ? (
+            <Regions
+              overview={regionalOverview}
+              graph={filters.graph}
+              active={navigation.view.focus}
+              focus={navigation.focus}
+              select={select}
+            />
+          ) : (
+            <Network
+              graph={filters.graph}
+              navigation={navigation}
+              select={(id) => select({ kind: "relationship", id })}
+            />
+          )}
         </main>
       </div>
       {selected && (
         <Panel
           initial={selected}
           close={() => select(undefined)}
-          focus={navigation.focus}
+          focus={(id) => {
+            setView("network");
+            navigation.focus(id);
+          }}
         />
       )}
     </>
