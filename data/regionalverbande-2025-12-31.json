@@ -211,6 +211,28 @@
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "aktg-grundkapital",
+      "title": "Aktiengesetz (AktG) § 1",
+      "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
+      "url": "https://www.gesetze-im-internet.de/aktg/__1.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gmbhg-stammkapital",
+      "title": "Gesetz betreffend die Gesellschaften mit beschränkter Haftung (GmbHG) § 5",
+      "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__5.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -321,7 +343,7 @@
           "asOf": "2025-12-31"
         }
       ],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "context": [],
       "aliases": ["Landesbank Berlin Holding AG", "LBBH"],
       "form": {
@@ -360,6 +382,22 @@
             "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
             "extract": "Organigramm: BSK 1818 Holding AG → 100 % → BSK 1818 AG / Berliner Sparkasse (Transkription)",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 6 · Konzernverbund zum 31.12.2025",
+            "extract": "Organigramm: Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG → 100 % → BSK 1818 Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "aktg-grundkapital",
+            "location": "§ 1 Abs. 2",
+            "extract": "Die Aktiengesellschaft hat ein in Aktien zerlegtes Grundkapital."
           }
         ]
       }
@@ -501,7 +539,7 @@
           "asOf": "2025-12-31"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "context": [
         {
           "source": "hsgv-jahresbericht-2025",
@@ -530,6 +568,22 @@
             "location": "Lagebericht · S. 5 · Konzernverbund",
             "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gmbhg-stammkapital",
+            "location": "§ 5 Abs. 3",
+            "extract": "Die Summe der Nennbeträge aller Geschäftsanteile muss mit dem Stammkapital übereinstimmen."
           }
         ]
       }
@@ -811,7 +865,19 @@
             "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
           }
         ]
-      }
+      },
+      "roles": [
+        {
+          "value": "Organisatorische Zuordnung",
+          "evidence": [
+            {
+              "source": "bsk-satzung",
+              "location": "§ 2 Abs. 3 · S. 2",
+              "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "seg-bsk1818-holding",
@@ -1188,6 +1254,23 @@
       },
       "context": [],
       "open": "Kapitalanteil und konkrete Gesellschaftsrechte sind nicht beziffert."
+    },
+    {
+      "id": "hsgv-regionalverbandsgesellschaft",
+      "source": "hsgv",
+      "target": "regionalverbandsgesellschaft",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+            "extract": "Zum 31. Dezember 2025 […] Beteiligungen […] Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Kapitalbetrag und Kapitalquote der HSGV-Beteiligung am 31.12.2025 offen."
     }
   ],
   "gaps": "Die Beteiligungsbeträge bei der BSK 1818 Holding AG und die Kapitalstruktur der Erwerbsgesellschaft bleiben offen. Die einzelnen Sparkassen und ihre kommunalen Träger sowie die eigenen Beteiligungen der Regionalverbände sind noch nicht systematisch erfasst. Die Stellung der Regionalverbandsgesellschaft als Komplementärin ist belegt; ein Kapitalbetrag oder eine Trägerschaft wird daraus nicht abgeleitet.",
@@ -1320,6 +1403,20 @@
           "location": "Regionalverbände",
           "extract": "Zwölf regionale Sparkassen- und Giroverbände"
         }
+      ],
+      "institutions": [
+        "svbw",
+        "svb",
+        "hsgv",
+        "sgvht",
+        "svn",
+        "osv",
+        "rsgv",
+        "svrp",
+        "svsaar",
+        "sgvsh",
+        "svwl",
+        "bsk1818"
       ]
     },
     {
@@ -1354,6 +1451,20 @@
           "extract": "Der Verband ist ordentliches Mitglied des Deutschen Sparkassen- und Giroverbandes e.V.",
           "asOf": "2025-12-31"
         }
+      ],
+      "institutions": [
+        "svbw",
+        "svb",
+        "hsgv",
+        "sgvht",
+        "svn",
+        "osv",
+        "rsgv",
+        "svrp",
+        "svsaar",
+        "sgvsh",
+        "svwl",
+        "bsk1818"
       ]
     },
     {
@@ -1376,6 +1487,20 @@
           "location": "Regionalverbände",
           "extract": "Zwölf regionale Sparkassen- und Giroverbände"
         }
+      ],
+      "institutions": [
+        "svbw",
+        "svb",
+        "hsgv",
+        "sgvht",
+        "svn",
+        "osv",
+        "rsgv",
+        "svrp",
+        "svsaar",
+        "sgvsh",
+        "svwl",
+        "bsk1818"
       ]
     }
   ]

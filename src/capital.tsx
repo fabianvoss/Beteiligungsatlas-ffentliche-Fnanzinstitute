@@ -110,7 +110,7 @@ function Summary({
       ))}
       <p>
         {group.bp === null ? (
-          "Die Berechnung ist mangels belegter Beträge offen."
+          "Die Berechnung ist mangels belegter Beträge oder Bezugsgröße offen."
         ) : (
           <>
             {euro(group.cents)} ÷ {euro(base)} × 100 ≈{" "}
@@ -207,11 +207,11 @@ export function Capital({
         </tbody>
         <tfoot>
           <tr>
-            <th>{s.complete ? "Summe" : "Belegt"}</th>
+            <th>{s.complete || s.quoteTotal !== null ? "Summe" : "Belegt"}</th>
             <td>
               {s.complete ? euro(s.total) : s.known ? euro(s.known) : "offen"}
             </td>
-            <td>{s.complete ? "100,00 %" : "offen"}</td>
+            <td>{percent(s.quoteTotal)}</td>
           </tr>
         </tfoot>
       </table>

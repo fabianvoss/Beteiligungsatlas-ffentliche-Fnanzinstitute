@@ -3,7 +3,7 @@ import { z } from "zod";
 const text = z.string().trim().min(1);
 const entity = { id: text, short: text };
 const date = z.iso.date();
-const source = z.strictObject({
+const sourceSchema = z.strictObject({
   id: text,
   title: text,
   publisher: text,
@@ -21,7 +21,7 @@ export const evidence = z
       source: text,
       location: text,
       extract: text,
-      asOf: date.optional(),
+      asOf: date.nullable().optional(),
       from: date.nullable().optional(),
       to: date.nullable().optional(),
     }),
@@ -90,17 +90,33 @@ const role = z.enum([
   "Komplementärstellung",
 ]);
 export type InstitutionalRole = z.infer<typeof role>;
-const relationship = z.strictObject({
-  id: text,
-  source: text,
-  target: text,
-  role: fact(role).optional(),
-  capital: money.optional(),
-  quote: fact(z.int().min(0).max(10000)).optional(),
-  note: fact(text).optional(),
-  context: evidence,
-  open: text.optional(),
-});
+export const relationshipKinds = [
+  ...role.options,
+  "Kapitalbeteiligung",
+] as const;
+export type RelationshipKind = (typeof relationshipKinds)[number];
+
+const relationship = z
+  .strictObject({
+    id: text,
+    source: text,
+    target: text,
+    role: fact(role).optional(),
+    roles: z.array(fact(role)).default([]),
+    capitalParticipation: fact(z.literal(true)).optional(),
+    capital: money.optional(),
+    quote: fact(z.int().min(0).max(10000)).optional(),
+    quotePrecision: z
+      .union([z.literal(1), z.literal(10), z.literal(100)])
+      .default(1),
+    note: fact(text).optional(),
+    context: evidence,
+    open: text.optional(),
+  })
+  .transform((r) => ({
+    ...r,
+    roles: [...(r.role ? [r.role] : []), ...r.roles],
+  }));
 const group = z.strictObject({
   ...entity,
   target: text,
@@ -130,7 +146,7 @@ const schema = z.strictObject({
   updated: date,
   scope: text,
   gaps: text,
-  sources: z.array(source),
+  sources: z.array(sourceSchema),
   institutions: z.array(institution),
   relationships: z.array(relationship),
   groups: z.array(group).default([]),
@@ -169,6 +185,19 @@ function validate(data: Snapshot) {
   unique(sources.map((s) => s.id));
   unique(relationships.map((r) => JSON.stringify([r.source, r.target])));
   const ids = new Set(institutions.map((i) => i.id));
+  const units = new Set(
+    institutions
+      .filter((i) => i.kind === "Unselbstständige Einheit")
+      .map((i) => i.id),
+  );
+  for (const i of institutions)
+    if (
+      units.has(i.id) &&
+      (i.structure !== "entfällt" || i.capital || i.capitalBasis)
+    )
+      throw Error(
+        "Unselbstständige Einheit mit eigener Kapitalstruktur: " + i.id,
+      );
   for (const row of coverage) {
     unique(row.institutions ?? []);
     unique(row.regions ?? []);
@@ -182,64 +211,104 @@ function validate(data: Snapshot) {
   for (const r of relationships) {
     if (!ids.has(r.source) || !ids.has(r.target) || r.source === r.target)
       throw Error("Ungültige Beziehung: " + r.id);
-    if (!r.role && !r.capital && !r.quote)
+    if (!r.roles.length && !r.capital && !r.quote && !r.capitalParticipation)
       throw Error("Beziehungsart fehlt: " + r.id);
+    unique(
+      r.roles.flatMap((role) => (role.value === null ? [] : [role.value])),
+    );
     if (
-      r.role?.value &&
-      r.role.value !== "Trägerschaft" &&
-      (r.capital || r.quote)
+      (r.capital || r.quote || r.capitalParticipation) &&
+      (units.has(r.source) || units.has(r.target))
     )
-      throw Error("Kapitalangabe bei institutioneller Beziehung: " + r.id);
+      throw Error("Unselbstständige Einheit mit Kapitalbeteiligung: " + r.id);
   }
   for (const g of groups) {
     unique(g.members);
     if (!ids.has(g.target)) throw Error("Unbekanntes Ziel: " + g.target);
   }
   if (updated < asOf) throw Error("Stichtag nach Datenstand");
+  const sourceById = new Map(sources.map((s) => [s.id, s]));
   for (const s of sources) {
     if (
-      (s.from && s.from > asOf) ||
-      (s.to && s.to < asOf) ||
+      (s.from && s.to && s.from > s.to) ||
       (s.version && s.version > s.retrieved) ||
       (s.published && s.published > s.retrieved) ||
       s.retrieved > updated
     )
       throw Error("Widersprüchliche Zeitangaben: " + s.id);
   }
-  const references = [
-    ...institutions.flatMap((i) => [
-      i.identity,
-      i.context,
-      i.form?.evidence,
-      i.seats?.evidence,
-      i.function?.evidence,
-      i.basis?.evidence,
-      i.capital?.evidence,
-      i.capitalBasis?.evidence,
-    ]),
-    ...relationships.flatMap((r) => [
-      r.role?.evidence,
-      r.capital?.evidence,
-      r.quote?.evidence,
-      r.note?.evidence,
-      r.context,
-    ]),
-    ...groups.flatMap((g) => [g.breakdown, g.published.evidence]),
-    ...coverage.map((c) => c.evidence),
-  ];
-  for (const ref of references.flat()) {
-    if (!ref) continue;
-    if (!sources.some((s) => s.id === ref.source))
-      throw Error("Unbekannte Quelle: " + ref.source);
-    if (
-      (ref.asOf && ref.asOf !== asOf) ||
-      (ref.from && ref.from > asOf) ||
-      (ref.to && ref.to < asOf)
-    )
-      throw Error(
-        "Widersprüchliche Zeitangaben: " + ref.source + " · " + ref.location,
-      );
+  function check(items: Evidence = [], contextual = false) {
+    for (const ref of items) {
+      const source = sourceById.get(ref.source);
+      if (!source) throw Error("Unbekannte Quelle: " + ref.source);
+      validateEvidenceTime(ref, source, asOf, contextual);
+    }
   }
+  function checkFact(value?: {
+    evidence: Evidence;
+    conflict?: SourceConflict;
+  }) {
+    if (value) check(value.evidence, !!value.conflict);
+  }
+  for (const i of institutions) {
+    check(i.identity, true);
+    check(i.context, true);
+    for (const value of [
+      i.form,
+      i.seats,
+      i.function,
+      i.basis,
+      i.capital,
+      i.capitalBasis,
+    ])
+      checkFact(value);
+  }
+  for (const r of relationships) {
+    for (const value of [
+      ...r.roles,
+      r.capitalParticipation,
+      r.capital,
+      r.quote,
+    ])
+      checkFact(value);
+    check(r.note?.evidence, true);
+    check(r.context, true);
+  }
+  for (const g of groups) {
+    check(g.breakdown);
+    checkFact(g.published);
+  }
+  for (const row of coverage) check(row.evidence, true);
+}
+
+/** Context may describe an earlier or later observation. Operative facts must apply at the atlas Stichtag. */
+export function validateEvidenceTime(
+  ref: Evidence[number],
+  source: Pick<z.output<typeof sourceSchema>, "from" | "to">,
+  asOf: string,
+  contextual = false,
+) {
+  const from = ref.from ?? source.from;
+  const to = ref.to ?? source.to;
+  const referenceDate = contextual
+    ? ref.asOf === undefined
+      ? asOf
+      : ref.asOf
+    : asOf;
+  if (
+    (from && to && from > to) ||
+    (source.from && ref.to && source.from > ref.to) ||
+    (source.to && ref.from && source.to < ref.from) ||
+    (!contextual && ref.asOf !== undefined && ref.asOf !== asOf) ||
+    (referenceDate &&
+      ((from && from > referenceDate) ||
+        (to && to < referenceDate) ||
+        (source.from && source.from > referenceDate) ||
+        (source.to && source.to < referenceDate)))
+  )
+    throw Error(
+      "Widersprüchliche Zeitangaben: " + ref.source + " · " + ref.location,
+    );
 }
 
 function sum(rows: Amount[]) {
@@ -260,10 +329,8 @@ export type Relationship = {
   id: string;
   source: string;
   target: string;
-  kind:
-    | InstitutionalRole
-    | "Kapitalbeteiligung"
-    | "Trägerschaft und Kapitalbeteiligung";
+  kinds: RelationshipKind[];
+  kind: string;
   bp: number | null;
 };
 export type Graph = {
@@ -276,22 +343,48 @@ function quote(cents: bigint | null, base: bigint | null) {
     ? null
     : Number((cents * 10000n + base / 2n) / base);
 }
-function resolve(r: Snapshot["relationships"][number], base: bigint | null) {
+function resolvedBasis(
+  target: Pick<Snapshot["institutions"][number], "capital" | "capitalBasis">,
+) {
+  const open =
+    target.capitalBasis !== undefined && target.capitalBasis.value === null;
+  return { open, base: open ? null : (target.capital?.value ?? null) };
+}
+function resolve(
+  r: Snapshot["relationships"][number],
+  target: Pick<Snapshot["institutions"][number], "capital" | "capitalBasis">,
+) {
+  const { open, base } = resolvedBasis(target);
   const cents = r.capital?.value ?? null;
   const published = r.quote?.value ?? null;
   const computed = quote(cents, base);
-  if (computed !== null && published !== null && computed !== published)
+  if (
+    base !== null &&
+    cents !== null &&
+    published !== null &&
+    (cents * 20000n < BigInt(2 * published - r.quotePrecision) * base ||
+      cents * 20000n > BigInt(2 * published + r.quotePrecision) * base)
+  )
     throw Error("Abweichung von der veröffentlichten Kapitalquote: " + r.id);
-  const bp = computed ?? published;
-  const hasCapital = cents !== null || published !== null;
-  const kind: Relationship["kind"] | null = r.role?.value
-    ? !hasCapital
-      ? r.role.value
-      : "Trägerschaft und Kapitalbeteiligung"
-    : hasCapital
-      ? "Kapitalbeteiligung"
-      : null;
-  return { ...r, kind, cents, bp };
+  if (published !== null && published % r.quotePrecision !== 0)
+    throw Error("Ungültige Rundungsgenauigkeit der Kapitalquote: " + r.id);
+  const bp = open ? null : (computed ?? published);
+  const hasCapital =
+    r.capitalParticipation?.value === true ||
+    cents !== null ||
+    published !== null;
+  const kinds: RelationshipKind[] = r.roles.flatMap((role) =>
+    role.value === null ? [] : [role.value],
+  );
+  if (hasCapital) kinds.push("Kapitalbeteiligung");
+  return {
+    ...r,
+    quote: open && r.quote ? { ...r.quote, value: null } : r.quote,
+    kinds,
+    kind: kinds.length ? kinds.join(" und ") : null,
+    cents,
+    bp,
+  };
 }
 export type Connection = ReturnType<typeof resolve>;
 
@@ -303,11 +396,13 @@ function capitalStructure(
   incoming: Connection[],
   summaries: Snapshot["groups"],
 ) {
-  const base = target.capital?.value ?? null;
+  const { open, base } = resolvedBasis(target);
   const basisLabel = target.capitalBasis
     ? (target.capitalBasis.value ?? "Kapital (Bezugsgröße offen)")
     : "Stammkapital";
-  const rows = incoming.filter((r) => r.capital || r.quote);
+  const rows = incoming.filter(
+    (r) => r.capital || r.quote || r.capitalParticipation,
+  );
   const status = target.structure;
   if (
     (status === "entfällt" || status === "nicht erfasst") &&
@@ -317,11 +412,36 @@ function capitalStructure(
   const known = rows.reduce((s, r) => s + (r.cents ?? 0n), 0n);
   if (base !== null && known > base)
     throw Error("Belegte Beträge übersteigen das " + basisLabel);
-  const total = status === "vollständig" && rows.length ? sum(rows) : null;
+  const total =
+    !open && status === "vollständig" && rows.length ? sum(rows) : null;
   if (status === "vollständig" && !rows.length)
     throw Error("Kapitalbeteiligungen fehlen");
   if (base !== null && total !== null && total !== base)
     throw Error("Abweichung vom " + basisLabel);
+  // Use exact cents wherever possible and allow half a reporting unit on published quotes.
+  const scale = base ?? 1n;
+  const full = 20000n * scale;
+  let minimum = 0n;
+  let maximum = 0n;
+  for (const r of rows) {
+    if (r.cents !== null && base !== null) {
+      minimum += r.cents * 20000n;
+      maximum += r.cents * 20000n;
+    } else if (r.bp !== null) {
+      minimum += BigInt(Math.max(0, 2 * r.bp - r.quotePrecision)) * scale;
+      maximum += BigInt(Math.min(20000, 2 * r.bp + r.quotePrecision)) * scale;
+    } else {
+      maximum += full;
+    }
+  }
+  if (!open && (minimum > full || (status === "vollständig" && maximum < full)))
+    throw Error("Unerklärte Summe der Kapitalquoten: " + target.id);
+  const complete = total !== null && base !== null;
+  const quoteTotal = complete
+    ? 10000
+    : !open && status === "vollständig" && rows.every((r) => r.bp !== null)
+      ? rows.reduce((sum, r) => sum + r.bp!, 0)
+      : null;
   const groups = summaries.map((g) => {
     const members = rows.filter((r) => g.members.includes(r.source));
     if (members.length !== g.members.length)
@@ -330,7 +450,13 @@ function capitalStructure(
     const bp = quote(cents, base);
     if (bp !== null && g.published.value !== null && bp !== g.published.value)
       throw Error("Abweichung vom veröffentlichten Gruppenwert");
-    return { ...g, members, cents, bp };
+    return {
+      ...g,
+      members,
+      cents,
+      bp,
+      published: open ? { ...g.published, value: null } : g.published,
+    };
   });
   return {
     status,
@@ -339,7 +465,8 @@ function capitalStructure(
     rows,
     total,
     known,
-    complete: total !== null && base !== null,
+    complete,
+    quoteTotal,
     groups,
   };
 }
@@ -362,7 +489,7 @@ export function loadAtlas(input: unknown) {
   }));
   const byId = new Map(institutions.map((i) => [i.id, i]));
   const connections = data.relationships.map((r) =>
-    resolve(r, byId.get(r.target)!.capital?.value ?? null),
+    resolve(r, byId.get(r.target)!),
   );
   const byConnection = new Map(connections.map((r) => [r.id, r]));
   const incoming = indexByTarget(connections);
@@ -396,16 +523,21 @@ export function loadAtlas(input: unknown) {
         i.id,
         {
           ...i,
-          holders: received.filter((r) => r.role?.value === "Trägerschaft"),
-          investments: sent.filter(
+          holders: received.filter((r) => r.kinds.includes("Trägerschaft")),
+          investments: sent.filter((r) =>
+            r.kinds.includes("Kapitalbeteiligung"),
+          ),
+          institutionalConnections: [...received, ...sent].filter((r) =>
+            r.kinds.some(
+              (kind) =>
+                kind !== "Trägerschaft" && kind !== "Kapitalbeteiligung",
+            ),
+          ),
+          sponsorships: sent.filter(
             (r) =>
-              r.kind === "Kapitalbeteiligung" ||
-              r.kind === "Trägerschaft und Kapitalbeteiligung",
+              r.kinds.includes("Trägerschaft") &&
+              !r.kinds.includes("Kapitalbeteiligung"),
           ),
-          institutionalConnections: [...received, ...sent].filter(
-            (r) => r.role?.value && r.role.value !== "Trägerschaft",
-          ),
-          sponsorships: sent.filter((r) => r.kind === "Trägerschaft"),
           pending: pending.get(i.id) ?? [],
           connections: neighbors.size,
           structure,

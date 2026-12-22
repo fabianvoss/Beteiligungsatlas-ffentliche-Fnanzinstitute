@@ -17,7 +17,7 @@ test("SaarLB zum 31.12.2025: Trägerschaft, Anteilsinhaber und offene Kapitalabs
     [
       ["sl", null, null],
       ["svsaar", null, null],
-      ["srv-kg", null, 3928],
+      ["srv-kg", null, null],
     ],
   );
   assert.equal(bank.structure.total, null);
@@ -31,8 +31,9 @@ test("SaarLB zum 31.12.2025: Trägerschaft, Anteilsinhaber und offene Kapitalabs
     ),
   );
   assert.ok(
-    bank.structure.rows[2].quote?.evidence.some(
-      (e) => e.source === "rlp-beteiligungsbericht-2026",
+    bank.structure.rows[2].context.some(
+      (e) =>
+        e.source === "rlp-beteiligungsbericht-2026" && e.asOf === "2026-09-30",
     ),
   );
   assert.ok(
@@ -45,35 +46,39 @@ test("SaarLB zum 31.12.2025: Trägerschaft, Anteilsinhaber und offene Kapitalabs
 
 test("SRV GmbH & Co. KG zum 31.12.2025: Haftkapital und Komplementärstellung", () => {
   const kg = atlas.profile("srv-kg");
-  assert.equal(kg.structure.basisLabel, "Haftkapital");
-  assert.equal(kg.structure.base, 2500000n);
+  assert.equal(kg.structure.basisLabel, "Kapital (Bezugsgröße offen)");
+  assert.equal(kg.structure.base, null);
   assert.deepEqual(
     kg.structure.rows.map((r) => [r.source, r.cents, r.bp]),
     [
-      ["srv-beteiligungs-gmbh", 1375000n, 5500],
-      ["rp", 1125000n, 4500],
+      ["srv-beteiligungs-gmbh", null, null],
+      ["rp", null, null],
     ],
   );
-  assert.equal(kg.structure.total, 2500000n);
-  assert.equal(kg.structure.complete, true);
+  assert.equal(kg.structure.total, null);
+  assert.equal(kg.structure.complete, false);
   assert.ok(
-    kg.capitalBasis?.evidence.some(
-      (e) => e.source === "rlp-beteiligungsbericht-2026",
+    kg.context.some(
+      (e) =>
+        e.source === "rlp-beteiligungsbericht-2026" && e.asOf === "2026-09-30",
     ),
   );
   assert.ok(
     kg.structure.rows.every((row) =>
-      row.capital?.evidence.some(
-        (e) => e.source === "rlp-beteiligungsbericht-2026",
+      row.context.some(
+        (e) =>
+          e.source === "rlp-beteiligungsbericht-2026" &&
+          e.asOf === "2026-09-30",
       ),
     ),
   );
   const komplementaerin = atlas.relationship("srv-komplementaer-srv-kg");
-  assert.equal(komplementaerin.kind, "Komplementärstellung");
+  assert.equal(komplementaerin.kind, null);
   assert.equal(komplementaerin.bp, null);
   assert.ok(
-    komplementaerin.role?.evidence.some(
-      (e) => e.source === "rlp-beteiligungsbericht-2026",
+    komplementaerin.context.some(
+      (e) =>
+        e.source === "rlp-beteiligungsbericht-2026" && e.asOf === "2026-09-30",
     ),
   );
   assert.equal(

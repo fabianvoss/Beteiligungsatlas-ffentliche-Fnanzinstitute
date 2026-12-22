@@ -1,42 +1,32 @@
 import { useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import type { Graph, Relationship } from "./atlas.ts";
-
-const filterKinds = [
-  "Trägerschaft",
-  "Kapitalbeteiligung",
-  "Mitgliedschaft",
-  "Zentralbankfunktion",
-  "Organisatorische Zuordnung",
-  "Treuhand",
-  "Komplementärstellung",
-] as const;
-
-function includesKind(edge: Relationship, kind: string) {
-  return (
-    edge.kind === kind ||
-    (edge.kind === "Trägerschaft und Kapitalbeteiligung" &&
-      (kind === "Trägerschaft" || kind === "Kapitalbeteiligung"))
-  );
-}
+import { relationshipKinds, type Graph } from "./atlas.ts";
 
 export function useRelationshipFilters(fullGraph: Graph) {
   const [hiddenKinds, setHiddenKinds] = useState<string[]>([]);
   const availableKinds = useMemo(
     () =>
-      filterKinds.filter((kind) =>
-        fullGraph.relationships.some((edge) => includesKind(edge, kind)),
+      relationshipKinds.filter((kind) =>
+        fullGraph.relationships.some((edge) => edge.kinds.includes(kind)),
       ),
     [fullGraph],
   );
   const graph = useMemo(
     () => ({
       ...fullGraph,
-      relationships: fullGraph.relationships.filter((edge) =>
-        filterKinds.some(
-          (kind) => !hiddenKinds.includes(kind) && includesKind(edge, kind),
-        ),
-      ),
+      relationships: fullGraph.relationships.flatMap((edge) => {
+        const kinds = edge.kinds.filter((kind) => !hiddenKinds.includes(kind));
+        return kinds.length
+          ? [
+              {
+                ...edge,
+                kinds,
+                kind: kinds.join(" und "),
+                bp: kinds.includes("Kapitalbeteiligung") ? edge.bp : null,
+              },
+            ]
+          : [];
+      }),
     }),
     [fullGraph, hiddenKinds],
   );

@@ -17,7 +17,8 @@ test("Abdeckung und historischer NORD/LB-Fall sind offline nachvollziehbar", asy
   await panel.getByRole("button", { name: /NORD\/LB · 31.12.2025/ }).click();
   await expect(panel).toContainText("Historischer Referenzfall");
   await expect(panel).toContainText("3.182.164.975,31 €");
-  await expect(panel).toContainText("58,11 %");
+  await expect(panel).toContainText("Berechnet · 58,11 %");
+  await expect(panel).toContainText("Veröffentlicht · 58,11 %");
   const hanbg = panel
     .locator("details.proof")
     .filter({ hasText: "Nachweise · HanBG" });

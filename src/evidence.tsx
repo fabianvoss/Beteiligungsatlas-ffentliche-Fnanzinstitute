@@ -42,8 +42,8 @@ function Reference({
           )}{" "}
           · Abruf {date(source.retrieved)}
           <br />
-          {referral.asOf ? "Stichtag " : "Atlas-Stichtag "}
-          {date(referral.asOf ?? asOf)}
+          {referral.asOf === undefined ? "Atlas-Stichtag " : "Stichtag "}
+          {date(referral.asOf === undefined ? asOf : referral.asOf)}
           <br />
           Gültig ab {date(referral.from ?? source.from)} · bis{" "}
           {date(referral.to ?? source.to)}

@@ -38,7 +38,7 @@ Der Datenstand öffnet eine Übersicht über Recherchefortschritt und Abdeckung.
 
 ## Beträge, Quoten und mehrere Rollen
 
-Bei vollständiger und belegter Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Bei einer Teilerhebung oder fehlenden Nachweisen zeigt die Tabelle die belegten Beträge mit einer Teilsumme und kennzeichnet offene Angaben. Ein Ring oder eine ausgewiesene Gesamtquote von 100 Prozent setzt eine vollständige, mit dem Stammkapital abgeglichene Aufstellung voraus.
+Bei vollständiger und belegter Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Bei einer Teilerhebung oder fehlenden Nachweisen zeigt die Tabelle die belegten Beträge mit einer Teilsumme und kennzeichnet offene Angaben. Ein Ring setzt eine vollständige Aufstellung mit centgenauen, gegen die belegte Bezugsgröße abgestimmten Kapitalbeträgen voraus. Sind bei vollständiger Aufstellung veröffentlichte Quoten belegt, wird ihre Summe unter Berücksichtigung der quellenseitigen Rundung unabhängig von der Verfügbarkeit centgenauer Beträge ausgewiesen.
 
 Eine Linie kann sowohl eine Trägerschaft als auch eine Kapitalbeteiligung in derselben Richtung darstellen. Die Details unterscheiden beide Rollen und ihre Rechtsgrundlagen. Eine Trägerschaft allein begründet keine Kapitalquote.
 

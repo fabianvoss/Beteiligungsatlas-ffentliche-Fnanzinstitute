@@ -461,3 +461,165 @@ test("Ergänzende Recherche wird im aktuellen Datenstand mit den Abdeckungslück
     /Grundgesamtheit/,
   );
 });
+
+test("Eine offene Bezugsgröße hält abhängige Einzel- und Gruppenquoten offen", () => {
+  const data = structuredClone(snapshot);
+  const target = data.institutions[0];
+  Object.assign(target, {
+    capitalBasis: { value: "Stammkapital", evidence: [] },
+  });
+  Object.assign(data.relationships[0], {
+    quote: { value: 4899, evidence: data.relationships[0].capital.evidence },
+  });
+  const s = loadAtlas(data).profile("nordlb").structure;
+  assert.equal(s.complete, false);
+  assert.equal(s.total, null);
+  assert.ok(s.rows.every((r) => r.bp === null));
+  assert.equal(s.rows.find((r) => r.source === "hanbg")?.quote?.value, null);
+  assert.equal(s.groups[0].bp, null);
+  assert.equal(s.groups[0].published.value, null);
+  Object.assign(target, {
+    capitalBasis: {
+      value: "Stammkapital",
+      evidence: [
+        ...target.capital!.evidence,
+        {
+          source: "bericht",
+          location: "S. 1 · synthetischer Konflikt",
+          extract: "Andere Bezugsgröße",
+        },
+      ],
+      conflict: {
+        question: "Welche Bezugsgröße ist maßgeblich?",
+        checks: {
+          entity: "Derselbe Rechtsträger",
+          asOf: "Derselbe Stichtag",
+          basis: "Abweichende Bezugsgröße",
+          rounding: "Keine Rundungsfrage",
+        },
+      },
+    },
+  });
+  const conflicted = loadAtlas(data).profile("nordlb").structure;
+  assert.equal(conflicted.complete, false);
+  assert.equal(conflicted.quoteTotal, null);
+  assert.equal(conflicted.groups[0].published.value, null);
+  assert.ok(conflicted.rows.every((r) => r.bp === null));
+});
+
+test("Veröffentlichte und gemischte Kapitalquoten werden mit Rundung abgestimmt", () => {
+  const evidence = example.institutions[0].identity;
+  const data = (first: number | null, second: number, precision = 1) => ({
+    ...example,
+    relationships: [
+      ...example.relationships.filter(
+        (r) =>
+          r.target !== "Bank A" || (first === null && r.source === "Holding"),
+      ),
+      ...(first === null
+        ? []
+        : [
+            {
+              id: "holding-quote",
+              source: "Holding",
+              target: "Bank A",
+              quote: { value: first, evidence },
+            },
+          ]),
+      {
+        id: "land-quote",
+        source: "Land",
+        target: "Bank A",
+        quote: { value: second, evidence },
+        quotePrecision: precision,
+      },
+    ],
+  });
+  assert.throws(() => loadAtlas(data(7500, 7500)), /Kapitalquoten/);
+  assert.throws(() => loadAtlas(data(null, 3000)), /Kapitalquoten/);
+  assert.throws(() => loadAtlas(data(7500, 2400)), /Kapitalquoten/);
+  const structure = loadAtlas(data(7500, 2500)).profile("Bank A").structure;
+  assert.equal(structure.quoteTotal, 10000);
+  assert.equal(structure.total, null);
+  assert.equal(structure.complete, false);
+  assert.equal(
+    loadAtlas(data(7501, 2500, 10)).profile("Bank A").structure.quoteTotal,
+    10001,
+  );
+});
+
+test("Eine Kapitalbeteiligung mit offener Quote kann unabhängig von anderen Rollen belegt sein", () => {
+  const evidence = example.institutions[0].identity;
+  const atlas = loadAtlas({
+    ...example,
+    institutions: example.institutions.map((i) =>
+      i.id === "Verband" ? { ...i, structure: "teilweise" } : i,
+    ),
+    relationships: [
+      ...example.relationships,
+      {
+        id: "offene-quote",
+        source: "Land",
+        target: "Verband",
+        capitalParticipation: { value: true, evidence },
+        roles: [
+          { value: "Trägerschaft", evidence },
+          { value: "Mitgliedschaft", evidence },
+        ],
+      },
+    ],
+  });
+  assert.deepEqual(
+    atlas.graph.relationships.find((r) => r.id === "offene-quote")?.kinds,
+    ["Trägerschaft", "Mitgliedschaft", "Kapitalbeteiligung"],
+  );
+  assert.equal(atlas.profile("Verband").structure.rows[0].bp, null);
+  assert.equal(
+    atlas.profile("Land").investments.find((r) => r.id === "offene-quote")?.bp,
+    null,
+  );
+  assert.equal(atlas.profile("Verband").holders[0].id, "offene-quote");
+  assert.equal(
+    atlas.profile("Verband").institutionalConnections[0].id,
+    "offene-quote",
+  );
+});
+
+test("Unselbstständige Einheiten können keine eigene Kapitalstruktur oder Kapitalbeteiligung haben", () => {
+  const data = structuredClone(example);
+  data.institutions.find((i) => i.id === "Bank A")!.kind =
+    "Unselbstständige Einheit";
+  assert.throws(() => loadAtlas(data), /Unselbstständige Einheit/);
+  const outgoing = structuredClone(example);
+  Object.assign(
+    outgoing.institutions.find((i) => i.id === "Holding")!,
+    {
+      kind: "Unselbstständige Einheit",
+      structure: "entfällt",
+      capital: undefined,
+    },
+  );
+  outgoing.relationships = outgoing.relationships.filter(
+    (r) => r.target !== "Holding",
+  );
+  assert.throws(() => loadAtlas(outgoing), /Unselbstständige Einheit/);
+});
+
+test("Historische Fundstellen bleiben als Kontext mit tatsächlichem Datum verfügbar", () => {
+  const data = structuredClone(snapshot);
+  const historic = {
+    source: "bank",
+    location: "Vorjahr",
+    extract: "Beispielstand",
+    asOf: "2024-12-31",
+  };
+  Object.assign(data.relationships[0], { context: [historic] });
+  const atlas = loadAtlas(data);
+  assert.equal(
+    atlas.relationship(data.relationships[0].id).context[0].asOf,
+    "2024-12-31",
+  );
+  assert.equal(atlas.profile("nordlb").structure.complete, true);
+  data.relationships[0].capital.evidence.push(historic);
+  assert.throws(() => loadAtlas(data), /Zeitangaben/);
+});

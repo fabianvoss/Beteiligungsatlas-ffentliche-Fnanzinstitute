@@ -139,7 +139,9 @@ export function Regions({
                     onClick={() => select({ kind: "relationship", id: row.id })}
                   >
                     {atlas.profile(row.source).short} →{" "}
-                    {atlas.profile(row.target).short} · {connectionLabel(row)}
+                    {atlas.profile(row.target).short} · {row.kind}
+                    {row.kind !== connectionLabel(row) &&
+                      ` · ${connectionLabel(row)}`}
                   </button>
                 </li>
               ))}

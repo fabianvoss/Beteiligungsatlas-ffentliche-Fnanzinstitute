@@ -19,6 +19,7 @@ for (let i = 0; i < 441; i++) {
         id: id + "-" + target,
         source: id,
         kind: "Kapitalbeteiligung",
+        kinds: ["Kapitalbeteiligung"],
         target: prefix + target,
         bp: target === 0 ? 1250 : 5000,
       });

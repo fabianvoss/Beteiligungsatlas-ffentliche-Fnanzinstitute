@@ -71,3 +71,59 @@ test("Netz und Länderübersicht bewahren die länderübergreifende Identität, 
   await page.getByText("Beziehungen filtern", { exact: false }).click();
   await expect(membership).not.toBeChecked();
 });
+
+test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in Netz und Länderübersicht", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const search = page.getByRole("searchbox");
+  await search.fill("Helaba");
+  await search.press("Enter");
+  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  const capital = page.getByRole("checkbox", {
+    name: "Kapitalbeteiligung",
+    exact: true,
+  });
+  const holder = page.getByRole("checkbox", {
+    name: "Trägerschaft",
+    exact: true,
+  });
+  await capital.uncheck();
+  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  const edge = network.getByRole("button", {
+    name: "Land Hessen → Helaba · Trägerschaft",
+    exact: true,
+  });
+  await expect(edge).toHaveText("Trägerschaft");
+  await page
+    .getByRole("button", { name: "Länderübersicht", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("region", { name: "Gefilterte Beziehungen der Auswahl" })
+      .getByRole("button", {
+        name: "Land Hessen → Helaba · Trägerschaft",
+        exact: true,
+      }),
+  ).toBeVisible();
+  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await capital.check();
+  await holder.uncheck();
+  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  const listed = page
+    .getByRole("region", { name: "Gefilterte Beziehungen der Auswahl" })
+    .getByRole("button", { name: /Land Hessen → Helaba/ });
+  await expect(listed).toContainText("%");
+  await expect(listed).not.toContainText("Trägerschaft");
+  await listed.click();
+  const panel = page.getByRole("dialog");
+  await expect(
+    panel.getByText("Nachweise zur Trägerschaft", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    panel.getByText("Nachweise zur Kapitalbeteiligung", { exact: true }),
+  ).toBeVisible();
+});

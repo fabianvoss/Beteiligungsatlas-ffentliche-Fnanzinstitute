@@ -56,11 +56,13 @@ export const percent = (bp: number | null) =>
 
 export function connectionLabel({
   kind,
+  kinds,
   bp,
 }: {
   kind: string | null;
+  kinds: import("./atlas.ts").RelationshipKind[];
   bp: number | null;
 }) {
   if (!kind) return "Prüfung offen";
-  return kind.includes("Kapitalbeteiligung") ? percent(bp) : kind;
+  return kinds.includes("Kapitalbeteiligung") ? percent(bp) : kind;
 }

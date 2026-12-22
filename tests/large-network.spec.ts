@@ -115,6 +115,7 @@ test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen get
         id: source + target,
         bp: null,
         kind: "Trägerschaft",
+        kinds: ["Trägerschaft"],
       }),
     ),
   });

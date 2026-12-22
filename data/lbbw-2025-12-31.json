@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "scope": "LBBW und ihre satzungsmäßigen Träger, Landesbeteiligungen BW, BW-Bank, Berlin Hyp und Sparkasse Leipzig; gemeinsame Beteiligungen von LBBW und L-Bank an Austria Beteiligungsgesellschaft und BWK",
   "gaps": "Einzelne Beiträge der SVBW-Mitgliedssparkassen zum LBBW-Stammkapital, die exakten Beteiligungsbeträge bei der Landesbeteiligungen BW GmbH und die Vollerhebung der Sparkassen- und Beteiligungsbeziehungen bleiben offen.",
   "sources": [
@@ -145,6 +145,17 @@
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "aktg-grundkapital",
+      "title": "Aktiengesetz (AktG) § 1",
+      "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
+      "url": "https://www.gesetze-im-internet.de/aktg/__1.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -519,7 +530,22 @@
           "location": "S. 12 · Nr. 2 Abspaltung zum 1. August 2025",
           "extract": "ehemals firmierend als Berlin Hyp AG"
         }
-      ]
+      ],
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+            "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
+          },
+          {
+            "source": "aktg-grundkapital",
+            "location": "§ 1 Abs. 2",
+            "extract": "Die Aktiengesellschaft hat ein in Aktien zerlegtes Grundkapital."
+          }
+        ]
+      }
     },
     {
       "id": "osv",
