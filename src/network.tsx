@@ -5,9 +5,9 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { Maximize, Minus, Plus, SlidersHorizontal } from "lucide-react";
+import { Maximize, Minus, Plus } from "lucide-react";
 import { connectionLabel } from "./model.ts";
-import type { Graph, Relationship } from "./atlas.ts";
+import type { Graph } from "./atlas.ts";
 import { Lights } from "./lights.tsx";
 import { categories } from "./symbols.ts";
 import { layout, neighborhood, type Point } from "./layout.ts";
@@ -24,26 +24,8 @@ function connection(from: Point, to: Point, clearance: number) {
   };
 }
 
-const filterKinds = [
-  "Trägerschaft",
-  "Kapitalbeteiligung",
-  "Mitgliedschaft",
-  "Zentralbankfunktion",
-  "Organisatorische Zuordnung",
-  "Treuhand",
-  "Komplementärstellung",
-] as const;
-
-function includesKind(edge: Relationship, kind: string) {
-  return (
-    edge.kind === kind ||
-    (edge.kind === "Trägerschaft und Kapitalbeteiligung" &&
-      (kind === "Trägerschaft" || kind === "Kapitalbeteiligung"))
-  );
-}
-
 export function Network({
-  graph: fullGraph,
+  graph,
   navigation,
   select,
 }: {
@@ -51,25 +33,6 @@ export function Network({
   navigation: Navigation;
   select: (id: string) => void;
 }) {
-  const [hiddenKinds, setHiddenKinds] = useState<string[]>([]);
-  const availableKinds = useMemo(
-    () =>
-      filterKinds.filter((kind) =>
-        fullGraph.relationships.some((edge) => includesKind(edge, kind)),
-      ),
-    [fullGraph],
-  );
-  const graph = useMemo(
-    () => ({
-      ...fullGraph,
-      relationships: fullGraph.relationships.filter((edge) =>
-        filterKinds.some(
-          (kind) => !hiddenKinds.includes(kind) && includesKind(edge, kind),
-        ),
-      ),
-    }),
-    [fullGraph, hiddenKinds],
-  );
   const ref = useRef<HTMLDivElement>(null);
   const [{ width, height }, resize] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
@@ -156,33 +119,6 @@ export function Network({
       });
   return (
     <>
-      {availableKinds.length > 1 && (
-        <details className="relationship-filters">
-          <summary>
-            <SlidersHorizontal size={16} /> Beziehungen filtern
-            {hiddenKinds.length > 0 &&
-              ` · ${availableKinds.length - hiddenKinds.length}/${availableKinds.length}`}
-          </summary>
-          <div role="group" aria-label="Beziehungsarten">
-            {availableKinds.map((kind) => (
-              <label key={kind}>
-                <input
-                  type="checkbox"
-                  checked={!hiddenKinds.includes(kind)}
-                  onChange={(e) =>
-                    setHiddenKinds((previous) =>
-                      e.target.checked
-                        ? previous.filter((item) => item !== kind)
-                        : [...previous, kind],
-                    )
-                  }
-                />
-                {kind}
-              </label>
-            ))}
-          </div>
-        </details>
-      )}
       <div
         className="viewport"
         role="region"
@@ -348,7 +284,7 @@ export function Network({
       <div className="legend">
         {Object.entries(categories)
           .filter(([kind]) =>
-            fullGraph.institutions.some((node) => node.kind === kind),
+            graph.institutions.some((node) => node.kind === kind),
           )
           .map(([, c]) => (
             <span key={c.label}>

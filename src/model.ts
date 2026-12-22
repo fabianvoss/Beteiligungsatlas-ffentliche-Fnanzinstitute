@@ -1,10 +1,14 @@
 import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
+import { loadRegionalOverview } from "./regions.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
 import helaba from "../data/helaba-2025-12-31.json" with { type: "json" };
 import bayernlb from "../data/bayernlb-2025-12-31.json" with { type: "json" };
 import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
+import laender from "../data/laender-2025-12-31.json" with { type: "json" };
+import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
+import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   { id: "nordlb-2025-12-31", snapshot },
   {
@@ -19,6 +23,7 @@ const versions = loadAtlasVersions([
       bayernlb,
       saarlb,
       regionalverbande,
+      laender,
     ),
   },
 ]);
@@ -28,6 +33,15 @@ export const historical =
   new URLSearchParams(window.location.search).get("datenstand") ===
     "nordlb-2025-12-31";
 export const atlas = historical ? reference : versions.current;
+const currentOverview =
+  laenderUniverse === null && instituteUniverse === null
+    ? undefined
+    : loadRegionalOverview(
+        versions.current,
+        laenderUniverse,
+        instituteUniverse,
+      );
+export const regionalOverview = historical ? undefined : currentOverview;
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

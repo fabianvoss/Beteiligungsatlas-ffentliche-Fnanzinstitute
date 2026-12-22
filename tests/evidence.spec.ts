@@ -92,10 +92,6 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
             contents: JSON.stringify(fixture),
             loader: "json",
           }));
-          builder.onLoad({ filter: /[\\/]data[\\/].*\.json$/ }, () => ({
-            contents: "{}",
-            loader: "json",
-          }));
         },
       },
     ],

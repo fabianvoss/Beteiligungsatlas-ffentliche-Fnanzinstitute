@@ -1,0 +1,330 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-22",
+  "scope": "Alle 16 Länder und ihre regionalen Zuständigkeitsgebiete",
+  "gaps": "Die Ländergrundgesamtheit ist abgeglichen. Die Übersicht markiert die noch nicht abschließend erforschten Beziehungsarten je Land und Institut.",
+  "sources": [
+    {
+      "id": "gg-praeambel",
+      "title": "Grundgesetz für die Bundesrepublik Deutschland",
+      "publisher": "Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz",
+      "url": "https://www.gesetze-im-internet.de/gg/pr_ambel.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gg-it-staatsvertrag",
+      "title": "Erster Staatsvertrag zur Änderung des Vertrags über die Errichtung des IT-Planungsrats",
+      "publisher": "Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz",
+      "url": "https://www.gesetze-im-internet.de/ggart91c_ndvtr_1/pr_ambel.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "osv-satzung-2024",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes",
+      "publisher": "OSV",
+      "url": "https://osv-online.de/wp-content/uploads/2024-12-17-aenderung-OSV-satzung.pdf",
+      "version": "2024-10-17",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": "2024-12-13",
+      "to": null
+    },
+    {
+      "id": "nordlb-research-2025",
+      "title": "Norddeutsche Landesbank · Issuer View",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/meine-nordlb/download/research-dokument-13573?cHash=bf4b89f9877a75d9400a3e1e7a01517503f0a3ec6802ea66329886c31478816d",
+      "version": "2025-09-01",
+      "published": "2025-09-01",
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hsgv-bericht-2018",
+      "title": "Jahresbericht 2018",
+      "publisher": "Hanseatischer Sparkassen- und Giroverband",
+      "url": "https://www.hsgv.de/fileadmin/download/pdf/hsgv-jahresbericht-2018.pdf",
+      "version": "2018-12-31",
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nordlb-portraet",
+      "title": "Porträt der NORD/LB",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/die-nordlb/portraet",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "be",
+      "short": "Land Berlin",
+      "name": "Land Berlin",
+      "kind": "Land",
+      "aliases": ["Berlin"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Berlin"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Land Berlin"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "bb",
+      "short": "Land Brandenburg",
+      "name": "Land Brandenburg",
+      "kind": "Land",
+      "aliases": ["Brandenburg"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Brandenburg"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Land Brandenburg"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "hb",
+      "short": "Freie Hansestadt Bremen",
+      "name": "Freie Hansestadt Bremen",
+      "kind": "Land",
+      "aliases": ["Bremen"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Bremen"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Freie Hansestadt Bremen"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "hh",
+      "short": "Freie und Hansestadt Hamburg",
+      "name": "Freie und Hansestadt Hamburg",
+      "kind": "Land",
+      "aliases": ["Hamburg"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Hamburg"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Freie und Hansestadt Hamburg"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "mv",
+      "short": "Land Mecklenburg-Vorpommern",
+      "name": "Land Mecklenburg-Vorpommern",
+      "kind": "Land",
+      "aliases": ["Mecklenburg-Vorpommern"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Mecklenburg-Vorpommern"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Land Mecklenburg-Vorpommern"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "nw",
+      "short": "Land Nordrhein-Westfalen",
+      "name": "Land Nordrhein-Westfalen",
+      "kind": "Land",
+      "aliases": ["Nordrhein-Westfalen"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Nordrhein-Westfalen"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Land Nordrhein-Westfalen"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sn",
+      "short": "Freistaat Sachsen",
+      "name": "Freistaat Sachsen",
+      "kind": "Land",
+      "aliases": ["Sachsen"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Sachsen"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Freistaat Sachsen"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sh",
+      "short": "Land Schleswig-Holstein",
+      "name": "Land Schleswig-Holstein",
+      "kind": "Land",
+      "aliases": ["Schleswig-Holstein"],
+      "identity": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Schleswig-Holstein"
+        },
+        {
+          "source": "gg-it-staatsvertrag",
+          "location": "Präambel",
+          "extract": "Land Schleswig-Holstein"
+        }
+      ],
+      "structure": "entfällt"
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bundesweit",
+      "group": "Länder",
+      "relationship": "Institutionen",
+      "status": "geprüft",
+      "checked": "2026-12-22",
+      "reason": "Alle 16 Länder sind mit eigener Identität erfasst.",
+      "evidence": [
+        {
+          "source": "gg-praeambel",
+          "location": "Präambel",
+          "extract": "Länder Baden-Württemberg […] und Thüringen"
+        }
+      ],
+      "universe": "16 Länder gemäß Präambel des Grundgesetzes (Stichtag 31.12.2025)"
+    },
+    {
+      "region": "Bremen",
+      "group": "Landesbanken",
+      "relationship": "Zentralbankfunktion",
+      "status": "offen",
+      "checked": "2026-12-22",
+      "reason": "Die HSH Nordbank wurde 2018 privatisiert. Die Zentralbankzuständigkeit der jeweiligen Sparkassen ist am Stichtag noch nicht abgeglichen; die NORD/LB-Niederlassung ist belegt.",
+      "evidence": [
+        {
+          "source": "hsgv-bericht-2018",
+          "location": "S. 27",
+          "extract": "erste Privatisierung einer Landesbank in Deutschland"
+        }
+      ],
+      "regions": ["hb"]
+    },
+    {
+      "region": "Hamburg",
+      "group": "Landesbanken",
+      "relationship": "Zentralbankfunktion",
+      "status": "offen",
+      "checked": "2026-12-22",
+      "reason": "Die HSH Nordbank wurde 2018 privatisiert. Die Zentralbankzuständigkeit der jeweiligen Sparkassen ist am Stichtag noch nicht abgeglichen; die NORD/LB-Niederlassung ist belegt.",
+      "evidence": [
+        {
+          "source": "hsgv-bericht-2018",
+          "location": "S. 27",
+          "extract": "erste Privatisierung einer Landesbank in Deutschland"
+        }
+      ],
+      "regions": ["hh"]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken",
+      "relationship": "Weitere Beteiligungsebenen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-22",
+      "reason": "Einzelne Zwischengesellschaften und Beteiligungen sind erfasst; Gesamtabgleich weiterer Ebenen offen.",
+      "evidence": []
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken",
+      "relationship": "Stimmrechte und Organrechte",
+      "status": "offen",
+      "checked": "2026-12-22",
+      "reason": "Die Mehrheitsregeln und einzelnen Stimm- und Organrechte wurden noch nicht systematisch untersucht.",
+      "evidence": []
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbanken und Sparkassen",
+      "relationship": "Zentralbankfunktion",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-22",
+      "reason": "Zuständigkeitsgebiete sind mit ihren Fundstellen in der Länderübersicht erfasst, einzelne Sparkassenbeziehungen noch nicht vollständig abgeglichen.",
+      "evidence": []
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "group": "Regionalverband und Sparkassen",
+      "relationship": "Mitgliedschaft",
+      "institutions": ["svrp", "ksk-kusel"],
+      "regions": ["rp"],
+      "status": "teilweise erfasst",
+      "checked": "2026-12-22",
+      "reason": "Die Kreissparkasse Kusel ist als Referenzfall erfasst. Der Abgleich der Grundgesamtheit der Mitgliedssparkassen steht aus.",
+      "evidence": [
+        {
+          "source": "svrp-ksk-kusel-2025",
+          "location": "Lagebericht · S. 28 · 1. Grundlagen",
+          "extract": "Sie ist Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz"
+        }
+      ]
+    }
+  ]
+}

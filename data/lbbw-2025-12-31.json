@@ -1089,7 +1089,8 @@
           "location": "§ 3 Abs. 1 · Seite 2",
           "extract": "Die Landesbank ist mit einem Stammkapital von 3.483.912.867,65 EUR ausgestattet."
         }
-      ]
+      ],
+      "institutions": ["lbbw"]
     },
     {
       "region": "Baden-Württemberg",
@@ -1110,7 +1111,9 @@
           "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
           "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
         }
-      ]
+      ],
+      "institutions": ["lbbw", "landesbeteiligungen-bw"],
+      "regions": ["bw"]
     },
     {
       "region": "Baden-Württemberg, Berlin",
@@ -1136,7 +1139,9 @@
           "location": "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
           "extract": "LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank)"
         }
-      ]
+      ],
+      "institutions": ["lbbw"],
+      "regions": ["bw", "be"]
     },
     {
       "region": "Sachsen",
@@ -1157,7 +1162,9 @@
           "location": "§ 4 Abs. 4 · Seite 2",
           "extract": "Die Landesbank ist auch die Zentralbank der Sparkassen in Baden-Württemberg, Rheinland-Pfalz und im Freistaat Sachsen"
         }
-      ]
+      ],
+      "institutions": ["osv", "lbbw"],
+      "regions": ["sn"]
     },
     {
       "region": "Baden-Württemberg",
@@ -1178,7 +1185,9 @@
           "location": "S. 219 · Anteilsbesitz",
           "extract": "ANTEILSBESITZ GEMÄSS § 285 NR. 11 HGB/§ 340A ABS. 4 NR. 2 HGB"
         }
-      ]
+      ],
+      "institutions": ["lbbw", "lbank"],
+      "regions": ["bw"]
     }
   ]
 }

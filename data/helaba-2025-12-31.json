@@ -934,7 +934,8 @@
           "location": "§ 4 Abs. 1, S. 7",
           "extract": "The Owners of the Bank are the Association, the State of Hesse, the Free State of Thuringia, RSGV, SVWL, FIDES Beta GmbH ... and FIDES Alpha GmbH"
         }
-      ]
+      ],
+      "institutions": ["helaba"]
     },
     {
       "region": "Bundesweit",
@@ -954,7 +955,8 @@
           "location": "§ 4 Abs. 1, S. 7",
           "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände"
         }
-      ]
+      ],
+      "institutions": ["helaba"]
     }
   ]
 }

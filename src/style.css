@@ -1183,3 +1183,180 @@ h2 .name {
     gap: 3px 10px;
   }
 }
+
+.view-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 var(--pad) 8px;
+}
+.view-switch {
+  border: 1px solid var(--line);
+}
+.view-switch button[aria-pressed="true"] {
+  color: #fff;
+  background: #ffffff19;
+}
+.view-toolbar .relationship-filters {
+  margin: 0;
+  align-self: center;
+}
+.region-stage main {
+  padding-bottom: 32px;
+}
+.regions-view {
+  padding: 0 var(--pad) 24px;
+}
+.regions-intro {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 10px 0 20px;
+}
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 15px;
+  align-items: start;
+}
+.region-card,
+.region-connections {
+  background: #111e30;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.region-connections {
+  margin-bottom: 16px;
+}
+.region-connections h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.region-connections ul,
+.region-coverage {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.region-connections ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.region-connections button {
+  text-align: left;
+  display: block;
+  color: var(--blue);
+  padding: 4px 0;
+}
+.region-card h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.region-association {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.region-institution,
+.region-card h2 button:first-child {
+  display: block;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.35;
+}
+.region-institution[aria-pressed="true"],
+.region-card h2 button[aria-pressed="true"] {
+  color: #b7caff;
+  outline: 1px solid #8da6e7;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.region-profile {
+  color: var(--blue);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.region-association small,
+.region-coverage small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.region-association .proof {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+.region-card .proof article {
+  overflow-wrap: anywhere;
+}
+.region-status {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.region-status summary {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.region-coverage {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.region-coverage li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.region-coverage p {
+  line-height: 1.45;
+  color: #c6c7d4;
+}
+.status {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: #b8d7bf;
+}
+.status[data-status="teilweise erfasst"] {
+  color: #f0ca80;
+}
+.status[data-status="offen"] {
+  color: #f2a6a6;
+}
+.universe-totals ul {
+  padding-left: 18px;
+}
+@media (max-width: 760px) {
+  .view-toolbar {
+    gap: 8px;
+    position: relative;
+    z-index: 3;
+  }
+  .view-switch button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .view-toolbar .relationship-filters {
+    font-size: 12px;
+    position: static;
+  }
+  .view-toolbar .relationship-filters > div {
+    top: 100%;
+    right: 0;
+  }
+  .region-card {
+    padding: 14px;
+  }
+}

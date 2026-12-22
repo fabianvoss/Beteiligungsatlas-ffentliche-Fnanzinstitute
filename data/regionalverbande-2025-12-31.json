@@ -1267,7 +1267,8 @@
           "location": "§ 2 Abs. 3 · S. 2",
           "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
         }
-      ]
+      ],
+      "institutions": ["bsk1818"]
     },
     {
       "region": "Berlin",
@@ -1296,7 +1297,8 @@
           "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
           "asOf": "2025-12-31"
         }
-      ]
+      ],
+      "institutions": ["bsk1818"]
     },
     {
       "region": "Bundesweit",

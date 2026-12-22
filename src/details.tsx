@@ -14,12 +14,14 @@ import {
   atlas,
   reference,
   historical,
+  regionalOverview,
   date,
   euro,
   percent,
   connectionLabel,
 } from "./model.ts";
 import { Proof } from "./evidence.tsx";
+import { OverviewTotals } from "./regional-view.tsx";
 import { Capital } from "./capital.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
 
@@ -65,6 +67,9 @@ function Profile({
   show: () => void;
 }) {
   const { Icon, color } = category(p.id);
+  const coverage = atlas.coverage.filter((row) =>
+    row.institutions?.includes(p.id),
+  );
   const fields = [
     ["Rechtsform", p.form],
     ["Sitz", p.seats],
@@ -140,6 +145,32 @@ function Profile({
         current={p.id}
         select={select}
       />
+      {coverage.length > 0 && (
+        <section>
+          <h3>Abdeckungsstatus</h3>
+          <ul className="region-coverage">
+            {coverage.map((row) => (
+              <li
+                key={JSON.stringify([row.region, row.group, row.relationship])}
+              >
+                <span className="status" data-status={row.status}>
+                  {row.status}
+                </span>
+                {row.group} · {row.relationship}
+                <small>
+                  Prüfbereich {row.region} · {date(row.checked)}
+                </small>
+              </li>
+            ))}
+          </ul>
+          <button
+            className="outline"
+            onClick={() => select({ kind: "coverage" })}
+          >
+            Datenstand und Abdeckung <ChevronRight size={16} />
+          </button>
+        </section>
+      )}
       {!p.investments.length && (
         <p>Eigene Beteiligungen sind in diesem Datenstand nicht erfasst.</p>
       )}
@@ -275,6 +306,16 @@ function Help() {
         bezeichnet einen Kapitalanteil. Wähle eine Linie oder eine Quote für die
         einzelnen Rollen und Nachweise.
       </p>
+      {!historical && (
+        <>
+          <h3>Länderübersicht</h3>
+          <p>
+            Wechsle vom Netz zur hierarchischen Übersicht der Länder. Fokus und
+            Beziehungsfilter bleiben erhalten. Die regionalen Zuständigkeiten
+            und der Abdeckungsstatus sind bei den jeweiligen Ländern erläutert.
+          </p>
+        </>
+      )}
       <h3>Profile und Nachweise</h3>
       <p>
         Über verlinkte Namen wechselst du zwischen Profilen. „Auf Karte zeigen“
@@ -312,6 +353,7 @@ function Coverage({ select }: { select: Select }) {
           <dd>{atlas.graph.relationships.length}</dd>
         </div>
       </dl>
+      {regionalOverview && <OverviewTotals overview={regionalOverview} />}
       <h3>Stand der Recherche</h3>
       <p>{atlas.gaps}</p>
       {atlas.coverage.map((row) => (

@@ -10,6 +10,14 @@ Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Die Kurzvor
 
 Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
+## Länderübersicht
+
+„Länderübersicht“ öffnet die hierarchische Ansicht mit allen 16 Ländern. Ein Ländername oder ein Institutionskürzel fokussiert die Institution. Der Pfeil am Eintrag öffnet das zugehörige Profil. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländergruppen dieselbe Kennung. Fundstellen erläutern die regionale Zuordnung. Belegte Beziehungen der Auswahl stehen oberhalb der Gruppen und berücksichtigen die gewählten Beziehungsfilter.
+
+„Netz“ stellt das Beziehungsnetz mit demselben Fokus, Kartenausschnitt und Filter wieder her. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar.
+
+Unter jedem Land lässt sich der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart öffnen. „Datenstand“ zeigt zusätzlich die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen. Der Berliner Sonderfall zählt als Regionalverbandsfunktion und ist über dieselbe BSK-Identität erschlossen.
+
 ## Im Profil
 
 Das Profil öffnet sich auf dem Desktop seitlich neben der sichtbaren Karte und auf dem Smartphone bildschirmfüllend. Alle Institutionen verwenden denselben Aufbau. Aus den erfassten Angaben ergeben sich die relevanten Abschnitte für Stammdaten, Träger, Kapitalstruktur, eigene Beteiligungen und weitere Beziehungen.

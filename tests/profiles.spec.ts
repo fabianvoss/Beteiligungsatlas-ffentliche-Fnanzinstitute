@@ -19,8 +19,12 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
       {
         name: "testbestand",
         setup(builder) {
-          builder.onLoad({ filter: /atlas-.*\.json$/ }, () => ({
+          builder.onLoad({ filter: /[\\/]atlas-2025-12-31\.json$/ }, () => ({
             contents: JSON.stringify(fixture),
+            loader: "json",
+          }));
+          builder.onLoad({ filter: /[\\/]universe[\\/].*\.json$/ }, () => ({
+            contents: "null",
             loader: "json",
           }));
           builder.onLoad({ filter: /[\\/]data[\\/].*\.json$/ }, () => ({
