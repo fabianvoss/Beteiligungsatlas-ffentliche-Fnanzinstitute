@@ -1,9 +1,20 @@
 import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
+import helaba from "../data/helaba-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   { id: "nordlb-2025-12-31", snapshot },
-  { id: "aktuell", snapshot: composeSnapshot(snapshot, lbbw) },
+  {
+    id: "aktuell",
+    snapshot: composeSnapshot(
+      {
+        ...snapshot,
+        gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen, Stimmrechte und Organrechte noch nicht untersucht.",
+      },
+      lbbw,
+      helaba,
+    ),
+  },
 ]);
 export const reference = versions.at("nordlb-2025-12-31");
 export const historical =
