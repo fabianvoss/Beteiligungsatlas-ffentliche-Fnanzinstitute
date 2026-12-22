@@ -32,6 +32,9 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
     .click();
   await expect(table).toContainText("80,17 %");
   await expect(table).toContainText("19,83 %");
+  await expect(table.getByRole("row", { name: /Summe/ })).toContainText(
+    "100,00 %",
+  );
   await expect(table).toContainText("offen");
   await table
     .getByRole("button", { name: "Beziehung zu Freistaat Bayern" })
@@ -59,10 +62,15 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await expect(panel).toContainText("Unmittelbare Träger");
   await expect(panel).toContainText("Trägerschaft");
   const table = panel.getByRole("table");
-  await expect(table).toContainText("39,28 %");
+  await expect(table).not.toContainText("39,28 %");
   await expect(table).toContainText("offen");
   await panel.getByText("Weitere Grundlagen", { exact: true }).click();
   await expect(panel.getByText(/Stammkapital 254,6/)).toBeVisible();
+  const old = panel
+    .locator("article")
+    .filter({ hasText: "Anteil am gezeichneten Kapital (31.12.2022)" });
+  await old.getByText(/Dokumentstand/).click();
+  await expect(old).toContainText("Stichtag 31.12.2022");
   await table
     .getByRole("button", { name: "Beziehung zu Land Saarland" })
     .click();
@@ -73,14 +81,14 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
     .getByRole("button", { name: "SRV GmbH & Co. KG", exact: true })
     .click();
   await expect(panel).toContainText("Haftkapital");
-  await expect(table).toContainText("25.000,00 €");
-  await expect(table).toContainText("55,00 %");
-  await expect(table).toContainText("45,00 %");
+  await expect(table).toContainText("offen");
+  await expect(table).not.toContainText("55,00 %");
+  await expect(table).not.toContainText("45,00 %");
   await table
     .getByRole("button", { name: "Beziehung zu Land Rheinland-Pfalz" })
     .click();
-  await expect(panel).toContainText("11.250,00 € von 25.000,00 € Haftkapital");
-  await panel.getByText("Nachweise zur Bezugsgröße", { exact: true }).click();
+  await expect(panel).toContainText("Quote am 31.12.2025 offen");
+  await panel.getByText("Weitere Nachweise", { exact: true }).click();
   await expect(
     panel
       .getByRole("link", { name: /Beteiligungsbericht 2026 für 2023–2025/ })
@@ -97,7 +105,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await panel.getByRole("button", { name: "Zurück" }).click();
   await panel
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
-    .filter({ hasText: "Prüfung offen" })
+    .filter({ hasText: "wirtschaftlichen Zuordnung" })
     .click();
   await expect(panel).toContainText("Quellenkonflikt · Aussage offen");
   await panel

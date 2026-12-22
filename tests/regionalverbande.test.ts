@@ -123,3 +123,53 @@ test("Die Komplementärstellung der Regionalverbandsgesellschaft ist als eigenst
     ),
   );
 });
+
+test("Die beiden Aktiengesellschaften haben Grundkapital; die Berliner Rollen und HSGV-Beteiligung sind einzeln belegt", () => {
+  for (const id of ["bsk1818-holding", "lbbw-berlin-beteiligungs-ag"]) {
+    const p = atlas.profile(id);
+    assert.equal(p.structure.basisLabel, "Grundkapital");
+    assert.ok(p.capitalBasis?.evidence.length);
+  }
+  const berlin = atlas.relationship("bsk1818-berliner-sparkasse");
+  assert.deepEqual(berlin.kinds, [
+    "Trägerschaft",
+    "Organisatorische Zuordnung",
+  ]);
+  assert.equal(berlin.roles[1].evidence[0].source, "bsk-satzung");
+  const hsgv = atlas
+    .profile("hsgv")
+    .investments.find((r) => r.target === "regionalverbandsgesellschaft");
+  assert.equal(hsgv?.kind, "Kapitalbeteiligung");
+  assert.equal(hsgv?.bp, null);
+  assert.ok(
+    hsgv?.capitalParticipation?.evidence.some((e) => e.asOf === atlas.asOf),
+  );
+  for (const { id } of universe.groups[1].entries) {
+    const coverage = atlas.coverage.filter((c) => c.institutions?.includes(id));
+    assert.ok(
+      coverage.some(
+        (c) =>
+          c.relationship === "Institutionen und Zuständigkeit" &&
+          c.status === "geprüft",
+      ),
+      id,
+    );
+    assert.ok(
+      coverage.some(
+        (c) =>
+          c.relationship === "Mitgliedschaft im DSGV e.V." &&
+          c.status === "geprüft",
+      ),
+      id,
+    );
+    assert.ok(
+      coverage.some(
+        (c) =>
+          c.relationship ===
+            "Mitgliedssparkassen und weitere Kapitalbeteiligungen" &&
+          c.status === "teilweise erfasst",
+      ),
+      id,
+    );
+  }
+});

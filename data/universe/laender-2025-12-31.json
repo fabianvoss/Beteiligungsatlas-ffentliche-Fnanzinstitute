@@ -422,12 +422,13 @@
         {
           "id": "srv-kg",
           "roles": ["Weitere Institution"],
-          "label": "Kapitalbeteiligung des Landes an der SRV",
+          "label": "SRV · Kapitalbeteiligung des Landes am Stichtag offen",
           "evidence": [
             {
               "source": "rlp-beteiligungsbericht-2026",
               "location": "S. 156 · Kommanditisten",
-              "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %"
+              "extract": "Land Rheinland-Pfalz 11.250 € 45,0 %",
+              "asOf": "2026-09-30"
             }
           ]
         },

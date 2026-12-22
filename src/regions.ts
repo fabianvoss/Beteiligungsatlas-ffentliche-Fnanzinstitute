@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { evidence, type Evidence, type loadAtlas } from "./atlas.ts";
+import {
+  evidence,
+  validateEvidenceTime,
+  type Evidence,
+  type loadAtlas,
+} from "./atlas.ts";
 
 const text = z.string().trim().min(1);
 const role = z.enum(["Landesbank", "Regionalverband"]);
@@ -90,17 +95,15 @@ export function loadRegionalOverview(
         "Quelle des Länderabgleichs fehlt oder liegt nach der Prüfung: " + id,
       );
   }
-  function checkEvidence(items: Evidence) {
+  function checkEvidence(items: Evidence, contextual: boolean) {
     for (const item of items) {
       checkSource(item.source, countries.checked);
-      if (
-        (item.asOf && item.asOf !== atlas.asOf) ||
-        (item.from && item.from > atlas.asOf) ||
-        (item.to && item.to < atlas.asOf)
-      )
-        throw Error(
-          "Widersprüchliche Zeitangaben der Länderzuordnung: " + item.source,
-        );
+      validateEvidenceTime(
+        item,
+        sourceById.get(item.source)!,
+        atlas.asOf,
+        contextual,
+      );
     }
   }
   for (const universe of [countries, institutes]) {
@@ -135,7 +138,10 @@ export function loadRegionalOverview(
       unique(a.roles);
       if (!graphIds.has(a.id) || !atlas.profile(a.id).identity.length)
         throw Error("Unbekannte Institution der Länderzuordnung: " + a.id);
-      checkEvidence(a.evidence);
+      checkEvidence(
+        a.evidence,
+        a.roles.every((role) => role === "Weitere Institution"),
+      );
     }
     if (
       !r.associations.some((a) => a.roles.includes("Landesbank")) &&

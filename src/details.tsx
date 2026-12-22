@@ -30,9 +30,11 @@ function Connections({
   rows,
   current,
   select,
+  caption = connectionLabel,
 }: {
   title: string;
   rows: Connection[];
+  caption?: (row: Connection) => string;
   current: string;
   select: Select;
 }) {
@@ -49,7 +51,7 @@ function Connections({
               aria-label={"Beziehung zu " + atlas.profile(id).short}
               onClick={() => select({ kind: "relationship", id: r.id })}
             >
-              {connectionLabel(r)} <ChevronRight size={15} />
+              {caption(r)} <ChevronRight size={15} />
             </button>
           </div>
         );
@@ -117,6 +119,7 @@ function Profile({
       <Connections
         title="Unmittelbare Träger"
         rows={p.holders}
+        caption={() => "Trägerschaft"}
         current={p.id}
         select={select}
       />
@@ -130,18 +133,28 @@ function Profile({
       <Connections
         title="Weitere Trägerschaften"
         rows={p.sponsorships}
+        caption={() => "Trägerschaft"}
         current={p.id}
         select={select}
       />
       <Connections
         title="Weitere institutionelle Beziehungen"
         rows={p.institutionalConnections}
+        caption={(r) =>
+          r.kinds
+            .filter(
+              (kind) =>
+                kind !== "Trägerschaft" && kind !== "Kapitalbeteiligung",
+            )
+            .join(" und ")
+        }
         current={p.id}
         select={select}
       />
       <Connections
         title="Offene Fragen"
         rows={p.pending}
+        caption={(r) => r.open ?? "Prüfung offen"}
         current={p.id}
         select={select}
       />
@@ -188,7 +201,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
         <Name id={r.target} select={select} />
       </h2>
       <p>{r.kind ?? "Beziehung noch offen"}</p>
-      {(r.capital || r.quote) && (
+      {(r.capital || r.quote || r.capitalParticipation) && (
         <div
           className="balance"
           style={{ "--tint": category(r.source).color } as React.CSSProperties}
@@ -201,44 +214,58 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           )}
           <b>{euro(r.cents)}</b> von {euro(target.structure.base)}{" "}
           {target.structure.basisLabel}
-          {r.quote?.value != null && r.cents === null && (
+          {r.bp !== null && r.quote?.value != null && r.cents === null && (
             <p>Veröffentlichte Kapitalquote · Betrag offen</p>
           )}
         </div>
       )}
-      {r.role && (
-        <>
-          <h3>{r.role.value ?? "Institutionelle Beziehung offen"}</h3>
+      {r.roles.map((role, i) => (
+        <section key={i}>
+          <h3>{role.value ?? "Institutionelle Beziehung offen"}</h3>
           <Proof
-            items={r.role.evidence}
-            conflict={r.role.conflict}
+            items={role.evidence}
+            conflict={role.conflict}
             label={
               "Nachweise zur " +
-              (r.role.value === "Organisatorische Zuordnung"
+              (role.value === "Organisatorische Zuordnung"
                 ? "organisatorischen Zuordnung"
-                : (r.role.value ?? "Beziehungsart"))
+                : (role.value ?? "Beziehungsart"))
             }
           />
-        </>
-      )}
-      {(r.capital || r.quote) && (
+        </section>
+      ))}
+      {(r.capital || r.quote || r.capitalParticipation) && (
         <>
           <h3>
-            Kapitalbeteiligung{r.cents === null && r.bp === null && " offen"}
+            Kapitalbeteiligung
+            {!r.kinds.includes("Kapitalbeteiligung") && " offen"}
           </h3>
           <Proof
-            items={r.capital?.evidence ?? r.quote?.evidence ?? []}
+            items={
+              r.capitalParticipation?.evidence ??
+              r.capital?.evidence ??
+              r.quote?.evidence ??
+              []
+            }
             conflict={
+              r.capitalParticipation?.conflict ??
               r.capital?.conflict ??
               (!r.capital ? r.quote?.conflict : undefined)
             }
             label="Nachweise zur Kapitalbeteiligung"
           />
-          {r.capital && r.quote && (
+          {(r.capital || r.capitalParticipation) && r.quote && (
             <Proof
               items={r.quote.evidence}
               conflict={r.quote.conflict}
               label="Nachweise zur veröffentlichten Kapitalquote"
+            />
+          )}
+          {r.capitalParticipation && r.capital && (
+            <Proof
+              items={r.capital.evidence}
+              conflict={r.capital.conflict}
+              label="Nachweise zum Kapitalbetrag"
             />
           )}
           {target.capitalBasis && (
@@ -454,6 +481,8 @@ function HistoricalReference() {
           <p>
             {euro(g.cents)} ÷ {euro(s.base)} × 100 ≈ {percent(g.bp)}
           </p>
+          <p>Berechnet · {percent(g.bp)}</p>
+          <p>Veröffentlicht · {percent(g.published.value)}</p>
           <Proof
             items={[...g.published.evidence, ...g.breakdown]}
             {...archive}
