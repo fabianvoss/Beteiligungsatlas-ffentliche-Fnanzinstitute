@@ -22,14 +22,20 @@ const holder = (source: string, target: string, sole = false) => ({
   role: role("Trägerschaft"),
   ...(sole ? { soleHolder: true } : {}),
 });
-/** "Verband …" is a Verband, "Kreis …" and "Stadt …" are Kommunen. No capital is recorded beside the stakes. */
+/** "Verband …" and "Zweckverband" are Verbände, "Kreis …" and "Stadt …" are Kommunen. No capital is recorded beside the stakes. */
 function network(
   relationships: object[],
   stakes: Stake[] = [],
   structure: Record<string, string> = {},
+  institution: Record<string, object> = {},
 ) {
-  const data = snapshotOf(stakes, { relationships, structure });
-  const kinds = { Verband: "Verband", Kreis: "Kommune", Stadt: "Kommune" };
+  const data = snapshotOf(stakes, { relationships, structure, institution });
+  const kinds = {
+    Verband: "Verband",
+    Zweckverband: "Verband",
+    Kreis: "Kommune",
+    Stadt: "Kommune",
+  };
   for (const i of data.institutions) {
     i.kind = kinds[i.id.split(" ")[0] as keyof typeof kinds] ?? i.kind;
     if (!structure[i.id] && !stakes.some(([, target]) => target === i.id))
@@ -188,18 +194,23 @@ test("Vollständige Verbandsanteile lassen keine Lücke, institutionelle Wege wi
   assert.deepEqual(share.institutional.paths, []);
 });
 
-test("Ausgeblendete Beziehungsarten zählen auch im Gesamtnetz nicht mit", () => {
-  const { capitalNet } = network([
-    member("Kreis", "Verband", 6000),
-    member("Stadt", "Verband", 4000),
-    holder("Verband", "Bank", true),
-  ]);
-  const pairs = (hidden?: string[]) =>
+test("Ausgeblendete Beziehungsarten zählen auch im Netz der mittelbaren Beteiligungen nicht mit", () => {
+  const { capitalNet } = network(
+    [
+      member("Kreis", "Zweckverband", 6000),
+      member("Stadt", "Zweckverband", 4000),
+      holder("Zweckverband", "Bank", true),
+    ],
+    [],
+    {},
+    { Zweckverband: { type: "Sparkassenzweckverband" } },
+  );
+  const holders = (hidden?: string[]) =>
     capitalNet("Bank", hidden).stakes.map((s) => s.source);
-  assert.deepEqual(pairs(), ["Verband", "Kreis", "Stadt"]);
-  assert.deepEqual(pairs(["Kapitalbeteiligung"]), pairs());
-  assert.deepEqual(pairs(["Mitgliedschaft"]), ["Verband"]);
-  assert.deepEqual(pairs(["Trägerschaft"]), []);
+  assert.deepEqual(holders(), ["Kreis", "Stadt"]);
+  assert.deepEqual(holders(["Kapitalbeteiligung"]), holders());
+  assert.deepEqual(holders(["Mitgliedschaft"]), ["Zweckverband"]);
+  assert.deepEqual(holders(["Trägerschaft"]), []);
 });
 
 test("Verbandsanteil und alleinige Trägerschaft werden nur widerspruchsfrei angenommen", () => {

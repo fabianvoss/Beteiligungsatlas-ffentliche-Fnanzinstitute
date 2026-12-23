@@ -242,53 +242,7 @@ export function layout(graph: Graph) {
 }
 
 /** The institutions of a focused net instead of the direct neighbors. */
-export type Circle = {
-  above: string[];
-  below: string[];
-  links: [string, string][];
-};
-
-// Members of a chain stand next to each other, so that the lines between
-// them run along the ring and not across it.
-function arrange(
-  { above, below, links }: Circle,
-  angle: (id: string) => number,
-) {
-  const side = (ids: string[], direction: number) =>
-    [...ids].sort(
-      (a, b) => direction * (Math.cos(angle(a)) - Math.cos(angle(b))),
-    );
-  const order = [...side(above, 1), ...side(below, -1)];
-  const count = order.length;
-  const length = () => {
-    const place = new Map(order.map((id, i) => [id, i]));
-    let sum = 0;
-    for (const [a, b] of links) {
-      const i = place.get(a),
-        j = place.get(b);
-      if (i === undefined || j === undefined) continue;
-      const steps = Math.abs(i - j);
-      sum += Math.min(steps, count - steps);
-    }
-    return sum;
-  };
-  let shortest = length();
-  for (let improved = count <= 60; improved;) {
-    improved = false;
-    for (let i = 0; i < count; i++) {
-      const end = i < above.length ? above.length : count;
-      for (let j = i + 1; j < end; j++) {
-        [order[i], order[j]] = [order[j], order[i]];
-        const next = length();
-        if (next < shortest) {
-          shortest = next;
-          improved = true;
-        } else [order[i], order[j]] = [order[j], order[i]];
-      }
-    }
-  }
-  return order;
-}
+export type Circle = { above: string[]; below: string[] };
 
 export function neighborhood(
   base: ReturnType<typeof layout>,
@@ -302,8 +256,13 @@ export function neighborhood(
     const p = positions.get(id)!;
     return Math.atan2(p.y - center.y, p.x - center.x);
   };
+  /** Holders from left to right, holdings from right to left, along the ring. */
+  const across = (ids: string[], direction: number) =>
+    [...ids].sort(
+      (a, b) => direction * (Math.cos(angle(a)) - Math.cos(angle(b))),
+    );
   const ids = circle
-    ? arrange(circle, angle)
+    ? [...across(circle.above, 1), ...across(circle.below, -1)]
     : [...base.neighbors.get(focus)!].sort((a, b) => angle(a) - angle(b));
   const extent = Math.max(1, ids.length / 8);
   if (ids.length === 1) {
@@ -437,4 +396,116 @@ export function hubLabels(
     labels.push({ id: node.id, ...spot });
   }
   return labels;
+}
+
+/** A rectangle around its center. */
+export type Box = Point & { width: number; height: number };
+export type Side = "left" | "right" | "north" | "south";
+/** A name of this size with its symbol and the side where it stands if nothing is in the way. */
+export type Label = {
+  id: string;
+  symbol: Box;
+  width: number;
+  height: number;
+  side: Side;
+};
+
+/** The area that both cover, with a little air between them. */
+function overlap(a: Box, b: Box) {
+  const x = (a.width + b.width) / 2 + 2 - Math.abs(a.x - b.x);
+  const y = (a.height + b.height) / 2 + 2 - Math.abs(a.y - b.y);
+  return x > 0 && y > 0 ? x * y : 0;
+}
+
+/**
+ * The centers of the names around their symbols. A name keeps its side unless it
+ * would cover a figure, another symbol or another name there, or leave the picture.
+ */
+export function placeNames(
+  labels: Label[],
+  figures: Box[],
+  view: { width: number; height: number },
+  gap: { beside: number; above: number },
+) {
+  const placed = new Map<string, Box>();
+  const outside = ({ x, y, width, height }: Box) => {
+    const left = Math.max(0, width / 2 - x),
+      right = Math.max(0, x + width / 2 - view.width),
+      top = Math.max(0, height / 2 - y),
+      bottom = Math.max(0, y + height / 2 - view.height);
+    return (left + right) * height + (top + bottom) * width;
+  };
+  function spots({ symbol, width, height, side }: Label, inside: boolean) {
+    const dx = symbol.width / 2 + gap.beside + width / 2;
+    const dy = symbol.height / 2 + gap.above + height / 2;
+    const opposite = {
+      left: "right",
+      right: "left",
+      north: "south",
+      south: "north",
+    }[side];
+    const vertical = side === "north" || side === "south";
+    const sides = [
+      side,
+      opposite,
+      ...(vertical ? ["left", "right"] : ["north", "south"]),
+    ];
+    const half = width / 2;
+    const slide = Math.max(0, half - symbol.width / 2);
+    return [0, -1, 1].flatMap((shift) =>
+      sides.map((place): Box => {
+        if (place === "left" || place === "right")
+          return {
+            x: symbol.x + (place === "left" ? -dx : dx),
+            y: symbol.y + (shift * (symbol.height + height)) / 3,
+            width,
+            height,
+          };
+        const x = symbol.x + shift * slide;
+        // Slide along the edge of the picture, but stay beside the symbol.
+        const kept = Math.min(view.width - half, Math.max(half, x));
+        return {
+          x: inside
+            ? Math.min(symbol.x + slide, Math.max(symbol.x - slide, kept))
+            : x,
+          y: symbol.y + (place === "north" ? -dy : dy),
+          width,
+          height,
+        };
+      }),
+    );
+  }
+  const options = labels.map((label) => {
+    // Out there, no place would be inside.
+    const inside = !outside({ ...label.symbol, width: 0, height: 0 });
+    return spots(label, inside).map((box, i) => ({
+      box,
+      // The first place wins unless something is really in the way.
+      cost:
+        i +
+        (inside ? 4 * outside(box) : 0) +
+        // A covered figure weighs more than anything else.
+        1e6 * figures.filter((figure) => overlap(box, figure)).length +
+        labels.reduce(
+          (sum, { id, symbol }) =>
+            id === label.id ? sum : sum + 4 * overlap(box, symbol),
+          0,
+        ),
+    }));
+  });
+  // Later names may take the place that an earlier one could have left free.
+  for (let round = 0; round < 3; round++)
+    labels.forEach(({ id }, i) => {
+      const others = [...placed].flatMap(([key, box]) =>
+        key === id ? [] : [box],
+      );
+      const best = options[i]
+        .map(({ box, cost }) => ({
+          box,
+          cost: cost + others.reduce((sum, o) => sum + 4 * overlap(box, o), 0),
+        }))
+        .reduce((a, b) => (b.cost < a.cost ? b : a));
+      placed.set(id, best.box);
+    });
+  return new Map([...placed].map(([id, { x, y }]) => [id, { x, y }]));
 }

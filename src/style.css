@@ -351,18 +351,16 @@ main {
 }
 .planet span {
   position: absolute;
-  white-space: nowrap;
+  width: max-content;
+  max-width: var(--room);
+  line-height: 1.25;
+  text-wrap: balance;
+  transform: translate(-50%, -50%);
   font-size: clamp(15px, 1.22vw, 19px);
   font-weight: 500;
   color: white;
   letter-spacing: -0.2px;
   text-shadow: 0 1px 5px black;
-}
-.left span {
-  right: calc(100% + 21px);
-}
-.right span {
-  left: calc(100% + 21px);
 }
 .planet[aria-pressed="true"],
 .planet:hover {
@@ -463,12 +461,8 @@ main {
   transform: scale(calc(0.85 * var(--emphasis, 1)));
 }
 .space .distant-node.planet > span.hub-label {
-  right: auto;
-  bottom: auto;
-  width: max-content;
   max-width: none;
   white-space: nowrap;
-  transform: translate(-50%, -50%);
   font:
     500 12px/16px Plex,
     Arial,
@@ -685,34 +679,11 @@ details {
     height: 48px;
   }
   .planet span {
-    left: 50%;
-    right: auto;
-    transform: translateX(calc(-50% + var(--label-shift, 0px)));
-    white-space: normal;
-    width: 136px;
-    line-height: 1.25;
+    max-width: 122px;
     font-size: 14px;
-  }
-  .planet.branching span {
-    width: max-content;
-    max-width: 110px;
-    transform: none;
     text-shadow:
       0 0 3px #030a16,
       0 0 5px #030a16;
-  }
-  .planet.branching.left span {
-    left: auto;
-    right: calc(100% + 13px);
-  }
-  .planet.branching.right span {
-    left: calc(100% + 13px);
-  }
-  .planet.north span {
-    bottom: calc(100% + 10px);
-  }
-  .planet.south span {
-    top: calc(100% + 10px);
   }
   .quote {
     font-size: 13px;
@@ -813,7 +784,6 @@ details {
     height: 39px;
   }
   .planet span {
-    width: 86px;
     font-size: 12px;
   }
   .planet:before {
@@ -871,7 +841,6 @@ details {
     height: 34px;
   }
   .planet span {
-    width: 76px;
     font-size: 11.5px;
   }
 

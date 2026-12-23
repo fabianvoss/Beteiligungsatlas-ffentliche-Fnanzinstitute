@@ -97,6 +97,9 @@ export function connectionLabel({
   return associationBp == null ? kind : percent(associationBp);
 }
 
+/** The one name of the view that reduces the net to owners and holdings. */
+export const indirectLabel = "Mittelbare Beteiligungen anzeigen";
+
 const isZweckverband = (id: string) => {
   const { name, short } = atlas.profile(id);
   return /zweckverband/i.test(name ?? short);
@@ -143,7 +146,7 @@ export function stakeOf(r: Connection) {
 export function soleHolderText(r: Connection) {
   const holder = `${atlas.profile(r.source).short} ist alleiniger Träger von ${atlas.profile(r.target).short}.`;
   return stakeOf(r)?.basis === "Alleinige Trägerschaft"
-    ? `${holder} „Gesamt“ rechnet dafür mit 100 %. Das ist keine Kapitalquote.`
+    ? `${holder} In der Rechnung zählt das mit 100 %. Das ist keine Kapitalquote.`
     : `${holder} Es zählt aber nur die Kapitalbeteiligung.`;
 }
 
