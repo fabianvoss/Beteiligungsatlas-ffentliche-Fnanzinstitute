@@ -15,6 +15,7 @@ import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
 import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
+import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -26,15 +27,16 @@ const versions = loadAtlasVersions([
     snapshot: composeSnapshot(
       {
         ...snapshot,
-        // Keep the historical profile intact and use its researched successor
-        // only in the current snapshot.
-        institutions: snapshot.institutions.map((institution) =>
-          institution.id === "hanbg"
-            ? (hanbg.institutions?.find((i) => i.id === institution.id) ??
-              institution)
-            : institution,
+        // Keep the historical profiles intact and use their researched
+        // successors only in the current snapshot.
+        institutions: snapshot.institutions.map(
+          (institution) =>
+            [
+              ...(hanbg.institutions ?? []),
+              ...(nordlbBeteiligungen.institutions ?? []),
+            ].find((i) => i.id === institution.id) ?? institution,
         ),
-        gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen, Stimmrechte und Organrechte noch nicht untersucht.",
+        gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen nur teilweise, Stimmrechte und Organrechte noch nicht untersucht.",
       },
       hanbg,
       lbbw,
@@ -45,6 +47,7 @@ const versions = loadAtlasVersions([
       laender,
       sparkassenNiedersachsen,
       nbank,
+      nordlbBeteiligungen,
     ),
   },
 ]);

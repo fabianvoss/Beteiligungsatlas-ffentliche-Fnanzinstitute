@@ -88,11 +88,18 @@ test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigen
 test("DSGV e.V. ist an der Helaba nur über seine Treuhänderin beteiligt", () => {
   for (const id of ["dsgv-ev", "helaba"]) {
     const net = atlas.capitalNet(id);
+    // Über FIDES Delta ist der DSGV e.V. auch Treugeber bei der NORD/LB.
     assert.deepEqual(
-      net.trusts.map((t) => [t.source, t.trustee, t.target, t.share.total.bp]),
-      [["dsgv-ev", "beta", "helaba", 411]],
+      net.trusts
+        .filter((t) => t.target === "helaba")
+        .map((t) => [t.source, t.trustee, t.share.total.bp]),
+      [["dsgv-ev", "beta", 411]],
     );
-    assert.ok(net.stakes.every((s) => s.source !== "dsgv-ev"));
+    assert.ok(
+      net.stakes.every(
+        (s) => !(s.source === "dsgv-ev" && s.target === "helaba"),
+      ),
+    );
     assert.equal(net.differs, true);
   }
 });

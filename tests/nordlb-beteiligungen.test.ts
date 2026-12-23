@@ -1,0 +1,65 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { atlas, reference } from "../src/model.ts";
+
+const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+const holding = (target: string, holder: string) =>
+  atlas.relationship(`${holder}-${target}`)!;
+
+test("Vom Land Niedersachsen führt eine belegte Kette über die HanBG zur Galintis", () => {
+  const first = holding("hanbg", "ni");
+  assert.equal(first.bp, 10000);
+  const second = holding("galintis", "hanbg");
+  assert.equal(second.bp, 2273);
+  assert.equal(second.cents, 305_562_800n);
+  const proof = second.quote!.evidence[0];
+  assert.equal(proof.location, "4.7 Beteiligung an der Galintis · S. 10");
+  assert.match(proof.extract, /3\.055\.628,00 bzw\. 22,73 %/);
+  assert.equal(source(proof.source).to, null);
+  assert.match(
+    source(proof.source).url,
+    /^https:\/\/www\.mf\.niedersachsen\.de\//,
+  );
+});
+
+test("Vom Land führt eine Kette über die NORD/LB zur Öffentlichen Sachversicherung", () => {
+  assert.ok(holding("nordlb", "ni"));
+  const second = holding("oevb-sach", "nordlb");
+  assert.equal(second.bp, 7500);
+  const [list, statutes] = second.quote!.evidence;
+  assert.match(list.location, /Nr\. 21 · S\. 63$/);
+  assert.match(statutes.extract, /75,0 v\. H\. am Trägerkapital/);
+  assert.match(source(statutes.source).url, /Nds\._MBl\._Nr\._7_2015/);
+});
+
+test("Die LBS NordWest hat fünf Träger, zusammen 100 %", () => {
+  const holders = atlas.profile("lbs-nordwest").holders;
+  assert.equal(holders.length, 5);
+  assert.deepEqual(holders.map((r) => [r.source, r.bp]).sort(), [
+    ["bsk1818", 394],
+    ["nordlb", 1443],
+    ["rsgv", 3360],
+    ["svn", 1443],
+    ["svwl", 3360],
+  ]);
+});
+
+test("FIDES Delta ist Treuhänderin des DSGV e.V., die Quote bleibt offen", () => {
+  const delta = holding("delta", "dsgv-ev");
+  assert.ok(delta.kinds.includes("Treuhand"));
+  assert.equal(delta.bp, null);
+  assert.ok(!holding("gamma", "dsgv-ev").kinds.includes("Treuhand"));
+});
+
+test("Die NORD/LB-Abdeckung der weiteren Ebenen ist teilweise erfasst", () => {
+  const rows = atlas.coverage.filter(
+    (c) =>
+      c.relationship === "Weitere Beteiligungsebenen" &&
+      c.institutions?.includes("nordlb"),
+  );
+  assert.deepEqual(
+    rows.map((c) => c.status),
+    ["teilweise erfasst"],
+  );
+  assert.throws(() => reference.profile("galintis"));
+});
