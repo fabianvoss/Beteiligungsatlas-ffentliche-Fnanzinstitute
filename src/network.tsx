@@ -12,9 +12,15 @@ import {
   type Graph,
   type RelationshipKind,
 } from "./atlas.ts";
-import { Lights } from "./lights.tsx";
+import { hubFont, Lights } from "./lights.tsx";
 import { categories } from "./symbols.ts";
-import { layout, neighborhood, type Point } from "./layout.ts";
+import {
+  emphasis,
+  hubLabels,
+  layout,
+  neighborhood,
+  type Point,
+} from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 
 const relationshipColors: Record<RelationshipKind, string> = {
@@ -29,6 +35,13 @@ const relationshipColors: Record<RelationshipKind, string> = {
 
 function markerId(kind: RelationshipKind) {
   return "tip-" + relationshipKinds.indexOf(kind);
+}
+
+const measure = document.createElement("canvas").getContext("2d")!;
+// The names in the overview use the same font here and in the stylesheet.
+function textWidth(text: string) {
+  measure.font = hubFont;
+  return measure.measureText(text).width + 6;
 }
 
 function between(from: Point, to: Point, t: number): Point {
@@ -142,7 +155,10 @@ export function Network({
   // not the user's distance from them. Keep their symbols at normal zoom.
   const detailScale = active ? view.zoom : scale;
   const detailed = detailScale >= 0.72;
-  const distant = detailScale < 0.5;
+  // The overview keeps plain lights until full symbols and their names fit
+  // between even the closest institutions.
+  const crowded = !active && base.gap * ry * scale < (narrow ? 55 : 80);
+  const distant = detailScale < 0.5 || crowded;
   const compact = nodes.size > 100 && (active ? distant : scale < 0.66);
   // The detailed view mounts after a canvas overview, so it has no prior
   // DOM positions for the usual focus transition.
@@ -167,6 +183,24 @@ export function Network({
       { duration: 350, easing: "ease-out" },
     );
   });
+  // Seen from a distance, only the best connected institutions carry names.
+  const names = new Map(
+    distant && !compact
+      ? hubLabels(
+          [...nodes.values()].map(({ id, short, x, y }) => ({
+            id,
+            x,
+            y,
+            degree: base.neighbors.get(id)!.size,
+            width: textWidth(short),
+          })),
+          width,
+        ).map((label) => [label.id, label])
+      : [],
+  );
+  const lone = active
+    ? []
+    : [...nodes.values()].filter(({ id }) => !base.neighbors.get(id)!.size);
   const visible = [...nodes.values()].filter(
     ({ x, y }) => x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90,
   );
@@ -221,9 +255,21 @@ export function Network({
         ref={ref}
         {...handlers}
       >
+        {width > 0 && lone.length > 0 && lone.length < nodes.size && (
+          <p
+            className="lone-caption"
+            style={{
+              left: width / 2 + view.x,
+              top: Math.min(...lone.map((node) => node.y)) - 26,
+            }}
+          >
+            Noch ohne erfasste Beziehungen
+          </p>
+        )}
         {width > 0 &&
           (compact ? (
             <Lights
+              neighbors={base.neighbors}
               nodes={nodes}
               relationships={graph.relationships}
               width={width}
@@ -283,7 +329,7 @@ export function Network({
                         fill="none"
                         stroke={relationshipColors[kind]}
                         strokeWidth="1.1"
-                        opacity={distant ? 0.25 : 0.72}
+                        opacity={distant ? 0.4 : 0.72}
                         markerEnd={`url(#${markerId(kind)})`}
                       />
                       <path
@@ -322,6 +368,7 @@ export function Network({
                 );
               })}
               {visible.map(({ id, short, kind, x, y }) => {
+                const name = names.get(id);
                 const { Icon, color } = categories[kind];
 
                 const branching = base.neighbors.get(id)!.size > 1;
@@ -347,7 +394,7 @@ export function Network({
                     ? parent.y > y
                     : y < height / 2;
                 const dim = active && id !== active && !neighbors?.has(id);
-                const tooltip = distant || dim;
+                const tooltip = (distant || dim) && !name;
                 const margin = Math.min(width / 2, 130);
                 const tooltipShift =
                   Math.min(width - margin, Math.max(margin, x)) - x;
@@ -371,6 +418,7 @@ export function Network({
                         left: x,
                         top: y,
                         "--tint": color,
+                        "--emphasis": emphasis(base.neighbors.get(id)!.size),
                         "--label-shift": verticalLabel
                           ? Math.sign(x - width / 2 - view.x) * 10 + "px"
                           : undefined,
@@ -381,7 +429,20 @@ export function Network({
                     onClick={() => focus(id)}
                   >
                     {distant ? (
-                      <i className="core" />
+                      <>
+                        <i className="core" />
+                        {name && (
+                          <span
+                            className="hub-label"
+                            style={{
+                              left: `calc(50% + ${name.x - x}px)`,
+                              top: `calc(50% + ${name.y - y}px)`,
+                            }}
+                          >
+                            {short}
+                          </span>
+                        )}
+                      </>
                     ) : (
                       <>
                         <Icon strokeWidth={1.6} />

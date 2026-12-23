@@ -27,6 +27,17 @@ async function renderNetwork(page: Page, fixture?: Graph) {
   }
 }
 
+// The hub's distance in pixels from the middle of the overview.
+async function hubOffset(page: Page, width: number, height: number) {
+  const [x, y] = await page.evaluate(
+    () => JSON.parse(document.body.dataset.hub!) as number[],
+  );
+  return {
+    x: x * Math.min(width / 2 - 196, 510),
+    y: y * Math.min(height * 0.385, 390),
+  };
+}
+
 test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen", async ({
   page,
   browser,
@@ -45,6 +56,7 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
   const camera = await graph.boundingBox();
   const x = camera!.width / 2,
     y = camera!.height / 2;
+  const hub = await hubOffset(page, camera!.width, camera!.height);
   await page.evaluate(() => {
     for (const type of ["wheel", "pointermove", "click"]) {
       document.addEventListener(
@@ -71,6 +83,8 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
   await page.mouse.down();
   await page.mouse.move(x + 42, y + 32, { steps: 10 });
   await page.mouse.up();
+  // Zooming keeps the point under the mouse in place.
+  await page.mouse.move(x + 42 + hub.x, camera!.y + y + 32 + hub.y);
   await page.mouse.wheel(0, -2150);
   await expect(node("000-0")).toBeInViewport();
   await expect(node("000-0")).toHaveAttribute("aria-pressed", "false");
@@ -123,6 +137,8 @@ test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen get
     page.getByRole("button", { name, exact: true });
   await node("X").click();
   await node("B").click();
+  // E is two steps from X and may lie outside the focused picture.
+  await page.getByRole("button", { name: "Verkleinern" }).click();
   await node("B").hover();
   const previous = (await node("X").boundingBox())!;
   const other = (await node("E").boundingBox())!;
@@ -146,6 +162,8 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
   const box = (await graph.boundingBox())!;
   const x = box.width / 2,
     y = box.height / 2;
+  const hub = await hubOffset(page, box.width, box.height);
+  const light = { x: x + 150 + hub.x, y: box.y + y + hub.y };
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + 150, y, { steps: 5 });
@@ -171,18 +189,18 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
       );
     }),
   }));
-  await page.mouse.move(x + 150, y);
+  await page.mouse.move(light.x, light.y);
   await expect(graph.getByRole("tooltip")).toHaveText("000-0");
-  await page.mouse.move(x + 150, 0);
+  await page.mouse.move(light.x, 0);
   await expect(graph.getByRole("tooltip")).toHaveCount(0);
-  await page.mouse.move(x + 150, y);
+  await page.mouse.move(light.x, light.y);
   await expect(graph.getByRole("tooltip")).toHaveText("000-0");
-  await page.mouse.click(x + 150, y);
+  await page.mouse.click(light.x, light.y);
   await expect(
     graph.getByRole("button", { name: "000-0", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   const samples = await path.evaluate((recording) => recording.positions);
-  expect(samples.some((left) => left > x + 5 && left < x + 149)).toBe(true);
+  expect(samples.some((left) => left > x + 5 && left < light.x - 1)).toBe(true);
   expect(samples.at(-1)).toBeCloseTo(x, 0);
 });
 

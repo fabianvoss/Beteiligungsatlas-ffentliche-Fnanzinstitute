@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { Institution, Relationship } from "./atlas.ts";
-import type { Point } from "./layout.ts";
+import { emphasis, hubLabels, type Point } from "./layout.ts";
 import { categories } from "./symbols.ts";
 
 export type Placed = Institution & Point;
+export const hubFont = "500 12px Plex, Arial, sans-serif";
 
 // A single reusable halo per category keeps the overview cheap to redraw.
 function halo(color: string) {
@@ -24,12 +25,14 @@ const halos = Object.fromEntries(
 );
 
 export function Lights({
+  neighbors,
   nodes,
   relationships,
   width,
   height,
   focus,
 }: {
+  neighbors: Map<string, Set<string>>;
   nodes: Map<string, Placed>;
   relationships: Relationship[];
   width: number;
@@ -69,11 +72,36 @@ export function Lights({
     }
     ctx.stroke();
     ctx.globalCompositeOperation = "lighter";
-    for (const { x, y, kind } of nodes.values()) {
-      if (x < -10 || x > width + 10 || y < -10 || y > height + 10) continue;
-      ctx.drawImage(halos[kind], x - 5, y - 5, 10, 10);
+    const shown = [...nodes.values()].filter(
+      ({ x, y }) => x >= -10 && x <= width + 10 && y >= -10 && y <= height + 10,
+    );
+    for (const { id, x, y, kind } of shown) {
+      const size = 10 * emphasis(neighbors.get(id)!.size);
+      ctx.drawImage(halos[kind], x - size / 2, y - size / 2, size, size);
     }
-  }, [width, height, nodes, relationships]);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.font = hubFont;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#030a16";
+    ctx.fillStyle = "white";
+    const labels = hubLabels(
+      shown.map(({ id, short, x, y }) => ({
+        id,
+        x,
+        y,
+        degree: neighbors.get(id)!.size,
+        width: ctx.measureText(short).width + 6,
+      })),
+      width,
+    );
+    for (const { id, x, y } of labels) {
+      ctx.strokeText(nodes.get(id)!.short, x, y);
+      ctx.fillText(nodes.get(id)!.short, x, y);
+    }
+  }, [width, height, nodes, relationships, neighbors]);
   const margin = Math.min(width / 2, 130);
   return (
     <>

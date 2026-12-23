@@ -8,6 +8,14 @@ Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der K
 
 Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Lichtpunkte und verblasste Piktogramme zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung. Bei einzeln dargestellten Institutionen zeigt auch der Tastaturfokus den Namen. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil öffnen“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten stehen an den jeweiligen Verbindungen. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
+## Anordnung
+
+Das Netz ordnet sich allein nach den erfassten und eingeblendeten Verbindungen: Verbundene Institutionen ziehen sich an, alle anderen stoßen sich ab. So entstehen Knäuel mit Abstand dazwischen. Weder eine Institution noch eine Institutionsart wird bevorzugt, und derselbe Bestand ergibt immer dieselbe Anordnung. Institutionen ohne erfasste Beziehung stehen gesammelt unter dem Netz mit der Überschrift „Noch ohne erfasste Beziehungen“. Sie verändern den Maßstab der Gesamtansicht nicht.
+
+Aus der Ferne erscheinen Institutionen als Lichtpunkte. Ab drei Verbindungen leuchten sie größer und tragen, soweit Platz ist, ihren Namen. Aus der Nähe sind alle Symbole gleich groß. Symbole und Namen aller Institutionen erscheinen erst, wenn sie auch zwischen die engsten Nachbarn passen, in kleinen Netzen also schon in der Gesamtansicht.
+
+Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl. Bei drei oder mehr Nachbarn rücken alle anderen Institutionen aus diesem Ring hinaus, sonst nur jene, die ein Symbol oder einen Namen verdecken würden.
+
 Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
 ## Länderübersicht
