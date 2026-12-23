@@ -22,10 +22,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-hildesheim-goslar-peine",
       "rank": 34,
       "name": "Sparkasse Hildesheim Goslar Peine",
       "seat": "Hildesheim",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 37,
@@ -67,10 +68,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-goettingen",
       "rank": 118,
       "name": "Sparkasse Göttingen",
       "seat": "Göttingen",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-rotenburg-osterholz",
@@ -108,10 +110,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-schaumburg",
       "rank": 170,
       "name": "Sparkasse Schaumburg",
       "seat": "Rinteln",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 185,
@@ -126,10 +129,11 @@
       "status": "fehlt"
     },
     {
+      "id": "kreissparkasse-nordhorn",
       "rank": 202,
       "name": "Kreissparkasse Grafschaft Bentheim zu Nordhorn",
       "seat": "Nordhorn",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 207,
@@ -138,10 +142,11 @@
       "status": "fehlt"
     },
     {
+      "id": "kreissparkasse-stade",
       "rank": 216,
       "name": "Kreissparkasse Stade",
       "seat": "Stade",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-nienburg",
@@ -169,10 +174,11 @@
       "status": "fehlt"
     },
     {
+      "id": "kreissparkasse-northeim",
       "rank": 262,
       "name": "Kreissparkasse Northeim",
       "seat": "Northeim",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 266,
@@ -187,10 +193,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-osterode",
       "rank": 302,
       "name": "Sparkasse Osterode am Harz",
       "seat": "Osterode",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-wilhelmshaven",
@@ -213,10 +220,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-duderstadt",
       "rank": 320,
       "name": "Sparkasse Duderstadt",
       "seat": "Duderstadt",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 333,

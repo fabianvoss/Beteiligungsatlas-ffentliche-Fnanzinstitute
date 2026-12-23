@@ -515,6 +515,110 @@
               "asOf": "2025-12-31"
             }
           ]
+        },
+        {
+          "id": "sparkasse-goettingen",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 118 · PDF-S. 3",
+              "extract": "Sparkasse Göttingen · Göttingen · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-duderstadt",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 320 · PDF-S. 8",
+              "extract": "Sparkasse Duderstadt · Duderstadt · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-osterode",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 302 · PDF-S. 7",
+              "extract": "Sparkasse Osterode am Harz · Osterode · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-hildesheim-goslar-peine",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 34 · PDF-S. 1",
+              "extract": "Sparkasse Hildesheim Goslar Peine · Hildesheim · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-schaumburg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 170 · PDF-S. 4",
+              "extract": "Sparkasse Schaumburg · Rinteln · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-northeim",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 262 · PDF-S. 6",
+              "extract": "Kreissparkasse Northeim · Northeim · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-nordhorn",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 202 · PDF-S. 5",
+              "extract": "Kreissparkasse Grafschaft Bentheim zu Nordhorn · Nordhorn · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-stade",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 216 · PDF-S. 5",
+              "extract": "Kreissparkasse Stade · Stade · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
         }
       ]
     },

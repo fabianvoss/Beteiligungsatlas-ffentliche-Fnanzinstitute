@@ -111,8 +111,14 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
       .evaluateAll((nodes) =>
         nodes.map((n) => [n.getAttribute("aria-label"), n.style.cssText]),
       );
-  await expect(network.locator(".planet").first()).toBeAttached();
-  const overview = await places();
+  // Mit mehr als 100 Institutionen zeichnet die Gesamtansicht Lichtpunkte.
+  const picture = () =>
+    network
+      .locator("canvas")
+      .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  await expect(network.locator("canvas")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const overview = await picture();
   await choose("LBBW");
   await expect(node("LBBW")).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Vergrößern" }).click();
@@ -125,7 +131,8 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
   await expect.poll(places).toEqual(before);
   await total.click();
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
-  await expect.poll(places).toEqual(overview);
+  await expect(network.locator("canvas")).toBeVisible();
+  await expect.poll(picture).toEqual(overview);
 });
 
 test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async ({

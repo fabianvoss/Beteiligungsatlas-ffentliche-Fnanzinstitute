@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-23",
-  "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden, Paket 1 und 2)",
+  "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden, Paket 1 bis 3)",
   "sources": [
     {
       "id": "zv-aurich-verbandsordnung-2016",
@@ -353,6 +353,238 @@
       "published": "2015-07-16",
       "retrieved": "2026-12-23",
       "from": "2015-07-17",
+      "to": null
+    },
+    {
+      "id": "spk-goettingen-satzung",
+      "title": "Satzung für die Sparkasse Göttingen vom 19. Dezember 2006 in der Fassung der 3. Änderungssatzung",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/site/assets/files/1215/satzung_der_sparkasse_unterschrieben.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2022-10-01",
+      "to": null
+    },
+    {
+      "id": "spk-goettingen-satzung-aenderung-2022",
+      "title": "3. Satzung zur Änderung der Satzung der Sparkasse Göttingen vom 5. Juli 2022 · Amtsblatt Nr. 41/2022",
+      "publisher": "Landkreis Göttingen / Amtsblatt",
+      "url": "https://www.landkreisgoettingen.de/loadDocument.phtml?FID=4093.9680.1&Ext=PDF",
+      "version": "2022-07-05",
+      "published": "2022-08-04",
+      "retrieved": "2026-12-23",
+      "from": "2022-10-01",
+      "to": null
+    },
+    {
+      "id": "spk-goettingen-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Göttingen",
+      "url": "https://www.spk-goettingen.de/content/dam/myif/spk-goettingen/work/download/de/geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-duderstadt-satzung-2016",
+      "title": "Satzung für die Zweckverbandssparkasse Duderstadt vom 28. Juni 2016 · Amtsblatt Nr. 30/2016",
+      "publisher": "Landkreis Göttingen / Amtsblatt",
+      "url": "https://www.landkreisgoettingen.de/loadDocument.phtml?FID=4093.7130.1&Ext=PDF",
+      "version": "2016-06-28",
+      "published": "2016-07-28",
+      "retrieved": "2026-12-23",
+      "from": "2016-07-29",
+      "to": null
+    },
+    {
+      "id": "zv-duderstadt-verbandsordnung-2025",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Duderstadt vom 26. Juni 2025",
+      "publisher": "Sparkassenzweckverband Duderstadt",
+      "url": "https://www.szv-duderstadt.de/site/assets/files/1216/verbandsordnung_06_2025.pdf",
+      "version": "2025-06-26",
+      "published": "2025-07-16",
+      "announcement": "https://www.szv-duderstadt.de/amtsblatt/neue-verbandsordnung-fuer-den-sparkassenzweckverband-duderstadt/",
+      "retrieved": "2026-12-23",
+      "from": "2025-07-17",
+      "to": null
+    },
+    {
+      "id": "zv-osterode-verbandsordnung-2025",
+      "title": "Verbandsordnung für den Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz vom 2. Oktober 2025 · Amtsblatt Nr. 43/2025",
+      "publisher": "Landkreis Göttingen / Amtsblatt",
+      "url": "https://www.landkreisgoettingen.de/loadDocument.phtml?FID=4093.10765.1&Ext=PDF",
+      "version": "2025-10-02",
+      "published": "2025-10-09",
+      "retrieved": "2026-12-23",
+      "from": "2025-11-01",
+      "to": null
+    },
+    {
+      "id": "spk-osterode-lagebericht-2025",
+      "title": "Geschäftsbericht 2025 · Lagebericht und Jahresabschluss",
+      "publisher": "Sparkasse Osterode am Harz",
+      "url": "https://www.sparkasse-osterode.de/content/dam/myif/spk-osterode/work/download/de/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "zv-hgp-verbandsordnung-2016",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Hildesheim Goslar Peine vom 18. April 2016",
+      "publisher": "Stadt Hildesheim · Ortsrecht",
+      "url": "https://www.stadt-hildesheim.de/downloads/datei/MjcxOGJjMGNjYjdjMzRhMnozVWlNZ2NIU3ZuNmFxT3ZRc3M5T2tycjl3Mk1UQi81SGZBUE5qWE1VeWh4TlhuMldQNDhpcE1yK2FMU0hNdmFHdmFNQURpVjRhbE1TTW9ZT3hYdG9DNmJUM1B6MDUvcWFqNW5yNEkvWDBvYnU1dVFZdFBwN1R4TXZubTRZSUdiWTdsM0VYc3FYc0ZUanN5YXdyV3dDY2VvWGZOdk1XVzgrV1dkNmRyZjNldz0",
+      "version": "2016-04-18",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2017-01-01",
+      "to": "2026-03-04"
+    },
+    {
+      "id": "zv-hgp-verbandsordnung-2025",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Hildesheim Goslar Peine vom 4. November 2025 · Amtsblatt Nr. 9/2026",
+      "publisher": "Landkreis Hildesheim / Amtsblatt",
+      "url": "https://www.landkreishildesheim.de/loadDocument.phtml?FID=3711.1964.1&Ext=PDF",
+      "version": "2025-11-04",
+      "published": "2026-03-04",
+      "retrieved": "2026-12-23",
+      "from": "2026-03-05",
+      "to": null
+    },
+    {
+      "id": "spk-hgp-geschaeftsbericht-2024",
+      "title": "Geschäftsbericht 2024",
+      "publisher": "Sparkasse Hildesheim Goslar Peine",
+      "url": "https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2024-12-31",
+      "to": "2024-12-31"
+    },
+    {
+      "id": "spk-schaumburg-satzung",
+      "title": "Satzung der Sparkasse Schaumburg vom 14. September 2006 in der Fassung der 1. Änderungssatzung",
+      "publisher": "Sparkasse Schaumburg",
+      "url": "https://www.spk-schaumburg.de/content/dam/myif/spk-schaumburg/work/dokumente/pdf/allgemein/satzung.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2016-08-01",
+      "to": null
+    },
+    {
+      "id": "spk-schaumburg-satzung-aenderung-2016",
+      "title": "Erste Satzung zur Änderung der Satzung für die Sparkasse Schaumburg vom 6. Juni 2016 · Amtsblatt Nr. 8/2016",
+      "publisher": "Landkreis Schaumburg / Amtsblatt",
+      "url": "https://www.schaumburg.de/media/custom/3020_65_1.PDF",
+      "version": "2016-06-06",
+      "published": "2016-07-29",
+      "retrieved": "2026-12-23",
+      "from": "2016-08-01",
+      "to": null
+    },
+    {
+      "id": "zv-schaumburg-verbandsordnung-2025",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Schaumburg vom 18. Dezember 2025 · Amtsblatt Nr. 13/2025",
+      "publisher": "Landkreis Schaumburg / Amtsblatt",
+      "url": "https://www.schaumburg.de/media/custom/3020_4720_1.PDF",
+      "version": "2025-12-18",
+      "published": "2025-12-30",
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": null
+    },
+    {
+      "id": "ksn-northeim-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Kreis-Sparkasse Northeim",
+      "url": "https://www.ksn-northeim.de/content/dam/myif/ksk-northeim/work/dokumente/pdf/preise-leistungen/Gesch%C3%A4ftsbericht%202025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-nordhorn-lagebericht-2025",
+      "title": "Geschäftsbericht 2025 · Lagebericht und Jahresabschluss",
+      "publisher": "Kreissparkasse Grafschaft Bentheim zu Nordhorn",
+      "url": "https://www.sparkasse-nordhorn.de/content/dam/myif/ksk-nordhorn/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-stade-satzung",
+      "title": "Satzung der Kreissparkasse Stade vom 27. November 2006",
+      "publisher": "Kreissparkasse Stade",
+      "url": "https://www.ksk-stade.de/content/dam/myif/ksk-stade/work/dokumente/pdf/eigene/Satzung-der-Kreissparkasse-Stade.pdf?n=true",
+      "version": "2006-11-27",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ksk-stade-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Kreissparkasse Stade",
+      "url": "https://www.ksk-stade.de/content/dam/myif/ksk-stade/work/dokumente/pdf/eigene/geschaeftsberichte/geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-hgp-satzung-2017",
+      "title": "Satzung der Sparkasse Hildesheim Goslar Peine",
+      "publisher": "Stadt Hildesheim · Ortsrecht",
+      "url": "https://www.stadt-hildesheim.de/downloads/datei/NTc1NGZmYzgwOWRjYzgzY2VJZlA1OXhRRmpZRVpaa1JXR0tQbmQwLzB3blRFZDdHRkJIdXV6Q3Y0Uy94TVA3dnVYQ2wxeHdJeGNVb3ZyRlJhQU8rMFNNS0N0WGlCYWRGZ3RYbndIMjEwWjlXSkNxbEE5OUJlVnRSMGpDeUZOM1NDY2FUT2U3cThvSWFJNnBlK3ZVU0RDSWRXWFBpR3Z3TU5hem9xUT09",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2017-01-01",
+      "to": null
+    },
+    {
+      "id": "ksn-northeim-satzung-2020",
+      "title": "Satzung der Kreis-Sparkasse Northeim · Amtsblatt Nr. 45/2020",
+      "publisher": "Landkreis Northeim / Amtsblatt",
+      "url": "https://www.landkreis-northeim.de/medien/dokumente/amtsblatt_45_2020.pdf",
+      "version": null,
+      "published": "2020-09-30",
+      "retrieved": "2026-12-23",
+      "from": "2020-10-01",
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-meldung-2024",
+      "title": "Neue Verbandsordnung für den Sparkassenzweckverband Göttingen (2024)",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/amtsblatt/neue-verbandsordnung-fuer-den-sparkassenzweckverband-goettingen-2024/",
+      "version": null,
+      "published": "2024-08-28",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-meldung-2026",
+      "title": "Neue Verbandsordnung für den Sparkassenzweckverband Göttingen (2026) · Amtsblatt Nr. 1/2026",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/amtsblatt/neue-verbandsordnung-fuer-den-sparkassenzweckverband-goettingen-2026/",
+      "version": null,
+      "published": "2026-03-12",
+      "retrieved": "2026-12-23",
+      "from": null,
       "to": null
     }
   ],
@@ -1647,6 +1879,941 @@
           }
         ]
       }
+    },
+    {
+      "id": "zv-sparkasse-goettingen",
+      "short": "Zweckverband Göttingen",
+      "name": "Sparkassenzweckverband Göttingen",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-goettingen-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Göttingen."
+        }
+      ],
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Göttingen",
+        "evidence": [
+          {
+            "source": "spk-goettingen-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Göttingen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-goettingen",
+      "short": "Sparkasse Göttingen",
+      "name": "Sparkasse Göttingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-goettingen-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in Göttingen hat den Namen Sparkasse Göttingen."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 118 · PDF-S. 3",
+          "extract": "Sparkasse Göttingen · Göttingen · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-goettingen-satzung-aenderung-2022",
+          "location": "Artikel 2 · Amtsblatt S. 695",
+          "extract": "Diese Satzung tritt am 01. Oktober 2022 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Göttingen",
+        "evidence": [
+          {
+            "source": "spk-goettingen-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in Göttingen hat den Namen Sparkasse Göttingen."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-goettingen-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Die Sparkasse Göttingen ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-goettingen",
+      "short": "Landkreis Göttingen",
+      "name": "Landkreis Göttingen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-goettingen-geschaeftsbericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+          "extract": "Träger der Sparkasse Göttingen ist der Sparkassenzweckverband, der von der Stadt Göttingen und dem Landkreis Göttingen gebildet wird."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-goettingen",
+      "short": "Stadt Göttingen",
+      "name": "Stadt Göttingen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-goettingen-geschaeftsbericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+          "extract": "Träger der Sparkasse Göttingen ist der Sparkassenzweckverband, der von der Stadt Göttingen und dem Landkreis Göttingen gebildet wird."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-duderstadt",
+      "short": "Zweckverband Duderstadt",
+      "name": "Sparkassenzweckverband Duderstadt",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-duderstadt-verbandsordnung-2025",
+          "location": "§ 1 Abs. 2 · PDF-S. 2",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband Duderstadt“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Duderstadt",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Duderstadt (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Duderstadt",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Der Verband hat seinen Sitz in Duderstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-duderstadt",
+      "short": "Sparkasse Duderstadt",
+      "name": "Zweckverbandssparkasse Duderstadt",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-duderstadt-satzung-2016",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 324 (PDF-S. 30)",
+          "extract": "Die Sparkasse mit dem Sitz in Duderstadt hat den Namen Zweckverbandssparkasse Duderstadt."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 320 · PDF-S. 8",
+          "extract": "Sparkasse Duderstadt · Duderstadt · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Duderstadt",
+        "evidence": [
+          {
+            "source": "spk-duderstadt-satzung-2016",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 324 (PDF-S. 30)",
+            "extract": "Die Sparkasse mit dem Sitz in Duderstadt hat den Namen Zweckverbandssparkasse Duderstadt."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-duderstadt-satzung-2016",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 324 (PDF-S. 30)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Duderstadt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-duderstadt",
+      "short": "Stadt Duderstadt",
+      "name": "Stadt Duderstadt",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-duderstadt-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Göttingen und die Stadt Duderstadt."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-osterode",
+      "short": "Zweckverband Osterode",
+      "name": "Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-osterode-verbandsordnung-2025",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 905 (PDF-S. 16)",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Osterode am Harz",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Der Verband ist Träger der Sparkasse in Osterode am Harz (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Osterode am Harz",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Der Verband hat seinen Sitz in Osterode am Harz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-osterode",
+      "short": "Sparkasse Osterode am Harz",
+      "name": "Sparkasse Osterode am Harz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-osterode-lagebericht-2025",
+          "location": "Abschnitt 1 · PDF-S. 1",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz,"
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 302 · PDF-S. 7",
+          "extract": "Sparkasse Osterode am Harz · Osterode · SVN"
+        },
+        {
+          "source": "spk-osterode-lagebericht-2025",
+          "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+          "extract": "Sitz Osterode am Harz eingetragen beim Amtsgericht Göttingen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Osterode am Harz",
+        "evidence": [
+          {
+            "source": "spk-osterode-lagebericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+            "extract": "Sitz Osterode am Harz eingetragen beim Amtsgericht Göttingen"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-osterode-lagebericht-2025",
+            "location": "Abschnitt 1 · PDF-S. 1",
+            "extract": "Die Sparkasse ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-osterode",
+      "short": "Stadt Osterode am Harz",
+      "name": "Stadt Osterode am Harz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-osterode-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+          "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-bad-lauterberg",
+      "short": "Stadt Bad Lauterberg im Harz",
+      "name": "Stadt Bad Lauterberg im Harz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-osterode-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+          "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-bad-sachsa",
+      "short": "Stadt Bad Sachsa",
+      "name": "Stadt Bad Sachsa",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-osterode-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+          "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-hildesheim-goslar-peine",
+      "short": "Zweckverband Hildesheim Goslar Peine",
+      "name": "Sparkassenzweckverband Hildesheim Goslar Peine",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "\"Sparkassenzweckverband Hildesheim Goslar Peine\"."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Hildesheim Goslar Peine",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hildesheim",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Der Verband hat seinen Sitz in Hildesheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hildesheim-goslar-peine",
+      "short": "Sparkasse Hildesheim Goslar Peine",
+      "name": "Sparkasse Hildesheim Goslar Peine",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in Hildesheim hat den Namen Sparkasse Hildesheim Goslar Peine."
+        },
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 2 Abs. 1 · PDF-S. 2",
+          "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 34 · PDF-S. 1",
+          "extract": "Sparkasse Hildesheim Goslar Peine · Hildesheim · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-hgp-geschaeftsbericht-2024",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+          "extract": "Die Sparkasse Hildesheim Goslar Peine ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Hildesheim",
+        "evidence": [
+          {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in Hildesheim hat den Namen Sparkasse Hildesheim Goslar Peine."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Hildesheim Goslar Peine."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hildesheim",
+      "short": "Landkreis Hildesheim",
+      "name": "Landkreis Hildesheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-goslar",
+      "short": "Landkreis Goslar",
+      "name": "Landkreis Goslar",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-peine",
+      "short": "Landkreis Peine",
+      "name": "Landkreis Peine",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-hildesheim",
+      "short": "Stadt Hildesheim",
+      "name": "Stadt Hildesheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-goslar",
+      "short": "Stadt Goslar",
+      "name": "Stadt Goslar",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-hgp-verbandsordnung-2016",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-schaumburg",
+      "short": "Zweckverband Schaumburg",
+      "name": "Sparkassenzweckverband Schaumburg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-schaumburg-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 2",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Schaumburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Schaumburg",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Der Verband ist Träger der Sparkasse Schaumburg (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bückeburg",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Der Verband hat seinen Sitz in Bückeburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schaumburg",
+      "short": "Sparkasse Schaumburg",
+      "name": "Sparkasse Schaumburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-schaumburg-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Die Sparkasse mit dem Sitz in Rinteln hat den Namen „Sparkasse Schaumburg“."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 170 · PDF-S. 4",
+          "extract": "Sparkasse Schaumburg · Rinteln · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-schaumburg-satzung-aenderung-2016",
+          "location": "Artikel 2 Inkrafttreten · Amtsblatt Nr. 8/2016 (PDF-S. 9)",
+          "extract": "Die Änderungssatzung tritt am 01.08.2016 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Rinteln",
+        "evidence": [
+          {
+            "source": "spk-schaumburg-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Sparkasse mit dem Sitz in Rinteln hat den Namen „Sparkasse Schaumburg“."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-schaumburg-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Schaumburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-schaumburg",
+      "short": "Landkreis Schaumburg",
+      "name": "Landkreis Schaumburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-schaumburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-bueckeburg",
+      "short": "Stadt Bückeburg",
+      "name": "Stadt Bückeburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-schaumburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-obernkirchen",
+      "short": "Stadt Obernkirchen",
+      "name": "Stadt Obernkirchen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-schaumburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-rinteln",
+      "short": "Stadt Rinteln",
+      "name": "Stadt Rinteln",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-schaumburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-stadthagen",
+      "short": "Stadt Stadthagen",
+      "name": "Stadt Stadthagen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-schaumburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-northeim",
+      "short": "Landkreis Northeim",
+      "name": "Landkreis Northeim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "ksn-northeim-geschaeftsbericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+          "extract": "Träger der KSN ist der Landkreis Northeim."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-northeim",
+      "short": "Kreis-Sparkasse Northeim",
+      "name": "Kreis-Sparkasse Northeim",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Die Sparkasse mit dem Sitz in Northeim hat den Namen Kreis-Sparkasse Northeim."
+        },
+        {
+          "source": "ksn-northeim-geschaeftsbericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+          "extract": "Träger der KSN ist der Landkreis Northeim."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 262 · PDF-S. 6",
+          "extract": "Kreissparkasse Northeim · Northeim · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": ["Kreissparkasse Northeim", "KSN"],
+      "seats": {
+        "value": "Northeim",
+        "evidence": [
+          {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Die Sparkasse mit dem Sitz in Northeim hat den Namen Kreis-Sparkasse Northeim."
+          },
+          {
+            "source": "ksn-northeim-geschaeftsbericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 32",
+            "extract": "Sitz Northeim"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksn-northeim-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+            "extract": "Die Kreis-Sparkasse Northeim (KSN) ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-grafschaft-bentheim",
+      "short": "Landkreis Grafschaft Bentheim",
+      "name": "Landkreis Grafschaft Bentheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "ksk-nordhorn-lagebericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Landkreis Grafschaft Bentheim."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-nordhorn",
+      "short": "Kreissparkasse Nordhorn",
+      "name": "Kreissparkasse Grafschaft Bentheim zu Nordhorn",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-nordhorn-lagebericht-2025",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Landkreis Grafschaft Bentheim."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 202 · PDF-S. 5",
+          "extract": "Kreissparkasse Grafschaft Bentheim zu Nordhorn · Nordhorn · SVN"
+        },
+        {
+          "source": "ksk-nordhorn-lagebericht-2025",
+          "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+          "extract": "Sitz Nordhorn eingetragen beim Amtsgericht Osnabrück"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Nordhorn",
+        "evidence": [
+          {
+            "source": "ksk-nordhorn-lagebericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+            "extract": "Sitz Nordhorn eingetragen beim Amtsgericht Osnabrück"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-nordhorn-lagebericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Die Kreissparkasse Grafschaft Bentheim zu Nordhorn (im Folgenden Sparkasse) ist gemäß § 3 Niedersächsisches Sparkassengesetz (NSpG) eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-stade",
+      "short": "Landkreis Stade",
+      "name": "Landkreis Stade",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "ksk-stade-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Stade."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-stade",
+      "short": "Kreissparkasse Stade",
+      "name": "Kreissparkasse Stade",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-stade-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Stade."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 216 · PDF-S. 5",
+          "extract": "Kreissparkasse Stade · Stade · SVN"
+        },
+        {
+          "source": "ksk-stade-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in Stade hat den Namen Kreissparkasse Stade."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Stade",
+        "evidence": [
+          {
+            "source": "ksk-stade-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in Stade hat den Namen Kreissparkasse Stade."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-stade-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Die Sparkasse ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -2800,9 +3967,1037 @@
       },
       "context": [],
       "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung in der Fassung vom 12.07.2018 wurde am 31.07.2018 in „Die Harke“ und der „Kreiszeitung“ bekannt gemacht; das Inkrafttreten der 2. Änderung ist nicht sicher belegt. In den Amtsblättern des Landkreises Nienburg seit Beginn des Online-Archivs am 10.11.2021 wurde keine Änderungssatzung gefunden; die Zeit davor und die Tageszeitungen sind nicht geprüft. Die Mitglieder des Zweckverbands sind offen."
+    },
+    {
+      "id": "sparkasse-goettingen-svn",
+      "source": "sparkasse-goettingen",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-goettingen-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 118 · Spalte Verband · PDF-S. 3",
+            "extract": "Sparkasse Göttingen · Göttingen · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-goettingen-satzung-aenderung-2022",
+          "location": "Artikel 2 · Amtsblatt S. 695",
+          "extract": "Diese Satzung tritt am 01. Oktober 2022 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Satzung nennt die 3. Änderung mit Inkrafttreten am 01.10.2022 als letzte. In den 910 am 23.12.2026 als Text abgerufenen Dokumenten aus dem Amtsblattarchiv des Landkreises Göttingen wurde keine spätere Änderungssatzung gefunden (Suche in der Textebene; 10 Dokumente ohne Text)."
+    },
+    {
+      "id": "zv-sparkasse-goettingen-sparkasse-goettingen",
+      "source": "zv-sparkasse-goettingen",
+      "target": "sparkasse-goettingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-goettingen-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Göttingen."
+          },
+          {
+            "source": "spk-goettingen-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse Göttingen ist der Sparkassenzweckverband, der von der Stadt Göttingen und dem Landkreis Göttingen gebildet wird."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-goettingen-satzung-aenderung-2022",
+          "location": "Artikel 2 · Amtsblatt S. 695",
+          "extract": "Diese Satzung tritt am 01. Oktober 2022 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung nennt die 3. Änderung mit Inkrafttreten am 01.10.2022 als letzte. In den 910 am 23.12.2026 als Text abgerufenen Dokumenten aus dem Amtsblattarchiv des Landkreises Göttingen wurde keine spätere Änderungssatzung gefunden (Suche in der Textebene; 10 Dokumente ohne Text)."
+    },
+    {
+      "id": "landkreis-goettingen-zv-sparkasse-goettingen",
+      "source": "landkreis-goettingen",
+      "target": "zv-sparkasse-goettingen",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-goettingen-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse Göttingen ist der Sparkassenzweckverband, der von der Stadt Göttingen und dem Landkreis Göttingen gebildet wird."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
+      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
+    },
+    {
+      "id": "stadt-goettingen-zv-sparkasse-goettingen",
+      "source": "stadt-goettingen",
+      "target": "zv-sparkasse-goettingen",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-goettingen-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse Göttingen ist der Sparkassenzweckverband, der von der Stadt Göttingen und dem Landkreis Göttingen gebildet wird."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
+      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
+    },
+    {
+      "id": "sparkasse-duderstadt-svn",
+      "source": "sparkasse-duderstadt",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-duderstadt-satzung-2016",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 324 (PDF-S. 30)",
+            "extract": "Die Sparkasse ist Mitglied des Sparkassenverbandes Niedersachsen."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 320 · Spalte Verband · PDF-S. 8",
+            "extract": "Sparkasse Duderstadt · Duderstadt · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Satzung gilt seit 29.07.2016. In den 910 am 23.12.2026 als Text abgerufenen Dokumenten aus dem Amtsblattarchiv des Landkreises Göttingen wurde keine Änderungssatzung gefunden (Suche in der Textebene; 10 Dokumente ohne Text)."
+    },
+    {
+      "id": "zv-sparkasse-duderstadt-svn",
+      "source": "zv-sparkasse-duderstadt",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung ist am 16.07.2025 auf der Website des Zweckverbands bekannt gemacht und gilt seit dem folgenden Tag. In den Bekanntmachungen dort wurde keine spätere Verbandsordnung gefunden."
+    },
+    {
+      "id": "zv-sparkasse-duderstadt-sparkasse-duderstadt",
+      "source": "zv-sparkasse-duderstadt",
+      "target": "sparkasse-duderstadt",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-duderstadt-satzung-2016",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 324 (PDF-S. 30)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Duderstadt."
+          },
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Duderstadt (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 29.07.2016. In den 910 am 23.12.2026 als Text abgerufenen Dokumenten aus dem Amtsblattarchiv des Landkreises Göttingen wurde keine Änderungssatzung gefunden (Suche in der Textebene; 10 Dokumente ohne Text)."
+    },
+    {
+      "id": "landkreis-goettingen-zv-sparkasse-duderstadt",
+      "source": "landkreis-goettingen",
+      "target": "zv-sparkasse-duderstadt",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Göttingen und die Stadt Duderstadt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 16.07.2025 auf der Website des Zweckverbands bekannt gemacht und gilt seit dem folgenden Tag. In den Bekanntmachungen dort wurde keine spätere Verbandsordnung gefunden.",
+      "note": {
+        "value": "Der Landkreis Göttingen ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "An dem Verband sind der Landkreis Göttingen und die Stadt Duderstadt jeweils zur Hälfte beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-duderstadt-zv-sparkasse-duderstadt",
+      "source": "stadt-duderstadt",
+      "target": "zv-sparkasse-duderstadt",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Göttingen und die Stadt Duderstadt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 16.07.2025 auf der Website des Zweckverbands bekannt gemacht und gilt seit dem folgenden Tag. In den Bekanntmachungen dort wurde keine spätere Verbandsordnung gefunden.",
+      "note": {
+        "value": "Die Stadt Duderstadt ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-duderstadt-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "An dem Verband sind der Landkreis Göttingen und die Stadt Duderstadt jeweils zur Hälfte beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-osterode-svn",
+      "source": "sparkasse-osterode",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-osterode-lagebericht-2025",
+            "location": "Abschnitt 1 · PDF-S. 1",
+            "extract": "Sie ist Mitglied des Sparkassenverbands Niedersachsen (SVN), Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 302 · Spalte Verband · PDF-S. 7",
+            "extract": "Sparkasse Osterode am Harz · Osterode · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-osterode-svn",
+      "source": "zv-sparkasse-osterode",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene)."
+    },
+    {
+      "id": "zv-sparkasse-osterode-sparkasse-osterode",
+      "source": "zv-sparkasse-osterode",
+      "target": "sparkasse-osterode",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Der Verband ist Träger der Sparkasse in Osterode am Harz (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
+            "source": "spk-osterode-lagebericht-2025",
+            "location": "Abschnitt 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz,"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden."
+    },
+    {
+      "id": "landkreis-goettingen-zv-sparkasse-osterode",
+      "source": "landkreis-goettingen",
+      "target": "zv-sparkasse-osterode",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
+      "note": {
+        "value": "Der Landkreis Göttingen ist laut Verbandsordnung mit 4/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Landkreis Göttingen mit 4/10 · Stadt Osterode am Harz mit 3/10 · Stadt Bad Lauterberg im Harz mit 2/10 · Stadt Bad Sachsa mit 1/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-osterode-zv-sparkasse-osterode",
+      "source": "stadt-osterode",
+      "target": "zv-sparkasse-osterode",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
+      "note": {
+        "value": "Die Stadt Osterode am Harz ist laut Verbandsordnung mit 3/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Landkreis Göttingen mit 4/10 · Stadt Osterode am Harz mit 3/10 · Stadt Bad Lauterberg im Harz mit 2/10 · Stadt Bad Sachsa mit 1/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-lauterberg-zv-sparkasse-osterode",
+      "source": "stadt-bad-lauterberg",
+      "target": "zv-sparkasse-osterode",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
+      "note": {
+        "value": "Die Stadt Bad Lauterberg im Harz ist laut Verbandsordnung mit 2/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Landkreis Göttingen mit 4/10 · Stadt Osterode am Harz mit 3/10 · Stadt Bad Lauterberg im Harz mit 2/10 · Stadt Bad Sachsa mit 1/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-sachsa-zv-sparkasse-osterode",
+      "source": "stadt-bad-sachsa",
+      "target": "zv-sparkasse-osterode",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 905 (PDF-S. 16)",
+            "extract": "Verbandsmitglieder des Zweckverbandes im Folgenden „Verband“ genannt sind der Landkreis Göttingen, die Stadt Osterode am Harz, die Stadt Bad Lauterberg im Harz und die Stadt Bad Sachsa."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
+      "note": {
+        "value": "Die Stadt Bad Sachsa ist laut Verbandsordnung mit 1/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osterode-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 906 (PDF-S. 17)",
+            "extract": "Landkreis Göttingen mit 4/10 · Stadt Osterode am Harz mit 3/10 · Stadt Bad Lauterberg im Harz mit 2/10 · Stadt Bad Sachsa mit 1/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hildesheim-goslar-peine-svn",
+      "source": "sparkasse-hildesheim-goslar-peine",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 34 · Spalte Verband · PDF-S. 1",
+            "extract": "Sparkasse Hildesheim Goslar Peine · Hildesheim · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-hgp-geschaeftsbericht-2024",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+          "extract": "Die Sparkasse ist Mitglied im SVN",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Sparkassensatzung gilt seit 01.01.2017. Eine Änderung von 2022 wurde nur als Entwurf gefunden (Vorlage 2022/012 des Landkreises Peine, https://www.landkreis-peine.de/buergerinformationssystem/wicket/resource/org.apache.wicket.Application/doc1037972.pdf); § 1 bleibt darin unverändert, eine Bekanntmachung wurde nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-hildesheim-goslar-peine-svn",
+      "source": "zv-sparkasse-hildesheim-goslar-peine",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-hildesheim-goslar-peine-sparkasse-hildesheim-goslar-peine",
+      "source": "zv-sparkasse-hildesheim-goslar-peine",
+      "target": "sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Hildesheim Goslar Peine."
+          },
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-hgp-geschaeftsbericht-2024",
+          "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hildesheim Goslar Peine.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden. Die Sparkassensatzung gilt seit 01.01.2017. Eine Änderung von 2022 wurde nur als Entwurf gefunden (Vorlage 2022/012 des Landkreises Peine, https://www.landkreis-peine.de/buergerinformationssystem/wicket/resource/org.apache.wicket.Application/doc1037972.pdf); § 1 bleibt darin unverändert, eine Bekanntmachung wurde nicht gefunden."
+    },
+    {
+      "id": "landkreis-hildesheim-zv-sparkasse-hildesheim-goslar-peine",
+      "source": "landkreis-hildesheim",
+      "target": "zv-sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
+      "note": {
+        "value": "Der Landkreis Hildesheim ist laut Verbandsordnung zu 29,5 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Hildesheim: 29,5% · Stadt Hildesheim: 29,5% · Landkreis Goslar 11,3% · Stadt Goslar 8,7% · Landkreis Peine 21,0 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hildesheim-zv-sparkasse-hildesheim-goslar-peine",
+      "source": "stadt-hildesheim",
+      "target": "zv-sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
+      "note": {
+        "value": "Die Stadt Hildesheim ist laut Verbandsordnung zu 29,5 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Hildesheim: 29,5% · Stadt Hildesheim: 29,5% · Landkreis Goslar 11,3% · Stadt Goslar 8,7% · Landkreis Peine 21,0 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-goslar-zv-sparkasse-hildesheim-goslar-peine",
+      "source": "landkreis-goslar",
+      "target": "zv-sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
+      "note": {
+        "value": "Der Landkreis Goslar ist laut Verbandsordnung zu 11,3 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Hildesheim: 29,5% · Stadt Hildesheim: 29,5% · Landkreis Goslar 11,3% · Stadt Goslar 8,7% · Landkreis Peine 21,0 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-goslar-zv-sparkasse-hildesheim-goslar-peine",
+      "source": "stadt-goslar",
+      "target": "zv-sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
+      "note": {
+        "value": "Die Stadt Goslar ist laut Verbandsordnung zu 8,7 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Hildesheim: 29,5% · Stadt Hildesheim: 29,5% · Landkreis Goslar 11,3% · Stadt Goslar 8,7% · Landkreis Peine 21,0 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-peine-zv-sparkasse-hildesheim-goslar-peine",
+      "source": "landkreis-peine",
+      "target": "zv-sparkasse-hildesheim-goslar-peine",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden \"Verband\" genannt - sind die Landkreise Hildesheim, Goslar und Peine sowie die Städte Hildesheim und Goslar."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-hgp-verbandsordnung-2025",
+          "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
+      "note": {
+        "value": "Der Landkreis Peine ist laut Verbandsordnung zu 21,0 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-hgp-verbandsordnung-2016",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Hildesheim: 29,5% · Stadt Hildesheim: 29,5% · Landkreis Goslar 11,3% · Stadt Goslar 8,7% · Landkreis Peine 21,0 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schaumburg-svn",
+      "source": "sparkasse-schaumburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-schaumburg-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 2",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 170 · Spalte Verband · PDF-S. 4",
+            "extract": "Sparkasse Schaumburg · Rinteln · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-schaumburg-satzung-aenderung-2016",
+          "location": "Artikel 2 Inkrafttreten · Amtsblatt Nr. 8/2016 (PDF-S. 9)",
+          "extract": "Die Änderungssatzung tritt am 01.08.2016 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Satzung nennt die 1. Änderung vom 06.06.2016 als letzte. In den 305 am 23.12.2026 als Text abgerufenen Amtsblättern auf der Seite des Landkreises Schaumburg wurde keine spätere Änderungssatzung gefunden (Suche in der Textebene)."
+    },
+    {
+      "id": "zv-sparkasse-schaumburg-svn",
+      "source": "zv-sparkasse-schaumburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag."
+    },
+    {
+      "id": "zv-sparkasse-schaumburg-sparkasse-schaumburg",
+      "source": "zv-sparkasse-schaumburg",
+      "target": "sparkasse-schaumburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-schaumburg-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Schaumburg."
+          },
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Der Verband ist Träger der Sparkasse Schaumburg (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-schaumburg-satzung-aenderung-2016",
+          "location": "Artikel 2 Inkrafttreten · Amtsblatt Nr. 8/2016 (PDF-S. 9)",
+          "extract": "Die Änderungssatzung tritt am 01.08.2016 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung nennt die 1. Änderung vom 06.06.2016 als letzte. In den 305 am 23.12.2026 als Text abgerufenen Amtsblättern auf der Seite des Landkreises Schaumburg wurde keine spätere Änderungssatzung gefunden (Suche in der Textebene)."
+    },
+    {
+      "id": "landkreis-schaumburg-zv-sparkasse-schaumburg",
+      "source": "landkreis-schaumburg",
+      "target": "zv-sparkasse-schaumburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
+      "note": {
+        "value": "Der Landkreis Schaumburg ist laut Verbandsordnung zu 54 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "der Landkreis Schaumburg mit 54 v.H. · die Stadt Bückeburg mit 12 v.H. · die Stadt Obernkirchen mit 6 v.H. · die Stadt Rinteln mit 16 v.H. · die Stadt Stadthagen mit 12 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bueckeburg-zv-sparkasse-schaumburg",
+      "source": "stadt-bueckeburg",
+      "target": "zv-sparkasse-schaumburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
+      "note": {
+        "value": "Die Stadt Bückeburg ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "der Landkreis Schaumburg mit 54 v.H. · die Stadt Bückeburg mit 12 v.H. · die Stadt Obernkirchen mit 6 v.H. · die Stadt Rinteln mit 16 v.H. · die Stadt Stadthagen mit 12 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-obernkirchen-zv-sparkasse-schaumburg",
+      "source": "stadt-obernkirchen",
+      "target": "zv-sparkasse-schaumburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
+      "note": {
+        "value": "Die Stadt Obernkirchen ist laut Verbandsordnung zu 6 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "der Landkreis Schaumburg mit 54 v.H. · die Stadt Bückeburg mit 12 v.H. · die Stadt Obernkirchen mit 6 v.H. · die Stadt Rinteln mit 16 v.H. · die Stadt Stadthagen mit 12 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rinteln-zv-sparkasse-schaumburg",
+      "source": "stadt-rinteln",
+      "target": "zv-sparkasse-schaumburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
+      "note": {
+        "value": "Die Stadt Rinteln ist laut Verbandsordnung zu 16 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "der Landkreis Schaumburg mit 54 v.H. · die Stadt Bückeburg mit 12 v.H. · die Stadt Obernkirchen mit 6 v.H. · die Stadt Rinteln mit 16 v.H. · die Stadt Stadthagen mit 12 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-stadthagen-zv-sparkasse-schaumburg",
+      "source": "stadt-stadthagen",
+      "target": "zv-sparkasse-schaumburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Schaumburg, die Stadt Bückeburg, die Stadt Obernkirchen, die Stadt Rinteln und die Stadt Stadthagen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
+      "note": {
+        "value": "Die Stadt Stadthagen ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-schaumburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 158 (PDF-S. 25)",
+            "extract": "der Landkreis Schaumburg mit 54 v.H. · die Stadt Bückeburg mit 12 v.H. · die Stadt Obernkirchen mit 6 v.H. · die Stadt Rinteln mit 16 v.H. · die Stadt Stadthagen mit 12 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-northeim-svn",
+      "source": "kreissparkasse-northeim",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 4 · PDF-S. 10",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "ksn-northeim-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+            "extract": "Die KSN ist Mitglied im SVN"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 262 · Spalte Verband · PDF-S. 6",
+            "extract": "Kreissparkasse Northeim · Northeim · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Sparkassensatzung gilt seit 01.10.2020. In den 381 Ausgaben 2021–2025 des Amtsblatts des Landkreises Northeim wurde keine Änderung gefunden (Textebene und, für Seiten ohne Text, Texterkennung). Die Ausgaben von 2020 nach Nr. 45 wurden nicht geprüft."
+    },
+    {
+      "id": "landkreis-northeim-kreissparkasse-northeim",
+      "source": "landkreis-northeim",
+      "target": "kreissparkasse-northeim",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 3 · PDF-S. 10",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Northeim."
+          },
+          {
+            "source": "ksn-northeim-geschaeftsbericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
+            "extract": "Träger der KSN ist der Landkreis Northeim."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung gilt seit 01.10.2020. In den 381 Ausgaben 2021–2025 des Amtsblatts des Landkreises Northeim wurde keine Änderung gefunden (Textebene und, für Seiten ohne Text, Texterkennung). Die Ausgaben von 2020 nach Nr. 45 wurden nicht geprüft."
+    },
+    {
+      "id": "kreissparkasse-nordhorn-svn",
+      "source": "kreissparkasse-nordhorn",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksk-nordhorn-lagebericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Die Sparkasse ist Mitglied im Sparkassenverband Niedersachsen (SVN)"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 202 · Spalte Verband · PDF-S. 5",
+            "extract": "Kreissparkasse Grafschaft Bentheim zu Nordhorn · Nordhorn · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen."
+    },
+    {
+      "id": "landkreis-grafschaft-bentheim-kreissparkasse-nordhorn",
+      "source": "landkreis-grafschaft-bentheim",
+      "target": "kreissparkasse-nordhorn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-nordhorn-lagebericht-2025",
+            "location": "Lagebericht Abschnitt 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Landkreis Grafschaft Bentheim."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen."
+    },
+    {
+      "id": "kreissparkasse-stade-svn",
+      "source": "kreissparkasse-stade",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksk-stade-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 216 · Spalte Verband · PDF-S. 5",
+            "extract": "Kreissparkasse Stade · Stade · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung ist auf den 27.11.2006 datiert (Tag und Monat handschriftlich); ihre Bekanntmachung wurde nicht gefunden. Bei der Belegprüfung wurde in den Amtsblättern des Landkreises Stade 2020–2025 keine Änderung gefunden, davor wurde nicht geprüft. Die Fassung auf der Website kann überholt sein."
+    },
+    {
+      "id": "landkreis-stade-kreissparkasse-stade",
+      "source": "landkreis-stade",
+      "target": "kreissparkasse-stade",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-stade-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Stade."
+          },
+          {
+            "source": "ksk-stade-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Landkreis Stade."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung ist auf den 27.11.2006 datiert (Tag und Monat handschriftlich); ihre Bekanntmachung wurde nicht gefunden. Bei der Belegprüfung wurde in den Amtsblättern des Landkreises Stade 2020–2025 keine Änderung gefunden, davor wurde nicht geprüft. Die Fassung auf der Website kann überholt sein."
     }
   ],
-  "gaps": "In Niedersachsen sind erst 13 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
+  "gaps": "In Niedersachsen sind erst 21 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -2811,7 +5006,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "13 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). 24 Sparkassen fehlen. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
+      "reason": "21 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade). 16 Sparkassen fehlen. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
@@ -2869,7 +5064,39 @@
         "zv-sparkasse-celle-gifhorn-wolfsburg",
         "sparkasse-celle-gifhorn-wolfsburg",
         "zv-sparkasse-nienburg",
-        "sparkasse-nienburg"
+        "sparkasse-nienburg",
+        "zv-sparkasse-goettingen",
+        "sparkasse-goettingen",
+        "landkreis-goettingen",
+        "stadt-goettingen",
+        "zv-sparkasse-duderstadt",
+        "sparkasse-duderstadt",
+        "stadt-duderstadt",
+        "zv-sparkasse-osterode",
+        "sparkasse-osterode",
+        "stadt-osterode",
+        "stadt-bad-lauterberg",
+        "stadt-bad-sachsa",
+        "zv-sparkasse-hildesheim-goslar-peine",
+        "sparkasse-hildesheim-goslar-peine",
+        "landkreis-hildesheim",
+        "landkreis-goslar",
+        "landkreis-peine",
+        "stadt-hildesheim",
+        "stadt-goslar",
+        "zv-sparkasse-schaumburg",
+        "sparkasse-schaumburg",
+        "landkreis-schaumburg",
+        "stadt-bueckeburg",
+        "stadt-obernkirchen",
+        "stadt-rinteln",
+        "stadt-stadthagen",
+        "landkreis-northeim",
+        "kreissparkasse-northeim",
+        "landkreis-grafschaft-bentheim",
+        "kreissparkasse-nordhorn",
+        "landkreis-stade",
+        "kreissparkasse-stade"
       ],
       "regions": ["ni"]
     }

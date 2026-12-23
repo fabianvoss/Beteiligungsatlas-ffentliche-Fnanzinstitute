@@ -96,17 +96,25 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
     covered.map((e) => e.id),
     [
       "sparkasse-hannover",
+      "sparkasse-hildesheim-goslar-peine",
       "sparkasse-celle-gifhorn-wolfsburg",
       "kreissparkasse-diepholz",
       "sparkasse-emsland",
+      "sparkasse-goettingen",
       "sparkasse-rotenburg-osterholz",
       "kreissparkasse-verden",
       "sparkasse-lueneburg",
       "sparkasse-leerwittmund",
       "sparkasse-aurich-norden",
+      "sparkasse-schaumburg",
+      "kreissparkasse-nordhorn",
+      "kreissparkasse-stade",
       "sparkasse-nienburg",
+      "kreissparkasse-northeim",
+      "sparkasse-osterode",
       "sparkasse-wilhelmshaven",
       "sparkasse-scheessel",
+      "sparkasse-duderstadt",
       "stadtsparkasse-barsinghausen",
     ],
   );
@@ -200,7 +208,55 @@ const paket2 = [
   ["sparkasse-nienburg", ["zv-sparkasse-nienburg"], []],
 ] as const;
 
-test("Paket 1 und 2: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
+const paket3 = [
+  [
+    "sparkasse-hildesheim-goslar-peine",
+    ["zv-sparkasse-hildesheim-goslar-peine"],
+    [
+      "landkreis-hildesheim",
+      "stadt-hildesheim",
+      "landkreis-goslar",
+      "stadt-goslar",
+      "landkreis-peine",
+    ],
+  ],
+  [
+    "sparkasse-goettingen",
+    ["zv-sparkasse-goettingen"],
+    ["landkreis-goettingen", "stadt-goettingen"],
+  ],
+  [
+    "sparkasse-schaumburg",
+    ["zv-sparkasse-schaumburg"],
+    [
+      "landkreis-schaumburg",
+      "stadt-bueckeburg",
+      "stadt-obernkirchen",
+      "stadt-rinteln",
+      "stadt-stadthagen",
+    ],
+  ],
+  ["kreissparkasse-nordhorn", ["landkreis-grafschaft-bentheim"], []],
+  ["kreissparkasse-stade", ["landkreis-stade"], []],
+  ["kreissparkasse-northeim", ["landkreis-northeim"], []],
+  [
+    "sparkasse-osterode",
+    ["zv-sparkasse-osterode"],
+    [
+      "landkreis-goettingen",
+      "stadt-osterode",
+      "stadt-bad-lauterberg",
+      "stadt-bad-sachsa",
+    ],
+  ],
+  [
+    "sparkasse-duderstadt",
+    ["zv-sparkasse-duderstadt"],
+    ["landkreis-goettingen", "stadt-duderstadt"],
+  ],
+] as const;
+
+test("Paket 1 bis 3: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
   const proven = (source: string, target: string, kind: string) => {
     const r = link(source, target);
     assert.deepEqual(r.kinds, [kind], r.id);
@@ -214,7 +270,7 @@ test("Paket 1 und 2: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitglie
       assert.ok(item?.url && item.retrieved, proof.source);
     }
   };
-  for (const [bank, holders, members] of [...paket1, ...paket2]) {
+  for (const [bank, holders, members] of [...paket1, ...paket2, ...paket3]) {
     const profile = atlas.profile(bank);
     assert.ok(profile.seats?.value, "Sitz: " + bank);
     assert.equal(profile.form?.value, "Anstalt des öffentlichen Rechts");
@@ -266,5 +322,43 @@ test("Paket 2: Lüneburg ist aus der Satzung belegt, Nienburg hat ein Bekanntmac
         (p) => p.source === "spk-lueneburg-satzung-2015",
       ),
       r.id,
+    );
+});
+
+test("Paket 3: Neufassungen nach dem Stichtag und ältere Berichte tragen keine Angabe zum Stichtag", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("zv-hgp-verbandsordnung-2025").from, "2026-03-05");
+  assert.equal(source("zv-schaumburg-verbandsordnung-2025").from, "2025-12-31");
+  assert.equal(source("zv-osterode-verbandsordnung-2025").from, "2025-11-01");
+  const hgp = "sparkasse-hildesheim-goslar-peine";
+  for (const r of [link("zv-" + hgp, hgp), link(hgp, "svn")])
+    assert.ok(
+      r.roles[0].evidence.every(
+        (p) => p.source !== "spk-hgp-geschaeftsbericht-2024",
+      ),
+      r.id,
+    );
+  // Ohne die Verbandsordnung zum Stichtag keine Beteiligungsverhältnisse
+  for (const member of ["landkreis-goettingen", "stadt-goettingen"])
+    assert.equal(link(member, "zv-sparkasse-goettingen").note, undefined);
+});
+
+test("Paket 3: Sitz und Träger stützen sich auf Satzung oder Deckblatt, nicht nur auf die Rangliste", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("ksn-northeim-satzung-2020").from, "2020-10-01");
+  assert.equal(source("spk-hgp-satzung-2017").from, "2017-01-01");
+  for (const bank of [
+    "sparkasse-osterode",
+    "kreissparkasse-nordhorn",
+    "sparkasse-hildesheim-goslar-peine",
+    "kreissparkasse-northeim",
+  ])
+    assert.ok(
+      atlas
+        .profile(bank)
+        .seats!.evidence.every(
+          (p) => p.source !== "dsgv-sparkassenrangliste-2025",
+        ),
+      bank,
     );
 });
