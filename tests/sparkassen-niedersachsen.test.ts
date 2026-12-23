@@ -250,3 +250,20 @@ test("Paket 2: Fassungen gelten am Stichtag", () => {
   assert.equal(source("spk-diepholz-satzung-2023").from, "2024-07-01");
   assert.equal(source("spk-rotenburg-osterholz-satzung").from, "2018-01-01");
 });
+
+test("Paket 2: Lüneburg ist aus der Satzung belegt, Nienburg hat ein Bekanntmachungsdatum, aber kein Inkrafttreten", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("spk-lueneburg-satzung-2015").from, "2015-07-17");
+  assert.equal(source("spk-nienburg-satzung-2018").published, "2018-07-31");
+  assert.equal(source("spk-nienburg-satzung-2018").from, null);
+  for (const r of [
+    link("sparkasse-lueneburg", "svn"),
+    link("zv-sparkasse-lueneburg", "sparkasse-lueneburg"),
+  ])
+    assert.ok(
+      r.roles[0].evidence.some(
+        (p) => p.source === "spk-lueneburg-satzung-2015",
+      ),
+      r.id,
+    );
+});
