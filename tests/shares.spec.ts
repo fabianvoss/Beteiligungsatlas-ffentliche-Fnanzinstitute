@@ -272,6 +272,12 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
     panel.getByRole("region", { name: "Veröffentlichte Zusammenfassung" }),
   ).toContainText("widerspricht den belegten Einzelanteilen");
   await expect(openStep).toContainText("Gruppe B an Gruppe C ist nicht belegt");
+  await openStep.getByRole("button", { name: "Gruppe C", exact: true }).click();
+  await panel.getByText("Rechenweg").click();
+  await expect(panel).toContainText(
+    "Der veröffentlichte Wert widerspricht den belegten Einzelanteilen.",
+  );
+  await panel.getByRole("button", { name: "Zurück" }).click();
 
   await choose("Rund");
   await expect(result).toContainText("rund 100,01 %");

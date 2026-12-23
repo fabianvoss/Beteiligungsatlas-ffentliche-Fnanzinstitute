@@ -118,6 +118,9 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
   await expect(table).toContainText("75,01 %");
   await expect(table).toContainText("25,00 %");
   await expect(table).toContainText("100,01 %");
+  await expect(panel).toContainText(
+    "weicht nur deshalb von 100 % ab, weil die veröffentlichten Quoten gerundet sind",
+  );
   await expect(table).toContainText("offen");
   const dashes = await ring
     .locator("circle")
