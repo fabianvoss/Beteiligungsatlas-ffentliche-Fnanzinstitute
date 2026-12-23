@@ -109,3 +109,34 @@ test("Die Deutsche Rück verbindet Brandkasse und Ostfriesische Brandkasse", () 
     ],
   );
 });
+
+test("Die ÖRAG verbindet ÖSA Feuer und Ostfriesische Brandkasse", () => {
+  assert.deepEqual(
+    atlas
+      .profile("oerag")
+      .structure.rows.map((r) => [r.source, r.bp])
+      .sort(),
+    [
+      ["oesa-feuer", 50],
+      ["ostfriesische-brandkasse", 50],
+    ],
+  );
+});
+
+test("Die Anteile an der VöV Rück folgen aus den Beträgen am Stammkapital", () => {
+  const rows = atlas.profile("voev-rueck").structure.rows;
+  assert.equal(rows.length, 7);
+  assert.equal(
+    atlas.capitalShare("oldenburgische-landesbrandkasse", "voev-rueck").direct
+      .bp,
+    255,
+  );
+});
+
+test("Die Oldenburger Anteile stützen sich auf die am Stichtag geltende Satzung", () => {
+  assert.ok(!atlas.sources.some((s) => s.id === "oevo-satzungen-2022"));
+  const [, proof] = atlas.relationship(
+    "oldenburgische-landesbrandkasse-oeffentliche-leben-oldenburg",
+  ).quote!.evidence;
+  assert.equal(proof.source, "oevo-satzungen-2022-05");
+});

@@ -61,6 +61,17 @@
       "to": null
     },
     {
+      "id": "vgh-lh-sfcr-2025",
+      "title": "Bericht über Solvabilität und Finanzlage 2025 der Landschaftlichen Brandkasse Hannover",
+      "publisher": "Landschaftliche Brandkasse Hannover",
+      "url": "https://www.vgh.de/vgh/export/sites/vgh/_resources/downloads/pdf/unternehmen/scfr/2026-04-08-VGH-LH-SFCR-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
       "id": "vgh-historie",
       "title": "Unsere Historie: die Geschichte der VGH Versicherungen",
       "publisher": "VGH Versicherungen",
@@ -83,14 +94,91 @@
       "to": null
     },
     {
-      "id": "oevo-satzungen-2022",
-      "title": "Satzungen der Öffentlichen Lebensversicherungsanstalt Oldenburg und der Oldenburgischen Landesbrandkasse, Nds. MBl. Nr. 2/2022",
+      "id": "oevo-satzungen-2022-05",
+      "title": "Satzungen der Öffentlichen Lebensversicherungsanstalt Oldenburg und der Oldenburgischen Landesbrandkasse, Nds. MBl. Nr. 22/2022",
       "publisher": "Niedersächsische Staatskanzlei",
-      "url": "https://www.niedersachsen.de/download/179332/Nds._MBl._Nr._2_2022_vom_19.01.2022_S._71-119.pdf",
-      "version": "2022-01-19",
-      "published": "2022-01-19",
+      "url": "https://www.niedersachsen.de/download/184543/Nds._MBl._Nr._22_2022_vom_01.06.2022_S._695-709.pdf",
+      "version": "2022-05-04",
+      "published": "2022-06-01",
       "retrieved": "2026-12-23",
-      "from": "2022-01-01",
+      "from": "2022-05-04",
+      "to": null
+    },
+    {
+      "id": "oevo-satzungsaenderungen-2023",
+      "title": "Änderungen der Satzungen der Oldenburger Versicherer, Nds. MBl. Nr. 11/2023",
+      "publisher": "Niedersächsische Staatskanzlei",
+      "url": "https://www.niedersachsen.de/download/193778/Nds._MBl._Nr._11_2023_vom_22.03.2023_S._247-263.pdf",
+      "version": "2023-01-23",
+      "published": "2023-03-22",
+      "retrieved": "2026-12-23",
+      "from": "2023-01-01",
+      "to": null
+    },
+    {
+      "id": "vgh-satzungsaenderungen-2023",
+      "title": "Änderungen der Satzungen der Brandkasse Hannover und der Provinzial Lebensversicherung Hannover, Nds. MBl. Nr. 10/2023",
+      "publisher": "Niedersächsische Staatskanzlei",
+      "url": "https://www.niedersachsen.de/download/193528/Nds._MBl._Nr._10_2023_vom_15.03.2023_S._231-245.pdf",
+      "version": "2023-02-07",
+      "published": "2023-03-15",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "oerag-sfcr-2025",
+      "title": "Bericht über Solvabilität und Finanzlage 2025 der ÖRAG Rechtsschutzversicherungs-AG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/dam/jcr:7d640eeb-6d89-4543-bfda-9c6d3e409ce0/SFCR_5813_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "voev-rueck-gb-2025",
+      "title": "Konzerngeschäftsbericht 2025 der VöV Rückversicherung KöR",
+      "publisher": "VöV Rückversicherung KöR",
+      "url": "https://voevrueck.de/site/assets/files/1126/geschaeftsbericht_voev_rueck_konzern_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lg-traegerschaft-web",
+      "title": "Über unsere Landschaft · Website",
+      "publisher": "Landschaft des vormaligen Fürstentums Lüneburg",
+      "url": "https://lg.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hdl-ueber-web",
+      "title": "Über unsere Landschaft · Website",
+      "publisher": "Hoya-Diepholz'sche Landschaft",
+      "url": "https://hdl.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "eml-verein-web",
+      "title": "Verein · Website",
+      "publisher": "Emsländische Landschaft e. V.",
+      "url": "https://www.emslaendische-landschaft.de/verein.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
       "to": null
     },
     {
@@ -319,6 +407,12 @@
         }
       ],
       "context": [
+        {
+          "source": "vgh-satzungsaenderungen-2023",
+          "location": "S. 232 · Bezug: frühere Änderung; 2023 geändert ohne Aussage zu Trägern oder Anteilen",
+          "extract": "zuletzt geändert durch Bek. v. 13. 12. 2019 (Nds. MBl. S. 21)",
+          "asOf": null
+        },
         {
           "source": "vgh-historie",
           "location": "Abschnitt zur heutigen Gruppe",
@@ -718,6 +812,128 @@
             "extract": "1995 kam die Emsländische Landschaft e.V. als neuer Träger bei der Landschaftlichen Brandkasse hinzu"
           }
         ]
+      },
+      "seats": {
+        "value": "Sögel",
+        "evidence": [
+          {
+            "source": "eml-verein-web",
+            "location": "Kontakt · Sitz der Landschaft",
+            "extract": "Sitz der Landschaft: Schloss Clemenswerth"
+          },
+          {
+            "source": "eml-verein-web",
+            "location": "Kontakt · Anschrift",
+            "extract": "49751 Sögel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oerag",
+      "short": "ÖRAG",
+      "name": "ÖRAG Rechtsschutzversicherungs-AG",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "PDF-S. 8",
+          "extract": "Die ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft (ÖRAG) mit Sitz in Düsseldorf",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft (ÖRAG) mit Sitz in Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft (ÖRAG) mit Sitz in Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "voev-rueck",
+      "short": "VöV Rück",
+      "name": "VöV Rückversicherung KöR",
+      "kind": "Gesellschaft",
+      "aliases": ["Verband öffentlicher Versicherer", "VöV Rückversicherung"],
+      "identity": [
+        {
+          "source": "olbk-gb-2025",
+          "location": "S. 47",
+          "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "vgh-konzern-2025",
+          "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
+          "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "S. 47",
+            "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin und Düsseldorf",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "S. 47",
+            "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1300000000",
+        "evidence": [
+          {
+            "source": "voev-rueck-gb-2025",
+            "location": "S. 57",
+            "extract": "Stammkapital beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "nicht eingezahltes Stammkapital",
+        "evidence": [
+          {
+            "source": "voev-rueck-gb-2025",
+            "location": "S. 57",
+            "extract": "Stammkapital beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -737,14 +953,21 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "oevo-satzungsaenderungen-2023",
+          "location": "S. 248 · spätere Änderung, Trägeranteile unverändert",
+          "extract": "§§ 11, 13, und 23 der Satzung",
+          "asOf": null
+        }
+      ],
       "structure": "vollständig",
       "form": {
         "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Oldenburgische Landesbrandkasse § 1 Abs. 1 · PDF-S. 6 (MBl. S. 76)",
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Oldenburgische Landesbrandkasse § 1 Abs. 1 · S. 699",
             "extract": "Die Oldenburgische Landesbrandkasse ist eine rechtsfähige Anstalt des öffentlichen Rechts."
           },
           {
@@ -758,8 +981,8 @@
         "value": "Oldenburg",
         "evidence": [
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Oldenburgische Landesbrandkasse § 1 Abs. 3 · PDF-S. 7 (MBl. S. 77)",
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Oldenburgische Landesbrandkasse § 1 Abs. 3 · S. 699",
             "extract": "Sitz und Gerichtsstand des Unternehmens ist Oldenburg"
           }
         ]
@@ -784,9 +1007,9 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung § 4 Abs. 2 · PDF-S. 7 (MBl. S. 77)",
-            "extract": "Das Trägerkapital beträgt 7.669.500 EUR."
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung § 4 Abs. 2 · S. 699",
+            "extract": "Das Trägerkapital beträgt 7 669 500 EUR."
           }
         ]
       },
@@ -794,9 +1017,9 @@
         "value": "Trägerkapital",
         "evidence": [
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung § 4 Abs. 2 · PDF-S. 7 (MBl. S. 77)",
-            "extract": "Das Trägerkapital beträgt 7.669.500 EUR."
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung § 4 Abs. 2 · S. 699",
+            "extract": "Das Trägerkapital beträgt 7 669 500 EUR."
           }
         ]
       }
@@ -820,10 +1043,10 @@
       ],
       "context": [
         {
-          "source": "oevo-satzungen-2022",
-          "location": "Satzung § 4 Abs. 2 · PDF-S. 4 (MBl. S. 74) · Stand vor dem 04.05.2022",
-          "extract": "Daran sind das Land Niedersachsen zu 10 v. H. und die Landschaftliche Brandkasse Hannover zu 90 v. H. beteiligt.",
-          "asOf": "2022-01-19"
+          "source": "oevo-satzungsaenderungen-2023",
+          "location": "S. 248 · spätere Änderung, Trägeranteile unverändert",
+          "extract": "Änderung der §§ 4, 11, 13, und 19 der Satzung",
+          "asOf": null
         }
       ],
       "structure": "vollständig",
@@ -868,9 +1091,9 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Öffentliche Lebensversicherungsanstalt Oldenburg § 4 Abs. 2 · PDF-S. 4 (MBl. S. 74)",
-            "extract": "Das Trägerkapital beträgt 1.533.900 EUR."
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung § 4 Abs. 2 · S. 696",
+            "extract": "Das Trägerkapital beträgt 1 533 900 EUR."
           }
         ]
       },
@@ -878,9 +1101,9 @@
         "value": "Trägerkapital",
         "evidence": [
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Öffentliche Lebensversicherungsanstalt Oldenburg § 4 Abs. 2 · PDF-S. 4 (MBl. S. 74)",
-            "extract": "Das Trägerkapital beträgt 1.533.900 EUR."
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung § 4 Abs. 2 · S. 696",
+            "extract": "Das Trägerkapital beträgt 1 533 900 EUR."
           }
         ]
       }
@@ -1317,6 +1540,29 @@
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1342,6 +1588,29 @@
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1361,12 +1630,35 @@
       },
       "context": [
         {
-          "source": "landschaften-verbund-web",
-          "location": "Abschnitt „Träger der Landschaftlichen Brandkasse“",
-          "extract": "Die sechs hannoverschen Landschaften sind bis heute Träger der Landschaftlichen Brandkasse",
+          "source": "hdl-ueber-web",
+          "location": "Über unsere Landschaft",
+          "extract": "Eine zentrale Aufgabe ist die mit den anderen Landschaften in Niedersachsen wahrzunehmende Trägerschaft der Landschaftlichen Brandkasse",
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1392,6 +1684,35 @@
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht. Die Lüneburgische Landschaft nennt außerdem „Pauschalvergütungen“ der Brandkasse und der Provinzial Leben.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Pauschalvergütungen",
+            "asOf": null
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1417,6 +1738,29 @@
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1442,6 +1786,29 @@
           "asOf": null
         }
       ],
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "open": "Der Geschäftsbericht nennt die Träger nur als Gruppe; die Zuordnung zu dieser Landschaft stützt sich auf undatierte Websites. Anteile an der Trägerschaft und am Stammkapital von 20 Mio. Euro sind nicht belegt."
     },
     {
@@ -1459,11 +1826,40 @@
           }
         ]
       },
+      "note": {
+        "value": "Die Träger entsenden nach einem Schlüssel Vertreter in den Brandkassenausschuss: 35 Vertreter der Landschaften, daneben acht kooptierte der Sparkassenorganisation, drei der Region Oldenburg und zwei beratende Mitglieder. Gewinne werden nicht an die Träger ausgeschüttet. Ein Anteil je Landschaft folgt daraus nicht.",
+        "evidence": [
+          {
+            "source": "lg-traegerschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Sie entsenden nach einem bestimmten Schlüssel Vertreter in das oberste Organ der Landschaftlichen Brandkasse, den Brandkassenausschuss",
+            "asOf": null
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 9 · Unternehmensstruktur",
+            "extract": "35 Vertreter der Landschaften",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-lh-sfcr-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es erfolgt keine Gewinnausschüttung an die Träger.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "context": [
         {
           "source": "landschaften-verbund-web",
           "location": "Abschnitt „Träger der Landschaftlichen Brandkasse“",
           "extract": "1995 kam die Emsländische Landschaft e.V. als neuer Träger bei der Landschaftlichen Brandkasse hinzu",
+          "asOf": null
+        },
+        {
+          "source": "eml-verein-web",
+          "location": "Verein · Geschichte",
+          "extract": "gehört aber zusammen mit sechs historischen Landschaften zu den Trägerinnen der Landschaftlichen Brandkasse",
           "asOf": null
         },
         {
@@ -1499,6 +1895,11 @@
             "location": "S. 14 · Lagebericht · Konzernstruktur",
             "extract": "Seit dem 1.1.2022 halten die Brandkasse 90 Prozent und der Sparkassenverband Niedersachsen (SVN) 10 Prozent des Trägerkapitals.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-satzungsaenderungen-2023",
+            "location": "S. 232 · Satzung der Provinzial Leben, Änderung von § 4 Abs. 3",
+            "extract": "wird „zu 90 %“ und nach „Giroverband“ „zu 10 %“ eingefügt"
           }
         ]
       },
@@ -1547,6 +1948,11 @@
             "location": "S. 14 · Lagebericht · Konzernstruktur",
             "extract": "Seit dem 1.1.2022 halten die Brandkasse 90 Prozent und der Sparkassenverband Niedersachsen (SVN) 10 Prozent des Trägerkapitals.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "vgh-satzungsaenderungen-2023",
+            "location": "S. 232 · Satzung der Provinzial Leben, Änderung von § 4 Abs. 3",
+            "extract": "wird „zu 90 %“ und nach „Giroverband“ „zu 10 %“ eingefügt"
           }
         ]
       },
@@ -1688,8 +2094,8 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 (Trägerkapital) · PDF-S. 7 (MBl. S. 77)",
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 · S. 699",
             "extract": "Daran sind das Land Niedersachsen zu 10 v. H., die Landschaftliche Brandkasse Hannover zu 80 v. H. und der Sparkassenverband Niedersachsen zu 10 v. H. beteiligt."
           }
         ]
@@ -1741,8 +2147,8 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 (Trägerkapital) · PDF-S. 7 (MBl. S. 77)",
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 · S. 699",
             "extract": "Daran sind das Land Niedersachsen zu 10 v. H., die Landschaftliche Brandkasse Hannover zu 80 v. H. und der Sparkassenverband Niedersachsen zu 10 v. H. beteiligt."
           }
         ]
@@ -1794,8 +2200,8 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "oevo-satzungen-2022",
-            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 (Trägerkapital) · PDF-S. 7 (MBl. S. 77)",
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Oldenburgische Landesbrandkasse § 4 Abs. 2 · S. 699",
             "extract": "Daran sind das Land Niedersachsen zu 10 v. H., die Landschaftliche Brandkasse Hannover zu 80 v. H. und der Sparkassenverband Niedersachsen zu 10 v. H. beteiligt."
           }
         ]
@@ -1845,6 +2251,11 @@
             "location": "S. 10 · Lagebericht",
             "extract": "Die Träger der Öffentlichen Lebensversicherungsanstalt Oldenburg sind seit dem 04.05.2022 die Oldenburgische Landesbrandkasse zu 90 % sowie das Land Niedersachsen zu 10 %.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Öffentliche Lebensversicherungsanstalt Oldenburg § 4 Abs. 2 · S. 696",
+            "extract": "Daran sind das Land Niedersachsen zu 10 v. H. und die Oldenburgische Landesbrandkasse zu 90 v. H. beteiligt."
           }
         ]
       },
@@ -1893,6 +2304,11 @@
             "location": "S. 10 · Lagebericht",
             "extract": "Die Träger der Öffentlichen Lebensversicherungsanstalt Oldenburg sind seit dem 04.05.2022 die Oldenburgische Landesbrandkasse zu 90 % sowie das Land Niedersachsen zu 10 %.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "oevo-satzungen-2022-05",
+            "location": "Satzung Öffentliche Lebensversicherungsanstalt Oldenburg § 4 Abs. 2 · S. 696",
+            "extract": "Daran sind das Land Niedersachsen zu 10 v. H. und die Oldenburgische Landesbrandkasse zu 90 v. H. beteiligt."
           }
         ]
       },
@@ -2174,7 +2590,7 @@
           {
             "source": "dr-sfcr-2025",
             "location": "S. 13 · Qualifizierte Beteiligungen",
-            "extract": "Norddeutsche Gesellschaft für Vermögensanlagen der Landschaftlichen Brandkasse Hannover mbH · 20,00 [Beteiligungsquote in %]",
+            "extract": "Norddeutsche Gesellschaft für Schiffgraben 4 20,00 Vermögensanlagen 30159 Hannover der Landschaftlichen Brandkasse Hannover mbH",
             "asOf": "2025-12-31"
           }
         ]
@@ -2197,6 +2613,211 @@
           }
         ]
       }
+    },
+    {
+      "id": "oesa-feuer-oerag",
+      "source": "oesa-feuer",
+      "target": "oerag",
+      "context": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "PDF-S. 8",
+          "extract": "Mit Wirkung zum 18.12.2025 hat die Provinzial Next AG eine Mehrheitsbeteiligung an der Gesellschaft übernommen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Grafik „Unternehmensstruktur ab 18.12.2025“",
+            "extract": "0,50 % ÖSA - Öffentliche Feuerversicherung Sachsen-Anhalt [Grafik]",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostfriesische-brandkasse-oerag",
+      "source": "ostfriesische-brandkasse",
+      "target": "oerag",
+      "context": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "PDF-S. 8",
+          "extract": "Mit Wirkung zum 18.12.2025 hat die Provinzial Next AG eine Mehrheitsbeteiligung an der Gesellschaft übernommen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Grafik „Unternehmensstruktur ab 18.12.2025“",
+            "extract": "0,50 % Ostfriesische Landschaftliche Brandkasse [Grafik]",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "olbk-gb-2025",
+            "location": "S. 38 · Anhang · Kapitalanlagen in Beteiligungen",
+            "extract": "ÖRAG Rechtsschutzversicherungs-AG, Düsseldorf 0,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landschaftliche-brandkasse-hannover-voev-rueck",
+      "source": "landschaftliche-brandkasse-hannover",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "vgh-konzern-2025",
+          "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
+          "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capital": {
+        "value": "33700000",
+        "evidence": [
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "S. 78",
+            "extract": "Anteil von 337 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+    },
+    {
+      "id": "provinzial-leben-hannover-voev-rueck",
+      "source": "provinzial-leben-hannover",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "vgh-konzern-2025",
+          "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
+          "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capital": {
+        "value": "8800000",
+        "evidence": [
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "S. 69",
+            "extract": "Anteil von 88 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+    },
+    {
+      "id": "oldenburgische-landesbrandkasse-voev-rueck",
+      "source": "oldenburgische-landesbrandkasse",
+      "target": "voev-rueck",
+      "context": [],
+      "capital": {
+        "value": "33176000",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "S. 61",
+            "extract": "einen Anteil in Höhe von 331.760 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oeffentliche-leben-oldenburg-voev-rueck",
+      "source": "oeffentliche-leben-oldenburg",
+      "target": "voev-rueck",
+      "context": [],
+      "capital": {
+        "value": "10296000",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "S. 137",
+            "extract": "102.960 Euro am bisher nicht eingezahlten Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostfriesische-brandkasse-voev-rueck",
+      "source": "ostfriesische-brandkasse",
+      "target": "voev-rueck",
+      "context": [],
+      "capital": {
+        "value": "1976000",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "S. 47",
+            "extract": "nicht eingeforderten Anteile von 19.760,00 EUR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oesa-feuer-voev-rueck",
+      "source": "oesa-feuer",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "vgh-konzern-2025",
+          "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
+          "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capital": {
+        "value": "11100000",
+        "evidence": [
+          {
+            "source": "oesa-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Anteil von 111 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+    },
+    {
+      "id": "oesa-leben-voev-rueck",
+      "source": "oesa-leben",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "vgh-konzern-2025",
+          "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
+          "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capital": {
+        "value": "9100000",
+        "evidence": [
+          {
+            "source": "oesa-gb-2025",
+            "location": "PDF-S. 116",
+            "extract": "Anteil von 91 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
     }
   ],
   "coverage": [
@@ -2212,7 +2833,7 @@
       "relationship": "Trägerschaft und Kapital",
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
-      "universe": "Geschäftsberichte 2025 der vier VGH-Rechtsträger, NöVersG §§ 1, 4, 7, 9, 10 und 12",
+      "universe": "Geschäftsberichte 2025 der vier VGH-Rechtsträger, NöVersG §§ 1, 4, 7, 10 und 12",
       "reason": "Träger und Kapitalanteile von Provinzial Leben, Provinzial Kranken (über die Holding) und Pensionskasse sind belegt. Anteile der sieben Landschaften an der Trägerschaft der Brandkasse und am Stammkapital sind offen; die Satzung der Brandkasse in der geltenden Fassung liegt nicht vor. Stimm- und Organrechte jenseits von § 10 NöVersG sind nicht erfasst.",
       "evidence": [
         {
@@ -2242,7 +2863,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Anhang der Brandkasse (S. 69) und Konzernbericht 2025 (S. 143), Aufstellungen zum Anteilsbesitz",
-      "reason": "Erfasst sind Versicherer, die Krankenversicherungs-Holding und die Gesellschaft, über die die Deutsche Rück gehalten wird. Nicht erfasst sind Immobilien-, IT-, Beteiligungs- und Dienstleistungstöchter sowie Beteiligungen, für die kein Aufnahmekriterium belegt ist, darunter ÖRAG, Consal und NORD Holding.",
+      "reason": "Erfasst sind Versicherer, die Krankenversicherungs-Holding, die Gesellschaft, über die die Deutsche Rück gehalten wird, sowie ÖRAG und VöV Rück bei den Versicherern dieses Pakets. Nicht erfasst sind Immobilien-, IT-, Beteiligungs- und Dienstleistungstöchter sowie Beteiligungen, für die kein Aufnahmekriterium belegt ist, darunter Consal und NORD Holding.",
       "evidence": [
         {
           "source": "vgh-konzern-2025",
