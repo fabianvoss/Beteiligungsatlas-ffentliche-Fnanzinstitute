@@ -7,11 +7,11 @@ function ring(
   center: Point,
   radius: number,
   positions: Map<string, Point>,
+  /** The first place, in shares of the full circle. */
+  start = -0.25,
 ) {
   ids.forEach((id, i) => {
-    const angle =
-      2 * Math.PI * ((i + 0.5) / ids.length - 0.25) +
-      (ids.length === 2 ? Math.PI / 4 : 0);
+    const angle = 2 * Math.PI * ((i + 0.5) / ids.length + start);
     positions.set(id, {
       x: center.x + radius * Math.cos(angle),
       y: center.y + radius * Math.sin(angle),
@@ -241,7 +241,60 @@ export function layout(graph: Graph) {
   return { positions, neighbors, extent, gap };
 }
 
-export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
+/** The institutions of a focused net instead of the direct neighbors. */
+export type Circle = {
+  above: string[];
+  below: string[];
+  links: [string, string][];
+};
+
+// Members of a chain stand next to each other, so that the lines between
+// them run along the ring and not across it.
+function arrange(
+  { above, below, links }: Circle,
+  angle: (id: string) => number,
+) {
+  const side = (ids: string[], direction: number) =>
+    [...ids].sort(
+      (a, b) => direction * (Math.cos(angle(a)) - Math.cos(angle(b))),
+    );
+  const order = [...side(above, 1), ...side(below, -1)];
+  const count = order.length;
+  const length = () => {
+    const place = new Map(order.map((id, i) => [id, i]));
+    let sum = 0;
+    for (const [a, b] of links) {
+      const i = place.get(a),
+        j = place.get(b);
+      if (i === undefined || j === undefined) continue;
+      const steps = Math.abs(i - j);
+      sum += Math.min(steps, count - steps);
+    }
+    return sum;
+  };
+  let shortest = length();
+  for (let improved = count <= 60; improved;) {
+    improved = false;
+    for (let i = 0; i < count; i++) {
+      const end = i < above.length ? above.length : count;
+      for (let j = i + 1; j < end; j++) {
+        [order[i], order[j]] = [order[j], order[i]];
+        const next = length();
+        if (next < shortest) {
+          shortest = next;
+          improved = true;
+        } else [order[i], order[j]] = [order[j], order[i]];
+      }
+    }
+  }
+  return order;
+}
+
+export function neighborhood(
+  base: ReturnType<typeof layout>,
+  focus?: string,
+  circle?: Circle,
+) {
   if (!focus) return base;
   const positions = new Map(base.positions);
   const center = positions.get(focus)!;
@@ -249,12 +302,14 @@ export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
     const p = positions.get(id)!;
     return Math.atan2(p.y - center.y, p.x - center.x);
   };
-  const ids = [...base.neighbors.get(focus)!].sort(
-    (a, b) => angle(a) - angle(b),
-  );
+  const ids = circle
+    ? arrange(circle, angle)
+    : [...base.neighbors.get(focus)!].sort((a, b) => angle(a) - angle(b));
   const extent = Math.max(1, ids.length / 8);
   if (ids.length === 1) {
-    const direction = angle(ids[0]);
+    const direction = !circle
+      ? angle(ids[0])
+      : ((circle.above.length ? -1 : 1) * Math.PI) / 2;
     positions.set(ids[0], {
       x: center.x + 0.9 * Math.cos(direction),
       y: center.y + 0.9 * Math.sin(direction),
@@ -262,30 +317,36 @@ export function neighborhood(base: ReturnType<typeof layout>, focus?: string) {
   } else {
     // Preserve circular order, starting at the top, so a change of focus
     // doesn't unnecessarily swap the two sides of the network.
-    const start = ids.findIndex((id) => angle(id) >= -Math.PI / 2);
+    const start = circle ? 0 : ids.findIndex((id) => angle(id) >= -Math.PI / 2);
     if (start > 0) ids.push(...ids.splice(0, start));
     if (ids.length === 2) {
       // Leave space between the two neighbors and the center for the
       // relationship between them. An opposite pair would hide that link.
+      const first = !circle?.above.length ? 1 : circle.below.length ? -1 : -3;
       ids.forEach((id, i) => {
-        const angle = Math.PI / 4 + i * (Math.PI / 2);
+        const angle = first * (Math.PI / 4) + i * (Math.PI / 2);
         positions.set(id, {
           x: center.x + extent * Math.cos(angle),
           y: center.y + extent * Math.sin(angle),
         });
       });
     } else {
-      ring(ids, center, extent, positions);
+      // The place to the right of the center always remains free for its
+      // name. The holders gather around the top.
+      const { length } = ids;
+      const start =
+        circle && Math.round(0.75 * length - circle.above.length / 2) / length;
+      ring(ids, center, extent, positions, start);
     }
   }
   // Keep the new neighborhood clear. Background institutions move outward
   // along their direction: all of them out of a ring of three or more, and
   // otherwise only those in the way of a symbol or its name.
-  const neighbors = base.neighbors.get(focus)!;
+  const neighbors = new Set(ids);
   const shown = [focus, ...ids].map((id) => positions.get(id)!);
   const covers = (p: Point) =>
     shown.some((s) => Math.abs(p.x - s.x) < 0.6 && Math.abs(p.y - s.y) < 0.45);
-  const clear = ids.length < 3 ? 0 : extent + 0.4;
+  const clear = ids.length < 3 && !circle ? 0 : extent + 0.4;
   const distance = (p: Point) => Math.hypot(p.x - center.x, p.y - center.y);
   const placed = [...shown];
   const background = [...positions]

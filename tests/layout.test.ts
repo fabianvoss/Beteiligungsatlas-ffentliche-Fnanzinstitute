@@ -170,6 +170,48 @@ test("Im Fokus bleibt zwischen der Auswahl und ihren Nachbarn alles frei", () =>
   }
 });
 
+test("Das fokussierte Netz sammelt Beteiligte oben und Beteiligungen unten auf einem freien Ring", () => {
+  const base = layout(synthetic(140));
+  const before = structuredClone(base.positions);
+  // None of these is a neighbor of the focus.
+  const above = ["n40", "n61", "n90"];
+  const below = ["n71", "n102"];
+  for (const id of [...above, ...below])
+    assert.ok(!base.neighbors.get("n3")!.has(id));
+  const { positions, extent } = neighborhood(base, "n3", {
+    above,
+    below,
+    links: [],
+  });
+  const center = positions.get("n3")!;
+  const heights = (ids: string[]) => ids.map((id) => positions.get(id)!.y);
+  assert.ok(Math.max(...heights(above)) < Math.min(...heights(below)));
+  assert.ok(Math.min(...heights(above)) < center.y);
+  assert.ok(Math.max(...heights(below)) > center.y);
+  const members = new Set([...above, ...below]);
+  for (const [id, p] of positions) {
+    if (id === "n3") continue;
+    if (members.has(id))
+      assert.ok(Math.abs(distance(p, center) - extent) < 1e-9, id);
+    else assert.ok(distance(p, center) > extent + 0.3, id);
+  }
+  assert.deepEqual(base.positions, before);
+});
+
+test("Die Glieder einer Beteiligungskette stehen im fokussierten Netz nebeneinander", () => {
+  const chain = ["leaf5-0", "leaf1-0", "leaf4-0", "leaf0-0", "leaf3-0"];
+  const { positions } = neighborhood(layout(clusters), "hub2", {
+    above: [...chain].sort(),
+    below: [],
+    links: chain.slice(1).map((id, i) => [chain[i], id]),
+  });
+  const side = 2 * Math.sin(Math.PI / chain.length);
+  chain.slice(1).forEach((id, i) => {
+    const step = distance(positions.get(chain[i])!, positions.get(id)!);
+    assert.ok(Math.abs(step - side) < 1e-9, chain[i] + " " + id);
+  });
+});
+
 test("Die Anordnung bleibt auch für große Bestände schnell", (t) => {
   for (const [count, limit] of [
     [140, 1000],
