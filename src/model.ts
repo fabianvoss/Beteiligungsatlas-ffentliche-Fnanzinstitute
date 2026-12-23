@@ -14,6 +14,7 @@ import bayernlb from "../data/bayernlb-2025-12-31.json" with { type: "json" };
 import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
 import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
+import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -43,6 +44,7 @@ const versions = loadAtlasVersions([
       regionalverbande,
       laender,
       sparkassenNiedersachsen,
+      nbank,
     ),
   },
 ]);
