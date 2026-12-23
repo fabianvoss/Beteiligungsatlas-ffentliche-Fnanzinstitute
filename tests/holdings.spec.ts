@@ -141,12 +141,12 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   await page.goto(url);
   const { choose, total, network } = parts(page);
   for (const [name, figures] of [
-    ["LBBW", 10],
-    ["Land Baden-Württemberg", 8],
-    ["L-Bank", 8],
+    ["LBBW", 11],
+    ["Land Baden-Württemberg", 9],
+    ["L-Bank", 9],
     ["Austria Beteiligung", 6],
-    ["SV Saar", 5],
-    ["Helaba", 8],
+    ["SV Saar", 7],
+    ["Helaba", 9],
   ] as const) {
     await choose(name);
     if ((await total.getAttribute("aria-pressed")) === "false")
@@ -275,7 +275,7 @@ test("Ohne mittelbare Beteiligung ist „Gesamt“ mit Begründung gesperrt", as
   for (const [name, reason] of [
     ["Kreissparkasse Kusel", "Kein Anteil erfasst."],
     ["Stadt Stuttgart", null],
-    ["Land Hessen", "Keine mittelbare Beteiligung erfasst."],
+    ["Landkreis Verden", "Keine mittelbare Beteiligung erfasst."],
   ] as const) {
     await choose(name);
     if (reason) {
