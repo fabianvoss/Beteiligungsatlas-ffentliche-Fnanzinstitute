@@ -3,6 +3,7 @@ import { atlas } from "./model.ts";
 export type Selection =
   | { kind: "profile"; id: string }
   | { kind: "relationship"; id: string }
+  | { kind: "share"; source?: string; target?: string }
   | { kind: "help" }
   | { kind: "coverage" }
   | { kind: "historical" };

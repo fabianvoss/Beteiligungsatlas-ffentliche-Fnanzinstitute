@@ -24,6 +24,16 @@ Das Profil öffnet sich auf dem Desktop seitlich neben der sichtbaren Karte und 
 
 Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institution. Zusammengefasste Kapitalanteile stehen ergänzend mit Rechenweg und Nachweisen dabei. So erscheint „Niedersachsen gesamt“ bei der Kapitalstruktur der NORD/LB. Im Profil der HanBG gehört ihr Anteil an der NORD/LB unter „Eigene Beteiligungen“.
 
+## Beteiligung berechnen
+
+Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis. Ohne vollständige Auswahl zeigt eine Liste die passenden Gesamtanteile, offene sind eingeklappt.
+
+- **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis.
+- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Der Grund bleibt sichtbar, der belegte Teil steht als Mindestwert im Vordergrund.
+- **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft oder Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
+- **Grenzen.** Sind Kapitalstrukturen auf dem Weg zum Ziel noch nicht vollständig erfasst, heißt das Ergebnis „Gesamt, soweit erfasst“ und nennt die betroffenen Institutionen. Über sie können weitere mittelbare Anteile bestehen.
+- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, das Ergebnis nennt sie oder verweist bei mehreren auf den Rechenweg. Eine erfasste Treuhandbeziehung eines Beteiligten nennt das Ergebnis ausdrücklich.
+
 ## Zwischen Profilen und Karte wechseln
 
 Verlinkte Institutionsnamen öffnen das jeweilige Profil. „Zurück“ im Detailfenster führt zum vorherigen Inhalt. So lässt sich von der HanBG über die NORD/LB zum Land Niedersachsen und wieder zurück navigieren, während der Kartenausschnitt erhalten bleibt.

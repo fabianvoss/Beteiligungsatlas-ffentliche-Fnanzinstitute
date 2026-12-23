@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { capitalShares } from "./shares.ts";
 
 const text = z.string().trim().min(1);
 const entity = { id: text, short: text };
@@ -481,6 +482,7 @@ function capitalStructure(
     groups,
   };
 }
+export type CapitalStructure = ReturnType<typeof capitalStructure>;
 
 function indexByTarget<T extends { target: string }>(rows: T[]) {
   const index = new Map<string, T[]>();
@@ -609,6 +611,7 @@ export function loadAtlas(input: unknown) {
     profile,
     relationship,
     search,
+    ...capitalShares(connections, profile),
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;

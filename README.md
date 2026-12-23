@@ -28,6 +28,8 @@ Der Atlas startet in der Gesamtansicht. Ein Klick, ein Tipp oder ein Suchtreffer
 
 „Profil öffnen“ zeigt die erfassten Angaben zur jeweiligen Institution. Ein verlinkter Name führt zu einem anderen Profil. Die Kapitalstruktur zeigt, wer am Kapital dieser Institution beteiligt ist. Bei vollständig belegten Einzelbeträgen oder abgestimmten Kapitalquoten erscheint ein Ringdiagramm. Unter „Eigene Beteiligungen“ siehst du, an wem die Institution selbst beteiligt ist. Eine Linie oder Quote führt zu den Beziehungsdetails. Mit „Beziehungen filtern“ lassen sich Mitgliedschaft, Zentralbankfunktion und weitere Beziehungsarten unabhängig ein- und ausblenden. Klappe die Nachweise direkt bei der jeweiligen Angabe auf.
 
+„Beteiligung berechnen“ über der Karte zeigt, wie viel Kapital eine Institution an einer anderen hält, unmittelbar, mittelbar und insgesamt. Jeder Pfad steht mit Beträgen, Quoten und Nachweisen im Rechenweg. Ohne Auswahl listet die Ansicht die Gesamtanteile aller mittelbar Beteiligten, mit einer gewählten Institution nur die passenden Paare. Profile führen unter „Mittelbare Beteiligungen“ zur selben Rechnung. Fehlt der Nachweis für einen Schritt, bleibt die Gesamtsumme mit Begründung offen.
+
 Der Verlauf im Detailfenster ist unabhängig von der Karte. „Auf Karte zeigen“ fokussiert die zuletzt betrachtete Institution. Schließen oder Escape erhält den bisherigen Kartenausschnitt. „Datenstand“ zeigt den Umfang der Recherche und noch offene Bereiche. Siehe auch [Karte und Profile](docs/karte-und-profile.md).
 
 ## Realtest ohne Entwicklungsumgebung
@@ -36,7 +38,8 @@ Der Verlauf im Detailfenster ist unabhängig von der Karte. „Auf Karte zeigen�
 2. Vom Land Niedersachsen über die NORD/LB zur HanBG navigieren. Im Profil der HanBG die eigene Beteiligung von 48,99 % an der NORD/LB prüfen. Die Kapitalstruktur der HanBG zeigt das Land Niedersachsen mit 100 % am Stammkapital von 315.978.000,00 €.
 3. Über den Namen der NORD/LB in deren Profil wechseln. Rechtsform, drei Sitze, Funktion und Rechtsgrundlagen prüfen. Die acht Kapitalbeträge müssen zusammen 3.182.164.975,31 € ergeben. Über die einzelnen Quoten Trägerschaft und Kapitalbeteiligung samt Belegen prüfen. FIDES Gamma und Delta halten je rund 11,89 %. Konkrete Weisungsrechte Dritter bleiben offen.
 4. Unter „Niedersachsen gesamt“ den Rechenweg aufklappen. Land (9,12 %) und HanBG (48,99 %) stehen weiterhin einzeln in der Tabelle. 1.849.164.975,90 € geteilt durch das Stammkapital ergeben rund 58,11 %. Die [Aufschlüsselung, Anmerkungen 1–9](https://www.nordlb.de/die-nordlb/gremien-und-organe) und den [Geschäftsbericht 2025, S. 14](https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf#page=14) vergleichen.
-5. Das Land Niedersachsen aufrufen. Im Detailfenster zurück zur NORD/LB wechseln und schließen. Die Karte zeigt weiterhin die HanBG im Fokus. Den Weg wiederholen und „Auf Karte zeigen“ prüfen. Auf Handybreite und über den öffentlichen Link wiederholen.
+5. „Beteiligung berechnen“ öffnen, Land Niedersachsen und NORD/LB wählen. 9,12 % unmittelbar und 48,99 % über die HanBG ergeben 58,11 %. Die veröffentlichte Zusammenfassung steht zum Vergleich daneben. Mit Land Baden-Württemberg und LBBW bleibt die Gesamtsumme offen, 26,88 % sind belegt.
+6. Das Land Niedersachsen aufrufen. Im Detailfenster zurück zur NORD/LB wechseln und schließen. Die Karte zeigt weiterhin die HanBG im Fokus. Den Weg wiederholen und „Auf Karte zeigen“ prüfen. Auf Handybreite und über den öffentlichen Link wiederholen.
 
 ## Erzeugen und testen
 
