@@ -11,5 +11,6 @@
 - **2026-12-23**: Der Projektinhaber möchte je Aufgabe das günstigste Modell, das sie zuverlässig erledigt. Die Spec nennt dafür die Stufen klein, mittel und groß. Bei wesentlichen Fehlern in der Prüfung wird eine Stufe höher wiederholt.
 - **2026-12-23**: Der Projektinhaber erlaubt uneingeschränkte Recherche. Recherche-Tickets laufen in eigenen Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
 - **2026-12-23**: Der Projektinhaber erlaubt, die Modellstufe einer ganzen Aufgabenart anzuheben, wenn kleinere Modelle dort häufig schlechte Ergebnisse liefern.
+- **2026-12-23**: Erfahrung aus der ersten Etappe: Die mittlere Modellstufe genügte für Recherche und Belegprüfung. Die Belegprüfung fand 5 Fehler in 91 Angaben, darunter eine übersehene Satzungsänderung. Der Review der Beteiligungsrechnung (große Stufe) fand zwei irreführende Anzeigen und einen Absturz. Beide Prüfungen bleiben Pflicht.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
