@@ -2,7 +2,11 @@ import { test, expect, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import type { Graph } from "../src/atlas.ts";
 
-async function renderNetwork(page: Page, fixture?: Graph) {
+async function renderNetwork(
+  page: Page,
+  fixture?: Graph,
+  style = (css: string) => css,
+) {
   const { outputFiles } = await build({
     entryPoints: ["tests/large-network.tsx", "src/style.css"],
     bundle: true,
@@ -22,7 +26,7 @@ async function renderNetwork(page: Page, fixture?: Graph) {
       );
   for (const file of outputFiles) {
     if (file.path.endsWith(".css"))
-      await page.addStyleTag({ content: file.text });
+      await page.addStyleTag({ content: style(file.text) });
     else await page.addScriptTag({ content: file.text });
   }
 }
@@ -114,6 +118,72 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
         .map((e) => [e.name, Math.round(e.duration)]),
     ),
   );
+});
+
+test("Die Gesamtansicht aus Lichtpunkten übernimmt die Schrift des Atlas, sobald sie geladen ist", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur lokale Testdaten");
+  // Die Schrift kommt erst an, nachdem das Netz gezeichnet ist.
+  let deliver = () => {};
+  const drawn = new Promise<void>((resolve) => (deliver = resolve));
+  const font = "https://schrift.test/plex.woff2";
+  let data = "";
+  await page.route(font, async (route) => {
+    await drawn;
+    await route.fulfill({
+      body: Buffer.from(data, "base64"),
+      contentType: "font/woff2",
+      headers: { "access-control-allow-origin": "*" },
+    });
+  });
+  const hubs = ["Hamburg", "Hannover", "Göttingen"];
+  const members = hubs.flatMap((hub) =>
+    Array.from({ length: 35 }, (_, i) => ({ hub, id: `${hub} ${i}` })),
+  );
+  await renderNetwork(
+    page,
+    {
+      institutions: [...hubs, ...members.map(({ id }) => id)].map((id) => ({
+        id,
+        short: id,
+        kind: "Verband",
+      })),
+      relationships: members.map(({ hub, id }) => ({
+        source: id,
+        target: hub,
+        id,
+        bp: null,
+        kind: "Mitgliedschaft",
+        kinds: ["Mitgliedschaft"],
+      })),
+    },
+    (css) =>
+      css.replace(
+        /url\("?data:font\/woff2;base64,([^")]+)"?\)/,
+        (_, base64) => {
+          data = base64;
+          return `url(${font})`;
+        },
+      ),
+  );
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const picture = () =>
+    graph
+      .locator("canvas")
+      .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  const zoomIn = page.getByRole("button", { name: "Vergrößern" });
+  const home = page.getByRole("button", { name: "Gesamtansicht" });
+  await expect(graph.locator("canvas")).toBeVisible();
+  const fallback = await picture();
+  deliver();
+  await expect.poll(picture).not.toEqual(fallback);
+  // Ein späteres Neuzeichnen ändert dann nichts mehr.
+  const first = await picture();
+  await zoomIn.click();
+  await expect.poll(picture).not.toEqual(first);
+  await home.click();
+  await expect.poll(picture).toEqual(first);
 });
 
 test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen getrennt", async ({
