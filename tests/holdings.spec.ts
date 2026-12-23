@@ -248,7 +248,7 @@ test("Treuhand steht neben dem eigenen Kapital, Mitgliedschaften tragen keine Pr
     1,
   );
   await trust.click();
-  await expect(panel).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(panel).toContainText("Kein Anteil erfasst");
   const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });
   await expect(entrusted).toContainText("nicht als eigenes Kapital");
   await entrusted
@@ -269,7 +269,7 @@ test("Ohne mittelbare Beteiligung ist „Gesamt“ mit Begründung gesperrt", as
   await choose("Land Niedersachsen");
   await total.click();
   for (const [name, reason] of [
-    ["Stadt Norden", "Keine Kapitalbeteiligung erfasst."],
+    ["Kreissparkasse Kusel", "Kein Anteil erfasst."],
     ["Stadt Stuttgart", null],
     ["Land Hessen", "Keine mittelbare Beteiligung erfasst."],
   ] as const) {
@@ -326,4 +326,116 @@ test("Im historischen Stand begründet der Schalter, dass nichts zu rechnen ist"
     "Keine mittelbare Beteiligung erfasst.",
   );
   await expect(figure("Land Niedersachsen", "NORD/LB")).toHaveText("9,12 %");
+});
+
+test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bei „Gesamt“ bis zur Sparkasse", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, total, figure, line, panel } = parts(page);
+  const [district, city, zv, bank] = [
+    "Landkreis Lüneburg",
+    "Hansestadt Lüneburg",
+    "Zweckverband Lüneburg",
+    "Sparkasse Lüneburg",
+  ];
+  await choose(zv);
+  await expect(figure(district, zv)).toHaveText("60,00 %");
+  await expect(figure(city, zv)).toHaveText("40,00 %");
+  // Without a recorded share the line has no figure.
+  await expect(figure(zv, bank)).toHaveText("");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const shares = panel.getByRole("region", { name: "Anteile am Zweckverband" });
+  await expect(shares.getByRole("img")).toBeVisible();
+  await expect(shares.locator("circle")).toHaveCount(2);
+  await expect(shares.getByRole("row", { name: district })).toContainText(
+    "60,00 %",
+  );
+  await expect(shares).toContainText("Die Stimmen können davon abweichen");
+  await expect(panel).not.toContainText(/Kapital(?!beteiligung)|€/);
+  await panel.getByRole("button", { name: "Schließen" }).click();
+
+  await choose(district);
+  await total.click();
+  const share = figure(district, bank);
+  await expect(share).toHaveText("60,00 %");
+  expect(await dashes(line(district, bank))).not.toBe("none");
+  await expect(figure(district, zv)).toHaveText("60,00 %");
+  await share.click();
+  await expect(panel.getByLabel("Ergebnis")).toContainText(
+    "Anteil Landkreis Lüneburg an Sparkasse Lüneburg",
+  );
+  await expect(panel.getByLabel("Ergebnis")).toContainText(
+    "Die Stimmen können davon abweichen",
+  );
+  // The only holder leaves no gap. What is not recorded can be unfolded.
+  await expect(panel.getByLabel("Ergebnis")).not.toContainText(
+    /soweit erfasst|Weitere Beteiligte/,
+  );
+  await panel.getByText("Zur alleinigen Trägerschaft").click();
+  await expect(panel.getByLabel("Ergebnis")).toContainText(
+    "Ob neben dem alleinigen Träger jemand Kapital hält, ist nicht erfasst.",
+  );
+  const path = panel.getByRole("listitem", { name: "Mittelbar über " + zv });
+  await expect(path).toContainText("60,00 % × 100 % = 60,00 %");
+  await expect(path).toContainText("Anteil am Zweckverband");
+  await expect(path).toContainText("Alleinige Trägerschaft");
+  for (const [i, extract] of [
+    "Landkreis Lüneburg mit 60 %",
+    "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Lüneburg.",
+  ].entries()) {
+    await path.getByText("Nachweise").nth(i).click();
+    await expect(path).toContainText(extract);
+  }
+  await panel.getByRole("button", { name: "Schließen" }).click();
+
+  await choose(bank);
+  await expect(figure(zv, bank)).toHaveText("100 %");
+  await expect(figure(city, bank)).toHaveText("40,00 %");
+});
+
+test("Ausgeblendete Mitgliedschaften und Trägerschaften zählen bei „Gesamt“ nicht mit", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, total, figure } = parts(page);
+  await choose("Landkreis Lüneburg");
+  await total.click();
+  const share = figure("Landkreis Lüneburg", "Sparkasse Lüneburg");
+  await expect(share).toBeVisible();
+  await page.getByText("Beziehungen filtern").click();
+  const kind = (name: string) =>
+    page.getByRole("checkbox", { name, exact: true });
+  await kind("Kapitalbeteiligung").uncheck();
+  await expect(share).toBeVisible();
+  await kind("Trägerschaft").uncheck();
+  await expect(share).toHaveCount(0);
+  await expect(total).toHaveAccessibleDescription(
+    "Trägerschaften sind ausgeblendet.",
+  );
+  await kind("Mitgliedschaft").uncheck();
+  await expect(total).toHaveAccessibleDescription(
+    "Mitgliedschaften und Trägerschaften sind ausgeblendet.",
+  );
+});
+
+test("Als Bruch festgelegte Anteile stehen im Profil und im Rechenweg im Wortlaut", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, figure, total, panel } = parts(page);
+  const [city, zv] = ["Landkreis Wittmund", "Zweckverband LeerWittmund"];
+  await choose(zv);
+  await expect(figure(city, zv)).toHaveText("33,33 %");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel.getByRole("row", { name: city })).toContainText(
+    "6/18 (33,33 %)",
+  );
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await choose(city);
+  await total.click();
+  await figure(city, "Sparkasse LeerWittmund").click();
+  const path = panel.getByRole("listitem", { name: /^Mittelbar/ });
+  await expect(path).toContainText("6/18 (33,33 %)");
+  await expect(path).toContainText("6/18 × 100 % ≈ 33,33 %");
 });

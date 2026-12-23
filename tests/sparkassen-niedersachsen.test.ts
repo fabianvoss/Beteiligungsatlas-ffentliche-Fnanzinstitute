@@ -153,9 +153,10 @@ test("Niedersachsen erschließt den Referenzfall, und die Einordnung bleibt vers
     /Burgdorf.*01\.01\.2026.*nicht gezielt gesucht/,
   );
   const norden = link("stadt-norden", "zv-sparkasse-aurich-norden");
-  assert.equal(
-    norden.note?.value,
-    "Die Stadt Norden ist laut Verbandsordnung mit 13,22 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+  assert.equal(norden.associationBp, 1322);
+  assert.match(
+    norden.associationShare!.evidence[0].extract,
+    /Landkreis Aurich 86,78 v\. H\. Stadt Norden 13,22 v\. H\./,
   );
   assert.match(
     norden.open ?? "",
