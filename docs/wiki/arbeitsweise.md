@@ -10,5 +10,6 @@
 - **2026-12-23**: Die Leitung orientiert sich an den Skills von Matt Pocock. Eine eigene Prüfung für Rechercheergebnisse enthielten sie nicht (Stand `6634aff`): `research` verlangt Primärquellen und Belege, `code-review` prüft Code. Deshalb überträgt das Projekt das Muster von `code-review`: Ein zweiter Agent ohne Kenntnis der Recherche gleicht jede Angabe mit dem Original ab.
 - **2026-12-23**: Der Projektinhaber möchte je Aufgabe das günstigste Modell, das sie zuverlässig erledigt. Die Spec nennt dafür die Stufen klein, mittel und groß. Bei wesentlichen Fehlern in der Prüfung wird eine Stufe höher wiederholt.
 - **2026-12-23**: Der Projektinhaber erlaubt uneingeschränkte Recherche. Recherche-Tickets laufen in eigenen Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
+- **2026-12-23**: Der Projektinhaber erlaubt, die Modellstufe einer ganzen Aufgabenart anzuheben, wenn kleinere Modelle dort häufig schlechte Ergebnisse liefern.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
