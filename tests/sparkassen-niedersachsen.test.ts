@@ -113,3 +113,33 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
     false,
   );
 });
+
+test("Niedersachsen erschließt den Referenzfall, und die Einordnung bleibt verständlich und vollständig", () => {
+  const ni = regionalOverview!.regions.find((r) => r.id === "ni")!;
+  assert.ok(ni.associations.some((a) => a.id === "sparkasse-aurich-norden"));
+  assert.match(
+    ni.coverage.find((c) => c.group === "Sparkassen und kommunale Träger")!
+      .reason,
+    /Burgdorf.*01\.01\.2026.*nicht gezielt gesucht/,
+  );
+  const norden = link("stadt-norden", "zv-sparkasse-aurich-norden");
+  assert.equal(
+    norden.note?.value,
+    "Die Stadt Norden ist laut Verbandsordnung mit 13,22 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+  );
+  assert.match(
+    norden.open ?? "",
+    /^Der Beteiligungsbericht 2026 nennt „Stadt Emden“; laut Verbandsordnung ist die Stadt Norden Mitglied\./,
+  );
+  assert.doesNotMatch(norden.open ?? "", /Kapitalquote/);
+  for (const r of [
+    norden,
+    link("landkreis-aurich", "zv-sparkasse-aurich-norden"),
+    link("zv-sparkasse-aurich-norden", "sparkasse-aurich-norden"),
+  ])
+    assert.match(r.open ?? "", /ohne Textebene/);
+  assert.equal(
+    atlas.profile("zv-sparkasse-aurich-norden").short,
+    "Zweckverband Aurich-Norden",
+  );
+});

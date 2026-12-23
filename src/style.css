@@ -1093,6 +1093,9 @@ details {
   padding: 11px 0;
 }
 .connection button:last-child {
+  /* Beziehungsarten brechen nur zwischen Wörtern um. */
+  min-width: min-content;
+  overflow-wrap: normal;
   color: #e6e5f4;
   gap: 5px;
   font-size: 14px;
