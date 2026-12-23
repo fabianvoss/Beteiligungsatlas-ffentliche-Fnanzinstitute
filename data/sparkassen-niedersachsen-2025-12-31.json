@@ -424,7 +424,7 @@
     },
     {
       "id": "spk-osterode-lagebericht-2025",
-      "title": "Lagebericht 2025",
+      "title": "Geschäftsbericht 2025 · Lagebericht und Jahresabschluss",
       "publisher": "Sparkasse Osterode am Harz",
       "url": "https://www.sparkasse-osterode.de/content/dam/myif/spk-osterode/work/download/de/geschaeftsbericht.pdf?n=true",
       "version": "2025-12-31",
@@ -512,7 +512,7 @@
     },
     {
       "id": "ksk-nordhorn-lagebericht-2025",
-      "title": "Geschäftsbericht 2025 · Lagebericht",
+      "title": "Geschäftsbericht 2025 · Lagebericht und Jahresabschluss",
       "publisher": "Kreissparkasse Grafschaft Bentheim zu Nordhorn",
       "url": "https://www.sparkasse-nordhorn.de/content/dam/myif/ksk-nordhorn/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true",
       "version": "2025-12-31",
@@ -523,10 +523,10 @@
     },
     {
       "id": "ksk-stade-satzung",
-      "title": "Satzung der Kreissparkasse Stade von 2006",
+      "title": "Satzung der Kreissparkasse Stade vom 27. November 2006",
       "publisher": "Kreissparkasse Stade",
       "url": "https://www.ksk-stade.de/content/dam/myif/ksk-stade/work/dokumente/pdf/eigene/Satzung-der-Kreissparkasse-Stade.pdf?n=true",
-      "version": null,
+      "version": "2006-11-27",
       "published": null,
       "retrieved": "2026-12-23",
       "from": null,
@@ -542,6 +542,50 @@
       "retrieved": "2026-12-23",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "spk-hgp-satzung-2017",
+      "title": "Satzung der Sparkasse Hildesheim Goslar Peine",
+      "publisher": "Stadt Hildesheim · Ortsrecht",
+      "url": "https://www.stadt-hildesheim.de/downloads/datei/NTc1NGZmYzgwOWRjYzgzY2VJZlA1OXhRRmpZRVpaa1JXR0tQbmQwLzB3blRFZDdHRkJIdXV6Q3Y0Uy94TVA3dnVYQ2wxeHdJeGNVb3ZyRlJhQU8rMFNNS0N0WGlCYWRGZ3RYbndIMjEwWjlXSkNxbEE5OUJlVnRSMGpDeUZOM1NDY2FUT2U3cThvSWFJNnBlK3ZVU0RDSWRXWFBpR3Z3TU5hem9xUT09",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2017-01-01",
+      "to": null
+    },
+    {
+      "id": "ksn-northeim-satzung-2020",
+      "title": "Satzung der Kreis-Sparkasse Northeim · Amtsblatt Nr. 45/2020",
+      "publisher": "Landkreis Northeim / Amtsblatt",
+      "url": "https://www.landkreis-northeim.de/medien/dokumente/amtsblatt_45_2020.pdf",
+      "version": null,
+      "published": "2020-09-30",
+      "retrieved": "2026-12-23",
+      "from": "2020-10-01",
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-meldung-2024",
+      "title": "Neue Verbandsordnung für den Sparkassenzweckverband Göttingen (2024)",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/amtsblatt/neue-verbandsordnung-fuer-den-sparkassenzweckverband-goettingen-2024/",
+      "version": null,
+      "published": "2024-08-28",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-meldung-2026",
+      "title": "Neue Verbandsordnung für den Sparkassenzweckverband Göttingen (2026) · Amtsblatt Nr. 1/2026",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/amtsblatt/neue-verbandsordnung-fuer-den-sparkassenzweckverband-goettingen-2026/",
+      "version": null,
+      "published": "2026-03-12",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1848,7 +1892,20 @@
           "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Göttingen."
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
       "structure": "nicht erfasst",
       "function": {
         "value": "Träger der Sparkasse Göttingen",
@@ -2110,18 +2167,23 @@
           "source": "dsgv-sparkassenrangliste-2025",
           "location": "Rang 302 · PDF-S. 7",
           "extract": "Sparkasse Osterode am Harz · Osterode · SVN"
+        },
+        {
+          "source": "spk-osterode-lagebericht-2025",
+          "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+          "extract": "Sitz Osterode am Harz eingetragen beim Amtsgericht Göttingen"
         }
       ],
       "context": [],
       "structure": "nicht erfasst",
       "aliases": [],
       "seats": {
-        "value": "Osterode",
+        "value": "Osterode am Harz",
         "evidence": [
           {
-            "source": "dsgv-sparkassenrangliste-2025",
-            "location": "Rang 302 · PDF-S. 7",
-            "extract": "Sparkasse Osterode am Harz · Osterode · SVN"
+            "source": "spk-osterode-lagebericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+            "extract": "Sitz Osterode am Harz eingetragen beim Amtsgericht Göttingen"
           }
         ]
       },
@@ -2238,6 +2300,11 @@
       "kind": "Bank",
       "identity": [
         {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in Hildesheim hat den Namen Sparkasse Hildesheim Goslar Peine."
+        },
+        {
           "source": "zv-hgp-verbandsordnung-2016",
           "location": "§ 2 Abs. 1 · PDF-S. 2",
           "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
@@ -2254,6 +2321,12 @@
           "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
           "extract": "Die Sparkasse Hildesheim Goslar Peine ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts.",
           "asOf": "2024-12-31"
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
         }
       ],
       "structure": "nicht erfasst",
@@ -2262,9 +2335,9 @@
         "value": "Hildesheim",
         "evidence": [
           {
-            "source": "dsgv-sparkassenrangliste-2025",
-            "location": "Rang 34 · PDF-S. 1",
-            "extract": "Sparkasse Hildesheim Goslar Peine · Hildesheim · SVN"
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in Hildesheim hat den Namen Sparkasse Hildesheim Goslar Peine."
           }
         ]
       },
@@ -2277,9 +2350,9 @@
             "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
           },
           {
-            "source": "zv-hgp-verbandsordnung-2016",
-            "location": "§ 2 Abs. 1 · PDF-S. 2",
-            "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Hildesheim Goslar Peine."
           }
         ]
       }
@@ -2554,6 +2627,11 @@
       "kind": "Bank",
       "identity": [
         {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Die Sparkasse mit dem Sitz in Northeim hat den Namen Kreis-Sparkasse Northeim."
+        },
+        {
           "source": "ksn-northeim-geschaeftsbericht-2025",
           "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
           "extract": "Träger der KSN ist der Landkreis Northeim."
@@ -2564,12 +2642,24 @@
           "extract": "Kreissparkasse Northeim · Northeim · SVN"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
       "structure": "nicht erfasst",
       "aliases": ["Kreissparkasse Northeim", "KSN"],
       "seats": {
         "value": "Northeim",
         "evidence": [
+          {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Die Sparkasse mit dem Sitz in Northeim hat den Namen Kreis-Sparkasse Northeim."
+          },
           {
             "source": "ksn-northeim-geschaeftsbericht-2025",
             "location": "Jahresabschluss, Deckblatt · PDF-S. 32",
@@ -2623,6 +2713,11 @@
           "source": "dsgv-sparkassenrangliste-2025",
           "location": "Rang 202 · PDF-S. 5",
           "extract": "Kreissparkasse Grafschaft Bentheim zu Nordhorn · Nordhorn · SVN"
+        },
+        {
+          "source": "ksk-nordhorn-lagebericht-2025",
+          "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+          "extract": "Sitz Nordhorn eingetragen beim Amtsgericht Osnabrück"
         }
       ],
       "context": [],
@@ -2632,9 +2727,9 @@
         "value": "Nordhorn",
         "evidence": [
           {
-            "source": "dsgv-sparkassenrangliste-2025",
-            "location": "Rang 202 · PDF-S. 5",
-            "extract": "Kreissparkasse Grafschaft Bentheim zu Nordhorn · Nordhorn · SVN"
+            "source": "ksk-nordhorn-lagebericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 27",
+            "extract": "Sitz Nordhorn eingetragen beim Amtsgericht Osnabrück"
           }
         ]
       },
@@ -3933,8 +4028,21 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst."
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
+      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
     },
     {
       "id": "stadt-goettingen-zv-sparkasse-goettingen",
@@ -3950,8 +4058,21 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst."
+      "context": [
+        {
+          "source": "zv-goettingen-meldung-2024",
+          "location": "Meldung vom 28.08.2024",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
+          "asOf": null
+        },
+        {
+          "source": "zv-goettingen-meldung-2026",
+          "location": "Meldung vom 12.03.2026",
+          "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
+          "asOf": null
+        }
+      ],
+      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
     },
     {
       "id": "sparkasse-duderstadt-svn",
@@ -4088,7 +4209,7 @@
         ]
       },
       "context": [],
-      "open": "Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden; der Sitz ist nur durch die DSGV-Rangliste belegt."
+      "open": "Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden."
     },
     {
       "id": "zv-sparkasse-osterode-svn",
@@ -4127,7 +4248,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden; der Sitz ist nur durch die DSGV-Rangliste belegt."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Eine Sparkassensatzung wurde im Amtsblattarchiv des Landkreises Göttingen (Suche in der Textebene) nicht gefunden."
     },
     {
       "id": "landkreis-goettingen-zv-sparkasse-osterode",
@@ -4245,6 +4366,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
             "source": "dsgv-sparkassenrangliste-2025",
             "location": "Rang 34 · Spalte Verband · PDF-S. 1",
             "extract": "Sparkasse Hildesheim Goslar Peine · Hildesheim · SVN"
@@ -4257,9 +4383,15 @@
           "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
           "extract": "Die Sparkasse ist Mitglied im SVN",
           "asOf": "2024-12-31"
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
         }
       ],
-      "open": "Die Verbandsmitgliedschaft der Sparkasse ist zum Stichtag nur durch die DSGV-Rangliste belegt. Sitz der Sparkasse nur durch die DSGV-Rangliste belegt; eine Sparkassensatzung wurde nicht gesucht. Der Geschäftsbericht gibt den Stand 2024 wieder."
+      "open": "Die Sparkassensatzung gilt seit 01.01.2017. Eine Änderung von 2022 wurde nur als Entwurf gefunden (Vorlage 2022/012 des Landkreises Peine, https://www.landkreis-peine.de/buergerinformationssystem/wicket/resource/org.apache.wicket.Application/doc1037972.pdf); § 1 bleibt darin unverändert, eine Bekanntmachung wurde nicht gefunden."
     },
     {
       "id": "zv-sparkasse-hildesheim-goslar-peine-svn",
@@ -4293,6 +4425,11 @@
         "value": "Trägerschaft",
         "evidence": [
           {
+            "source": "spk-hgp-satzung-2017",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Hildesheim Goslar Peine."
+          },
+          {
             "source": "zv-hgp-verbandsordnung-2016",
             "location": "§ 2 Abs. 1 · PDF-S. 2",
             "extract": "Der Verband ist Träger der Sparkasse Hildesheim Goslar Peine (im Folgenden \"Sparkasse\" genannt)."
@@ -4311,9 +4448,15 @@
           "location": "§ 17 · Amtsblatt S. 180 (PDF-S. 18)",
           "extract": "Gleichzeitig tritt die Verbandsordnung vom 01.01.2017 außer Kraft.",
           "asOf": null
+        },
+        {
+          "source": "spk-hgp-satzung-2017",
+          "location": "§ 14 Abs. 1 · PDF-S. 6",
+          "extract": "Diese Satzung tritt am 1. Januar 2017 in Kraft.",
+          "asOf": null
         }
       ],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden. Die Sparkassensatzung gilt seit 01.01.2017. Eine Änderung von 2022 wurde nur als Entwurf gefunden (Vorlage 2022/012 des Landkreises Peine, https://www.landkreis-peine.de/buergerinformationssystem/wicket/resource/org.apache.wicket.Application/doc1037972.pdf); § 1 bleibt darin unverändert, eine Bekanntmachung wurde nicht gefunden."
     },
     {
       "id": "landkreis-hildesheim-zv-sparkasse-hildesheim-goslar-peine",
@@ -4703,6 +4846,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 4 · PDF-S. 10",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
             "source": "ksn-northeim-geschaeftsbericht-2025",
             "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
             "extract": "Die KSN ist Mitglied im SVN"
@@ -4714,8 +4862,15 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025; die Sparkassensatzung wurde nicht abgerufen."
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Sparkassensatzung gilt seit 01.10.2020. In den 381 Ausgaben 2021–2025 des Amtsblatts des Landkreises Northeim wurde keine Änderung gefunden (Textebene und, für Seiten ohne Text, Texterkennung). Die Ausgaben von 2020 nach Nr. 45 wurden nicht geprüft."
     },
     {
       "id": "landkreis-northeim-kreissparkasse-northeim",
@@ -4725,14 +4880,26 @@
         "value": "Trägerschaft",
         "evidence": [
           {
+            "source": "ksn-northeim-satzung-2020",
+            "location": "§ 1 Abs. 3 · PDF-S. 10",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Northeim."
+          },
+          {
             "source": "ksn-northeim-geschaeftsbericht-2025",
             "location": "Lagebericht Abschnitt 1 · PDF-S. 5",
             "extract": "Träger der KSN ist der Landkreis Northeim."
           }
         ]
       },
-      "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025; die Sparkassensatzung wurde nicht abgerufen."
+      "context": [
+        {
+          "source": "ksn-northeim-satzung-2020",
+          "location": "§ 14 Abs. 1 · PDF-S. 14",
+          "extract": "Diese Satzung tritt am 01.09.2020, frühestens jedoch am Tage nach der Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung gilt seit 01.10.2020. In den 381 Ausgaben 2021–2025 des Amtsblatts des Landkreises Northeim wurde keine Änderung gefunden (Textebene und, für Seiten ohne Text, Texterkennung). Die Ausgaben von 2020 nach Nr. 45 wurden nicht geprüft."
     },
     {
       "id": "kreissparkasse-nordhorn-svn",
@@ -4754,7 +4921,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen, der Sitz ist durch die DSGV-Rangliste belegt."
+      "open": "Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen."
     },
     {
       "id": "landkreis-grafschaft-bentheim-kreissparkasse-nordhorn",
@@ -4771,7 +4938,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen, der Sitz ist durch die DSGV-Rangliste belegt."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Lagebericht 2025; die Sparkassensatzung wurde nicht abgerufen."
     },
     {
       "id": "kreissparkasse-stade-svn",
@@ -4793,7 +4960,7 @@
         ]
       },
       "context": [],
-      "open": "Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung von der Website ist undatiert bis auf das Jahr 2006; ihre Bekanntmachung und spätere Änderungen wurden nicht in den Amtsblättern gesucht."
+      "open": "Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung ist auf den 27.11.2006 datiert (Tag und Monat handschriftlich); ihre Bekanntmachung wurde nicht gefunden. Bei der Belegprüfung wurde in den Amtsblättern des Landkreises Stade 2020–2025 keine Änderung gefunden, davor wurde nicht geprüft. Die Fassung auf der Website kann überholt sein."
     },
     {
       "id": "landkreis-stade-kreissparkasse-stade",
@@ -4815,7 +4982,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung von der Website ist undatiert bis auf das Jahr 2006; ihre Bekanntmachung und spätere Änderungen wurden nicht in den Amtsblättern gesucht."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung ist auf den 27.11.2006 datiert (Tag und Monat handschriftlich); ihre Bekanntmachung wurde nicht gefunden. Bei der Belegprüfung wurde in den Amtsblättern des Landkreises Stade 2020–2025 keine Änderung gefunden, davor wurde nicht geprüft. Die Fassung auf der Website kann überholt sein."
     }
   ],
   "gaps": "In Niedersachsen sind erst 21 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",

@@ -116,10 +116,6 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
     network
       .locator("canvas")
       .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
-  // Die erste Zeichnung entsteht, bevor die Schrift geladen ist. Verglichen wird
-  // deshalb mit der Gesamtansicht nach einem ersten Hin- und Rückweg.
-  await choose("LBBW");
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
   await expect(network.locator("canvas")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   const overview = await picture();

@@ -341,3 +341,23 @@ test("Paket 3: Neufassungen nach dem Stichtag und ältere Berichte tragen keine 
   for (const member of ["landkreis-goettingen", "stadt-goettingen"])
     assert.equal(link(member, "zv-sparkasse-goettingen").note, undefined);
 });
+
+test("Paket 3: Sitz und Träger stützen sich auf Satzung oder Deckblatt, nicht nur auf die Rangliste", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("ksn-northeim-satzung-2020").from, "2020-10-01");
+  assert.equal(source("spk-hgp-satzung-2017").from, "2017-01-01");
+  for (const bank of [
+    "sparkasse-osterode",
+    "kreissparkasse-nordhorn",
+    "sparkasse-hildesheim-goslar-peine",
+    "kreissparkasse-northeim",
+  ])
+    assert.ok(
+      atlas
+        .profile(bank)
+        .seats!.evidence.every(
+          (p) => p.source !== "dsgv-sparkassenrangliste-2025",
+        ),
+      bank,
+    );
+});
