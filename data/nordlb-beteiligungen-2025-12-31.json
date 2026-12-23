@@ -39,14 +39,25 @@
       "to": null
     },
     {
-      "id": "oevb-satzungen-2015",
-      "title": "Satzungen der Öffentlichen Versicherung Braunschweig",
-      "publisher": "Nds. MBl. Nr. 7/2015",
-      "url": "https://www.niedersachsen.de/download/94468/Nds._MBl._Nr._7_2015_vom_18.02.2015_S._203-229.pdf",
-      "version": "2014-12-29",
-      "published": "2015-02-18",
+      "id": "oevb-satzungen-2022",
+      "title": "Satzungen der Öffentlichen Versicherung Braunschweig, Neufassung",
+      "publisher": "Nds. MBl. Nr. 1/2022",
+      "url": "https://www.niedersachsen.de/download/179041/Nds._MBl._Nr._1_2022_vom_12.01.2022_S._1-70.pdf",
+      "version": "2021-12-21",
+      "published": "2022-01-12",
       "retrieved": "2026-12-23",
-      "from": "2015-01-01",
+      "from": "2022-01-01",
+      "to": null
+    },
+    {
+      "id": "oevb-aenderung-2023",
+      "title": "Änderung der Satzungen der Öffentlichen Versicherung Braunschweig",
+      "publisher": "Nds. MBl. Nr. 5/2023",
+      "url": "https://www.niedersachsen.de/download/192421/Nds._MBl._Nr._5_2023_vom_08.02.2023_S._97-126.pdf",
+      "version": "2022-12-29",
+      "published": "2023-02-08",
+      "retrieved": "2026-12-23",
+      "from": "2023-01-01",
       "to": null
     },
     {
@@ -61,15 +72,15 @@
       "to": null
     },
     {
-      "id": "bbmv-gesellschafter",
-      "title": "Gremien und Organe mit Gesellschafterliste",
+      "id": "bbmv-gb-2025",
+      "title": "Geschäftsbericht 2025",
       "publisher": "Bürgschaftsbank Mecklenburg-Vorpommern",
-      "url": "https://mv.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
-      "version": null,
+      "url": "https://mv.ermoeglicher.de/media/documents/BMV_Gesch%C3%A4ftsbericht_2025.pdf",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-23",
-      "from": null,
-      "to": null
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     },
     {
       "id": "bbst-gesellschafter",
@@ -81,61 +92,6 @@
       "retrieved": "2026-12-23",
       "from": null,
       "to": null
-    },
-    {
-      "id": "ammerland-beteiligungen-2026",
-      "title": "Beteiligungsbericht zum Haushalt 2026",
-      "publisher": "Landkreis Ammerland",
-      "url": "https://ammerland.de/media/custom/3047_1127_1.PDF?1772023148=",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-23",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "gsg-ueber-uns",
-      "title": "Über uns",
-      "publisher": "GSG Oldenburg",
-      "url": "https://www.gsg-oldenburg.de/ueber-uns",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-23",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "gewobau-gesellschafter",
-      "title": "Leistungen und Unternehmen",
-      "publisher": "GEWOBAU Vechta",
-      "url": "https://www.gewobau-vechta.de/leistungen-unternehmen/",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-23",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "wbw-ueber-uns",
-      "title": "Über uns",
-      "publisher": "Wohnungsbaugesellschaft Wesermarsch",
-      "url": "https://www.die-wbw.de/ueber-uns",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-23",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "lbbw-hgb-2025",
-      "title": "Jahresabschluss 2025 (HGB)",
-      "publisher": "LBBW",
-      "url": "https://www.lbbw.de/konzern/investor-relations/finanzberichte/einzelabschluesse/2025/lbbw-jahresabschluss-hgb-2025_ampzkhfjhr_m.pdf",
-      "version": "2025-12-31",
-      "published": null,
-      "retrieved": "2026-12-23",
-      "from": "2025-12-31",
-      "to": "2025-12-31"
     },
     {
       "id": "ni-beteiligungsbericht-2025",
@@ -152,7 +108,7 @@
       "id": "nordlb-stv-voris",
       "title": "NORD/LB-Staatsvertrag, § 3 Träger",
       "publisher": "NI-VORIS",
-      "url": "https://voris.wolterskluwer-online.de/browse/document/dbf4c703-df1c-3efe-a43d-af049afc6b3a",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/7f3596f1-eabc-399a-8b18-fda057d7f1fa",
       "version": "2019-12-21",
       "published": null,
       "retrieved": "2026-12-23",
@@ -244,16 +200,21 @@
       "kind": "Gesellschaft",
       "identity": [
         {
-          "source": "oevb-satzungen-2015",
-          "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 · S. 213",
+          "source": "oevb-satzungen-2022",
+          "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 · S. 52",
           "extract": "Öffentliche Sachversicherung Braunschweig"
         }
       ],
       "context": [
         {
-          "source": "oevb-satzungen-2015",
-          "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+          "source": "oevb-satzungen-2022",
+          "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
           "extract": "die SBK mit einem Anteil von 6,25 v. H. am Trägerkapital"
+        },
+        {
+          "source": "oevb-aenderung-2023",
+          "location": "Änderung der §§ 8, 10 und 19 · S. 99",
+          "extract": "nachstehende Änderung der §§ 8, 10 und 19 der Satzung"
         }
       ],
       "structure": "teilweise",
@@ -261,8 +222,8 @@
         "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 Abs. 1 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 Abs. 1 · S. 52",
             "extract": "rechtsfähige Anstalt des öffentlichen Rechtes"
           }
         ]
@@ -271,8 +232,8 @@
         "value": "Braunschweig",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 Abs. 3 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 1 Abs. 3 · S. 52",
             "extract": "Sitz und Gerichtsstand des Unternehmens ist Braunschweig."
           }
         ]
@@ -281,8 +242,8 @@
         "value": "Öffentlicher Schaden- und Unfallversicherer",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 2 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 2 · S. 52",
             "extract": "Betrieb aller Arten der Schaden- und Unfallversicherung"
           }
         ]
@@ -291,8 +252,8 @@
         "value": "1640000000",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "Das Trägerkapital beträgt 16 400 000 Euro; es ist voll eingezahlt."
           }
         ]
@@ -301,8 +262,8 @@
         "value": "Trägerkapital",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "Das Trägerkapital beträgt 16 400 000 Euro; es ist voll eingezahlt."
           }
         ]
@@ -315,16 +276,21 @@
       "kind": "Gesellschaft",
       "identity": [
         {
-          "source": "oevb-satzungen-2015",
-          "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 · S. 210",
+          "source": "oevb-satzungen-2022",
+          "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 · S. 49",
           "extract": "Öffentliche Lebensversicherung Braunschweig"
         }
       ],
       "context": [
         {
-          "source": "oevb-satzungen-2015",
-          "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+          "source": "oevb-satzungen-2022",
+          "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
           "extract": "die SBK mit einem Anteil von 6,25 v. H. am Trägerkapital"
+        },
+        {
+          "source": "oevb-aenderung-2023",
+          "location": "Änderung der §§ 8, 10 und 16 · S. 99",
+          "extract": "nachstehende Änderung der §§ 8, 10 und 16 der Satzung"
         }
       ],
       "structure": "teilweise",
@@ -332,8 +298,8 @@
         "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 Abs. 1 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 Abs. 1 · S. 49",
             "extract": "rechtsfähige Anstalt des öffentlichen Rechtes"
           }
         ]
@@ -342,8 +308,8 @@
         "value": "Braunschweig",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 Abs. 3 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 1 Abs. 3 · S. 49",
             "extract": "Sitz und Gerichtsstand des Unternehmens ist Braunschweig."
           }
         ]
@@ -352,8 +318,8 @@
         "value": "Öffentlicher Lebensversicherer",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 2 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 2 · S. 49",
             "extract": "Betrieb aller Arten der Lebensversicherung"
           }
         ]
@@ -362,8 +328,8 @@
         "value": "200000000",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "Das Trägerkapital beträgt 2 000 000 Euro; es ist voll eingezahlt."
           }
         ]
@@ -372,8 +338,8 @@
         "value": "Trägerkapital",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "Das Trägerkapital beträgt 2 000 000 Euro; es ist voll eingezahlt."
           }
         ]
@@ -450,10 +416,9 @@
       ],
       "context": [
         {
-          "source": "bbmv-gesellschafter",
-          "location": "Gesellschafter · Öffentlich-rechtliche Institute",
-          "extract": "Norddeutsche Landesbank - Girozentrale -, Hannover, Braunschweig, Magdeburg […] Ostdeutscher Sparkassenverband, Berlin",
-          "asOf": null
+          "source": "bbmv-gb-2025",
+          "location": "Gesellschafter · S. 3",
+          "extract": "Norddeutsche Landesbank – Girozentrale –, Hannover, Braunschweig, Magdeburg […] Ostdeutscher Sparkassenverband, Berlin"
         }
       ],
       "structure": "teilweise"
@@ -481,91 +446,33 @@
       "structure": "teilweise"
     },
     {
-      "id": "ammerlaender-wohnungsbau",
-      "short": "Ammerländer Wohnungsbau",
-      "name": "Ammerländer Wohnungsbau-Gesellschaft mbH",
+      "id": "nbv",
+      "short": "NBV Beteiligungs-GmbH",
+      "name": "NBV Beteiligungs-GmbH",
       "kind": "Gesellschaft",
       "identity": [
         {
           "source": "nl-aoer-2025",
-          "location": "Anhang III.11, sonstige Unternehmen Nr. 1 · S. 63",
-          "extract": "Ammerländer Wohnungsbau-Gesellschaft mbH, Westerstede […] 32,26"
+          "location": "Anhang III.11, sonstige Unternehmen Nr. 18 · S. 63",
+          "extract": "NBV Beteiligungs-GmbH, Hannover […] 42,66"
         }
       ],
-      "context": [
-        {
-          "source": "ammerland-beteiligungen-2026",
-          "location": "Ammerländer Wohnungsbau GmbH, Beteiligungsverhältnis · S. 10",
-          "extract": "Norddeutsche Landesbank 1.650.000,00 32,26 […] Landessparkasse zu Oldenburg 825.000,00 16,13",
-          "asOf": null
-        }
-      ],
+      "context": [],
       "structure": "teilweise"
     },
     {
-      "id": "gsg-oldenburg",
-      "short": "GSG Oldenburg",
-      "name": "GSG Oldenburg Bau- und Wohngesellschaft mbH",
+      "id": "fl-finanz-leasing",
+      "short": "FL Finanz-Leasing",
+      "name": "FL FINANZ-LEASING GmbH",
       "kind": "Gesellschaft",
       "identity": [
         {
           "source": "nl-aoer-2025",
-          "location": "Anhang III.11, sonstige Unternehmen Nr. 12 · S. 63",
-          "extract": "GSG Oldenburg Bau- und Wohngesellschaft mit beschränkter Haftung, Oldenburg […] 22,22"
+          "location": "Anhang III.11, verbundene Unternehmen Nr. 16 · S. 62",
+          "extract": "FL FINANZ-LEASING GmbH, Wiesbaden […] 58,00"
         }
       ],
-      "context": [
-        {
-          "source": "gsg-ueber-uns",
-          "location": "Gesellschafterstruktur",
-          "extract": "Jeweils 22,22 Prozent halten die Landessparkasse zu Oldenburg und die Nord/LB.",
-          "asOf": null
-        }
-      ],
-      "structure": "teilweise"
-    },
-    {
-      "id": "gewobau-vechta",
-      "short": "GEWOBAU Vechta",
-      "name": "Gewobau Gesellschaft für Wohnungsbau, Vechta, mbH",
-      "kind": "Gesellschaft",
-      "identity": [
-        {
-          "source": "nl-aoer-2025",
-          "location": "Anhang III.11, sonstige Unternehmen Nr. 11 · S. 63",
-          "extract": "Gewobau Gesellschaft für Wohnungsbau, Vechta, mbH, Vechta […] 20,46"
-        }
-      ],
-      "context": [
-        {
-          "source": "gewobau-gesellschafter",
-          "location": "Unsere Gesellschafter",
-          "extract": "LzO […] Nord/LB",
-          "asOf": null
-        }
-      ],
-      "structure": "teilweise"
-    },
-    {
-      "id": "wohnungsbau-wesermarsch",
-      "short": "Wohnungsbau Wesermarsch",
-      "name": "Wohnungsbaugesellschaft Wesermarsch mbH",
-      "kind": "Gesellschaft",
-      "identity": [
-        {
-          "source": "nl-aoer-2025",
-          "location": "Anhang III.11, sonstige Unternehmen Nr. 22 · S. 63",
-          "extract": "Wohnungsbaugesellschaft Wesermarsch mit beschränkter Haftung, Brake […] 21,72"
-        }
-      ],
-      "context": [
-        {
-          "source": "wbw-ueber-uns",
-          "location": "Gesellschafter",
-          "extract": "Nord LB - Kreditanstalt Oldenburg […] Landessparkasse zu Oldenburg",
-          "asOf": null
-        }
-      ],
+      "context": [],
       "structure": "teilweise"
     },
     {
@@ -596,24 +503,9 @@
       "kind": "Gesellschaft",
       "identity": [
         {
-          "source": "lbbw-hgb-2025",
+          "source": "lbbw-hgb2025",
           "location": "Anteilsbesitz, Nr. 185 · S. 48",
           "extract": "GbR VÖB-ImmobilienAnalyse […] Bonn 25,00 20,00"
-        }
-      ],
-      "context": [],
-      "structure": "teilweise"
-    },
-    {
-      "id": "nlg",
-      "short": "NLG",
-      "name": "Niedersächsische Landgesellschaft mbH",
-      "kind": "Gesellschaft",
-      "identity": [
-        {
-          "source": "ni-beteiligungsbericht-2025",
-          "location": "Niedersächsische Landgesellschaft, Gesellschafter · S. 249",
-          "extract": "Land Niedersachsen 421 51,86"
         }
       ],
       "context": [],
@@ -704,7 +596,7 @@
       "structure": "nicht erfasst",
       "aliases": [],
       "function": {
-        "value": "Treuhandgesellschaft für den Bereich Sparkassen, gehalten vom DSGV e.V.",
+        "value": "Treuhandgesellschaft für den Bereich Sparkassen, gehalten vom DSGV e.V.; eine Quote ist nicht belegt",
         "evidence": [
           {
             "source": "nordlb-stv-voris",
@@ -757,7 +649,7 @@
       "structure": "nicht erfasst",
       "aliases": [],
       "function": {
-        "value": "Treuhandgesellschaft für den Bereich Landesbanken, gehalten vom DSGV e.V.",
+        "value": "Treuhandgesellschaft für den Bereich Landesbanken, gehalten vom DSGV e.V.; eine Quote ist nicht belegt",
         "evidence": [
           {
             "source": "nordlb-stv-voris",
@@ -914,8 +806,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "die NORD/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -929,8 +821,8 @@
             "extract": "Öffentliche Sachversicherung Braunschweig, Braunschweig […] 75,00"
           },
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "die NORD/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -939,8 +831,8 @@
         "value": "Aufgenommen als mehrheitlich von der NORD/LB gehaltener Versicherer.",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "die NORD/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -954,8 +846,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "der NSGV mit einem Anteil von 12,5 v. H. am Trägerkapital"
           }
         ]
@@ -964,8 +856,8 @@
         "value": 1250,
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "der NSGV mit einem Anteil von 12,5 v. H. am Trägerkapital"
           }
         ]
@@ -979,8 +871,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "das Land Niedersachsen mit einem Anteil von 6,25 v. H. am Trägerkapital"
           }
         ]
@@ -989,8 +881,8 @@
         "value": 625,
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 213",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Sachversicherung Braunschweig, § 4 · S. 52",
             "extract": "das Land Niedersachsen mit einem Anteil von 6,25 v. H. am Trägerkapital"
           }
         ]
@@ -1004,8 +896,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "die Nord/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -1019,8 +911,8 @@
             "extract": "Öffentliche Lebensversicherung Braunschweig, Braunschweig […] 75,00"
           },
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "die Nord/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -1029,8 +921,8 @@
         "value": "Aufgenommen als mehrheitlich von der NORD/LB gehaltener Versicherer.",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "die Nord/LB mit einem Anteil von 75,0 v. H. am Trägerkapital"
           }
         ]
@@ -1044,8 +936,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "der NSGV mit einem Anteil von 12,5 v. H. am Trägerkapital"
           }
         ]
@@ -1054,8 +946,8 @@
         "value": 1250,
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "der NSGV mit einem Anteil von 12,5 v. H. am Trägerkapital"
           }
         ]
@@ -1069,8 +961,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "das Land Niedersachsen mit einem Anteil von 6,25 v. H. am Trägerkapital"
           }
         ]
@@ -1079,8 +971,8 @@
         "value": 625,
         "evidence": [
           {
-            "source": "oevb-satzungen-2015",
-            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 210",
+            "source": "oevb-satzungen-2022",
+            "location": "Satzung der Öffentlichen Lebensversicherung Braunschweig, § 4 · S. 50",
             "extract": "das Land Niedersachsen mit einem Anteil von 6,25 v. H. am Trägerkapital"
           }
         ]
@@ -1152,13 +1044,12 @@
         ]
       },
       "note": {
-        "value": "Aufgenommen, weil neben der NORD/LB auch der Ostdeutsche Sparkassenverband als Gesellschafter geführt wird. Die Liste ist undatiert; Quoten nennt sie nicht.",
+        "value": "Aufgenommen, weil neben der NORD/LB auch der Ostdeutsche Sparkassenverband Gesellschafter ist.",
         "evidence": [
           {
-            "source": "bbmv-gesellschafter",
-            "location": "Gesellschafter · Öffentlich-rechtliche Institute",
-            "extract": "Norddeutsche Landesbank - Girozentrale -, Hannover, Braunschweig, Magdeburg […] Ostdeutscher Sparkassenverband, Berlin",
-            "asOf": null
+            "source": "bbmv-gb-2025",
+            "location": "Gesellschafter · S. 3",
+            "extract": "Norddeutsche Landesbank – Girozentrale –, Hannover, Braunschweig, Magdeburg […] Ostdeutscher Sparkassenverband, Berlin"
           }
         ]
       }
@@ -1190,105 +1081,101 @@
       }
     },
     {
-      "id": "nordlb-ammerlaender-wohnungsbau",
+      "id": "nordlb-nbv",
       "source": "nordlb",
-      "target": "ammerlaender-wohnungsbau",
+      "target": "nbv",
       "quote": {
-        "value": 3226,
+        "value": 4266,
         "evidence": [
           {
             "source": "nl-aoer-2025",
-            "location": "Anhang III.11, sonstige Unternehmen Nr. 1 · S. 63",
-            "extract": "Ammerländer Wohnungsbau-Gesellschaft mbH, Westerstede […] 32,26"
+            "location": "Anhang III.11, sonstige Unternehmen Nr. 18 · S. 63",
+            "extract": "NBV Beteiligungs-GmbH, Hannover […] 42,66"
           }
         ]
       },
       "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der Landessparkasse zu Oldenburg.",
+        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der SaarLB.",
         "evidence": [
           {
-            "source": "ammerland-beteiligungen-2026",
-            "location": "Ammerländer Wohnungsbau GmbH, Beteiligungsverhältnis · S. 10",
-            "extract": "Norddeutsche Landesbank 1.650.000,00 32,26 […] Landessparkasse zu Oldenburg 825.000,00 16,13",
-            "asOf": null
+            "source": "saarlb-bericht",
+            "location": "Anhang, (20) Anteilsbesitz · S. 93",
+            "extract": "NBV Beteiligungs GmbH, Hannover 12,1 21"
           }
         ]
       }
     },
     {
-      "id": "nordlb-gsg-oldenburg",
-      "source": "nordlb",
-      "target": "gsg-oldenburg",
+      "id": "saarlb-nbv",
+      "source": "saarlb",
+      "target": "nbv",
       "quote": {
-        "value": 2222,
+        "value": 2100,
         "evidence": [
           {
-            "source": "nl-aoer-2025",
-            "location": "Anhang III.11, sonstige Unternehmen Nr. 12 · S. 63",
-            "extract": "GSG Oldenburg Bau- und Wohngesellschaft mit beschränkter Haftung, Oldenburg […] 22,22"
+            "source": "saarlb-bericht",
+            "location": "Anhang, (20) Anteilsbesitz · S. 93",
+            "extract": "NBV Beteiligungs GmbH, Hannover 12,1 21"
           }
         ]
       },
       "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der Landessparkasse zu Oldenburg.",
+        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der SaarLB.",
         "evidence": [
           {
-            "source": "gsg-ueber-uns",
-            "location": "Gesellschafterstruktur",
-            "extract": "Jeweils 22,22 Prozent halten die Landessparkasse zu Oldenburg und die Nord/LB.",
-            "asOf": null
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11, sonstige Unternehmen Nr. 18 · S. 63",
+            "extract": "NBV Beteiligungs-GmbH, Hannover […] 42,66"
           }
         ]
       }
     },
     {
-      "id": "nordlb-gewobau-vechta",
+      "id": "nordlb-fl-finanz-leasing",
       "source": "nordlb",
-      "target": "gewobau-vechta",
+      "target": "fl-finanz-leasing",
       "quote": {
-        "value": 2046,
+        "value": 5800,
         "evidence": [
           {
             "source": "nl-aoer-2025",
-            "location": "Anhang III.11, sonstige Unternehmen Nr. 11 · S. 63",
-            "extract": "Gewobau Gesellschaft für Wohnungsbau, Vechta, mbH, Vechta […] 20,46"
+            "location": "Anhang III.11, verbundene Unternehmen Nr. 16 · S. 62",
+            "extract": "FL FINANZ-LEASING GmbH, Wiesbaden […] 58,00"
           }
         ]
       },
       "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der Landessparkasse zu Oldenburg.",
+        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der LBBW.",
         "evidence": [
           {
-            "source": "gewobau-gesellschafter",
-            "location": "Unsere Gesellschafter",
-            "extract": "LzO […] Nord/LB",
-            "asOf": null
+            "source": "lbbw-hgb2025",
+            "location": "Anteilsbesitz, Nr. 183 · S. 48",
+            "extract": "FL FINANZ-LEASING GmbH […] Wiesbaden 17,00"
           }
         ]
       }
     },
     {
-      "id": "nordlb-wohnungsbau-wesermarsch",
-      "source": "nordlb",
-      "target": "wohnungsbau-wesermarsch",
+      "id": "lbbw-fl-finanz-leasing",
+      "source": "lbbw",
+      "target": "fl-finanz-leasing",
       "quote": {
-        "value": 2172,
+        "value": 1700,
         "evidence": [
           {
-            "source": "nl-aoer-2025",
-            "location": "Anhang III.11, sonstige Unternehmen Nr. 22 · S. 63",
-            "extract": "Wohnungsbaugesellschaft Wesermarsch mit beschränkter Haftung, Brake […] 21,72"
+            "source": "lbbw-hgb2025",
+            "location": "Anteilsbesitz, Nr. 183 · S. 48",
+            "extract": "FL FINANZ-LEASING GmbH […] Wiesbaden 17,00"
           }
         ]
       },
       "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der Landessparkasse zu Oldenburg.",
+        "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der LBBW.",
         "evidence": [
           {
-            "source": "wbw-ueber-uns",
-            "location": "Gesellschafter",
-            "extract": "Nord LB - Kreditanstalt Oldenburg […] Landessparkasse zu Oldenburg",
-            "asOf": null
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11, verbundene Unternehmen Nr. 16 · S. 62",
+            "extract": "FL FINANZ-LEASING GmbH, Wiesbaden […] 58,00"
           }
         ]
       }
@@ -1311,7 +1198,7 @@
         "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der LBBW.",
         "evidence": [
           {
-            "source": "lbbw-hgb-2025",
+            "source": "lbbw-hgb2025",
             "location": "Anteilsbesitz, Nr. 186 · S. 48",
             "extract": "GLB GmbH & Co. OHG […] Frankfurt am Main 30,05"
           }
@@ -1327,7 +1214,7 @@
         "value": 3005,
         "evidence": [
           {
-            "source": "lbbw-hgb-2025",
+            "source": "lbbw-hgb2025",
             "location": "Anteilsbesitz, Nr. 186 · S. 48",
             "extract": "GLB GmbH & Co. OHG […] Frankfurt am Main 30,05"
           }
@@ -1343,6 +1230,83 @@
           }
         ]
       }
+    },
+    {
+      "id": "helaba-glb-ohg",
+      "source": "helaba",
+      "target": "glb-ohg",
+      "quote": {
+        "value": 1120,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Einzelabschluss, Anteilsbesitz Nr. 92 · S. 105",
+            "extract": "GLB GmbH & Co. OHG, Frankfurt am Main 11,20 11,20"
+          }
+        ]
+      },
+      "note": {
+        "value": "Gemeinsame Beteiligung mehrerer Landesbanken.",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11, unbeschränkt haftende Gesellschafterin · S. 63",
+            "extract": "die NORD/LB unbeschränkt haftende Gesellschafterin (§ 285 Nr. 11a HGB) GLB GmbH & Co. OHG, Frankfurt am Main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-glb-ohg",
+      "source": "bayernlb",
+      "target": "glb-ohg",
+      "quote": {
+        "value": 630,
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 520",
+            "extract": "GLB GmbH & Co. OHG, Frankfurt am Main direkt 6,3"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Gemeinsame Beteiligung mehrerer Landesbanken.",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11, unbeschränkt haftende Gesellschafterin · S. 63",
+            "extract": "die NORD/LB unbeschränkt haftende Gesellschafterin (§ 285 Nr. 11a HGB) GLB GmbH & Co. OHG, Frankfurt am Main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saarlb-glb-ohg",
+      "source": "saarlb",
+      "target": "glb-ohg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anhang, (20) Anteilsbesitz · S. 93",
+            "extract": "die SaarLB unbeschränkt haftende Gesellschafterin: • GLB GmbH & Co. OHG"
+          }
+        ]
+      },
+      "note": {
+        "value": "Gemeinsame Beteiligung mehrerer Landesbanken.",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11, unbeschränkt haftende Gesellschafterin · S. 63",
+            "extract": "die NORD/LB unbeschränkt haftende Gesellschafterin (§ 285 Nr. 11a HGB) GLB GmbH & Co. OHG, Frankfurt am Main"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils der SaarLB ist in der Anteilsbesitzliste nicht angegeben."
     },
     {
       "id": "nordlb-voeb-immobilienanalyse",
@@ -1362,7 +1326,7 @@
         "value": "Aufgenommen als gemeinsame Beteiligung der NORD/LB und der LBBW.",
         "evidence": [
           {
-            "source": "lbbw-hgb-2025",
+            "source": "lbbw-hgb2025",
             "location": "Anteilsbesitz, Nr. 185 · S. 48",
             "extract": "GbR VÖB-ImmobilienAnalyse […] Bonn 25,00 20,00"
           }
@@ -1377,7 +1341,7 @@
         "value": 2500,
         "evidence": [
           {
-            "source": "lbbw-hgb-2025",
+            "source": "lbbw-hgb2025",
             "location": "Anteilsbesitz, Nr. 185 · S. 48",
             "extract": "GbR VÖB-ImmobilienAnalyse […] Bonn 25,00 20,00"
           }
@@ -1387,7 +1351,7 @@
         "value": "Die LBBW weist 25,00 % Kapitalanteil und 20,00 % Stimmrechte aus.",
         "evidence": [
           {
-            "source": "lbbw-hgb-2025",
+            "source": "lbbw-hgb2025",
             "location": "Anteilsbesitz, Nr. 185 · S. 48",
             "extract": "GbR VÖB-ImmobilienAnalyse […] Bonn 25,00 20,00"
           }
@@ -1395,52 +1359,37 @@
       }
     },
     {
-      "id": "ni-nlg",
-      "source": "ni",
-      "target": "nlg",
+      "id": "bayernlb-voeb-immobilienanalyse",
+      "source": "bayernlb",
+      "target": "voeb-immobilienanalyse",
       "quote": {
-        "value": 5186,
+        "value": 2000,
         "evidence": [
           {
-            "source": "ni-beteiligungsbericht-2025",
-            "location": "Niedersächsische Landgesellschaft, Gesellschafter · S. 249",
-            "extract": "Land Niedersachsen 421 51,86"
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 519",
+            "extract": "GbR VÖB-ImmobilienAnalyse, Bonn […] indirekt 20,0"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 519",
+            "extract": "GbR VÖB-ImmobilienAnalyse, Bonn […] indirekt 20,0"
           }
         ]
       },
       "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung des Landes Niedersachsen und der NORD/LB.",
+        "value": "Die BayernLB weist die Beteiligung als indirekt aus; der unmittelbare Inhaber ist nicht benannt.",
         "evidence": [
           {
-            "source": "nl-aoer-2025",
-            "location": "Anhang III.11, Beteiligungen nach § 340a Abs. 4 Nr. 2 HGB, Nr. 3 · S. 63",
-            "extract": "Niedersächsische Landgesellschaft mbH, Hannover […] 5,56"
-          }
-        ]
-      },
-      "open": "Der Beteiligungsbericht hat den Stand 01.10.2025. Die Quote bezieht sich auf das gezeichnete Kapital einschließlich eigener Anteile."
-    },
-    {
-      "id": "nordlb-nlg",
-      "source": "nordlb",
-      "target": "nlg",
-      "quote": {
-        "value": 556,
-        "evidence": [
-          {
-            "source": "nl-aoer-2025",
-            "location": "Anhang III.11, Beteiligungen nach § 340a Abs. 4 Nr. 2 HGB, Nr. 3 · S. 63",
-            "extract": "Niedersächsische Landgesellschaft mbH, Hannover […] 5,56"
-          }
-        ]
-      },
-      "note": {
-        "value": "Aufgenommen als gemeinsame Beteiligung des Landes Niedersachsen und der NORD/LB.",
-        "evidence": [
-          {
-            "source": "ni-beteiligungsbericht-2025",
-            "location": "Niedersächsische Landgesellschaft, Gesellschafter · S. 249",
-            "extract": "Land Niedersachsen 421 51,86"
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 519",
+            "extract": "GbR VÖB-ImmobilienAnalyse, Bonn […] indirekt 20,0"
           }
         ]
       }
@@ -1470,13 +1419,38 @@
         ]
       },
       "note": {
-        "value": "Aufgenommen als Holdinggesellschaft, an der neben der HanBG auch Förderinstitute anderer Länder beteiligt sind.",
+        "value": "Aufgenommen als gemeinsame Beteiligung der HanBG und der BayernLB.",
         "evidence": [
           {
-            "source": "ni-beteiligungsbericht-2025",
-            "location": "Galintis GmbH & Co. KG, Gesellschafter · S. 59",
-            "extract": "Bayerische Landesbodenkreditanstalt 2.138.940 15,91 […] LfA Förderbank Bayern 916.587 6,82",
-            "asOf": "2025-10-01"
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 520",
+            "extract": "Galintis GmbH & Co. KG, Frankfurt am Main direkt 15,9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-galintis",
+      "source": "bayernlb",
+      "target": "galintis",
+      "quote": {
+        "value": 1590,
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 520",
+            "extract": "Galintis GmbH & Co. KG, Frankfurt am Main direkt 15,9"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Aufgenommen als gemeinsame Beteiligung der HanBG und der BayernLB.",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "4.7 Beteiligung an der Galintis · S. 10",
+            "extract": "An der Galintis wiederum ist die HanBG mit einem Festkapitalanteil von EUR 3.055.628,00 bzw. 22,73 % beteiligt."
           }
         ]
       }

@@ -29,7 +29,7 @@ test("Vom Land führt eine Kette über die NORD/LB zur Öffentlichen Sachversich
   const [list, statutes] = second.quote!.evidence;
   assert.match(list.location, /Nr\. 21 · S\. 63$/);
   assert.match(statutes.extract, /75,0 v\. H\. am Trägerkapital/);
-  assert.match(source(statutes.source).url, /Nds\._MBl\._Nr\._7_2015/);
+  assert.match(source(statutes.source).url, /Nds\._MBl\._Nr\._1_2022/);
 });
 
 test("Die LBS NordWest hat fünf Träger, zusammen 100 %", () => {
@@ -64,4 +64,22 @@ test("Die NORD/LB-Abdeckung der weiteren Ebenen ist teilweise erfasst", () => {
     ["teilweise erfasst"],
   );
   assert.throws(() => reference.profile("galintis"));
+});
+
+test("Gemeinsame Beteiligungen der Landesbanken sind von beiden Seiten belegt", () => {
+  for (const [target, holders] of [
+    ["glb-ohg", ["nordlb", "lbbw", "helaba", "bayernlb", "saarlb"]],
+    ["nbv", ["nordlb", "saarlb"]],
+    ["fl-finanz-leasing", ["nordlb", "lbbw"]],
+    ["voeb-immobilienanalyse", ["nordlb", "lbbw", "bayernlb"]],
+    ["galintis", ["hanbg", "bayernlb"]],
+  ] as const)
+    for (const holder of holders)
+      assert.ok(holding(target, holder), holder + " → " + target);
+  assert.equal(
+    holding("voeb-immobilienanalyse", "bayernlb").combined?.value,
+    "zugerechnete Anteile",
+  );
+  for (const gone of ["nlg", "gsg-oldenburg", "gewobau-vechta"])
+    assert.throws(() => atlas.profile(gone), gone);
 });
