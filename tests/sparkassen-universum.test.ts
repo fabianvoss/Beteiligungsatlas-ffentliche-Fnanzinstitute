@@ -27,7 +27,11 @@ const entry = (input: Input, name: string) => {
 
 test("Doppelte Identitäten in der Grundgesamtheit werden abgewiesen", () => {
   rejects((u) => {
-    u.entries.push(structuredClone(entry(u, "Stadtsparkasse Burgdorf")));
+    u.entries.push(
+      structuredClone(
+        u.entries.find((e) => e.name === "Stadtsparkasse Burgdorf")!,
+      ),
+    );
   }, /Doppelt/);
   rejects((u) => {
     entry(u, "Stadtsparkasse Burgdorf").rank = 169;
