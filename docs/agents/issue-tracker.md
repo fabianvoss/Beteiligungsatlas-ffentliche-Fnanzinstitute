@@ -2,6 +2,19 @@
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations. On this Mac, if `gh` is absent from PATH, invoke `~/.local/bin/gh`.
 
+## Cloud sessions: REST only
+
+In Claude Code cloud sessions `gh issue`, `gh pr` and every other GraphQL-backed command are refused. Use `gh api` with `R=repos/fabianvoss/beteiligungsatlas-ffentliche-fnanzinstitute` instead of the porcelain below:
+
+- **Read**: `gh api $R/issues/<n>` and `gh api $R/issues/<n>/comments`
+- **List**: `gh api "$R/issues?state=open&per_page=100"`. PRs are included; drop entries with a `pull_request` key.
+- **Create**: `gh api $R/issues -f title="..." -F body=@<file> -f "labels[]=ready-for-agent"`
+- **Comment**: `gh api $R/issues/<n>/comments -F body=@<file>`
+- **Close**: `gh api -X PATCH $R/issues/<n> -f state=closed -f state_reason=completed`
+- **Labels**: `gh api $R/issues/<n>/labels -f "labels[]=..."`, remove with `gh api -X DELETE $R/issues/<n>/labels/<label>`
+- **Sub-issues and blocking**: the `gh api` forms given under Conventions.
+- **Open a PR**: `gh api $R/pulls -f title="..." -f head=<branch> -f base=main -F draft=true -F body=@<file>`
+
 ## Conventions
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.

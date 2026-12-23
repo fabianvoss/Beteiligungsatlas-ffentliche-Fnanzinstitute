@@ -1,0 +1,5 @@
+# Ausbaureihenfolge
+
+- **2026-12-23**: Ausgangslage: Stufe 1 der [Spec #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1) (Tickets #2 bis #8 und #44) abgeschlossen, 35 Tickets (#9 bis #43) offen.
+- **2026-12-23**: Die Leitung beginnt mit den Tickets ohne neuen Quellenbedarf, weil die [Cloud-Umgebung](cloud-umgebung.md) Quellen sperrte. Zuerst #9 (Kapitalrechnung) und #15 (Suche und Hierarchie), weil von ihnen die meisten Tickets abhängen, dazu #22 (Export und Import) als unabhängiges Ticket. Danach #10, #13, #16, #17, #19 bis #21.
+- **2026-12-23**: Recherche-Tickets ohne offene Vorgänger: #11, #18, #24, #25, #29, #35, #39, #40, #41, #42.

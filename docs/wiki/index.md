@@ -1,0 +1,16 @@
+# Projekt-Wiki
+
+Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten halten fest, was wann galt. Den aktuellen Stand zeigen Code, [Spec #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1) und die Tickets. Überholte Einträge bleiben stehen und werden als überholt markiert.
+
+## Zusammenarbeit
+
+- [Arbeitsweise und Befugnisse](arbeitsweise.md): was der Projektinhaber entschieden hat und wie gemergt wird
+- [Skills](skills.md): welche Skills aufgenommen und welche ausgelassen wurden, mit Gründen
+
+## Umgebung
+
+- [Cloud-Umgebung](cloud-umgebung.md): Netzwerksperren, `gh`-Grenzen und Browser-Tests in Cloud-Sitzungen
+
+## Planung
+
+- [Ausbaureihenfolge](ausbaureihenfolge.md): Reihenfolge der Tickets und ihre Begründung
