@@ -1,5 +1,11 @@
-import { useId, useMemo } from "react";
-import { ArrowRight, ArrowUpDown, ChevronRight, Percent } from "lucide-react";
+import { useId, useMemo, useRef } from "react";
+import {
+  ArrowRight,
+  ArrowUpDown,
+  ChevronRight,
+  Percent,
+  RotateCcw,
+} from "lucide-react";
 import { atlas, euro, percent } from "./model.ts";
 import type { CapitalShare, OpenReason, Share } from "./shares.ts";
 import { Proof } from "./evidence.tsx";
@@ -54,6 +60,7 @@ function ShareRow({
   label: string;
   select: Select;
 }) {
+  const { total, known } = atlas.capitalShare(source, target);
   return (
     <button
       className="share-row"
@@ -61,7 +68,9 @@ function ShareRow({
     >
       <span>{label}</span>
       <span>
-        {shown(atlas.capitalShare(source, target).total)}{" "}
+        {total.state === "offen" && known.state === "berechnet"
+          ? "mindestens " + shown(known)
+          : shown(total)}{" "}
         <ChevronRight size={15} />
       </span>
     </button>
@@ -84,8 +93,8 @@ export function IndirectShares({ id, select }: { id: string; select: Select }) {
       <h3 id={heading}>Mittelbare Beteiligungen</h3>
       {above.length + below.length > 0 ? (
         <p>
-          Gesamter Kapitalanteil einschließlich der Anteile über
-          Zwischengesellschaften.
+          Angegeben ist der Gesamtanteil, unmittelbar und über
+          Zwischengesellschaften, soweit erfasst.
         </p>
       ) : (
         <p>Keine mittelbare Beteiligung erfasst.</p>
@@ -181,6 +190,43 @@ function reasonText(open: OpenReason) {
   }[open.reason];
 }
 
+/** What limits the figures, next to the figures. */
+function Limits({ share }: { share: CapitalShare }) {
+  const listed = share.incomplete.toSorted(alphabetical);
+  const notes = new Set(
+    share.paths
+      .flatMap((path) => path.steps)
+      .flatMap((s) => atlas.relationship(s.id).note?.value ?? []),
+  );
+  return (
+    <>
+      {share.trusts.map((r) => (
+        <p key={r.id}>
+          {short(r.target)} handelt für {short(r.source)} als Treuhänder. Die
+          wirtschaftliche Zuordnung des Anteils kann abweichen.
+        </p>
+      ))}
+      {notes.size > 0 && (
+        <p>
+          {notes.size === 1
+            ? "Einordnung: " + [...notes][0]
+            : "Zu mehreren Schritten gibt es Einordnungen im Rechenweg."}
+        </p>
+      )}
+      {listed.length > 0 && (
+        <p>
+          Noch nicht vollständig erfasst ist die Kapitalstruktur von{" "}
+          {listed.length > 6
+            ? listed.slice(0, 5).map(short).join(", ") +
+              ` und ${listed.length - 5} weiteren`
+            : names(listed)}
+          . Darüber sind weitere mittelbare Anteile möglich.
+        </p>
+      )}
+    </>
+  );
+}
+
 function Result({ share }: { share: CapitalShare }) {
   const { total, direct, indirect, known } = share;
   if (total.state === "nicht erfasst")
@@ -192,8 +238,10 @@ function Result({ share }: { share: CapitalShare }) {
           {short(share.source)} zu {short(share.target)}. Das schließt eine
           Beteiligung nicht aus.
         </p>
+        <Limits share={share} />
       </section>
     );
+  const partly = total.state === "offen" && known.state === "berechnet";
   return (
     <section
       className="balance share-result"
@@ -202,8 +250,18 @@ function Result({ share }: { share: CapitalShare }) {
     >
       Kapitalanteil {short(share.source)} an {short(share.target)}
       <dl>
-        <div className="total">
-          <dt>Gesamt</dt>
+        {partly && (
+          <div className="total">
+            <dt>Mindestens belegt</dt>
+            <dd>{shown(known)}</dd>
+          </div>
+        )}
+        <div className={partly ? undefined : "total"}>
+          <dt>
+            {total.state === "berechnet" && share.incomplete.length
+              ? "Gesamt, soweit erfasst"
+              : "Gesamt"}
+          </dt>
           <dd>{shown(total)}</dd>
         </div>
         <div>
@@ -214,12 +272,6 @@ function Result({ share }: { share: CapitalShare }) {
           <dt>Mittelbar</dt>
           <dd>{indirect.state === "nicht erfasst" ? "–" : shown(indirect)}</dd>
         </div>
-        {total.state === "offen" && known.state === "berechnet" && (
-          <div>
-            <dt>Belegter Teil</dt>
-            <dd>{shown(known)}</dd>
-          </div>
-        )}
       </dl>
       {share.open.length > 0 && (
         <>
@@ -231,6 +283,7 @@ function Result({ share }: { share: CapitalShare }) {
           </ul>
         </>
       )}
+      <Limits share={share} />
     </section>
   );
 }
@@ -277,6 +330,9 @@ function PathCard({ path, select }: { path: Path; select: Select }) {
             ) : (
               <small>Veröffentlichte Quote, Beträge nicht belegt</small>
             )}
+            {r.note?.value && (
+              <small className="context">Einordnung: {r.note.value}</small>
+            )}
             {step.input !== "offen" && (
               <Proof
                 items={
@@ -305,6 +361,15 @@ function PathCard({ path, select }: { path: Path; select: Select }) {
   );
 }
 
+const summaryUse: Record<CapitalShare["summaries"][number]["use"], string> = {
+  Vergleich:
+    "Er enthält dieselben Einzelanteile, dient dem Vergleich und wird nicht addiert.",
+  "ersetzt Einzelanteile":
+    "Er ersetzt in der Summe die Einzelanteile, weil sie nicht vollständig belegt sind.",
+  "nicht aufteilbar":
+    "Welcher Teil davon der gewählten Institution zuzurechnen ist, lässt sich aus dem Bestand nicht ableiten. Er wird nicht addiert.",
+};
+
 function Calculation({
   share,
   select,
@@ -312,13 +377,12 @@ function Calculation({
   share: CapitalShare;
   select: Select;
 }) {
-  const { paths, summaries, institutional, total, known, incomplete } = share;
+  const { paths, summaries, institutional, total, known } = share;
   const replacing = summaries.filter((s) => s.use === "ersetzt Einzelanteile");
   const terms = [
     ...paths.filter((p) => !p.replaced).map((p) => p.share),
-    ...replacing.map((s) => s.share),
+    ...replacing.flatMap((s) => (s.share ? [s.share] : [])),
   ].filter((s) => s.state === "berechnet");
-  const listed = incomplete.toSorted(alphabetical);
   return (
     <>
       <Result share={share} />
@@ -360,9 +424,7 @@ function Calculation({
               </div>
               <p>
                 Veröffentlichter Wert für {names(s.members)} zusammen.{" "}
-                {s.use === "Vergleich"
-                  ? "Er enthält dieselben Einzelanteile, dient dem Vergleich und wird nicht addiert."
-                  : "Er ersetzt in der Summe die Einzelanteile, weil sie nicht vollständig belegt sind."}
+                {summaryUse[s.use]}
               </p>
               <Proof
                 items={[...s.published.evidence, ...s.breakdown]}
@@ -407,54 +469,88 @@ function Calculation({
           )}
         </section>
       )}
-      {listed.length > 0 && (
-        <section>
-          <h3>Grenzen der Berechnung</h3>
-          <p>
-            Noch nicht vollständig erfasst ist die Kapitalstruktur von{" "}
-            {listed.length > 6
-              ? listed.slice(0, 5).map(short).join(", ") +
-                ` und ${listed.length - 5} weiteren`
-              : names(listed)}
-            . Darüber sind weitere mittelbare Anteile möglich.
-          </p>
-        </section>
-      )}
     </>
   );
 }
 
-/** Everything in the snapshot that reaches further than a single Kapitalbeteiligung. */
-function Overview({ select }: { select: Select }) {
-  const pairs = useMemo(
-    () =>
-      atlas.graph.institutions
-        .flatMap(({ id }) =>
-          atlas
-            .capitalChains(id)
-            .holders.filter((holder) => holder.indirect)
-            .map((holder) => ({ source: holder.id, target: id })),
-        )
-        .sort(
-          (a, b) =>
-            alphabetical(a.source, b.source) ||
-            alphabetical(a.target, b.target),
-        ),
-    [],
-  );
-  if (!pairs.length) return null;
+/** Without a selection every indirect holding, otherwise every pair matching the chosen side. */
+function Overview({
+  source,
+  target,
+  select,
+}: {
+  source?: string;
+  target?: string;
+  select: Select;
+}) {
+  const heading = useId();
+  const { calculated, open } = useMemo(() => {
+    const pairs = target
+      ? atlas
+          .capitalChains(target)
+          .holders.map(({ id }) => ({ source: id, target }))
+      : source
+        ? atlas
+            .capitalChains(source)
+            .investments.map(({ id }) => ({ source, target: id }))
+        : atlas.graph.institutions.flatMap(({ id }) =>
+            atlas
+              .capitalChains(id)
+              .holders.filter((holder) => holder.indirect)
+              .map((holder) => ({ source: holder.id, target: id })),
+          );
+    pairs.sort(
+      (a, b) =>
+        alphabetical(a.source, b.source) || alphabetical(a.target, b.target),
+    );
+    const isOpen = (pair: (typeof pairs)[number]) =>
+      atlas.capitalShare(pair.source, pair.target).total.state === "offen";
+    return {
+      calculated: pairs.filter((pair) => !isOpen(pair)),
+      open: pairs.filter(isOpen),
+    };
+  }, [source, target]);
+  const chosen = target ?? source;
+  if (!calculated.length && !open.length)
+    return chosen ? (
+      <p>
+        {target
+          ? `Im Bestand ist keine Kapitalbeteiligung an ${short(target)} erfasst.`
+          : `Im Bestand ist keine Kapitalbeteiligung von ${short(chosen)} erfasst.`}
+      </p>
+    ) : null;
+  const rows = (pairs: typeof calculated) =>
+    pairs.map((pair) => (
+      <ShareRow
+        key={pair.source + " " + pair.target}
+        {...pair}
+        label={`${short(pair.source)} an ${short(pair.target)}`}
+        select={select}
+      />
+    ));
   return (
-    <section>
-      <h3>Mittelbare Beteiligungen im Bestand</h3>
-      {pairs.map(({ source, target }) => (
-        <ShareRow
-          key={source + " " + target}
-          source={source}
-          target={target}
-          label={`${short(source)} an ${short(target)}`}
-          select={select}
-        />
-      ))}
+    <section aria-labelledby={heading}>
+      <h3 id={heading}>Gesamtanteile</h3>
+      <p>
+        {target
+          ? `Alle erfassten Beteiligten an ${short(target)}.`
+          : source
+            ? `Alle erfassten Beteiligungen von ${short(source)}.`
+            : "Alle Institutionen, die über Zwischengesellschaften beteiligt sind."}{" "}
+        Angegeben ist der Gesamtanteil, unmittelbar und mittelbar, soweit
+        erfasst.
+      </p>
+      {rows(calculated)}
+      {open.length > 0 && (
+        <details className="share-open">
+          <summary>
+            {open.length === 1
+              ? "1 offener Gesamtanteil"
+              : `${open.length} offene Gesamtanteile`}
+          </summary>
+          {rows(open)}
+        </details>
+      )}
     </section>
   );
 }
@@ -470,6 +566,7 @@ export function ShareCalculation({
   change: Select;
   select: Select;
 }) {
+  const pickers = useRef<HTMLDivElement>(null);
   const ids = (list: { id: string }[]) => list.map((i) => i.id);
   return (
     <>
@@ -478,7 +575,7 @@ export function ShareCalculation({
         Wie viel Kapital hält eine Institution an einer anderen, unmittelbar und
         über Zwischengesellschaften?
       </p>
-      <div className="share-pickers">
+      <div className="share-pickers" ref={pickers}>
         <Picker
           label="Wer hält Anteile?"
           value={source}
@@ -503,13 +600,24 @@ export function ShareCalculation({
           change={(id) => change({ kind: "share", source, target: id })}
         />
       </div>
+      {(source || target) && (
+        <button
+          className="outline share-reset"
+          onClick={() => {
+            change({ kind: "share" });
+            pickers.current?.querySelector("select")?.focus();
+          }}
+        >
+          <RotateCcw size={14} /> Auswahl zurücksetzen
+        </button>
+      )}
       {source && target ? (
         <Calculation
           share={atlas.capitalShare(source, target)}
           select={select}
         />
       ) : (
-        <Overview select={select} />
+        <Overview source={source} target={target} select={select} />
       )}
     </>
   );

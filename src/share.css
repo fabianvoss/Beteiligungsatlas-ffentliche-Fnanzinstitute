@@ -83,9 +83,6 @@
   margin: 0;
   padding: 8px 0;
 }
-.panel .share-result > p:last-child {
-  margin-bottom: 0;
-}
 .share-result dt {
   font-size: 14px;
   color: inherit;
@@ -150,6 +147,24 @@
 .panel .note {
   color: var(--muted);
   font-size: 13px;
+}
+.share-step small.context {
+  display: block;
+  margin-top: 4px;
+  color: #dedaff;
+}
+.panel .share-result > p {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+.panel .share-reset {
+  font-size: 13px;
+  padding: 6px 12px;
+  margin-bottom: 0;
+}
+.share-open {
+  margin-top: 14px;
+  font-size: 14px;
 }
 .share-step small.open {
   color: #f7c37e;

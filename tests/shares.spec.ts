@@ -23,7 +23,8 @@ test("Der Anteil Niedersachsens an der NORD/LB ist von der Karte aus mit jedem P
   await holder.selectOption({ label: "Land Niedersachsen" });
   await expect(holder).toBeFocused();
   await target.selectOption({ label: "NORD/LB" });
-  await expect(result).toContainText("Gesamt58,11 %");
+  await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
+  await expect(result).toContainText("FIDES Delta und FIDES Gamma");
   await expect(result).toContainText("Unmittelbar9,12 %");
   await expect(result).toContainText("Mittelbar48,99 %");
   await expect(paths).toHaveCount(2);
@@ -73,7 +74,7 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
     await section.getByRole("button", { name: other }).click();
     await expect(holder).toHaveValue("ni");
     await expect(target).toHaveValue("nordlb");
-    await expect(result).toContainText("Gesamt58,11 %");
+    await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
     await panel.getByRole("button", { name: "Schließen" }).click();
   }
 });
@@ -86,8 +87,8 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("bw");
   await target.selectOption("lbbw");
+  await expect(result).toContainText("Mindestens belegt26,88 %");
   await expect(result).toContainText("Gesamtoffen");
-  await expect(result).toContainText("Belegter Teil26,88 %");
   await expect(result).toContainText(
     "Land Baden-Württemberg an Landesbeteiligungen BW",
   );
@@ -110,4 +111,73 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   await target.selectOption("ni");
   await panel.getByRole("button", { name: "Richtung tauschen" }).click();
   await expect(result).toContainText("58,11 %");
+});
+
+test("Einordnungen und Treuhand stehen bei Schritt und Ergebnis", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { holder, target, result, paths } = parts(page);
+  await holder.selectOption("svbw");
+  await target.selectOption("lbbw");
+  await expect(result).toContainText("40,53 %");
+  for (const place of [result, paths])
+    await expect(place).toContainText(
+      "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
+    );
+  await holder.selectOption("alpha");
+  await target.selectOption("helaba");
+  await expect(paths).toContainText(
+    "Treuhandschaft für die Sparkassen-Regionalverbände",
+  );
+  await holder.selectOption("beta");
+  await expect(result).toContainText(
+    "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
+  );
+});
+
+test("Der historische Datenstand nennt den Gruppenwert und die Grenze der erfassten Summe", async ({
+  page,
+}) => {
+  const historical = new URL(url);
+  historical.searchParams.set("datenstand", "nordlb-2025-12-31");
+  await page.goto(historical.href);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result } = parts(page);
+  await holder.selectOption("ni");
+  await target.selectOption("nordlb");
+  await expect(result).toContainText("Gesamt, soweit erfasst9,12 %");
+  await expect(result).toContainText("HanBG");
+  const summary = panel.getByRole("region", {
+    name: "Veröffentlichte Zusammenfassung",
+  });
+  await expect(summary).toContainText("58,11 %");
+  await expect(summary).toContainText("wird nicht addiert");
+});
+
+test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichbar", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const search = page.getByRole("searchbox");
+  await search.fill("LBBW");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result } = parts(page);
+  const list = panel.getByRole("region", { name: "Gesamtanteile" });
+  await expect(target).toHaveValue("lbbw");
+  await expect(list.getByRole("button", { name: /SVBW/ })).toBeVisible();
+  await expect(list).not.toContainText("NORD/LB");
+  const open = list.getByRole("button", { name: /Land Baden-Württemberg/ });
+  await expect(open).toBeHidden();
+  await list.getByText("1 offener Gesamtanteil").click();
+  await expect(open).toContainText("mindestens 26,88 %");
+  await open.click();
+  await expect(result).toContainText("Mindestens belegt26,88 %");
+  await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
+  await expect(holder).toHaveValue("");
+  await expect(holder).toBeFocused();
+  await expect(target).toHaveValue("");
+  await expect(list).toContainText("Land Niedersachsen an NORD/LB");
 });

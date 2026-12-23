@@ -201,26 +201,29 @@ export function capitalShares(
     }
     return { paths, more: false };
   }
-  /** Published summaries at the target whose members the source holds in equal measure. */
+  /** Published summaries at the target that contain the source or whose members it holds in equal measure. */
   function summaries(
     source: string,
     target: string,
     paths: { steps: Step[]; share: Share }[],
+    visited: string[],
   ) {
     const comparable = profile(target).structure.groups.flatMap((g) => {
       if (g.published.value === null) return [];
       const weights: Share[] = g.members.map(({ source: member }) =>
         member === source
           ? calculated(whole, true)
-          : calculate(source, member).total,
+          : calculate(source, member, visited).total,
       );
       const [weight] = weights;
-      if (
-        weight.state !== "berechnet" ||
-        weights.some((w) => w.state !== "berechnet" || !equal(w, weight))
-      )
-        return [];
+      const divisible = weights.every(
+        (w) =>
+          w.state === "berechnet" &&
+          weight.state === "berechnet" &&
+          equal(w, weight),
+      );
       const members = g.members.map((r) => r.source);
+      if (!divisible && !members.includes(source)) return [];
       const last = paths
         .map((p) => p.steps.at(-1)!)
         .filter((s) => members.includes(s.source));
@@ -231,11 +234,15 @@ export function capitalShares(
           members,
           published: g.published,
           breakdown: g.breakdown,
-          share: product([
-            weight,
-            calculated(reduce(BigInt(g.published.value), 10000n), false),
-          ]),
+          /** The source's part of the published value, if it can be told. */
+          share: divisible
+            ? product([
+                weight,
+                calculated(reduce(BigInt(g.published.value), 10000n), false),
+              ])
+            : null,
           needed:
+            divisible &&
             last.some((s) => s.reason) &&
             !last.some((s) => s.reason?.reason === "Quellenkonflikt"),
         },
@@ -244,19 +251,20 @@ export function capitalShares(
     return comparable.map(({ needed, ...g }) => ({
       ...g,
       /** A summary only ever stands in for its members, it is never added to them. */
-      use:
-        needed &&
-        !comparable.some(
-          (other) =>
-            other.id !== g.id &&
-            other.needed &&
-            other.members.some((id) => g.members.includes(id)),
-        )
+      use: !g.share
+        ? ("nicht aufteilbar" as const)
+        : needed &&
+            !comparable.some(
+              (other) =>
+                other.id !== g.id &&
+                other.needed &&
+                other.members.some((id) => g.members.includes(id)),
+            )
           ? ("ersetzt Einzelanteile" as const)
           : ("Vergleich" as const),
     }));
   }
-  function calculate(source: string, target: string) {
+  function calculate(source: string, target: string, visited: string[] = []) {
     const recorded = chains(source, target)
       .sort((a, b) => a.length - b.length)
       .map((chain) => {
@@ -264,8 +272,15 @@ export function capitalShares(
         return { steps, share: product(steps.map((s) => s.share)) };
       });
     const circular = circles(source, target);
-    const groups = circular.length ? [] : summaries(source, target, recorded);
-    const replacing = groups.filter((g) => g.use === "ersetzt Einzelanteile");
+    const groups =
+      !recorded.length || circular.length || visited.includes(target)
+        ? []
+        : summaries(source, target, recorded, [...visited, target]);
+    const replacing = groups.flatMap((g) =>
+      g.use === "ersetzt Einzelanteile" && g.share
+        ? [{ members: g.members, share: g.share }]
+        : [],
+    );
     const paths = recorded.map((p) => ({
       ...p,
       /** Covered by a published summary that takes its place in the total. */
@@ -310,8 +325,16 @@ export function capitalShares(
   function capitalShare(source: string, target: string) {
     if (source === target)
       throw Error("Ausgangs- und Zielinstitution sind identisch: " + source);
+    const result = calculate(source, target);
+    const holders = new Set(
+      result.paths.flatMap((p) => p.steps.map((s) => s.source)),
+    );
     return {
-      ...calculate(source, target),
+      ...result,
+      /** Holders on these paths act for someone else, so the economic attribution may differ. */
+      trusts: connections.filter(
+        (r) => r.kinds.includes("Treuhand") && holders.has(r.target),
+      ),
       /** Institutions whose own Kapitalstruktur may still hide further paths. */
       incomplete: [...upstream(target, source)].filter((id) =>
         ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),

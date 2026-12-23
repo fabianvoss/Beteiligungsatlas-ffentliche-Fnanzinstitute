@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
 import { example } from "./example.ts";
-import { atlas } from "../src/model.ts";
+import { atlas, reference } from "../src/model.ts";
 
 const evidence = [
   { source: "register", location: "Tabelle 1", extract: "Beispieldaten" },
@@ -227,10 +227,10 @@ test("Ein Kreis außerhalb der Beteiligungskette berührt das Ergebnis nicht", (
   assert.deepEqual(share.open, []);
 });
 
-const group = (id: string, members: string[], bp: number) => ({
+const group = (id: string, members: string[], bp: number, target = "C") => ({
   id,
   short: id,
-  target: "C",
+  target,
   members,
   published: { value: bp, evidence },
 });
@@ -291,7 +291,10 @@ test("Ein Gruppenwert ersetzt nichts, wenn die Mitglieder unterschiedlich zugere
   ).capitalShare("A", "C");
   assert.equal(share.total.state, "offen");
   assert.deepEqual(share.open, [{ reason: "offene Quote", connection: "B-C" }]);
-  assert.deepEqual(share.summaries, []);
+  assert.deepEqual(
+    share.summaries.map((s) => s.use),
+    ["nicht aufteilbar"],
+  );
 });
 
 test("Überschneidende Gruppenwerte ersetzen keine Einzelanteile", () => {
@@ -450,4 +453,60 @@ test("Die Suche nach institutionellen Verbindungen endet auch bei Kreisen und k�
   assert.equal(total.state, "nicht erfasst");
   assert.equal(institutional.paths.length, 10);
   assert.equal(institutional.more, true);
+});
+
+test("Ein Gruppenwert mit der Ausgangsinstitution bleibt auch ohne Aufteilung sichtbar und wird nicht addiert", () => {
+  // The historical stand does not yet know who holds the HanBG.
+  const share = reference.capitalShare("ni", "nordlb");
+  assert.equal(share.total.bp, 912);
+  assert.ok(share.incomplete.includes("hanbg"));
+  assert.deepEqual(
+    share.summaries.map((s) => [s.published.value, s.members, s.use]),
+    [[5811, ["hanbg", "ni"], "nicht aufteilbar"]],
+  );
+});
+
+test("Gruppenwerte zu wechselseitig Beteiligten lassen die Rechnung enden", () => {
+  const { capitalShare } = network(
+    [
+      ["B", "C", "10/100"],
+      ["C", "B", "10/100"],
+      ["X", "C", "10/100"],
+      ["X", "B", "10/100"],
+      ["A", "D", "10/100"],
+    ],
+    {
+      groups: [
+        group("Gruppe C", ["B", "X"], 2000, "C"),
+        group("Gruppe B", ["C", "X"], 2000, "B"),
+      ],
+    },
+  );
+  assert.equal(capitalShare("A", "C").total.state, "nicht erfasst");
+  assert.equal(capitalShare("X", "C").total.state, "offen");
+  assert.equal(capitalShare("B", "C").total.state, "offen");
+});
+
+test("Belegte Treuhand eines Beteiligten begleitet das Ergebnis", () => {
+  const atlas = network(
+    [
+      ["A", "C", "10/100"],
+      ["X", "C", "10/100"],
+    ],
+    {
+      relationships: [
+        {
+          id: "T~A",
+          source: "T",
+          target: "A",
+          role: { value: "Treuhand", evidence },
+        },
+      ],
+    },
+  );
+  assert.deepEqual(
+    atlas.capitalShare("A", "C").trusts.map((r) => [r.source, r.target]),
+    [["T", "A"]],
+  );
+  assert.deepEqual(atlas.capitalShare("X", "C").trusts, []);
 });

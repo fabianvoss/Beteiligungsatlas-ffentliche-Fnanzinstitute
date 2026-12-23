@@ -26,12 +26,13 @@ Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institu
 
 ## Beteiligung berechnen
 
-Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
+Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis. Ohne vollständige Auswahl zeigt eine Liste die passenden Gesamtanteile, offene sind eingeklappt.
 
-- **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind.
-- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Der Grund und der belegte Teil bleiben sichtbar.
+- **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis.
+- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Der Grund bleibt sichtbar, der belegte Teil steht als Mindestwert im Vordergrund.
 - **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft oder Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
-- **Grenzen.** Die Ansicht nennt Institutionen auf dem Weg zum Ziel, deren Kapitalstruktur noch nicht vollständig erfasst ist. Über sie können weitere mittelbare Anteile bestehen.
+- **Grenzen.** Sind Kapitalstrukturen auf dem Weg zum Ziel noch nicht vollständig erfasst, heißt das Ergebnis „Gesamt, soweit erfasst“ und nennt die betroffenen Institutionen. Über sie können weitere mittelbare Anteile bestehen.
+- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, das Ergebnis nennt sie oder verweist bei mehreren auf den Rechenweg. Eine erfasste Treuhandbeziehung eines Beteiligten nennt das Ergebnis ausdrücklich.
 
 ## Zwischen Profilen und Karte wechseln
 
