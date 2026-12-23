@@ -9,8 +9,8 @@ Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.20
 ## Stand
 
 - 23 mit Quote für 2025, Summe dieser Quoten: 65,29 %
-- 3 nur mit älterem Wert (Hinweis)
-- 11 ohne Fund (Suche läuft noch)
+- 4 nur mit älterem Wert (Hinweis)
+- 10 ohne Fund
 
 ## Vollständige Verteilung
 
@@ -21,7 +21,7 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | Nr. | Sparkasse | Quote 2025 | Älterer Wert (Hinweis) | Seite | Quelle |
 |--:|---|--:|--:|--:|---|
 | 1 | Sparkasse Hannover | 16,66 % | – | 65 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/sparkasse_hannover_geschaeftsbericht_2025.pdf?stref=iconbox) |
-| 2 | Landessparkasse zu Oldenburg | – | – | – | ohne Fund |
+| 2 | Landessparkasse zu Oldenburg | – | 8,08 % (2023) | 7 | [Bericht 2023](https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Nachhaltigkeitsbericht_2023.pdf?n=true) |
 | 3 | Sparkasse Hildesheim Goslar Peine | – | 8,87 % (2024) | 47 | [Bericht 2024](https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true) |
 | 4 | Sparkasse Osnabrück | 6,56 % | – | 35 | [Bericht 2025](https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2025.pdf?n=true) |
 | 5 | Sparkasse Celle-Gifhorn-Wolfsburg | 5,59 % | – | 45 | [Bericht 2025](https://www.sparkasse-cgw.de/content/dam/myif/spk-gifhorn-wolfsburg/work/download/de/ihre-sparkasse/Gesch%C3%A4ftsbericht_2025.pdf?n=true) |
@@ -67,6 +67,14 @@ Sofern nichts anderes vermerkt ist, stehen die Sätze im Anhang des Jahresabschl
 > Daneben ist die Sparkasse am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 16,66 Prozent beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Absatz 3 Satz 2 HGB.
 
 <https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/sparkasse_hannover_geschaeftsbericht_2025.pdf?stref=iconbox>
+
+### 2 Landessparkasse zu Oldenburg (Geschäftsjahr 2023, Seite 7)
+
+> Beteiligungen | Anteil in % | Direkte Beteiligung […] Beteiligungen S-Finanzgruppe | Niedersächsischer Sparkassen- und Giroverband | 8,08 | Ja
+
+<https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Nachhaltigkeitsbericht_2023.pdf?n=true>
+
+**Nicht aus dem Anhang**, sondern aus der Beteiligungsliste im Nachhaltigkeitsbericht 2023. „Stammkapital“ wird dort nicht genannt, die Bezugsgröße ist also nicht ausdrücklich belegt. Der Jahresbericht 2025 der LzO ist ein Auszug ohne diese Angabe.
 
 ### 3 Sparkasse Hildesheim Goslar Peine (Geschäftsjahr 2024, Seite 47)
 
@@ -248,10 +256,22 @@ Der Bericht der Stadtsparkasse Burgdorf liegt auf der Website der Sparkasse Hann
 
 <https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf?stref=iconbox>
 
-## Unterbeteiligte und mittelbare Anteile
+## Auffälligkeiten
 
-Keiner der zitierten Auszüge gibt an, dass die Quote unterbeteiligte oder mittelbare Anteile enthält. Ob die Quoten solche Anteile enthalten, ist damit nicht belegt.
+- **Melle:** Die auf der Website veröffentlichte Datei für 2025 trägt auf dem Titel „Entwurf“.
+- **Northeim:** Der Bericht 2025 nennt den Verband „Niedersächsischer Sparkassen- und Giroverband“.
+- **Rotenburg Osterholz:** Quote mit Punkt statt Komma gedruckt („2.88 %“).
+- **Zugang:** Aktuelle Jahresabschlüsse liegen oft nur im Unternehmensregister. Für die Sparkassen ohne Fund wäre ein Abruf von Hand der nächste Schritt.
 
 ## Ohne Fund: wo gesucht wurde
 
-Für die übrigen Sparkassen läuft die Suche noch; die Fundorte werden nach Abschluss je Sparkasse eingetragen.
+- **13 Sparkasse Lüneburg:** Website (Publikationsseiten): nur Offenlegungsberichte 2021 bis 2025, kein Geschäftsbericht; 2025 ohne Angabe. Beteiligungsbericht der Hansestadt Lüneburg (Stand 2024) ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **14 Sparkasse LeerWittmund:** Website: kein Geschäftsbericht gefunden; der Offenlegungsbericht ohne Jahreszahl hat keine Textebene und wurde nicht gelesen. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **15 Sparkasse Aurich-Norden in Ostfriesland:** Website: kein aktueller Jahresabschluss gefunden; Offenlegungsbericht 2025 ohne Angabe. Beteiligungsbericht 2026 des Landkreises Aurich ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **16 Sparkasse Schaumburg:** Website: kein Geschäftsbericht gefunden; der Offenlegungsbericht ohne Jahreszahl hat keine Textebene und wurde nicht gelesen. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **17 Sparkasse Uelzen Lüchow-Dannenberg:** Website: Jahresberichte 2021–2022 und 2025 sowie „jahresbericht.pdf“ enthalten keinen Anhang mit der Quote. Offenlegungsberichte nicht auf die Quote geprüft. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **27 Kreissparkasse Soltau:** Website: nur Pressemitteilungen; Offenlegungsbericht 2021 ohne Angabe. Kreistagsinformation des Heidekreises nicht abrufbar. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **28 Stadtsparkasse Cuxhaven:** Website: kein Geschäftsbericht gefunden; Offenlegungsbericht 2025 ohne Angabe. Beteiligungsberichte der Stadt Cuxhaven 2023 und 2025 ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **30 Sparkasse Wilhelmshaven:** Website: kein Geschäftsbericht gefunden; Offenlegungsbericht 2021 ohne Angabe. Offene Spur: Die Websuche zeigt im Ratsinformationssystem (ratsinfoservice.de/ris/wilhelmshaven, Dokumente 97234 und 134254) 1,23 % für 2020 und 2024; der Server war nicht erreichbar, die Zahl ist **nicht am Original geprüft** und zählt nicht als Fund. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **31 Sparkasse Emden:** Website (Publikationsseiten): kein Bericht gefunden. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **32 Sparkasse Scheeßel:** Website: kein Geschäftsbericht gefunden; Offenlegungsbericht 2023 ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
