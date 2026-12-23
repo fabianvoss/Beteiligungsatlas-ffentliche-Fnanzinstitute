@@ -1,0 +1,237 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadAtlas } from "../src/atlas.ts";
+import { evidence, snapshotOf, type Stake } from "./example.ts";
+
+const role = (value: string) => ({ value, evidence });
+/** A member of a Verband with the share laid down for it, if any. */
+const member = (source: string, target: string, share?: number | string) => ({
+  id: source + "-" + target,
+  source,
+  target,
+  role: role("Mitgliedschaft"),
+  ...(share === undefined
+    ? {}
+    : { associationShare: { value: share, evidence } }),
+});
+const holder = (source: string, target: string, sole = false) => ({
+  id: source + "-" + target,
+  source,
+  target,
+  role: role("Trägerschaft"),
+  ...(sole ? { soleHolder: true } : {}),
+});
+/** "Verband …" is a Verband, "Kreis …" and "Stadt …" are Kommunen. No capital is recorded beside the stakes. */
+function network(
+  relationships: object[],
+  stakes: Stake[] = [],
+  structure: Record<string, string> = {},
+) {
+  const data = snapshotOf(stakes, { relationships, structure });
+  const kinds = { Verband: "Verband", Kreis: "Kommune", Stadt: "Kommune" };
+  for (const i of data.institutions) {
+    i.kind = kinds[i.id.split(" ")[0] as keyof typeof kinds] ?? i.kind;
+    if (!structure[i.id] && !stakes.some(([, target]) => target === i.id))
+      i.structure = "nicht erfasst";
+  }
+  return loadAtlas(data);
+}
+
+test("Der Verbandsanteil gilt über die alleinige Trägerschaft auch an der Sparkasse", () => {
+  const share = network([
+    member("Kreis", "Verband", 6000),
+    member("Stadt", "Verband", 4000),
+    holder("Verband", "Bank", true),
+  ]).capitalShare("Kreis", "Bank");
+  assert.equal(share.total.bp, 6000);
+  // Laid down in the statutes, so nothing about it is rounded.
+  assert.equal(share.total.exact, true);
+  assert.equal(share.direct.state, "nicht erfasst");
+  assert.deepEqual(
+    share.paths.map((p) => p.steps.map((s) => [s.basis, s.share.bp])),
+    [
+      [
+        ["Verbandsanteil", 6000],
+        ["Alleinige Trägerschaft", 10000],
+      ],
+    ],
+  );
+});
+
+test("Ein als Bruch festgelegter Anteil rechnet genau und muss sich mit den übrigen zu 1 ergänzen", () => {
+  const shares = ["7/18", "6/18", "4/18", "1/18"].map((share, i) =>
+    member("Mitglied " + i, "Verband", share),
+  );
+  const atlas = network([...shares, holder("Verband", "Bank", true)]);
+  const { total } = atlas.capitalShare("Mitglied 0", "Bank");
+  assert.deepEqual(total.value, { numerator: 7n, denominator: 18n });
+  assert.equal(total.bp, 3889);
+  assert.equal(total.exact, true);
+  assert.equal(atlas.relationship("Mitglied 0-Verband").associationBp, 3889);
+  assert.equal(atlas.relationship("Mitglied 0-Verband").bp, null);
+  assert.throws(
+    () => network(shares.slice(1)),
+    /Verbandsanteile ergeben nicht 100 %/,
+  );
+  assert.throws(
+    () => network([...shares, member("Weiteres", "Verband", 1)]),
+    /Verbandsanteile ergeben nicht 100 %/,
+  );
+  // Members that are not recorded yet have to be announced.
+  const partial = network(shares.slice(1), [], { Verband: "teilweise" });
+  assert.equal(partial.profile("Verband").association?.complete, false);
+});
+
+test("Ein fehlender Verbandsanteil hält das Ergebnis offen, nichts wird aufgeteilt", () => {
+  const missing = [
+    member("Stadt", "Verband"),
+    member("Stadt", "Verband", null!),
+    {
+      ...member("Stadt", "Verband"),
+      associationShare: { value: 4000, evidence: [] },
+    },
+  ];
+  for (const open of missing) {
+    const { capitalShare } = network([
+      member("Kreis", "Verband", 6000),
+      open,
+      holder("Verband", "Bank", true),
+    ]);
+    const share = capitalShare("Stadt", "Bank");
+    assert.equal(share.total.state, "offen");
+    assert.equal(share.known.state, "nicht erfasst");
+    assert.deepEqual(share.open, [
+      { reason: "offene Quote", connection: "Stadt-Verband" },
+    ]);
+    assert.deepEqual(share.incomplete, ["Verband"]);
+    assert.equal(capitalShare("Kreis", "Bank").total.bp, 6000);
+  }
+});
+
+test("Mitgliedschaften ohne jeden Verbandsanteil bleiben außerhalb der Kette", () => {
+  const { capitalShare, capitalNet } = network([
+    member("Kreis", "Verband"),
+    member("Stadt", "Verband"),
+    holder("Verband", "Bank", true),
+    member("Bank", "Verband B"),
+  ]);
+  const share = capitalShare("Kreis", "Bank");
+  assert.equal(share.total.state, "nicht erfasst");
+  assert.deepEqual(
+    share.institutional.paths.map((p) => p.map((r) => r.id)),
+    [["Kreis-Verband", "Verband-Bank"]],
+  );
+  assert.deepEqual(capitalNet("Kreis").stakes, []);
+  assert.deepEqual(
+    capitalNet("Bank").stakes.map((s) => [s.source, s.share.total.bp]),
+    [["Verband", 10000]],
+  );
+});
+
+test("Hält ein Verband selbst Kapital, rechnet die Kette dort mit der Kapitalquote weiter", () => {
+  const { capitalShare } = network(
+    [
+      member("Sparkasse A", "Verband", "1/3"),
+      member("Sparkasse B", "Verband", "2/3"),
+      // Without a share beside complete ones.
+      member("Zweckverband", "Verband"),
+      holder("Kreis", "Sparkasse A", true),
+    ],
+    [["Verband", "Landesbank", "30/100"]],
+  );
+  const share = capitalShare("Kreis", "Landesbank");
+  assert.deepEqual(share.total.value, { numerator: 1n, denominator: 10n });
+  assert.deepEqual(
+    share.paths[0].steps.map((s) => s.basis),
+    ["Alleinige Trägerschaft", "Verbandsanteil", "Kapitalquote"],
+  );
+  assert.equal(
+    capitalShare("Zweckverband", "Landesbank").total.state,
+    "nicht erfasst",
+  );
+});
+
+test("Trägerschaft und Kapitalquote zählen nie doppelt, mehrere Träger ergeben keinen Prozentwert", () => {
+  const { capitalShare } = network(
+    [
+      {
+        ...holder("Land", "Bank", true),
+        capital: { value: "40", evidence },
+      },
+    ],
+    [["Rest", "Bank", "60/100"]],
+  );
+  const share = capitalShare("Land", "Bank");
+  assert.equal(share.total.bp, 4000);
+  assert.equal(share.paths.length, 1);
+  const several = network([holder("Land", "Bank"), holder("Verband", "Bank")]);
+  assert.equal(
+    several.capitalShare("Land", "Bank").total.state,
+    "nicht erfasst",
+  );
+  // A single recorded holder is not proven to be the only one.
+  const single = network([holder("Land", "Bank")]);
+  assert.equal(
+    single.capitalShare("Land", "Bank").total.state,
+    "nicht erfasst",
+  );
+});
+
+test("Vollständige Anteile und die alleinige Trägerschaft lassen keine Lücke, institutionelle Wege wiederholen sie nicht", () => {
+  const share = network([
+    member("Kreis", "Verband", 6000),
+    member("Stadt", "Verband", 4000),
+    holder("Verband", "Bank", true),
+  ]).capitalShare("Kreis", "Bank");
+  assert.deepEqual(share.incomplete, []);
+  assert.deepEqual(share.institutional.paths, []);
+});
+
+test("Ausgeblendete Beziehungsarten zählen auch im Gesamtnetz nicht mit", () => {
+  const { capitalNet } = network([
+    member("Kreis", "Verband", 6000),
+    member("Stadt", "Verband", 4000),
+    holder("Verband", "Bank", true),
+  ]);
+  const pairs = (hidden?: string[]) =>
+    capitalNet("Bank", hidden).stakes.map((s) => s.source);
+  assert.deepEqual(pairs(), ["Verband", "Kreis", "Stadt"]);
+  assert.deepEqual(pairs(["Kapitalbeteiligung"]), pairs());
+  assert.deepEqual(pairs(["Mitgliedschaft"]), ["Verband"]);
+  assert.deepEqual(pairs(["Trägerschaft"]), []);
+});
+
+test("Verbandsanteil und alleinige Trägerschaft werden nur widerspruchsfrei angenommen", () => {
+  const load =
+    (...relationships: object[]) =>
+    () =>
+      network(relationships);
+  assert.throws(
+    load({
+      ...holder("A", "Verband"),
+      associationShare: { value: 1, evidence },
+    }),
+    /ohne Mitgliedschaft/,
+  );
+  assert.throws(load(member("A", "Bank", 10000)), /an einem anderen Ziel/);
+  assert.throws(
+    () => network([member("A", "Verband", 10000)], [["B", "Verband", "1.00"]]),
+    /neben Kapitalbeteiligung/,
+  );
+  assert.throws(load(member("A", "Verband", "3/2")), /nicht 100 %/);
+  assert.throws(
+    load(holder("A", "Bank", true), holder("B", "Bank")),
+    /Weiterer oder ungeklärter Träger/,
+  );
+  assert.throws(
+    load(holder("A", "Bank", true), {
+      ...holder("B", "Bank"),
+      role: { value: "Trägerschaft", evidence: [] },
+    }),
+    /Weiterer oder ungeklärter Träger/,
+  );
+  assert.throws(
+    load({ ...member("A", "Verband"), soleHolder: true }),
+    /ohne belegte Trägerschaft/,
+  );
+});

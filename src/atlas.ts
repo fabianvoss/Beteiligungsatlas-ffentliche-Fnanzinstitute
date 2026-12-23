@@ -1,5 +1,14 @@
 import { z } from "zod";
-import { capitalShares, rounded } from "./shares.ts";
+import {
+  add,
+  capitalShares,
+  equal,
+  greater,
+  reduce,
+  rounded,
+  whole,
+  type Basis,
+} from "./shares.ts";
 
 const text = z.string().trim().min(1);
 const entity = { id: text, short: text };
@@ -97,6 +106,22 @@ export const relationshipKinds = [
 ] as const;
 export type RelationshipKind = (typeof relationshipKinds)[number];
 
+/** Basis points, or the fraction if the statutes lay down one. Either is exact. */
+const associationShare = z.union([
+  z
+    .int()
+    .min(1)
+    .max(10000)
+    .transform((bp) => reduce(BigInt(bp), 10000n)),
+  z
+    .string()
+    .regex(/^[1-9]\d*\/[1-9]\d*$/)
+    .transform((fraction) => {
+      const [numerator, denominator] = fraction.split("/").map(BigInt);
+      return reduce(numerator, denominator);
+    }),
+]);
+
 const quotePrecision = z
   .union([z.literal(1), z.literal(10), z.literal(100)])
   .default(1);
@@ -119,6 +144,10 @@ const relationship = z
     combined: fact(z.enum(["zugerechnete Anteile", "ungeklärt"]))
       .transform((c) => ({ ...c, value: c.value ?? ("ungeklärt" as const) }))
       .optional(),
+    /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
+    associationShare: fact(associationShare.nullable()).optional(),
+    /** The evidence of the Trägerschaft names this holder as the only one. */
+    soleHolder: z.literal(true).optional(),
     note: fact(text).optional(),
     context: evidence,
     open: text.optional(),
@@ -234,6 +263,30 @@ function validate(data: Snapshot) {
       (units.has(r.source) || units.has(r.target))
     )
       throw Error("Unselbstständige Einheit mit Kapitalbeteiligung: " + r.id);
+    if (
+      r.associationShare &&
+      !r.roles.some(
+        (role) => (role.value ?? "Mitgliedschaft") === "Mitgliedschaft",
+      )
+    )
+      throw Error("Verbandsanteil ohne Mitgliedschaft: " + r.id);
+    if (r.soleHolder) {
+      if (units.has(r.target))
+        throw Error("Unselbstständige Einheit mit alleinigem Träger: " + r.id);
+      if (!r.roles.some((role) => role.value === "Trägerschaft"))
+        throw Error("Alleiniger Träger ohne belegte Trägerschaft: " + r.id);
+      const others = relationships.filter(
+        (other) => other.target === r.target && other !== r,
+      );
+      if (
+        others.some((other) =>
+          other.roles.some(
+            (role) => (role.value ?? "Trägerschaft") === "Trägerschaft",
+          ),
+        )
+      )
+        throw Error("Weiterer oder ungeklärter Träger neben: " + r.id);
+    }
   }
   for (const g of groups) {
     unique(g.members);
@@ -283,6 +336,7 @@ function validate(data: Snapshot) {
       r.capital,
       r.quote,
       r.combined,
+      r.associationShare,
     ])
       checkFact(value);
     check(r.note?.evidence, true);
@@ -345,7 +399,10 @@ export type Relationship = {
   target: string;
   kinds: RelationshipKind[];
   kind: string;
+  /** The Kapitalquote. */
   bp: number | null;
+  /** The Verbandsanteil, which is no Kapitalquote. */
+  associationBp?: number | null;
 };
 export type Graph = {
   institutions: Institution[];
@@ -395,6 +452,7 @@ function resolve(
     role.value === null ? [] : [role.value],
   );
   if (hasCapital) kinds.push("Kapitalbeteiligung");
+  const share = r.associationShare?.value ?? null;
   return {
     ...r,
     quote: open && r.quote ? { ...r.quote, value: null } : r.quote,
@@ -402,9 +460,56 @@ function resolve(
     kind: kinds.length ? kinds.join(" und ") : null,
     cents,
     bp,
+    associationBp: share && quote(share.numerator, share.denominator),
   };
 }
 export type Connection = ReturnType<typeof resolve>;
+
+/** The shares a Verband lays down for its members. */
+function associationShares(
+  target: Pick<Snapshot["institutions"][number], "id" | "kind" | "structure">,
+  incoming: Connection[],
+) {
+  const stated = incoming.filter((r) => r.associationShare);
+  if (!stated.length) return null;
+  if (target.kind !== "Verband")
+    throw Error("Verbandsanteil an einem anderen Ziel: " + target.id);
+  if (incoming.some((r) => r.capital || r.quote || r.capitalParticipation))
+    throw Error("Verbandsanteil neben Kapitalbeteiligung: " + target.id);
+  const known = stated.flatMap((r) => r.associationShare?.value ?? []);
+  const total = add(known);
+  const members = incoming.filter(
+    (r) => r.associationShare || r.kinds.includes("Mitgliedschaft"),
+  );
+  // Only "teilweise" leaves room for members that are not recorded yet.
+  if (
+    greater(total, whole) ||
+    (known.length === members.length &&
+      target.structure !== "teilweise" &&
+      !equal(total, whole))
+  )
+    throw Error("Verbandsanteile ergeben nicht 100 %: " + target.id);
+  const complete = known.length === stated.length && equal(total, whole);
+  return {
+    complete,
+    /** Beside complete shares the other members have none, otherwise theirs are open. */
+    rows: complete ? stated : members,
+  };
+}
+
+/** Each institution is measured by one basis only, so that nothing counts twice. */
+function measuredBy(
+  capital: Connection[],
+  association: ReturnType<typeof associationShares>,
+  holders: Connection[],
+): { basis: Basis; rows: Connection[] } {
+  if (capital.length) return { basis: "Kapitalquote", rows: capital };
+  if (association) return { basis: "Verbandsanteil", rows: association.rows };
+  return {
+    basis: "Alleinige Trägerschaft",
+    rows: holders.filter((r) => r.soleHolder),
+  };
+}
 
 function capitalStructure(
   target: Pick<
@@ -585,11 +690,13 @@ export function loadAtlas(input: unknown) {
         ...sent.map((r) => r.target),
       ]);
       const structure = capitalStructure(i, all, groups.get(i.id) ?? []);
+      const association = associationShares(i, all);
+      const holders = received.filter((r) => r.kinds.includes("Trägerschaft"));
       return [
         i.id,
         {
           ...i,
-          holders: received.filter((r) => r.kinds.includes("Trägerschaft")),
+          holders,
           investments: sent.filter((r) =>
             r.kinds.includes("Kapitalbeteiligung"),
           ),
@@ -607,6 +714,8 @@ export function loadAtlas(input: unknown) {
           pending: pending.get(i.id) ?? [],
           connections: neighbors.size,
           structure,
+          association,
+          stakes: measuredBy(structure.rows, association, holders),
         },
       ];
     }),
@@ -653,6 +762,7 @@ export function loadAtlas(input: unknown) {
     return value;
   }
   const { asOf, updated, scope, gaps, sources, coverage } = data;
+  const shares = capitalShares(connections, profile);
   return {
     asOf,
     updated,
@@ -664,7 +774,13 @@ export function loadAtlas(input: unknown) {
     profile,
     relationship,
     search,
-    ...capitalShares(connections, profile),
+    ...shares,
+    /** Relationships of a hidden kind do not count either. */
+    capitalNet: (id: string, hidden: string[] = []) =>
+      (hidden.length
+        ? capitalShares(connections, profile, hidden)
+        : shares
+      ).capitalNet(id),
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
