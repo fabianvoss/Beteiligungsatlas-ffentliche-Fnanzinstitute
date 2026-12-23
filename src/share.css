@@ -1,14 +1,103 @@
-.share-entry {
-  gap: 7px;
-  font-size: 13px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  color: #dedaff;
-  background: #b29fff14;
+.holdings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-.share-entry:hover {
-  background: #b29fff2b;
+.holdings p {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  max-width: 330px;
+}
+.view-switch button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+}
+.edge.computed .stroke {
+  stroke-dasharray: 9 6;
+  stroke-width: 1.7;
+  opacity: 0.95;
+}
+.edge.step {
+  opacity: 0.62;
+}
+.edge.traced {
+  opacity: 1;
+}
+.edge.traced .stroke {
+  stroke: white;
+  stroke-width: 2.2;
+  opacity: 1;
+}
+.edge.unproven .stroke {
+  stroke-dasharray: 0.1 6;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.quote.calculated {
+  border-style: dashed;
+  border-color: var(--tint);
+}
+.quote span {
+  display: grid;
+  text-align: center;
+}
+.quote span + span {
+  margin-left: 8px;
+}
+.quote small {
+  font-size: 11px;
+  line-height: 1.25;
+  opacity: 0.85;
+}
+.space .planet.member > span {
+  width: max-content;
+  max-width: var(--room);
+  white-space: normal;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: balance;
+}
+.space .planet.member.left > span {
+  text-align: right;
+}
+.legend .dashes {
+  width: 22px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed #76b8ff;
+}
+.legend .dots {
+  border-top-style: dotted;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .edge.computed,
+  .edge.unproven,
+  .quote.calculated {
+    animation: appear 0.45s ease-out;
+  }
+}
+@media (max-width: 880px) {
+  .space .planet.member:not(.branching) > span {
+    max-width: 122px;
+    text-align: center;
+  }
+}
+@media (max-width: 540px) {
+  .quote small {
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 760px) {
+  .holdings {
+    width: 100%;
+    min-height: 46px;
+    gap: 8px;
+  }
+  .holdings p {
+    font-size: 11px;
+  }
 }
 .panel h4 {
   margin: 14px 0 0;

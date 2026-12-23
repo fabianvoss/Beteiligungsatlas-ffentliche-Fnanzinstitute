@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import {
   CalendarDays,
   ArrowUpRight,
@@ -15,7 +15,7 @@ import type { Select, Selection } from "./links.tsx";
 import { atlas, date, historical, regionalOverview } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { Regions } from "./regional-view.tsx";
-import { ShareButton } from "./share-view.tsx";
+import { HoldingsSwitch, totalNet } from "./holdings.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -138,6 +138,12 @@ function App() {
     ? atlas.profile(navigation.view.focus)
     : undefined;
   const previous = navigation.history.at(-1)?.focus;
+  const { focus } = navigation.view;
+  const { hiddenKinds } = filters;
+  const holdings = useMemo(
+    () => (focus ? totalNet(focus, hiddenKinds) : undefined),
+    [focus, hiddenKinds],
+  );
   return (
     <>
       <div className={`stage map ${view === "regions" ? "region-stage" : ""}`}>
@@ -208,7 +214,13 @@ function App() {
               </div>
             )}
             <RelationshipFilters filters={filters} />
-            <ShareButton focus={navigation.view.focus} select={select} />
+            {view === "network" && holdings && (
+              <HoldingsSwitch
+                total={navigation.total}
+                reason={"reason" in holdings ? holdings.reason : undefined}
+                change={navigation.showTotal}
+              />
+            )}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions
@@ -222,7 +234,13 @@ function App() {
             <Network
               graph={filters.graph}
               navigation={navigation}
+              holdings={
+                holdings && "net" in holdings ? holdings.net : undefined
+              }
               select={(id) => select({ kind: "relationship", id })}
+              calculate={(source, target) =>
+                select({ kind: "share", source, target })
+              }
             />
           )}
         </main>

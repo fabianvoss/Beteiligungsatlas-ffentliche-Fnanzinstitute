@@ -557,8 +557,56 @@ export function capitalShares(
       },
     };
   }
-  return { capitalShare, capitalChains };
+  /** What an institution holds and who holds it, in total along every chain. */
+  function capitalNet(id: string) {
+    const { holders, investments } = capitalChains(id);
+    const stakes = [
+      ...holders.map((h) => ({ ...h, source: h.id, target: id })),
+      ...investments.map((i) => ({ ...i, source: id, target: i.id })),
+    ].map(({ source, target, indirect }) => ({
+      source,
+      target,
+      indirect,
+      share: calculate(source, target),
+    }));
+    /** Holdings of a trustee, beside and never within the own capital of the one it acts for. */
+    const trusts = trustees.flatMap((r) => {
+      const targets =
+        r.source === id
+          ? capitalChains(r.target).investments.map((i) => i.id)
+          : holders.some((h) => h.id === r.target)
+            ? [id]
+            : [];
+      return targets
+        .filter((target) => target !== r.source)
+        .map((target) => ({
+          connection: r.id,
+          source: r.source,
+          trustee: r.target,
+          target,
+          share: calculate(r.target, target),
+        }));
+    });
+    const steps = new Map(
+      [...stakes, ...trusts]
+        .flatMap(({ share }) => share.paths)
+        .flatMap((p) => p.steps)
+        .map(({ id, source, target }) => [id, { id, source, target }]),
+    );
+    return {
+      stakes,
+      trusts,
+      /** The single holdings behind these totals, unproven ones included. */
+      steps: [...steps.values()],
+      /** Whether this shows more than the single holdings of the institution. */
+      differs: trusts.length > 0 || stakes.some((s) => s.indirect),
+    };
+  }
+  return { capitalShare, capitalChains, capitalNet };
 }
 export type CapitalShare = ReturnType<
   ReturnType<typeof capitalShares>["capitalShare"]
+>;
+export type CapitalNet = ReturnType<
+  ReturnType<typeof capitalShares>["capitalNet"]
 >;
