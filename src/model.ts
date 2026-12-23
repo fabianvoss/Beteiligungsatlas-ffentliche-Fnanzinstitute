@@ -15,6 +15,7 @@ import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
 import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
+import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -45,6 +46,7 @@ const versions = loadAtlasVersions([
       laender,
       sparkassenNiedersachsen,
       nbank,
+      vgh,
     ),
   },
 ]);
@@ -95,6 +97,9 @@ export function connectionLabel({
   return associationBp == null ? kind : percent(associationBp);
 }
 
+/** The one name of the view that reduces the net to owners and holdings. */
+export const indirectLabel = "Mittelbare Beteiligungen anzeigen";
+
 const isZweckverband = (id: string) => {
   const { name, short } = atlas.profile(id);
   return /zweckverband/i.test(name ?? short);
@@ -141,7 +146,7 @@ export function stakeOf(r: Connection) {
 export function soleHolderText(r: Connection) {
   const holder = `${atlas.profile(r.source).short} ist alleiniger Träger von ${atlas.profile(r.target).short}.`;
   return stakeOf(r)?.basis === "Alleinige Trägerschaft"
-    ? `${holder} „Gesamt“ rechnet dafür mit 100 %. Das ist keine Kapitalquote.`
+    ? `${holder} In der Rechnung zählt das mit 100 %. Das ist keine Kapitalquote.`
     : `${holder} Es zählt aber nur die Kapitalbeteiligung.`;
 }
 

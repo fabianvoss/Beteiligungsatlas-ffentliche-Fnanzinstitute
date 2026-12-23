@@ -1,203 +1,158 @@
 import { useId } from "react";
-import { atlas } from "./model.ts";
+import { Circle as Off, CircleCheck as On } from "lucide-react";
+import { atlas, indirectLabel } from "./model.ts";
 import { brief } from "./share-view.tsx";
 import type { Circle } from "./layout.ts";
 import type { RelationshipKind } from "./atlas.ts";
 import { basisKinds, type CapitalNet } from "./shares.ts";
 
+type Stake = CapitalNet["stakes"][number];
 const short = (id: string) => atlas.profile(id).short;
+const listing = new Intl.ListFormat("de");
 
-/** A total between the focused institution and one other. */
+/** The total share between the focused institution and an owner or a holding. */
 export type TotalLine = {
   source: string;
   target: string;
-  figures: { value: string; before?: string; after?: string }[];
-  /** Whether the figure is more than the single recorded quote. */
-  calculated: boolean;
+  /** Missing where a Trägerschaft comes without a share. */
+  value?: string;
+  before?: string;
+  after?: string;
   title: string;
-  /** What the shares rest on. Treuhand is a holding on behalf of someone else, without own shares beside it. */
+  /** The recorded relationship, if there is nothing to calculate. */
+  recorded?: string;
+  /** What the share rests on. */
   kind: RelationshipKind;
-  /** The recorded relationships behind the figures. */
-  steps: string[];
+  /** Solid if held directly, dashed as soon as others stand between, dotted if not proven. */
+  style: "recorded" | "computed" | "unproven";
 };
-export type TotalNet = {
-  circle: Circle;
-  lines: TotalLine[];
-  steps: CapitalNet["steps"];
-};
+export type TotalNet = { circle: Circle; lines: TotalLine[] };
 
-function ownFigure({ share, indirect }: CapitalNet["stakes"][number]) {
-  const { least, value, attributed } = brief(share);
+const stepsOf = ({ share }: Stake) => share.paths.flatMap((p) => p.steps);
+const isProven = (step: ReturnType<typeof stepsOf>[number]) =>
+  atlas.relationship(step.id).kinds.includes(basisKinds[step.basis]);
+
+function lineOf(stake: Stake): TotalLine {
+  const { source, target, share, indirect, partial, elsewhere } = stake;
+  const { value, attributed, ...shown } = brief(share);
+  const least = shown.least || partial;
+  const steps = stepsOf(stake);
   const direct = share.paths.some((p) => p.steps.length === 1);
   return {
-    figure: {
-      value,
-      before: least ? "mindestens" : undefined,
-      after: attributed ? "inkl. zugerechneter" : undefined,
-    },
-    text:
-      `Gesamtanteil ${least ? "mindestens " : ""}${value}` +
+    source,
+    target,
+    value,
+    before: least ? "mindestens" : undefined,
+    after: attributed ? "inkl. zugerechneter" : undefined,
+    title:
+      `${short(source)} → ${short(target)} · Gesamtanteil ` +
+      (least ? "mindestens " : "") +
+      value +
       (attributed ? " inkl. zugerechneter Anteile" : "") +
       (!indirect
         ? ", nur unmittelbar"
         : direct
           ? ", unmittelbar und mittelbar"
-          : ", nur mittelbar"),
-  };
-}
-function trustFigure({ share, trustee }: CapitalNet["trusts"][number]) {
-  const { least, value } = brief(share);
-  const amount = (least ? "mindestens " : "") + value;
-  return {
-    figure: { value: amount, before: "über Treuhänder" },
-    text: `über Treuhänder ${amount} (${short(trustee)})`,
+          : ", nur mittelbar") +
+      (elsewhere.length
+        ? `, ohne den Teil über ${listing.format(elsewhere.map(short))}`
+        : ""),
+    // Whatever is not capital sets the color, so that it is not mistaken for capital.
+    kind:
+      steps
+        .map((s) => basisKinds[s.basis])
+        .find((kind) => kind !== "Kapitalbeteiligung") ?? "Kapitalbeteiligung",
+    style: indirect
+      ? "computed"
+      : steps.every(isProven)
+        ? "recorded"
+        : "unproven",
   };
 }
 
-const listing = new Intl.ListFormat("de");
-const plural: Partial<Record<string, string>> = {
+function supportOf(id: string): TotalLine {
+  const { source, target } = atlas.relationship(id);
+  const kind = "Trägerschaft";
+  return {
+    source,
+    target,
+    title: `${short(source)} → ${short(target)} · ${kind}`,
+    recorded: id,
+    kind,
+    style: "recorded",
+  };
+}
+
+const plural: Record<string, string> = {
   Kapitalbeteiligung: "Kapitalbeteiligungen",
   Mitgliedschaft: "Mitgliedschaften",
   Trägerschaft: "Trägerschaften",
-  Treuhand: "Treuhandbeziehungen",
 };
-/** The Beziehungsarten that a net rests on. */
-const kindsOf = ({ steps, trusts }: CapitalNet) =>
-  new Set<string>([
-    ...steps.map((s) => basisKinds[s.basis]),
-    ...(trusts.length ? ["Treuhand"] : []),
-  ]);
-/** Whatever is not capital sets the color of a chain, so that it is not mistaken for capital. */
-const kindOf = ({ share }: CapitalNet["stakes"][number]): RelationshipKind =>
-  share.paths
-    .flatMap((p) => p.steps.map((s) => basisKinds[s.basis]))
-    .find((kind) => kind !== "Kapitalbeteiligung") ?? "Kapitalbeteiligung";
+const kindsOf = ({ stakes }: CapitalNet) =>
+  new Set(stakes.flatMap(stepsOf).map((s) => basisKinds[s.basis]));
 
-const stepsOf = ({ share }: Pick<CapitalNet["stakes"][number], "share">) =>
-  share.paths.flatMap((p) => p.steps.map((s) => s.id));
+/** Two names appear together only where they fit into one line on a phone. */
+function without(names: string[]) {
+  const all = listing.format(names);
+  const more = names.length - 1;
+  return more > 1 || (more && all.length > 45)
+    ? `Ohne ${names[0]} und ${more > 1 ? more : "eine"} weitere.`
+    : `Ohne ${all}.`;
+}
 
-/** The focused net around an institution, or why it would not show more than the direct holdings. */
+/** The owners at the end of the chain, all holdings and any Träger without a share, unless nothing is indirect. */
 export function totalNet(
   id: string,
   hidden: string[],
-): { net: TotalNet; without?: string } | { reason: string } {
-  const { stakes, trusts, steps, differs } = atlas.capitalNet(id, hidden);
-  const all = atlas.capitalNet(id);
+): { net: TotalNet; note: string } | undefined {
+  const { stakes, skipped, supported, differs } = atlas.capitalNet(id, hidden);
+  const between = [...skipped.above, ...skipped.below];
+  if (!differs) return undefined;
   /** The hidden kinds that this net would rest on as well. */
-  const missing = listing.format(
-    [...kindsOf(all)]
-      .filter((kind) => hidden.includes(kind))
-      .map((kind) => plural[kind] ?? kind),
-  );
-  if (!differs) {
-    return {
-      reason: all.differs
-        ? missing + " sind ausgeblendet."
-        : all.stakes.length
-          ? "Keine mittelbare Beteiligung erfasst."
-          : "Kein Anteil erfasst.",
-    };
-  }
-  const lines = new Map<string, TotalLine>();
-  const add = (
-    { source, target }: { source: string; target: string },
-    { figure, text }: ReturnType<typeof ownFigure | typeof trustFigure>,
-    kind: RelationshipKind,
-    calculated: boolean,
-    steps: string[],
-  ) => {
-    const key = source + " " + target;
-    const line = lines.get(key);
-    if (line) {
-      line.figures.push(figure);
-      line.steps.push(...steps);
-      line.title += "; " + text;
-    } else
-      lines.set(key, {
-        source,
-        target,
-        kind,
-        calculated,
-        steps,
-        figures: [figure],
-        title: `${short(source)} → ${short(target)} · ${text}`,
-      });
-  };
-  for (const stake of stakes)
-    add(stake, ownFigure(stake), kindOf(stake), stake.indirect, stepsOf(stake));
-  for (const trust of trusts)
-    add(trust, trustFigure(trust), "Treuhand", true, [
-      trust.connection,
-      ...stepsOf(trust),
-    ]);
-  const above = new Set(
-    [...lines.values()].filter((l) => l.target === id).map((l) => l.source),
-  );
-  const below = new Set(
-    [...lines.values()].filter((l) => l.source === id).map((l) => l.target),
-  );
-  for (const { source, trustee } of trusts)
-    if (source === id && !above.has(trustee)) below.add(trustee);
-  const links = [
-    ...steps,
-    ...trusts.map((t) => ({ source: t.source, target: t.trustee })),
-  ];
+  const missing = [...kindsOf(atlas.capitalNet(id))]
+    .filter((kind) => hidden.includes(kind))
+    .map((kind) => plural[kind]);
+  const lines = [...stakes.map(lineOf), ...supported.map(supportOf)];
+  const above = lines.filter((l) => l.target === id).map((l) => l.source);
   return {
-    without: missing ? `Ohne ${missing} gerechnet.` : undefined,
+    note: [
+      ...(between.length ? [without(between.map(short))] : []),
+      ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
+    ].join(" "),
     net: {
       circle: {
-        above: [...above],
-        below: [...below].filter((other) => !above.has(other)),
-        links: links.map((l) => [l.source, l.target]),
+        above,
+        below: lines
+          .filter((l) => l.source === id && !above.includes(l.target))
+          .map((l) => l.target),
       },
-      lines: [...lines.values()],
-      steps,
+      lines,
     },
   };
 }
 
-export function HoldingsSwitch({
-  total,
-  reason,
-  without,
+export function IndirectToggle({
+  active,
+  note,
   change,
 }: {
-  total: boolean;
-  /** Why there is nothing to switch for the focused institution. */
-  reason?: string;
-  /** What the filters keep out of the totals. */
-  without?: string;
-  change: (total: boolean) => void;
+  active: boolean;
+  /** Who is left out while active, if anybody. */
+  note: string;
+  change: (active: boolean) => void;
 }) {
   const hint = useId();
-  const active = total && !reason;
+  const Icon = active ? On : Off;
   return (
     <div className="holdings">
-      <div
-        className="view-switch glass"
-        role="group"
-        aria-label="Beteiligungen"
-        aria-describedby={hint}
+      <button
+        aria-pressed={active}
+        aria-describedby={active && note ? hint : undefined}
+        onClick={() => change(!active)}
       >
-        <button aria-pressed={!active} onClick={() => change(false)}>
-          Unmittelbar
-        </button>
-        <button
-          aria-pressed={active}
-          disabled={!!reason}
-          aria-describedby={hint}
-          onClick={() => change(true)}
-        >
-          Gesamt
-        </button>
-      </div>
-      <p id={hint}>
-        {reason ??
-          (active
-            ? (without ??
-              "Die Summe kann über 100 % liegen, weil derselbe Anteil auf jeder Ebene erscheint.")
-            : "„Gesamt“ rechnet Anteile über Zwischengesellschaften, Zweckverbände und Treuhänder ein.")}
-      </p>
+        <Icon size={16} /> {indirectLabel}
+      </button>
+      {active && note && <p id={hint}>{note}</p>}
     </div>
   );
 }

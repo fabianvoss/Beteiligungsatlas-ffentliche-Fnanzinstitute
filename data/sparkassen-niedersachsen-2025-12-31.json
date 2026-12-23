@@ -990,6 +990,7 @@
       "short": "Zweckverband Aurich-Norden",
       "name": "Zweckverband der Sparkasse Aurich-Norden in Ostfriesland -Ostfriesische Sparkasse-",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-aurich-verbandsordnung-2016",
@@ -1350,6 +1351,7 @@
       "short": "Zweckverband Emsland",
       "name": "Sparkassenzweckverband Emsland",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-emsland-verbandsordnung-2024",
@@ -1471,6 +1473,7 @@
       "short": "Zweckverband LeerWittmund",
       "name": "Sparkassenzweckverband LeerWittmund",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -1629,6 +1632,7 @@
       "short": "Zweckverband Scheeßel",
       "name": "Sparkassenzweckverband Scheeßel",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-scheessel-verbandsordnung-2021",
@@ -1839,6 +1843,7 @@
       "short": "Zweckverband Lüneburg",
       "name": "Sparkassenzweckverband Lüneburg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-lueneburg-verbandsordnung-2025",
@@ -1967,6 +1972,7 @@
       "short": "Zweckverband Rotenburg Osterholz",
       "name": "Sparkassenzweckverband Rotenburg Osterholz",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-rotenburg-osterholz-verbandsordnung",
@@ -2095,6 +2101,7 @@
       "short": "Zweckverband Celle-Gifhorn-Wolfsburg",
       "name": "Sparkassenzweckverband Celle-Gifhorn-Wolfsburg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
@@ -2173,6 +2180,7 @@
       "short": "Zweckverband Nienburg",
       "name": "Sparkassenzweckverband Nienburg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-nienburg-satzung-2018",
@@ -2251,6 +2259,7 @@
       "short": "Zweckverband Göttingen",
       "name": "Sparkassenzweckverband Göttingen",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-goettingen-satzung",
@@ -2372,6 +2381,7 @@
       "short": "Zweckverband Duderstadt",
       "name": "Sparkassenzweckverband Duderstadt",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-duderstadt-verbandsordnung-2025",
@@ -2478,6 +2488,7 @@
       "short": "Zweckverband Osterode",
       "name": "Sparkassenzweckverband im ehemaligen Landkreis Osterode am Harz",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-osterode-verbandsordnung-2025",
@@ -2619,6 +2630,7 @@
       "short": "Zweckverband Hildesheim Goslar Peine",
       "name": "Sparkassenzweckverband Hildesheim Goslar Peine",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-hgp-verbandsordnung-2016",
@@ -2803,6 +2815,7 @@
       "short": "Zweckverband Schaumburg",
       "name": "Sparkassenzweckverband Schaumburg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-schaumburg-satzung",
@@ -3232,6 +3245,7 @@
       "short": "Zweckverband Oldenburg",
       "name": "Sparkassenzweckverband Oldenburg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "lzo-geschaeftsjahr-2025",
@@ -3423,6 +3437,7 @@
       "short": "Zweckverband Osnabrück",
       "name": "Sparkassenzweckverband Osnabrück",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-osnabrueck-satzung",
@@ -3544,6 +3559,7 @@
       "short": "Zweckverband Uelzen/Lüchow-Dannenberg",
       "name": "Sparkassenzweckverband Uelzen/Lüchow-Dannenberg",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "zv-uelzen-verbandsordnung-2012",
@@ -3680,6 +3696,7 @@
       "short": "Zweckverband Hameln-Weserbergland",
       "name": "Sparkassenzweckverband Hameln-Weserbergland",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-hameln-geschaeftsbericht-2025",

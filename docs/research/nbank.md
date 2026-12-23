@@ -4,13 +4,13 @@ Recherche zu [#49](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fn
 
 ## Quellen
 
-| Quelle | Gelesen |
-|---|---|
-| [NBankG, NI-VORIS](https://voris.wolterskluwer-online.de/browse/document/97ee3076-f84f-3f45-aff4-e36dfa113c4c) | §§ 1–9 und 12 einzeln im amtlichen System (Listen in §§ 5 und 6 nur über [schure.de](https://schure.de/77000/NBankG.htm), nicht zitiert); §§ 10, 11 und 13–23 nur über schure.de |
-| [NBankVO, NI-VORIS](https://voris.wolterskluwer-online.de/browse/document/c6719248-91cd-3d3a-ba17-52c0e3408b0e) | Gesamtfassung als [PDF der NBank](https://nbank.de/medien/nb-media/Downloads/Rechtliche-Grundlagen/Sonstige-rechtliche-Grundlagen/NBank-Verordnung.pdf) (Stand 2015), Bibliographie und §§ 2, 5, 6, 8 und 10 in NI-VORIS |
-| [Geschäftsbericht 2025](https://www.nbank.de/medien/nb-media/Downloads/Publikationen/NBank-Gesch%C3%A4ftsberichte/Bericht-%C3%BCber-das-Gesch%C3%A4ftsjahr-2025.pdf) | S. 3, 9, 20, 40, 43–44, 50–52, 54–56 und Volltextsuche |
-| Geschäftsberichte 2005 und 2007 | Stellen zu den Gesellschaftern, per Volltextsuche |
-| [Landtags-Drucksache 15/3436](https://www.landtag-niedersachsen.de/drucksachen/drucksachen_15_5000/3001-3500/15-3436.pdf) | Begründung zur Umwandlung, nur zur Einordnung |
+| Quelle                                                                                                                                                               | Gelesen                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [NBankG, NI-VORIS](https://voris.wolterskluwer-online.de/browse/document/97ee3076-f84f-3f45-aff4-e36dfa113c4c)                                                       | §§ 1–9 und 12 einzeln im amtlichen System (Listen in §§ 5 und 6 nur über [schure.de](https://schure.de/77000/NBankG.htm), nicht zitiert); §§ 10, 11 und 13–23 nur über schure.de                                         |
+| [NBankVO, NI-VORIS](https://voris.wolterskluwer-online.de/browse/document/c6719248-91cd-3d3a-ba17-52c0e3408b0e)                                                      | Gesamtfassung als [PDF der NBank](https://nbank.de/medien/nb-media/Downloads/Rechtliche-Grundlagen/Sonstige-rechtliche-Grundlagen/NBank-Verordnung.pdf) (Stand 2015), Bibliographie und §§ 2, 5, 6, 8 und 10 in NI-VORIS |
+| [Geschäftsbericht 2025](https://www.nbank.de/medien/nb-media/Downloads/Publikationen/NBank-Gesch%C3%A4ftsberichte/Bericht-%C3%BCber-das-Gesch%C3%A4ftsjahr-2025.pdf) | S. 3, 9, 20, 40, 43–44, 50–52, 54–56 und Volltextsuche                                                                                                                                                                   |
+| Geschäftsberichte 2005 und 2007                                                                                                                                      | Stellen zu den Gesellschaftern, per Volltextsuche                                                                                                                                                                        |
+| [Landtags-Drucksache 15/3436](https://www.landtag-niedersachsen.de/drucksachen/drucksachen_15_5000/3001-3500/15-3436.pdf)                                            | Begründung zur Umwandlung, nur zur Einordnung                                                                                                                                                                            |
 
 Seitenzahlen sind die gedruckten. 2025: gleich der PDF-Seite. 2005 und 2007: PDF-Seite = gedruckte Seite + 4. Der Verkauf durch die NORD/LB steht 2007 auch im Anhang, S. 66.
 
@@ -34,7 +34,7 @@ Erfasst: **Servicegesellschaft für Förderbanken mbH** (FöServ), Mainz, 20 %. 
 
 Begründete Auslassungen:
 
-- NBank Capital Beteiligungsgesellschaft mbH (100 %, S. 50) und NBank Capital Verwaltungsgesellschaft mbH (100 %, S. 50): Sie dienen dem Beteiligungsgeschäft mit geförderten Unternehmen und erfüllen kein Aufnahmekriterium. Der Projektinhaber will operative Töchter ohne Verbundfunktion draußen halten. Keine ist Bank, Versicherer, Bausparkasse oder Förderinstitut; die Kreditinstitutsgruppe nach § 10a KWG (S. 20) ändert daran nichts. Mittelbare Töchter wurden nur anhand des Geschäftsberichts 2025 geprüft.
+- NBank Capital Beteiligungsgesellschaft mbH (100 %, S. 50) und NBank Capital Verwaltungsgesellschaft mbH (100 %, S. 50): Sie dienen dem Beteiligungsgeschäft mit geförderten Unternehmen und erfüllen kein Aufnahmekriterium. Operative Töchter ohne Verbundfunktion bleiben draußen. Keine ist Bank, Versicherer, Bausparkasse oder Förderinstitut; die Kreditinstitutsgruppe nach § 10a KWG (S. 20) ändert daran nichts. Mittelbare Töchter wurden nur anhand des Geschäftsberichts 2025 geprüft.
 - Beteiligungen der NBank Capital an geförderten Unternehmen: nicht recherchiert.
 - Niedersachsen Beteiligungs GmbH & Co. KG: Der Bericht nennt keine Quote (S. 20, nur 500 Euro Einlage).
 - Mikromezzaninfonds: treuhänderisch für fremde Rechnung (S. 52).

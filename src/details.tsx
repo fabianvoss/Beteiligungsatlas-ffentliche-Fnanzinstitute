@@ -24,6 +24,7 @@ import {
   euro,
   percent,
   connectionLabel,
+  indirectLabel,
 } from "./model.ts";
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
@@ -407,28 +408,33 @@ function Help() {
           </p>
         </>
       )}
-      <h3>Unmittelbare und gesamte Beteiligung</h3>
+      <h3>Mittelbare Beteiligungen</h3>
       <p>
-        Ist eine Institution gewählt, wechselt der Schalter über der Karte
-        zwischen „Unmittelbar“ und „Gesamt“. „Gesamt“ sammelt alle, die über
-        Anteile mit ihr verbunden sind, auch über Zwischengesellschaften und
-        Zweckverbände. Gestrichelte Linien sind berechnet und keine erfasste
-        Beziehung. Gepunktete Beteiligungen sind zum Stichtag nicht belegt.
-        „über Treuhänder“ steht für Anteile, die ein anderer für die Institution
-        hält.
+        Manche Anteile laufen über andere, etwa über eine Holding, einen
+        Zweckverband oder eine Bank. Dann erscheint über der Karte „
+        {indirectLabel}“. Um die gewählte Institution stehen danach die
+        Eigentümer am Ende der Kette und alle Beteiligungen, die sie erreicht,
+        jeweils mit dem durchgerechneten Anteil. Holdings und Zweckverbände
+        dazwischen sind ausgeblendet und neben dem Button genannt. Tippe erneut
+        darauf, um wieder das normale Netz zu sehen.
       </p>
       <p>
-        Neben dem Kapital zählen Anteile, die ein Verband für seine Mitglieder
-        festlegt, etwa ein Sparkassenzweckverband. Wer nachweislich alleiniger
-        Träger ist, zählt mit 100 %. Beides sind keine Kapitalquoten, und
-        Stimmen können davon abweichen. Mitgliedschaften ohne festgelegten
-        Anteil haben keine Prozentzahl.
+        Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte
+        laufen ganz oder teilweise über andere. Gepunktete Beteiligungen sind
+        zum Stichtag nicht belegt. Hinter einem Regionalverband wird nicht
+        weitergerechnet. Sind bei einem Eigentümer nicht alle Beteiligten
+        erfasst, bleibt er selbst stehen. Träger ohne festgelegten Anteil haben
+        keine Prozentzahl. Banken und Versicherer bleiben unter den
+        Beteiligungen immer sichtbar.
       </p>
       <p>
-        Entlang einer Kette werden die Anteile multipliziert. Derselbe Anteil
-        erscheint so beim unmittelbaren Beteiligten und bei allen darüber.
-        Deshalb können die Gesamtanteile an einem Ziel zusammen über 100 %
-        liegen.
+        Entlang einer Kette werden die Anteile multipliziert. Neben dem Kapital
+        zählen Anteile, die ein Verband für seine Mitglieder festlegt, etwa ein
+        Sparkassenzweckverband. Wer nachweislich alleiniger Träger ist, zählt
+        mit 100 %. Beides sind keine Kapitalquoten, und Stimmen können davon
+        abweichen. Mitgliedschaften ohne festgelegten Anteil haben keine
+        Prozentzahl und fehlen, solange mittelbare Beteiligungen angezeigt
+        werden.
       </p>
       <p>
         Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. In jedem

@@ -4,7 +4,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Zusammenarbeit
 
-- [Arbeitsweise und Befugnisse](arbeitsweise.md): was der Projektinhaber entschieden hat und wie gemergt wird
+- [Arbeitsweise und Befugnisse](arbeitsweise.md): Regeln für Leitung, Merge, Abnahme und Modellwahl, dazu Erfahrungen
 - [Skills](skills.md): welche Skills aufgenommen und welche ausgelassen wurden, mit Gründen
 
 ## Umgebung
@@ -23,3 +23,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
+- [VGH Versicherungen](../research/vgh.md): Rechtsträger, Träger, Kapitalanteile und offene Anteile der Landschaften (#25)

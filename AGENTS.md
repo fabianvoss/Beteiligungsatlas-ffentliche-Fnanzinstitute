@@ -14,4 +14,4 @@ Single-context: root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md` 
 
 ### Wiki
 
-Dated project history (decisions, user preferences, recurring problems) lives in `docs/wiki/`. Read `docs/wiki/index.md` before planning work or making a decision, and record durable findings there. The repo is public: keep personal data out.
+Dated project history (rules, decisions, recurring problems) lives in `docs/wiki/`. Read `docs/wiki/index.md` before planning work or making a decision, and record durable findings there. The repo is public: record the rule or decision itself, never remarks about a person, and no personal data.

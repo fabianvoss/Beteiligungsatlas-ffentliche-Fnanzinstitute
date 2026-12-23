@@ -18,6 +18,15 @@ Die Gesamtheit der erfassten **Institutionen** und ihrer **Beziehungen** zu eine
 **Sparkassen-Finanzgruppe**:
 Der Verbund aus Sparkassen, Landesbanken, Landesbausparkassen, DekaBank, öffentlichen Versicherern und weiteren Verbundpartnern. Die tatsächlichen Beziehungen zwischen den beteiligten Institutionen werden jeweils einzeln nachgewiesen.
 
+**Versicherer**:
+Eine Institution, die selbst Versicherungsgeschäft betreibt: Erstversicherer, Rückversicherer oder Pensionskasse. Eine Gesellschaft, die nur Anteile an Versicherern hält, zählt nicht dazu.
+
+**Regionalverband**:
+Der Sparkassen- und Giroverband eines oder mehrerer Länder, etwa SVN oder SVB.
+
+**Sparkassenzweckverband**:
+Ein Verband, in dem Kommunen gemeinsam eine Sparkasse tragen. Vom **Regionalverband** unterscheidet er sich durch diesen Zweck, nicht durch die Rechtsform.
+
 **Öffentliches Förderinstitut**:
 Eine Institution, die einen öffentlichen Förderauftrag des Bundes oder eines Landes wahrnimmt. Sie kann ein eigenständiger **Rechtsträger** oder eine **unselbstständige Einheit** innerhalb eines anderen Rechtsträgers sein.
 
@@ -80,7 +89,7 @@ _Avoid_: Stimmanteil, Kapitalquote am Zweckverband
 Eine **Kapitalbeteiligung**, ein **Verbandsanteil** oder eine **alleinige Trägerschaft** am Ziel ohne dazwischenliegenden **Rechtsträger**.
 
 **Mittelbare Beteiligung**:
-Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** und **alleinigen Trägerschaften**.
+Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** und **alleinigen Trägerschaften**. Sie kann über **Zwischenstufen** laufen oder über Institutionen, die selbst sichtbar bleiben, etwa Banken und **Versicherer**.
 
 **Gesamte Beteiligung**:
 Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist. Enthält eine veröffentlichte Quote zugerechnete Anteile anderer, wird die Summe nur mit dem ausdrücklichen Zusatz „einschließlich zugerechneter Anteile“ angegeben.
@@ -99,6 +108,12 @@ Ein belegter Anteil an Stimmrechten, der einer Einheit zugerechnet wird. Ein sol
 
 **Organrecht**:
 Ein Recht zur Besetzung eines bestimmten Organs, etwa durch Vorschlag, Wahl, Entsendung, Berufung oder Mitgliedschaft kraft Amtes.
+
+**Zwischenstufe**:
+Eine **Institution**, über die eine andere am Ziel beteiligt ist. Zu den Eigentümern hin ist das jede mit vollständig erfassten Haltern, etwa die BayernLB Holding AG oder ein **Sparkassenzweckverband**. Zu den Beteiligungen hin sind es nur Gesellschaften, die weder Bank noch **Versicherer** sind, und **Sparkassenzweckverbände**, die eine weitere Beteiligung vermitteln. In der Oberfläche steht dafür der Name der Institution.
+
+**Endpunkt**:
+Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit einem Anteil an ihr erfasst ist, weil ihre Halter nur teilweise erfasst oder wechselseitig beteiligt sind oder weil sie ein Verband ist, aber kein **Sparkassenzweckverband**.
 
 **Verbindungspfad**:
 Eine Folge verbundener **Beziehungen** mit erhaltener Richtung und Beziehungsart. Die enthaltenen Beziehungen bestimmen, welche fachlichen Schlüsse aus dem Pfad gezogen werden können.
