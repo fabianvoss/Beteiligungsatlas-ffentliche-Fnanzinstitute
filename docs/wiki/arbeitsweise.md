@@ -1,20 +1,25 @@
 # Arbeitsweise und Befugnisse
 
-- **2026-12-23**: Der Projektinhaber überträgt der Claude-Sitzung mit dem Skill `ea` die Leitung des Projekts.
-- **2026-12-23**: Der Projektinhaber entscheidet: Pull Requests dürfen ohne Rückfrage direkt gemergt werden, auch künftig. Ein Merge auf `main` veröffentlicht den Atlas auf GitHub Pages.
-- **2026-12-23**: Bis dahin lief die CI nur nach einem Push auf `main` (Stand `b519c6e`). Weil ohne menschliche Prüfung gemergt wird, prüft der Workflow seither auch Pull Requests. Regel der Leitung: gemergt wird erst bei grüner CI.
-- **2026-12-23**: Das Wiki liegt in `docs/wiki/`, gewählt von der Leitung. Das Repository ist öffentlich, deshalb keine persönlichen Daten.
-- **2026-12-23**: Der Projektinhaber erlaubt, die Vorgaben im Repository anzupassen.
-- **2026-12-23**: Der Projektinhaber erlaubt, direkt auf `main` zu pushen. Die Leitung nutzt das für Dokumentation. Daten und Code laufen weiter über Pull Requests, damit die CI vor der Veröffentlichung prüft.
-- **2026-12-23**: Abnahme durch den Projektinhaber: Er beurteilt nur das Ergebnis im Browser über GitHub Pages, keinen Code und keine Screenshots. Nach jeder überschaubaren Etappe bekommt er einen Link mit einem Hinweis, was neu ist.
-- **2026-12-23**: Die Leitung orientiert sich an den Skills von Matt Pocock. Eine eigene Prüfung für Rechercheergebnisse enthielten sie nicht (Stand `6634aff`): `research` verlangt Primärquellen und Belege, `code-review` prüft Code. Deshalb überträgt das Projekt das Muster von `code-review`: Ein zweiter Agent ohne Kenntnis der Recherche gleicht jede Angabe mit dem Original ab.
-- **2026-12-23**: Der Projektinhaber möchte je Aufgabe das günstigste Modell, das sie zuverlässig erledigt. Die Spec nennt dafür die Stufen klein, mittel und groß. Bei wesentlichen Fehlern in der Prüfung wird eine Stufe höher wiederholt.
-- **2026-12-23**: Der Projektinhaber erlaubt uneingeschränkte Recherche. Recherche-Tickets laufen in eigenen Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
-- **2026-12-23**: Der Projektinhaber erlaubt, die Modellstufe einer ganzen Aufgabenart anzuheben, wenn kleinere Modelle dort häufig schlechte Ergebnisse liefern.
-- **2026-12-23**: Erfahrung aus der ersten Etappe: Die mittlere Modellstufe genügte für Recherche und Belegprüfung. Die Belegprüfung fand 5 Fehler in 91 Angaben, darunter eine übersehene Satzungsänderung. Der Review der Beteiligungsrechnung (große Stufe) fand zwei irreführende Anzeigen und einen Absturz. Beide Prüfungen bleiben Pflicht.
-- **2026-12-23**: Paket 1 der Sparkassen (#58): sechs Sparkassen in rund 30 Minuten recherchiert, Prüfung in rund 15 Minuten. 59 von 64 Angaben bestätigt, kein falscher Name, Träger oder Auszug. Die fünf Abweichungen betrafen Aussagen darüber, was nicht gefunden oder nicht geprüft wurde. Solche Negativaussagen brauchen dieselbe Sorgfalt wie Belege.
-- **2026-12-23**: Paket 2 der Sparkassen (#61): Alle Namen, Sitze, Träger und Auszüge bestätigt, wieder waren nur Negativaussagen falsch. Eine Satzung galt als „nicht gefunden“, stand aber im Amtsblatt; ein Bekanntmachungsdatum stand auf der letzten Seite derselben PDF; eine „nicht abrufbare“ Ausgabe öffnete sich im Browser. Die Belegprüfung sucht deshalb jede als fehlend vermerkte Quelle selbst noch einmal.
-- **2026-12-23**: Große Recherche-Sitzungen füllen ihren Kontext nach etwa zwei Paketen. Ab Paket 3 bekommt jedes Paket eine frische Sitzung, die auf dem vorherigen Branch aufsetzt.
-- **2026-12-23**: Der Projektinhaber empfindet laufende Zwischenmeldungen als unübersichtlich. Er möchte nur Nachrichten zu fertigen Ergebnissen (mit Link), zu Fragen oder Entscheidungen an ihn und zu ernsthaften Blockaden. Kein Bericht über CI, Merges, Teilschritte oder andere Sitzungen.
+## Regeln
+
+Alle vom 2026-12-23.
+
+- Leitung: eine Claude-Sitzung mit dem Skill `ea`. Entscheidungen zu Umfang und Darstellung trifft der Projektinhaber.
+- Pull Requests werden ohne Rückfrage gemergt, sobald die CI grün ist. Ein Merge auf `main` veröffentlicht den Atlas auf GitHub Pages.
+- Dokumentation darf direkt auf `main`. Daten und Code laufen über Pull Requests, damit die CI vor der Veröffentlichung prüft.
+- Vorgaben im Repository dürfen angepasst werden.
+- Abnahme im Browser über GitHub Pages. Nach jeder Etappe geht ein Link mit einem Hinweis auf das Neue an den Projektinhaber.
+- Gemeldet werden fertige Ergebnisse, offene Entscheidungen und ernsthafte Blockaden, keine Zwischenstände.
+- Je Aufgabe das günstigste Modell, das sie zuverlässig erledigt (Stufen klein, mittel, groß in der Spec). Bei wesentlichen Fehlern eine Stufe höher wiederholen; häufen sie sich, die Stufe der ganzen Aufgabenart anheben.
+- Recherche ist ohne Einschränkung erlaubt und läuft in Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
+- Jede Recherche prüft ein zweiter Agent ohne Kenntnis der Erfassung am Original. Das überträgt das Muster von `code-review` (`mattpocock/skills@6634aff`) auf Daten.
+- Das Wiki ist öffentlich: nur Regeln und Entscheidungen, keine Angaben zu Personen.
+
+## Erfahrungen
+
+- **2026-12-23**: Die mittlere Modellstufe genügte für Recherche und Belegprüfung. Der Review der Beteiligungsrechnung (große Stufe) fand zwei irreführende Anzeigen und einen Absturz. Beide Prüfungen bleiben Pflicht.
+- **2026-12-23**: In den Paketen 1 bis 4 der Sparkassen (#58, #61, #62, #67) waren Namen, Sitze, Träger und Auszüge fast ausnahmslos richtig. Falsch waren Negativaussagen („nicht gefunden“, „nicht abrufbar“, Zahl der durchsuchten Ausgaben) und einzelne Seitenangaben. Die Belegprüfung sucht deshalb jede als fehlend vermerkte Quelle selbst noch einmal.
+- **2026-12-23**: Große Recherche-Sitzungen füllen ihren Kontext nach etwa zwei Paketen. Seit Paket 3 bekommt jedes Paket eine frische Sitzung, die auf dem vorherigen Branch aufsetzt.
+- **2026-12-23**: Ein Nutzungslimit unterbrach alle Sitzungen für rund drei Stunden. Ein geplanter Termin kurz nach dem Zurücksetzen stößt sie wieder an; Recherchen pushen Zwischenstände früh.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
