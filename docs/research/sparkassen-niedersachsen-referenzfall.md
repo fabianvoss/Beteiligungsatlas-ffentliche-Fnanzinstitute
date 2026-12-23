@@ -44,5 +44,30 @@ DSGV-Rangliste 2025: 36 Zeilen mit „SVN“ und die Weser-Elbe Sparkasse („HS
 **Dateilayout:** trägt, mit Ergänzungen.
 
 - Alle Sparkassen können in dieselbe Datei. Sie wird bei rund 37 Fällen mehrere tausend Zeilen lang; eine Teilung in Fragmente je Paket geht mit `composeSnapshot`. `gaps` und die Abdeckungszeile müssen dann fortgeschrieben werden (`gaps` wird angehängt, nicht ersetzt).
-- Die Universumsdatei hat noch keinen Lader. Der in #30 verlangte automatisierte Abgleich (Vollständigkeit, doppelte Identitäten) braucht einen, nach dem Muster von `loadRegionalOverview`.
+- Überholt seit Paket 1: Die Universumsdatei hatte noch keinen Lader. Den in #30 verlangten Abgleich (Vollständigkeit, doppelte Identitäten) erledigt `loadSparkassenUniverse` in [`src/sparkassen.ts`](../../src/sparkassen.ts).
 - Offen zu entscheiden: Braunschweigische Landessparkasse (in der NORD/LB), Weser-Elbe (Träger auch aus Bremen), Harburg-Buxtehude (Sitz in Hamburg) und Burgdorf (am Stichtag erfassen).
+
+## Paket 1 (#30), Recherche am 23.12.2026
+
+Eine unabhängige Belegprüfung hat Paket 1 geprüft, ihre Korrekturen sind eingearbeitet.
+
+Sechs weitere Sparkassen, damit 7 von 37. Alle Träger zum 31.12.2025 stehen in den Daten, die offenen Punkte je Beziehung in `open`.
+
+| Sparkasse     | Träger                                            | Hauptbeleg                                                            | Offen                                                                                                                               | Aufwand (ca.) |
+| ------------- | ------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Verden        | Landkreis Verden                                  | Satzung in der Fassung der 4. Änderung, Änderungssatzung im Amtsblatt | keine Kapitalquote                                                                                                                  | 3 Min.        |
+| Wilhelmshaven | Stadt Wilhelmshaven                               | Satzung 2006                                                          | Bekanntmachungen 2006 bis 15.12.2021 nicht geprüft                                                                                  | 4 Min.        |
+| Barsinghausen | Stadt Barsinghausen                               | Satzung 2014 (Scan), Lagebericht 2025                                 | Bekanntmachung und Inkrafttreten der Satzung nicht gefunden, Suche nach Änderungen unvollständig, Calenberger Zeitung nicht geprüft | 5 Min.        |
+| Emsland       | Zweckverband (Landkreis Emsland, Stadt Papenburg) | Verbandsordnung 2024, Satzung 2023                                    | Amtsblatt 17/2025 nicht abrufbar                                                                                                    | 5 Min.        |
+| LeerWittmund  | Zweckverband (zwei Landkreise, zwei Städte)       | Verbandsordnung 2024 (2026 aufgehoben), Satzung mit 2. Änderung       | –                                                                                                                                   | 5 Min.        |
+| Scheeßel      | Zweckverband (elf Gemeinden)                      | Verbandsordnung 2021, DSGV-Rangliste                                  | Mitglieder (#48), Sparkassensatzung im Amtsblattverzeichnis 2006 genannt, Text nicht abgerufen                                      | 3 Min.        |
+
+Der Aufwand ist Uhrzeit bei parallel laufenden Abrufen, aufgeteilt nach Augenmaß; gemessen ist nur die Gesamtzeit von rund 30 Minuten einschließlich Lader, Tests und Gegenkontrolle. Die frühere Schätzung von 5 bis 10 Minuten je einfachem Fall passt.
+
+### Erkenntnisse
+
+- **Übersichtsseiten der Amtsblätter sind oft unvollständig.** Emsland zeigte je Jahr nur rund zehn Ausgaben, Leer und Wittmund versteckten Ausgaben hinter Detailseiten. „Keine Änderung gefunden“ erst behaupten, wenn die Ausgabennummern lückenlos sind. Bei Emsland ließen sich die Adressen `Amtsblatt-NN-JJJJ.pdf` durchprobieren.
+- **Volltextsuche nach Änderungssatzungen** nur über den zusammengezogenen Text (Zeilenumbrüche und Trennstriche entfernen) und mit `[Ss]parkasse`, sonst fehlen „Kreissparkasse“ und „Stadtsparkasse“.
+- **Suchmaschinen** finden Satzungen selten direkt. Der Weg über das Amtsblatt-Archiv des Trägers ist verlässlicher.
+- **Kleine Städte mit eigener Sparkasse** sind am schwersten: Die Stadt Barsinghausen macht heute [in der Calenberger Zeitung](https://www.barsinghausen.de/rathaus/buergerservice/veroeffentlichungen/bekanntmachungen/) bekannt, nicht im Gemeinsamen Amtsblatt der Region Hannover. Ob das 2014 galt, ist offen.
+- **Für spätere Pakete:** Der Sparkassenzweckverband Rotenburg Osterholz hat seine Verbandsordnung am 18.11.2025 geändert. Für Emden und Cuxhaven wurde bei kurzer Suche kein Satzungstext gefunden.

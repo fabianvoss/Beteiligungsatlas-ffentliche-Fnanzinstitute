@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-23",
-  "scope": "Kommunaler Referenzfall Sparkasse Aurich-Norden",
+  "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden und Paket 1)",
   "sources": [
     {
       "id": "zv-aurich-verbandsordnung-2016",
@@ -133,6 +133,127 @@
       "published": "2025-10-08",
       "retrieved": "2026-12-23",
       "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-verden-satzung",
+      "title": "Satzung der Kreissparkasse Verden vom 27.11.2006 in der Fassung der 4. Änderungssatzung vom 10.03.2023",
+      "publisher": "Landkreis Verden",
+      "url": "https://www.landkreis-verden.de/downloads/datei/ZWJlNTY3YmJlZDM3MmI0NjJBMU9yWnBSM3BQUjRKUDlFZnZrZTFiUE56NXI5S3l0bzFLaFVoajdxR2U2b1NMdzBzaSs0c2xtMFA5N0JWVDltYUc2WjR1bm5MSjFWOG1MMWxQM0U2ejhZRkVHTGhTTXFGMCszUUl3dnFiOWlRdCtsQXR2cmdBOHhMM3VNdXNlUUVscDJjaWFobzBJcXJSTkZKNzVIV0pRZmVra3ZJSVdFTWg3OGdQN21jdz0",
+      "version": "2023-03-10",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2024-04-01",
+      "to": null
+    },
+    {
+      "id": "spk-verden-satzung-aenderung-2023",
+      "title": "4. Satzung zur Änderung der Satzung für die Kreissparkasse Verden · Elektronisches Amtsblatt Nr. 14/2023",
+      "publisher": "Landkreis Verden / Amtsblatt",
+      "url": "https://www.landkreis-verden.de/downloads/datei/NzI0NjYzYmYyMzk2ODYzYUF0cGZ2U3JsenFSWlcxNm1ETUJCd09yUDJLN3lXMmZlSElVbFNlMFRkQktmUDFvNkZqMXkrRWpGZ3NmYnlMNm5kR1lQTWdUeC9za1U3dHNUNEUxZFNZL0VCUVN6OGtSMWExdFh4cTB3TkdUY2ozOGk0emtSV0hDcm1odDBqVkhFbEZ2bDZ5dHFVeE9CZElObnA4dzZOZz09",
+      "version": "2023-03-10",
+      "published": "2023-05-05",
+      "retrieved": "2026-12-23",
+      "from": "2024-04-01",
+      "to": null
+    },
+    {
+      "id": "spk-wilhelmshaven-satzung",
+      "title": "Satzung der Sparkasse der Stadt Wilhelmshaven vom 11. Oktober 2006",
+      "publisher": "Stadt Wilhelmshaven · Stadtrecht 90-01",
+      "url": "https://www.wilhelmshaven.de/medien/satzungen/900000093_sr90_01_satzung_der_sparkasse_whv_2006.pdf",
+      "version": "2006-10-11",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2006-12-02",
+      "to": null
+    },
+    {
+      "id": "spk-barsinghausen-satzung",
+      "title": "Satzung der Stadtsparkasse Barsinghausen vom 20. November 2014",
+      "publisher": "Stadtsparkasse Barsinghausen",
+      "url": "https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Satzung%20_SSK_Barsinghausen.pdf?n=true",
+      "version": "2014-11-20",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-barsinghausen-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025 der Stadtsparkasse Barsinghausen · Lagebericht",
+      "publisher": "Stadtsparkasse Barsinghausen",
+      "url": "https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-emsland-verbandsordnung-2024",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Emsland vom 11. September 2024 · Amtsblatt Nr. 28/2024",
+      "publisher": "Landkreis Emsland / Amtsblatt",
+      "url": "https://emsland.de/de-wAssets/docs/buerger_und_behoerde/bekanntmachungen/amtsblatt/2024/Amtsblatt-28-2024.pdf",
+      "version": "2024-09-11",
+      "published": "2024-10-30",
+      "retrieved": "2026-12-23",
+      "from": "2024-10-31",
+      "to": null
+    },
+    {
+      "id": "spk-emsland-satzung-2023",
+      "title": "Satzung für die Zweckverbandssparkasse „Sparkasse Emsland“ vom 12. September 2023 · Amtsblatt Nr. 32/2023",
+      "publisher": "Landkreis Emsland / Amtsblatt",
+      "url": "https://emsland.de/de-wAssets/docs/buerger_und_behoerde/bekanntmachungen/amtsblatt/2023/Amtsblatt-32-2023.pdf",
+      "version": "2023-09-12",
+      "published": "2023-11-15",
+      "retrieved": "2026-12-23",
+      "from": "2023-11-15",
+      "to": null
+    },
+    {
+      "id": "zv-leerwittmund-verbandsordnung-2024",
+      "title": "Verbandsordnung für den Sparkassenzweckverband LeerWittmund (Stand 12.06.2024) · Amtsblatt Juli 2024",
+      "publisher": "Landkreis Wittmund / Amtsblatt",
+      "url": "https://www.landkreis-wittmund.de/media/custom/3105_3305_1.PDF?1722491368",
+      "version": "2024-06-12",
+      "published": "2024-07-31",
+      "retrieved": "2026-12-23",
+      "from": "2024-08-01",
+      "to": "2026-07-31"
+    },
+    {
+      "id": "zv-leerwittmund-verbandsordnung-2026",
+      "title": "Verbandsordnung für den Sparkassenzweckverband LeerWittmund vom 1. Juli 2026 · Amtsblatt Juli 2026",
+      "publisher": "Landkreis Wittmund / Amtsblatt",
+      "url": "https://www.landkreis-wittmund.de/media/custom/3105_4421_1.PDF",
+      "version": "2026-07-01",
+      "published": "2026-07-31",
+      "retrieved": "2026-12-23",
+      "from": "2026-08-01",
+      "to": null
+    },
+    {
+      "id": "spk-leerwittmund-satzung",
+      "title": "Satzung der Sparkasse LeerWittmund mit 1. und 2. Änderung · Amtsblatt Nr. 20/2019",
+      "publisher": "Landkreis Leer / Amtsblatt",
+      "url": "https://www.landkreis-leer.de/output/download.php?fid=3399.3285.1.PDF",
+      "version": "2019-08-27",
+      "published": "2019-10-30",
+      "retrieved": "2026-12-23",
+      "from": "2019-10-31",
+      "to": null
+    },
+    {
+      "id": "zv-scheessel-verbandsordnung-2021",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Scheeßel vom 2. November 2021 · Amtsblatt Nr. 22/2021",
+      "publisher": "Landkreis Rotenburg (Wümme) / Amtsblatt",
+      "url": "https://lk-row.de/downloads/datei/N2ZlODVmOTQ1M2NjZDRmNmlwVXVxZUtsejRZNE1IMEcyemh5aVlzSzZpM21JZVh3OEVoRkVDKy8zTEFQaTRSWTkwK2JPc2ZPVG5hYVkxOEswaVpOcGdKUGdjMHl0SU0zVnlUb0NXdXZSN2NHTDZndGFOR1EveW94OWcrK3Y4S096YTJoZU15T2xqZHZXV3pj",
+      "version": "2021-11-02",
+      "published": "2021-11-30",
+      "retrieved": "2026-12-23",
+      "from": "2021-12-01",
       "to": null
     }
   ],
@@ -320,6 +441,574 @@
             "source": "spk-aurich-satzung",
             "location": "§ 1 Abs. 4 · PDF-S. 3",
             "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Aurich-Norden in Ostfriesland."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-verden",
+      "short": "Landkreis Verden",
+      "name": "Landkreis Verden",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-verden-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Verden."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-verden",
+      "short": "Kreissparkasse Verden",
+      "name": "Kreissparkasse Verden",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-verden-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in 27283 Verden (Aller) hat den Namen Kreissparkasse Verden."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 142 · PDF-S. 4",
+          "extract": "Kreissparkasse Verden · Verden · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. I · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "§ 5 Abs. 1 erhält folgende Fassung: „Der Vorstand besteht aus 2 Mitgliedern.“",
+          "asOf": null
+        },
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. II · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "Diese Satzung tritt am 01.04.2024 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Verden (Aller)",
+        "evidence": [
+          {
+            "source": "spk-verden-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in 27283 Verden (Aller) hat den Namen Kreissparkasse Verden."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-verden-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Verden."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wilhelmshaven",
+      "short": "Stadt Wilhelmshaven",
+      "name": "Stadt Wilhelmshaven",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-wilhelmshaven-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Wilhelmshaven."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-wilhelmshaven",
+      "short": "Sparkasse Wilhelmshaven",
+      "name": "Sparkasse der Stadt Wilhelmshaven",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-wilhelmshaven-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse mit dem Sitz in Wilhelmshaven hat den Namen Sparkasse der Stadt Wilhelmshaven."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 309 · PDF-S. 8",
+          "extract": "Sparkasse Wilhelmshaven · Wilhelmshaven · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-wilhelmshaven-satzung",
+          "location": "§ 14 Abs. 1 · PDF-S. 5",
+          "extract": "Diese Satzung tritt am 02.12.2006 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": ["Sparkasse Wilhelmshaven"],
+      "seats": {
+        "value": "Wilhelmshaven",
+        "evidence": [
+          {
+            "source": "spk-wilhelmshaven-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse mit dem Sitz in Wilhelmshaven hat den Namen Sparkasse der Stadt Wilhelmshaven."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-wilhelmshaven-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Wilhelmshaven."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-barsinghausen",
+      "short": "Stadt Barsinghausen",
+      "name": "Stadt Barsinghausen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-barsinghausen-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 2",
+          "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Barsinghausen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadtsparkasse-barsinghausen",
+      "short": "Stadtsparkasse Barsinghausen",
+      "name": "Stadtsparkasse Barsinghausen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-barsinghausen-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Die Sparkasse mit dem Sitz in Barsinghausen hat den Namen „Stadtsparkasse Barsinghausen“."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 338 · PDF-S. 8",
+          "extract": "Stadtsparkasse Barsinghausen · Barsinghausen · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Barsinghausen",
+        "evidence": [
+          {
+            "source": "spk-barsinghausen-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Sparkasse mit dem Sitz in Barsinghausen hat den Namen „Stadtsparkasse Barsinghausen“."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-barsinghausen-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Barsinghausen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-emsland",
+      "short": "Zweckverband Emsland",
+      "name": "Sparkassenzweckverband Emsland",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-emsland-verbandsordnung-2024",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 328 (PDF-S. 12)",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband Emsland“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Meppen",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Der Verband hat seinen Sitz in Meppen"
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Emsland",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Emsland (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-emsland",
+      "short": "Sparkasse Emsland",
+      "name": "Sparkasse Emsland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-emsland-satzung-2023",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+          "extract": "Die Sparkasse mit dem Sitz in Meppen hat den Namen „Sparkasse Emsland“."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 103 · PDF-S. 3",
+          "extract": "Sparkasse Emsland · Meppen · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Meppen",
+        "evidence": [
+          {
+            "source": "spk-emsland-satzung-2023",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Die Sparkasse mit dem Sitz in Meppen hat den Namen „Sparkasse Emsland“."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-emsland-satzung-2023",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der „Sparkassenzweckverband Emsland“."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-emsland",
+      "short": "Landkreis Emsland",
+      "name": "Landkreis Emsland",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-emsland-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Emsland und die Stadt Papenburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-papenburg",
+      "short": "Stadt Papenburg",
+      "name": "Stadt Papenburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-emsland-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Emsland und die Stadt Papenburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-leerwittmund",
+      "short": "Zweckverband LeerWittmund",
+      "name": "Sparkassenzweckverband LeerWittmund",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2024",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 55 (PDF-S. 3)",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband LeerWittmund“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Leer und Wittmund",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Der Verband hat seinen Sitz in Leer und Wittmund"
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse LeerWittmund",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse LeerWittmund (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-leerwittmund",
+      "short": "Sparkasse LeerWittmund",
+      "name": "Sparkasse LeerWittmund",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-leerwittmund-satzung",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 246 (PDF-S. 13)",
+          "extract": "Die Sparkasse mit den Sitzen in Leer und Wittmund hat den Namen Sparkasse LeerWittmund."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 166 · PDF-S. 4",
+          "extract": "Sparkasse LeerWittmund · Leer · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-leerwittmund-satzung",
+          "location": "Hinweis · Amtsblatt S. 248 (PDF-S. 15)",
+          "extract": "bekanntgemacht am 30.10.2019; in Kraft seit 31.10.2019.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Leer und Wittmund",
+        "evidence": [
+          {
+            "source": "spk-leerwittmund-satzung",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 246 (PDF-S. 13)",
+            "extract": "Die Sparkasse mit den Sitzen in Leer und Wittmund hat den Namen Sparkasse LeerWittmund."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-leerwittmund-satzung",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 246 (PDF-S. 13)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband LeerWittmund."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-leer",
+      "short": "Landkreis Leer",
+      "name": "Landkreis Leer",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-wittmund",
+      "short": "Landkreis Wittmund",
+      "name": "Landkreis Wittmund",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-leer",
+      "short": "Stadt Leer",
+      "name": "Stadt Leer",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-weener",
+      "short": "Stadt Weener",
+      "name": "Stadt Weener",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2024",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-scheessel",
+      "short": "Zweckverband Scheeßel",
+      "name": "Sparkassenzweckverband Scheeßel",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband Scheeßel“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Scheeßel",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Der Verband hat seinen Sitz in Scheeßel"
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Scheeßel",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Scheeßel (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-scheessel",
+      "short": "Sparkasse Scheeßel",
+      "name": "Sparkasse Scheeßel",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 319 · PDF-S. 8",
+          "extract": "Sparkasse Scheeßel · Scheeßel · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Scheeßel",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 319 · PDF-S. 8",
+            "extract": "Sparkasse Scheeßel · Scheeßel · SVN"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Scheeßel (im Folgenden „Sparkasse“ genannt)."
           }
         ]
       }
@@ -522,9 +1211,549 @@
       },
       "context": [],
       "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+    },
+    {
+      "id": "kreissparkasse-verden-svn",
+      "source": "kreissparkasse-verden",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-verden-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 142 · Spalte Verband · PDF-S. 4",
+            "extract": "Kreissparkasse Verden · Verden · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. I · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "§ 5 Abs. 1 erhält folgende Fassung: „Der Vorstand besteht aus 2 Mitgliedern.“",
+          "asOf": null
+        },
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. II · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "Diese Satzung tritt am 01.04.2024 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Fassung mit der 4. Änderungssatzung gilt seit 01.04.2024. In den Amtsblättern des Landkreises Verden 2023–2025 wurde keine spätere Änderungssatzung gefunden."
+    },
+    {
+      "id": "landkreis-verden-kreissparkasse-verden",
+      "source": "landkreis-verden",
+      "target": "kreissparkasse-verden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-verden-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Verden."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. I · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "§ 5 Abs. 1 erhält folgende Fassung: „Der Vorstand besteht aus 2 Mitgliedern.“",
+          "asOf": null
+        },
+        {
+          "source": "spk-verden-satzung-aenderung-2023",
+          "location": "Art. II · Amtsblatt S. 45 (PDF-S. 1)",
+          "extract": "Diese Satzung tritt am 01.04.2024 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Fassung mit der 4. Änderungssatzung gilt seit 01.04.2024. In den Amtsblättern des Landkreises Verden 2023–2025 wurde keine spätere Änderungssatzung gefunden."
+    },
+    {
+      "id": "sparkasse-wilhelmshaven-svn",
+      "source": "sparkasse-wilhelmshaven",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-wilhelmshaven-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 309 · Spalte Verband · PDF-S. 8",
+            "extract": "Sparkasse Wilhelmshaven · Wilhelmshaven · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-wilhelmshaven-satzung",
+          "location": "§ 14 Abs. 1 · PDF-S. 5",
+          "extract": "Diese Satzung tritt am 02.12.2006 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Satzung gilt seit 02.12.2006. Im elektronischen Amtsblatt der Stadt 2021–2025 wurde keine Änderungssatzung gefunden. Das elektronische Amtsblatt beginnt mit der Ausgabe vom 16.12.2021; Bekanntmachungen von 2006 bis 15.12.2021 sind nicht geprüft."
+    },
+    {
+      "id": "stadt-wilhelmshaven-sparkasse-wilhelmshaven",
+      "source": "stadt-wilhelmshaven",
+      "target": "sparkasse-wilhelmshaven",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-wilhelmshaven-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Wilhelmshaven."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-wilhelmshaven-satzung",
+          "location": "§ 14 Abs. 1 · PDF-S. 5",
+          "extract": "Diese Satzung tritt am 02.12.2006 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 02.12.2006. Im elektronischen Amtsblatt der Stadt 2021–2025 wurde keine Änderungssatzung gefunden. Das elektronische Amtsblatt beginnt mit der Ausgabe vom 16.12.2021; Bekanntmachungen von 2006 bis 15.12.2021 sind nicht geprüft."
+    },
+    {
+      "id": "stadtsparkasse-barsinghausen-svn",
+      "source": "stadtsparkasse-barsinghausen",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-barsinghausen-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 2",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 338 · Spalte Verband · PDF-S. 8",
+            "extract": "Stadtsparkasse Barsinghausen · Barsinghausen · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Bekanntmachung der Satzung vom 20.11.2014 und damit ihr Inkrafttreten sind nicht gefunden; die Jahresverzeichnisse 2014–2022 des Gemeinsamen Amtsblatts für die Region Hannover nennen keine Sparkasse. Änderungssatzungen wurden nicht gefunden, die Suche ist insoweit unvollständig; die Calenberger Zeitung, in der die Stadt heute bekanntmacht, ist nicht geprüft. Den Träger zum 31.12.2025 stützt der Lagebericht 2025."
+    },
+    {
+      "id": "stadt-barsinghausen-stadtsparkasse-barsinghausen",
+      "source": "stadt-barsinghausen",
+      "target": "stadtsparkasse-barsinghausen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-barsinghausen-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Barsinghausen."
+          },
+          {
+            "source": "spk-barsinghausen-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Abschnitt 1 · PDF-S. 4",
+            "extract": "Träger der Stadtsparkasse ist die Stadt Barsinghausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Bekanntmachung der Satzung vom 20.11.2014 und damit ihr Inkrafttreten sind nicht gefunden; die Jahresverzeichnisse 2014–2022 des Gemeinsamen Amtsblatts für die Region Hannover nennen keine Sparkasse. Änderungssatzungen wurden nicht gefunden, die Suche ist insoweit unvollständig; die Calenberger Zeitung, in der die Stadt heute bekanntmacht, ist nicht geprüft. Den Träger zum 31.12.2025 stützt der Lagebericht 2025."
+    },
+    {
+      "id": "zv-sparkasse-emsland-svn",
+      "source": "zv-sparkasse-emsland",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Der Verband ist Mitglied des Sparkassenverbandes Niedersachsen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014."
+    },
+    {
+      "id": "sparkasse-emsland-svn",
+      "source": "sparkasse-emsland",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-emsland-satzung-2023",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 103 · Spalte Verband · PDF-S. 3",
+            "extract": "Sparkasse Emsland · Meppen · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014."
+    },
+    {
+      "id": "zv-sparkasse-emsland-sparkasse-emsland",
+      "source": "zv-sparkasse-emsland",
+      "target": "sparkasse-emsland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Emsland (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
+            "source": "spk-emsland-satzung-2023",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der „Sparkassenzweckverband Emsland“."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014."
+    },
+    {
+      "id": "landkreis-emsland-zv-sparkasse-emsland",
+      "source": "landkreis-emsland",
+      "target": "zv-sparkasse-emsland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Emsland und die Stadt Papenburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
+      "note": {
+        "value": "Der Landkreis Emsland ist laut Verbandsordnung zu 88 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Emsland 88 %, Stadt Papenburg 12 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-papenburg-zv-sparkasse-emsland",
+      "source": "stadt-papenburg",
+      "target": "zv-sparkasse-emsland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Emsland und die Stadt Papenburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
+      "note": {
+        "value": "Die Stadt Papenburg ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-emsland-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 328 (PDF-S. 12)",
+            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Emsland 88 %, Stadt Papenburg 12 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-leerwittmund-svn",
+      "source": "zv-sparkasse-leerwittmund",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden."
+    },
+    {
+      "id": "sparkasse-leerwittmund-svn",
+      "source": "sparkasse-leerwittmund",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-leerwittmund-satzung",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 246 (PDF-S. 13)",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 166 · Spalte Verband · PDF-S. 4",
+            "extract": "Sparkasse LeerWittmund · Leer · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-leerwittmund-satzung",
+          "location": "Hinweis · Amtsblatt S. 248 (PDF-S. 15)",
+          "extract": "bekanntgemacht am 30.10.2019; in Kraft seit 31.10.2019.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden."
+    },
+    {
+      "id": "zv-sparkasse-leerwittmund-sparkasse-leerwittmund",
+      "source": "zv-sparkasse-leerwittmund",
+      "target": "sparkasse-leerwittmund",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse LeerWittmund (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
+            "source": "spk-leerwittmund-satzung",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 246 (PDF-S. 13)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband LeerWittmund."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2026",
+          "location": "§ 17 Abs. 2 · Amtsblatt S. 68 (PDF-S. 6)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 12.06.2024 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden."
+    },
+    {
+      "id": "landkreis-leer-zv-sparkasse-leerwittmund",
+      "source": "landkreis-leer",
+      "target": "zv-sparkasse-leerwittmund",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2026",
+          "location": "§ 17 Abs. 2 · Amtsblatt S. 68 (PDF-S. 6)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 12.06.2024 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Der Landkreis Leer ist laut Verbandsordnung zu 7/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "An dem Verband sind der Landkreis Leer zu 7/18, der Landkreis Wittmund zu 6/18, die Stadt Leer zu 4/18 und die Stadt Weener zu 1/18 beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wittmund-zv-sparkasse-leerwittmund",
+      "source": "landkreis-wittmund",
+      "target": "zv-sparkasse-leerwittmund",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2026",
+          "location": "§ 17 Abs. 2 · Amtsblatt S. 68 (PDF-S. 6)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 12.06.2024 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Der Landkreis Wittmund ist laut Verbandsordnung zu 6/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "An dem Verband sind der Landkreis Leer zu 7/18, der Landkreis Wittmund zu 6/18, die Stadt Leer zu 4/18 und die Stadt Weener zu 1/18 beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-leer-zv-sparkasse-leerwittmund",
+      "source": "stadt-leer",
+      "target": "zv-sparkasse-leerwittmund",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2026",
+          "location": "§ 17 Abs. 2 · Amtsblatt S. 68 (PDF-S. 6)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 12.06.2024 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Die Stadt Leer ist laut Verbandsordnung zu 4/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "An dem Verband sind der Landkreis Leer zu 7/18, der Landkreis Wittmund zu 6/18, die Stadt Leer zu 4/18 und die Stadt Weener zu 1/18 beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weener-zv-sparkasse-leerwittmund",
+      "source": "stadt-weener",
+      "target": "zv-sparkasse-leerwittmund",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 55 (PDF-S. 3)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Leer, der Landkreis Wittmund, die Stadt Leer und die Stadt Weener."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "zv-leerwittmund-verbandsordnung-2026",
+          "location": "§ 17 Abs. 2 · Amtsblatt S. 68 (PDF-S. 6)",
+          "extract": "Gleichzeitig tritt die Verbandsordnung vom 12.06.2024 außer Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Die Stadt Weener ist laut Verbandsordnung zu 1/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-leerwittmund-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 56 (PDF-S. 4)",
+            "extract": "An dem Verband sind der Landkreis Leer zu 7/18, der Landkreis Wittmund zu 6/18, die Stadt Leer zu 4/18 und die Stadt Weener zu 1/18 beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-scheessel-svn",
+      "source": "zv-sparkasse-scheessel",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Die elf Mitgliedsgemeinden sind in § 1 Abs. 1 der Verbandsordnung genannt, ihre Mitgliedschaften sind noch offen."
+    },
+    {
+      "id": "sparkasse-scheessel-svn",
+      "source": "sparkasse-scheessel",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 319 · Spalte Verband · PDF-S. 8",
+            "extract": "Sparkasse Scheeßel · Scheeßel · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; das Inhaltsverzeichnis 2006 des Amtsblatts Rotenburg nennt eine Satzung der Sparkasse Scheeßel vom 07.09.2006 (S. 319), ihr Text ist nicht abgerufen."
+    },
+    {
+      "id": "zv-sparkasse-scheessel-sparkasse-scheessel",
+      "source": "zv-sparkasse-scheessel",
+      "target": "sparkasse-scheessel",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Scheeßel (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Die Mitgliedsgemeinden des Zweckverbands sind noch offen. Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; das Inhaltsverzeichnis 2006 des Amtsblatts Rotenburg nennt eine Satzung der Sparkasse Scheeßel vom 07.09.2006 (S. 319), ihr Text ist nicht abgerufen."
     }
   ],
-  "gaps": "In Niedersachsen ist erst die Sparkasse Aurich-Norden mit Zweckverband und Mitgliedskommunen erfasst. Stimm- und Organrechte (unter anderem §§ 4 und 6 der Verbandsordnung 2016) sowie der Haftungsumfang sind noch nicht erfasst.",
+  "gaps": "In Niedersachsen sind erst sieben Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Emsland, LeerWittmund, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). Die Mitgliedsgemeinden des Sparkassenzweckverbands Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -533,7 +1762,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "1 von 37 Sparkassen ist vom kommunalen Verbandsmitglied über den Zweckverband erfasst (Aurich-Norden). 36 Sparkassen mit ihren Trägern fehlen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
+      "reason": "7 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Emsland, LeerWittmund, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). 30 Sparkassen fehlen. Die Mitgliedsgemeinden des Sparkassenzweckverbands Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
@@ -557,7 +1786,25 @@
         "landkreis-aurich",
         "stadt-norden",
         "zv-sparkasse-aurich-norden",
-        "sparkasse-aurich-norden"
+        "sparkasse-aurich-norden",
+        "landkreis-verden",
+        "kreissparkasse-verden",
+        "stadt-wilhelmshaven",
+        "sparkasse-wilhelmshaven",
+        "stadt-barsinghausen",
+        "stadtsparkasse-barsinghausen",
+        "zv-sparkasse-emsland",
+        "sparkasse-emsland",
+        "landkreis-emsland",
+        "stadt-papenburg",
+        "zv-sparkasse-leerwittmund",
+        "sparkasse-leerwittmund",
+        "landkreis-leer",
+        "landkreis-wittmund",
+        "stadt-leer",
+        "stadt-weener",
+        "zv-sparkasse-scheessel",
+        "sparkasse-scheessel"
       ],
       "regions": ["ni"]
     }
