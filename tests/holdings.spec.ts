@@ -198,6 +198,27 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   ).toHaveText("72,00 %");
 });
 
+test("Kein Name verdeckt die Stelle, an der eine Linie ohne Prozentzahl zu öffnen ist", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, toggle, network } = parts(page);
+  const covered = () =>
+    network.locator(".quote.unlabeled").evaluateAll((targets) =>
+      targets.flatMap((target) => {
+        const { x, y, width, height } = target.getBoundingClientRect();
+        const top = document.elementFromPoint(x + width / 2, y + height / 2);
+        return top?.closest(".planet") ? [target.getAttribute("title")] : [];
+      }),
+    );
+  await choose("Brandkasse Hannover");
+  await expect(network.locator(".quote.unlabeled")).toHaveCount(7);
+  await expect.poll(covered).toEqual([]);
+  await toggle.click();
+  await expect(network.locator(".edge")).toHaveCount(19);
+  await expect.poll(covered).toEqual([]);
+});
+
 test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein Hinweis fehlt", async ({
   page,
 }) => {

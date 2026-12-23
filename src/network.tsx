@@ -345,8 +345,8 @@ export function Network({
     : (total ? totalLinks(total) : recordedLinks())
         .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
         .sort((a, b) => a.layer - b.layer);
-  const figures =
-    distant || !detailed ? [] : links.filter((l) => l.direct && l.caption);
+  // A line without a figure has a place to tap instead, names keep clear of both.
+  const figures = distant ? [] : links.filter((link) => link.direct);
   const isDim = (id: string) => !!active && !isMember(id);
   const named = distant ? [] : visible.filter(({ id }) => !isDim(id));
   /** Where a name stands if nothing is in the way. Independent of the panning. */
@@ -548,7 +548,7 @@ export function Network({
                     title={link.title}
                     aria-label={link.name}
                     onClick={link.open}
-                    data-size={displayed ? "figure " + link.id : undefined}
+                    data-size={"figure " + link.id}
                   >
                     {displayed}
                   </button>
