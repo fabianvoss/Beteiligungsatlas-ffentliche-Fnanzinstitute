@@ -15,5 +15,6 @@
 - **2026-12-23**: Paket 1 der Sparkassen (#58): sechs Sparkassen in rund 30 Minuten recherchiert, Prüfung in rund 15 Minuten. 59 von 64 Angaben bestätigt, kein falscher Name, Träger oder Auszug. Die fünf Abweichungen betrafen Aussagen darüber, was nicht gefunden oder nicht geprüft wurde. Solche Negativaussagen brauchen dieselbe Sorgfalt wie Belege.
 - **2026-12-23**: Paket 2 der Sparkassen (#61): Alle Namen, Sitze, Träger und Auszüge bestätigt, wieder waren nur Negativaussagen falsch. Eine Satzung galt als „nicht gefunden“, stand aber im Amtsblatt; ein Bekanntmachungsdatum stand auf der letzten Seite derselben PDF; eine „nicht abrufbare“ Ausgabe öffnete sich im Browser. Die Belegprüfung sucht deshalb jede als fehlend vermerkte Quelle selbst noch einmal.
 - **2026-12-23**: Große Recherche-Sitzungen füllen ihren Kontext nach etwa zwei Paketen. Ab Paket 3 bekommt jedes Paket eine frische Sitzung, die auf dem vorherigen Branch aufsetzt.
+- **2026-12-23**: Der Projektinhaber empfindet laufende Zwischenmeldungen als unübersichtlich. Er möchte nur Nachrichten zu fertigen Ergebnissen (mit Link), zu Fragen oder Entscheidungen an ihn und zu ernsthaften Blockaden. Kein Bericht über CI, Merges, Teilschritte oder andere Sitzungen.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).

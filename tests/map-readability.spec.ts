@@ -239,3 +239,24 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
   await capital.check();
   await expect(cross).toHaveCount(1);
 });
+
+test("Linien aus dem Hintergrund liegen unter denen zwischen sichtbaren Nachbarn", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const search = page.getByRole("searchbox");
+  await search.fill("HanBG");
+  await search.press("Enter");
+  await expect(
+    network.getByRole("button", { name: "HanBG", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  // In SVG the last element is painted on top and receives the click.
+  const lines = network.locator(".edge.fade title");
+  expect(await lines.count()).toBeGreaterThan(1);
+  await expect(lines.last()).toHaveText(
+    "Land Niedersachsen → NORD/LB · Trägerschaft und Kapitalbeteiligung",
+  );
+});
