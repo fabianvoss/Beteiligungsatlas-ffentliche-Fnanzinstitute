@@ -454,7 +454,7 @@
       "status": "geprüft",
       "checked": "2026-12-23",
       "universe": "Jahresabschluss 2025 der NBank: Bilanz, Aktiva 6 (Beteiligungen) und 7 (Anteile an verbundenen Unternehmen), mit Anhang",
-      "reason": "Die drei erfassten Gesellschaften erklären die Bilanzposten von 5.000 und 50.000 Euro. Nicht erfasst: Beteiligungen der NBank Capital an geförderten Unternehmen (nicht recherchiert) und ihre Einlage von 500 Euro als geschäftsführende Kommanditistin der Niedersachsen Beteiligungs GmbH & Co. KG (keine Quote genannt, keine unmittelbare Beteiligung der NBank), treuhänderisch gehaltene Beteiligungen für fremde Rechnung (Mikromezzaninfonds) sowie die Anlage im Spezial-AIF.",
+      "reason": "Die drei erfassten Gesellschaften erklären die Bilanzposten von 5.000 und 50.000 Euro. Nicht erfasst: Beteiligungen der NBank Capital an geförderten Unternehmen (nicht recherchiert) und ihre Einlage von 500 Euro als geschäftsführende Kommanditistin der Niedersachsen Beteiligungs GmbH & Co. KG (keine Quote genannt, keine unmittelbare Beteiligung der NBank), treuhänderisch gehaltene Beteiligungen für fremde Rechnung (Mikromezzaninfonds) sowie die Anlage im Spezial-AIF. Die Bilanz weist als verbundene Unternehmen nur die beiden erfassten Töchter aus; eine mehrheitlich gehaltene Tochter, die Bank, Versicherer, Bausparkasse oder Förderinstitut wäre, kommt damit nicht hinzu (mittelbare Ebene nur anhand des Geschäftsberichts 2025 geprüft).",
       "evidence": [
         {
           "source": "nbank-bericht-2025",

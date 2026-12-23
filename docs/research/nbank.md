@@ -32,6 +32,8 @@ Die Bilanz weist 5.000 Euro Beteiligungen und 50.000 Euro Anteile an verbundenen
 | NBank Capital Verwaltungsgesellschaft mbH | 100 % | Zweckgesellschaft zur Abwicklung des Beteiligungsgeschäfts |
 | Servicegesellschaft für Förderbanken mbH, Mainz | 20 % | gemeinsame Gesellschaft mit Verbundfunktion (aus Name und Quote geschlossen) |
 
+Das Kriterium für Bank- und Versicherungstöchter (#1, 23.12.2026) bringt keinen Eintrag hinzu: Die Bilanz weist als verbundene Unternehmen nur die beiden Capital-Gesellschaften aus, deren Gegenstand das Beteiligungsgeschäft ist. NBank Capital bildet mit der NBank zwar eine Kreditinstitutsgruppe nach § 10a KWG (S. 20), der Bericht nennt sie aber nicht als Bank. Mittelbare Töchter wurden nur anhand des Geschäftsberichts 2025 geprüft; er nennt keine mehrheitlich gehaltene. Die Servicegesellschaft ist mit 20 % keine Tochter.
+
 Nicht erfasst:
 
 - Beteiligungen der NBank Capital an geförderten Unternehmen: nicht recherchiert.
