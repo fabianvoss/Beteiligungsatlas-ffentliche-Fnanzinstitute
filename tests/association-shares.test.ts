@@ -255,6 +255,36 @@ test("Festgelegte Anteile am Zweckverband reichen bis zur Sparkasse", () => {
         "stadt-weener": 556,
       },
     ],
+    [
+      "hildesheim-goslar-peine",
+      {
+        "landkreis-hildesheim": 2950,
+        "stadt-hildesheim": 2950,
+        "landkreis-peine": 2100,
+        "landkreis-goslar": 1130,
+        "stadt-goslar": 870,
+      },
+    ],
+    [
+      "schaumburg",
+      {
+        "landkreis-schaumburg": 5400,
+        "stadt-rinteln": 1600,
+        "stadt-bueckeburg": 1200,
+        "stadt-stadthagen": 1200,
+        "stadt-obernkirchen": 600,
+      },
+    ],
+    [
+      "osterode",
+      {
+        "landkreis-goettingen": 4000,
+        "stadt-osterode": 3000,
+        "stadt-bad-lauterberg": 2000,
+        "stadt-bad-sachsa": 1000,
+      },
+    ],
+    ["duderstadt", { "landkreis-goettingen": 5000, "stadt-duderstadt": 5000 }],
   ] as const) {
     const zv = "zv-sparkasse-" + name;
     assert.equal(atlas.profile(zv).association?.complete, true);
@@ -279,4 +309,14 @@ test("Nur wo die Belege einen einzigen Träger nennen, zählt die Trägerschaft 
   );
   // An unselbstständige Einheit has no shares.
   assert.equal(total("bsk1818", "berliner-sparkasse").state, "nicht erfasst");
+});
+
+test("Fehlt die geltende Verbandsordnung, bleibt der Anteil der Mitglieder offen", () => {
+  const share = atlas.capitalShare("stadt-goettingen", "sparkasse-goettingen");
+  assert.equal(share.total.state, "nicht erfasst");
+  const { total } = atlas.capitalShare(
+    "zv-sparkasse-goettingen",
+    "sparkasse-goettingen",
+  );
+  assert.equal(total.bp, 10000);
 });
