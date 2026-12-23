@@ -286,7 +286,12 @@ export function Network({
       Math.max(from.y, to.y, control.y) < 0 ||
       Math.min(from.y, to.y, control.y) > height
       ? null
-      : { direct, ...drawn };
+      : {
+          // Later lines are painted above earlier ones and receive the click.
+          layer: direct ? 2 : isMember(source) && isMember(target) ? 1 : 0,
+          direct,
+          ...drawn,
+        };
   };
   /** Places on the ring in circular order, to set neighboring figures apart. */
   const places = new Map(
@@ -436,7 +441,7 @@ export function Network({
           }),
       ]
         .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
-        .sort((a, b) => Number(a.direct) - Number(b.direct));
+        .sort((a, b) => a.layer - b.layer);
   return (
     <>
       <div
