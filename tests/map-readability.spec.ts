@@ -24,7 +24,10 @@ test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen e
       await zoomOut.click();
     }
     await zoomOut.click();
-    for (const node of nodes) await expect(node.locator(".core")).toBeVisible();
+    // Bei mehr als 100 Institutionen ersetzt ganz aus der Ferne die Zeichnung
+    // aus Lichtpunkten die einzelnen Symbole.
+    await expect(network.locator("canvas")).toBeVisible();
+    for (const node of nodes) await expect(node).toHaveCount(0);
   }
 });
 
