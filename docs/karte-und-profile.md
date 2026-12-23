@@ -24,6 +24,15 @@ Das Profil öffnet sich auf dem Desktop seitlich neben der sichtbaren Karte und 
 
 Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institution. Zusammengefasste Kapitalanteile stehen ergänzend mit Rechenweg und Nachweisen dabei. So erscheint „Niedersachsen gesamt“ bei der Kapitalstruktur der NORD/LB. Im Profil der HanBG gehört ihr Anteil an der NORD/LB unter „Eigene Beteiligungen“.
 
+## Beteiligung berechnen
+
+Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
+
+- **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind.
+- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Der Grund und der belegte Teil bleiben sichtbar.
+- **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft oder Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
+- **Grenzen.** Die Ansicht nennt Institutionen auf dem Weg zum Ziel, deren Kapitalstruktur noch nicht vollständig erfasst ist. Über sie können weitere mittelbare Anteile bestehen.
+
 ## Zwischen Profilen und Karte wechseln
 
 Verlinkte Institutionsnamen öffnen das jeweilige Profil. „Zurück“ im Detailfenster führt zum vorherigen Inhalt. So lässt sich von der HanBG über die NORD/LB zum Land Niedersachsen und wieder zurück navigieren, während der Kartenausschnitt erhalten bleibt.

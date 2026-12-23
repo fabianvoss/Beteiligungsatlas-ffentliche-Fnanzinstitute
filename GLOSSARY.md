@@ -75,6 +75,9 @@ Eine **Kapitalbeteiligung** am Ziel ohne dazwischenliegenden **Rechtsträger**.
 **Mittelbare Beteiligung**:
 Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**.
 
+**Gesamte Beteiligung**:
+Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist.
+
 **Zusammengefasster Kapitalanteil**:
 Der Kapitalanteil mehrerer bestimmter Beteiligter am selben Ziel, unter Berücksichtigung der zugrunde liegenden Einzelanteile und Bezugsgröße. Veröffentlichte Zusammenfassungen und berechnete Summen sind unterscheidbar. Die Zusammenfassung begründet keine eigene **Institution**.
 

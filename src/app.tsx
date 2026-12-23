@@ -15,6 +15,7 @@ import type { Select, Selection } from "./links.tsx";
 import { atlas, date, historical, regionalOverview } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { Regions } from "./regional-view.tsx";
+import { ShareButton } from "./share-view.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -207,6 +208,7 @@ function App() {
               </div>
             )}
             <RelationshipFilters filters={filters} />
+            <ShareButton focus={navigation.view.focus} select={select} />
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions

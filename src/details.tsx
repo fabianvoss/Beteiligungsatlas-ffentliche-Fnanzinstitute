@@ -23,6 +23,7 @@ import {
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
 import { Capital } from "./capital.tsx";
+import { IndirectShares, ShareCalculation } from "./share-view.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
 
 function Connections({
@@ -130,6 +131,7 @@ function Profile({
         current={p.id}
         select={select}
       />
+      <IndirectShares id={p.id} select={select} />
       <Connections
         title="Weitere Trägerschaften"
         rows={p.sponsorships}
@@ -351,6 +353,12 @@ function Help() {
           </p>
         </>
       )}
+      <h3>Beteiligung berechnen</h3>
+      <p>
+        Wähle zwei Institutionen, um den unmittelbaren, mittelbaren und gesamten
+        Kapitalanteil mit Rechenweg zu sehen. Der Einstieg liegt über der Karte
+        und in den Profilen.
+      </p>
       <h3>Profile und Nachweise</h3>
       <p>
         Über verlinkte Namen wechselst du zwischen Profilen. „Auf Karte zeigen“
@@ -529,6 +537,9 @@ export function Panel({
       { selection: next, scroll: 0, expanded: [] },
     ]);
   };
+  /** Change the current entry in place, keeping scroll position and keyboard focus. */
+  const replace: Select = (next) =>
+    setStack([...stack.slice(0, -1), { ...stack.at(-1)!, selection: next }]);
   useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -541,7 +552,7 @@ export function Panel({
       item.open = expanded[index] ?? false;
     });
     el.scrollTop = scroll;
-  }, [stack, scroll, expanded]);
+  }, [stack.length, scroll, expanded]);
   return (
     <dialog
       ref={ref}
@@ -575,6 +586,8 @@ export function Panel({
             <Coverage select={select} />
           ) : selection.kind === "historical" ? (
             <HistoricalReference />
+          ) : selection.kind === "share" ? (
+            <ShareCalculation {...selection} change={replace} select={select} />
           ) : selection.kind === "relationship" ? (
             <Relationship
               row={atlas.relationship(selection.id)}
