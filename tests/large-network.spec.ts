@@ -180,7 +180,15 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
               .querySelector('[aria-pressed="true"]')
               ?.getBoundingClientRect();
             if (focus) samples.push(focus.x + focus.width / 2);
-            if (performance.now() - start < 550) requestAnimationFrame(read);
+            // Record until the focus has moved and come to rest. A fixed
+            // time would cut the movement short on a busy machine.
+            const recent = samples.slice(-10);
+            const rested =
+              recent.length === 10 &&
+              recent[0] !== samples[0] &&
+              recent.every((left) => left === recent[0]);
+            if (!rested && performance.now() - start < 5000)
+              requestAnimationFrame(read);
             else resolve(samples);
           }
           requestAnimationFrame(read);
