@@ -150,4 +150,4 @@ Was geholfen hat:
 - **Amtsblatt der Stadt Osnabrück** besteht aus Bildscans. `pdftotext` liefert nichts; „kein Treffer“ wäre ohne OCR falsch gewesen. `tesseract-ocr-deu` ließ sich per `apt-get` nachinstallieren, rund 290 Ausgaben brauchten etwa 25 Minuten.
 - **Ratsinformationssystem des Heidekreises** (`egov3.heidekreis.de`) brach alle Abrufe ab.
 
-Nebenwirkung: `tests/map-readability.spec.ts:130` schlägt mit dem größeren Netz in beiden Ansichten fehl. Beim Fokus „HanBG“ ist die Linie Land Niedersachsen → NORD/LB an keiner der 15 geprüften Stellen anklickbar. Nicht geändert.
+Nebenwirkung: `tests/map-readability.spec.ts:130` schlug mit dem größeren Netz fehl (eine Linie überdeckte eine andere); auf `main` in `src/network.tsx` behoben.
