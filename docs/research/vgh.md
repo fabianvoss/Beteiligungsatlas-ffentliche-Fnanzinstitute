@@ -8,20 +8,20 @@ Recherche zu [#25](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fn
 
 Gelesen wurden jeweils die für die Angaben nötigen Stellen, gefunden per Volltextsuche, nicht die Dokumente als Ganzes.
 
-| Quelle | Gelesen |
-|---|---|
-| Geschäftsberichte 2025 Brandkasse, Provinzial Leben, Kranken, Pensionskasse | Lagebericht (Geschäftsmodell, Konzernstruktur), Bilanz-Passiva, Anhang zum Anteilsbesitz |
-| Konzernbericht 2025, SFCR 2025 (Brandkasse einzeln, Provinzial Leben, Gruppe) | Struktur, Konsolidierungskreis, Gruppentabelle |
-| Oldenburg: Geschäftsbericht und SFCR 2025, Satzungen in Nds. MBl. 22/2022 S. 695–709, Änderungen in MBl. 11/2023 S. 248 | Träger, Trägerkapital |
-| Ostfriesische Brandkasse: Geschäftsbericht und SFCR 2025 | S. 9, 31, 38, 46; SFCR S. 5–6 |
-| ÖSA: Geschäftsbericht und SFCR Feuer 2025, Satzungen (Änderungsstand 19.05.2022) | Träger, Trägerkapital |
-| ALTE OLDENBURGER: Geschäftsberichte 2025 (AG und V.V.a.G.) | Aktionäre, Sitz |
-| SFCR 2025 der Deutschen Rück | S. 12–14 |
-| Nds. MBl. 10/2023 S. 232 | Änderungen der Satzungen von Brandkasse und Provinzial Leben |
-| SFCR 2025 der ÖRAG | S. 8 und 11 |
-| Konzerngeschäftsbericht 2025 der VöV Rück | S. 17 und 57 |
-| NöVersG in NI-VORIS | §§ 1, 4, 7–12, 17, 18 |
-| Websites der Landschaften und ihres Verbunds | Startseiten, bei Lüneburg, Hildesheim, Osnabrück und Hoya-Diepholz auch „Über unsere Landschaft“; Emsland: „Verein“ |
+| Quelle                                                                                                                  | Gelesen                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Geschäftsberichte 2025 Brandkasse, Provinzial Leben, Kranken, Pensionskasse                                             | Lagebericht (Geschäftsmodell, Konzernstruktur), Bilanz-Passiva, Anhang zum Anteilsbesitz                            |
+| Konzernbericht 2025, SFCR 2025 (Brandkasse einzeln, Provinzial Leben, Gruppe)                                           | Struktur, Konsolidierungskreis, Gruppentabelle                                                                      |
+| Oldenburg: Geschäftsbericht und SFCR 2025, Satzungen in Nds. MBl. 22/2022 S. 695–709, Änderungen in MBl. 11/2023 S. 248 | Träger, Trägerkapital                                                                                               |
+| Ostfriesische Brandkasse: Geschäftsbericht und SFCR 2025                                                                | S. 9, 31, 38, 46; SFCR S. 5–6                                                                                       |
+| ÖSA: Geschäftsbericht und SFCR Feuer 2025, Satzungen (Änderungsstand 19.05.2022)                                        | Träger, Trägerkapital                                                                                               |
+| ALTE OLDENBURGER: Geschäftsberichte 2025 (AG und V.V.a.G.)                                                              | Aktionäre, Sitz                                                                                                     |
+| SFCR 2025 der Deutschen Rück                                                                                            | S. 12–14                                                                                                            |
+| Nds. MBl. 10/2023 S. 232                                                                                                | Änderungen der Satzungen von Brandkasse und Provinzial Leben                                                        |
+| SFCR 2025 der ÖRAG                                                                                                      | S. 8 und 11                                                                                                         |
+| Konzerngeschäftsbericht 2025 der VöV Rück                                                                               | S. 17 und 57                                                                                                        |
+| NöVersG in NI-VORIS                                                                                                     | §§ 1, 4, 7–12, 17, 18                                                                                               |
+| Websites der Landschaften und ihres Verbunds                                                                            | Startseiten, bei Lüneburg, Hildesheim, Osnabrück und Hoya-Diepholz auch „Über unsere Landschaft“; Emsland: „Verein“ |
 
 ## Befunde zu Kontrolle und Bezugsrechten
 
