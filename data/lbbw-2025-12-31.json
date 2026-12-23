@@ -749,6 +749,16 @@
           }
         ]
       },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 3 · Seite 2",
+            "extract": "Wenn und soweit die Satzung des SVBW bestimmt, dass seine Mitgliedssparkassen Anteile am Stammkapital unmittelbar aufbringen, werden diese Anteile ihm zugerechnet."
+          }
+        ]
+      },
       "note": {
         "value": "Die Satzung rechnet gegebenenfalls direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu.",
         "evidence": [
@@ -1076,6 +1086,9 @@
           }
         ]
       },
+      "combined": {
+        "value": "ungeklärt"
+      },
       "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     },
     {
@@ -1091,6 +1104,9 @@
             "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
           }
         ]
+      },
+      "combined": {
+        "value": "ungeklärt"
       },
       "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     }

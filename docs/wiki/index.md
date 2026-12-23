@@ -15,6 +15,10 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Ausbaureihenfolge](ausbaureihenfolge.md): Reihenfolge der Tickets und ihre Begründung
 
+## Fachlogik
+
+- [Beteiligungsrechnung](beteiligungsrechnung.md): Entscheidungen zu zugerechneten Anteilen und Quoten von ungeklärtem Umfang
+
 ## Recherche
 
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30

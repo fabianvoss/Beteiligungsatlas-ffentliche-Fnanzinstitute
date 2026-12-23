@@ -76,10 +76,13 @@ Eine **Kapitalbeteiligung** am Ziel ohne dazwischenliegenden **Rechtsträger**.
 Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**.
 
 **Gesamte Beteiligung**:
-Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist.
+Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist. Enthält eine veröffentlichte Quote zugerechnete Anteile anderer, wird die Summe nur mit dem ausdrücklichen Zusatz „einschließlich zugerechneter Anteile“ angegeben.
 
 **Zusammengefasster Kapitalanteil**:
 Der Kapitalanteil mehrerer bestimmter Beteiligter am selben Ziel, unter Berücksichtigung der zugrunde liegenden Einzelanteile und Bezugsgröße. Veröffentlichte Zusammenfassungen und berechnete Summen sind unterscheidbar. Die Zusammenfassung begründet keine eigene **Institution**.
+
+**Zusammengefasste Quote**:
+Eine veröffentlichte **Kapitalquote** eines einzelnen Beteiligten, die neben seiner **unmittelbaren Beteiligung** Anteile anderer enthält oder enthalten kann, die ihm nur zugerechnet werden. Ist nicht belegt, ob eine Quote mittelbare Anteile enthält, ist ihr Umfang ungeklärt.
 
 **Stimmrecht**:
 Das Recht eines Berechtigten, in einem bestimmten Organ nach den anwendbaren Abstimmungsregeln Stimmen auszuüben.
