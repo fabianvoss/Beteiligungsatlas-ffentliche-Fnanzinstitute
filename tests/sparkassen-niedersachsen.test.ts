@@ -94,7 +94,15 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
   const covered = universe.entries.filter((e) => e.status === "erfasst");
   assert.deepEqual(
     covered.map((e) => e.id),
-    ["sparkasse-aurich-norden"],
+    [
+      "sparkasse-emsland",
+      "kreissparkasse-verden",
+      "sparkasse-leerwittmund",
+      "sparkasse-aurich-norden",
+      "sparkasse-wilhelmshaven",
+      "sparkasse-scheessel",
+      "stadtsparkasse-barsinghausen",
+    ],
   );
   assert.ok(universe.deviations.some((d) => d.name.includes("Burgdorf")));
   for (const id of universe.sources)
@@ -142,4 +150,68 @@ test("Niedersachsen erschließt den Referenzfall, und die Einordnung bleibt vers
     atlas.profile("zv-sparkasse-aurich-norden").short,
     "Zweckverband Aurich-Norden",
   );
+});
+
+// Read in the Verbandsordnung or Sparkassensatzung that applied on the Stichtag.
+const paket1 = [
+  ["kreissparkasse-verden", ["landkreis-verden"], []],
+  ["sparkasse-wilhelmshaven", ["stadt-wilhelmshaven"], []],
+  ["stadtsparkasse-barsinghausen", ["stadt-barsinghausen"], []],
+  [
+    "sparkasse-emsland",
+    ["zv-sparkasse-emsland"],
+    ["landkreis-emsland", "stadt-papenburg"],
+  ],
+  [
+    "sparkasse-leerwittmund",
+    ["zv-sparkasse-leerwittmund"],
+    ["landkreis-leer", "landkreis-wittmund", "stadt-leer", "stadt-weener"],
+  ],
+  // Elf Mitgliedsgemeinden folgen mit #48.
+  ["sparkasse-scheessel", ["zv-sparkasse-scheessel"], []],
+] as const;
+
+test("Paket 1: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
+  const proven = (source: string, target: string, kind: string) => {
+    const r = link(source, target);
+    assert.deepEqual(r.kinds, [kind], r.id);
+    assert.ok(r.open, "Offene Punkte: " + r.id);
+    assert.equal(r.bp, null);
+    assert.equal(r.quote, undefined);
+    assert.ok(r.roles[0].evidence.length, r.id);
+    for (const proof of r.roles[0].evidence) {
+      assert.ok(proof.location && proof.extract, r.id);
+      const item = atlas.sources.find((s) => s.id === proof.source);
+      assert.ok(item?.url && item.retrieved, proof.source);
+    }
+  };
+  for (const [bank, holders, members] of paket1) {
+    const profile = atlas.profile(bank);
+    assert.ok(profile.seats?.value, "Sitz: " + bank);
+    assert.equal(profile.form?.value, "Anstalt des öffentlichen Rechts");
+    assert.deepEqual(
+      profile.holders.map((r) => r.source),
+      [...holders],
+    );
+    proven(bank, "svn", "Mitgliedschaft");
+    for (const holder of holders) proven(holder, bank, "Trägerschaft");
+    for (const member of members) proven(member, holders[0], "Mitgliedschaft");
+    assert.ok(
+      regionalOverview!.regions
+        .find((r) => r.id === "ni")!
+        .associations.some((a) => a.id === bank),
+      bank,
+    );
+  }
+  assert.match(
+    link("zv-sparkasse-scheessel", "sparkasse-scheessel").open!,
+    /Mitgliedsgemeinden.*offen/,
+  );
+});
+
+test("Paket 1: Fassungen gelten am Stichtag, spätere Neufassungen werden nicht rückwirkend verwendet", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("zv-leerwittmund-verbandsordnung-2024").to, "2026-07-31");
+  assert.equal(source("zv-emsland-verbandsordnung-2024").from, "2024-10-31");
+  assert.equal(source("spk-verden-satzung").from, "2024-04-01");
 });
