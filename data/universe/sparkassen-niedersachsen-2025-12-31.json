@@ -1,0 +1,257 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-23",
+  "basis": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
+  "sources": [
+    "dsgv-sparkassenrangliste-2025",
+    "svn-mitgliedssparkassen-2026",
+    "spk-hannover-fusion-burgdorf"
+  ],
+  "entries": [
+    {
+      "rank": 7,
+      "name": "Sparkasse Hannover",
+      "seat": "Hannover",
+      "status": "fehlt"
+    },
+    {
+      "rank": 19,
+      "name": "Landessparkasse zu Oldenburg",
+      "seat": "Oldenburg",
+      "status": "fehlt"
+    },
+    {
+      "rank": 34,
+      "name": "Sparkasse Hildesheim Goslar Peine",
+      "seat": "Hildesheim",
+      "status": "fehlt"
+    },
+    {
+      "rank": 37,
+      "name": "Sparkasse Osnabrück",
+      "seat": "Osnabrück",
+      "status": "fehlt"
+    },
+    {
+      "rank": 51,
+      "name": "Sparkasse Celle-Gifhorn-Wolfsburg",
+      "seat": "Gifhorn",
+      "status": "fehlt"
+    },
+    {
+      "rank": 53,
+      "name": "Kreissparkasse Diepholz",
+      "seat": "Syke",
+      "status": "fehlt"
+    },
+    {
+      "rank": 103,
+      "name": "Sparkasse Emsland",
+      "seat": "Meppen",
+      "status": "fehlt"
+    },
+    {
+      "rank": 106,
+      "name": "Sparkasse Harburg-Buxtehude",
+      "seat": "Hamburg",
+      "status": "fehlt"
+    },
+    {
+      "rank": 115,
+      "name": "Weser-Elbe Sparkasse",
+      "seat": "Bremerhaven",
+      "status": "fehlt"
+    },
+    {
+      "rank": 118,
+      "name": "Sparkasse Göttingen",
+      "seat": "Göttingen",
+      "status": "fehlt"
+    },
+    {
+      "rank": 134,
+      "name": "Sparkasse Rotenburg Osterholz",
+      "seat": "Zeven",
+      "status": "fehlt"
+    },
+    {
+      "rank": 142,
+      "name": "Kreissparkasse Verden",
+      "seat": "Verden",
+      "status": "fehlt"
+    },
+    {
+      "rank": 154,
+      "name": "Sparkasse Lüneburg",
+      "seat": "Lüneburg",
+      "status": "fehlt"
+    },
+    {
+      "rank": 166,
+      "name": "Sparkasse LeerWittmund",
+      "seat": "Leer",
+      "status": "fehlt"
+    },
+    {
+      "id": "sparkasse-aurich-norden",
+      "rank": 169,
+      "name": "Sparkasse Aurich-Norden in Ostfriesland",
+      "seat": "Aurich",
+      "status": "erfasst"
+    },
+    {
+      "rank": 170,
+      "name": "Sparkasse Schaumburg",
+      "seat": "Rinteln",
+      "status": "fehlt"
+    },
+    {
+      "rank": 185,
+      "name": "Sparkasse Uelzen Lüchow-Dannenberg",
+      "seat": "Uelzen",
+      "status": "fehlt"
+    },
+    {
+      "rank": 192,
+      "name": "Sparkasse Hameln-Weserbergland",
+      "seat": "Hameln",
+      "status": "fehlt"
+    },
+    {
+      "rank": 202,
+      "name": "Kreissparkasse Grafschaft Bentheim zu Nordhorn",
+      "seat": "Nordhorn",
+      "status": "fehlt"
+    },
+    {
+      "rank": 207,
+      "name": "Kreissparkasse Bersenbrück",
+      "seat": "Bersenbrück",
+      "status": "fehlt"
+    },
+    {
+      "rank": 216,
+      "name": "Kreissparkasse Stade",
+      "seat": "Stade",
+      "status": "fehlt"
+    },
+    {
+      "rank": 225,
+      "name": "Sparkasse Nienburg",
+      "seat": "Nienburg/Weser",
+      "status": "fehlt"
+    },
+    {
+      "rank": 237,
+      "name": "Sparkasse Stade-Altes Land",
+      "seat": "Stade",
+      "status": "fehlt"
+    },
+    {
+      "rank": 241,
+      "name": "Kreissparkasse Walsrode",
+      "seat": "Walsrode",
+      "status": "fehlt"
+    },
+    {
+      "rank": 248,
+      "name": "Kreissparkasse Melle",
+      "seat": "Melle",
+      "status": "fehlt"
+    },
+    {
+      "rank": 262,
+      "name": "Kreissparkasse Northeim",
+      "seat": "Northeim",
+      "status": "fehlt"
+    },
+    {
+      "rank": 266,
+      "name": "Kreissparkasse Soltau",
+      "seat": "Soltau",
+      "status": "fehlt"
+    },
+    {
+      "rank": 289,
+      "name": "Stadtsparkasse Cuxhaven",
+      "seat": "Cuxhaven",
+      "status": "fehlt"
+    },
+    {
+      "rank": 302,
+      "name": "Sparkasse Osterode am Harz",
+      "seat": "Osterode",
+      "status": "fehlt"
+    },
+    {
+      "rank": 309,
+      "name": "Sparkasse Wilhelmshaven",
+      "seat": "Wilhelmshaven",
+      "status": "fehlt"
+    },
+    {
+      "rank": 315,
+      "name": "Sparkasse Emden",
+      "seat": "Emden",
+      "status": "fehlt"
+    },
+    {
+      "rank": 319,
+      "name": "Sparkasse Scheeßel",
+      "seat": "Scheeßel",
+      "status": "fehlt"
+    },
+    {
+      "rank": 320,
+      "name": "Sparkasse Duderstadt",
+      "seat": "Duderstadt",
+      "status": "fehlt"
+    },
+    {
+      "rank": 333,
+      "name": "Sparkasse Einbeck",
+      "seat": "Einbeck",
+      "status": "fehlt"
+    },
+    {
+      "rank": 335,
+      "name": "Stadtsparkasse Burgdorf",
+      "seat": "Burgdorf",
+      "status": "fehlt"
+    },
+    {
+      "rank": 337,
+      "name": "Stadtsparkasse Bad Pyrmont",
+      "seat": "Bad Pyrmont",
+      "status": "fehlt"
+    },
+    {
+      "rank": 338,
+      "name": "Stadtsparkasse Barsinghausen",
+      "seat": "Barsinghausen",
+      "status": "fehlt"
+    }
+  ],
+  "deviations": [
+    {
+      "name": "Sparkasse Harburg-Buxtehude",
+      "reason": "Sitz in Hamburg, in der Rangliste mit SVN geführt und in der SVN-Liste enthalten. Deshalb mitgezählt.",
+      "source": "dsgv-sparkassenrangliste-2025"
+    },
+    {
+      "name": "Stadtsparkasse Burgdorf",
+      "reason": "Zum Stichtag eigenständig und Teil der Rangliste. Die Fusion mit der Sparkasse Hannover war zum 1. Januar 2026 geplant; die SVN-Liste mit Stand Januar 2026 führt Burgdorf nicht mehr.",
+      "source": "spk-hannover-fusion-burgdorf"
+    },
+    {
+      "name": "Weser-Elbe Sparkasse",
+      "reason": "Sitz Bremerhaven, in der Rangliste mit HSGV/SVN geführt, in der SVN-Liste enthalten. Deshalb mitgezählt.",
+      "source": "dsgv-sparkassenrangliste-2025"
+    },
+    {
+      "name": "Braunschweigische Landessparkasse",
+      "reason": "In der SVN-Liste neben den 36 kommunalen Sparkassen genannt, nicht Teil der DSGV-Rangliste. Nicht mitgezählt.",
+      "source": "svn-mitgliedssparkassen-2026"
+    }
+  ]
+}

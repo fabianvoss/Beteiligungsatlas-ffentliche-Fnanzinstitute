@@ -14,3 +14,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 ## Planung
 
 - [Ausbaureihenfolge](ausbaureihenfolge.md): Reihenfolge der Tickets und ihre Begründung
+
+## Recherche
+
+- [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30

@@ -1,0 +1,102 @@
+import { test, expect } from "@playwright/test";
+import { pathToFileURL } from "node:url";
+
+test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const search = page.getByRole("searchbox");
+  const panel = page.getByRole("dialog");
+  const preview = page.getByRole("region", { name: "Kurzvorschau" });
+  const network = page.getByRole("main");
+  const zv = "Zweckverband Aurich-Norden";
+  const bank = "Sparkasse Aurich-Norden";
+
+  await search.fill("Stadt Norden");
+  await search.press("Enter");
+  await expect(preview.getByRole("heading")).toHaveText("Stadt Norden");
+
+  // Kartenbeschriftungen bleiben vollständig im Bild.
+  async function visibleLabel(name: string) {
+    await expect(async () => {
+      const box = await network
+        .getByRole("button", { name, exact: true })
+        .locator("span")
+        .first()
+        .boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        page.viewportSize()!.width,
+      );
+    }).toPass();
+  }
+
+  async function inspect(title: string, kind: string, extract: string) {
+    // Die Pfeilbeschriftung nennt Richtung und Art.
+    await network.getByRole("button", { name: new RegExp(title) }).click();
+    await expect(panel).toContainText(kind);
+    await panel.getByText("Nachweise zur " + kind).click();
+    await expect(panel).toContainText(extract);
+    await expect(panel).toContainText("§");
+    await expect(panel).toContainText("Offene Punkte");
+    await expect(panel.locator(".balance")).toHaveCount(0);
+    await expect(
+      panel.getByRole("heading", { name: /^Kapitalbeteiligung/ }),
+    ).toHaveCount(0);
+    expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  }
+
+  await visibleLabel(zv);
+  await inspect(
+    "Stadt Norden → " + zv,
+    "Mitgliedschaft",
+    "Landkreis Aurich und die Stadt Norden",
+  );
+  await network.getByRole("button", { name: zv, exact: true }).click();
+  await expect(preview.getByRole("heading")).toHaveText(zv);
+  await visibleLabel(zv);
+  await visibleLabel(bank);
+  await inspect(
+    zv + " → " + bank,
+    "Trägerschaft",
+    "Träger der Zweckverbandssparkasse",
+  );
+  await network.getByRole("button", { name: bank, exact: true }).click();
+  await expect(preview.getByRole("heading")).toHaveText(bank);
+  await preview.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel).toContainText("Unmittelbare Träger");
+  await expect(panel).toContainText(zv);
+  // „Trägerschaft“ bleibt in einer Zeile.
+  const lines = await panel
+    .getByRole("button", { name: "Beziehung zu " + zv })
+    .evaluate((button) => {
+      const range = document.createRange();
+      range.selectNodeContents(button.firstChild!);
+      return range.getClientRects().length;
+    });
+  expect(lines).toBe(1);
+  await expect(panel).toContainText("teilweise erfasst");
+  await expect(panel).toContainText("Sparkassen und kommunale Träger");
+  await panel.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
+  await expect(panel).toContainText("37 Sparkassen");
+  await expect(panel).toContainText("teilweise erfasst");
+});
+
+test("Die Länderübersicht führt ohne Kenntnis des Namens zum Referenzfall", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  await page.getByRole("button", { name: "Länderübersicht" }).click();
+  await page
+    .getByRole("button", { name: /Niedersachsen/ })
+    .first()
+    .click();
+  await expect(page.getByRole("main")).toContainText("Sparkasse Aurich-Norden");
+});
