@@ -362,11 +362,15 @@ export function Network({
       edge.target === active ||
       holds(edge) ||
       edge.kinds.includes("Treuhand"));
+  /** Later lines cover earlier ones: background first, then between neighbors. */
+  const amongNeighbors = (edge: Graph["relationships"][number]) =>
+    Number(isMember(edge.source) && isMember(edge.target));
   const links = compact
     ? []
     : [
         ...graph.relationships
           .filter((edge) => !total || belongs(edge))
+          .sort((a, b) => amongNeighbors(a) - amongNeighbors(b))
           .map((edge) => {
             const kind = edge.kinds.includes("Kapitalbeteiligung")
               ? "Kapitalbeteiligung"
