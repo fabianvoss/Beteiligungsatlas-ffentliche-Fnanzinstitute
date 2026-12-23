@@ -1,6 +1,6 @@
 # Referenzfall Sparkasse Aurich-Norden (#29)
 
-Recherche am 23.12.2026, Stichtag 31.12.2025. Die Belege stehen in [`data/sparkassen-niedersachsen-2025-12-31.json`](../../data/sparkassen-niedersachsen-2025-12-31.json), der Abgleich der Grundgesamtheit in [`data/universe/`](../../data/universe/sparkassen-niedersachsen-2025-12-31.json). Die unabhängige Prüfung steht noch aus.
+Recherche am 23.12.2026, Stichtag 31.12.2025. Die Belege stehen in [`data/sparkassen-niedersachsen-2025-12-31.json`](../../data/sparkassen-niedersachsen-2025-12-31.json), der Abgleich der Grundgesamtheit in [`data/universe/`](../../data/universe/sparkassen-niedersachsen-2025-12-31.json). Eine unabhängige Belegprüfung hat stattgefunden, ihre Korrekturen sind eingearbeitet.
 
 ## Warum Aurich-Norden
 
@@ -13,10 +13,10 @@ Verworfen: Sparkassenzweckverband Scheeßel (Verbandsordnung vom 02.11.2021 im A
 ## Was schwer zu finden war
 
 - **Fassung am Stichtag.** Die Suche fand zuerst die Neufassung von 2026. Die ältere Fassung liegt unter einem anderen Pfad im Amtsblatt-Archiv.
-- **Sparkassensatzung.** Nur eine Fassung mit dem Listendatum 04.11.2006, ohne Inkrafttreten und Änderungsstand.
+- **Sparkassensatzung.** In Kraft seit 04.11.2006; der Hinweis dazu steht erst auf der letzten Seite. Die 2. Änderungssatzung (Amtsblatt Nr. 52/2018, in Kraft 01.10.2019, §§ 5, 13, 14) wurde erst in der Prüfung gefunden. Die 1. Änderungssatzung ist nicht gefunden, eine konsolidierte Fassung liegt nicht vor. Künftig die Amtsblätter gezielt nach Änderungssatzungen durchsuchen.
 - **Jahresabschluss 2025** der Sparkasse: auf ihrer Website nicht gefunden (Geschäftsberichte bis 2014, Offenlegungsberichte bis 2024).
-- **Rechtsform der Sparkasse:** nur im undatierten Impressum, deshalb offen. Das Niedersächsische Sparkassengesetz wurde nicht ausgewertet; es dürfte die Frage für alle Sparkassen auf einmal beantworten.
-- **Widerspruch:** Der Beteiligungsbericht 2026 des Landkreises Aurich (S. 167) nennt „Stadt Emden“ statt Stadt Norden. Nicht auf Berichte verlassen, ohne die Verbandsordnung zu lesen.
+- **Rechtsform der Sparkasse:** Das Impressum ist undatiert. Belegt ist sie über [§ 3 NSpG auf NI-VORIS](https://voris.wolterskluwer-online.de/browse/document/89dc4b2b-35bc-3d21-8e3f-d4598e57572e) (Fassung seit 01.01.2005). Der Beleg lässt sich in #30 für jede niedersächsische Sparkasse wiederverwenden.
+- **Widerspruch:** Die Beteiligungsberichte 2022, 2024 und 2026 des Landkreises Aurich nennen „Stadt Emden“ statt Stadt Norden. Nicht auf Berichte verlassen, ohne die Verbandsordnung zu lesen.
 
 ## Quellenarten
 
@@ -25,6 +25,7 @@ Verworfen: Sparkassenzweckverband Scheeßel (Verbandsordnung vom 02.11.2021 im A
 | Verbandsordnung im Amtsblatt des Landkreises      | sehr gut: Mitglieder, Trägerschaft, Verbandsmitgliedschaft, Sitz, Geltung |
 | Sparkassensatzung im Ortsrecht der Kommune        | gut für Träger und Sitz, Stand oft unklar                                 |
 | Beteiligungsbericht des Landkreises               | gut als Gegenprobe, enthält Fehler                                        |
+| NI-VORIS (Niedersächsisches Sparkassengesetz)     | sehr gut: Rechtsform aller Sparkassen                                     |
 | DSGV-Rangliste 2025                               | gut: Name, Sitz und Verbandskürzel zum 31.12.2025                         |
 | SVN-Seite Mitgliedssparkassen (Stand 01.01.2026)  | gut für den Abgleich, keine Träger                                        |
 | Websites der Sparkassen                           | uneinheitlich; zwei von drei geprüften brachen die Verbindung ab          |
@@ -32,7 +33,7 @@ Verworfen: Sparkassenzweckverband Scheeßel (Verbandsordnung vom 02.11.2021 im A
 
 ## Grundgesamtheit
 
-DSGV-Rangliste 2025: 36 Zeilen mit „SVN“ und die Weser-Elbe Sparkasse („HSGV/SVN“), zusammen 37. SVN-Liste zum 01.01.2026: 36 kommunale Sparkassen und die Braunschweigische Landessparkasse. Der Unterschied: Burgdorf fusionierte zum 01.01.2026 (geplant laut Pressemitteilung vom 08.10.2025) mit Hannover, war am Stichtag also noch eigenständig. Weitere Fusionen wurden nicht gesucht.
+DSGV-Rangliste 2025: 36 Zeilen mit „SVN“ und die Weser-Elbe Sparkasse („HSGV/SVN“), zusammen 37, darunter Harburg-Buxtehude mit Sitz in Hamburg und Weser-Elbe mit Sitz in Bremerhaven. SVN-Liste zum 01.01.2026: 36 kommunale Sparkassen und die Braunschweigische Landessparkasse. Der Unterschied: Burgdorf fusionierte zum 01.01.2026 (geplant laut Pressemitteilung vom 08.10.2025) mit Hannover, war am Stichtag also noch eigenständig. Weitere Fusionen wurden nicht gesucht.
 
 ## Für #30
 
@@ -44,4 +45,4 @@ DSGV-Rangliste 2025: 36 Zeilen mit „SVN“ und die Weser-Elbe Sparkasse („HS
 
 - Alle Sparkassen können in dieselbe Datei. Sie wird bei rund 37 Fällen mehrere tausend Zeilen lang; eine Teilung in Fragmente je Paket geht mit `composeSnapshot`. `gaps` und die Abdeckungszeile müssen dann fortgeschrieben werden (`gaps` wird angehängt, nicht ersetzt).
 - Die Universumsdatei hat noch keinen Lader. Der in #30 verlangte automatisierte Abgleich (Vollständigkeit, doppelte Identitäten) braucht einen, nach dem Muster von `loadRegionalOverview`.
-- Offen zu entscheiden: Braunschweigische Landessparkasse (in der NORD/LB), Weser-Elbe (Träger auch aus Bremen) und Burgdorf (am Stichtag erfassen).
+- Offen zu entscheiden: Braunschweigische Landessparkasse (in der NORD/LB), Weser-Elbe (Träger auch aus Bremen), Harburg-Buxtehude (Sitz in Hamburg) und Burgdorf (am Stichtag erfassen).

@@ -56,11 +56,33 @@ test("Mitgliedschaft, Trägerschaft und Beteiligungsverhältnis im Verband ergeb
     assert.equal(atlas.profile(id).structure.rows.length, 0);
 });
 
-test("Der Widerspruch im Beteiligungsbericht bleibt sichtbar und die Rechtsform der Sparkasse offen", () => {
+test("Der Widerspruch in den Beteiligungsberichten bleibt sichtbar", () => {
   const norden = link("stadt-norden", "zv-sparkasse-aurich-norden");
   assert.match(norden.open ?? "", /Stadt Emden/);
-  assert.ok(norden.context.some((p) => p.extract.includes("Stadt Emden")));
-  assert.equal(atlas.profile("sparkasse-aurich-norden").form?.value, null);
+  assert.equal(
+    norden.context.filter((p) => p.extract.includes("Stadt Emden")).length,
+    3,
+  );
+});
+
+test("Rechtsform, Geltung der Verbandsordnung und Änderung der Sparkassensatzung sind belegt", () => {
+  const bank = atlas.profile("sparkasse-aurich-norden");
+  assert.equal(bank.form?.value, "Anstalt des öffentlichen Rechts");
+  assert.ok(bank.form?.evidence.some((p) => p.location.startsWith("§ 3 NSpG")));
+  assert.match(
+    atlas.profile("zv-sparkasse-aurich-norden").basis?.value ?? "",
+    /bis 10\.07\.2026/,
+  );
+  const satzung = atlas.sources.find((s) => s.id === "spk-aurich-satzung");
+  assert.equal(satzung?.published, "2006-11-03");
+  assert.equal(satzung?.from, "2006-11-04");
+  assert.equal(satzung?.announcement, undefined);
+  const traeger = link("zv-sparkasse-aurich-norden", "sparkasse-aurich-norden");
+  assert.ok(
+    traeger.context.some(
+      (p) => p.source === "spk-aurich-satzung-aenderung-2018",
+    ),
+  );
 });
 
 test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als teilweise erfasst ausgewiesen", () => {
@@ -85,6 +107,7 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
     .coverage.find((c) => c.group === "Sparkassen und kommunale Träger");
   assert.equal(row?.status, "teilweise erfasst");
   assert.match(row?.universe ?? "", /37/);
+  assert.match(row?.universe ?? "", /Harburg-Buxtehude mit Sitz in Hamburg/);
   assert.equal(
     reference.graph.institutions.some((i) => i.id === "stadt-norden"),
     false,

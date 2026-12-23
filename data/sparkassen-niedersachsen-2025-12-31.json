@@ -30,12 +30,55 @@
       "title": "Satzung für die Sparkasse Aurich-Norden in Ostfriesland",
       "publisher": "Stadt Norden · Ortsrecht 80.4.1",
       "url": "https://www.norden.de/loadDocument.phtml?FID=3170.135.1&Ext=PDF",
-      "version": "2006-11-04",
+      "version": null,
+      "published": "2006-11-03",
+      "retrieved": "2026-12-23",
+      "from": "2006-11-04",
+      "to": null
+    },
+    {
+      "id": "spk-aurich-satzung-aenderung-2018",
+      "title": "2. Änderungssatzung der Satzung der Sparkasse Aurich-Norden · Amtsblatt Nr. 52/2018",
+      "publisher": "Landkreis Aurich / Amtsblatt",
+      "url": "https://www.landkreis-aurich.de/wp-content/uploads/2025/10/Amtsblatt_Nr._52_vom_21.12.2018.pdf",
+      "version": "2018-09-25",
+      "published": "2018-12-21",
+      "retrieved": "2026-12-23",
+      "from": "2019-10-01",
+      "to": null
+    },
+    {
+      "id": "nspg-3",
+      "title": "§ 3 Niedersächsisches Sparkassengesetz (NSpG) · Rechtsnatur",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/89dc4b2b-35bc-3d21-8e3f-d4598e57572e",
+      "version": "2005-01-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2005-01-01",
+      "to": null
+    },
+    {
+      "id": "lk-aurich-beteiligungsbericht-2022",
+      "title": "Beteiligungsbericht 2022 mit den Daten des Jahresabschlusses 2020",
+      "publisher": "Landkreis Aurich",
+      "url": "https://www.landkreis-aurich.de/wp-content/uploads/2026/04/Beteiligungsbericht_2022.pdf",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-23",
       "from": null,
-      "to": null,
-      "announcement": "https://www.norden.de/Rathaus-Politik/Aktuelles/Ortsrecht-Satzungen/"
+      "to": null
+    },
+    {
+      "id": "lk-aurich-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024 mit den Daten des Jahresabschlusses 2022",
+      "publisher": "Landkreis Aurich",
+      "url": "https://www.landkreis-aurich.de/wp-content/uploads/2026/04/Beteiligungsbericht_2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
     },
     {
       "id": "lk-aurich-beteiligungsbericht-2026",
@@ -153,6 +196,12 @@
           "location": "§ 17 Abs. 2 · Amtsblatt S. 531 (PDF-S. 32)",
           "extract": "Gleichzeitig tritt die Verbandsordnung vom 7. September 2016 außer Kraft.",
           "asOf": null
+        },
+        {
+          "source": "zv-aurich-verbandsordnung-2026",
+          "location": "§ 17 Abs. 1 · Amtsblatt S. 531 (PDF-S. 32)",
+          "extract": "Diese Verbandsordnung tritt am Tage nach ihrer öffentlichen Bekanntmachung in Kraft.",
+          "asOf": null
         }
       ],
       "structure": "nicht erfasst",
@@ -188,7 +237,7 @@
         ]
       },
       "basis": {
-        "value": "Verbandsordnung vom 7. September 2016, in Kraft bis zur Neufassung vom 10. Juni 2026",
+        "value": "Verbandsordnung vom 7. September 2016, in Kraft bis 10.07.2026",
         "evidence": [
           {
             "source": "zv-aurich-verbandsordnung-2016",
@@ -221,6 +270,24 @@
           "location": "Impressum · Herausgeber",
           "extract": "Sparkasse Aurich-Norden in Ostfriesland -Ostfriesische Sparkasse- Anstalt des öffentlichen Rechts",
           "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung",
+          "location": "Hinweis · PDF-S. 5",
+          "extract": "Die Satzung wurde am 03.11.2006 veröffentlicht und trat am 04.11.2006 in Kraft.",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 1–3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "§ 5 Absatz 1 erhält folgende Fassung: (1) Der Vorstand besteht aus zwei Mitgliedern. Artikel 2 § 13 wird wie folgt gefasst:",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "Diese Änderung tritt am 01. Oktober 2019 in Kraft.",
+          "asOf": null
         }
       ],
       "structure": "nicht erfasst",
@@ -240,7 +307,18 @@
       },
       "form": {
         "value": "Anstalt des öffentlichen Rechts",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-aurich-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 3",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Aurich-Norden in Ostfriesland."
+          }
+        ]
       }
     }
   ],
@@ -307,13 +385,25 @@
           "asOf": null
         },
         {
+          "source": "lk-aurich-beteiligungsbericht-2022",
+          "location": "Zweckverband der Sparkasse Aurich-Norden · Mitglieder · Berichtsseite 142 (PDF-S. 143)",
+          "extract": "Stadt Emden 13,22%",
+          "asOf": null
+        },
+        {
+          "source": "lk-aurich-beteiligungsbericht-2024",
+          "location": "Zweckverband der Sparkasse Aurich-Norden · Mitglieder · Berichtsseite 162 (PDF-S. 163)",
+          "extract": "Stadt Emden 13,22%",
+          "asOf": null
+        },
+        {
           "source": "zv-aurich-verbandsordnung-2026",
           "location": "§ 1 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
           "extract": "sind der Landkreis Aurich und die Stadt Norden.",
           "asOf": null
         }
       ],
-      "open": "Widerspruch: Der Beteiligungsbericht 2026 des Landkreises Aurich nennt auf S. 167 anstelle der Stadt Norden die „Stadt Emden“ mit 13,22 %. Die Verbandsordnungen von 2016 und 2026 nennen die Stadt Norden; ein Fehler im Bericht liegt nahe, ist aber nicht amtlich berichtigt belegt. Eine Kapitalquote ist mit der Mitgliedschaft nicht belegt.",
+      "open": "Widerspruch: Der Beteiligungsbericht 2026 des Landkreises Aurich nennt auf S. 167 anstelle der Stadt Norden die „Stadt Emden“ mit 13,22 %. Die Verbandsordnungen von 2016 und 2026 nennen die Stadt Norden; „Stadt Emden“ steht bereits in den Beteiligungsberichten 2022 (S. 142) und 2024 (S. 162). Ein Fehler in den Berichten liegt nahe, ist aber nicht amtlich berichtigt belegt. Eine Kapitalquote ist mit der Mitgliedschaft nicht belegt.",
       "note": {
         "value": "Laut Verbandsordnung am Verband mit 13,22 v. H. beteiligt (Stadt Norden). Das Verhältnis gilt im Zweckverband und ist keine Kapitalquote an der Sparkasse.",
         "evidence": [
@@ -350,9 +440,27 @@
           "location": "§ 17 Abs. 2 · Amtsblatt S. 531 (PDF-S. 32)",
           "extract": "Gleichzeitig tritt die Verbandsordnung vom 7. September 2016 außer Kraft.",
           "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung",
+          "location": "Hinweis · PDF-S. 5",
+          "extract": "Die Satzung wurde am 03.11.2006 veröffentlicht und trat am 04.11.2006 in Kraft.",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 1–3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "§ 5 Absatz 1 erhält folgende Fassung: (1) Der Vorstand besteht aus zwei Mitgliedern. Artikel 2 § 13 wird wie folgt gefasst:",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "Diese Änderung tritt am 01. Oktober 2019 in Kraft.",
+          "asOf": null
         }
       ],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung trägt laut Ortsrecht das Datum 04.11.2006; ihr Inkrafttreten und spätere Änderungen sind nicht geprüft."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung gilt seit 04.11.2006. Die 2. Änderungssatzung (in Kraft 01.10.2019) betrifft §§ 5, 13 und 14, nicht § 1. Die 1. Änderungssatzung ist nicht gefunden, eine konsolidierte Fassung liegt nicht vor."
     },
     {
       "id": "sparkasse-aurich-norden-svn",
@@ -373,8 +481,27 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Sparkassensatzung trägt das Datum 04.11.2006; den Stand zum 31.12.2025 stützt zusätzlich die DSGV-Rangliste über das Verbandskürzel."
+      "context": [
+        {
+          "source": "spk-aurich-satzung",
+          "location": "Hinweis · PDF-S. 5",
+          "extract": "Die Satzung wurde am 03.11.2006 veröffentlicht und trat am 04.11.2006 in Kraft.",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 1–3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "§ 5 Absatz 1 erhält folgende Fassung: (1) Der Vorstand besteht aus zwei Mitgliedern. Artikel 2 § 13 wird wie folgt gefasst:",
+          "asOf": null
+        },
+        {
+          "source": "spk-aurich-satzung-aenderung-2018",
+          "location": "Art. 3 · Amtsblatt S. 708 (PDF-S. 61)",
+          "extract": "Diese Änderung tritt am 01. Oktober 2019 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Sparkassensatzung gilt seit 04.11.2006. Die 2. Änderungssatzung betrifft § 1 nicht; die 1. Änderungssatzung ist nicht gefunden, eine konsolidierte Fassung liegt nicht vor. Den Stand zum 31.12.2025 stützt zusätzlich die DSGV-Rangliste über das Verbandskürzel."
     },
     {
       "id": "zv-sparkasse-aurich-norden-svn",
@@ -394,7 +521,7 @@
       "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
     }
   ],
-  "gaps": "In Niedersachsen ist erst die Sparkasse Aurich-Norden mit Zweckverband und Mitgliedskommunen erfasst. Ihre Rechtsform zum Stichtag, Stimm- und Organrechte sowie der Gewährträger- und Haftungsumfang bleiben offen.",
+  "gaps": "In Niedersachsen ist erst die Sparkasse Aurich-Norden mit Zweckverband und Mitgliedskommunen erfasst. Stimm- und Organrechte (unter anderem §§ 4 und 6 der Verbandsordnung 2016) sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -402,7 +529,7 @@
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
-      "universe": "SVN-Gebiet in Niedersachsen und Bremerhaven zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN).",
+      "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
       "reason": "1 von 37 Sparkassen ist vom kommunalen Verbandsmitglied über den Zweckverband erfasst (Aurich-Norden). 36 Sparkassen mit ihren Trägern fehlen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst.",
       "evidence": [
         {

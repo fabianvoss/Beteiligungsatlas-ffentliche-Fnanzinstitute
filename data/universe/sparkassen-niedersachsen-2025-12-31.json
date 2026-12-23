@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "checked": "2026-12-23",
-  "basis": "SVN-Gebiet in Niedersachsen und Bremerhaven zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN).",
+  "basis": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
   "sources": [
     "dsgv-sparkassenrangliste-2025",
     "svn-mitgliedssparkassen-2026",
@@ -233,6 +233,11 @@
     }
   ],
   "deviations": [
+    {
+      "name": "Sparkasse Harburg-Buxtehude",
+      "reason": "Sitz in Hamburg, in der Rangliste mit SVN geführt und in der SVN-Liste enthalten. Deshalb mitgezählt.",
+      "source": "dsgv-sparkassenrangliste-2025"
+    },
     {
       "name": "Stadtsparkasse Burgdorf",
       "reason": "Zum Stichtag eigenständig und Teil der Rangliste. Die Fusion mit der Sparkasse Hannover war zum 1. Januar 2026 geplant; die SVN-Liste mit Stand Januar 2026 führt Burgdorf nicht mehr.",
