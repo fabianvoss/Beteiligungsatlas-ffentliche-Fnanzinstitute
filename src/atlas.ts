@@ -74,6 +74,7 @@ const institution = z.strictObject({
   name: text,
   kind: z.enum([
     "Bank",
+    "Versicherer",
     "Gesellschaft",
     "Land",
     "Verband",

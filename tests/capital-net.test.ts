@@ -68,6 +68,7 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   assert.deepEqual(atlas.capitalNet("ksk-kusel"), {
     stakes: [],
     skipped: none,
+    supported: [],
   });
 });
 
@@ -271,6 +272,109 @@ test("Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %", ()
     return true;
   });
   assert.ok(checked.length > 40, String(checked.length));
+});
+
+const supports = (source: string, target: string) => ({
+  id: source + "-" + target,
+  source,
+  target,
+  role: { value: "Trägerschaft", evidence },
+});
+
+test("Versicherer bleiben wie Banken unter den Beteiligungen stehen, Gesellschaften nicht", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Eigner", "Versicherer", "90/100"],
+        ["Eigner", "Holding", "80/100"],
+        ["Versicherer", "Rück", "50/100"],
+        ["Holding", "Rück", "10/100"],
+      ],
+      { institution: { Versicherer: { kind: "Versicherer" } } },
+    ),
+  );
+  const net = capitalNet("Eigner");
+  assert.deepEqual(totals(net), {
+    "Eigner > Versicherer": 9000,
+    "Eigner > Rück": 5300,
+  });
+  assert.deepEqual(net.skipped.below, ["Holding"]);
+});
+
+test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Anstalt", "Holding", "50/100"],
+        ["Holding", "Ziel", "50/100"],
+      ],
+      {
+        relationships: [
+          supports("Träger", "Anstalt"),
+          supports("Holding", "Einrichtung"),
+          supports("Anstalt", "Einrichtung"),
+        ],
+        institution: { Anstalt: { kind: "Versicherer" } },
+      },
+    ),
+  );
+  assert.deepEqual(capitalNet("Anstalt").supported, [
+    "Träger-Anstalt",
+    "Anstalt-Einrichtung",
+  ]);
+  assert.deepEqual(capitalNet("Anstalt", ["Trägerschaft"]).supported, []);
+  // Behind another institution they would add nothing to its share.
+  assert.deepEqual(capitalNet("Ziel").supported, []);
+  // Whoever has a share stands there with it, and nobody stands there twice.
+  for (const { id } of atlas.graph.institutions) {
+    const { stakes, skipped, supported } = atlas.capitalNet(id);
+    const others = [
+      ...stakes.map((s) => (s.source === id ? s.target : s.source)),
+      ...skipped.above,
+      ...skipped.below,
+      ...supported
+        .map(atlas.relationship)
+        .map((r) => (r.source === id ? r.target : r.source)),
+    ];
+    assert.equal(new Set(others).size, others.length, id);
+  }
+});
+
+test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften stehen", () => {
+  const brandkasse = "landschaftliche-brandkasse-hannover";
+  const net = atlas.capitalNet(brandkasse);
+  assert.deepEqual(net.skipped, {
+    above: [],
+    below: [
+      "ao-beteiligungsgesellschaft",
+      "norddeutsche-gesellschaft-vermoegensanlagen",
+    ],
+  });
+  assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
+  assert.equal(net.supported.length, 7);
+  assert.deepEqual(owners("oeffentliche-leben-oldenburg"), {
+    [brandkasse]: 7200,
+    ni: 1900,
+    svn: 900,
+  });
+  assert.deepEqual(owners("deutsche-rueck"), {
+    [brandkasse]: 2029,
+    "ostfriesische-landschaft": 58,
+    svn: 29,
+  });
+  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+});
+
+test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
+  for (const { id } of atlas.graph.institutions) {
+    const { kind, name } = atlas.profile(id);
+    assert.equal(
+      kind === "Versicherer",
+      /versicherung|brandkasse|pensionskasse/i.test(name ?? "") &&
+        !/gesellschaft/i.test(name ?? ""),
+      id,
+    );
+  }
 });
 
 test("Jeder Sparkassenzweckverband ist als solcher gekennzeichnet, kein anderer Verband", () => {

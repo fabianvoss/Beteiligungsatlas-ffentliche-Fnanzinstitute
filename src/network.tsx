@@ -327,16 +327,17 @@ export function Network({
         kind: t.kind,
         style: t.style,
         drawn: drawn && { ...drawn, label: totalLabel(t) },
-        caption: (
+        caption: (t.value && (
           <span>
             {t.before && <small>{t.before}</small>}
             {t.value}
             {t.after && <small>{t.after}</small>}
           </span>
-        ) as ReactNode,
+        )) as ReactNode,
         title: t.title,
         name: t.title,
-        open: () => calculate?.(t.source, t.target),
+        open: () =>
+          t.recorded ? select(t.recorded) : calculate?.(t.source, t.target),
       };
     });
   const links = compact

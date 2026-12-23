@@ -422,7 +422,9 @@ function Help() {
         laufen ganz oder teilweise über andere. Gepunktete Beteiligungen sind
         zum Stichtag nicht belegt. Hinter einem Regionalverband wird nicht
         weitergerechnet. Sind bei einem Eigentümer nicht alle Beteiligten
-        erfasst, bleibt er selbst stehen.
+        erfasst, bleibt er selbst stehen. Träger ohne festgelegten Anteil haben
+        keine Prozentzahl. Banken und Versicherer bleiben unter den
+        Beteiligungen immer sichtbar.
       </p>
       <p>
         Entlang einer Kette werden die Anteile multipliziert. Neben dem Kapital

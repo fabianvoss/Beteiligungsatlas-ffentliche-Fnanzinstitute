@@ -14,10 +14,13 @@ const listing = new Intl.ListFormat("de");
 export type TotalLine = {
   source: string;
   target: string;
-  value: string;
+  /** Missing where a Trägerschaft comes without a share. */
+  value?: string;
   before?: string;
   after?: string;
   title: string;
+  /** The recorded relationship, if there is nothing to calculate. */
+  recorded?: string;
   /** What the share rests on. */
   kind: RelationshipKind;
   /** Solid if held directly, dashed as soon as others stand between, dotted if not proven. */
@@ -67,6 +70,19 @@ function lineOf(stake: Stake): TotalLine {
   };
 }
 
+function supportOf(id: string): TotalLine {
+  const { source, target } = atlas.relationship(id);
+  const kind = "Trägerschaft";
+  return {
+    source,
+    target,
+    title: `${short(source)} → ${short(target)} · ${kind}`,
+    recorded: id,
+    kind,
+    style: "recorded",
+  };
+}
+
 const plural: Record<string, string> = {
   Kapitalbeteiligung: "Kapitalbeteiligungen",
   Mitgliedschaft: "Mitgliedschaften",
@@ -75,25 +91,29 @@ const plural: Record<string, string> = {
 const kindsOf = ({ stakes }: CapitalNet) =>
   new Set(stakes.flatMap(stepsOf).map((s) => basisKinds[s.basis]));
 
+/** Two names appear together only where they fit into one line on a phone. */
 function without(names: string[]) {
-  return names.length > 2
-    ? `Ohne ${names[0]} und ${names.length - 1} weitere.`
-    : `Ohne ${listing.format(names)}.`;
+  const all = listing.format(names);
+  const more = names.length - 1;
+  return more > 1 || (more && all.length > 45)
+    ? `Ohne ${names[0]} und ${more > 1 ? more : "eine"} weitere.`
+    : `Ohne ${all}.`;
 }
 
-/** The owners at the end of the chain and all holdings, unless nothing stands between. */
+/** The owners at the end of the chain, all holdings and any Träger without a share, unless nothing stands between. */
 export function totalNet(
   id: string,
   hidden: string[],
 ): { net: TotalNet; note: string } | undefined {
-  const { stakes, skipped } = atlas.capitalNet(id, hidden);
+  const { stakes, skipped, supported } = atlas.capitalNet(id, hidden);
   const between = [...skipped.above, ...skipped.below];
   if (!between.length) return undefined;
   /** The hidden kinds that this net would rest on as well. */
   const missing = [...kindsOf(atlas.capitalNet(id))]
     .filter((kind) => hidden.includes(kind))
     .map((kind) => plural[kind]);
-  const above = stakes.filter((s) => s.target === id).map((s) => s.source);
+  const lines = [...stakes.map(lineOf), ...supported.map(supportOf)];
+  const above = lines.filter((l) => l.target === id).map((l) => l.source);
   return {
     note: [
       without(between.map(short)),
@@ -102,11 +122,11 @@ export function totalNet(
     net: {
       circle: {
         above,
-        below: stakes
-          .filter((s) => s.source === id && !above.includes(s.target))
-          .map((s) => s.target),
+        below: lines
+          .filter((l) => l.source === id && !above.includes(l.target))
+          .map((l) => l.target),
       },
-      lines: stakes.map(lineOf),
+      lines,
     },
   };
 }

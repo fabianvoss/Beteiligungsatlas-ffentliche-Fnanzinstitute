@@ -18,6 +18,9 @@ Die Gesamtheit der erfassten **Institutionen** und ihrer **Beziehungen** zu eine
 **Sparkassen-Finanzgruppe**:
 Der Verbund aus Sparkassen, Landesbanken, Landesbausparkassen, DekaBank, öffentlichen Versicherern und weiteren Verbundpartnern. Die tatsächlichen Beziehungen zwischen den beteiligten Institutionen werden jeweils einzeln nachgewiesen.
 
+**Versicherer**:
+Eine Institution, die selbst Versicherungsgeschäft betreibt: Erstversicherer, Rückversicherer oder Pensionskasse. Eine Gesellschaft, die nur Anteile an Versicherern hält, zählt nicht dazu.
+
 **Regionalverband**:
 Der Sparkassen- und Giroverband eines oder mehrerer Länder, etwa SVN oder SVB.
 
@@ -107,7 +110,7 @@ Ein belegter Anteil an Stimmrechten, der einer Einheit zugerechnet wird. Ein sol
 Ein Recht zur Besetzung eines bestimmten Organs, etwa durch Vorschlag, Wahl, Entsendung, Berufung oder Mitgliedschaft kraft Amtes.
 
 **Zwischenstufe**:
-Eine **Institution**, über die eine andere am Ziel beteiligt ist. Zu den Eigentümern hin ist das jede mit vollständig erfassten Haltern, etwa die BayernLB Holding AG oder ein **Sparkassenzweckverband**. Zu den Beteiligungen hin sind es nur Gesellschaften und **Sparkassenzweckverbände**, die eine weitere Beteiligung vermitteln. In der Oberfläche steht dafür der Name der Institution.
+Eine **Institution**, über die eine andere am Ziel beteiligt ist. Zu den Eigentümern hin ist das jede mit vollständig erfassten Haltern, etwa die BayernLB Holding AG oder ein **Sparkassenzweckverband**. Zu den Beteiligungen hin sind es nur Gesellschaften, die weder Bank noch **Versicherer** sind, und **Sparkassenzweckverbände**, die eine weitere Beteiligung vermitteln. In der Oberfläche steht dafür der Name der Institution.
 
 **Endpunkt**:
 Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit einem Anteil an ihr erfasst ist, weil ihre Halter nur teilweise erfasst oder wechselseitig beteiligt sind oder weil sie ein Verband ist, aber kein **Sparkassenzweckverband**.

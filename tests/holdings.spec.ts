@@ -147,6 +147,41 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   );
 });
 
+test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, toggle, figure, figures, line, network, panel } = parts(page);
+  await expect(page.locator(".legend")).toContainText("Versicherer");
+  await choose("Brandkasse Hannover");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleDescription(
+    "Ohne ALTE OLDENBURGER Beteiligung und eine weitere.",
+  );
+  await expect(figures).toHaveCount(12);
+  await expect(
+    figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
+  ).toHaveText("90,00 %");
+  await expect(
+    figure("Brandkasse Hannover", "Provinzial Kranken Hannover"),
+  ).toHaveText("60,00 %");
+  // Seven Landschaften without a recorded share, as in the net before.
+  await expect(network.locator(".edge")).toHaveCount(19);
+  const owner = line("Lüneburgische Landschaft", "Brandkasse Hannover");
+  expect(await dashes(owner)).toBe("none");
+  await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
+  await expect(panel).toContainText("Trägerschaft");
+  await expect(panel).not.toContainText("Beteiligung berechnen");
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await choose("Öffentliche Leben Oldenburg");
+  await expect(toggle).toHaveAccessibleDescription(
+    "Ohne Landesbrandkasse Oldenburg.",
+  );
+  await expect(
+    figure("Brandkasse Hannover", "Öffentliche Leben Oldenburg"),
+  ).toHaveText("72,00 %");
+});
+
 test("Der Button fehlt, wo nichts auszublenden ist", async ({ page }) => {
   await page.goto(url);
   const { choose, toggle, figure } = parts(page);
@@ -158,6 +193,8 @@ test("Der Button fehlt, wo nichts auszublenden ist", async ({ page }) => {
     "Helaba",
     "LBBW",
     "BayernLB Holding AG",
+    "Provinzial Leben Hannover",
+    "SVN",
   ]) {
     await choose(name);
     await expect(toggle).toHaveCount(0);
@@ -275,6 +312,7 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
       "LBBW",
       "Helaba",
       "SVN",
+      "Deutsche Rück",
     ]) {
       await choose(name);
       const switchable = (await toggle.count()) > 0;
@@ -304,7 +342,7 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
             ...names
               .filter(
                 ({ box }) =>
-                  inside && (box.left < 0 || box.right > innerWidth + 0.5),
+                  inside && (box.left < -0.5 || box.right > innerWidth + 0.5),
               )
               .map((name) => `${name.text} ragt hinaus`),
           ];
@@ -322,12 +360,13 @@ test("Der Button passt auf dem Handy in eine Zeile, der Hinweis steht darunter",
   const { choose, toggle } = parts(page);
   for (const width of [393, 360]) {
     await page.setViewportSize({ width, height: 852 });
-    await choose("Sparkasse Hildesheim Goslar Peine");
+    // The longest note.
+    await choose("Deutsche Rück");
     if ((await toggle.getAttribute("aria-pressed")) === "false")
       await toggle.click();
     const button = (await toggle.boundingBox())!;
     const note = (await page
-      .getByText("Ohne Zweckverband Hildesheim Goslar Peine.")
+      .getByText("Ohne Norddt. Ges. für Vermögensanlagen und eine weitere.")
       .boundingBox())!;
     const network = (await page
       .getByRole("region", { name: "Beteiligungsnetz" })

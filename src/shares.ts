@@ -663,6 +663,8 @@ export function capitalShares(
     const { last, between } = owners(id);
     const upwards = capitalShares(connections, profile, hidden, last);
     const reached = [...reach(id, below)].filter((other) => other !== id);
+    const skipped = { above: [...between], below: reached.filter(isLink) };
+    const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
       paths.some((p) => p.steps.length > 1);
     return {
@@ -707,7 +709,16 @@ export function capitalShares(
             };
           }),
       ],
-      skipped: { above: [...between], below: reached.filter(isLink) },
+      skipped,
+      /** Relationships to those who are Träger of the institution or the reverse, but without a share. */
+      supported: connections
+        .filter(
+          (r) =>
+            r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)) &&
+            ((r.target === id && !known.has(r.source)) ||
+              (r.source === id && !known.has(r.target))),
+        )
+        .map((r) => r.id),
     };
   }
   return { capitalShare, capitalChains, capitalNet, entrusted, calculate };
