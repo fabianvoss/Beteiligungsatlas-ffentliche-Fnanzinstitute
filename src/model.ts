@@ -101,7 +101,7 @@ export function associationLabel(id: string) {
     : "Anteil am Verband";
 }
 export const associationNote =
-  "Festgelegt in Verbandsordnung oder Satzung. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden.";
+  "Den Anteil legt die Verbandsordnung oder Satzung fest. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden.";
 
 /** What a published quote may contain besides the direct stake, in plain words. */
 export function combinedQuote({

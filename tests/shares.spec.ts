@@ -461,3 +461,52 @@ test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichba
   await expect(target).toHaveValue("");
   await expect(list).toContainText("Land Niedersachsen an NORD/LB");
 });
+
+test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rechnung", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  const member = (source: string, share?: string) => ({
+    id: source + "-Verband",
+    source,
+    target: "Regionalverband",
+    role: { value: "Mitgliedschaft", evidence },
+    ...(share ? { associationShare: { value: share, evidence } } : {}),
+  });
+  await renderAtlas(
+    page,
+    snapshotOf([["Regionalverband", "Landesbank", "36/100"]], {
+      relationships: [
+        member("Sparkasse A", "7/18"),
+        member("Sparkasse B"),
+        member("Sparkasse C"),
+      ],
+      institution: { Regionalverband: { kind: "Verband" } },
+    }),
+  );
+  const { panel, holder, target, result, paths } = parts(page);
+  await page.getByRole("searchbox").fill("Regionalverband");
+  await page.getByRole("searchbox").press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const shares = panel.getByRole("region", { name: "Anteile am Verband" });
+  await expect(shares).toContainText("noch nicht vollständig erfasst");
+  await expect(shares.getByRole("img")).toHaveCount(0);
+  await expect(shares.getByRole("row", { name: "Sparkasse A" })).toContainText(
+    "38,89 %",
+  );
+  await expect(shares.getByRole("row", { name: "Sparkasse B" })).toContainText(
+    "offen",
+  );
+  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await target.selectOption("Landesbank");
+  await holder.selectOption("Sparkasse A");
+  await expect(result).toContainText("14,00 %");
+  await expect(result).not.toContainText("rund");
+  await expect(paths).toContainText("38,89 % × 36,00 % ≈ 14,00 %");
+  await holder.selectOption("Sparkasse B");
+  await expect(result).toContainText("Gesamtoffen");
+  await expect(result).toContainText(
+    "Der Anteil am Verband ist nicht belegt: Sparkasse B an Regionalverband.",
+  );
+  await expect(panel.locator(".open-step")).toContainText("Offene Stelle");
+});

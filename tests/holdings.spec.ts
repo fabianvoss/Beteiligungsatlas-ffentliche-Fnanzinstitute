@@ -328,7 +328,7 @@ test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bei „
   const { choose, total, figure, line, panel } = parts(page);
   const [district, city, zv, bank] = [
     "Landkreis Lüneburg",
-    "Stadt Lüneburg",
+    "Hansestadt Lüneburg",
     "Zweckverband Lüneburg",
     "Sparkasse Lüneburg",
   ];

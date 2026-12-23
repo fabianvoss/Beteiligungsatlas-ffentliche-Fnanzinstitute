@@ -452,8 +452,7 @@ function Result({
       <Limits share={share} />
       {bases.includes("Verbandsanteil") && (
         <p>
-          Der Rechenweg enthält einen Anteil an einem Verband, keine
-          Kapitalquote. {associationNote}
+          Ein Anteil an einem Verband ist keine Kapitalquote. {associationNote}
         </p>
       )}
     </section>
