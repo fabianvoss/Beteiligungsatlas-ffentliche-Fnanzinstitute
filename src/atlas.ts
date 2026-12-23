@@ -110,6 +110,10 @@ const relationship = z
     quotePrecision: z
       .union([z.literal(1), z.literal(10), z.literal(100)])
       .default(1),
+    /** The published amount or quote contains more than the holder's own direct stake. */
+    combined: fact(
+      z.enum(["mittelbare Anteile", "zugerechnete Anteile"]),
+    ).optional(),
     note: fact(text).optional(),
     context: evidence,
     open: text.optional(),
@@ -214,6 +218,8 @@ function validate(data: Snapshot) {
       throw Error("Ungültige Beziehung: " + r.id);
     if (!r.roles.length && !r.capital && !r.quote && !r.capitalParticipation)
       throw Error("Beziehungsart fehlt: " + r.id);
+    if (r.combined && !r.capital && !r.quote)
+      throw Error("Zusammengefasste Quote ohne Quote oder Betrag: " + r.id);
     unique(
       r.roles.flatMap((role) => (role.value === null ? [] : [role.value])),
     );
@@ -270,6 +276,7 @@ function validate(data: Snapshot) {
       r.capitalParticipation,
       r.capital,
       r.quote,
+      r.combined,
     ])
       checkFact(value);
     check(r.note?.evidence, true);
@@ -422,19 +429,23 @@ function capitalStructure(
   // Use exact cents wherever possible and allow half a reporting unit on published quotes.
   const scale = base ?? 1n;
   const full = 20000n * scale;
-  let minimum = 0n;
-  let maximum = 0n;
-  for (const r of rows) {
-    if (r.cents !== null && base !== null) {
-      minimum += r.cents * 20000n;
-      maximum += r.cents * 20000n;
-    } else if (r.bp !== null) {
-      minimum += BigInt(Math.max(0, 2 * r.bp - r.quotePrecision)) * scale;
-      maximum += BigInt(Math.min(20000, 2 * r.bp + r.quotePrecision)) * scale;
-    } else {
-      maximum += full;
+  const bounds = (list: Connection[]) => {
+    let minimum = 0n;
+    let maximum = 0n;
+    for (const r of list) {
+      if (r.cents !== null && base !== null) {
+        minimum += r.cents * 20000n;
+        maximum += r.cents * 20000n;
+      } else if (r.bp !== null) {
+        minimum += BigInt(Math.max(0, 2 * r.bp - r.quotePrecision)) * scale;
+        maximum += BigInt(Math.min(20000, 2 * r.bp + r.quotePrecision)) * scale;
+      } else {
+        maximum += full;
+      }
     }
-  }
+    return { minimum, maximum };
+  };
+  const { minimum, maximum } = bounds(rows);
   if (!open && (minimum > full || (status === "vollständig" && maximum < full)))
     throw Error("Unerklärte Summe der Kapitalquoten: " + target.id);
   const complete = total !== null && base !== null;
@@ -461,12 +472,21 @@ function capitalStructure(
     const bp = quote(cents, base);
     if (bp !== null && g.published.value !== null && bp !== g.published.value)
       throw Error("Abweichung vom veröffentlichten Gruppenwert");
+    const published = open ? null : g.published.value;
+    const own = bounds(members);
+    const others = bounds(rows.filter((r) => !members.includes(r)));
     return {
       ...g,
       members,
       cents,
       bp,
-      published: open ? { ...g.published, value: null } : g.published,
+      published: { ...g.published, value: published },
+      /** The proven shares leave no room for the published value, even allowing for rounding. */
+      contradicted:
+        published !== null &&
+        (BigInt(2 * published + 1) * scale < own.minimum ||
+          BigInt(2 * published - 1) * scale > own.maximum ||
+          BigInt(2 * published - 1) * scale > full - others.minimum),
     };
   });
   return {
@@ -482,7 +502,6 @@ function capitalStructure(
     groups,
   };
 }
-export type CapitalStructure = ReturnType<typeof capitalStructure>;
 
 function indexByTarget<T extends { target: string }>(rows: T[]) {
   const index = new Map<string, T[]>();

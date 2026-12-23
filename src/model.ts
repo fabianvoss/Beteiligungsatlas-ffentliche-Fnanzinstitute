@@ -78,3 +78,20 @@ export function connectionLabel({
   if (!kind) return "Prüfung offen";
   return kinds.includes("Kapitalbeteiligung") ? percent(bp) : kind;
 }
+
+/** What a combined published quote contains, in plain words. */
+export function combinedQuote(
+  r: Pick<import("./atlas.ts").Connection, "source" | "target" | "combined">,
+) {
+  if (!r.combined?.value) return null;
+  const [holder, target] = [r.source, r.target].map(
+    (id) => atlas.profile(id).short,
+  );
+  return (
+    `Die veröffentlichte Quote ${holder} an ${target} ist zusammengefasst: ` +
+    (r.combined.value === "mittelbare Anteile"
+      ? "Sie enthält auch mittelbar gehaltene Anteile."
+      : "Sie kann Anteile anderer enthalten, die nur zugerechnet sind.") +
+    ` Wie viel ${holder} unmittelbar hält, ist offen. Die Quote zählt nur einmal.`
+  );
+}

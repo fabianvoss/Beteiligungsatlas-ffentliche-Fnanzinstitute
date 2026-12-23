@@ -12,6 +12,7 @@ import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
 import {
   atlas,
+  combinedQuote,
   reference,
   historical,
   regionalOverview,
@@ -290,6 +291,17 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
               label={"Nachweise zum " + target.structure.basisLabel}
             />
           )}
+        </>
+      )}
+      {r.combined && (
+        <>
+          <h3>Zusammengefasste Quote</h3>
+          <p>{combinedQuote(r) ?? "offen"}</p>
+          <Proof
+            items={r.combined.evidence}
+            conflict={r.combined.conflict}
+            label="Nachweise zur Zusammenfassung"
+          />
         </>
       )}
       {r.note && (

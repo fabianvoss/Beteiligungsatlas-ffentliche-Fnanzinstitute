@@ -1,5 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
+import {
+  combinedStake,
+  evidence,
+  groupValue,
+  snapshotOf,
+  type Stake,
+} from "./example.ts";
+import { renderAtlas } from "./render.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
@@ -87,7 +95,7 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("bw");
   await target.selectOption("lbbw");
-  await expect(result).toContainText("Mindestens belegt26,88 %");
+  await expect(result).toContainText("Mindestens belegtrund 26,88 %");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
     "Land Baden-Württemberg an Landesbeteiligungen BW",
@@ -95,6 +103,20 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   await expect(
     paths.filter({ hasText: "zum Stichtag nicht belegt" }),
   ).toHaveCount(1);
+  const openStep = panel.locator(".open-step");
+  await expect(openStep).toHaveCount(1);
+  await expect(openStep).toContainText("Offene Stelle");
+  await expect(openStep).toContainText("Landesbeteiligungen BW");
+  await result.getByRole("button", { name: "Im Rechenweg zeigen" }).click();
+  await expect(openStep).toBeFocused();
+  await expect(openStep).toBeInViewport();
+  // The independent paths keep their inputs and references.
+  await expect(paths.nth(0)).toContainText("870.573.351,77 €");
+  await paths.nth(0).getByText("Nachweise").click();
+  await expect(paths.nth(0)).toContainText("§ 3 Abs. 2 Buchst. b");
+  await expect(paths.filter({ hasText: "über L-Bank" })).toContainText(
+    "100,00 % × 12,14 % × 15,55 % ≈ 1,89 %",
+  );
 
   await holder.selectOption("svn");
   await target.selectOption("helaba");
@@ -135,6 +157,136 @@ test("Einordnungen und Treuhand stehen bei Schritt und Ergebnis", async ({
   await expect(result).toContainText(
     "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
   );
+  await expect(paths).toContainText(
+    "wirtschaftlich zuzurechnen sind, ist ungeklärt",
+  );
+  await holder.selectOption("dsgv-ev");
+  await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(result).toContainText(
+    "Wem die von FIDES Beta gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.",
+  );
+});
+
+test("Der SVBW-Anteil an der LBBW ist in Rechnung, Beziehung und Profil als zusammengefasst erkennbar", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result, paths } = parts(page);
+  await holder.selectOption("svbw");
+  await target.selectOption("lbbw");
+  const marker = "Die veröffentlichte Quote SVBW an LBBW ist zusammengefasst";
+  await expect(result).toContainText("Gesamt, soweit erfasst40,53 %");
+  await expect(result).toContainText("Unmittelbaroffen");
+  await expect(result).toContainText(marker);
+  await expect(paths).toContainText("Unmittelbar und zugerechnet");
+  await paths.getByRole("button", { name: "Beziehung SVBW zu LBBW" }).click();
+  await expect(panel).toContainText(marker);
+  await panel.getByText("Nachweise zur Zusammenfassung").click();
+  await expect(panel.getByRole("article").first()).toBeVisible();
+  await expect(panel).toContainText("werden diese Anteile ihm zugerechnet");
+  await panel.getByRole("button", { name: "LBBW", exact: true }).click();
+  await expect(panel.getByRole("table")).toContainText("40,53 %");
+  await expect(panel).toContainText(marker);
+});
+
+const disputed = {
+  value: "Stammkapital",
+  evidence: [...evidence, { ...evidence[0], location: "Tabelle 2" }],
+  conflict: {
+    question: "Stammkapital oder Haftkapital?",
+    checks: {
+      entity: "Derselbe Rechtsträger",
+      asOf: "Derselbe Stichtag",
+      basis: "Zwei Bezugsgrößen",
+      rounding: "Keine Rundungsfrage",
+    },
+  },
+};
+const synthetic = snapshotOf(
+  [
+    // Mutual holdings
+    ["Kreis A", "Kreis C", "10/100"],
+    ["Kreis A", "Kreis B", "50/100"],
+    ["Kreis B", "Kreis C", "40/100"],
+    ["Kreis C", "Kreis B", "20/100"],
+    // A summary below a proven single share
+    ["Gruppe A", "Gruppe C", "30"],
+    ["Gruppe A", "Gruppe B", "100/100"],
+    ["Gruppe B", "Gruppe C", null],
+    // Rounded quotes above the whole
+    ["Rund A", "Rund C", "66.67"],
+    ["Rund A", "Rund B", "100/100"],
+    ["Rund B", "Rund C", "33.34"],
+    // A combined quote beside a path it may contain
+    ["Summe A", "Summe B", "50/100"],
+    ["Summe B", "Summe C", "20"],
+    ["Basis A", "Basis C", "40"],
+  ] satisfies Stake[],
+  {
+    ...combinedStake("Summe A", "Summe C", 4000, "zugerechnete Anteile"),
+    groups: [
+      groupValue("Gruppe gesamt", ["Gruppe A", "Gruppe B"], 500, "Gruppe C"),
+    ],
+    structure: { "Rund C": "vollständig" },
+    institution: { "Basis C": { capitalBasis: disputed } },
+  },
+);
+
+test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße sind am Schritt und im Ergebnis erklärt", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  await renderAtlas(page, synthetic);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result, paths } = parts(page);
+  const openStep = panel.locator(".open-step");
+  const choose = async (name: string) => {
+    await holder.selectOption(name + " A");
+    await target.selectOption(name + " C");
+  };
+
+  await choose("Kreis");
+  await expect(result).toContainText("Mindestens belegt30,00 %");
+  await expect(result).toContainText(
+    "sind wechselseitig aneinander beteiligt: Kreis B an Kreis C (40,00 %) und Kreis C an Kreis B (20,00 %)",
+  );
+  await expect(openStep).toHaveCount(1);
+  await expect(openStep).toContainText("Offene Stelle");
+  await expect(
+    openStep.getByRole("button", { name: "Beziehung Kreis B zu Kreis C" }),
+  ).toBeVisible();
+
+  await choose("Summe");
+  await expect(result).toContainText("Mindestens belegtrund 40,00 %");
+  await expect(result).toContainText("Sie werden nicht zusätzlich gezählt");
+  await expect(paths.nth(1)).toContainText("Möglicherweise bereits enthalten");
+  await expect(openStep).toContainText("Summe A an Summe C");
+
+  await choose("Gruppe");
+  await expect(result).toContainText("Mindestens belegtrund 30,00 %");
+  await expect(result).toContainText(
+    "Der veröffentlichte Gruppenwert „Gruppe gesamt“ (5,00 %) passt nicht zu den belegten Einzelanteilen",
+  );
+  await expect(
+    panel.getByRole("region", { name: "Veröffentlichte Zusammenfassung" }),
+  ).toContainText("widerspricht den belegten Einzelanteilen");
+  await expect(openStep).toContainText("Gruppe B an Gruppe C ist nicht belegt");
+
+  await choose("Rund");
+  await expect(result).toContainText("rund 100,01 %");
+  await expect(result).toContainText(
+    "nur deshalb über 100 %, weil die veröffentlichten Quoten gerundet sind",
+  );
+  await expect(openStep).toHaveCount(0);
+
+  await choose("Basis");
+  await expect(result).toContainText("Zum Kapital von Basis C");
+  await expect(result).toContainText("widersprechen sich die Quellen");
+  await expect(openStep).toContainText("Stammkapital oder Haftkapital?");
+  await openStep.getByText("Nachweise").click();
+  await expect(openStep).toContainText("Tabelle 1");
+  await expect(openStep).toContainText("Tabelle 2");
 });
 
 test("Der historische Datenstand nennt den Gruppenwert und die Grenze der erfassten Summe", async ({
@@ -172,9 +324,9 @@ test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichba
   const open = list.getByRole("button", { name: /Land Baden-Württemberg/ });
   await expect(open).toBeHidden();
   await list.getByText("1 offener Gesamtanteil").click();
-  await expect(open).toContainText("mindestens 26,88 %");
+  await expect(open).toContainText("mindestens rund 26,88 %");
   await open.click();
-  await expect(result).toContainText("Mindestens belegt26,88 %");
+  await expect(result).toContainText("Mindestens belegtrund 26,88 %");
   await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
   await expect(holder).toHaveValue("");
   await expect(holder).toBeFocused();

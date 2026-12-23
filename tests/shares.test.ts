@@ -1,62 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
-import { example } from "./example.ts";
+import {
+  evidence,
+  snapshotOf,
+  combinedStake as combined,
+  groupValue as group,
+  type Stake,
+} from "./example.ts";
 import { atlas, reference } from "../src/model.ts";
 
-const evidence = [
-  { source: "register", location: "Tabelle 1", extract: "Beispieldaten" },
-];
-/** Percentages with two decimals become published quotes, "a/b" becomes an exact amount of b. */
-type Stake = [source: string, target: string, share: string | null];
-function network(
-  stakes: Stake[],
-  extra: {
-    relationships?: object[];
-    groups?: object[];
-    structure?: Record<string, string>;
-  } = {},
-) {
-  const ids = [
-    ...new Set([
-      ...stakes.flatMap(([source, target]) => [source, target]),
-      ...(extra.relationships ?? []).flatMap((r) => {
-        const { source, target } = r as { source: string; target: string };
-        return [source, target];
-      }),
-    ]),
-  ];
-  const base = (id: string) =>
-    stakes
-      .find(([, target, share]) => target === id && share?.includes("/"))?.[2]
-      ?.split("/")[1];
-  return loadAtlas({
-    ...example,
-    institutions: ids.map((id) => ({
-      id,
-      short: id,
-      name: id,
-      kind: "Gesellschaft",
-      identity: evidence,
-      structure: extra.structure?.[id] ?? "teilweise",
-      ...(base(id) ? { capital: { value: base(id), evidence } } : {}),
-    })),
-    relationships: [
-      ...stakes.map(([source, target, share]) => ({
-        id: source + "-" + target,
-        source,
-        target,
-        ...(share === null
-          ? { capitalParticipation: { value: true, evidence } }
-          : share.includes("/")
-            ? { capital: { value: share.split("/")[0], evidence } }
-            : { quote: { value: Math.round(Number(share) * 100), evidence } }),
-      })),
-      ...(extra.relationships ?? []),
-    ],
-    groups: extra.groups ?? [],
-  });
-}
+/** An atlas of these stakes, see `snapshotOf`. */
+const network = (...input: Parameters<typeof snapshotOf>) =>
+  loadAtlas(snapshotOf(...input));
 
 test("10 % unmittelbar und 50 % von 40 % mittelbar ergeben 30 % insgesamt", () => {
   const share = network([
@@ -213,7 +169,45 @@ test("Eine wechselseitige Beteiligung lässt die Gesamtsumme offen und nennt den
   assert.equal(share.indirect.state, "offen");
   assert.equal(share.total.state, "offen");
   assert.equal(share.known.bp, 3000);
-  assert.deepEqual(share.open, [{ reason: "Kreis", institutions: ["C", "B"] }]);
+  assert.deepEqual(share.open, [
+    { reason: "Kreis", institutions: ["C", "B"], connections: ["B-C", "C-B"] },
+  ]);
+  assert.deepEqual(
+    share.paths.map((p) => p.steps.map((s) => [s.id, s.circular])),
+    [
+      [["A-C", false]],
+      [
+        ["A-B", false],
+        ["B-C", true],
+      ],
+    ],
+  );
+});
+
+test("Auch ein Kreis neben der Beteiligungskette ist an einem Schritt erkennbar", () => {
+  const marked = (stakes: Stake[]) =>
+    network(stakes)
+      .capitalShare("A", "C")
+      .paths.flatMap((p) => p.steps)
+      .flatMap((s) => (s.circular ? [s.id] : []));
+  assert.deepEqual(
+    marked([
+      ["A", "B", "50/100"],
+      ["B", "C", "40/100"],
+      ["B", "D", "10/100"],
+      ["D", "B", "10/100"],
+    ]),
+    ["B-C"],
+  );
+  // A meets the circle only at the target itself.
+  assert.deepEqual(
+    marked([
+      ["A", "C", "50/100"],
+      ["C", "D", "10/100"],
+      ["D", "C", "10/100"],
+    ]),
+    ["A-C"],
+  );
 });
 
 test("Ein Kreis außerhalb der Beteiligungskette berührt das Ergebnis nicht", () => {
@@ -225,14 +219,6 @@ test("Ein Kreis außerhalb der Beteiligungskette berührt das Ergebnis nicht", (
   ]).capitalShare("A", "C");
   assert.equal(share.total.bp, 1000);
   assert.deepEqual(share.open, []);
-});
-
-const group = (id: string, members: string[], bp: number, target = "C") => ({
-  id,
-  short: id,
-  target,
-  members,
-  published: { value: bp, evidence },
 });
 
 test("Ein veröffentlichter Gruppenwert steht neben der berechneten Summe und zählt nicht zusätzlich", () => {
@@ -509,4 +495,286 @@ test("Belegte Treuhand eines Beteiligten begleitet das Ergebnis", () => {
     [["T", "A"]],
   );
   assert.deepEqual(atlas.capitalShare("X", "C").trusts, []);
+});
+
+test("Ein Gruppenwert unter einem belegten Einzelanteil ersetzt ihn nicht, der Widerspruch wird benannt", () => {
+  const atlas = network(
+    [
+      ["A", "C", "30"],
+      ["A", "B", "100/100"],
+      ["B", "C", null],
+    ],
+    { groups: [group("A gesamt", ["A", "B"], 500)] },
+  );
+  const share = atlas.capitalShare("A", "C");
+  assert.equal(share.total.state, "offen");
+  assert.equal(share.known.bp, 3000);
+  assert.deepEqual(
+    share.paths.map((p) => p.replaced),
+    [false, false],
+  );
+  assert.deepEqual(share.open, [{ reason: "offene Quote", connection: "B-C" }]);
+  assert.deepEqual(
+    share.summaries.map((s) => [s.published.value, s.use]),
+    [[500, "widerspricht Einzelanteilen"]],
+  );
+  assert.equal(atlas.profile("C").structure.groups[0].contradicted, true);
+});
+
+test("Ein Gruppenwert widerspricht auch belegten Quoten seiner Mitglieder und den Anteilen der übrigen Beteiligten", () => {
+  const use = (stakes: Stake[], bp: number) => {
+    const share = network(stakes, {
+      groups: [group("A gesamt", ["A", "B"], bp)],
+    }).capitalShare("A", "C");
+    return [share.total.bp, share.summaries[0].use];
+  };
+  const whole: Stake = ["A", "B", "100/100"];
+  const proven: Stake[] = [whole, ["A", "C", "10"], ["B", "C", "20"]];
+  assert.deepEqual(use(proven, 5000), [3000, "widerspricht Einzelanteilen"]);
+  // Half a hundredth of rounding per quote explains 30,01 %, but not more.
+  assert.deepEqual(use(proven, 3001), [3000, "Vergleich"]);
+  // X holds 60 %, so A and B cannot hold 50 % together.
+  const partly: Stake[] = [whole, ["A", "C", "10"], ["B", "C", null]];
+  assert.deepEqual(use([...partly, ["X", "C", "60"]], 5000), [
+    null,
+    "widerspricht Einzelanteilen",
+  ]);
+  assert.deepEqual(use([...partly, ["X", "C", "50"]], 5000), [
+    5000,
+    "ersetzt Einzelanteile",
+  ]);
+});
+
+test("Eine strittige Bezugsgröße am Ziel lässt die Summe wegen des Quellenkonflikts offen", () => {
+  const disputed = (value: string) => ({
+    value,
+    evidence: [...evidence, { ...evidence[0], location: "Tabelle 2" }],
+    conflict: {
+      question: "Welche Bezugsgröße ist maßgeblich?",
+      checks: {
+        entity: "Derselbe Rechtsträger",
+        asOf: "Derselbe Stichtag",
+        basis: "Stammkapital oder Haftkapital",
+        rounding: "Keine Rundungsfrage",
+      },
+    },
+  });
+  const reasons = (share: string | null, institution: object) => {
+    const result = network([["A", "C", share]], {
+      institution: { C: institution },
+    }).capitalShare("A", "C");
+    assert.equal(result.total.state, "offen");
+    return result.open;
+  };
+  const conflict = [
+    { reason: "Quellenkonflikt zur Bezugsgröße", connection: "A-C" },
+  ];
+  const basis = { capitalBasis: disputed("Stammkapital") };
+  assert.deepEqual(reasons("40", basis), conflict);
+  assert.deepEqual(reasons("40/100", basis), conflict);
+  assert.deepEqual(reasons("40/100", { capital: disputed("100") }), conflict);
+  assert.deepEqual(reasons(null, basis), [
+    { reason: "offene Quote", connection: "A-C" },
+  ]);
+});
+
+test("Gerundete Ausgangsquoten begrenzen die Genauigkeit des Ergebnisses", () => {
+  // 40 % to the nearest percent stands for anything from 39,5 % to 40,5 %.
+  const rounded = {
+    relationships: [
+      {
+        id: "A-B",
+        source: "A",
+        target: "B",
+        quote: { value: 4000, evidence },
+        quotePrecision: 100,
+      },
+    ],
+  };
+  const { total } = network([["B", "C", "50/100"]], rounded).capitalShare(
+    "A",
+    "C",
+  );
+  assert.equal(total.bp, 2000);
+  assert.equal(total.exact, false);
+  assert.deepEqual(total.range, { from: 1975, to: 2025 });
+  // Two decimals in, two decimals out: nothing beyond the displayed rounding.
+  const fine = network([
+    ["A", "B", "12.14"],
+    ["B", "C", "100/100"],
+  ]).capitalShare("A", "C").total;
+  assert.equal(fine.exact, false);
+  assert.equal(fine.range, null);
+  const exact = network([["A", "C", "1/3"]]).capitalShare("A", "C").total;
+  assert.equal(exact.exact, true);
+  assert.equal(exact.range, null);
+});
+
+test("Eine Summe über 100 % aus gerundeten Quoten bleibt als Rundungsfolge erkennbar", () => {
+  const { total } = network([
+    ["A", "B", "100/100"],
+    ["A", "C", "66.67"],
+    ["B", "C", "33.34"],
+  ]).capitalShare("A", "C");
+  assert.equal(total.bp, 10001);
+  // 66,665 % + 33,335 % are exactly 100 %, more is not possible.
+  assert.deepEqual(total.range, { from: 10000, to: 10000 });
+});
+
+test("Eine Quote einschließlich mittelbarer Anteile zählt einmal, die enthaltenen Pfade kommen nicht hinzu", () => {
+  const share = network(
+    [
+      ["A", "B", "50/100"],
+      ["B", "C", "20"],
+      ["X", "A", "50/100"],
+      ["X", "B", "10/100"],
+    ],
+    combined("A", "C", 4000, "mittelbare Anteile"),
+  );
+  const own = share.capitalShare("A", "C");
+  assert.equal(own.total.bp, 4000);
+  assert.deepEqual(own.open, []);
+  assert.deepEqual([own.direct.state, own.indirect.state], ["offen", "offen"]);
+  assert.deepEqual(
+    own.paths.map((p) => [p.steps.map((s) => s.id), p.contained]),
+    [
+      [["A-C"], null],
+      [["A-B", "B-C"], "A-C"],
+    ],
+  );
+  // 50 % × 40 % through A, plus the separate 10 % × 20 % through B alone.
+  assert.equal(share.capitalShare("X", "C").total.bp, 2200);
+});
+
+test("Belegte Pfade über einer Quote, die sie enthalten soll, lassen die Gesamtsumme offen", () => {
+  const share = network(
+    [
+      ["A", "B", "100/100"],
+      ["B", "C", "30"],
+    ],
+    combined("A", "C", 1000, "mittelbare Anteile"),
+  ).capitalShare("A", "C");
+  assert.equal(share.total.state, "offen");
+  assert.equal(share.known.bp, 1000);
+  assert.deepEqual(share.open, [
+    { reason: "Widerspruch zur zusammengefassten Quote", connection: "A-C" },
+  ]);
+});
+
+test("Eine Quote einschließlich zugerechneter Anteile anderer wird nicht um weitere Pfade ergänzt und nicht weitergerechnet", () => {
+  const extra = combined("A", "C", 4000, "zugerechnete Anteile");
+  const alone = network([["X", "A", "50/100"]], extra);
+  const own = alone.capitalShare("A", "C");
+  assert.equal(own.total.bp, 4000);
+  assert.equal(own.direct.state, "offen");
+  assert.equal(own.indirect.state, "nicht erfasst");
+  // How much of the 40 % A holds itself, and X through it, is unknown.
+  const upstream = alone.capitalShare("X", "C");
+  assert.equal(upstream.total.state, "offen");
+  assert.equal(upstream.known.state, "nicht erfasst");
+  assert.deepEqual(upstream.open, [
+    { reason: "zusammengefasste Quote", connection: "A-C" },
+  ]);
+  const overlapping = network(
+    [
+      ["A", "B", "50/100"],
+      ["B", "C", "20"],
+    ],
+    extra,
+  ).capitalShare("A", "C");
+  assert.equal(overlapping.total.state, "offen");
+  assert.equal(overlapping.known.bp, 4000);
+  assert.deepEqual(overlapping.open, [
+    { reason: "Überschneidung", connection: "A-C" },
+  ]);
+});
+
+test("Neben einer zusammengefassten Quote mit unklarem Umfang ersetzt ein Gruppenwert nichts", () => {
+  const share = network(
+    [
+      ["A", "B", "100/100"],
+      ["B", "C", null],
+    ],
+    {
+      ...combined("A", "C", 1000, "zugerechnete Anteile"),
+      groups: [group("A gesamt", ["A", "B"], 3000)],
+    },
+  ).capitalShare("A", "C");
+  assert.equal(share.total.state, "offen");
+  assert.equal(share.known.bp, 1000);
+  assert.deepEqual(
+    share.summaries.map((s) => s.use),
+    ["Vergleich"],
+  );
+});
+
+test("Die Kennzeichnung einer zusammengefassten Quote setzt eine Quote oder einen Betrag voraus", () => {
+  const { relationships } = combined("A", "C", 4000, "zugerechnete Anteile");
+  assert.throws(
+    () =>
+      network([], {
+        relationships: relationships.map(({ quote, ...r }) => ({
+          ...r,
+          capitalParticipation: { value: true, evidence },
+        })),
+      }),
+    /Zusammengefasste Quote ohne Quote/,
+  );
+});
+
+test("Der SVBW-Anteil an der LBBW enthält nach der Satzung zugerechnete Anteile seiner Mitgliedssparkassen", () => {
+  const { combined } = atlas.relationship("svbw-lbbw");
+  assert.equal(combined?.value, "zugerechnete Anteile");
+  assert.deepEqual(
+    combined?.evidence.map((e) => [e.source, e.location]),
+    [["lbbw-satzung", "§ 3 Abs. 3 · Seite 2"]],
+  );
+  const share = atlas.capitalShare("svbw", "lbbw");
+  assert.equal(share.total.bp, 4053);
+  assert.equal(share.total.exact, true);
+  assert.equal(share.direct.state, "offen");
+  // Nothing in the stored evidence decides this for the BWK.
+  for (const id of ["lbbw-bwk", "lbank-bwk"]) {
+    assert.equal(atlas.relationship(id).combined, undefined);
+    assert.match(atlas.relationship(id).open!, /mittelbar/);
+  }
+});
+
+test("Ein Anteil in der Hand eines Treuhänders wird dem Treugeber nicht angerechnet, aber benannt", () => {
+  const share = atlas.capitalShare("dsgv-ev", "helaba");
+  assert.equal(share.total.state, "nicht erfasst");
+  assert.deepEqual(
+    share.trusts.map((r) => [r.source, r.target]),
+    [["dsgv-ev", "beta"]],
+  );
+  // A member of the settlor reaches the trustee's stake in the same way.
+  assert.deepEqual(
+    atlas.capitalShare("svn", "helaba").trusts.map((r) => r.id),
+    ["beta-dsgv-ev-treuhand"],
+  );
+});
+
+test("Derselbe Anteil am Ziel zählt je Beteiligungsweg nur mit dem dort durchgereichten Teil, doppelte Einträge werden abgelehnt", () => {
+  const stakes: Stake[] = [
+    ["A", "B", "50/100"],
+    ["A", "D", "100/100"],
+    ["D", "B", "50/100"],
+    ["B", "C", "40/100"],
+  ];
+  // Both ways lead to the same 40 % of B, which A holds completely.
+  assert.equal(network(stakes).capitalShare("A", "C").total.bp, 4000);
+  assert.throws(
+    () =>
+      network(stakes, {
+        relationships: [
+          {
+            id: "B-C noch einmal",
+            source: "B",
+            target: "C",
+            quote: { value: 4000, evidence },
+          },
+        ],
+      }),
+    /Doppelte Kennung/,
+  );
 });

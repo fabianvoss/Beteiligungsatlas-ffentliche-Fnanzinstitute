@@ -92,11 +92,17 @@
   margin: 0;
   white-space: nowrap;
 }
+.share-result .total {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
 .share-result .total dt {
+  flex: 1 0 130px;
   font-size: 17px;
   color: white;
 }
 .share-result .total dd {
+  margin-left: auto;
   font-size: 38px;
   letter-spacing: -1.4px;
   font-weight: 450;
@@ -166,8 +172,32 @@
   margin-top: 14px;
   font-size: 14px;
 }
-.share-step small.open {
+.share-path .open,
+.panel p.open {
   color: #f7c37e;
+}
+.share-step small.open {
+  display: block;
+  margin-top: 4px;
+}
+.share-step.open-step {
+  margin: 10px -8px 0;
+  padding: 10px 8px 10px 12px;
+  border: 1px solid #f7c37e66;
+  border-left: 4px solid #f7c37e;
+  border-radius: 10px;
+  background: #f7c37e14;
+}
+.open-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #f7c37e;
+}
+.share-result li .name {
+  font-size: inherit;
 }
 .panel .share-path > p {
   margin: 12px 0 0;

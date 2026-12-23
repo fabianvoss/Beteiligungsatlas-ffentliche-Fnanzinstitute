@@ -749,6 +749,16 @@
           }
         ]
       },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 3 · Seite 2",
+            "extract": "Wenn und soweit die Satzung des SVBW bestimmt, dass seine Mitgliedssparkassen Anteile am Stammkapital unmittelbar aufbringen, werden diese Anteile ihm zugerechnet."
+          }
+        ]
+      },
       "note": {
         "value": "Die Satzung rechnet gegebenenfalls direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu.",
         "evidence": [
@@ -1076,7 +1086,7 @@
           }
         ]
       },
-      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst. Ungeprüft ist, ob die veröffentlichte Quote auch mittelbar gehaltene Anteile enthält."
     },
     {
       "id": "lbank-bwk",
@@ -1092,7 +1102,7 @@
           }
         ]
       },
-      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst. Ungeprüft ist, ob die veröffentlichte Quote auch mittelbar gehaltene Anteile enthält."
     }
   ],
   "coverage": [

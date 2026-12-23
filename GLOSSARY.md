@@ -81,6 +81,9 @@ Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligunge
 **Zusammengefasster Kapitalanteil**:
 Der Kapitalanteil mehrerer bestimmter Beteiligter am selben Ziel, unter Berücksichtigung der zugrunde liegenden Einzelanteile und Bezugsgröße. Veröffentlichte Zusammenfassungen und berechnete Summen sind unterscheidbar. Die Zusammenfassung begründet keine eigene **Institution**.
 
+**Zusammengefasste Quote**:
+Eine veröffentlichte **Kapitalquote** eines einzelnen Beteiligten, die neben seiner **unmittelbaren Beteiligung** weitere Anteile enthält oder enthalten kann. Das sind entweder eigene mittelbare Anteile oder Anteile anderer, die ihm nur zugerechnet werden. Ist die Aufteilung nicht belegt, bleibt die unmittelbare Beteiligung offen.
+
 **Stimmrecht**:
 Das Recht eines Berechtigten, in einem bestimmten Organ nach den anwendbaren Abstimmungsregeln Stimmen auszuüben.
 
