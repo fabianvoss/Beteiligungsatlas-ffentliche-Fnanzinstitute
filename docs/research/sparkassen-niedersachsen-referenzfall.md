@@ -151,3 +151,5 @@ Was geholfen hat:
 - **Ratsinformationssystem des Heidekreises** (`egov3.heidekreis.de`) brach alle Abrufe ab.
 
 Nebenwirkung: `tests/map-readability.spec.ts:130` schlug mit dem größeren Netz fehl (eine Linie überdeckte eine andere); auf `main` in `src/network.tsx` behoben.
+
+Nachtrag aus der Belegprüfung (23.12.2026): Geratene Adressmuster verfehlten beim Amtsblatt des Landkreises Uelzen 2014 und 2015 ganz; die [Archivseite](https://www.landkreis-uelzen.de/desktopdefault.aspx/tabid-37/) verlinkt alle Ausgaben. In Osnabrück fehlte in der Linkliste die Ausgabe Nr. 30/2026 mit einer Änderung der Verbandsordnung nach dem Stichtag. Die neueste Ausgabe vor dem Abschluss noch einmal gezielt prüfen.
