@@ -79,6 +79,7 @@ const institution = z.strictObject({
     "Land",
     "Verband",
     "Kommune",
+    "Stiftung",
     "Unselbstständige Einheit",
   ]),
   /** Set for a Verband that exists to hold a Sparkasse for its members, unlike a Regionalverband. */

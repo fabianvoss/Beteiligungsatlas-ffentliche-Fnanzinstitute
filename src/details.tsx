@@ -425,7 +425,8 @@ function Help() {
         weitergerechnet. Sind bei einem Eigentümer nicht alle Beteiligten
         erfasst, bleibt er selbst stehen. Träger ohne festgelegten Anteil haben
         keine Prozentzahl. Banken und Versicherer bleiben unter den
-        Beteiligungen immer sichtbar.
+        Beteiligungen immer sichtbar. Eine Stiftung, die eine Sparkasse
+        mitträgt, steht unter den Eigentümern.
       </p>
       <p>
         Entlang einer Kette werden die Anteile multipliziert. Neben dem Kapital

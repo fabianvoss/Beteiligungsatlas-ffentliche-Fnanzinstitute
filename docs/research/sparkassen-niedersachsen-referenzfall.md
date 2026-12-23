@@ -153,3 +153,31 @@ Was geholfen hat:
 Nebenwirkung: `tests/map-readability.spec.ts:130` schlug mit dem größeren Netz fehl (eine Linie überdeckte eine andere); auf `main` in `src/network.tsx` behoben.
 
 Nachtrag aus der Belegprüfung (23.12.2026): Geratene Adressmuster verfehlten beim Amtsblatt des Landkreises Uelzen 2014 und 2015 ganz; die [Archivseite](https://www.landkreis-uelzen.de/desktopdefault.aspx/tabid-37/) verlinkt alle Ausgaben. In Osnabrück fehlte in der Linkliste die Ausgabe Nr. 30/2026 mit einer Änderung der Verbandsordnung nach dem Stichtag. Die neueste Ausgabe vor dem Abschluss noch einmal gezielt prüfen.
+
+## Paket 5 (#30), Recherche am 23.12.2026
+
+| Institut                          | Träger                                                 | Belegt durch                                             | Offen                                                              |
+| --------------------------------- | ------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------ |
+| Harburg-Buxtehude                 | Zweckverband (Landkreis Harburg 80 %, Buxtehude 20 %)  | Verbandsordnung 2025, Jahresbericht 2025                 | –                                                                  |
+| Weser-Elbe                        | Zweckverband (Landkreis Cuxhaven, Stiftung, je ½)      | Verbandsordnung 2024, Satzung 2024, Staatsvertrag 2014   | –                                                                  |
+| Stade-Altes Land                  | Zweckverband (8 Mitglieder)                            | Geschäftsbericht 2025                                    | Verbandsordnung, Anteile, Sitz und SVN-Mitgliedschaft des Verbands |
+| Stadtsparkasse Cuxhaven           | Stadt Cuxhaven                                         | Satzung 2006, Beteiligungsbericht 2025 der Stadt         | Geschäftsbericht 2025                                              |
+| Emden                             | Stadt Emden                                            | Satzung 2006 (Ratsanlage), Änderung 2021, Abschluss 2022 | Inkrafttreten 2006, Geschäftsbericht                               |
+| Einbeck                           | Zweckverband (Stadt Einbeck, Landkreis Northeim, je ½) | Verbandsordnung 2025, Geschäftsbericht 2025              | Veröffentlichungen der Stadt                                       |
+| Stadtsparkasse Burgdorf           | Stadt Burgdorf                                         | Geschäftsbericht 2025                                    | Sparkassensatzung nicht aufgefunden                                |
+| Stadtsparkasse Bad Pyrmont        | Stadt Bad Pyrmont                                      | Geschäftsbericht 2025                                    | Satzung                                                            |
+| Braunschweigische Landessparkasse | NORD/LB (Trägerstellung); unselbstständige Einheit     | Staatsvertrag § 13, Statut 2023                          | eigene SVN-Mitgliedschaft nicht belegt                             |
+
+Sonderfälle:
+
+- **Braunschweigische Landessparkasse:** „teilrechtsfähige Anstalt des öffentlichen Rechts in der NORD/LB“. Staatsvertrag § 13 Abs. 8 spricht von der „Trägerstellung der Bank“. Erfasst nach dem Vorbild der Berliner Sparkasse: unselbstständige Einheit mit Trägerschaft und organisatorischer Zuordnung, ohne Kapitalquote. Sie zählt nicht in den 37.
+- **Weser-Elbe:** Träger auf beiden Seiten der Landesgrenze. Ein Mitglied ist eine Stiftung; dafür gibt es jetzt die Institutionsart „Stiftung“.
+- **Burgdorf:** Am Stichtag selbstständig. Die Zusammenlegung zum 01.01.2026 belegt der Geschäftsbericht 2025 (PDF-S. 2); sie ist im Netz nur als Hinweis geführt.
+
+Was geholfen hat:
+
+- **Amtsblätter gesammelt laden und lokal durchsuchen.** Northeim folgt dem Muster `medien/dokumente/amtsblatt_NN_JJJJ.pdf`, Stade und Harburg verlinken Jahresordner (`dokumenteplus-…`).
+- **Geschäftsberichte 2025** nennen bei sechs der acht Sparkassen den Träger. Der Bericht von Einbeck hat eine unbrauchbare Zeichencodierung und wurde am Seitenbild gelesen. Bei Bad Pyrmont führt der naheliegende Link zum Bericht 2022.
+- **Bremische Portale** (`amtsblatt.bremen.de`, `gesetzblatt.bremen.de`, `transparenz.bremen.de`) antworteten mit 403. Verbandsordnung und Satzung stehen frei auf der [Seite des Zweckverbands](https://szv-wespa.netactive.de/); das hat erst die Belegprüfung gefunden.
+
+Nebenwirkung: Mit dem größeren Netz bewegt sich die SRV im Browsertest „Entfernte Zwischengesellschaften rücken fließend heran“ fast senkrecht. Der Test maß nur waagerecht und misst jetzt den Weg in beiden Richtungen.
