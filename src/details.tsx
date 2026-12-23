@@ -410,12 +410,13 @@ function Help() {
       )}
       <h3>Mittelbare Beteiligungen</h3>
       <p>
-        Oft steht eine Holding oder ein Zweckverband zwischen Eigentümer und
-        Bank. Dann erscheint über der Karte „{indirectLabel}“. Um die gewählte
-        Institution stehen danach nur noch die Eigentümer am Ende der Kette und
-        die Beteiligungen, die sie erreicht, jeweils mit dem durchgerechneten
-        Anteil. Wer dazwischen ausgeblendet ist, steht neben dem Button. Tippe
-        erneut darauf, um wieder alle zu sehen.
+        Manche Anteile laufen über andere, etwa über eine Holding, einen
+        Zweckverband oder eine Bank. Dann erscheint über der Karte „
+        {indirectLabel}“. Um die gewählte Institution stehen danach die
+        Eigentümer am Ende der Kette und alle Beteiligungen, die sie erreicht,
+        jeweils mit dem durchgerechneten Anteil. Holdings und Zweckverbände
+        dazwischen sind ausgeblendet und neben dem Button genannt. Tippe erneut
+        darauf, um wieder das normale Netz zu sehen.
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte
@@ -432,7 +433,8 @@ function Help() {
         Sparkassenzweckverband. Wer nachweislich alleiniger Träger ist, zählt
         mit 100 %. Beides sind keine Kapitalquoten, und Stimmen können davon
         abweichen. Mitgliedschaften ohne festgelegten Anteil haben keine
-        Prozentzahl.
+        Prozentzahl und fehlen, solange mittelbare Beteiligungen angezeigt
+        werden.
       </p>
       <p>
         Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. In jedem

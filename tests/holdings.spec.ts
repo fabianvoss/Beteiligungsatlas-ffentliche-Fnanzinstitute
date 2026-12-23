@@ -182,7 +182,37 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   ).toHaveText("72,00 %");
 });
 
-test("Der Button fehlt, wo nichts auszublenden ist", async ({ page }) => {
+test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein Hinweis fehlt", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, toggle, figure, figures, line } = parts(page);
+  await choose("Stadt Stuttgart");
+  await expect(figures).toHaveCount(1);
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleDescription("");
+  await expect(page.locator(".holdings")).toHaveText(
+    "Mittelbare Beteiligungen anzeigen",
+  );
+  await expect(figures).toHaveCount(4);
+  await expect(figure("Stadt Stuttgart", "LBBW")).toHaveText("18,93 %");
+  expect(await dashes(line("Stadt Stuttgart", "LBBW"))).toBe("none");
+  const indirect = figure("Stadt Stuttgart", "Austria Beteiligung");
+  await expect(indirect).toHaveText("12,62 %");
+  expect(await dashes(line("Stadt Stuttgart", "Austria Beteiligung"))).not.toBe(
+    "none",
+  );
+  await choose("SVN");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle).toHaveAccessibleDescription("");
+  await expect(figures).toHaveCount(8);
+  await expect(figure("SVN", "Provinzial Leben Hannover")).toHaveText(
+    "10,00 %",
+  );
+  await expect(figure("SVN", "VöV Rück")).toHaveText("0,43 %");
+});
+
+test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await page.goto(url);
   const { choose, toggle, figure } = parts(page);
   await choose("BayernLB");
@@ -194,7 +224,7 @@ test("Der Button fehlt, wo nichts auszublenden ist", async ({ page }) => {
     "LBBW",
     "BayernLB Holding AG",
     "Provinzial Leben Hannover",
-    "SVN",
+    "Sparkasse Hannover",
   ]) {
     await choose(name);
     await expect(toggle).toHaveCount(0);

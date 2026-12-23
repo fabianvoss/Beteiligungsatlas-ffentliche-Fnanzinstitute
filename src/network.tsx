@@ -129,7 +129,7 @@ export function Network({
 }: {
   graph: Graph;
   navigation: Navigation;
-  /** The owners and holdings of the focused institution, if others stand between. */
+  /** The owners and holdings of the focused institution, if any of it is indirect. */
   holdings?: TotalNet;
   select: (id: string) => void;
   calculate?: (source: string, target: string) => void;

@@ -89,7 +89,7 @@ _Avoid_: Stimmanteil, Kapitalquote am Zweckverband
 Eine **Kapitalbeteiligung**, ein **Verbandsanteil** oder eine **alleinige Trägerschaft** am Ziel ohne dazwischenliegenden **Rechtsträger**.
 
 **Mittelbare Beteiligung**:
-Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** und **alleinigen Trägerschaften**.
+Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** und **alleinigen Trägerschaften**. Sie kann über **Zwischenstufen** laufen oder über Institutionen, die selbst sichtbar bleiben, etwa Banken und **Versicherer**.
 
 **Gesamte Beteiligung**:
 Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist. Enthält eine veröffentlichte Quote zugerechnete Anteile anderer, wird die Summe nur mit dem ausdrücklichen Zusatz „einschließlich zugerechneter Anteile“ angegeben.

@@ -667,48 +667,54 @@ export function capitalShares(
     const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
       paths.some((p) => p.steps.length > 1);
-    return {
-      stakes: [
-        ...[...last].map((source) => {
-          const share = upwards.calculate(source, id);
-          const all = calculate(source, id);
+    const stakes = [
+      ...[...last].map((source) => {
+        const share = upwards.calculate(source, id);
+        const all = calculate(source, id);
+        return {
+          source,
+          target: id,
+          share,
+          indirect: isIndirect(share),
+          /** The holder has more or unsettled shares behind other ends. */
+          partial:
+            share.total.state === "berechnet" &&
+            (all.paths.length > share.paths.length ||
+              all.total.state === "offen"),
+          /** The ends that stand for the rest. */
+          elsewhere: [
+            ...new Set(
+              all.paths.flatMap((p) =>
+                p.steps
+                  .slice(1)
+                  .map((s) => s.source)
+                  .filter((other) => last.has(other)),
+              ),
+            ),
+          ],
+        };
+      }),
+      ...reached
+        .filter((other) => !isLink(other))
+        .map((target) => {
+          const share = calculate(id, target);
           return {
-            source,
-            target: id,
+            source: id,
+            target,
             share,
             indirect: isIndirect(share),
-            /** The holder has more or unsettled shares behind other ends. */
-            partial:
-              share.total.state === "berechnet" &&
-              (all.paths.length > share.paths.length ||
-                all.total.state === "offen"),
-            /** The ends that stand for the rest. */
-            elsewhere: [
-              ...new Set(
-                all.paths.flatMap((p) =>
-                  p.steps
-                    .slice(1)
-                    .map((s) => s.source)
-                    .filter((other) => last.has(other)),
-                ),
-              ),
-            ],
+            partial: false,
+            elsewhere: [] as string[],
           };
         }),
-        ...reached
-          .filter((other) => !isLink(other))
-          .map((target) => {
-            const share = calculate(id, target);
-            return {
-              source: id,
-              target,
-              share,
-              indirect: isIndirect(share),
-              partial: false,
-              elsewhere: [] as string[],
-            };
-          }),
-      ],
+    ];
+    return {
+      stakes,
+      /** Whether anything is indirect, so that the net shows more than the direct shares. */
+      differs:
+        between.size > 0 ||
+        skipped.below.length > 0 ||
+        stakes.some((s) => s.indirect),
       skipped,
       /** Relationships to those who are Träger of the institution or the reverse, but without a share. */
       supported: connections

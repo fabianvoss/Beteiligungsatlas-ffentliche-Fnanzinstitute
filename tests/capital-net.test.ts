@@ -69,7 +69,52 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
     stakes: [],
     skipped: none,
     supported: [],
+    differs: false,
   });
+});
+
+test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Eigner", "Bank", "50/100"],
+        ["Bank", "Tochter", "50/100"],
+      ],
+      { institution: { Bank: { kind: "Bank" } } },
+    ),
+  );
+  const net = capitalNet("Eigner");
+  assert.deepEqual(net.skipped, { above: [], below: [] });
+  assert.deepEqual(totals(net), {
+    "Eigner > Bank": 5000,
+    "Eigner > Tochter": 2500,
+  });
+  assert.equal(net.differs, true);
+  // All of its shares are direct, so the net would look the same.
+  assert.equal(capitalNet("Bank").differs, false);
+  const differing = (id: string) => atlas.capitalNet(id).differs;
+  for (const id of ["svn", "stuttgart", "bayernlb", "nordlb"])
+    assert.equal(differing(id), true, id);
+  // Its owners stand there with their direct shares alone.
+  for (const id of ["lbbw", "helaba", "saarlb", "provinzial-leben-hannover"])
+    assert.equal(differing(id), false, id);
+  for (const { id } of atlas.graph.institutions) {
+    const { stakes, skipped, differs } = atlas.capitalNet(id);
+    const changed = stakes.filter((s) => {
+      const recorded = atlas.graph.relationships.find(
+        (r) => r.source === s.source && r.target === s.target,
+      );
+      return (
+        !recorded ||
+        (recorded.bp ?? recorded.associationBp) !== s.share.total.bp
+      );
+    });
+    // The button never appears where the picture would stay the same.
+    if (differs)
+      assert.ok(changed.length + skipped.above.length + skipped.below.length);
+    // Without it nothing indirect is kept back.
+    else assert.ok(stakes.every((s) => !s.indirect));
+  }
 });
 
 test("Ein nur teilweise erfasster Halter bleibt mit vollem Anteil stehen, seine Halter kommen nicht hinzu", () => {

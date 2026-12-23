@@ -100,14 +100,14 @@ function without(names: string[]) {
     : `Ohne ${all}.`;
 }
 
-/** The owners at the end of the chain, all holdings and any Träger without a share, unless nothing stands between. */
+/** The owners at the end of the chain, all holdings and any Träger without a share, unless nothing is indirect. */
 export function totalNet(
   id: string,
   hidden: string[],
 ): { net: TotalNet; note: string } | undefined {
-  const { stakes, skipped, supported } = atlas.capitalNet(id, hidden);
+  const { stakes, skipped, supported, differs } = atlas.capitalNet(id, hidden);
   const between = [...skipped.above, ...skipped.below];
-  if (!between.length) return undefined;
+  if (!differs) return undefined;
   /** The hidden kinds that this net would rest on as well. */
   const missing = [...kindsOf(atlas.capitalNet(id))]
     .filter((kind) => hidden.includes(kind))
@@ -116,7 +116,7 @@ export function totalNet(
   const above = lines.filter((l) => l.target === id).map((l) => l.source);
   return {
     note: [
-      without(between.map(short)),
+      ...(between.length ? [without(between.map(short))] : []),
       ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
     ].join(" "),
     net: {
@@ -137,7 +137,7 @@ export function IndirectToggle({
   change,
 }: {
   active: boolean;
-  /** Who is left out while active. */
+  /** Who is left out while active, if anybody. */
   note: string;
   change: (active: boolean) => void;
 }) {
@@ -147,12 +147,12 @@ export function IndirectToggle({
     <div className="holdings">
       <button
         aria-pressed={active}
-        aria-describedby={active ? hint : undefined}
+        aria-describedby={active && note ? hint : undefined}
         onClick={() => change(!active)}
       >
         <Icon size={16} /> {indirectLabel}
       </button>
-      {active && <p id={hint}>{note}</p>}
+      {active && note && <p id={hint}>{note}</p>}
     </div>
   );
 }
