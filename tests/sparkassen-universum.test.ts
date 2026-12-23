@@ -9,7 +9,7 @@ test("Der Abgleich weist erfasste und fehlende Sparkassen der Grundgesamtheit au
   // 36 Ranglistenzeilen mit SVN und die Weser-Elbe Sparkasse
   assert.equal(result.expected, 37);
   assert.equal(result.found + result.missing.length, 37);
-  assert.ok(result.missing.some((e) => e.name === "Sparkasse Hannover"));
+  assert.ok(result.missing.some((e) => e.name === "Stadtsparkasse Burgdorf"));
 });
 
 type Input = typeof universe;
@@ -26,13 +26,13 @@ const entry = (input: Input, name: string) => {
 
 test("Doppelte Identitäten in der Grundgesamtheit werden abgewiesen", () => {
   rejects((u) => {
-    u.entries.push(structuredClone(entry(u, "Sparkasse Hannover")));
+    u.entries.push(structuredClone(entry(u, "Stadtsparkasse Burgdorf")));
   }, /Doppelt/);
   rejects((u) => {
-    entry(u, "Sparkasse Hannover").rank = 169;
+    entry(u, "Stadtsparkasse Burgdorf").rank = 169;
   }, /Doppelt/);
   rejects((u) => {
-    Object.assign(entry(u, "Sparkasse Hannover"), {
+    Object.assign(entry(u, "Stadtsparkasse Burgdorf"), {
       status: "erfasst",
       id: "sparkasse-aurich-norden",
     });
@@ -42,11 +42,11 @@ test("Doppelte Identitäten in der Grundgesamtheit werden abgewiesen", () => {
 test("Abdeckung und Netz müssen zur Grundgesamtheit passen", () => {
   // Als erfasst gemeldet, aber nicht belegt im Netz
   rejects((u) => {
-    Object.assign(entry(u, "Sparkasse Hannover"), {
+    Object.assign(entry(u, "Stadtsparkasse Burgdorf"), {
       status: "erfasst",
-      id: "sparkasse-hannover",
+      id: "sparkasse-burgdorf",
     });
-  }, /Sparkasse Hannover/);
+  }, /Burgdorf/);
   rejects((u) => {
     delete entry(u, "Sparkasse Aurich-Norden in Ostfriesland").id;
   }, /Aurich-Norden/);
@@ -79,6 +79,6 @@ test("Stichtag, Prüfzeitpunkt, Quellen und ausgewiesene Zahlen werden geprüft"
   }, /Quelle/);
   // Die Abdeckungszeile nennt eine andere Zahl als der Abgleich
   rejects((u) => {
-    u.entries = u.entries.filter((e) => e.name !== "Sparkasse Hannover");
+    u.entries = u.entries.filter((e) => e.name !== "Stadtsparkasse Burgdorf");
   }, /Abdeckung/);
 });

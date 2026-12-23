@@ -95,10 +95,16 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
   assert.deepEqual(
     covered.map((e) => e.id),
     [
+      "sparkasse-hannover",
+      "sparkasse-celle-gifhorn-wolfsburg",
+      "kreissparkasse-diepholz",
       "sparkasse-emsland",
+      "sparkasse-rotenburg-osterholz",
       "kreissparkasse-verden",
+      "sparkasse-lueneburg",
       "sparkasse-leerwittmund",
       "sparkasse-aurich-norden",
+      "sparkasse-nienburg",
       "sparkasse-wilhelmshaven",
       "sparkasse-scheessel",
       "stadtsparkasse-barsinghausen",
@@ -171,7 +177,29 @@ const paket1 = [
   ["sparkasse-scheessel", ["zv-sparkasse-scheessel"], []],
 ] as const;
 
-test("Paket 1: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
+const paket2 = [
+  ["kreissparkasse-diepholz", ["landkreis-diepholz"], []],
+  ["sparkasse-hannover", ["region-hannover"], []],
+  [
+    "sparkasse-lueneburg",
+    ["zv-sparkasse-lueneburg"],
+    ["landkreis-lueneburg", "stadt-lueneburg"],
+  ],
+  [
+    "sparkasse-rotenburg-osterholz",
+    ["zv-sparkasse-rotenburg-osterholz"],
+    ["landkreis-rotenburg", "landkreis-osterholz"],
+  ],
+  // Verbandsordnung nicht gefunden bzw. Mitglieder folgen mit #48.
+  [
+    "sparkasse-celle-gifhorn-wolfsburg",
+    ["zv-sparkasse-celle-gifhorn-wolfsburg"],
+    [],
+  ],
+  ["sparkasse-nienburg", ["zv-sparkasse-nienburg"], []],
+] as const;
+
+test("Paket 1 und 2: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
   const proven = (source: string, target: string, kind: string) => {
     const r = link(source, target);
     assert.deepEqual(r.kinds, [kind], r.id);
@@ -185,7 +213,7 @@ test("Paket 1: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaf
       assert.ok(item?.url && item.retrieved, proof.source);
     }
   };
-  for (const [bank, holders, members] of paket1) {
+  for (const [bank, holders, members] of [...paket1, ...paket2]) {
     const profile = atlas.profile(bank);
     assert.ok(profile.seats?.value, "Sitz: " + bank);
     assert.equal(profile.form?.value, "Anstalt des öffentlichen Rechts");
@@ -214,4 +242,11 @@ test("Paket 1: Fassungen gelten am Stichtag, spätere Neufassungen werden nicht 
   assert.equal(source("zv-leerwittmund-verbandsordnung-2024").to, "2026-07-31");
   assert.equal(source("zv-emsland-verbandsordnung-2024").from, "2024-10-31");
   assert.equal(source("spk-verden-satzung").from, "2024-04-01");
+});
+
+test("Paket 2: Fassungen gelten am Stichtag", () => {
+  const source = (id: string) => atlas.sources.find((s) => s.id === id)!;
+  assert.equal(source("zv-lueneburg-verbandsordnung-2025").from, "2025-12-06");
+  assert.equal(source("spk-diepholz-satzung-2023").from, "2024-07-01");
+  assert.equal(source("spk-rotenburg-osterholz-satzung").from, "2018-01-01");
 });

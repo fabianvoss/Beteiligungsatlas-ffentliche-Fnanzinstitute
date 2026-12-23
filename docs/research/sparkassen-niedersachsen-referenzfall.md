@@ -71,3 +71,26 @@ Der Aufwand ist Uhrzeit bei parallel laufenden Abrufen, aufgeteilt nach Augenma�
 - **Suchmaschinen** finden Satzungen selten direkt. Der Weg über das Amtsblatt-Archiv des Trägers ist verlässlicher.
 - **Kleine Städte mit eigener Sparkasse** sind am schwersten: Die Stadt Barsinghausen macht heute [in der Calenberger Zeitung](https://www.barsinghausen.de/rathaus/buergerservice/veroeffentlichungen/bekanntmachungen/) bekannt, nicht im Gemeinsamen Amtsblatt der Region Hannover. Ob das 2014 galt, ist offen.
 - **Für spätere Pakete:** Der Sparkassenzweckverband Rotenburg Osterholz hat seine Verbandsordnung am 18.11.2025 geändert. Für Emden und Cuxhaven wurde bei kurzer Suche kein Satzungstext gefunden.
+
+## Paket 2 (#30), Recherche am 23.12.2026
+
+| Sparkasse               | Träger                 | Belegt durch                                        | Offen                                                                             | Aufwand etwa |
+| ----------------------- | ---------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------- | ------------ |
+| Kreissparkasse Diepholz | Landkreis Diepholz     | Sparkassensatzung 2023                              | Ausgabe 23/2025 des Amtsblatts nicht abrufbar                                     | 3 Min.       |
+| Hannover                | Region Hannover        | § 33a NSpG, DSGV-Rangliste                          | Sparkassensatzung nicht abgerufen                                                 | 2 Min.       |
+| Lüneburg                | Zweckverband (60 : 40) | Verbandsordnung in der Fassung 2025, DSGV-Rangliste | Sparkassensatzung nicht gefunden                                                  | 4 Min.       |
+| Rotenburg Osterholz     | Zweckverband (59 : 41) | Verbandsordnung und Sparkassensatzung 2017          | kein Zeitpunkt für die Änderung der Verbandsordnung von 2025                      | 7 Min.       |
+| Celle-Gifhorn-Wolfsburg | Zweckverband           | Sparkassensatzung 2019                              | Verbandsordnung nicht gefunden, Mitglieder, Amtsblätter Gifhorn 2025              | 5 Min.       |
+| Nienburg                | Zweckverband           | Sparkassensatzung in der Fassung 2018               | Bekanntmachung der Satzung, Amtsblätter 2018–2020, Tageszeitung, Mitglieder (#48) | 5 Min.       |
+
+Was geholfen hat:
+
+- **Volltext zusammenziehen:** vor der Suche Trennstriche und Leerraum entfernen. Manche Amtsblätter haben eine zerstückelte Textebene (Rotenburg 23/2017); dort die Seite als Bild lesen.
+- **Auch nach „Kreissparkasse“ und „Stadtsparkasse“ suchen** (kleines „s“ in der Wortmitte).
+- **Über das Amtsblattarchiv des Trägers gehen** und auf fehlende Ausgabennummern achten.
+- Manche Portale zeigen eine Zwischenseite, die erst ein Browser überwindet (Diepholz).
+- Manche Sparkassen stellen ihre Satzung selbst bereit (Nienburg).
+
+Zurückgestellt: Northeim (Träger nur im Jahresabschluss gefunden), Emden und Cuxhaven (Satzungstext nicht gefunden).
+
+Die Auszüge aus dem Amtsblatt Rotenburg 23/2017 sind am Seitenbild geprüft, weil der automatische Vergleich mit der Textebene scheitert.
