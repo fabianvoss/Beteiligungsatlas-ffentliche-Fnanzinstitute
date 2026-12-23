@@ -18,20 +18,33 @@ test("Die Trägerschaft des Landes führt zur Fundstelle im NBankG", () => {
   assert.equal(proof.location, "§ 1 Abs. 1 Satz 3");
   assert.equal(proof.extract, "Träger der NBank ist das Land.");
   const source = atlas.sources.find((s) => s.id === proof.source);
-  assert.match(source!.url, /^https:\/\/voris\./);
+  assert.match(source!.url, /^https:\/\/voris\..*46a1f345/);
 });
 
-test("Die eigenen Beteiligungen decken sich mit dem Jahresabschluss 2025", () => {
+test("Als eigene Beteiligung steht nur die gemeinsame Servicegesellschaft im Netz", () => {
   assert.deepEqual(
-    atlas
-      .profile("nbank")
-      .investments.map((r) => [r.target, r.bp])
-      .sort(),
-    [
-      ["nbank-capital-beteiligung", 10000],
-      ["nbank-capital-verwaltung", 10000],
-      ["servicegesellschaft-foerderbanken", 2000],
-    ],
+    atlas.profile("nbank").investments.map((r) => [r.target, r.bp]),
+    [["servicegesellschaft-foerderbanken", 2000]],
+  );
+  assert.equal(
+    atlas.search("FöServ")[0]?.id,
+    "servicegesellschaft-foerderbanken",
+  );
+});
+
+test("Die NBank-Capital-Gesellschaften sind begründete Auslassungen", () => {
+  assert.deepEqual(atlas.search("NBank Capital"), []);
+  const row = atlas.coverage.find(
+    (c) =>
+      c.group === "NBank" && c.relationship === "Eigene Kapitalbeteiligungen",
+  )!;
+  assert.match(
+    row.reason,
+    /NBank Capital Beteiligungsgesellschaft mbH \(100 %, S\. 50\)/,
+  );
+  assert.match(
+    row.reason,
+    /NBank Capital Verwaltungsgesellschaft mbH \(100 %, S\. 50\)/,
   );
 });
 

@@ -353,7 +353,7 @@
           "label": "Erfasstes öffentliches Förderinstitut",
           "evidence": [
             {
-              "source": "nbank-gesetz",
+              "source": "nbank-gesetz-p5",
               "location": "§ 5 Abs. 1 Satz 1",
               "extract": "Die NBank ist das zentrale Förderinstitut des Landes und unterstützt das Land bei der Erfüllung öffentlicher Aufgaben."
             }
