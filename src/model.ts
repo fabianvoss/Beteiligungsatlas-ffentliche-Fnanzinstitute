@@ -15,6 +15,7 @@ import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
 import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
+import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
@@ -47,6 +48,7 @@ const versions = loadAtlasVersions([
       laender,
       sparkassenNiedersachsen,
       nbank,
+      vgh,
       nordlbBeteiligungen,
     ),
   },
