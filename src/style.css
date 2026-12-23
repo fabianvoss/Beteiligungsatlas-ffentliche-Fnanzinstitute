@@ -383,7 +383,9 @@ main {
 .quote:hover {
   border-color: var(--tint);
 }
+/* The only hit area of a line without a figure stays above neighbouring names. */
 .quote.unlabeled {
+  z-index: 1;
   width: 24px;
   height: 24px;
   padding: 0;
