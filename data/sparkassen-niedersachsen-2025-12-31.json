@@ -699,6 +699,17 @@
       "retrieved": "2026-12-23",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-osnabrueck-verbandsordnung-2017",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Osnabrück (Stand: 11.12.2017) · Amtsblatt Nr. 2/2019",
+      "publisher": "Stadt Osnabrück / Amtsblatt",
+      "url": "https://www.osnabrueck.de/fileadmin/informiert/amtsblatt/amtsblaetter-2013-2021/2019-01-25_Amtsblatt_2.pdf",
+      "version": "2017-12-11",
+      "published": "2019-01-25",
+      "retrieved": "2026-12-23",
+      "from": "2019-01-26",
+      "to": null
     }
   ],
   "institutions": [
@@ -3166,9 +3177,9 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "spk-osnabrueck-geschaeftsbericht-2025",
-          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
-          "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
+          "source": "zv-osnabrueck-verbandsordnung-2017",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
         }
       ],
       "context": [],
@@ -3181,9 +3192,9 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "spk-osnabrueck-geschaeftsbericht-2025",
-          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
-          "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
+          "source": "zv-osnabrueck-verbandsordnung-2017",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
         }
       ],
       "context": [],
@@ -5967,7 +5978,7 @@
         ]
       },
       "context": [],
-      "open": "Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 111 Ausgaben, die am 23.12.2026 unter den Pfaden /fileadmin/demokratisch/ des Amtsblatts verlinkt waren (Jahrgänge 2022 bis 2026), nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
+      "open": "Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
     },
     {
       "id": "zv-sparkasse-osnabrueck-svn",
@@ -5977,6 +5988,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 3",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          },
+          {
             "source": "spk-osnabrueck-geschaeftsbericht-2025",
             "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
             "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Osnabrück und ist ebenfalls Mitglied des SVN."
@@ -5984,7 +6000,7 @@
         ]
       },
       "context": [],
-      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Eine spätere Verbandsordnung oder Änderung wurde in den per OCR durchsuchten Ausgaben des Stadt-Amtsblatts und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden."
     },
     {
       "id": "zv-sparkasse-osnabrueck-sparkasse-osnabrueck",
@@ -6006,7 +6022,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 111 Ausgaben, die am 23.12.2026 unter den Pfaden /fileadmin/demokratisch/ des Amtsblatts verlinkt waren (Jahrgänge 2022 bis 2026), nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
     },
     {
       "id": "stadt-osnabrueck-zv-sparkasse-osnabrueck",
@@ -6016,6 +6032,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+          },
+          {
             "source": "spk-osnabrueck-geschaeftsbericht-2025",
             "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
@@ -6023,7 +6044,17 @@
         ]
       },
       "context": [],
-      "open": "Die Verbandsordnung wurde nicht gefunden; Anteile der Mitglieder sind nicht erfasst."
+      "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Eine spätere Verbandsordnung oder Änderung wurde in den per OCR durchsuchten Ausgaben des Stadt-Amtsblatts und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
+      "note": {
+        "value": "Die Stadt Osnabrück ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 3",
+            "extract": "An dem Verband sind der Landkreis Osnabrück und die Stadt Osnabrück je zur Hälfte beteiligt."
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-osnabrueck-zv-sparkasse-osnabrueck",
@@ -6033,6 +6064,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+          },
+          {
             "source": "spk-osnabrueck-geschaeftsbericht-2025",
             "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
@@ -6040,7 +6076,17 @@
         ]
       },
       "context": [],
-      "open": "Die Verbandsordnung wurde nicht gefunden; Anteile der Mitglieder sind nicht erfasst."
+      "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Eine spätere Verbandsordnung oder Änderung wurde in den per OCR durchsuchten Ausgaben des Stadt-Amtsblatts und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
+      "note": {
+        "value": "Der Landkreis Osnabrück ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 3",
+            "extract": "An dem Verband sind der Landkreis Osnabrück und die Stadt Osnabrück je zur Hälfte beteiligt."
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-uelzen-luechow-dannenberg-svn",
