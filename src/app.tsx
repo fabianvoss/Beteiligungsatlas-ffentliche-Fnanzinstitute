@@ -27,6 +27,14 @@ function Header({
 }) {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const search = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!search.current?.contains(e.target as Node)) setQuery("");
+    }
+    document.addEventListener("pointerdown", outside, true);
+    return () => document.removeEventListener("pointerdown", outside, true);
+  }, []);
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
       if (
@@ -71,8 +79,12 @@ function Header({
         </div>
         <div
           className="search"
+          ref={search}
           onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setQuery("");
+            // Safari fokussiert angeklickte Schaltflächen nicht. Ohne neues
+            // Fokusziel muss die Liste stehen bleiben, sonst geht der Klick verloren.
+            if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+              setQuery("");
           }}
         >
           <Search size={19} />
