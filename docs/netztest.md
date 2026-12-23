@@ -12,12 +12,24 @@ Der [Generator](../tests/large-network.tsx) erzeugt deterministisch 441 getrennt
 
 Der Test verschiebt den Überblick in zehn Schritten, zoomt am Mauszeiger in eine Verdichtung und folgt im Teilnetz 000 der Folge Bank 0 → Träger 1 → Bank 9 → Träger 2 → Bank 0. Die Pfeile der Kapitalbeteiligungen zeigen dabei stets zu den Banken. Der Test prüft die beiden ausgehenden Beziehungen von Träger 1, die eindeutige Auswahl und die Rückkehr zur Gesamtansicht. Bilder von Übersicht, Zoom und gemeinsamer Beteiligung liegen nach dem Lauf unter `test-results/`.
 
-| Eingabe | Messwerte eines lokalen Durchlaufs |
-| --- | --- |
-| Verschieben, zehn Schritte | 17–22 ms pro Schritt |
-| Mausrad, großer Zoomschritt bis zu einzelnen Symbolen | 71 ms |
-| Fünf Klicks auf Institutionen | 20, 23, 23, 25 und 21 ms |
+| Eingabe                                               | Messwerte eines lokalen Durchlaufs |
+| ----------------------------------------------------- | ---------------------------------- |
+| Verschieben, zehn Schritte                            | 17–22 ms pro Schritt               |
+| Mausrad, großer Zoomschritt bis zu einzelnen Symbolen | 71 ms                              |
+| Fünf Klicks auf Institutionen                         | 20, 23, 23, 25 und 21 ms           |
 
 Gemessen wurde vom Eingang des Browserereignisses bis zum zweiten Aufruf von `requestAnimationFrame`. Das ist ein Näherungswert für die erste sichtbare Reaktion. Die gewollte Bewegung zum neuen Fokus dauert bei normaler Bewegungseinstellung 350 ms. Der Übergang von der verdichteten Ansicht zu den einzelnen Symbolen benötigte merklich mehr Zeit als das Verschieben. Bei den Fokuswechseln trat keine vergleichbare Pause auf. Die Werte hängen vom Gerät und seiner Auslastung ab. Der Versuch mit vielen kleinen Teilnetzen lässt keine Aussage über ein einzelnes dicht verflochtenes Netz dieser Größe zu.
 
 Bei einem weiteren Lauf im Rahmen von `pnpm test` mit einem parallelen Browserprojekt stiegen die Spitzen beim Verschieben auf 121 ms und beim Fokuswechsel auf 115 ms. Unter Last können also einzelne Bewegungen stocken.
+
+## Anordnung nach Verbindungen
+
+Seit dem 23.12.2026 ordnet sich das Netz nach seinen Verbindungen (#57). Der Versuch oben lief mit den früheren Ringen. Die Anordnung wird beim Start und nach jeder Filteränderung neu berechnet. Gemessen in Chromium in einer Cloud-Sitzung, drei Läufe je Größe, mit zusammenhängenden synthetischen Netzen:
+
+| Institutionen | Rechenzeit | bei vierfach gedrosseltem Prozessor |
+| ------------- | ---------- | ----------------------------------- |
+| 64            | 7–20 ms    | 32–67 ms                            |
+| 140           | 25–42 ms   | 137–164 ms                          |
+| 1.000         | 0,4–0,9 s  | 2,7–4,1 s                           |
+
+Die 4.410 Institutionen des Versuchs brauchen in Node rund 0,6 s, weil sich ab 1.500 verbundenen Institutionen nur noch nahe abstoßen. Unter 1.500 vergleicht jede Runde alle Paare. Bei 1.000 Institutionen ist der Start auf einem schwachen Gerät damit spürbar verzögert.

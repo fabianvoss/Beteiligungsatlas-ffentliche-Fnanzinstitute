@@ -1,5 +1,5 @@
 // A shared holder, an intermediate company, two banks and an isolated institution.
-const evidence = [
+export const evidence = [
   { source: "register", location: "Tabelle 1", extract: "Beispieldaten" },
 ];
 const amount = (value: string) => ({ value, evidence });
@@ -62,3 +62,89 @@ export function partialExample() {
   Object.assign(pending, { role: { value: "Trägerschaft", evidence } });
   return data;
 }
+
+/** Percentages with two decimals become published quotes, "a/b" becomes an exact amount of b. */
+export type Stake = [source: string, target: string, share: string | null];
+export function snapshotOf(
+  stakes: Stake[],
+  extra: {
+    relationships?: object[];
+    groups?: object[];
+    structure?: Record<string, string>;
+    institution?: Record<string, object>;
+  } = {},
+) {
+  const ids = [
+    ...new Set([
+      ...stakes.flatMap(([source, target]) => [source, target]),
+      ...(extra.relationships ?? []).flatMap((r) => {
+        const { source, target } = r as { source: string; target: string };
+        return [source, target];
+      }),
+    ]),
+  ];
+  const base = (id: string) =>
+    stakes
+      .find(([, target, share]) => target === id && share?.includes("/"))?.[2]
+      ?.split("/")[1];
+  return {
+    ...example,
+    institutions: ids.map((id) => ({
+      id,
+      short: id,
+      name: id,
+      kind: "Gesellschaft",
+      identity: evidence,
+      structure: extra.structure?.[id] ?? "teilweise",
+      ...(base(id) ? { capital: { value: base(id), evidence } } : {}),
+      ...extra.institution?.[id],
+    })),
+    relationships: [
+      ...stakes.map(([source, target, share]) => ({
+        id: source + "-" + target,
+        source,
+        target,
+        ...(share === null
+          ? { capitalParticipation: { value: true, evidence } }
+          : share.includes("/")
+            ? { capital: { value: share.split("/")[0], evidence } }
+            : { quote: { value: Math.round(Number(share) * 100), evidence } }),
+      })),
+      ...(extra.relationships ?? []),
+    ],
+    groups: extra.groups ?? [],
+  };
+}
+
+export const groupValue = (
+  id: string,
+  members: string[],
+  bp: number,
+  target = "C",
+  quotePrecision = 1,
+) => ({
+  id,
+  short: id,
+  target,
+  members,
+  published: { value: bp, evidence },
+  quotePrecision,
+});
+
+/** A quote of unproven extent carries no evidence for that, it states a gap. */
+export const combinedStake = (
+  source: string,
+  target: string,
+  bp: number,
+  value: "ungeklärt" | "zugerechnete Anteile",
+) => ({
+  relationships: [
+    {
+      id: source + "-" + target,
+      source,
+      target,
+      quote: { value: bp, evidence },
+      combined: value === "ungeklärt" ? { value } : { value, evidence },
+    },
+  ],
+});

@@ -287,7 +287,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
   }
 });
 
-test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
+test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
 }) => {
   await page.goto(historicalUrl.href);
@@ -309,10 +309,19 @@ test("Alle Institutionen erscheinen gleich groß und ohne Vorauswahl", async ({
   await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Verkleinern" }).click();
   await page.getByRole("button", { name: "Verkleinern" }).click();
-  await expect(graph.getByText("NORD/LB", { exact: true })).not.toBeVisible();
+  await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
+  await expect(graph.getByText("HanBG", { exact: true })).not.toBeVisible();
   const lights = await sizes();
   expect(lights[0][0]).toBeLessThan(detail[0][0]);
-  for (const size of lights) expect(size).toEqual(lights[0]);
+  // The touch targets stay equal, only the light of the hub is larger.
+  for (const size of lights)
+    expect(size.slice(0, 2)).toEqual(lights[0].slice(0, 2));
+  const light = async (name: string) =>
+    (await graph
+      .getByRole("button", { name, exact: true })
+      .locator(".core")
+      .boundingBox())!.width;
+  expect(await light("NORD/LB")).toBeGreaterThan(1.4 * (await light("HanBG")));
   await page.getByRole("searchbox").press("Enter");
   await expect(institutions).toHaveCount(9);
   await expect(page).toHaveTitle(

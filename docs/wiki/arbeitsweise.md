@@ -12,5 +12,6 @@
 - **2026-12-23**: Der Projektinhaber erlaubt uneingeschränkte Recherche. Recherche-Tickets laufen in eigenen Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
 - **2026-12-23**: Der Projektinhaber erlaubt, die Modellstufe einer ganzen Aufgabenart anzuheben, wenn kleinere Modelle dort häufig schlechte Ergebnisse liefern.
 - **2026-12-23**: Erfahrung aus der ersten Etappe: Die mittlere Modellstufe genügte für Recherche und Belegprüfung. Die Belegprüfung fand 5 Fehler in 91 Angaben, darunter eine übersehene Satzungsänderung. Der Review der Beteiligungsrechnung (große Stufe) fand zwei irreführende Anzeigen und einen Absturz. Beide Prüfungen bleiben Pflicht.
+- **2026-12-23**: Paket 1 der Sparkassen (#58): sechs Sparkassen in rund 30 Minuten recherchiert, Prüfung in rund 15 Minuten. 59 von 64 Angaben bestätigt, kein falscher Name, Träger oder Auszug. Die fünf Abweichungen betrafen Aussagen darüber, was nicht gefunden oder nicht geprüft wurde. Solche Negativaussagen brauchen dieselbe Sorgfalt wie Belege.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
