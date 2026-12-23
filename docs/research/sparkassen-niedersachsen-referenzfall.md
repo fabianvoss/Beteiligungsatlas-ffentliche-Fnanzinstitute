@@ -142,6 +142,8 @@ Kein Sonderfall für Glossar oder Schema. Für die Belegprüfung zuerst ansehen:
 - **Soltau:** Die Trägerschaft ist aus Gesetz und Satzungsbeschluss abgeleitet, nicht wörtlich gelesen.
 - **Scans:** Die Zitate aus den Änderungssatzungen des Heidekreises (verschobene Zeichencodierung) und aus der Osnabrücker Verbandsordnung (Bildscan) sind am Seitenbild gelesen.
 
+Verbandsanteile und alleinige Träger (ADR 0006): Anteile sind für Osnabrück (je 1/2) und Uelzen (46,4 : 36,0 : 17,6 %) erfasst, für Oldenburg und Hameln-Weserbergland offen, weil deren Verbandsordnungen nicht gefunden wurden. Alleinige Träger sind überall vermerkt außer bei Soltau, wo kein gelesener Satz den Träger nennt.
+
 Was geholfen hat:
 
 - **Geschäftsberichte 2025** lagen für sieben der acht auf den Websites und nennen den Träger wörtlich, außer bei Uelzen (Auszug ohne Trägersatz). Die Links stehen teils nur in „Lightbox“-Unterseiten.

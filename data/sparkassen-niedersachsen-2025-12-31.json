@@ -6009,7 +6009,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Ob der Zweckverband Mitglied des SVN ist, ist nicht belegt."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Ob der Zweckverband Mitglied des SVN ist, ist nicht belegt.",
+      "soleHolder": true
     },
     {
       "id": "stadt-delmenhorst-zv-sparkasse-oldenburg",
@@ -6026,7 +6027,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "stadt-oldenburg-zv-sparkasse-oldenburg",
@@ -6043,7 +6048,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-ammerland-zv-sparkasse-oldenburg",
@@ -6060,7 +6069,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-cloppenburg-zv-sparkasse-oldenburg",
@@ -6077,7 +6090,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-friesland-zv-sparkasse-oldenburg",
@@ -6094,7 +6111,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-oldenburg-zv-sparkasse-oldenburg",
@@ -6111,7 +6132,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-vechta-zv-sparkasse-oldenburg",
@@ -6128,7 +6153,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "landkreis-wesermarsch-zv-sparkasse-oldenburg",
@@ -6145,7 +6174,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "sparkasse-osnabrueck-svn",
@@ -6211,7 +6244,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer.",
+      "soleHolder": true
     },
     {
       "id": "stadt-osnabrueck-zv-sparkasse-osnabrueck",
@@ -6234,8 +6268,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Eine spätere Verbandsordnung oder Änderung wurde in den per OCR durchsuchten Ausgaben des Stadt-Amtsblatts und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
-      "note": {
-        "value": "Die Stadt Osnabrück ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/2",
         "evidence": [
           {
             "source": "zv-osnabrueck-verbandsordnung-2017",
@@ -6266,8 +6300,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Eine spätere Verbandsordnung oder Änderung wurde in den per OCR durchsuchten Ausgaben des Stadt-Amtsblatts und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
-      "note": {
-        "value": "Der Landkreis Osnabrück ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/2",
         "evidence": [
           {
             "source": "zv-osnabrueck-verbandsordnung-2017",
@@ -6331,7 +6365,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den 172 am 23.12.2026 abgerufenen Ausgaben des Amtsblatts des Landkreises Uelzen aus 2012, 2013 und 2016 bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden. Die Jahrgänge sind nicht lückenlos: unter den zwei geprüften Adressmustern fehlen einzelne Nummern, 2014 und 2015 ganz. Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft. Eine Sparkassensatzung wurde nicht gefunden; der Jahresbericht 2025 ist ein Auszug ohne vollständigen Lagebericht."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den 172 am 23.12.2026 abgerufenen Ausgaben des Amtsblatts des Landkreises Uelzen aus 2012, 2013 und 2016 bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden. Die Jahrgänge sind nicht lückenlos: unter den zwei geprüften Adressmustern fehlen einzelne Nummern, 2014 und 2015 ganz. Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft. Eine Sparkassensatzung wurde nicht gefunden; der Jahresbericht 2025 ist ein Auszug ohne vollständigen Lagebericht.",
+      "soleHolder": true
     },
     {
       "id": "landkreis-uelzen-zv-sparkasse-uelzen-luechow-dannenberg",
@@ -6349,8 +6384,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den 172 am 23.12.2026 abgerufenen Ausgaben des Amtsblatts des Landkreises Uelzen aus 2012, 2013 und 2016 bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden. Die Jahrgänge sind nicht lückenlos: unter den zwei geprüften Adressmustern fehlen einzelne Nummern, 2014 und 2015 ganz. Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
-      "note": {
-        "value": "Der Landkreis Uelzen ist laut Verbandsordnung zu 46,4 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 4640,
         "evidence": [
           {
             "source": "zv-uelzen-verbandsordnung-2012",
@@ -6376,8 +6411,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den 172 am 23.12.2026 abgerufenen Ausgaben des Amtsblatts des Landkreises Uelzen aus 2012, 2013 und 2016 bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden. Die Jahrgänge sind nicht lückenlos: unter den zwei geprüften Adressmustern fehlen einzelne Nummern, 2014 und 2015 ganz. Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
-      "note": {
-        "value": "Der Landkreis Lüchow-Dannenberg ist laut Verbandsordnung zu 36,0 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 3600,
         "evidence": [
           {
             "source": "zv-uelzen-verbandsordnung-2012",
@@ -6403,8 +6438,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den 172 am 23.12.2026 abgerufenen Ausgaben des Amtsblatts des Landkreises Uelzen aus 2012, 2013 und 2016 bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden. Die Jahrgänge sind nicht lückenlos: unter den zwei geprüften Adressmustern fehlen einzelne Nummern, 2014 und 2015 ganz. Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
-      "note": {
-        "value": "Die Stadt Uelzen ist laut Verbandsordnung zu 17,6 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1760,
         "evidence": [
           {
             "source": "zv-uelzen-verbandsordnung-2012",
@@ -6468,7 +6503,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft.",
+      "soleHolder": true
     },
     {
       "id": "landkreis-hameln-pyrmont-zv-sparkasse-hameln-weserbergland",
@@ -6485,7 +6521,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "stadt-hameln-zv-sparkasse-hameln-weserbergland",
@@ -6502,7 +6542,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "stadt-hessisch-oldendorf-zv-sparkasse-hameln-weserbergland",
@@ -6519,7 +6563,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "stadt-bodenwerder-zv-sparkasse-hameln-weserbergland",
@@ -6536,7 +6584,11 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Anteile der Mitglieder sind nicht erfasst."
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
     },
     {
       "id": "kreissparkasse-bersenbrueck-svn",
@@ -6575,7 +6627,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft.",
+      "soleHolder": true
     },
     {
       "id": "kreissparkasse-melle-svn",
@@ -6614,7 +6667,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet.",
+      "soleHolder": true
     },
     {
       "id": "kreissparkasse-walsrode-svn",
@@ -6658,7 +6712,8 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025 und die 1. Änderungssatzung von 2015. Die Satzung vom 28.12.2006 selbst wurde nicht gefunden. In den 2022 bis 2025 auf der Amtsblattseite des Heidekreises angebotenen Ausgaben wurde am 23.12.2026 in der Textebene keine Sparkasse erwähnt (die Nummer 8/2022 fehlt dort). Die Übersicht verkündeter Satzungen 2012 bis 2022 führt nur die 1. Änderung von 2015."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025 und die 1. Änderungssatzung von 2015. Die Satzung vom 28.12.2006 selbst wurde nicht gefunden. In den 2022 bis 2025 auf der Amtsblattseite des Heidekreises angebotenen Ausgaben wurde am 23.12.2026 in der Textebene keine Sparkasse erwähnt (die Nummer 8/2022 fehlt dort). Die Übersicht verkündeter Satzungen 2012 bis 2022 führt nur die 1. Änderung von 2015.",
+      "soleHolder": true
     },
     {
       "id": "kreissparkasse-soltau-svn",
