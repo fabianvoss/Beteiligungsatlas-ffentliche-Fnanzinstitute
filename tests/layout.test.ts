@@ -5,6 +5,7 @@ import {
   layout,
   neighborhood,
   spacing,
+  spread,
   type Point,
 } from "../src/layout.ts";
 import type { Graph, Institution } from "../src/atlas.ts";
@@ -255,4 +256,41 @@ test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () =
   });
   const crowd = Array.from({ length: 20 }, (_, i) => node("n" + i, 200, 3));
   assert.ok(hubLabels(crowd, 400, () => 60).length < 6);
+});
+
+// Figures slide along their own line, here from the focus to a neighbor.
+const figure = (id: string, to: Point) => ({
+  id,
+  share: 0.5,
+  at: (share: number) => ({ x: to.x * share, y: to.y * share }),
+  width: 60,
+  height: 24,
+});
+const overlap = (a: Point, b: Point) =>
+  Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 24;
+
+test("Freie Zahlen bleiben an ihrem Platz", () => {
+  const places = spread(
+    [figure("a", { x: 300, y: 0 }), figure("b", { x: -300, y: 0 })],
+    [],
+  );
+  assert.deepEqual(places.get("a"), { x: 150, y: 0 });
+  assert.deepEqual(places.get("b"), { x: -150, y: 0 });
+});
+
+test("Sich deckende Zahlen weichen entlang ihrer Linie aus", () => {
+  const places = spread(
+    [figure("a", { x: 300, y: 20 }), figure("b", { x: 300, y: -20 })],
+    [],
+  );
+  const [a, b] = [places.get("a")!, places.get("b")!];
+  assert.ok(!overlap(a, b));
+  assert.deepEqual(a, { x: 150, y: 10 });
+  assert.ok(Math.abs(b.y / b.x + 20 / 300) < 1e-9, "auf der eigenen Linie");
+});
+
+test("Zahlen halten die Symbole frei", () => {
+  const symbol = { x: 150, y: 0, width: 40, height: 40 };
+  const place = spread([figure("a", { x: 300, y: 0 })], [symbol]).get("a")!;
+  assert.ok(Math.abs(place.x - symbol.x) >= 50);
 });

@@ -92,7 +92,10 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
     const section = panel.getByRole("region", {
       name: "Mittelbare Beteiligungen",
     });
-    await section.getByRole("button", { name: other }).click();
+    // "NORD/LB" alone would also match "NORD/LB Luxembourg".
+    await section
+      .getByRole("button", { name: new RegExp(`^${other} \\d`) })
+      .click();
     await expect(holder).toHaveValue("ni");
     await expect(target).toHaveValue("nordlb");
     await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");

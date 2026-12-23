@@ -21,6 +21,7 @@ import {
   layout,
   neighborhood,
   type Point,
+  spread,
 } from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
@@ -53,6 +54,8 @@ function between(from: Point, to: Point, t: number): Point {
     y: from.y + (to.y - from.y) * t,
   };
 }
+
+type Slide = { share: number; at: (share: number) => Point };
 
 /** An arc beside the straight line, for a second line between the same two. */
 function arc(from: Point, to: Point, clearance: number, center: Point) {
@@ -87,6 +90,7 @@ function curve(from: Point, control: Point, to: Point, clearance: number) {
     path: `M ${from.x} ${from.y} Q ${clippedControl.x} ${clippedControl.y} ${end.x} ${end.y}`,
     control: clippedControl,
     label: { left: middle.x, top: middle.y },
+    slide: undefined as Slide | undefined,
   };
 }
 
@@ -128,6 +132,11 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
     path: `M ${from.x} ${from.y} L ${from.x + x * end} ${from.y + y * end}`,
     control: from,
     label,
+    // A figure may move along a straight line, not along a bent one.
+    slide: {
+      share: 0.46,
+      at: (share: number) => between(from, to, end * share),
+    } as Slide | undefined,
   };
 }
 
@@ -320,8 +329,11 @@ export function Network({
           ? 0.64
           : 0.44
         : 0.5;
-    const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
-    return { left: x, top: y };
+    const from = nodes.get(active!)!,
+      to = nodes.get(other)!;
+    const at = (share: number) => between(from, to, share);
+    const { x, y } = at(share);
+    return { label: { left: x, top: y }, slide: { share, at } };
   };
   const recorded = new Map(
     total ? graph.relationships.map((e) => [e.source + " " + e.target, e]) : [],
@@ -349,6 +361,9 @@ export function Network({
         {figure.after && <small>{figure.after}</small>}
       </span>
     )) as ReactNode,
+    lines: t.figures.flatMap((figure) =>
+      [figure.before, figure.value, figure.after].filter((part) => !!part),
+    ) as string[],
     title: t.title,
     name: t.title,
     calculated: t.calculated,
@@ -358,7 +373,7 @@ export function Network({
   const placed = (
     drawn: ReturnType<typeof line>,
     t?: TotalNet["lines"][number],
-  ) => (drawn && t ? { ...drawn, label: totalLabel(t) } : drawn);
+  ) => (drawn && t ? { ...drawn, ...totalLabel(t) } : drawn);
   /** Between two others only what a total can rest on: shares and Treuhand. */
   const belongs = (edge: Graph["relationships"][number]) =>
     isMember(edge.source) &&
@@ -393,6 +408,7 @@ export function Network({
                 ? totalLink(carried)
                 : {
                     caption: caption as ReactNode,
+                    lines: caption ? [caption] : [],
                     title,
                     name:
                       title + (caption ? " · " + association + caption : ""),
@@ -432,6 +448,7 @@ export function Network({
               style: "unproven" as const,
               drawn: line(s),
               caption: "" as ReactNode,
+              lines: [] as string[],
               title,
               name: title,
               calculated: false,
@@ -442,6 +459,33 @@ export function Network({
       ]
         .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
         .sort((a, b) => a.layer - b.layer);
+  // In a crowded net figures give way to each other along their own lines.
+  // Recorded figures keep their place before calculated ones.
+  const moved = spread(
+    links
+      .filter((l) => detailed && !distant && l.direct && l.lines.length)
+      .sort((a, b) => Number(a.calculated) - Number(b.calculated))
+      .flatMap(({ id, slide, lines }) =>
+        slide
+          ? [
+              {
+                id,
+                ...slide,
+                width: Math.max(...lines.map(textWidth)) + (narrow ? 14 : 20),
+                height: lines.length * 17 + 8,
+              },
+            ]
+          : [],
+      ),
+    [...nodes.values()]
+      .filter(({ id }) => active && isMember(id))
+      .map(({ x, y }) => ({
+        x,
+        y,
+        width: clearance * 1.6,
+        height: clearance * 1.6,
+      })),
+  );
   return (
     <>
       <div
@@ -568,6 +612,10 @@ export function Network({
                     style={
                       {
                         ...link.label,
+                        ...(moved.has(link.id) && {
+                          left: moved.get(link.id)!.x,
+                          top: moved.get(link.id)!.y,
+                        }),
                         "--tint": relationshipColors[link.kind],
                       } as CSSProperties
                     }

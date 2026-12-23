@@ -438,3 +438,42 @@ export function hubLabels(
   }
   return labels;
 }
+
+type Box = Point & { width: number; height: number };
+const covered = (a: Box, b: Box) =>
+  Math.max(0, (a.width + b.width) / 2 - Math.abs(a.x - b.x)) *
+  Math.max(0, (a.height + b.height) / 2 - Math.abs(a.y - b.y));
+
+/**
+ * Places for figures that each may move along their own line. A figure keeps
+ * its preferred share of the line unless it would cover an earlier figure or a
+ * symbol there; then it takes the nearest free share, or else the least covered.
+ */
+export function spread(
+  figures: {
+    id: string;
+    share: number;
+    at: (share: number) => Point;
+    width: number;
+    height: number;
+  }[],
+  symbols: Box[],
+) {
+  const taken = [...symbols];
+  return new Map(
+    figures.map(({ id, share, at, width, height }) => {
+      let best: Box | undefined,
+        least = Infinity;
+      for (const step of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) {
+        const next = share + step * 0.06;
+        if (step && (next < 0.25 || next > 0.82)) continue;
+        const box = { ...at(next), width, height };
+        const sum = taken.reduce((sum, other) => sum + covered(box, other), 0);
+        if (sum < least) [best, least] = [box, sum];
+        if (!sum) break;
+      }
+      taken.push(best!);
+      return [id, { x: best!.x, y: best!.y }];
+    }),
+  );
+}

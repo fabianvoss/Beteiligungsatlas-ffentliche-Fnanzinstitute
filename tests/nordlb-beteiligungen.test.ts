@@ -48,7 +48,9 @@ test("FIDES Delta ist Treuhänderin des DSGV e.V., die Quote bleibt offen", () =
   const delta = holding("delta", "dsgv-ev");
   assert.ok(delta.kinds.includes("Treuhand"));
   assert.equal(delta.bp, null);
-  assert.ok(!holding("gamma", "dsgv-ev").kinds.includes("Treuhand"));
+  // Der Anteilsbesitz steht im Profil, eine Kapitalkette entsteht daraus nicht.
+  assert.equal(atlas.capitalNet("dsgv-ev").stakes.length, 0);
+  assert.match(atlas.profile("gamma").function!.value!, /gehalten vom DSGV/);
 });
 
 test("Die NORD/LB-Abdeckung der weiteren Ebenen ist teilweise erfasst", () => {

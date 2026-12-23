@@ -141,9 +141,9 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   await page.goto(url);
   const { choose, total, network } = parts(page);
   for (const [name, figures] of [
-    ["LBBW", 8],
-    ["Land Baden-Württemberg", 6],
-    ["L-Bank", 6],
+    ["LBBW", 10],
+    ["Land Baden-Württemberg", 8],
+    ["L-Bank", 8],
     ["Austria Beteiligung", 6],
     ["SV Saar", 5],
     ["Helaba", 8],
@@ -244,9 +244,13 @@ test("Treuhand steht neben dem eigenen Kapital, Mitgliedschaften tragen keine Pr
   await total.click();
   const trust = figure("DSGV e.V.", "Helaba");
   await expect(trust).toHaveText("über Treuhänder4,11 %");
-  await expect(network.locator(".quote").filter({ hasText: "%" })).toHaveCount(
-    1,
-  );
+  // Jede Prozentzahl hier ist ein Anteil über Treuhänder, keine Mitgliedschaft.
+  await expect(
+    network
+      .locator(".quote")
+      .filter({ hasText: "%" })
+      .filter({ hasNotText: "über Treuhänder" }),
+  ).toHaveCount(0);
   await trust.click();
   await expect(panel).toContainText("Kein Anteil erfasst");
   const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });

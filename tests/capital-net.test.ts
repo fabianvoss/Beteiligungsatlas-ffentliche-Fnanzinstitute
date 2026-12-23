@@ -95,11 +95,7 @@ test("DSGV e.V. ist an der Helaba nur über seine Treuhänderin beteiligt", () =
         .map((t) => [t.source, t.trustee, t.share.total.bp]),
       [["dsgv-ev", "beta", 411]],
     );
-    assert.ok(
-      net.stakes.every(
-        (s) => !(s.source === "dsgv-ev" && s.target === "helaba"),
-      ),
-    );
+    assert.ok(net.stakes.every((s) => s.source !== "dsgv-ev"));
     assert.equal(net.differs, true);
   }
 });
