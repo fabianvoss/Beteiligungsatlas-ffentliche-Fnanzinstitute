@@ -88,14 +88,14 @@ export function Lights({
     ctx.strokeStyle = "#030a16";
     ctx.fillStyle = "white";
     const labels = hubLabels(
-      shown.map(({ id, short, x, y }) => ({
+      shown.map(({ id, x, y }) => ({
         id,
         x,
         y,
         degree: neighbors.get(id)!.size,
-        width: ctx.measureText(short).width + 6,
       })),
       width,
+      (id) => ctx.measureText(nodes.get(id)!.short).width + 6,
     );
     for (const { id, x, y } of labels) {
       ctx.strokeText(nodes.get(id)!.short, x, y);

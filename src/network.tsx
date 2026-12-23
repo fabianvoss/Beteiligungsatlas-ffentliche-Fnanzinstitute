@@ -187,14 +187,14 @@ export function Network({
   const names = new Map(
     distant && !compact
       ? hubLabels(
-          [...nodes.values()].map(({ id, short, x, y }) => ({
+          [...nodes.values()].map(({ id, x, y }) => ({
             id,
             x,
             y,
             degree: base.neighbors.get(id)!.size,
-            width: textWidth(short),
           })),
           width,
+          (id) => textWidth(nodes.get(id)!.short),
         ).map((label) => [label.id, label])
       : [],
   );

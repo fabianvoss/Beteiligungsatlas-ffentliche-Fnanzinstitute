@@ -190,7 +190,6 @@ test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () =
     x,
     y: 100,
     degree,
-    width: 60,
   });
   const labels = hubLabels(
     [
@@ -200,6 +199,7 @@ test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () =
       node("Rand", 396, 3),
     ],
     400,
+    () => 60,
   );
   assert.deepEqual(
     labels.map((label) => label.id),
@@ -212,5 +212,5 @@ test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () =
       assert.ok(Math.abs(a.x - b.x) >= 60 || Math.abs(a.y - b.y) >= 16);
   });
   const crowd = Array.from({ length: 20 }, (_, i) => node("n" + i, 200, 3));
-  assert.ok(hubLabels(crowd, 400).length < 6);
+  assert.ok(hubLabels(crowd, 400, () => 60).length < 6);
 });

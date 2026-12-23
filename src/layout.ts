@@ -332,8 +332,9 @@ export function emphasis(degree: number) {
 // below, above or beside its institution, and only where no other name or
 // hub is in the way.
 export function hubLabels(
-  nodes: (Point & { id: string; degree: number; width: number })[],
+  nodes: (Point & { id: string; degree: number })[],
   width: number,
+  measure: (id: string) => number,
 ) {
   const height = 16;
   const hubs = nodes
@@ -348,8 +349,9 @@ export function hubLabels(
   const labels: (Point & { id: string })[] = [];
   for (const node of hubs) {
     if (labels.length === 60) break;
+    const length = measure(node.id);
     const gap = 4 * emphasis(node.degree) + height / 2;
-    const half = node.width / 2;
+    const half = length / 2;
     const inside = (x: number) => Math.min(width - half, Math.max(half, x));
     const spots = [
       { x: inside(node.x), y: node.y + gap },
@@ -362,7 +364,7 @@ export function hubLabels(
       ({ x, y }: Point) =>
         boxes.every(
           (box) =>
-            Math.abs(box.x - x) >= (box.width + node.width) / 2 ||
+            Math.abs(box.x - x) >= (box.width + length) / 2 ||
             Math.abs(box.y - y) >= (box.height + height) / 2,
         );
     // Rather cover no institution at all, but a small one may give way.
@@ -370,7 +372,7 @@ export function hubLabels(
       spots.find((p) => free(taken)(p) && free(others)(p)) ??
       spots.find(free(taken));
     if (!spot) continue;
-    taken.push({ ...spot, width: node.width, height });
+    taken.push({ ...spot, width: length, height });
     labels.push({ id: node.id, ...spot });
   }
   return labels;
