@@ -22,3 +22,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 ## Recherche
 
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
+- [VGH Versicherungen](../research/vgh.md): Rechtsträger, Träger, Kapitalanteile und offene Anteile der Landschaften (#25)
