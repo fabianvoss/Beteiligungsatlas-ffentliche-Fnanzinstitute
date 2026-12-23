@@ -103,7 +103,7 @@ test("Ein fehlender Verbandsanteil hält das Ergebnis offen, nichts wird aufgete
     assert.deepEqual(share.open, [
       { reason: "offene Quote", connection: "Stadt-Verband" },
     ]);
-    assert.deepEqual(share.incomplete, ["Verband"]);
+    assert.deepEqual(share.incomplete, ["Bank", "Verband"]);
     assert.equal(capitalShare("Kreis", "Bank").total.bp, 6000);
   }
 });
@@ -177,13 +177,14 @@ test("Trägerschaft und Kapitalquote zählen nie doppelt, mehrere Träger ergebe
   );
 });
 
-test("Vollständige Anteile und die alleinige Trägerschaft lassen keine Lücke, institutionelle Wege wiederholen sie nicht", () => {
+test("Vollständige Verbandsanteile lassen keine Lücke, institutionelle Wege wiederholen die Kette nicht", () => {
   const share = network([
     member("Kreis", "Verband", 6000),
     member("Stadt", "Verband", 4000),
     holder("Verband", "Bank", true),
   ]).capitalShare("Kreis", "Bank");
-  assert.deepEqual(share.incomplete, []);
+  // No capital in the bank is recorded, but that is not proven to be all.
+  assert.deepEqual(share.incomplete, ["Bank"]);
   assert.deepEqual(share.institutional.paths, []);
 });
 

@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { atlas, combinedQuote, euro, percent } from "./model.ts";
 import type { Connection, ProfileData } from "./atlas.ts";
 import { Proof } from "./evidence.tsx";
 import { Name, type Select } from "./links.tsx";
 
-const colors = [
+export const colors = [
   "#9dcaff",
   "#b8a5ff",
   "#78dec7",
@@ -16,29 +16,36 @@ const colors = [
   "#c8dc82",
 ];
 type Structure = ProfileData["structure"];
-function Chart({
-  structure,
+/** One part of a whole, as the ring and its center show it. */
+export type Slice = {
+  row: Connection;
+  /** Between 0 and 1. */
+  share: number;
+  bp: number | null;
+  amount?: string;
+};
+export function Chart({
+  label,
+  slices,
   active,
   hover,
   select,
+  children,
 }: {
-  structure: Structure;
+  label: string;
+  slices: Slice[];
   active?: Connection;
   hover: (r?: Connection) => void;
   select: Select;
+  /** The center while no part is active. */
+  children: ReactNode;
 }) {
+  const shown = slices.find(({ row }) => row === active);
   let offset = 0;
   return (
     <div className="chart">
-      <svg
-        viewBox="0 0 240 240"
-        role="img"
-        aria-label="Kapitalstruktur nach Anteilen"
-      >
-        {structure.rows.map((r, i) => {
-          const share = structure.complete
-            ? Number(r.cents) / Number(structure.base)
-            : r.bp! / structure.quoteTotal!;
+      <svg viewBox="0 0 240 240" role="img" aria-label={label}>
+        {slices.map(({ row: r, share, bp }, i) => {
           const length = share * 100;
           const gap = Math.min(0.35, length / 5);
           const start = offset;
@@ -62,29 +69,21 @@ function Chart({
               onClick={() => select({ kind: "relationship", id: r.id })}
             >
               <title>
-                {atlas.profile(r.source).short} · {percent(r.bp)}
+                {atlas.profile(r.source).short} · {percent(bp)}
               </title>
             </circle>
           );
         })}
       </svg>
       <div className="center">
-        {active ? (
+        {shown ? (
           <>
-            <span>{atlas.profile(active.source).short}</span>
-            <b>{percent(active.bp)}</b>
-            <span>{euro(active.cents)}</span>
-          </>
-        ) : structure.complete ? (
-          <>
-            <span>{structure.basisLabel}</span>
-            <strong>{euro(structure.base)}</strong>
+            <span>{atlas.profile(shown.row.source).short}</span>
+            <b>{percent(shown.bp)}</b>
+            {shown.amount && <span>{shown.amount}</span>}
           </>
         ) : (
-          <>
-            <span>Kapitalquoten (gerundet)</span>
-            <strong>{percent(structure.quoteTotal)}</strong>
-          </>
+          children
         )}
       </div>
     </div>
@@ -164,7 +163,32 @@ export function Capital({
               {euro(s.base)}
             </p>
           )}
-          <Chart structure={s} hover={hover} active={active} select={select} />
+          <Chart
+            label="Kapitalstruktur nach Anteilen"
+            slices={s.rows.map((r) => ({
+              row: r,
+              share: s.complete
+                ? Number(r.cents) / Number(s.base)
+                : r.bp! / s.quoteTotal!,
+              bp: r.bp,
+              amount: euro(r.cents),
+            }))}
+            hover={hover}
+            active={active}
+            select={select}
+          >
+            {s.complete ? (
+              <>
+                <span>{s.basisLabel}</span>
+                <strong>{euro(s.base)}</strong>
+              </>
+            ) : (
+              <>
+                <span>Kapitalquoten (gerundet)</span>
+                <strong>{percent(s.quoteTotal)}</strong>
+              </>
+            )}
+          </Chart>
         </>
       ) : (
         <p>

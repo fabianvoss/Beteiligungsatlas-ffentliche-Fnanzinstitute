@@ -52,8 +52,9 @@ test("Ohne mittelbare Beteiligung und Treuhand unterscheidet sich das Netz nicht
   );
   assert.equal(capitalNet("B").differs, false);
   assert.equal(reference.capitalNet("nordlb").differs, false);
-  assert.deepEqual(atlas.capitalNet("stadt-norden").stakes, []);
-  assert.equal(atlas.capitalNet("stadt-norden").differs, false);
+  // A member without a recorded Verbandsanteil.
+  assert.deepEqual(atlas.capitalNet("stadt-papenburg").stakes, []);
+  assert.equal(atlas.capitalNet("stadt-papenburg").differs, false);
 });
 
 test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigenen Kapital", () => {

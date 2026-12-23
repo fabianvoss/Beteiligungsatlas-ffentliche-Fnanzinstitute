@@ -81,14 +81,27 @@ export function connectionLabel({
   kind,
   kinds,
   bp,
+  associationBp,
 }: {
   kind: string | null;
   kinds: RelationshipKind[];
   bp: number | null;
+  associationBp?: number | null;
 }) {
   if (!kind) return "Prüfung offen";
-  return kinds.includes("Kapitalbeteiligung") ? percent(bp) : kind;
+  if (kinds.includes("Kapitalbeteiligung")) return percent(bp);
+  return associationBp == null ? kind : percent(associationBp);
 }
+
+/** What the Verbandsanteil is called at this Verband. */
+export function associationLabel(id: string) {
+  const { name, short } = atlas.profile(id);
+  return /zweckverband/i.test(name ?? short)
+    ? "Anteil am Zweckverband"
+    : "Anteil am Verband";
+}
+export const associationNote =
+  "Festgelegt in Verbandsordnung oder Satzung. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden.";
 
 /** What a published quote may contain besides the direct stake, in plain words. */
 export function combinedQuote({

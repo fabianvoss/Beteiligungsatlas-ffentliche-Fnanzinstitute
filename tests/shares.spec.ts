@@ -133,7 +133,7 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
 
   await holder.selectOption("svn");
   await target.selectOption("helaba");
-  await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(result).toContainText("Kein Anteil erfasst");
   await expect(paths).toHaveCount(0);
   const institutional = panel.getByRole("region", {
     name: "Institutionelle Verbindungen",
@@ -182,7 +182,7 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
     panel.getByRole("region", { name: "Institutionelle Verbindungen" }),
   ).toContainText("FIDES Beta handelt für DSGV e.V. als Treuhänder.");
   await holder.selectOption("dsgv-ev");
-  await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(result).toContainText("Kein Anteil erfasst");
   await expect(result).toContainText(
     "Wem die von FIDES Beta gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.",
   );

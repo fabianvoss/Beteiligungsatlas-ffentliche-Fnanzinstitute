@@ -1679,8 +1679,8 @@
         }
       ],
       "open": "Geprüft ist die Verbandsordnung vom 07.09.2016. Laut unabhängiger Belegprüfung ergab eine Volltextsuche in den verlinkten Amtsblättern 2015–2026 zwischen dem 23.09.2016 und dem 31.12.2025 keine Änderung der Verbandsordnung; die Neufassung vom 10.06.2026 erschien am 10.07.2026. 22 Ausgaben aus 2020 und eine aus 2015 ohne Textebene waren nicht durchsuchbar.",
-      "note": {
-        "value": "Der Landkreis Aurich ist laut Verbandsordnung mit 86,78 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 8678,
         "evidence": [
           {
             "source": "zv-aurich-verbandsordnung-2016",
@@ -1731,8 +1731,8 @@
         }
       ],
       "open": "Der Beteiligungsbericht 2026 nennt „Stadt Emden“; laut Verbandsordnung ist die Stadt Norden Mitglied. Der Bericht des Landkreises Aurich führt „Stadt Emden“ mit 13,22 % auf S. 167, ebenso die Berichte 2022 (S. 142) und 2024 (S. 162). Die Verbandsordnungen von 2016 und 2026 nennen die Stadt Norden. Ein Fehler in den Berichten liegt nahe, eine amtliche Berichtigung ist nicht belegt. Geprüft ist die Verbandsordnung vom 07.09.2016. Laut unabhängiger Belegprüfung ergab eine Volltextsuche in den verlinkten Amtsblättern 2015–2026 zwischen dem 23.09.2016 und dem 31.12.2025 keine Änderung der Verbandsordnung; die Neufassung vom 10.06.2026 erschien am 10.07.2026. 22 Ausgaben aus 2020 und eine aus 2015 ohne Textebene waren nicht durchsuchbar.",
-      "note": {
-        "value": "Die Stadt Norden ist laut Verbandsordnung mit 13,22 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1322,
         "evidence": [
           {
             "source": "zv-aurich-verbandsordnung-2016",
@@ -1746,6 +1746,7 @@
       "id": "zv-sparkasse-aurich-norden-sparkasse-aurich-norden",
       "source": "zv-sparkasse-aurich-norden",
       "target": "sparkasse-aurich-norden",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -1886,6 +1887,7 @@
       "id": "landkreis-verden-kreissparkasse-verden",
       "source": "landkreis-verden",
       "target": "kreissparkasse-verden",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -1945,6 +1947,7 @@
       "id": "stadt-wilhelmshaven-sparkasse-wilhelmshaven",
       "source": "stadt-wilhelmshaven",
       "target": "sparkasse-wilhelmshaven",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -1991,6 +1994,7 @@
       "id": "stadt-barsinghausen-stadtsparkasse-barsinghausen",
       "source": "stadt-barsinghausen",
       "target": "stadtsparkasse-barsinghausen",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2053,6 +2057,7 @@
       "id": "zv-sparkasse-emsland-sparkasse-emsland",
       "source": "zv-sparkasse-emsland",
       "target": "sparkasse-emsland",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2175,6 +2180,7 @@
       "id": "zv-sparkasse-leerwittmund-sparkasse-leerwittmund",
       "source": "zv-sparkasse-leerwittmund",
       "target": "sparkasse-leerwittmund",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2420,6 +2426,7 @@
       "id": "landkreis-diepholz-kreissparkasse-diepholz",
       "source": "landkreis-diepholz",
       "target": "kreissparkasse-diepholz",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2454,6 +2461,7 @@
       "id": "region-hannover-sparkasse-hannover",
       "source": "region-hannover",
       "target": "sparkasse-hannover",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2517,6 +2525,7 @@
       "id": "zv-sparkasse-lueneburg-sparkasse-lueneburg",
       "source": "zv-sparkasse-lueneburg",
       "target": "sparkasse-lueneburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2551,8 +2560,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Lüneburg ist laut Verbandsordnung zu 60 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 6000,
         "evidence": [
           {
             "source": "zv-lueneburg-verbandsordnung-2025",
@@ -2578,8 +2587,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Hansestadt Lüneburg ist laut Verbandsordnung zu 40 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 4000,
         "evidence": [
           {
             "source": "zv-lueneburg-verbandsordnung-2025",
@@ -2632,6 +2641,7 @@
       "id": "zv-sparkasse-rotenburg-osterholz-sparkasse-rotenburg-osterholz",
       "source": "zv-sparkasse-rotenburg-osterholz",
       "target": "sparkasse-rotenburg-osterholz",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2666,8 +2676,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
-      "note": {
-        "value": "Der Landkreis Rotenburg (Wümme) ist laut Verbandsordnung zu 59 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 5900,
         "evidence": [
           {
             "source": "zv-rotenburg-osterholz-verbandsordnung",
@@ -2693,8 +2703,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
-      "note": {
-        "value": "Der Landkreis Osterholz ist laut Verbandsordnung zu 41 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 4100,
         "evidence": [
           {
             "source": "zv-rotenburg-osterholz-verbandsordnung",
@@ -2737,6 +2747,7 @@
       "id": "zv-sparkasse-celle-gifhorn-wolfsburg-sparkasse-celle-gifhorn-wolfsburg",
       "source": "zv-sparkasse-celle-gifhorn-wolfsburg",
       "target": "sparkasse-celle-gifhorn-wolfsburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -2776,6 +2787,7 @@
       "id": "zv-sparkasse-nienburg-sparkasse-nienburg",
       "source": "zv-sparkasse-nienburg",
       "target": "sparkasse-nienburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [

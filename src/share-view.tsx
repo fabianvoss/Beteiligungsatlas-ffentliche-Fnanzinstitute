@@ -7,7 +7,14 @@ import {
   Percent,
   RotateCcw,
 } from "lucide-react";
-import { atlas, combinedQuote, euro, percent } from "./model.ts";
+import {
+  associationLabel,
+  associationNote,
+  atlas,
+  combinedQuote,
+  euro,
+  percent,
+} from "./model.ts";
 import type { CapitalShare, OpenReason, Share } from "./shares.ts";
 import { Proof } from "./evidence.tsx";
 import { Name, type Select } from "./links.tsx";
@@ -93,7 +100,7 @@ export function IndirectShares({ id, select }: { id: string; select: Select }) {
       {above.length + below.length > 0 ? (
         <p>
           Angegeben ist der Gesamtanteil, unmittelbar und über
-          Zwischengesellschaften, soweit erfasst.
+          Zwischengesellschaften oder Zweckverbände, soweit erfasst.
         </p>
       ) : (
         <p>Keine mittelbare Beteiligung erfasst.</p>
@@ -161,7 +168,7 @@ function Picker({
         </option>
         {linked.length > 0 ? (
           <>
-            <optgroup label="Mit Kapitalbeteiligung verbunden">
+            <optgroup label="Über Anteile verbunden">
               {options(linked)}
             </optgroup>
             <optgroup label="Weitere Institutionen">{options(others)}</optgroup>
@@ -176,6 +183,9 @@ function Picker({
 
 const stake = ({ source, target }: { source: string; target: string }) =>
   `${short(source)} an ${short(target)}`;
+/** Whether the stakes in the target are measured by Kapitalquoten. */
+const isCapital = ({ target }: { target: string }) =>
+  atlas.profile(target).stakes.basis === "Kapitalquote";
 function reasonText(open: OpenReason) {
   if (open.reason === "Kreis") {
     const stakes = open.connections
@@ -184,6 +194,12 @@ function reasonText(open: OpenReason) {
     return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Wie sich das auf den Gesamtanteil auswirkt, ist ungeklärt.`;
   }
   const r = atlas.relationship(open.connection);
+  if (!isCapital(r))
+    return {
+      "offene Quote": `Der ${associationLabel(r.target)} ist nicht belegt: ${stake(r)}.`,
+      "Beteiligung nicht belegt": `Die Mitgliedschaft ${stake(r)} ist zum Stichtag nicht belegt.`,
+      Quellenkonflikt: `Zum ${associationLabel(r.target)} widersprechen sich die Quellen: ${stake(r)}.`,
+    }[open.reason as string];
   return {
     "offene Quote": `Die Kapitalquote ${stake(r)} ist nicht belegt.`,
     "Beteiligung nicht belegt": `Die Kapitalbeteiligung ${stake(r)} ist zum Stichtag nicht belegt.`,
@@ -269,15 +285,13 @@ function Limits({ share }: { share: CapitalShare }) {
       )}
       {listed.length > 0 && (
         <details>
-          <summary>
-            Nicht alle Kapitalstrukturen sind vollständig erfasst
-          </summary>
-          Unvollständig {listed.length === 1 ? "ist die" : "sind die"} von{" "}
+          <summary>Nicht alle Beteiligten sind vollständig erfasst</summary>
+          Weitere Beteiligte sind möglich bei{" "}
           {listed.length > 6
             ? listed.slice(0, 5).map(short).join(", ") +
               ` und ${listed.length - 5} weiteren`
             : names(listed)}
-          . Darüber sind weitere mittelbare Anteile möglich.
+          . Darüber kann es weitere mittelbare Anteile geben.
         </details>
       )}
     </>
@@ -285,9 +299,14 @@ function Limits({ share }: { share: CapitalShare }) {
 }
 
 const unproven = {
-  "offene Quote": "Nicht belegt sind die Kapitalquoten",
-  "Beteiligung nicht belegt":
-    "Zum Stichtag nicht belegt sind die Kapitalbeteiligungen",
+  "offene Quote": {
+    capital: "Nicht belegt sind die Kapitalquoten",
+    any: "Nicht belegt sind die Anteile",
+  },
+  "Beteiligung nicht belegt": {
+    capital: "Zum Stichtag nicht belegt sind die Kapitalbeteiligungen",
+    any: "Zum Stichtag nicht belegt sind die Beteiligungen",
+  },
 };
 /** Each reason once with a way to its step. Several unproven holdings share a sentence. */
 function Reasons({
@@ -299,12 +318,16 @@ function Reasons({
 }) {
   const reasons = open.map((reason, i) => ({ ...reason, i }));
   const listed = Object.entries(unproven).flatMap(([kind, text]) => {
-    const list = reasons.flatMap((r) =>
-      "connection" in r && r.reason === kind
-        ? [{ i: r.i, label: stake(atlas.relationship(r.connection)) }]
-        : [],
-    );
-    return list.length > 1 ? [{ kind, text, list }] : [];
+    const list = reasons.flatMap((r) => {
+      if (!("connection" in r) || r.reason !== kind) return [];
+      const connection = atlas.relationship(r.connection);
+      const capital = isCapital(connection);
+      return [{ i: r.i, label: stake(connection), capital }];
+    });
+    const capital = list.every((entry) => entry.capital);
+    return list.length > 1
+      ? [{ kind, text: capital ? text.capital : text.any, list }]
+      : [];
   });
   const single = reasons.filter((r) =>
     listed.every((group) => group.kind !== r.reason),
@@ -362,16 +385,16 @@ function Result({
   if (total.state === "nicht erfasst")
     return (
       <section className="balance share-result" aria-label="Ergebnis">
-        <b>Keine Kapitalbeteiligung erfasst</b>
+        <b>Kein Anteil erfasst</b>
         <p>
-          Im Bestand führt keine Kette von Kapitalbeteiligungen von{" "}
-          {short(share.source)} zu {short(share.target)}. Das schließt eine
-          Beteiligung nicht aus.
+          Im Bestand führt keine Kette von Anteilen von {short(share.source)} zu{" "}
+          {short(share.target)}. Das schließt eine Beteiligung nicht aus.
         </p>
         <Limits share={share} />
       </section>
     );
   const partly = total.state === "offen" && known.state === "berechnet";
+  const bases = share.paths.flatMap((p) => p.steps.map((s) => s.basis));
   const label = (text: string, limited = "") =>
     text +
     (share.attributed ? ", einschließlich zugerechneter Anteile" : limited);
@@ -387,7 +410,10 @@ function Result({
       aria-label="Ergebnis"
       aria-live="polite"
     >
-      Kapitalanteil {short(share.source)} an {short(share.target)}
+      {bases.every((basis) => basis === "Kapitalquote")
+        ? "Kapitalanteil"
+        : "Anteil"}{" "}
+      {short(share.source)} an {short(share.target)}
       <dl>
         {partly && (
           <div className="total">
@@ -424,6 +450,12 @@ function Result({
       <Rounding share={partly ? known : total} partly={partly} />
       {share.open.length > 0 && <Reasons open={share.open} show={show} />}
       <Limits share={share} />
+      {bases.includes("Verbandsanteil") && (
+        <p>
+          Der Rechenweg enthält einen Anteil an einem Verband, keine
+          Kapitalquote. {associationNote}
+        </p>
+      )}
     </section>
   );
 }
@@ -475,9 +507,12 @@ function PathCard({
           : target.capital;
         const disputed =
           step.reason?.reason === "Quellenkonflikt"
-            ? [r.capital, r.quote, r.capitalParticipation].find(
-                (f) => f?.conflict,
-              )
+            ? [
+                r.capital,
+                r.quote,
+                r.capitalParticipation,
+                r.associationShare,
+              ].find((f) => f?.conflict)
             : step.reason?.reason === "Quellenkonflikt zur Bezugsgröße"
               ? basis
               : undefined;
@@ -513,7 +548,7 @@ function PathCard({
             ))}
             {step.input === "Betrag" ? (
               <small>
-                {euro(r.cents)} von {euro(target.structure.base)}{" "}
+                Kapitalquote: {euro(r.cents)} von {euro(target.structure.base)}{" "}
                 {target.structure.basisLabel}
               </small>
             ) : step.input === "offen" ? (
@@ -521,10 +556,16 @@ function PathCard({
                 {!reasons.length && step.reason && reasonText(step.reason)}{" "}
                 {r.open}
               </small>
+            ) : step.input === "festgelegt" ? (
+              <small>
+                {step.basis === "Verbandsanteil"
+                  ? associationLabel(step.target) + ", vom Verband festgelegt"
+                  : "Alleinige Trägerschaft, zählt mit 100 %"}
+              </small>
             ) : (
               <small>
-                Veröffentlichte Quote{quotePrecision[r.quotePrecision]}, Beträge
-                nicht belegt
+                Veröffentlichte Kapitalquote{quotePrecision[r.quotePrecision]},
+                Beträge nicht belegt
               </small>
             )}
             {!reasons.length && r.combined?.value === "ungeklärt" && (
@@ -554,7 +595,13 @@ function PathCard({
                         ...(r.capital?.evidence ?? []),
                         ...(target.capital?.evidence ?? []),
                       ]
-                    : (r.quote?.evidence ?? [])),
+                    : step.basis === "Verbandsanteil"
+                      ? (r.associationShare?.evidence ?? [])
+                      : step.basis === "Alleinige Trägerschaft"
+                        ? r.roles
+                            .filter((role) => role.value === "Trägerschaft")
+                            .flatMap((role) => role.evidence)
+                        : (r.quote?.evidence ?? [])),
                   ...(r.combined?.evidence ?? []),
                 ]}
               />
@@ -682,7 +729,7 @@ function Calculation({
             </p>
           )}
           <p className="note">
-            Entlang einer Kette werden die Quoten multipliziert, die Pfade
+            Entlang einer Kette werden die Anteile multipliziert, die Pfade
             danach addiert. Gerundet wird erst das Ergebnis.
             {known.state === "berechnet" &&
               !known.exact &&
@@ -799,8 +846,8 @@ function Overview({
     return chosen ? (
       <p>
         {target
-          ? `Im Bestand ist keine Kapitalbeteiligung an ${short(target)} erfasst.`
-          : `Im Bestand ist keine Kapitalbeteiligung von ${short(chosen)} erfasst.`}
+          ? `Im Bestand ist kein Anteil an ${short(target)} erfasst.`
+          : `Im Bestand ist kein Anteil von ${short(chosen)} erfasst.`}
       </p>
     ) : null;
   const rows = (pairs: typeof calculated) =>
@@ -820,7 +867,7 @@ function Overview({
           ? `Alle erfassten Beteiligten an ${short(target)}.`
           : source
             ? `Alle erfassten Beteiligungen von ${short(source)}.`
-            : "Alle Institutionen, die über Zwischengesellschaften beteiligt sind."}{" "}
+            : "Alle Institutionen, die über Zwischengesellschaften oder Zweckverbände beteiligt sind."}{" "}
         Angegeben ist der Gesamtanteil, unmittelbar und mittelbar, soweit
         erfasst.
       </p>
@@ -856,8 +903,8 @@ export function ShareCalculation({
     <>
       <h2>Beteiligung berechnen</h2>
       <p>
-        Wie viel Kapital hält eine Institution an einer anderen, unmittelbar und
-        über Zwischengesellschaften?
+        Welchen Anteil hat eine Institution an einer anderen, unmittelbar und
+        über Zwischengesellschaften oder Zweckverbände?
       </p>
       <div className="share-pickers" ref={pickers}>
         <Picker

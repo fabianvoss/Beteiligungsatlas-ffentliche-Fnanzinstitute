@@ -3,7 +3,7 @@ import { atlas } from "./model.ts";
 import { brief } from "./share-view.tsx";
 import type { Circle } from "./layout.ts";
 import type { RelationshipKind } from "./atlas.ts";
-import type { CapitalNet } from "./shares.ts";
+import { basisKinds, type CapitalNet } from "./shares.ts";
 
 const short = (id: string) => atlas.profile(id).short;
 
@@ -12,11 +12,11 @@ export type TotalLine = {
   source: string;
   target: string;
   figures: { value: string; before?: string; after?: string }[];
-  /** A holding on behalf of someone else, without own capital beside it. */
-  trust: boolean;
   /** Whether the figure is more than the single recorded quote. */
   calculated: boolean;
   title: string;
+  /** What the shares rest on. Treuhand is a holding on behalf of someone else, without own shares beside it. */
+  kind: RelationshipKind;
   /** The recorded relationships behind the figures. */
   steps: string[];
 };
@@ -54,6 +54,25 @@ function trustFigure({ share, trustee }: CapitalNet["trusts"][number]) {
   };
 }
 
+const listing = new Intl.ListFormat("de");
+const plural: Partial<Record<string, string>> = {
+  Kapitalbeteiligung: "Kapitalbeteiligungen",
+  Mitgliedschaft: "Mitgliedschaften",
+  Trägerschaft: "Trägerschaften",
+  Treuhand: "Treuhandbeziehungen",
+};
+/** The Beziehungsarten that a net rests on. */
+const kindsOf = ({ steps, trusts }: CapitalNet) =>
+  new Set<string>([
+    ...steps.map((s) => basisKinds[s.basis]),
+    ...(trusts.length ? ["Treuhand"] : []),
+  ]);
+/** Whatever is not capital sets the color of a chain, so that it is not mistaken for capital. */
+const kindOf = ({ share }: CapitalNet["stakes"][number]): RelationshipKind =>
+  share.paths
+    .flatMap((p) => p.steps.map((s) => basisKinds[s.basis]))
+    .find((kind) => kind !== "Kapitalbeteiligung") ?? "Kapitalbeteiligung";
+
 const stepsOf = ({ share }: Pick<CapitalNet["stakes"][number], "share">) =>
   share.paths.flatMap((p) => p.steps.map((s) => s.id));
 
@@ -62,22 +81,24 @@ export function totalNet(
   id: string,
   hidden: string[],
 ): { net: TotalNet } | { reason: string } {
-  const isHidden = (kind: RelationshipKind) => hidden.includes(kind);
-  if (isHidden("Kapitalbeteiligung"))
-    return { reason: "Kapitalbeteiligungen sind ausgeblendet." };
-  const { stakes, trusts: all, steps } = atlas.capitalNet(id);
-  const trusts = isHidden("Treuhand") ? [] : all;
-  if (!trusts.length && !stakes.some((s) => s.indirect))
+  const { stakes, trusts, steps, differs } = atlas.capitalNet(id, hidden);
+  if (!differs) {
+    const all = atlas.capitalNet(id);
+    const missing = [...kindsOf(all)].filter((kind) => hidden.includes(kind));
     return {
-      reason: stakes.length
-        ? "Keine mittelbare Beteiligung erfasst."
-        : "Keine Kapitalbeteiligung erfasst.",
+      reason: all.differs
+        ? listing.format(missing.map((kind) => plural[kind] ?? kind)) +
+          " sind ausgeblendet."
+        : all.stakes.length
+          ? "Keine mittelbare Beteiligung erfasst."
+          : "Kein Anteil erfasst.",
     };
+  }
   const lines = new Map<string, TotalLine>();
   const add = (
     { source, target }: { source: string; target: string },
     { figure, text }: ReturnType<typeof ownFigure | typeof trustFigure>,
-    trust: boolean,
+    kind: RelationshipKind,
     calculated: boolean,
     steps: string[],
   ) => {
@@ -91,7 +112,7 @@ export function totalNet(
       lines.set(key, {
         source,
         target,
-        trust,
+        kind,
         calculated,
         steps,
         figures: [figure],
@@ -99,9 +120,9 @@ export function totalNet(
       });
   };
   for (const stake of stakes)
-    add(stake, ownFigure(stake), false, stake.indirect, stepsOf(stake));
+    add(stake, ownFigure(stake), kindOf(stake), stake.indirect, stepsOf(stake));
   for (const trust of trusts)
-    add(trust, trustFigure(trust), true, true, [
+    add(trust, trustFigure(trust), "Treuhand", true, [
       trust.connection,
       ...stepsOf(trust),
     ]);
@@ -166,7 +187,7 @@ export function HoldingsSwitch({
         {reason ??
           (active
             ? "Die Summe kann über 100 % liegen, weil derselbe Anteil auf jeder Ebene erscheint."
-            : "„Gesamt“ rechnet Anteile über Zwischengesellschaften und Treuhänder ein.")}
+            : "„Gesamt“ rechnet Anteile über Zwischengesellschaften, Zweckverbände und Treuhänder ein.")}
       </p>
     </div>
   );

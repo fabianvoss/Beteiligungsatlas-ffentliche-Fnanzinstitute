@@ -11,6 +11,8 @@ import {
 import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
 import {
+  associationLabel,
+  associationNote,
   atlas,
   combinedQuote,
   reference,
@@ -23,6 +25,7 @@ import {
 } from "./model.ts";
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
+import { Association } from "./association.tsx";
 import { Capital } from "./capital.tsx";
 import { IndirectShares, ShareCalculation } from "./share-view.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
@@ -125,7 +128,11 @@ function Profile({
         current={p.id}
         select={select}
       />
-      <Capital profile={p} select={select} />
+      {p.association ? (
+        <Association id={p.id} association={p.association} select={select} />
+      ) : (
+        <Capital profile={p} select={select} />
+      )}
       <Connections
         title="Eigene Beteiligungen"
         rows={p.investments}
@@ -142,14 +149,17 @@ function Profile({
       />
       <Connections
         title="Weitere institutionelle Beziehungen"
-        rows={p.institutionalConnections}
+        rows={p.institutionalConnections.filter(
+          (r) => !p.association?.rows.includes(r),
+        )}
         caption={(r) =>
           r.kinds
             .filter(
               (kind) =>
                 kind !== "Trägerschaft" && kind !== "Kapitalbeteiligung",
             )
-            .join(" und ")
+            .join(" und ") +
+          (r.associationBp === null ? "" : " · " + percent(r.associationBp))
         }
         current={p.id}
         select={select}
@@ -222,9 +232,39 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           )}
         </div>
       )}
+      {r.associationShare && (
+        <>
+          <div
+            className="balance"
+            style={
+              { "--tint": category(r.source).color } as React.CSSProperties
+            }
+          >
+            {associationLabel(r.target)}
+            <strong>{percent(r.associationBp)}</strong>
+            {r.associationBp !== null && (
+              <div className="bar">
+                <div style={{ width: r.associationBp / 100 + "%" }} />
+              </div>
+            )}
+            <p>Keine Kapitalquote. {associationNote}</p>
+          </div>
+          <Proof
+            items={r.associationShare.evidence}
+            conflict={r.associationShare.conflict}
+            label={"Nachweise zum " + associationLabel(r.target)}
+          />
+        </>
+      )}
       {r.roles.map((role, i) => (
         <section key={i}>
           <h3>{role.value ?? "Institutionelle Beziehung offen"}</h3>
+          {role.value === "Trägerschaft" && r.soleHolder && (
+            <p>
+              {atlas.profile(r.source).short} ist alleiniger Träger. „Gesamt“
+              rechnet dafür mit 100 %. Das ist keine Kapitalquote.
+            </p>
+          )}
           {role.value === "Organisatorische Zuordnung" && (
             <p>
               Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die
@@ -353,9 +393,10 @@ function Help() {
         vom Mitglied zum Verband, von der Zentralbank zur Sparkasse und vom
         Rechtsträger zu seinen unselbstständigen Einheiten. Bei Treuhand führt
         der Pfeil vom Treugeber zum Treuhänder. Eine Prozentzahl bezeichnet
-        einen Kapitalanteil. Die Pfeilfarben kennzeichnen die Beziehungsarten.
-        Mit der Maus über einem Pfeil erscheint ein Hinweis. Wähle eine Linie
-        oder eine Quote für die einzelnen Rollen und Nachweise.
+        einen Kapitalanteil oder den festgelegten Anteil eines Mitglieds an
+        einem Verband. Die Pfeilfarben kennzeichnen die Beziehungsarten. Mit der
+        Maus über einem Pfeil erscheint ein Hinweis. Wähle eine Linie oder eine
+        Quote für die einzelnen Rollen und Nachweise.
       </p>
       {!historical && (
         <>
@@ -371,20 +412,28 @@ function Help() {
       <p>
         Ist eine Institution gewählt, wechselt der Schalter über der Karte
         zwischen „Unmittelbar“ und „Gesamt“. „Gesamt“ sammelt alle, die über
-        Kapital mit ihr verbunden sind, auch über Zwischengesellschaften.
-        Gestrichelte Linien sind berechnet und keine erfasste Beziehung.
-        Gepunktete Beteiligungen sind zum Stichtag nicht belegt. „über
-        Treuhänder“ steht für Anteile, die ein anderer für die Institution hält.
+        Anteile mit ihr verbunden sind, auch über Zwischengesellschaften und
+        Zweckverbände. Gestrichelte Linien sind berechnet und keine erfasste
+        Beziehung. Gepunktete Beteiligungen sind zum Stichtag nicht belegt.
+        „über Treuhänder“ steht für Anteile, die ein anderer für die Institution
+        hält.
       </p>
       <p>
-        Entlang einer Kette werden die Quoten multipliziert. Derselbe Anteil
+        Neben dem Kapital zählen Anteile, die ein Verband für seine Mitglieder
+        festlegt, etwa ein Sparkassenzweckverband. Wer nachweislich alleiniger
+        Träger ist, zählt mit 100 %. Beides sind keine Kapitalquoten, und
+        Stimmen können davon abweichen. Mitgliedschaften ohne festgelegten
+        Anteil haben keine Prozentzahl.
+      </p>
+      <p>
+        Entlang einer Kette werden die Anteile multipliziert. Derselbe Anteil
         erscheint so beim unmittelbaren Beteiligten und bei allen darüber.
         Deshalb können die Gesamtanteile an einem Ziel zusammen über 100 %
         liegen.
       </p>
       <p>
         Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. In jedem
-        Profil mit Kapitalbeteiligungen führt „Beteiligung berechnen“ zur freien
+        Profil mit erfassten Anteilen führt „Beteiligung berechnen“ zur freien
         Auswahl zweier Institutionen.
       </p>
       <h3>Profile und Nachweise</h3>

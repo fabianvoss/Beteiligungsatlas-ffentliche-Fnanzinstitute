@@ -33,7 +33,12 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
     }).toPass();
   }
 
-  async function inspect(title: string, kind: string, extract: string) {
+  async function inspect(
+    title: string,
+    kind: string,
+    extract: string,
+    share?: string,
+  ) {
     // Die Pfeilbeschriftung nennt Richtung und Art.
     await network.getByRole("button", { name: new RegExp(title) }).click();
     await expect(panel).toContainText(kind);
@@ -41,7 +46,11 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
     await expect(panel).toContainText(extract);
     await expect(panel).toContainText("§");
     await expect(panel).toContainText("Offene Punkte");
-    await expect(panel.locator(".balance")).toHaveCount(0);
+    if (share)
+      await expect(panel.locator(".balance")).toContainText(
+        "Anteil am Zweckverband" + share + "Keine Kapitalquote.",
+      );
+    else await expect(panel.locator(".balance")).toHaveCount(0);
     await expect(
       panel.getByRole("heading", { name: /^Kapitalbeteiligung/ }),
     ).toHaveCount(0);
@@ -56,6 +65,7 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
     "Stadt Norden → " + zv,
     "Mitgliedschaft",
     "Landkreis Aurich und die Stadt Norden",
+    "13,22 %",
   );
   await network.getByRole("button", { name: zv, exact: true }).click();
   await expect(preview.getByRole("heading")).toHaveText(zv);
