@@ -4048,6 +4048,7 @@
       "short": "Zweckverband Einbeck",
       "name": "Sparkassenzweckverband Sparkasse Einbeck",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-einbeck-geschaeftsbericht-2025",
@@ -4167,6 +4168,7 @@
       "short": "Zweckverband Stade-Altes Land",
       "name": "Sparkassenzweckverband Stade-Altes Land",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-stade-altes-land-geschaeftsbericht-2025",
@@ -4638,6 +4640,7 @@
       "short": "Zweckverband Harburg-Buxtehude",
       "name": "Sparkassenzweckverband Harburg-Buxtehude",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "spk-harburg-buxtehude-jahresbericht-2025",
@@ -4771,6 +4774,7 @@
       "short": "Zweckverband Weser-Elbe",
       "name": "Sparkassenzweckverband Weser-Elbe Sparkasse",
       "kind": "Verband",
+      "type": "Sparkassenzweckverband",
       "identity": [
         {
           "source": "weser-elbe-geschaeftsbericht-2025",

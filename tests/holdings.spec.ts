@@ -147,6 +147,22 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   );
 });
 
+test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, toggle, figure, figures } = parts(page);
+  await expect(page.locator(".legend")).toContainText("Stiftung");
+  await choose("Weser-Elbe Sparkasse");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleDescription(
+    "Ohne Zweckverband Weser-Elbe.",
+  );
+  await expect(figures).toHaveCount(2);
+  for (const owner of ["Landkreis Cuxhaven", "Sparkassenstiftung Bremerhaven"])
+    await expect(figure(owner, "Weser-Elbe Sparkasse")).toHaveText("50,00 %");
+});
+
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
   page,
 }) => {
@@ -425,16 +441,12 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
   const company = node("SRV Komplementär-GmbH");
   await expect(company).toBeAttached();
   const samples = await company.evaluate(async (el) => {
-    // The way may run in any direction, depending on where the layout puts it.
-    const at = () => {
-      const { x, y } = el.getBoundingClientRect();
-      return `${x} ${y}`;
-    };
+    const at = () => el.getBoundingClientRect().x;
     const frame = () => new Promise(requestAnimationFrame);
     // Let the preceding change of focus come to rest first.
     const rest = async () => {
       const seen = [at()];
-      while (seen.length < 10 || seen.slice(-10).some((p) => p !== seen.at(-1)))
+      while (seen.length < 10 || seen.slice(-10).some((x) => x !== seen.at(-1)))
         (await frame(), seen.push(at()));
       return seen;
     };
@@ -442,14 +454,14 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
     const start = at();
     document.querySelector<HTMLElement>(".holdings button")!.click();
     while (at() === start) await frame();
-    return [start, ...(await rest())].map((p) => p.split(" ").map(Number));
+    return [start, ...(await rest())];
   });
   const [from, to] = [samples[0], samples.at(-1)!];
-  const apart = (a: number[], b: number[]) =>
-    Math.hypot(a[0] - b[0], a[1] - b[1]);
-  expect(samples.some((p) => apart(p, from) > 5 && apart(p, to) > 5)).toBe(
-    true,
-  );
+  expect(
+    samples.some(
+      (x) => Math.min(from, to) + 5 < x && x < Math.max(from, to) - 5,
+    ),
+  ).toBe(true);
   await expect(company).toBeInViewport();
 });
 
