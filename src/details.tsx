@@ -11,10 +11,12 @@ import {
 import type { ProfileData, Connection } from "./atlas.ts";
 import { category } from "./symbols.ts";
 import {
+  associationFigure,
   associationLabel,
   associationNote,
   atlas,
   combinedQuote,
+  soleHolderText,
   reference,
   historical,
   regionalOverview,
@@ -241,13 +243,13 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
             }
           >
             {associationLabel(r.target)}
-            <strong>{percent(r.associationBp)}</strong>
+            <strong>{associationFigure(r)}</strong>
             {r.associationBp !== null && (
               <div className="bar">
                 <div style={{ width: r.associationBp / 100 + "%" }} />
               </div>
             )}
-            <p>Keine Kapitalquote. {associationNote}</p>
+            <p>Keine Kapitalquote. {associationNote(r.target)}</p>
           </div>
           <Proof
             items={r.associationShare.evidence}
@@ -260,10 +262,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
         <section key={i}>
           <h3>{role.value ?? "Institutionelle Beziehung offen"}</h3>
           {role.value === "Trägerschaft" && r.soleHolder && (
-            <p>
-              {atlas.profile(r.source).short} ist alleiniger Träger. „Gesamt“
-              rechnet dafür mit 100 %. Das ist keine Kapitalquote.
-            </p>
+            <p>{soleHolderText(r)}</p>
           )}
           {role.value === "Organisatorische Zuordnung" && (
             <p>

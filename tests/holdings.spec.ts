@@ -262,7 +262,7 @@ test("Ohne mittelbare Beteiligung ist „Gesamt“ mit Begründung gesperrt", as
   await choose("Land Niedersachsen");
   await total.click();
   for (const [name, reason] of [
-    ["Stadt Papenburg", "Kein Anteil erfasst."],
+    ["Kreissparkasse Kusel", "Kein Anteil erfasst."],
     ["Stadt Stuttgart", null],
     ["Land Hessen", "Keine mittelbare Beteiligung erfasst."],
   ] as const) {
@@ -361,8 +361,16 @@ test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bei „
   await expect(panel.getByLabel("Ergebnis")).toContainText(
     "Die Stimmen können davon abweichen",
   );
+  // The only holder leaves no gap. What is not recorded can be unfolded.
+  await expect(panel.getByLabel("Ergebnis")).not.toContainText(
+    /soweit erfasst|Weitere Beteiligte/,
+  );
+  await panel.getByText("Zur alleinigen Trägerschaft").click();
+  await expect(panel.getByLabel("Ergebnis")).toContainText(
+    "Ob neben dem alleinigen Träger jemand Kapital hält, ist nicht erfasst.",
+  );
   const path = panel.getByRole("listitem", { name: "Mittelbar über " + zv });
-  await expect(path).toContainText("60,00 % × 100 % ≈ 60,00 %");
+  await expect(path).toContainText("60,00 % × 100 % = 60,00 %");
   await expect(path).toContainText("Anteil am Zweckverband");
   await expect(path).toContainText("Alleinige Trägerschaft");
   for (const [i, extract] of [
@@ -402,4 +410,25 @@ test("Ausgeblendete Mitgliedschaften und Trägerschaften zählen bei „Gesamt�
   await expect(total).toHaveAccessibleDescription(
     "Mitgliedschaften und Trägerschaften sind ausgeblendet.",
   );
+});
+
+test("Als Bruch festgelegte Anteile stehen im Profil und im Rechenweg im Wortlaut", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, figure, total, panel } = parts(page);
+  const [city, zv] = ["Landkreis Wittmund", "Zweckverband LeerWittmund"];
+  await choose(zv);
+  await expect(figure(city, zv)).toHaveText("33,33 %");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(panel.getByRole("row", { name: city })).toContainText(
+    "6/18 (33,33 %)",
+  );
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await choose(city);
+  await total.click();
+  await figure(city, "Sparkasse LeerWittmund").click();
+  const path = panel.getByRole("listitem", { name: /^Mittelbar/ });
+  await expect(path).toContainText("6/18 (33,33 %)");
+  await expect(path).toContainText("6/18 × 100 % ≈ 33,33 %");
 });

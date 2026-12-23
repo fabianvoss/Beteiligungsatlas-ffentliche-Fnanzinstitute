@@ -8,12 +8,15 @@ import {
   RotateCcw,
 } from "lucide-react";
 import {
+  associationFigure,
   associationLabel,
   associationNote,
   atlas,
   combinedQuote,
   euro,
   percent,
+  soleHolderText,
+  stakeOf,
 } from "./model.ts";
 import type { CapitalShare, OpenReason, Share } from "./shares.ts";
 import { Proof } from "./evidence.tsx";
@@ -183,14 +186,33 @@ function Picker({
 
 const stake = ({ source, target }: { source: string; target: string }) =>
   `${short(source)} an ${short(target)}`;
+type Step = Path["steps"][number];
+/** The share of one step, after the fraction that a Verband lays down for it. */
+const fractionOf = (step: Step) =>
+  step.basis === "Verbandsanteil"
+    ? atlas.relationship(step.id).associationShare?.value?.fraction
+    : undefined;
+const stepFigure = (step: Step) =>
+  step.input === "festgelegt" && step.basis === "Verbandsanteil"
+    ? associationFigure(atlas.relationship(step.id))
+    : figure(step.share);
+/** Whether the display leaves nothing out. */
+const isPlain = (share: Share) =>
+  share.state === "berechnet" &&
+  share.exact &&
+  (share.value.numerator * 10000n) % share.value.denominator === 0n;
+/** "=" only if every displayed number is the exact one. */
+const equals = (parts: boolean[], result: Share) =>
+  parts.every(Boolean) && isPlain(result) ? "=" : "≈";
 /** Whether the stakes in the target are measured by Kapitalquoten. */
 const isCapital = ({ target }: { target: string }) =>
   atlas.profile(target).stakes.basis === "Kapitalquote";
 function reasonText(open: OpenReason) {
   if (open.reason === "Kreis") {
-    const stakes = open.connections
-      .map(atlas.relationship)
-      .map((r) => `${stake(r)} (${percent(r.bp)})`);
+    const stakes = open.connections.map(atlas.relationship).map((r) => {
+      const { basis, label, value } = stakeOf(r)!;
+      return `${stake(r)} (${basis === "Kapitalquote" ? "" : label + " "}${value})`;
+    });
     return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Wie sich das auf den Gesamtanteil auswirkt, ist ungeklärt.`;
   }
   const r = atlas.relationship(open.connection);
@@ -294,6 +316,16 @@ function Limits({ share }: { share: CapitalShare }) {
           . Darüber kann es weitere mittelbare Anteile geben.
         </details>
       )}
+      {[...steps.values()].some(
+        (s) =>
+          s.basis === "Alleinige Trägerschaft" &&
+          atlas.profile(s.target).structure.status === "nicht erfasst",
+      ) && (
+        <details>
+          <summary>Zur alleinigen Trägerschaft</summary>
+          Ob neben dem alleinigen Träger jemand Kapital hält, ist nicht erfasst.
+        </details>
+      )}
     </>
   );
 }
@@ -382,6 +414,10 @@ function Result({
   show: (reason: number) => void;
 }) {
   const { total, direct, indirect, known } = share;
+  /** Sole holders on the way whose target is measured by the capital of others. */
+  const superseded = new Set(
+    share.institutional.paths.flat().filter((r) => r.soleHolder && !stakeOf(r)),
+  );
   if (total.state === "nicht erfasst")
     return (
       <section className="balance share-result" aria-label="Ergebnis">
@@ -390,11 +426,17 @@ function Result({
           Im Bestand führt keine Kette von Anteilen von {short(share.source)} zu{" "}
           {short(share.target)}. Das schließt eine Beteiligung nicht aus.
         </p>
+        {[...superseded].map((r) => (
+          <p key={r.id}>{soleHolderText(r)}</p>
+        ))}
         <Limits share={share} />
       </section>
     );
   const partly = total.state === "offen" && known.state === "berechnet";
-  const bases = share.paths.flatMap((p) => p.steps.map((s) => s.basis));
+  const steps = share.paths.flatMap((p) => p.steps);
+  const associations = steps
+    .filter((s) => s.basis === "Verbandsanteil")
+    .map((s) => s.target);
   const label = (text: string, limited = "") =>
     text +
     (share.attributed ? ", einschließlich zugerechneter Anteile" : limited);
@@ -410,7 +452,7 @@ function Result({
       aria-label="Ergebnis"
       aria-live="polite"
     >
-      {bases.every((basis) => basis === "Kapitalquote")
+      {steps.every((s) => s.basis === "Kapitalquote")
         ? "Kapitalanteil"
         : "Anteil"}{" "}
       {short(share.source)} an {short(share.target)}
@@ -450,9 +492,10 @@ function Result({
       <Rounding share={partly ? known : total} partly={partly} />
       {share.open.length > 0 && <Reasons open={share.open} show={show} />}
       <Limits share={share} />
-      {bases.includes("Verbandsanteil") && (
+      {associations.length > 0 && (
         <p>
-          Ein Anteil an einem Verband ist keine Kapitalquote. {associationNote}
+          Ein Anteil an einem Verband ist keine Kapitalquote.{" "}
+          {associationNote(...associations)}
         </p>
       )}
     </section>
@@ -537,7 +580,7 @@ function PathCard({
                 aria-label={`Beziehung ${short(step.source)} zu ${short(step.target)}`}
                 onClick={() => select({ kind: "relationship", id: step.id })}
               >
-                {figure(step.share)} <ChevronRight size={14} />
+                {stepFigure(step)} <ChevronRight size={14} />
               </button>
             </div>
             {reasons.map(({ open, i }) => (
@@ -610,7 +653,11 @@ function PathCard({
       })}
       {steps.length > 1 && path.share.state === "berechnet" && (
         <p>
-          {steps.map((s) => figure(s.share)).join(" × ")} ≈{" "}
+          {steps.map((s) => fractionOf(s) ?? figure(s.share)).join(" × ")}{" "}
+          {equals(
+            steps.map((s) => !!fractionOf(s) || isPlain(s.share)),
+            path.share,
+          )}{" "}
           <strong>{figure(path.share)}</strong>
         </p>
       )}
@@ -724,7 +771,9 @@ function Calculation({
           {terms.length > 1 && (
             <p>
               {total.state === "offen" ? "Belegte Teilsumme" : "Summe"}{" "}
-              {terms.map(figure).join(" + ")} ≈ <strong>{figure(known)}</strong>
+              {terms.map(figure).join(" + ")}{" "}
+              {equals(terms.map(isPlain), known)}{" "}
+              <strong>{figure(known)}</strong>
             </p>
           )}
           <p className="note">
@@ -765,8 +814,8 @@ function Calculation({
         <section aria-label="Institutionelle Verbindungen">
           <h3>Institutionelle Verbindungen</h3>
           <p>
-            Diese Wege enthalten Beziehungen ohne Kapitalbeteiligung. Aus ihnen
-            folgt kein Kapitalanteil.
+            Diese Wege enthalten Beziehungen ohne festgelegten Anteil. Sie
+            zählen in der Rechnung nicht mit.
           </p>
           {institutional.paths.map((path) => (
             <ol

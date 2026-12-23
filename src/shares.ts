@@ -567,13 +567,14 @@ export function capitalShares(
       summaries: groups,
     };
   }
-  /**
-   * Nobody else can hold a part, even though no Kapitalstruktur is recorded.
-   * Beside a sole holder others could still have paid in capital.
-   */
+  /** All that counts here is known, even though no Kapitalstruktur is recorded. */
   function settled(id: string) {
-    const { kind, association } = profile(id);
-    return kind === "Kommune" || !!association?.complete;
+    const { kind, association, stakes } = profile(id);
+    return (
+      kind === "Kommune" ||
+      !!association?.complete ||
+      (stakes.basis === "Alleinige Trägerschaft" && stakes.rows.length > 0)
+    );
   }
   function capitalShare(source: string, target: string) {
     if (source === target)

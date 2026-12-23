@@ -106,19 +106,19 @@ export const relationshipKinds = [
 ] as const;
 export type RelationshipKind = (typeof relationshipKinds)[number];
 
-/** Basis points, or the fraction if the statutes lay down one. Either is exact. */
+/** Basis points, or the fraction as the statutes word it. Either is exact. */
 const associationShare = z.union([
   z
     .int()
     .min(1)
     .max(10000)
-    .transform((bp) => reduce(BigInt(bp), 10000n)),
+    .transform((bp) => ({ ...reduce(BigInt(bp), 10000n), fraction: null })),
   z
     .string()
     .regex(/^[1-9]\d*\/[1-9]\d*$/)
     .transform((fraction) => {
       const [numerator, denominator] = fraction.split("/").map(BigInt);
-      return reduce(numerator, denominator);
+      return { ...reduce(numerator, denominator), fraction };
     }),
 ]);
 
@@ -488,7 +488,9 @@ function associationShares(
       target.structure !== "teilweise" &&
       !equal(total, whole))
   )
-    throw Error("Verbandsanteile ergeben nicht 100 %: " + target.id);
+    throw Error(
+      `Verbandsanteile ergeben nicht 100 %: ${target.id}. Sind noch nicht alle Mitglieder erfasst, braucht der Verband structure: "teilweise".`,
+    );
   const complete = known.length === stated.length && equal(total, whole);
   return {
     complete,

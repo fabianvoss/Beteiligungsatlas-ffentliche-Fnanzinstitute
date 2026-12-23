@@ -2092,8 +2092,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
-      "note": {
-        "value": "Der Landkreis Emsland ist laut Verbandsordnung zu 88 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 8800,
         "evidence": [
           {
             "source": "zv-emsland-verbandsordnung-2024",
@@ -2119,8 +2119,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
-      "note": {
-        "value": "Die Stadt Papenburg ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1200,
         "evidence": [
           {
             "source": "zv-emsland-verbandsordnung-2024",
@@ -2229,8 +2229,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Leer ist laut Verbandsordnung zu 7/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "7/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -2263,8 +2263,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Wittmund ist laut Verbandsordnung zu 6/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "6/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -2297,8 +2297,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Stadt Leer ist laut Verbandsordnung zu 4/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "4/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -2331,8 +2331,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Stadt Weener ist laut Verbandsordnung zu 1/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",

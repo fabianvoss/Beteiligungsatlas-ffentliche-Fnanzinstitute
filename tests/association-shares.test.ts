@@ -72,7 +72,7 @@ test("Ein als Bruch festgelegter Anteil rechnet genau und muss sich mit den übr
   assert.equal(atlas.relationship("Mitglied 0-Verband").bp, null);
   assert.throws(
     () => network(shares.slice(1)),
-    /Verbandsanteile ergeben nicht 100 %/,
+    /Verbandsanteile ergeben nicht 100 %.*structure: "teilweise"/,
   );
   assert.throws(
     () => network([...shares, member("Weiteres", "Verband", 1)]),
@@ -104,7 +104,7 @@ test("Ein fehlender Verbandsanteil hält das Ergebnis offen, nichts wird aufgete
     assert.deepEqual(share.open, [
       { reason: "offene Quote", connection: "Stadt-Verband" },
     ]);
-    assert.deepEqual(share.incomplete, ["Bank", "Verband"]);
+    assert.deepEqual(share.incomplete, ["Verband"]);
     assert.equal(capitalShare("Kreis", "Bank").total.bp, 6000);
   }
 });
@@ -184,8 +184,7 @@ test("Vollständige Verbandsanteile lassen keine Lücke, institutionelle Wege wi
     member("Stadt", "Verband", 4000),
     holder("Verband", "Bank", true),
   ]).capitalShare("Kreis", "Bank");
-  // No capital in the bank is recorded, but that is not proven to be all.
-  assert.deepEqual(share.incomplete, ["Bank"]);
+  assert.deepEqual(share.incomplete, []);
   assert.deepEqual(share.institutional.paths, []);
 });
 
@@ -246,6 +245,16 @@ test("Festgelegte Anteile am Zweckverband reichen bis zur Sparkasse", () => {
       "rotenburg-osterholz",
       { "landkreis-rotenburg": 5900, "landkreis-osterholz": 4100 },
     ],
+    ["emsland", { "landkreis-emsland": 8800, "stadt-papenburg": 1200 }],
+    [
+      "leerwittmund",
+      {
+        "landkreis-leer": 3889,
+        "landkreis-wittmund": 3333,
+        "stadt-leer": 2222,
+        "stadt-weener": 556,
+      },
+    ],
   ] as const) {
     const zv = "zv-sparkasse-" + name;
     assert.equal(atlas.profile(zv).association?.complete, true);
@@ -258,11 +267,6 @@ test("Festgelegte Anteile am Zweckverband reichen bis zur Sparkasse", () => {
       assert.equal(total.exact, true);
     }
   }
-  // Its shares are not recorded yet, so nothing is told about its members.
-  assert.equal(
-    atlas.capitalShare("stadt-papenburg", "sparkasse-emsland").total.state,
-    "nicht erfasst",
-  );
 });
 
 test("Nur wo die Belege einen einzigen Träger nennen, zählt die Trägerschaft als 100 %", () => {

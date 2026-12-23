@@ -1,6 +1,11 @@
 import { useId, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { associationLabel, associationNote, atlas, percent } from "./model.ts";
+import {
+  associationFigure,
+  associationLabel,
+  associationNote,
+  atlas,
+} from "./model.ts";
 import type { Connection, ProfileData } from "./atlas.ts";
 import { Chart, colors } from "./capital.tsx";
 import { Proof } from "./evidence.tsx";
@@ -39,6 +44,7 @@ export function Association({
               row: r,
               share: Number(numerator) / Number(denominator),
               bp: r.associationBp,
+              amount: r.associationShare!.value!.fraction ?? undefined,
             };
           })}
           hover={hover}
@@ -81,7 +87,7 @@ export function Association({
                   aria-label={"Beziehung zu " + atlas.profile(r.source).short}
                   onClick={() => select({ kind: "relationship", id: r.id })}
                 >
-                  {percent(r.associationBp)}
+                  {associationFigure(r)}
                   <ChevronRight size={13} />
                 </button>
               </td>
@@ -97,7 +103,7 @@ export function Association({
           </tfoot>
         )}
       </table>
-      <p>{associationNote}</p>
+      <p>{associationNote(id)}</p>
       {evidence.length > 0 && (
         <Proof items={evidence} label="Nachweise zu den Anteilen" />
       )}

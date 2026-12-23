@@ -80,15 +80,19 @@ const stepsOf = ({ share }: Pick<CapitalNet["stakes"][number], "share">) =>
 export function totalNet(
   id: string,
   hidden: string[],
-): { net: TotalNet } | { reason: string } {
+): { net: TotalNet; without?: string } | { reason: string } {
   const { stakes, trusts, steps, differs } = atlas.capitalNet(id, hidden);
+  const all = atlas.capitalNet(id);
+  /** The hidden kinds that this net would rest on as well. */
+  const missing = listing.format(
+    [...kindsOf(all)]
+      .filter((kind) => hidden.includes(kind))
+      .map((kind) => plural[kind] ?? kind),
+  );
   if (!differs) {
-    const all = atlas.capitalNet(id);
-    const missing = [...kindsOf(all)].filter((kind) => hidden.includes(kind));
     return {
       reason: all.differs
-        ? listing.format(missing.map((kind) => plural[kind] ?? kind)) +
-          " sind ausgeblendet."
+        ? missing + " sind ausgeblendet."
         : all.stakes.length
           ? "Keine mittelbare Beteiligung erfasst."
           : "Kein Anteil erfasst.",
@@ -139,6 +143,7 @@ export function totalNet(
     ...trusts.map((t) => ({ source: t.source, target: t.trustee })),
   ];
   return {
+    without: missing ? `Ohne ${missing} gerechnet.` : undefined,
     net: {
       circle: {
         above: [...above],
@@ -154,11 +159,14 @@ export function totalNet(
 export function HoldingsSwitch({
   total,
   reason,
+  without,
   change,
 }: {
   total: boolean;
   /** Why there is nothing to switch for the focused institution. */
   reason?: string;
+  /** What the filters keep out of the totals. */
+  without?: string;
   change: (total: boolean) => void;
 }) {
   const hint = useId();
@@ -186,7 +194,8 @@ export function HoldingsSwitch({
       <p id={hint}>
         {reason ??
           (active
-            ? "Die Summe kann über 100 % liegen, weil derselbe Anteil auf jeder Ebene erscheint."
+            ? (without ??
+              "Die Summe kann über 100 % liegen, weil derselbe Anteil auf jeder Ebene erscheint.")
             : "„Gesamt“ rechnet Anteile über Zwischengesellschaften, Zweckverbände und Treuhänder ein.")}
       </p>
     </div>

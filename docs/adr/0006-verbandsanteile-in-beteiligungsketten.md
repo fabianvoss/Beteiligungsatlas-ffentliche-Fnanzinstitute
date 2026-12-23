@@ -9,3 +9,5 @@ Eine Zurechnung nach Beherrschung, bei der eine Mehrheit voll zählt, haben wir 
 ## Folgen
 
 Ein fehlender Verbandsanteil neben anderen lässt das Ergebnis offen. Mitgliedschaften in Verbänden, für die kein Anteil erfasst ist, bleiben außerhalb der Kette. Erhalten Regionalverbände Anteile, rechnet die Kette dort bis zu deren Kapitalbeteiligungen weiter.
+
+Die Anteile der Sparkassen am Stammkapital des SVN ([#65](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/65)) sind normale Kapitalquoten (`quote` mit `quotePrecision`), keine Verbandsanteile. Solange nur einzelne erfasst sind, braucht der SVN `structure: "teilweise"`. Der historische Stand, in dem die Struktur des SVN auf „entfällt“ steht, braucht dafür eine Ausnahme.
