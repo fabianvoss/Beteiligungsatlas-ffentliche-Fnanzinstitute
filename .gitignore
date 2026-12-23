@@ -4,3 +4,4 @@ test-results/
 .playwright/
 .DS_Store
 .pnpm-store/
+.claude/worktrees/
