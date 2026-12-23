@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { atlas, euro, percent } from "./model.ts";
+import { atlas, combinedQuote, euro, percent } from "./model.ts";
 import type { Connection, ProfileData } from "./atlas.ts";
 import { Proof } from "./evidence.tsx";
 import { Name, type Select } from "./links.tsx";
@@ -117,7 +117,7 @@ function Summary({
       ))}
       <p>
         {group.bp === null ? (
-          "Die Berechnung ist mangels belegter Beträge oder Bezugsgröße offen."
+          "Die Berechnung ist offen, weil Beträge, Bezugsgröße oder der Umfang einer Quote nicht belegt sind."
         ) : (
           <>
             {euro(group.cents)} ÷ {euro(base)} × 100 ≈{" "}
@@ -126,6 +126,12 @@ function Summary({
         )}
       </p>
       <p>Veröffentlicht · {percent(group.published.value)}</p>
+      {group.contradicted && (
+        <p className="open">
+          Der veröffentlichte Wert widerspricht den belegten Einzelanteilen.
+          Welche Angabe zutrifft, ist ungeklärt.
+        </p>
+      )}
       <Proof
         label="Nachweise zur Zusammenfassung"
         items={[...group.published.evidence, ...group.breakdown]}
@@ -233,6 +239,23 @@ export function Capital({
           </tr>
         </tfoot>
       </table>
+      {s.rows
+        .flatMap((r) => combinedQuote(r) ?? [])
+        .map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      {s.overlapping && (
+        <p>
+          Die Quoten liegen zusammen über 100 %, weil sie zum Teil dieselben
+          Anteile enthalten. Eine Summe wird deshalb nicht gebildet.
+        </p>
+      )}
+      {s.quoteTotal !== null && s.quoteTotal !== 10000 && (
+        <p>
+          Die Summe weicht nur deshalb von 100 % ab, weil die veröffentlichten
+          Quoten gerundet sind.
+        </p>
+      )}
       {s.groups.map((group) => (
         <Summary key={group.id} group={group} base={s.base} select={select} />
       ))}

@@ -1,4 +1,9 @@
-import { composeSnapshot, loadAtlasVersions } from "./atlas.ts";
+import {
+  composeSnapshot,
+  loadAtlasVersions,
+  type Connection,
+  type RelationshipKind,
+} from "./atlas.ts";
 import { loadRegionalOverview } from "./regions.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import hanbg from "../data/hanbg-2025-12-31.json" with { type: "json" };
@@ -72,9 +77,23 @@ export function connectionLabel({
   bp,
 }: {
   kind: string | null;
-  kinds: import("./atlas.ts").RelationshipKind[];
+  kinds: RelationshipKind[];
   bp: number | null;
 }) {
   if (!kind) return "Prüfung offen";
   return kinds.includes("Kapitalbeteiligung") ? percent(bp) : kind;
+}
+
+/** What a published quote may contain besides the direct stake, in plain words. */
+export function combinedQuote({
+  source,
+  target,
+  combined,
+}: Pick<Connection, "source" | "target" | "combined">) {
+  if (!combined) return null;
+  const holder = atlas.profile(source).short;
+  const quote = `Quote ${holder} an ${atlas.profile(target).short}`;
+  return combined.value === "ungeklärt"
+    ? `Ungeklärt ist, ob die veröffentlichte ${quote} auch mittelbar gehaltene Anteile enthält.`
+    : `Die veröffentlichte ${quote} kann Anteile anderer enthalten, die nur zugerechnet sind.`;
 }
