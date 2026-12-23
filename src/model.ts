@@ -5,6 +5,7 @@ import {
   type RelationshipKind,
 } from "./atlas.ts";
 import { loadRegionalOverview } from "./regions.ts";
+import { loadSparkassenUniverse } from "./sparkassen.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import hanbg from "../data/hanbg-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
@@ -13,6 +14,7 @@ import bayernlb from "../data/bayernlb-2025-12-31.json" with { type: "json" };
 import saarlb from "../data/saarlb-2025-12-31.json" with { type: "json" };
 import regionalverbande from "../data/regionalverbande-2025-12-31.json" with { type: "json" };
 import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
+import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
@@ -59,6 +61,10 @@ const currentOverview =
         instituteUniverse,
       );
 export const regionalOverview = historical ? undefined : currentOverview;
+// Fails the build and the tests when the network and the universe drift apart.
+// The synthetic browser fixture replaces universe files with null.
+if (sparkassenUniverse !== null)
+  loadSparkassenUniverse(versions.current, sparkassenUniverse);
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

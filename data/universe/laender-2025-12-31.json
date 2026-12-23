@@ -359,6 +359,84 @@
               "asOf": "2025-12-31"
             }
           ]
+        },
+        {
+          "id": "sparkasse-emsland",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 103 · PDF-S. 3",
+              "extract": "Sparkasse Emsland · Meppen · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-verden",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 142 · PDF-S. 4",
+              "extract": "Kreissparkasse Verden · Verden · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-leerwittmund",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 166 · PDF-S. 4",
+              "extract": "Sparkasse LeerWittmund · Leer · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-wilhelmshaven",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 309 · PDF-S. 8",
+              "extract": "Sparkasse Wilhelmshaven · Wilhelmshaven · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-scheessel",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 319 · PDF-S. 8",
+              "extract": "Sparkasse Scheeßel · Scheeßel · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "stadtsparkasse-barsinghausen",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 338 · PDF-S. 8",
+              "extract": "Stadtsparkasse Barsinghausen · Barsinghausen · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
         }
       ]
     },

@@ -45,10 +45,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-emsland",
       "rank": 103,
       "name": "Sparkasse Emsland",
       "seat": "Meppen",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 106,
@@ -75,10 +76,11 @@
       "status": "fehlt"
     },
     {
+      "id": "kreissparkasse-verden",
       "rank": 142,
       "name": "Kreissparkasse Verden",
       "seat": "Verden",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 154,
@@ -87,10 +89,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-leerwittmund",
       "rank": 166,
       "name": "Sparkasse LeerWittmund",
       "seat": "Leer",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-aurich-norden",
@@ -184,10 +187,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-wilhelmshaven",
       "rank": 309,
       "name": "Sparkasse Wilhelmshaven",
       "seat": "Wilhelmshaven",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 315,
@@ -196,10 +200,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-scheessel",
       "rank": 319,
       "name": "Sparkasse Scheeßel",
       "seat": "Scheeßel",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 320,
@@ -226,10 +231,11 @@
       "status": "fehlt"
     },
     {
+      "id": "stadtsparkasse-barsinghausen",
       "rank": 338,
       "name": "Stadtsparkasse Barsinghausen",
       "seat": "Barsinghausen",
-      "status": "fehlt"
+      "status": "erfasst"
     }
   ],
   "deviations": [
