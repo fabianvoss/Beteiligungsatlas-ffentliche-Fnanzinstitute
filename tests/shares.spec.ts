@@ -111,7 +111,7 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("bw");
   await target.selectOption("lbbw");
-  await expect(result).toContainText("Mindestens belegtrund 26,88 %");
+  await expect(result).toContainText("Mindestens belegt26,88 %");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
     "Land Baden-Württemberg an Landesbeteiligungen BW",
@@ -203,8 +203,8 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, B
   const list = panel.getByRole("region", { name: "Gesamtanteile" });
   for (const [name, value] of [
     ["LBBW", "40,53 %"],
-    ["Austria Beteiligung", "rund 27,02 %"],
-    ["BWK", "rund 16,21 %"],
+    ["Austria Beteiligung", "27,02 %"],
+    ["BWK", "16,21 %"],
     ["LBBW Berlin Beteiligungs-AG", "40,53 %"],
   ])
     await expect(
@@ -242,7 +242,7 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("lbank");
   await target.selectOption("bwk");
-  await expect(result).toContainText("Mindestens belegtrund 10,00 %");
+  await expect(result).toContainText("Mindestens belegt10,00 %");
   await expect(result).toContainText("Gesamtoffen");
   await expect(panel).not.toContainText("10,75 %");
   await expect(result).toContainText(
@@ -257,7 +257,7 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
   );
   // Without another path the quote stands, its open question remains visible.
   await holder.selectOption("lbbw");
-  await expect(result).toContainText("Gesamt, soweit erfasstrund 40,00 %");
+  await expect(result).toContainText("Gesamt, soweit erfasst40,00 %");
   await expect(paths).toContainText(
     "Ungeklärt ist, ob die veröffentlichte Quote LBBW an BWK auch mittelbar gehaltene Anteile enthält.",
   );
@@ -369,7 +369,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
 
   await choose("Summe");
   await expect(result).toContainText(
-    "Mindestens belegt, einschließlich zugerechneter Anteilerund 40,00 %",
+    "Mindestens belegt, einschließlich zugerechneter Anteile40,00 %",
   );
   await expect(result).toContainText(
     "kann zugerechnete Anteile schon enthalten",
@@ -378,7 +378,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await expect(openStep).toContainText("Summe A an Summe C");
 
   await choose("Umweg");
-  await expect(result).toContainText("Mindestens belegtrund 40,00 %");
+  await expect(result).toContainText("Mindestens belegt40,00 %");
   const links = result.getByRole("button", { name: "Im Rechenweg zeigen" });
   await expect(links).toHaveCount(2);
   for (const link of await links.all()) {
@@ -387,7 +387,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   }
 
   await choose("Gruppe");
-  await expect(result).toContainText("Mindestens belegtrund 30,00 %");
+  await expect(result).toContainText("Mindestens belegt30,00 %");
   await expect(result).toContainText(
     "Der veröffentlichte Gruppenwert „Gruppe gesamt“ (5,00 %) passt nicht zu den belegten Einzelanteilen",
   );
@@ -403,7 +403,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await panel.getByRole("button", { name: "Zurück" }).click();
 
   await choose("Rund");
-  await expect(result).toContainText("rund 100,01 %");
+  await expect(result).toContainText("Gesamt, soweit erfasst100,01 %");
   await expect(result).toContainText(
     "nur deshalb über 100 %, weil die veröffentlichten Quoten gerundet sind",
   );
@@ -457,9 +457,9 @@ test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichba
   const open = list.getByRole("button", { name: /Land Baden-Württemberg/ });
   await expect(open).toBeHidden();
   await list.getByText("1 offener Gesamtanteil").click();
-  await expect(open).toContainText("mindestens rund 26,88 %");
+  await expect(open).toContainText("mindestens 26,88 %");
   await open.click();
-  await expect(result).toContainText("Mindestens belegtrund 26,88 %");
+  await expect(result).toContainText("Mindestens belegt26,88 %");
   await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
   await expect(holder).toHaveValue("");
   await expect(holder).toBeFocused();
@@ -530,6 +530,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
         ["Verband", "Tochter", "40/100"],
         ["Holding", "Tochter", "60/100"],
         ["Fonds", "Firma", "50/100"],
+        ["Stadt", "Firma", "50/100"],
         ["Firma", "Werk", "50/100"],
       ],
       {
@@ -590,17 +591,19 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
     await page.getByRole("searchbox").fill(name);
     await page.getByRole("searchbox").press("Enter");
   };
-  const total = page.getByRole("button", { name: "Gesamt", exact: true });
-  await focus("Tochter");
-  await total.click();
-  await expect(total).toHaveAccessibleDescription(/über 100 %/);
+  const toggle = page.getByRole("button", {
+    name: "Mittelbare Beteiligungen anzeigen",
+  });
+  await focus("Stadt");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
   await page.getByText("Beziehungen filtern").click();
   await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
-  await expect(total).toHaveAttribute("aria-pressed", "true");
-  await expect(total).toHaveAccessibleDescription(
-    "Ohne Mitgliedschaften gerechnet.",
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle).toHaveAccessibleDescription(
+    "Ohne Firma. Ohne Mitgliedschaften gerechnet.",
   );
-  // Its totals rest on capital alone, so the filter changes nothing here.
+  // These totals rest on capital alone, so the filter changes nothing here.
   await focus("Fonds");
-  await expect(total).toHaveAccessibleDescription(/über 100 %/);
+  await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
 });

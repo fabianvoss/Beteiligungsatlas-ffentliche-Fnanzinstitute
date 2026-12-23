@@ -197,7 +197,7 @@
       "id": "oevb-sach",
       "short": "Öffentliche Sach Braunschweig",
       "name": "Öffentliche Sachversicherung Braunschweig",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "identity": [
         {
           "source": "oevb-satzungen-2022",
@@ -273,7 +273,7 @@
       "id": "oevb-leben",
       "short": "Öffentliche Leben Braunschweig",
       "name": "Öffentliche Lebensversicherung Braunschweig",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "identity": [
         {
           "source": "oevb-satzungen-2022",

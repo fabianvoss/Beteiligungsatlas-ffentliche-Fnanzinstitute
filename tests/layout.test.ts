@@ -4,8 +4,8 @@ import {
   hubLabels,
   layout,
   neighborhood,
+  placeNames,
   spacing,
-  spread,
   type Point,
 } from "../src/layout.ts";
 import type { Graph, Institution } from "../src/atlas.ts";
@@ -182,7 +182,6 @@ test("Das fokussierte Netz sammelt Beteiligte oben und Beteiligungen unten auf e
   const { positions, extent } = neighborhood(base, "n3", {
     above,
     below,
-    links: [],
   });
   const center = positions.get("n3")!;
   const heights = (ids: string[]) => ids.map((id) => positions.get(id)!.y);
@@ -197,20 +196,6 @@ test("Das fokussierte Netz sammelt Beteiligte oben und Beteiligungen unten auf e
     else assert.ok(distance(p, center) > extent + 0.3, id);
   }
   assert.deepEqual(base.positions, before);
-});
-
-test("Die Glieder einer Beteiligungskette stehen im fokussierten Netz nebeneinander", () => {
-  const chain = ["leaf5-0", "leaf1-0", "leaf4-0", "leaf0-0", "leaf3-0"];
-  const { positions } = neighborhood(layout(clusters), "hub2", {
-    above: [...chain].sort(),
-    below: [],
-    links: chain.slice(1).map((id, i) => [chain[i], id]),
-  });
-  const side = 2 * Math.sin(Math.PI / chain.length);
-  chain.slice(1).forEach((id, i) => {
-    const step = distance(positions.get(chain[i])!, positions.get(id)!);
-    assert.ok(Math.abs(step - side) < 1e-9, chain[i] + " " + id);
-  });
 });
 
 test("Die Anordnung bleibt auch für große Bestände schnell", (t) => {
@@ -258,39 +243,44 @@ test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () =
   assert.ok(hubLabels(crowd, 400, () => 60).length < 6);
 });
 
-// Figures slide along their own line, here from the focus to a neighbor.
-const figure = (id: string, to: Point) => ({
-  id,
-  share: 0.5,
-  at: (share: number) => ({ x: to.x * share, y: to.y * share }),
-  width: 60,
-  height: 24,
-});
-const overlap = (a: Point, b: Point) =>
-  Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 24;
-
-test("Freie Zahlen bleiben an ihrem Platz", () => {
-  const places = spread(
-    [figure("a", { x: 300, y: 0 }), figure("b", { x: -300, y: 0 })],
-    [],
-  );
-  assert.deepEqual(places.get("a"), { x: 150, y: 0 });
-  assert.deepEqual(places.get("b"), { x: -150, y: 0 });
-});
-
-test("Sich deckende Zahlen weichen entlang ihrer Linie aus", () => {
-  const places = spread(
-    [figure("a", { x: 300, y: 20 }), figure("b", { x: 300, y: -20 })],
-    [],
-  );
-  const [a, b] = [places.get("a")!, places.get("b")!];
-  assert.ok(!overlap(a, b));
-  assert.deepEqual(a, { x: 150, y: 10 });
-  assert.ok(Math.abs(b.y / b.x + 20 / 300) < 1e-9, "auf der eigenen Linie");
-});
-
-test("Zahlen halten die Symbole frei", () => {
-  const symbol = { x: 150, y: 0, width: 40, height: 40 };
-  const place = spread([figure("a", { x: 300, y: 0 })], [symbol]).get("a")!;
-  assert.ok(Math.abs(place.x - symbol.x) >= 50);
+test("Namen weichen Prozentwerten, fremden Symbolen und einander aus und bleiben im Bild", () => {
+  const symbol = (id: string, x: number, y: number) => ({
+    id,
+    symbol: { x, y, width: 40, height: 40 },
+    width: 100,
+    height: 16,
+  });
+  const figure = (x: number, y: number) => ({ x, y, width: 50, height: 20 });
+  const nodes = [
+    { ...symbol("frei", 200, 60), side: "right" as const },
+    // A figure lies where the name would go.
+    { ...symbol("Mitte", 200, 200), side: "right" as const },
+    // Beside the edge there is no room for the name.
+    { ...symbol("Rand", 380, 300), side: "right" as const },
+    // Both names would meet between the symbols.
+    { ...symbol("A", 60, 400), side: "right" as const },
+    { ...symbol("B", 230, 400), side: "left" as const },
+  ];
+  const figures = [figure(270, 200), figure(200, 245)];
+  const view = { width: 400, height: 500 };
+  const places = placeNames(nodes, figures, view, { beside: 13, above: 10 });
+  assert.deepEqual(places.get("frei"), { x: 283, y: 60 });
+  const boxes = nodes.map(({ id }) => ({
+    ...places.get(id)!,
+    width: 100,
+    height: 16,
+  }));
+  type Box = (typeof boxes)[number];
+  const meet = (a: Box, b: Box) =>
+    Math.abs(a.x - b.x) < (a.width + b.width) / 2 &&
+    Math.abs(a.y - b.y) < (a.height + b.height) / 2;
+  boxes.forEach((name, i) => {
+    const others = [
+      ...figures,
+      ...nodes.map((n) => n.symbol),
+      ...boxes.slice(i + 1),
+    ];
+    for (const other of others) assert.ok(!meet(name, other), nodes[i].id);
+    assert.ok(name.x >= 50 && name.x <= view.width - 50, nodes[i].id);
+  });
 });
