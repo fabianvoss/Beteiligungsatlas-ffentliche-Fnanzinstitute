@@ -295,13 +295,15 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
       )}
       {r.combined && (
         <>
-          <h3>Zusammengefasste Quote</h3>
-          <p>{combinedQuote(r) ?? "offen"}</p>
-          <Proof
-            items={r.combined.evidence}
-            conflict={r.combined.conflict}
-            label="Nachweise zur Zusammenfassung"
-          />
+          <h3>Umfang der Quote</h3>
+          <p>{combinedQuote(r)}</p>
+          {r.combined.evidence.length > 0 && (
+            <Proof
+              items={r.combined.evidence}
+              conflict={r.combined.conflict}
+              label="Nachweise zum Umfang der Quote"
+            />
+          )}
         </>
       )}
       {r.note && (

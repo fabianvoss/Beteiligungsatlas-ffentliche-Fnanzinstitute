@@ -8,12 +8,24 @@ function reduce(numerator: bigint, denominator: bigint): Ratio {
   while (b) [a, b] = [b, a % b];
   return { numerator: numerator / a, denominator: denominator / a };
 }
-const times = (a: Ratio, b: Ratio) =>
-  reduce(a.numerator * b.numerator, a.denominator * b.denominator);
-const plus = (a: Ratio, b: Ratio) =>
+/** Equal denominators first, because shortening every step is slow with many paths. */
+function add(ratios: Ratio[]) {
+  const parts = new Map<bigint, bigint>();
+  for (const { numerator, denominator } of ratios)
+    parts.set(denominator, (parts.get(denominator) ?? 0n) + numerator);
+  return [...parts].reduce(
+    (total, [denominator, numerator]) =>
+      reduce(
+        total.numerator * denominator + numerator * total.denominator,
+        total.denominator * denominator,
+      ),
+    none,
+  );
+}
+const multiply = (ratios: Ratio[]) =>
   reduce(
-    a.numerator * b.denominator + b.numerator * a.denominator,
-    a.denominator * b.denominator,
+    ratios.reduce((all, r) => all * r.numerator, 1n),
+    ratios.reduce((all, r) => all * r.denominator, 1n),
   );
 
 const equal = (a: Ratio, b: Ratio) =>
@@ -32,7 +44,7 @@ export type Share =
       bp: number;
       /** False as soon as a published, already rounded quote is among the inputs. */
       exact: boolean;
-      /** The possible values in basis points, if they reach beyond the rounding of bp itself. */
+      /** The possible values in basis points, if they are far enough apart to matter. */
       range: { from: number; to: number } | null;
     }
   | {
@@ -51,8 +63,8 @@ function calculated(value: Ratio, min = value, max = value): Share {
   const high = halves(max);
   const from = Number(low.at / (low.of * 2n));
   const to = Number((high.at + high.of * 2n - 1n) / (high.of * 2n));
-  const wider =
-    low.at < (bp * 2n - 1n) * low.of || high.at > (bp * 2n + 1n) * high.of;
+  // Ten half basis points, that is 0,05 percentage points.
+  const wider = high.at * low.of - low.at * high.of > 10n * high.of * low.of;
   return {
     state: "berechnet",
     value,
@@ -63,31 +75,35 @@ function calculated(value: Ratio, min = value, max = value): Share {
     range: wider ? { from, to: Math.min(to, 10000) } : null,
   };
 }
-/** Half a reporting unit either way, as far as a quote can go. */
-function published(bp: number, precision = 1): Share {
+/** Half a reporting unit either way, as far as a quote can go, in twenty thousandths. */
+export const rounded = (bp: number, precision: number) => ({
+  min: BigInt(Math.max(0, 2 * bp - precision)),
+  max: BigInt(Math.min(20000, 2 * bp + precision)),
+});
+function published(bp: number, precision: number): Share {
+  const { min, max } = rounded(bp, precision);
   return calculated(
     reduce(BigInt(bp), 10000n),
-    reduce(BigInt(Math.max(0, 2 * bp - precision)), 20000n),
-    reduce(BigInt(Math.min(20000, 2 * bp + precision)), 20000n),
+    reduce(min, 20000n),
+    reduce(max, 20000n),
   );
 }
 const unknown = { value: null, bp: null, exact: null, range: null };
 const open: Share = { state: "offen", ...unknown };
 const unrecorded: Share = { state: "nicht erfasst", ...unknown };
 /** An open share is never counted as zero: it keeps the whole result open. */
-function combine(shares: Share[], start: Ratio, apply: typeof plus): Share {
-  let [value, min, max] = [start, start, start];
-  for (const share of shares) {
-    if (share.state !== "berechnet") return open;
-    value = apply(value, share.value);
-    min = apply(min, share.min);
-    max = apply(max, share.max);
-  }
-  return calculated(value, min, max);
+function combine(shares: Share[], apply: typeof add): Share {
+  const known = shares.filter((s) => s.state === "berechnet");
+  if (known.length < shares.length) return open;
+  return calculated(
+    apply(known.map((s) => s.value)),
+    apply(known.map((s) => s.min)),
+    apply(known.map((s) => s.max)),
+  );
 }
 const sum = (shares: Share[]) =>
-  shares.length ? combine(shares, none, plus) : unrecorded;
-const product = (shares: Share[]) => combine(shares, whole, times);
+  shares.length ? combine(shares, add) : unrecorded;
+const product = (shares: Share[]) => combine(shares, multiply);
 
 /** Why a total cannot be stated. */
 export type OpenReason =
@@ -98,8 +114,7 @@ export type OpenReason =
         | "Quellenkonflikt"
         | "Quellenkonflikt zur Bezugsgröße"
         | "zusammengefasste Quote"
-        | "Überschneidung"
-        | "Widerspruch zur zusammengefassten Quote";
+        | "Überschneidung";
       connection: string;
     }
   | { reason: "Kreis"; institutions: string[]; connections: string[] };
@@ -117,7 +132,10 @@ export function capitalShares(
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
   function measure(r: Connection) {
-    const { base } = profile(r.target).structure;
+    const { base, status, rows } = profile(r.target).structure;
+    /** Nobody else can hold a share, so the published 100 % are not rounded. */
+    const sole =
+      r.bp === 10000 && status === "vollständig" && rows.length === 1;
     return r.bp === null
       ? { input: "offen" as const, share: open }
       : r.cents !== null && base !== null
@@ -127,7 +145,7 @@ export function capitalShares(
           }
         : {
             input: "veröffentlichte Quote" as const,
-            share: published(r.bp, r.quotePrecision),
+            share: sole ? calculated(whole) : published(r.bp, r.quotePrecision),
           };
   }
   function openReason(
@@ -174,37 +192,55 @@ export function capitalShares(
     };
   }
   type Path = ReturnType<typeof path>;
+  const attributed = (p: Path) =>
+    p.steps.some((s) => s.combined === "zugerechnete Anteile");
   type Step = Path["steps"][number];
-  /** The counted combined quote that a chain between the same two institutions may already be part of. */
-  function container(steps: Step[], recorded: Path[]) {
-    return recorded
-      .filter((p) => p.share.state === "berechnet")
-      .flatMap((p) => p.steps)
-      .find((c) => {
-        if (!c.combined || steps.some((s) => s.id === c.id)) return false;
-        const from = steps.findIndex((s) => s.source === c.source);
-        return (
-          from >= 0 && steps.slice(from).some((s) => s.target === c.target)
-        );
-      });
+  /** Whether the path takes a detour between the same two institutions, which the quote may already include. */
+  function within(p: Path, c: Step) {
+    if (p.steps.some((s) => s.id === c.id)) return false;
+    const from = p.steps.findIndex((s) => s.source === c.source);
+    return from >= 0 && p.steps.slice(from).some((s) => s.target === c.target);
   }
-  /** Whether chains that belong to a combined quote can be left to it. */
-  function overlap(c: Step, contained: Path[], recorded: Path[]) {
-    const known = (list: Path[]) =>
-      sum(list.map((p) => p.share).filter((s) => s.state === "berechnet"));
-    const parts = known(contained);
-    const all = known(
-      recorded.filter((p) => p.steps.some((s) => s.id === c.id)),
+  /** Quotes beside paths that they may already include. */
+  function overlapping(recorded: Path[]) {
+    const quotes = new Map(
+      recorded
+        .filter((p) => p.share.state === "berechnet")
+        .flatMap((p) => p.steps.filter((s) => s.combined))
+        .map((s) => [s.id, s]),
     );
-    const reason =
-      parts.state === "berechnet" &&
-      all.state === "berechnet" &&
-      greater(parts.min, all.max)
-        ? ("Widerspruch zur zusammengefassten Quote" as const)
-        : c.combined === "zugerechnete Anteile"
-          ? ("Überschneidung" as const)
-          : null;
-    return reason ? [{ reason, connection: c.id }] : [];
+    return [...quotes.values()].flatMap((c) => {
+      const parts = new Set(recorded.filter((p) => within(p, c)));
+      return parts.size
+        ? [
+            {
+              id: c.id,
+              through: recorded.filter((p) =>
+                p.steps.some((s) => s.id === c.id),
+              ),
+              parts,
+            },
+          ]
+        : [];
+    });
+  }
+  type Overlap = ReturnType<typeof overlapping>[number];
+  /** The proven minimum counts each of these quotes or else the paths beside it, whichever proves more. */
+  function uncounted(overlaps: Overlap[]) {
+    const known = (paths: Iterable<Path>) =>
+      sum([...paths].map((p) => p.share).filter((s) => s.state === "berechnet"))
+        .value ?? none;
+    const kept: Overlap[] = [];
+    for (const o of overlaps)
+      if (
+        greater(known(o.through), known(o.parts)) &&
+        // Two quotes that may include the same path would count it twice.
+        !kept.some((other) => [...o.parts].some((p) => other.parts.has(p)))
+      )
+        kept.push(o);
+    return new Set(
+      overlaps.flatMap((o) => [...(kept.includes(o) ? o.parts : o.through)]),
+    );
   }
   const holdings = (id: string) => profile(id).structure.rows;
   function chains(
@@ -226,10 +262,14 @@ export function capitalShares(
   const stakes = connections.filter((r) => holdings(r.target).includes(r));
   const investments = (id: string) => stakes.filter((r) => r.source === id);
   /** Follow Kapitalbeteiligungen from an institution, itself included, without passing another one. */
-  function reach(start: string, next: (id: string) => string[], stop?: string) {
+  function reach(
+    start: string,
+    next: (id: string) => string[],
+    ...stops: (string | undefined)[]
+  ) {
     const ids = new Set([start]);
     for (const id of ids)
-      for (const other of next(id)) if (other !== stop) ids.add(other);
+      for (const other of next(id)) if (!stops.includes(other)) ids.add(other);
     return ids;
   }
   const above = (id: string) => holdings(id).map((r) => r.source);
@@ -268,12 +308,39 @@ export function capitalShares(
     }
     return found;
   }
+  const proven = connections.filter((r) => r.kind);
+  function provenBy(end: "source" | "target") {
+    const index = new Map<string, Connection[]>();
+    for (const r of proven) {
+      const list = index.get(r[end]);
+      if (list) list.push(r);
+      else index.set(r[end], [r]);
+    }
+    return index;
+  }
+  const outgoing = provenBy("source");
+  const incoming = provenBy("target");
+  const next = (id: string) => (outgoing.get(id) ?? []).map((r) => r.target);
+  const previous = (id: string) =>
+    (incoming.get(id) ?? []).map((r) => r.source);
+  const trustees = proven.filter((r) => r.kinds.includes("Treuhand"));
+  /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
+  function entrusted(source: string, target: string) {
+    const leading = reach(target, previous);
+    return trustees.filter((r) => {
+      if (!leading.has(r.target) || r.target === source) return false;
+      if (r.source === target || r.target === target) return false;
+      const rest = reach(target, previous, source, r.source, r.target);
+      return (
+        investments(r.target).some(
+          (s) => s.kinds.includes("Kapitalbeteiligung") && rest.has(s.target),
+        ) && reach(source, next, r.target, target).has(r.source)
+      );
+    });
+  }
   /** Shortest first. A chain made up of Kapitalbeteiligungen only is a capital path. */
   function institutional(source: string, target: string) {
-    const proven = connections.filter((r) => r.kind);
-    const leading = new Set([target]);
-    for (const id of leading)
-      for (const r of proven) if (r.target === id) leading.add(r.source);
+    const leading = reach(target, previous);
     const paths: Connection[][] = [];
     const queue: Connection[][] = [[]];
     for (const path of queue) {
@@ -284,9 +351,8 @@ export function capitalShares(
         paths.push(path);
         continue;
       }
-      for (const r of proven)
+      for (const r of outgoing.get(last) ?? [])
         if (
-          r.source === last &&
           leading.has(r.target) &&
           r.target !== source &&
           !path.some((visited) => visited.target === r.target)
@@ -306,11 +372,13 @@ export function capitalShares(
   ) {
     const comparable = profile(target).structure.groups.flatMap((g) => {
       if (g.published.value === null) return [];
-      const weights: Share[] = g.members.map(({ source: member }) =>
-        member === source
-          ? calculated(whole)
-          : calculate(source, member, visited).total,
+      const held: { total: Share; attributed: boolean }[] = g.members.map(
+        ({ source: member }) =>
+          member === source
+            ? { total: calculated(whole), attributed: false }
+            : calculate(source, member, visited),
       );
+      const weights = held.map((h) => h.total);
       const [weight] = weights;
       const divisible = weights.every(
         (w) =>
@@ -330,11 +398,13 @@ export function capitalShares(
           members,
           contradicted: g.contradicted,
           published: g.published,
+          quotePrecision: g.quotePrecision,
           breakdown: g.breakdown,
           /** The source's part of the published value, if it can be told. */
           share: divisible
-            ? product([weight, published(g.published.value)])
+            ? product([weight, published(g.published.value, g.quotePrecision)])
             : null,
+          attributed: held.some((h) => h.attributed),
           needed:
             replaceable &&
             divisible &&
@@ -342,9 +412,10 @@ export function capitalShares(
             last.some((s) => s.reason) &&
             last.every(
               (s) =>
-                !s.reason ||
-                s.reason.reason === "offene Quote" ||
-                s.reason.reason === "Beteiligung nicht belegt",
+                !s.combined &&
+                (!s.reason ||
+                  s.reason.reason === "offene Quote" ||
+                  s.reason.reason === "Beteiligung nicht belegt"),
             ),
         },
       ];
@@ -382,77 +453,66 @@ export function capitalShares(
           : passed.filter((s) => ids.includes(s.target));
       }),
     );
-    const contained = new Map<Path, Step>();
-    for (const p of recorded) {
-      const c = container(p.steps, recorded);
-      if (c) contained.set(p, c);
-    }
-    const overlaps = [
-      ...new Set([...contained.values()].map((c) => c.id)),
-    ].flatMap((id) => {
-      const parts = [...contained].filter(([, c]) => c.id === id);
-      return overlap(
-        parts[0][1],
-        parts.map(([p]) => p),
-        recorded,
-      );
-    });
+    const overlaps = overlapping(recorded);
+    const dropped = uncounted(overlaps);
     const groups =
       !recorded.length || circular.length || visited.includes(target)
         ? []
-        : summaries(source, target, recorded, !contained.size, [
+        : summaries(source, target, recorded, !overlaps.length, [
             ...visited,
             target,
           ]);
     const replacing = groups.flatMap((g) =>
       g.use === "ersetzt Einzelanteile" && g.share
-        ? [{ members: g.members, share: g.share }]
+        ? [{ members: g.members, share: g.share, attributed: g.attributed }]
         : [],
     );
+    const replaced = (p: Path) =>
+      replacing.some((g) => g.members.includes(p.steps.at(-1)!.source));
     const paths = recorded.map((p) => ({
       ...p,
       steps: p.steps.map((s) => ({ ...s, circular: turning.has(s) })),
       /** Covered by a published summary that takes its place in the total. */
-      replaced: replacing.some((g) =>
-        g.members.includes(p.steps.at(-1)!.source),
-      ),
-      /** The combined quote that already includes this path, or may do so. */
-      contained: contained.get(p)?.id ?? null,
+      replaced: replaced(p),
+      /** The quote that may already include this path. */
+      contained: overlaps.find((o) => o.parts.has(p))?.id ?? null,
+      counted: !dropped.has(p) && !replaced(p),
     }));
-    const counted = paths.filter((p) => !p.replaced && !p.contained);
-    const merged = paths.find((p) => p.steps.length === 1)?.steps[0].combined;
-    const unresolved = circular.length > 0 || overlaps.length > 0;
-    const shares = (list: typeof paths) => list.map((p) => p.share);
+    const counted = paths.filter((p) => p.counted);
+    const unclear = new Set(overlaps.flatMap((o) => o.through));
+    const shares = (list: Path[]) =>
+      list.map((p) => (unclear.has(p) ? open : p.share));
+    const direct = recorded.filter((p) => p.steps.length === 1);
+    const indirect = recorded.filter((p) => p.steps.length > 1);
+    const parts = [
+      ...replacing.map((g) => g.share),
+      ...counted.map((p) => p.share),
+    ];
     const reasons = new Map(
-      counted
+      paths
+        .filter((p) => !p.replaced && !p.contained)
         .flatMap((p) => p.steps)
         .flatMap((s) => (s.reason ? [[s.id, s.reason] as const] : [])),
     );
     return {
       source,
       target,
-      /** A combined quote does not tell how much of it is held directly. */
-      direct: merged
-        ? open
-        : sum(shares(paths.filter((p) => p.steps.length === 1))),
-      indirect:
-        unresolved || merged === "mittelbare Anteile"
-          ? open
-          : sum(
-              shares(paths.filter((p) => p.steps.length > 1 && !p.contained)),
-            ),
-      total: unresolved
-        ? open
-        : sum([...replacing.map((g) => g.share), ...shares(counted)]),
+      /** An attributed quote does not tell how much of it is held directly. */
+      direct: direct.some(attributed) ? open : sum(shares(direct)),
+      indirect: circular.length ? open : sum(shares(indirect)),
+      total: circular.length || overlaps.length ? open : sum(parts),
       /** The proven part of the total. */
-      known: sum(
-        [...replacing.map((g) => g.share), ...shares(counted)].filter(
-          (s) => s.state === "berechnet",
-        ),
-      ),
+      known: sum(parts.filter((s) => s.state === "berechnet")),
+      /** Whether any of these figures includes shares that belong to others and are only attributed. */
+      attributed:
+        replacing.some((g) => g.attributed) ||
+        paths.some((p) => p.share.state === "berechnet" && attributed(p)),
       open: [
         ...reasons.values(),
-        ...overlaps,
+        ...overlaps.map((o) => ({
+          reason: "Überschneidung" as const,
+          connection: o.id,
+        })),
         ...circular.map((institutions) => ({
           reason: "Kreis" as const,
           institutions,
@@ -476,26 +536,25 @@ export function capitalShares(
     const holders = new Set(
       result.paths.flatMap((p) => p.steps.map((s) => s.source)),
     );
-    const links = institutional(source, target);
-    // A trustee's stake one step after the Treuhand on the way to the target.
-    const entrusted = new Set(
-      links.paths.flatMap((p) =>
-        p.filter((_, i) => p[i + 1]?.kinds.includes("Kapitalbeteiligung")),
-      ),
-    );
+    const trusts = new Set([
+      ...trustees.filter((r) => holders.has(r.target)),
+      ...entrusted(source, target),
+    ]);
+    /** A trustee beside the holder's own capital says nothing about that capital. */
+    const beside = (r: Connection) =>
+      result.paths.length > 0 && !holders.has(r.target);
     return {
       ...result,
       /** Holders on these paths act for someone else, so the economic attribution is unsettled. */
-      trusts: connections.filter(
-        (r) =>
-          r.kinds.includes("Treuhand") &&
-          (holders.has(r.target) || entrusted.has(r)),
-      ),
+      trusts: [...trusts].filter((r) => !beside(r)),
       /** Institutions whose own Kapitalstruktur may still hide further paths. */
       incomplete: [...upstream(target, source)].filter((id) =>
         ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),
       ),
-      institutional: links,
+      institutional: {
+        ...institutional(source, target),
+        trusts: [...trusts].filter(beside),
+      },
     };
   }
   return { capitalShare, capitalChains };

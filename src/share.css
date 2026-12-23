@@ -212,3 +212,12 @@
 .share-chain svg {
   vertical-align: -2px;
 }
+.share-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.share-result details {
+  margin-top: 12px;
+  font-size: 13px;
+}

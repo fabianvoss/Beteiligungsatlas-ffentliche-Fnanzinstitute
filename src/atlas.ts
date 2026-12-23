@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { capitalShares } from "./shares.ts";
+import { capitalShares, rounded } from "./shares.ts";
 
 const text = z.string().trim().min(1);
 const entity = { id: text, short: text };
@@ -97,6 +97,9 @@ export const relationshipKinds = [
 ] as const;
 export type RelationshipKind = (typeof relationshipKinds)[number];
 
+const quotePrecision = z
+  .union([z.literal(1), z.literal(10), z.literal(100)])
+  .default(1);
 const relationship = z
   .strictObject({
     id: text,
@@ -107,13 +110,15 @@ const relationship = z
     capitalParticipation: fact(z.literal(true)).optional(),
     capital: money.optional(),
     quote: fact(z.int().min(0).max(10000)).optional(),
-    quotePrecision: z
-      .union([z.literal(1), z.literal(10), z.literal(100)])
-      .default(1),
-    /** The published amount or quote contains more than the holder's own direct stake. */
-    combined: fact(
-      z.enum(["mittelbare Anteile", "zugerechnete Anteile"]),
-    ).optional(),
+    quotePrecision,
+    /**
+     * What the published amount or quote contains besides the holder's own direct stake.
+     * "ungeklärt" states a gap, whether indirect holdings are included, and needs no evidence.
+     * An attribution without evidence or with a conflict is just as unproven.
+     */
+    combined: fact(z.enum(["zugerechnete Anteile", "ungeklärt"]))
+      .transform((c) => ({ ...c, value: c.value ?? ("ungeklärt" as const) }))
+      .optional(),
     note: fact(text).optional(),
     context: evidence,
     open: text.optional(),
@@ -128,6 +133,7 @@ const group = z.strictObject({
   breakdown: evidence,
   members: z.array(text).min(2),
   published: fact(z.int().min(0).max(10000)),
+  quotePrecision,
 });
 const coverage = z
   .array(
@@ -351,6 +357,11 @@ function quote(cents: bigint | null, base: bigint | null) {
     ? null
     : Number((cents * 10000n + base / 2n) / base);
 }
+/** Whether a published quote can be the rounded result of these amounts. */
+function matches(cents: bigint, base: bigint, bp: number, precision: number) {
+  const { min, max } = rounded(bp, precision);
+  return cents * 20000n >= min * base && cents * 20000n <= max * base;
+}
 function resolvedBasis(
   target: Pick<Snapshot["institutions"][number], "capital" | "capitalBasis">,
 ) {
@@ -370,8 +381,7 @@ function resolve(
     base !== null &&
     cents !== null &&
     published !== null &&
-    (cents * 20000n < BigInt(2 * published - r.quotePrecision) * base ||
-      cents * 20000n > BigInt(2 * published + r.quotePrecision) * base)
+    !matches(cents, base, published, r.quotePrecision)
   )
     throw Error("Abweichung von der veröffentlichten Kapitalquote: " + r.id);
   if (published !== null && published % r.quotePrecision !== 0)
@@ -417,11 +427,16 @@ function capitalStructure(
     (rows.length || target.capital)
   )
     throw Error("Widersprüchliche Kapitalstruktur: " + target.id);
+  // Such a quote may include the share of another holder, so the rows need not add up.
+  const combined = (list: Connection[]) => list.some((r) => r.combined);
   const known = rows.reduce((s, r) => s + (r.cents ?? 0n), 0n);
-  if (base !== null && known > base)
+  const excess = base !== null && known > base;
+  if (excess && !combined(rows))
     throw Error("Belegte Beträge übersteigen das " + basisLabel);
   const total =
-    !open && status === "vollständig" && rows.length ? sum(rows) : null;
+    !open && !excess && status === "vollständig" && rows.length
+      ? sum(rows)
+      : null;
   if (status === "vollständig" && !rows.length)
     throw Error("Kapitalbeteiligungen fehlen");
   if (base !== null && total !== null && total !== base)
@@ -437,8 +452,9 @@ function capitalStructure(
         minimum += r.cents * 20000n;
         maximum += r.cents * 20000n;
       } else if (r.bp !== null) {
-        minimum += BigInt(Math.max(0, 2 * r.bp - r.quotePrecision)) * scale;
-        maximum += BigInt(Math.min(20000, 2 * r.bp + r.quotePrecision)) * scale;
+        const { min, max } = rounded(r.bp, r.quotePrecision);
+        minimum += min * scale;
+        maximum += max * scale;
       } else {
         maximum += full;
       }
@@ -446,12 +462,20 @@ function capitalStructure(
     return { minimum, maximum };
   };
   const { minimum, maximum } = bounds(rows);
-  if (!open && (minimum > full || (status === "vollständig" && maximum < full)))
+  const overlapping = minimum > full && combined(rows);
+  if (
+    !open &&
+    ((minimum > full && !overlapping) ||
+      (status === "vollständig" && maximum < full))
+  )
     throw Error("Unerklärte Summe der Kapitalquoten: " + target.id);
   const complete = total !== null && base !== null;
   const quoteTotal = complete
     ? 10000
-    : !open && status === "vollständig" && rows.every((r) => r.bp !== null)
+    : !open &&
+        !overlapping &&
+        status === "vollständig" &&
+        rows.every((r) => r.bp !== null)
       ? rows.reduce((sum, r) => sum + r.bp!, 0)
       : null;
   const conflicted = Boolean(
@@ -468,25 +492,33 @@ function capitalStructure(
     const members = rows.filter((r) => g.members.includes(r.source));
     if (members.length !== g.members.length)
       throw Error("Unbekanntes Gruppenmitglied: " + g.id);
-    const cents = sum(members);
-    const bp = quote(cents, base);
-    if (bp !== null && g.published.value !== null && bp !== g.published.value)
+    const cents = combined(members) ? null : sum(members);
+    if ((g.published.value ?? 0) % g.quotePrecision !== 0)
+      throw Error("Ungültige Rundungsgenauigkeit des Gruppenwerts: " + g.id);
+    if (
+      cents !== null &&
+      base !== null &&
+      g.published.value !== null &&
+      !matches(cents, base, g.published.value, g.quotePrecision)
+    )
       throw Error("Abweichung vom veröffentlichten Gruppenwert");
     const published = open ? null : g.published.value;
+    const { min, max } = rounded(published ?? 0, g.quotePrecision);
     const own = bounds(members);
     const others = bounds(rows.filter((r) => !members.includes(r)));
     return {
       ...g,
       members,
       cents,
-      bp,
+      bp: quote(cents, base),
       published: { ...g.published, value: published },
       /** The proven shares leave no room for the published value, even allowing for rounding. */
       contradicted:
         published !== null &&
-        (BigInt(2 * published + 1) * scale < own.minimum ||
-          BigInt(2 * published - 1) * scale > own.maximum ||
-          BigInt(2 * published - 1) * scale > full - others.minimum),
+        // A quote that includes other shares is an upper limit, not a lower one.
+        (min * scale > own.maximum ||
+          (!combined(members) && max * scale < own.minimum) ||
+          (!combined(rows) && min * scale > full - others.minimum)),
     };
   });
   return {
@@ -495,8 +527,10 @@ function capitalStructure(
     basisLabel,
     rows,
     total,
-    known,
+    /** The recorded amounts together, unless some may be included in others. */
+    known: combined(rows) && !complete ? null : known,
     complete,
+    overlapping,
     quoteTotal,
     conflicted,
     groups,

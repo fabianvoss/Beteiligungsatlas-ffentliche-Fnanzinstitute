@@ -40,7 +40,7 @@ test("Der Anteil Niedersachsens an der NORD/LB ist von der Karte aus mit jedem P
   await expect(paths.nth(1)).toContainText("über HanBG");
   await expect(paths.nth(1)).toContainText("315.978.000,00 €");
   await expect(paths.nth(1)).toContainText("1.559.057.868,59 €");
-  await expect(paths.nth(1)).toContainText("100,00 % × 48,99 % ≈ 48,99 %");
+  await expect(paths.nth(1)).toContainText("100 % × 48,99 % ≈ 48,99 %");
   await expect(panel).toContainText("9,12 % + 48,99 % ≈ 58,11 %");
   const summary = panel.getByRole("region", {
     name: "Veröffentlichte Zusammenfassung",
@@ -115,7 +115,7 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   await paths.nth(0).getByText("Nachweise").click();
   await expect(paths.nth(0)).toContainText("§ 3 Abs. 2 Buchst. b");
   await expect(paths.filter({ hasText: "über L-Bank" })).toContainText(
-    "100,00 % × 12,14 % × 15,55 % ≈ 1,89 %",
+    "100 % × 12,14 % × 15,55 % ≈ 1,89 %",
   );
 
   await holder.selectOption("svn");
@@ -135,21 +135,22 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   await expect(result).toContainText("58,11 %");
 });
 
-test("Einordnungen und Treuhand stehen bei Schritt und Ergebnis", async ({
+test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   page,
 }) => {
   await page.goto(url);
   await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
-  const { holder, target, result, paths } = parts(page);
+  const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("svbw");
   await target.selectOption("lbbw");
   await expect(result).toContainText("40,53 %");
-  for (const place of [result, paths])
-    await expect(place).toContainText(
-      "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
-    );
+  const note =
+    "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu";
+  await expect(paths).toContainText(note);
+  await expect(result).not.toContainText(note);
   await holder.selectOption("alpha");
   await target.selectOption("helaba");
+  await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
   await expect(paths).toContainText(
     "Treuhandschaft für die Sparkassen-Regionalverbände",
   );
@@ -160,6 +161,13 @@ test("Einordnungen und Treuhand stehen bei Schritt und Ergebnis", async ({
   await expect(paths).toContainText(
     "wirtschaftlich zuzurechnen sind, ist ungeklärt",
   );
+  // The own 50 % of this holder have nothing to do with the trustee.
+  await holder.selectOption("sgvht");
+  await expect(result).toContainText("50,00 %");
+  await expect(result).not.toContainText("Treuhänder");
+  await expect(
+    panel.getByRole("region", { name: "Institutionelle Verbindungen" }),
+  ).toContainText("FIDES Beta handelt für DSGV e.V. als Treuhänder.");
   await holder.selectOption("dsgv-ev");
   await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
   await expect(result).toContainText(
@@ -167,27 +175,102 @@ test("Einordnungen und Treuhand stehen bei Schritt und Ergebnis", async ({
   );
 });
 
-test("Der SVBW-Anteil an der LBBW ist in Rechnung, Beziehung und Profil als zusammengefasst erkennbar", async ({
+test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, Beziehung und Profil erkennbar", async ({
   page,
 }) => {
   await page.goto(url);
   await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("svbw");
+  const list = panel.getByRole("region", { name: "Gesamtanteile" });
+  for (const [name, value] of [
+    ["LBBW", "40,53 %"],
+    ["Austria Beteiligung", "rund 27,02 %"],
+    ["BWK", "rund 16,21 %"],
+    ["LBBW Berlin Beteiligungs-AG", "40,53 %"],
+  ])
+    await expect(
+      list.getByRole("button", {
+        name: `SVBW an ${name} inkl. zugerechneter ${value}`,
+        exact: true,
+      }),
+    ).toBeVisible();
   await target.selectOption("lbbw");
-  const marker = "Die veröffentlichte Quote SVBW an LBBW ist zusammengefasst";
-  await expect(result).toContainText("Gesamt, soweit erfasst40,53 %");
-  await expect(result).toContainText("Unmittelbaroffen");
+  const marker =
+    "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
+  await expect(result).toContainText(
+    "Gesamt, einschließlich zugerechneter Anteile40,53 %",
+  );
+  await expect(result).toContainText(
+    "Unmittelbarnicht gesondert veröffentlicht",
+  );
   await expect(result).toContainText(marker);
   await expect(paths).toContainText("Unmittelbar und zugerechnet");
   await paths.getByRole("button", { name: "Beziehung SVBW zu LBBW" }).click();
   await expect(panel).toContainText(marker);
-  await panel.getByText("Nachweise zur Zusammenfassung").click();
+  await panel.getByText("Nachweise zum Umfang der Quote").click();
   await expect(panel.getByRole("article").first()).toBeVisible();
   await expect(panel).toContainText("werden diese Anteile ihm zugerechnet");
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
   await expect(panel.getByRole("table")).toContainText("40,53 %");
   await expect(panel).toContainText(marker);
+});
+
+test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ungeklärt ist", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result, paths } = parts(page);
+  await holder.selectOption("lbank");
+  await target.selectOption("bwk");
+  await expect(result).toContainText("Mindestens belegtrund 10,00 %");
+  await expect(result).toContainText("Gesamtoffen");
+  await expect(panel).not.toContainText("10,75 %");
+  await expect(result).toContainText(
+    "Die Quote L-Bank an BWK kann mittelbare Anteile schon enthalten",
+  );
+  await result.getByRole("button", { name: "Im Rechenweg zeigen" }).click();
+  const openStep = panel.locator(".open-step");
+  await expect(openStep).toBeFocused();
+  await expect(openStep).toContainText("L-Bank");
+  await expect(paths.nth(1)).toContainText(
+    "Möglicherweise bereits enthalten in der Quote L-Bank an BWK. Zählt nicht zusätzlich.",
+  );
+  // Without another path the quote stands, its open question remains visible.
+  await holder.selectOption("lbbw");
+  await expect(result).toContainText("Gesamt, soweit erfasstrund 40,00 %");
+  await expect(paths).toContainText(
+    "Ungeklärt ist, ob die veröffentlichte Quote LBBW an BWK auch mittelbar gehaltene Anteile enthält.",
+  );
+  await paths.getByRole("button", { name: "Beziehung LBBW zu BWK" }).click();
+  await expect(panel).toContainText("Umfang der Quote");
+  await expect(panel).not.toContainText("Nachweis fehlt");
+});
+
+test("Alleinige Beteiligungen lauten auf 100 %, mehrere offene Beteiligungen stehen in einem Satz", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  const { panel, holder, target, result } = parts(page);
+  await holder.selectOption("seg");
+  await target.selectOption("bsk1818");
+  await expect(result).toContainText("Gesamt100 %");
+  await expect(result).not.toContainText("rund");
+  await holder.selectOption("svsaar");
+  await target.selectOption("saarlb");
+  await expect(result.getByRole("listitem")).toHaveCount(1);
+  const links = result.getByRole("listitem").getByRole("button");
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    await link.click();
+    const step = panel.locator(".open-step:focus");
+    await expect(step).toBeInViewport();
+    const [holding, company] = (await link.innerText()).split(" an ");
+    await expect(step).toContainText(holding);
+    await expect(step).toContainText(company);
+  }
 });
 
 const disputed = {
@@ -222,9 +305,18 @@ const synthetic = snapshotOf(
     ["Summe A", "Summe B", "50/100"],
     ["Summe B", "Summe C", "20"],
     ["Basis A", "Basis C", "40"],
+    // The circle touches only a path that the quote may already contain
+    ["Umweg A", "Umweg B", "50/100"],
+    ["Umweg B", "Umweg C", "20"],
+    ["Umweg B", "Umweg D", "10/100"],
+    ["Umweg D", "Umweg B", "10/100"],
   ] satisfies Stake[],
   {
-    ...combinedStake("Summe A", "Summe C", 4000, "zugerechnete Anteile"),
+    relationships: [
+      ...combinedStake("Summe A", "Summe C", 4000, "zugerechnete Anteile")
+        .relationships,
+      ...combinedStake("Umweg A", "Umweg C", 4000, "ungeklärt").relationships,
+    ],
     groups: [
       groupValue("Gruppe gesamt", ["Gruppe A", "Gruppe B"], 500, "Gruppe C"),
     ],
@@ -258,10 +350,23 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   ).toBeVisible();
 
   await choose("Summe");
-  await expect(result).toContainText("Mindestens belegtrund 40,00 %");
-  await expect(result).toContainText("Sie werden nicht zusätzlich gezählt");
+  await expect(result).toContainText(
+    "Mindestens belegt, einschließlich zugerechneter Anteilerund 40,00 %",
+  );
+  await expect(result).toContainText(
+    "kann zugerechnete Anteile schon enthalten",
+  );
   await expect(paths.nth(1)).toContainText("Möglicherweise bereits enthalten");
   await expect(openStep).toContainText("Summe A an Summe C");
+
+  await choose("Umweg");
+  await expect(result).toContainText("Mindestens belegtrund 40,00 %");
+  const links = result.getByRole("button", { name: "Im Rechenweg zeigen" });
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    await link.click();
+    await expect(panel.locator(".open-step:focus")).toBeInViewport();
+  }
 
   await choose("Gruppe");
   await expect(result).toContainText("Mindestens belegtrund 30,00 %");

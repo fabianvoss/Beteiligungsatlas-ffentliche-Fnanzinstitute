@@ -20,9 +20,11 @@ const names = (ids: string[]) => listing.format(ids.map(short));
 const figure = (share: Share) =>
   share.state !== "berechnet"
     ? share.state
-    : share.bp === 0 && share.value.numerator > 0n
-      ? "unter 0,01 %"
-      : percent(share.bp);
+    : share.exact && share.value.numerator === share.value.denominator
+      ? "100 %"
+      : share.bp === 0 && share.value.numerator > 0n
+        ? "unter 0,01 %"
+        : percent(share.bp);
 /** Results based on published, rounded quotes are themselves only approximate. */
 const shown = (share: Share) =>
   share.state === "berechnet" &&
@@ -68,13 +70,16 @@ function ShareRow({
   label: string;
   select: Select;
 }) {
-  const { total, known } = atlas.capitalShare(source, target);
+  const { total, known, attributed } = atlas.capitalShare(source, target);
   return (
     <button
       className="share-row"
       onClick={() => select({ kind: "share", source, target })}
     >
-      <span>{label}</span>
+      <span>
+        {label}
+        {attributed && <small>inkl. zugerechneter</small>}
+      </span>
       <span>
         {total.state === "offen" && known.state === "berechnet"
           ? "mindestens " + shown(known)
@@ -199,24 +204,27 @@ function reasonText(open: OpenReason) {
     Quellenkonflikt: `Zur Kapitalbeteiligung ${stake(r)} widersprechen sich die Quellen.`,
     "Quellenkonflikt zur Bezugsgröße": `Zum Kapital von ${short(r.target)}, auf das sich die Quote bezieht, widersprechen sich die Quellen. Der Anteil ${stake(r)} bleibt deshalb offen.`,
     "zusammengefasste Quote": `Die Quote ${stake(r)} kann Anteile anderer enthalten, die nur zugerechnet sind. Welcher Teil weiterzurechnen ist, ist ungeklärt.`,
-    Überschneidung: `Die Quote ${stake(r)} kann weitere Anteile aus dem Rechenweg bereits enthalten. Sie werden nicht zusätzlich gezählt.`,
-    "Widerspruch zur zusammengefassten Quote": `Die Quote ${stake(r)} soll mittelbare Anteile bereits enthalten, ist aber niedriger als die einzeln belegten.`,
+    Überschneidung: `Die Quote ${stake(r)} kann ${r.combined?.value === "ungeklärt" ? "mittelbare" : "zugerechnete"} Anteile schon enthalten, die der Rechenweg einzeln aufführt.`,
   }[open.reason];
 }
 /** Where a reason applies on the listed paths. */
 function isOpenAt(open: OpenReason, path: Path, step: Path["steps"][number]) {
-  if (path.replaced || path.contained) return false;
+  if (path.replaced) return false;
   return open.reason === "Kreis"
     ? step.circular &&
         [step.source, step.target].some((id) => open.institutions.includes(id))
     : step.id === open.connection;
 }
 
-const trustText = ({ source, target }: { source: string; target: string }) =>
-  `${short(target)} handelt für ${short(source)} als Treuhänder. Wem die von ${short(target)} gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.`;
+const trustee = ({ source, target }: { source: string; target: string }) =>
+  `${short(target)} handelt für ${short(source)} als Treuhänder.`;
+const trustText = (trust: { source: string; target: string }) =>
+  `${trustee(trust)} ${attribution(trust)}`;
+const attribution = ({ target }: { target: string }) =>
+  `Wem die von ${short(target)} gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.`;
 
 /** How far rounded quotes blur a result. */
-function Rounding({ share }: { share: Share }) {
+function Rounding({ share, partly }: { share: Share; partly: boolean }) {
   if (share.state !== "berechnet") return null;
   if (share.bp > 10000)
     return (
@@ -227,19 +235,29 @@ function Rounding({ share }: { share: Share }) {
     );
   return share.range ? (
     <p>
-      Weil die veröffentlichten Quoten gerundet sind, liegt der genaue Wert
-      zwischen {percent(share.range.from)} und {percent(share.range.to)}.
+      Weil die veröffentlichten Quoten gerundet sind, liegt der{" "}
+      {partly ? "belegte Teil" : "genaue Wert"} zwischen{" "}
+      {percent(share.range.from)} und {percent(share.range.to)}.
     </p>
   ) : null;
 }
 
-/** What limits the figures, next to the figures. */
+/** What limits the figures, next to the figures. The steps explain the rest. */
 function Limits({ share }: { share: CapitalShare }) {
   const listed = share.incomplete.toSorted(alphabetical);
-  const notes = new Set(
-    share.paths
-      .flatMap((path) => path.steps)
-      .flatMap((s) => atlas.relationship(s.id).note?.value ?? []),
+  const steps = new Map(
+    share.paths.flatMap((path) => path.steps).map((s) => [s.id, s]),
+  );
+  const attributed = [...steps.values()].filter(
+    (s) => share.attributed && s.combined === "zugerechnete Anteile",
+  );
+  const explained = new Set(
+    share.open.flatMap((o) => ("connection" in o ? [o.connection] : [])),
+  );
+  const noted = [...steps.keys()].some(
+    (id) =>
+      atlas.relationship(id).note?.value &&
+      !attributed.some((s) => s.id === id),
   );
   return (
     <>
@@ -249,36 +267,99 @@ function Limits({ share }: { share: CapitalShare }) {
           <p className="open" key={s.id}>
             Widerspruch: Der veröffentlichte Gruppenwert „{s.short}“ (
             {percent(s.published.value)}) passt nicht zu den belegten
-            Einzelanteilen. Er geht nicht in die Rechnung ein.
+            Einzelanteilen und zählt nicht mit.
           </p>
         ))}
-      {share.paths
-        .flatMap((path) => (path.contained ? [] : path.steps))
-        .filter((s, i, all) => all.findIndex((o) => o.id === s.id) === i)
-        .flatMap((s) => combinedQuote(atlas.relationship(s.id)) ?? [])
-        .map((text) => (
-          <p key={text}>{text}</p>
+      {attributed
+        .filter((s) => !explained.has(s.id))
+        .map((s) => (
+          <p key={s.id}>{combinedQuote(atlas.relationship(s.id))}</p>
         ))}
       {share.trusts.map((r) => (
-        <p key={r.id}>{trustText(r)}</p>
+        <p key={r.id}>{steps.size ? trustee(r) : trustText(r)}</p>
       ))}
-      {notes.size > 0 && (
-        <p>
-          {notes.size === 1
-            ? "Einordnung: " + [...notes][0]
-            : "Zu mehreren Schritten gibt es Einordnungen im Rechenweg."}
-        </p>
+      {noted && !share.open.length && (
+        <p>Der Rechenweg enthält eine Einordnung dazu.</p>
       )}
       {listed.length > 0 && (
-        <p>
-          Noch nicht vollständig erfasst ist die Kapitalstruktur von{" "}
+        <details>
+          <summary>
+            Nicht alle Kapitalstrukturen sind vollständig erfasst
+          </summary>
+          Unvollständig {listed.length === 1 ? "ist die" : "sind die"} von{" "}
           {listed.length > 6
             ? listed.slice(0, 5).map(short).join(", ") +
               ` und ${listed.length - 5} weiteren`
             : names(listed)}
           . Darüber sind weitere mittelbare Anteile möglich.
-        </p>
+        </details>
       )}
+    </>
+  );
+}
+
+const unproven = {
+  "offene Quote": "Nicht belegt sind die Kapitalquoten",
+  "Beteiligung nicht belegt":
+    "Zum Stichtag nicht belegt sind die Kapitalbeteiligungen",
+};
+/** Each reason once with a way to its step. Several unproven holdings share a sentence. */
+function Reasons({
+  open,
+  show,
+}: {
+  open: OpenReason[];
+  show: (reason: number) => void;
+}) {
+  const reasons = open.map((reason, i) => ({ ...reason, i }));
+  const listed = Object.entries(unproven).flatMap(([kind, text]) => {
+    const list = reasons.flatMap((r) =>
+      "connection" in r && r.reason === kind
+        ? [{ i: r.i, label: stake(atlas.relationship(r.connection)) }]
+        : [],
+    );
+    return list.length > 1 ? [{ kind, text, list }] : [];
+  });
+  const single = reasons.filter((r) =>
+    listed.every((group) => group.kind !== r.reason),
+  );
+  return (
+    <>
+      <b>Warum die Gesamtsumme offen ist</b>
+      <ul>
+        {listed.map(({ kind, text, list }) => {
+          let next = 0;
+          return (
+            <li key={kind}>
+              {text}{" "}
+              {listing
+                .formatToParts(list.map((entry) => entry.label))
+                .map((part, i) => {
+                  if (part.type === "literal") return part.value;
+                  const entry = list[next++];
+                  return (
+                    <button
+                      className="name"
+                      key={i}
+                      onClick={() => show(entry.i)}
+                    >
+                      {entry.label}
+                    </button>
+                  );
+                })}
+              .
+            </li>
+          );
+        })}
+        {single.map((reason) => (
+          <li key={reason.i}>
+            {reasonText(reason)}{" "}
+            <button className="name" onClick={() => show(reason.i)}>
+              Im Rechenweg zeigen
+            </button>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -305,6 +386,15 @@ function Result({
       </section>
     );
   const partly = total.state === "offen" && known.state === "berechnet";
+  const label = (text: string, limited = "") =>
+    text +
+    (share.attributed ? ", einschließlich zugerechneter Anteile" : limited);
+  const combined = share.paths.some(
+    ({ steps }) =>
+      steps.length === 1 &&
+      steps[0].share.state === "berechnet" &&
+      steps[0].combined === "zugerechnete Anteile",
+  );
   return (
     <section
       className="balance share-result"
@@ -315,52 +405,43 @@ function Result({
       <dl>
         {partly && (
           <div className="total">
-            <dt>Mindestens belegt</dt>
+            <dt>{label("Mindestens belegt")}</dt>
             <dd>{shown(known)}</dd>
           </div>
         )}
         <div className={partly ? undefined : "total"}>
           <dt>
-            {total.state === "berechnet" && share.incomplete.length
-              ? "Gesamt, soweit erfasst"
+            {total.state === "berechnet"
+              ? label(
+                  "Gesamt",
+                  share.incomplete.length ? ", soweit erfasst" : "",
+                )
               : "Gesamt"}
           </dt>
           <dd>{shown(total)}</dd>
         </div>
         <div>
           <dt>Unmittelbar</dt>
-          <dd>{direct.state === "nicht erfasst" ? "–" : shown(direct)}</dd>
+          <dd>
+            {combined
+              ? "nicht gesondert veröffentlicht"
+              : direct.state === "nicht erfasst"
+                ? "–"
+                : shown(direct)}
+          </dd>
         </div>
         <div>
           <dt>Mittelbar</dt>
           <dd>{indirect.state === "nicht erfasst" ? "–" : shown(indirect)}</dd>
         </div>
       </dl>
-      <Rounding share={partly ? known : total} />
-      {share.open.length > 0 && (
-        <>
-          <b>Warum die Gesamtsumme offen ist</b>
-          <ul>
-            {share.open.map((open, i) => (
-              <li key={i}>
-                {reasonText(open)}{" "}
-                <button className="name" onClick={() => show(i)}>
-                  Im Rechenweg zeigen
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <Rounding share={partly ? known : total} partly={partly} />
+      {share.open.length > 0 && <Reasons open={share.open} show={show} />}
       <Limits share={share} />
     </section>
   );
 }
 
-const directTitle = {
-  "mittelbare Anteile": "Unmittelbar und mittelbar zusammen",
-  "zugerechnete Anteile": "Unmittelbar und zugerechnet",
-};
 const quotePrecision = {
   1: "",
   10: ", auf eine Nachkommastelle gerundet",
@@ -378,11 +459,16 @@ function PathCard({
 }) {
   const { steps } = path;
   const [first] = steps;
+  const overlaps = share.open.some(
+    (o) => o.reason === "Überschneidung" && o.connection === first.id,
+  );
   const title =
     steps.length === 1
-      ? first.combined
-        ? directTitle[first.combined]
-        : "Unmittelbar"
+      ? first.combined === "zugerechnete Anteile"
+        ? "Unmittelbar und zugerechnet"
+        : overlaps
+          ? "Unmittelbar, Umfang ungeklärt"
+          : "Unmittelbar"
       : "Mittelbar über " + names(steps.slice(1).map((s) => s.source));
   return (
     <li className="share-path" aria-label={title}>
@@ -455,6 +541,9 @@ function PathCard({
                 nicht belegt
               </small>
             )}
+            {!reasons.length && r.combined?.value === "ungeklärt" && (
+              <small className="context">{combinedQuote(r)}</small>
+            )}
             {share.trusts
               .filter((trust) => trust.target === step.source)
               .map((trust) => (
@@ -496,15 +585,21 @@ function PathCard({
       {path.replaced && (
         <p>In der Summe durch den veröffentlichten Gruppenwert ersetzt.</p>
       )}
-      {path.contained && (
+      {path.contained ? (
         <p>
-          {atlas.relationship(path.contained).combined?.value ===
-          "mittelbare Anteile"
-            ? "Bereits enthalten"
-            : "Möglicherweise bereits enthalten"}{" "}
-          in der Quote {stake(atlas.relationship(path.contained))}. Wird nicht
-          zusätzlich gezählt.
+          Möglicherweise bereits enthalten in der Quote{" "}
+          {stake(atlas.relationship(path.contained))}.
+          {!path.counted && " Zählt nicht zusätzlich."}
         </p>
+      ) : (
+        !path.counted &&
+        !path.replaced &&
+        path.share.state === "berechnet" && (
+          <p>
+            Enthält möglicherweise andere Pfade, die zusammen mindestens ebenso
+            viel belegen. Zählt nicht zusätzlich.
+          </p>
+        )
       )}
     </li>
   );
@@ -531,7 +626,7 @@ function Calculation({
   const { paths, summaries, institutional, total, known } = share;
   const replacing = summaries.filter((s) => s.use === "ersetzt Einzelanteile");
   const terms = [
-    ...paths.filter((p) => !p.replaced && !p.contained).map((p) => p.share),
+    ...paths.filter((p) => p.counted).map((p) => p.share),
     ...replacing.flatMap((s) => (s.share ? [s.share] : [])),
   ].filter((s) => s.state === "berechnet");
   const calculation = useRef<HTMLElement>(null);
@@ -587,8 +682,8 @@ function Calculation({
                   s.use === "widerspricht Einzelanteilen" ? "open" : undefined
                 }
               >
-                Veröffentlichter Wert für {names(s.members)} zusammen.{" "}
-                {summaryUse[s.use]}
+                Veröffentlichter Wert für {names(s.members)} zusammen
+                {quotePrecision[s.quotePrecision]}. {summaryUse[s.use]}
               </p>
               <Proof
                 items={[...s.published.evidence, ...s.breakdown]}
@@ -627,6 +722,9 @@ function Calculation({
                 </li>
               ))}
             </ol>
+          ))}
+          {institutional.trusts.map((r) => (
+            <p key={r.id}>{trustText(r)}</p>
           ))}
           {institutional.more && (
             <p>Weitere, längere Verbindungen sind nicht aufgeführt.</p>

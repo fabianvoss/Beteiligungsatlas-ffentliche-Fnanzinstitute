@@ -121,19 +121,22 @@ export const groupValue = (
   members: string[],
   bp: number,
   target = "C",
+  quotePrecision = 1,
 ) => ({
   id,
   short: id,
   target,
   members,
   published: { value: bp, evidence },
+  quotePrecision,
 });
 
+/** A quote of unproven extent carries no evidence for that, it states a gap. */
 export const combinedStake = (
   source: string,
   target: string,
   bp: number,
-  value: "mittelbare Anteile" | "zugerechnete Anteile",
+  value: "ungeklärt" | "zugerechnete Anteile",
 ) => ({
   relationships: [
     {
@@ -141,7 +144,7 @@ export const combinedStake = (
       source,
       target,
       quote: { value: bp, evidence },
-      combined: { value, evidence },
+      combined: value === "ungeklärt" ? { value } : { value, evidence },
     },
   ],
 });

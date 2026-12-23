@@ -1086,7 +1086,10 @@
           }
         ]
       },
-      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst. Ungeprüft ist, ob die veröffentlichte Quote auch mittelbar gehaltene Anteile enthält."
+      "combined": {
+        "value": "ungeklärt"
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     },
     {
       "id": "lbank-bwk",
@@ -1102,7 +1105,10 @@
           }
         ]
       },
-      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst. Ungeprüft ist, ob die veröffentlichte Quote auch mittelbar gehaltene Anteile enthält."
+      "combined": {
+        "value": "ungeklärt"
+      },
+      "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     }
   ],
   "coverage": [

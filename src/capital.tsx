@@ -117,7 +117,7 @@ function Summary({
       ))}
       <p>
         {group.bp === null ? (
-          "Die Berechnung ist mangels belegter Beträge oder Bezugsgröße offen."
+          "Die Berechnung ist offen, weil Beträge, Bezugsgröße oder der Umfang einer Quote nicht belegt sind."
         ) : (
           <>
             {euro(group.cents)} ÷ {euro(base)} × 100 ≈{" "}
@@ -244,6 +244,12 @@ export function Capital({
         .map((text) => (
           <p key={text}>{text}</p>
         ))}
+      {s.overlapping && (
+        <p>
+          Die Quoten liegen zusammen über 100 %, weil sie zum Teil dieselben
+          Anteile enthalten. Eine Summe wird deshalb nicht gebildet.
+        </p>
+      )}
       {s.quoteTotal !== null && s.quoteTotal !== 10000 && (
         <p>
           Die Summe weicht nur deshalb von 100 % ab, weil die veröffentlichten
