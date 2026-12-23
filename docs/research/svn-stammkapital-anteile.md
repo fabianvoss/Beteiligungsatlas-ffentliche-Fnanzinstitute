@@ -8,9 +8,9 @@ Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.20
 
 ## Stand
 
-- 16 mit Quote für 2025, Summe dieser Quoten: 47,95 %
+- 23 mit Quote für 2025, Summe dieser Quoten: 65,29 %
 - 3 nur mit älterem Wert (Hinweis)
-- 18 ohne Fund (Suche läuft noch)
+- 11 ohne Fund (Suche läuft noch)
 
 ## Vollständige Verteilung
 
@@ -23,15 +23,15 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | 1 | Sparkasse Hannover | 16,66 % | – | 65 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/sparkasse_hannover_geschaeftsbericht_2025.pdf?stref=iconbox) |
 | 2 | Landessparkasse zu Oldenburg | – | – | – | ohne Fund |
 | 3 | Sparkasse Hildesheim Goslar Peine | – | 8,87 % (2024) | 47 | [Bericht 2024](https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true) |
-| 4 | Sparkasse Osnabrück | – | – | – | ohne Fund |
+| 4 | Sparkasse Osnabrück | 6,56 % | – | 35 | [Bericht 2025](https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2025.pdf?n=true) |
 | 5 | Sparkasse Celle-Gifhorn-Wolfsburg | 5,59 % | – | 45 | [Bericht 2025](https://www.sparkasse-cgw.de/content/dam/myif/spk-gifhorn-wolfsburg/work/download/de/ihre-sparkasse/Gesch%C3%A4ftsbericht_2025.pdf?n=true) |
-| 6 | Kreissparkasse Diepholz | – | – | – | ohne Fund |
+| 6 | Kreissparkasse Diepholz | 3,72 % | – | 30 | [Bericht 2025](https://www.ksk-diepholz.de/content/dam/myif/ksk-syke/work/dokumente/pdf/geschaeftsbericht/2025_Geschaeftsbericht_KSK_Diepholz.pdf?n=true) |
 | 7 | Sparkasse Emsland | 2,58 % | – | 47 | [Bericht 2025](https://www.sparkasse-emsland.de/content/dam/myif/sk-emsland/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 8 | Sparkasse Harburg-Buxtehude | 3,11 % | – | 42 | [Bericht 2025](https://www.spkhb.de/content/dam/myif/sk-harburg-buxtehude/work/dokumente/pdf/allgemein/jahresbericht_spkhb_aktuell.pdf?stref=iconbox) |
 | 9 | Weser-Elbe Sparkasse | 1,81 % | – | 52 | [Bericht 2025](https://www.wespa.de/content/dam/myif/weser-elbe-spk/work/dokumente/pdf/wespa-in-zahlen/Gesch%C3%A4ftsbericht%202025.pdf?n=true) |
 | 10 | Sparkasse Göttingen | 3,54 % | – | 45 | [Bericht 2025](https://www.spk-goettingen.de/content/dam/myif/spk-goettingen/work/download/de/geschaeftsbericht_2025.pdf?n=true) |
-| 11 | Sparkasse Rotenburg Osterholz | – | – | – | ohne Fund |
-| 12 | Kreissparkasse Verden | – | – | – | ohne Fund |
+| 11 | Sparkasse Rotenburg Osterholz | 2,88 % | – | 52 | [Bericht 2025](https://www.spk-row-ohz.de/content/dam/myif/ni058/work/dokumente/pdf/058/download/de/Gesch%C3%A4ftsbericht_2025.pdf?n=true) |
+| 12 | Kreissparkasse Verden | 2,14 % | – | 35 | [Bericht 2025](https://www.ksk-verden.de/content/dam/myif/ksk-verden/work/dokumente/pdf/eigene/geschaeftsbericht/geschaeftsbericht_2025.pdf?stref=primarybutton) |
 | 13 | Sparkasse Lüneburg | – | – | – | ohne Fund |
 | 14 | Sparkasse LeerWittmund | – | – | – | ohne Fund |
 | 15 | Sparkasse Aurich-Norden in Ostfriesland | – | – | – | ohne Fund |
@@ -40,7 +40,7 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | 18 | Sparkasse Hameln-Weserbergland | 2,77 % | – | 46 | [Bericht 2025](https://www.spkhw.de/content/dam/myif/sk-hameln-weserbergland/work/dokumente/pdf/allgemein/jahresbericht_2025.pdf?n=true) |
 | 19 | Kreissparkasse Grafschaft Bentheim zu Nordhorn | 1,56 % | – | 37 | [Bericht 2025](https://www.sparkasse-nordhorn.de/content/dam/myif/ksk-nordhorn/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 20 | Kreissparkasse Bersenbrück | 1,22 % | – | 39 | [Bericht 2025](https://www.ksk-bersenbrueck.de/content/dam/myif/ksk-bersenbrueck/work/dokumente/pdf/Geschaeftsbericht2025.pdf?n=true) |
-| 21 | Kreissparkasse Stade | – | – | – | ohne Fund |
+| 21 | Kreissparkasse Stade | 1,11 % | – | 38 | [Bericht 2025](https://www.ksk-stade.de/content/dam/myif/ksk-stade/work/dokumente/pdf/eigene/geschaeftsberichte/geschaeftsbericht_2025.pdf?n=true) |
 | 22 | Sparkasse Nienburg | 2,21 % | – | 48 | [Bericht 2025](https://www.sparkasse-nienburg.de/content/dam/myif/sk-nienburg/work/dokumente/pdf/berichte/geschaeftsbericht.pdf?n=true) |
 | 23 | Sparkasse Stade-Altes Land | 1,43 % | – | 40 | [Bericht 2025](https://www.sparkasse-stade-altes-land.de/content/dam/myif/sk-stade-altes-land/work/dokumente/pdf/ihre-sparkasse/Geschaeftsbericht-2025.pdf?n=true) |
 | 24 | Kreissparkasse Walsrode | 1,10 % | – | 48 | [Bericht 2025](https://www.ksk-walsrode.de/content/dam/myif/spk-walsrode/work/dokumente/pdf/ihre-sparkasse/geschaeftsbericht_2025.pdf?n=true) |
@@ -53,10 +53,10 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | 31 | Sparkasse Emden | – | – | – | ohne Fund |
 | 32 | Sparkasse Scheeßel | – | – | – | ohne Fund |
 | 33 | Sparkasse Duderstadt | – | 0,61 % (2024) | 53 | [Bericht 2024](https://www.sparkasse-duderstadt.de/content/dam/myif/sk-duderstadt/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
-| 34 | Sparkasse Einbeck | – | – | – | ohne Fund |
+| 34 | Sparkasse Einbeck | 0,58 % | – | 60 | [Bericht 2025](https://www.sparkasse-einbeck.de/content/dam/myif/sk-einbeck/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 35 | Stadtsparkasse Burgdorf | 0,38 % | – | 62 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/ssg_burgdorf_geschaeftsbericht_2025.pdf?stref=iconbox) |
 | 36 | Stadtsparkasse Bad Pyrmont | – | 0,55 % (2022) | 52 | [Bericht 2022](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true) |
-| 37 | Stadtsparkasse Barsinghausen | – | – | – | ohne Fund |
+| 37 | Stadtsparkasse Barsinghausen | 0,35 % | – | 40 | [Bericht 2025](https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf?stref=iconbox) |
 
 ## Belegauszüge
 
@@ -76,11 +76,25 @@ Sofern nichts anderes vermerkt ist, stehen die Sätze im Anhang des Jahresabschl
 
 Angabe in der Anteilsbesitztabelle; Fußnote auf der Folgeseite.
 
+### 4 Sparkasse Osnabrück (Geschäftsjahr 2025, Seite 35)
+
+> Es besteht eine Beteiligung am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 6,56%. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2025.pdf?n=true>
+
+2024 ebenfalls 6,56 %.
+
 ### 5 Sparkasse Celle-Gifhorn-Wolfsburg (Geschäftsjahr 2025, Seite 45)
 
 > Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 5,59% beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
 
 <https://www.sparkasse-cgw.de/content/dam/myif/spk-gifhorn-wolfsburg/work/download/de/ihre-sparkasse/Gesch%C3%A4ftsbericht_2025.pdf?n=true>
+
+### 6 Kreissparkasse Diepholz (Geschäftsjahr 2025, Seite 30)
+
+> Der Anteilsbesitz an Unternehmen, soweit nicht von untergeordneter Bedeutung (§ 286 Abs. 3 Nr. 1 HGB), ergibt sich aus der Beteiligung am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 3,72 %. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.ksk-diepholz.de/content/dam/myif/ksk-syke/work/dokumente/pdf/geschaeftsbericht/2025_Geschaeftsbericht_KSK_Diepholz.pdf?n=true>
 
 ### 7 Sparkasse Emsland (Geschäftsjahr 2025, Seite 47)
 
@@ -112,6 +126,20 @@ Die Randbezeichnung „zu 7. und 8.“ ist im Auszug weggelassen.
 
 <https://www.spk-goettingen.de/content/dam/myif/spk-goettingen/work/download/de/geschaeftsbericht_2025.pdf?n=true>
 
+### 11 Sparkasse Rotenburg Osterholz (Geschäftsjahr 2025, Seite 52)
+
+> Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 2.88 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.spk-row-ohz.de/content/dam/myif/ni058/work/dokumente/pdf/058/download/de/Gesch%C3%A4ftsbericht_2025.pdf?n=true>
+
+Im Original mit Punkt geschrieben („2.88 %“).
+
+### 12 Kreissparkasse Verden (Geschäftsjahr 2025, Seite 35)
+
+> Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 2,14 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.ksk-verden.de/content/dam/myif/ksk-verden/work/dokumente/pdf/eigene/geschaeftsbericht/geschaeftsbericht_2025.pdf?stref=primarybutton>
+
 ### 18 Sparkasse Hameln-Weserbergland (Geschäftsjahr 2025, Seite 46)
 
 > Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 2,77 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
@@ -133,6 +161,12 @@ Adresse ohne Jahreszahl, Inhalt kann wechseln.
 <https://www.ksk-bersenbrueck.de/content/dam/myif/ksk-bersenbrueck/work/dokumente/pdf/Geschaeftsbericht2025.pdf?n=true>
 
 Randspalte mit Beträgen („in Höhe von 5.007 TEUR“, „am 31.12. des Vorjahres 5.007 TEUR“) ist im Auszug weggelassen.
+
+### 21 Kreissparkasse Stade (Geschäftsjahr 2025, Seite 38)
+
+> Die Sparkasse ist am Stammkapital des SVN, Hannover, mit einem Anteil von 1,11 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.ksk-stade.de/content/dam/myif/ksk-stade/work/dokumente/pdf/eigene/geschaeftsberichte/geschaeftsbericht_2025.pdf?n=true>
 
 ### 22 Sparkasse Nienburg (Geschäftsjahr 2025, Seite 48)
 
@@ -186,6 +220,14 @@ Adresse ohne Jahreszahl, Inhalt kann wechseln.
 
 <https://www.sparkasse-duderstadt.de/content/dam/myif/sk-duderstadt/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true>
 
+### 34 Sparkasse Einbeck (Geschäftsjahr 2025, Seite 60)
+
+> Daneben ist die Sparkasse am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 0,58 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.sparkasse-einbeck.de/content/dam/myif/sk-einbeck/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true>
+
+Die Textebene der Datei ist nicht lesbar; der Auszug stammt aus der Texterkennung und wurde am Seitenbild geprüft. Adresse ohne Jahreszahl, Inhalt kann wechseln.
+
 ### 35 Stadtsparkasse Burgdorf (Geschäftsjahr 2025, Seite 62)
 
 > Daneben ist die Stadtsparkasse am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 0,38 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
@@ -199,6 +241,12 @@ Der Bericht der Stadtsparkasse Burgdorf liegt auf der Website der Sparkasse Hann
 > Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 0,55 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
 
 <https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true>
+
+### 37 Stadtsparkasse Barsinghausen (Geschäftsjahr 2025, Seite 40)
+
+> Die Stadtsparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover mit einem Anteil von 0,35 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
+
+<https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf?stref=iconbox>
 
 ## Unterbeteiligte und mittelbare Anteile
 
