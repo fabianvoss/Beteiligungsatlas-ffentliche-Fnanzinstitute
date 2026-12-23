@@ -9,10 +9,11 @@
   ],
   "entries": [
     {
+      "id": "sparkasse-hannover",
       "rank": 7,
       "name": "Sparkasse Hannover",
       "seat": "Hannover",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 19,
@@ -33,16 +34,18 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-celle-gifhorn-wolfsburg",
       "rank": 51,
       "name": "Sparkasse Celle-Gifhorn-Wolfsburg",
       "seat": "Gifhorn",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "kreissparkasse-diepholz",
       "rank": 53,
       "name": "Kreissparkasse Diepholz",
       "seat": "Syke",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-emsland",
@@ -70,10 +73,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-rotenburg-osterholz",
       "rank": 134,
       "name": "Sparkasse Rotenburg Osterholz",
       "seat": "Zeven",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "kreissparkasse-verden",
@@ -83,10 +87,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-lueneburg",
       "rank": 154,
       "name": "Sparkasse Lüneburg",
       "seat": "Lüneburg",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-leerwittmund",
@@ -139,10 +144,11 @@
       "status": "fehlt"
     },
     {
+      "id": "sparkasse-nienburg",
       "rank": 225,
       "name": "Sparkasse Nienburg",
       "seat": "Nienburg/Weser",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 237,

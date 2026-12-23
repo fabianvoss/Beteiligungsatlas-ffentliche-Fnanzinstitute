@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-23",
-  "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden und Paket 1)",
+  "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden, Paket 1 und 2)",
   "sources": [
     {
       "id": "zv-aurich-verbandsordnung-2016",
@@ -254,6 +254,105 @@
       "published": "2021-11-30",
       "retrieved": "2026-12-23",
       "from": "2021-12-01",
+      "to": null
+    },
+    {
+      "id": "spk-diepholz-satzung-2023",
+      "title": "Satzung der Kreissparkasse Diepholz vom 9. Oktober 2023 · Amtsblatt Nr. 22/2024",
+      "publisher": "Landkreis Diepholz / Amtsblatt",
+      "url": "https://www.diepholz.de/downloads/datei/OTZlNWIyYTdlZGUzMmFjMWFVd1VObnVQRFNxanNxeGkweHNITFIyY2xpazI1WXZRY1V0YUJEZW9TZVNTeWk2S0VSc3hRSklIcHJyVFMxYzFhNWJ5eHFjRTNqNDcyNzNCU3FuWktsRFNONC9sL2QzZnBpeG5OMUM0T2dzVk9ZOWVocDhDY0pxNXp2bWVkSk9v",
+      "version": "2023-10-09",
+      "published": "2024-06-27",
+      "retrieved": "2026-12-23",
+      "from": "2024-07-01",
+      "to": null
+    },
+    {
+      "id": "zv-lueneburg-verbandsordnung-2025",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Lüneburg, zuletzt geändert am 10. Oktober 2025 · Amtsblatt Nr. 13/2025",
+      "publisher": "Landkreis Lüneburg / Amtsblatt",
+      "url": "https://www.landkreis-lueneburg.de/_Resources/Persistent/3/4/e/5/34e545dc8789ed54c1bc7f2371d50cc5b322368e/13-2025_388-436_Online.pdf",
+      "version": "2025-10-10",
+      "published": "2025-12-05",
+      "retrieved": "2026-12-23",
+      "from": "2025-12-06",
+      "to": null
+    },
+    {
+      "id": "zv-rotenburg-osterholz-verbandsordnung",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Rotenburg Osterholz vom 29. September 2017 · Amtsblatt Nr. 23/2017",
+      "publisher": "Landkreis Rotenburg (Wümme) / Amtsblatt",
+      "url": "https://www.lk-row.de/downloads/datei/NWIzMzFiNTAzZjgwZTgzNzFuZklvV1Vlbkp0N1dhUkRTbTdYMEVOdUsvcVlQbDRTbWk4ZGpJOFIveURxUkVXTDFwM0psQXVUSkszdEtOdHpSaXpnYThEUHFOS3dsRUdudXNlcFBzbi9JV25kV01ybXd1M0FxMG5Vb3VBSE9DQjd1QytiQ1NheEUrTjczTTZJ",
+      "version": "2017-09-29",
+      "published": "2017-12-15",
+      "retrieved": "2026-12-23",
+      "from": "2017-12-16",
+      "to": null
+    },
+    {
+      "id": "spk-rotenburg-osterholz-satzung",
+      "title": "Satzung der Sparkasse Rotenburg Osterholz vom 29. August 2017 · Amtsblatt Nr. 23/2017",
+      "publisher": "Landkreis Rotenburg (Wümme) / Amtsblatt",
+      "url": "https://www.lk-row.de/downloads/datei/NWIzMzFiNTAzZjgwZTgzNzFuZklvV1Vlbkp0N1dhUkRTbTdYMEVOdUsvcVlQbDRTbWk4ZGpJOFIveURxUkVXTDFwM0psQXVUSkszdEtOdHpSaXpnYThEUHFOS3dsRUdudXNlcFBzbi9JV25kV01ybXd1M0FxMG5Vb3VBSE9DQjd1QytiQ1NheEUrTjczTTZJ",
+      "version": "2017-08-29",
+      "published": "2017-12-15",
+      "retrieved": "2026-12-23",
+      "from": "2018-01-01",
+      "to": null
+    },
+    {
+      "id": "zv-rotenburg-osterholz-aenderung-2025",
+      "title": "Änderung der Verbandsordnung vom 18. November 2025 · Elektronisches Amtsblatt Nr. 24/2025",
+      "publisher": "Landkreis Rotenburg (Wümme) / Amtsblatt",
+      "url": "https://www.lk-row.de/downloads/datei/ODM5N2NkMDIwZDM4OGM3YS9lRzlYNHpNb1B3TXcrdHJOd3Ftd01NVkdqRnpuUXErL0JhcWJUSG4xMlBNSGM1RmxicU15RkJSenFpSTdBRmhqN3RpNGpadjN6NHJYYUVWR0QxdXJkNURoKytUQ1dRcFV5enZudFVVU08xR1ZoL1FmSFJZTEtqV3BDeTZuaXovV0NnNHJKTU5DSytic3A5UFR3RTZnUT09",
+      "version": "2025-11-18",
+      "published": "2025-12-15",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nspg-33a",
+      "title": "§ 33a Niedersächsisches Sparkassengesetz (NSpG) · Sparkassenwesen in der Region Hannover",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/c1ad3477-ebd5-3ba9-a8a2-5527fae27dd3",
+      "version": "2011-11-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2011-11-01",
+      "to": null
+    },
+    {
+      "id": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+      "title": "Satzung der Sparkasse Celle-Gifhorn-Wolfsburg (Neufassung vom 10. April 2019) · Amtsblatt Nr. 8/2019",
+      "publisher": "Landkreis Gifhorn / Amtsblatt",
+      "url": "https://www.landkreis-gifhorn.de/loadDocument.phtml?FID=4083.1362.1&Ext=PDF",
+      "version": "2019-04-10",
+      "published": "2019-08-30",
+      "retrieved": "2026-12-23",
+      "from": "2019-09-01",
+      "to": null
+    },
+    {
+      "id": "spk-nienburg-satzung-2018",
+      "title": "Satzung der Sparkasse Nienburg in der Fassung der 2. Änderungssatzung vom 12. Juli 2018",
+      "publisher": "Sparkasse Nienburg",
+      "url": "https://www.sparkasse-nienburg.de/content/dam/myif/sk-nienburg/work/dokumente/pdf/allgemein/Satzung_2018-07-12.pdf?n=true",
+      "version": "2018-07-12",
+      "published": "2018-07-31",
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-lueneburg-satzung-2015",
+      "title": "Satzung der Sparkasse Lüneburg vom 22. September 2014 · Amtsblatt Nr. 8/2015",
+      "publisher": "Landkreis Lüneburg / Amtsblatt",
+      "url": "https://www.landkreis-lueneburg.de/_Resources/Persistent/b/3/b/2/b3b241f6a0ce482a298e24e91f509b28b084ed15/8_2015_201-232low.pdf",
+      "version": "2014-09-22",
+      "published": "2015-07-16",
+      "retrieved": "2026-12-23",
+      "from": "2015-07-17",
       "to": null
     }
   ],
@@ -1012,6 +1111,542 @@
           }
         ]
       }
+    },
+    {
+      "id": "landkreis-diepholz",
+      "short": "Landkreis Diepholz",
+      "name": "Landkreis Diepholz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-diepholz-satzung-2023",
+          "location": "§ 1 Abs. 3 · Amtsblatt S. 2 (PDF-S. 2)",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Diepholz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-diepholz",
+      "short": "Kreissparkasse Diepholz",
+      "name": "Kreissparkasse Diepholz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-diepholz-satzung-2023",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 2 (PDF-S. 2)",
+          "extract": "Die Sparkasse mit dem Sitz in Syke hat den Namen Kreissparkasse Diepholz."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 53 · PDF-S. 2",
+          "extract": "Kreissparkasse Diepholz · Syke · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-diepholz-satzung-2023",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 5 (PDF-S. 5)",
+          "extract": "Diese Satzung tritt am 01.07.2024 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Syke",
+        "evidence": [
+          {
+            "source": "spk-diepholz-satzung-2023",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 2 (PDF-S. 2)",
+            "extract": "Die Sparkasse mit dem Sitz in Syke hat den Namen Kreissparkasse Diepholz."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-diepholz-satzung-2023",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 2 (PDF-S. 2)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Diepholz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "region-hannover",
+      "short": "Region Hannover",
+      "name": "Region Hannover",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "nspg-33a",
+          "location": "§ 33a Abs. 2 NSpG",
+          "extract": "Träger der Sparkasse ist die Region Hannover."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-hannover",
+      "short": "Sparkasse Hannover",
+      "name": "Sparkasse Hannover",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 7 · PDF-S. 1",
+          "extract": "Sparkasse Hannover · Hannover · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 7 · PDF-S. 1",
+            "extract": "Sparkasse Hannover · Hannover · SVN"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "nspg-33a",
+            "location": "§ 33a Abs. 2 NSpG",
+            "extract": "Träger der Sparkasse ist die Region Hannover."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-lueneburg",
+      "short": "Zweckverband Lüneburg",
+      "name": "Sparkassenzweckverband Lüneburg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-lueneburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 433 (PDF-S. 46)",
+          "extract": "Der Verband trägt den Namen Sparkassenzweckverband Lüneburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Lüneburg",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Der Verband ist Träger der Zweckverbandsparkasse Sparkasse Lüneburg (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Lüneburg",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Der Verband hat seinen Sitz in der Hansestadt Lüneburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-lueneburg",
+      "short": "Sparkasse Lüneburg",
+      "name": "Sparkasse Lüneburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-lueneburg-satzung-2015",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 229 (PDF-S. 29)",
+          "extract": "Die Sparkasse mit dem Sitz in Lüneburg hat den Namen Sparkasse Lüneburg"
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 154 · PDF-S. 4",
+          "extract": "Sparkasse Lüneburg · Lüneburg · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-lueneburg-satzung-2015",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 231 (PDF-S. 31)",
+          "extract": "Diese Satzung tritt am Tag nach ihrer öffentlichen Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Lüneburg",
+        "evidence": [
+          {
+            "source": "spk-lueneburg-satzung-2015",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 229 (PDF-S. 29)",
+            "extract": "Die Sparkasse mit dem Sitz in Lüneburg hat den Namen Sparkasse Lüneburg"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-lueneburg-satzung-2015",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 229 (PDF-S. 29)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Lüneburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-lueneburg",
+      "short": "Landkreis Lüneburg",
+      "name": "Landkreis Lüneburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-lueneburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Lüneburg und die Hansestadt Lüneburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-lueneburg",
+      "short": "Hansestadt Lüneburg",
+      "name": "Hansestadt Lüneburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-lueneburg-verbandsordnung-2025",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Lüneburg und die Hansestadt Lüneburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-rotenburg-osterholz",
+      "short": "Zweckverband Rotenburg Osterholz",
+      "name": "Sparkassenzweckverband Rotenburg Osterholz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-rotenburg-osterholz-verbandsordnung",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 524 (PDF-S. 25)",
+          "extract": "„Sparkassenzweckverband Rotenburg Osterholz“."
+        }
+      ],
+      "context": [
+        {
+          "source": "zv-rotenburg-osterholz-aenderung-2025",
+          "location": "§ 7 Abs. 2 · Amtsblatt S. 605 (PDF-S. 57)",
+          "extract": "wurde um die Möglichkeit zum Versand von digitalen Einladungen ergänzt",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Rotenburg Osterholz",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Der Verband ist Träger der Sparkasse Rotenburg Osterholz (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Rotenburg (Wümme)",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Der Verband hat seinen Sitz in Rotenburg (Wümme)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rotenburg-osterholz",
+      "short": "Sparkasse Rotenburg Osterholz",
+      "name": "Sparkasse Rotenburg Osterholz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-rotenburg-osterholz-satzung",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 521 (PDF-S. 22)",
+          "extract": "Die Sparkasse mit dem Sitz in Zeven hat den Namen Sparkasse Rotenburg Osterholz."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 134 · PDF-S. 4",
+          "extract": "Sparkasse Rotenburg Osterholz · Zeven · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Zeven",
+        "evidence": [
+          {
+            "source": "spk-rotenburg-osterholz-satzung",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 521 (PDF-S. 22)",
+            "extract": "Die Sparkasse mit dem Sitz in Zeven hat den Namen Sparkasse Rotenburg Osterholz."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-rotenburg-osterholz-satzung",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 521 (PDF-S. 22)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Rotenburg Osterholz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rotenburg",
+      "short": "Landkreis Rotenburg",
+      "name": "Landkreis Rotenburg (Wümme)",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-rotenburg-osterholz-verbandsordnung",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden „Verband“ genannt - sind die Landkreise Rotenburg (Wümme) und Osterholz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-osterholz",
+      "short": "Landkreis Osterholz",
+      "name": "Landkreis Osterholz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-rotenburg-osterholz-verbandsordnung",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+          "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden „Verband“ genannt - sind die Landkreise Rotenburg (Wümme) und Osterholz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "short": "Zweckverband Celle-Gifhorn-Wolfsburg",
+      "name": "Sparkassenzweckverband Celle-Gifhorn-Wolfsburg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+          "location": "§ 1 Abs. 3 · Amtsblatt S. 661 (PDF-S. 21)",
+          "extract": "Träger (§ 5, 30 NSpG) ist der Sparkassenzweckverband Celle-Gifhorn-Wolfsburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Celle-Gifhorn-Wolfsburg",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 661 (PDF-S. 21)",
+            "extract": "Träger (§ 5, 30 NSpG) ist der Sparkassenzweckverband Celle-Gifhorn-Wolfsburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-celle-gifhorn-wolfsburg",
+      "short": "Sparkasse Celle-Gifhorn-Wolfsburg",
+      "name": "Sparkasse Celle-Gifhorn-Wolfsburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 661 (PDF-S. 21)",
+          "extract": "Die Sparkasse mit dem Sitz in Gifhorn hat den Namen “Sparkasse Celle-Gifhorn-Wolfsburg”."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 51 · PDF-S. 2",
+          "extract": "Sparkasse Celle-Gifhorn-Wolfsburg · Gifhorn · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 665 (PDF-S. 25)",
+          "extract": "Diese Satzung tritt am 1. September 2019 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Gifhorn",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 661 (PDF-S. 21)",
+            "extract": "Die Sparkasse mit dem Sitz in Gifhorn hat den Namen “Sparkasse Celle-Gifhorn-Wolfsburg”."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 661 (PDF-S. 21)",
+            "extract": "Träger (§ 5, 30 NSpG) ist der Sparkassenzweckverband Celle-Gifhorn-Wolfsburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-nienburg",
+      "short": "Zweckverband Nienburg",
+      "name": "Sparkassenzweckverband Nienburg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-nienburg-satzung-2018",
+          "location": "§ 1 Abs. 3 · PDF-S. 2",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Sparkasse Nienburg",
+        "evidence": [
+          {
+            "source": "spk-nienburg-satzung-2018",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-nienburg",
+      "short": "Sparkasse Nienburg",
+      "name": "Sparkasse Nienburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-nienburg-satzung-2018",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Die Sparkasse mit dem Sitz in Nienburg/Weser hat den Namen Sparkasse Nienburg."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 225 · PDF-S. 6",
+          "extract": "Sparkasse Nienburg · Nienburg/Weser · SVN"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-nienburg-satzung-2018",
+          "location": "Bekanntmachungsvermerk · PDF-S. 7",
+          "extract": "öffentlich bekannt gemacht am 31.07.2018 in der Nienburger Zeitung „Die Harke“ sowie in der „Kreiszeitung für die Landkreise Diepholz und Nienburg“.",
+          "asOf": null
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Nienburg/Weser",
+        "evidence": [
+          {
+            "source": "spk-nienburg-satzung-2018",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Sparkasse mit dem Sitz in Nienburg/Weser hat den Namen Sparkasse Nienburg."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-nienburg-satzung-2018",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1751,9 +2386,411 @@
       },
       "context": [],
       "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Die Mitgliedsgemeinden des Zweckverbands sind noch offen. Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; das Inhaltsverzeichnis 2006 des Amtsblatts Rotenburg nennt eine Satzung der Sparkasse Scheeßel vom 07.09.2006 (S. 319), ihr Text ist nicht abgerufen."
+    },
+    {
+      "id": "kreissparkasse-diepholz-svn",
+      "source": "kreissparkasse-diepholz",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-diepholz-satzung-2023",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 2 (PDF-S. 2)",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 53 · Spalte Verband · PDF-S. 2",
+            "extract": "Kreissparkasse Diepholz · Syke · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-diepholz-satzung-2023",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 5 (PDF-S. 5)",
+          "extract": "Diese Satzung tritt am 01.07.2024 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Satzung gilt seit 01.07.2024. In den Amtsblättern des Landkreises Diepholz 2024 und 2025 wurde keine Änderungssatzung gefunden."
+    },
+    {
+      "id": "landkreis-diepholz-kreissparkasse-diepholz",
+      "source": "landkreis-diepholz",
+      "target": "kreissparkasse-diepholz",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-diepholz-satzung-2023",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 2 (PDF-S. 2)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Landkreis Diepholz."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 01.07.2024. In den Amtsblättern des Landkreises Diepholz 2024 und 2025 wurde keine Änderungssatzung gefunden."
+    },
+    {
+      "id": "sparkasse-hannover-svn",
+      "source": "sparkasse-hannover",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 7 · Spalte Verband · PDF-S. 1",
+            "extract": "Sparkasse Hannover · Hannover · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; der Text der Sparkassensatzung ist nicht abgerufen. Den Träger bestimmt das Gesetz. Die Fusion mit der Stadtsparkasse Burgdorf zum 01.01.2026 liegt nach dem Stichtag."
+    },
+    {
+      "id": "region-hannover-sparkasse-hannover",
+      "source": "region-hannover",
+      "target": "sparkasse-hannover",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "nspg-33a",
+            "location": "§ 33a Abs. 2 NSpG",
+            "extract": "Träger der Sparkasse ist die Region Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; der Text der Sparkassensatzung ist nicht abgerufen. Den Träger bestimmt das Gesetz. Die Fusion mit der Stadtsparkasse Burgdorf zum 01.01.2026 liegt nach dem Stichtag."
+    },
+    {
+      "id": "zv-sparkasse-lueneburg-svn",
+      "source": "zv-sparkasse-lueneburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden."
+    },
+    {
+      "id": "sparkasse-lueneburg-svn",
+      "source": "sparkasse-lueneburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-lueneburg-satzung-2015",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 229 (PDF-S. 29)",
+            "extract": "Die Sparkasse ist Mitglied des Sparkassenverbandes Niedersachsen."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 154 · Spalte Verband · PDF-S. 4",
+            "extract": "Sparkasse Lüneburg · Lüneburg · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-lueneburg-satzung-2015",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 231 (PDF-S. 31)",
+          "extract": "Diese Satzung tritt am Tag nach ihrer öffentlichen Bekanntmachung in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Sparkassensatzung gilt seit 17.07.2015. In den Amtsblättern des Landkreises Lüneburg 2015–2025 wurde keine Änderung gefunden."
+    },
+    {
+      "id": "zv-sparkasse-lueneburg-sparkasse-lueneburg",
+      "source": "zv-sparkasse-lueneburg",
+      "target": "sparkasse-lueneburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Der Verband ist Träger der Zweckverbandsparkasse Sparkasse Lüneburg (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
+            "source": "spk-lueneburg-satzung-2015",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 229 (PDF-S. 29)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Lüneburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden. Die Sparkassensatzung gilt seit 17.07.2015. In den Amtsblättern des Landkreises Lüneburg 2015–2025 wurde keine Änderung gefunden."
+    },
+    {
+      "id": "landkreis-lueneburg-zv-sparkasse-lueneburg",
+      "source": "landkreis-lueneburg",
+      "target": "zv-sparkasse-lueneburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Lüneburg und die Hansestadt Lüneburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Der Landkreis Lüneburg ist laut Verbandsordnung zu 60 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "An dem Verband sind der Landkreis Lüneburg mit 60 % und die Hansestadt Lüneburg mit 40 % beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lueneburg-zv-sparkasse-lueneburg",
+      "source": "stadt-lueneburg",
+      "target": "zv-sparkasse-lueneburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Lüneburg und die Hansestadt Lüneburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
+      "note": {
+        "value": "Die Hansestadt Lüneburg ist laut Verbandsordnung zu 40 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-lueneburg-verbandsordnung-2025",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 433 (PDF-S. 46)",
+            "extract": "An dem Verband sind der Landkreis Lüneburg mit 60 % und die Hansestadt Lüneburg mit 40 % beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rotenburg-osterholz-svn",
+      "source": "zv-sparkasse-rotenburg-osterholz",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+    },
+    {
+      "id": "sparkasse-rotenburg-osterholz-svn",
+      "source": "sparkasse-rotenburg-osterholz",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-rotenburg-osterholz-satzung",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 521 (PDF-S. 22)",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 134 · Spalte Verband · PDF-S. 4",
+            "extract": "Sparkasse Rotenburg Osterholz · Zeven · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+    },
+    {
+      "id": "zv-sparkasse-rotenburg-osterholz-sparkasse-rotenburg-osterholz",
+      "source": "zv-sparkasse-rotenburg-osterholz",
+      "target": "sparkasse-rotenburg-osterholz",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Der Verband ist Träger der Sparkasse Rotenburg Osterholz (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
+            "source": "spk-rotenburg-osterholz-satzung",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 521 (PDF-S. 22)",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Rotenburg Osterholz."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+    },
+    {
+      "id": "landkreis-rotenburg-zv-sparkasse-rotenburg-osterholz",
+      "source": "landkreis-rotenburg",
+      "target": "zv-sparkasse-rotenburg-osterholz",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden „Verband“ genannt - sind die Landkreise Rotenburg (Wümme) und Osterholz."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
+      "note": {
+        "value": "Der Landkreis Rotenburg (Wümme) ist laut Verbandsordnung zu 59 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "An dem Verband sind der Landkreis Rotenburg (Wümme) mit 59 % und der Landkreis Osterholz mit 41 % beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-osterholz-zv-sparkasse-rotenburg-osterholz",
+      "source": "landkreis-osterholz",
+      "target": "zv-sparkasse-rotenburg-osterholz",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "Verbandsmitglieder des Zweckverbandes - im Folgenden „Verband“ genannt - sind die Landkreise Rotenburg (Wümme) und Osterholz."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
+      "note": {
+        "value": "Der Landkreis Osterholz ist laut Verbandsordnung zu 41 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+        "evidence": [
+          {
+            "source": "zv-rotenburg-osterholz-verbandsordnung",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 524 (PDF-S. 25)",
+            "extract": "An dem Verband sind der Landkreis Rotenburg (Wümme) mit 59 % und der Landkreis Osterholz mit 41 % beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-celle-gifhorn-wolfsburg-svn",
+      "source": "sparkasse-celle-gifhorn-wolfsburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+            "location": "§ 1 Abs. 4 · Amtsblatt S. 661 (PDF-S. 21)",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 51 · Spalte Verband · PDF-S. 2",
+            "extract": "Sparkasse Celle-Gifhorn-Wolfsburg · Gifhorn · SVN"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+          "location": "§ 14 Abs. 1 · Amtsblatt S. 665 (PDF-S. 25)",
+          "extract": "Diese Satzung tritt am 1. September 2019 in Kraft.",
+          "asOf": null
+        }
+      ],
+      "open": "Die Satzung gilt seit 01.09.2019. Die Verbandsordnung vom 30.04.2019 wurde nicht gefunden; die Mitglieder des Zweckverbands sind offen. In den Amtsblättern des Landkreises Gifhorn und der Stadt Wolfsburg 2019–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+    },
+    {
+      "id": "zv-sparkasse-celle-gifhorn-wolfsburg-sparkasse-celle-gifhorn-wolfsburg",
+      "source": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "target": "sparkasse-celle-gifhorn-wolfsburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-satzung-2019",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 661 (PDF-S. 21)",
+            "extract": "Träger (§ 5, 30 NSpG) ist der Sparkassenzweckverband Celle-Gifhorn-Wolfsburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 01.09.2019. Die Verbandsordnung vom 30.04.2019 wurde nicht gefunden; die Mitglieder des Zweckverbands sind offen. In den Amtsblättern des Landkreises Gifhorn und der Stadt Wolfsburg 2019–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+    },
+    {
+      "id": "sparkasse-nienburg-svn",
+      "source": "sparkasse-nienburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-satzung-2018",
+            "location": "§ 1 Abs. 4 · PDF-S. 2",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 225 · Spalte Verband · PDF-S. 6",
+            "extract": "Sparkasse Nienburg · Nienburg/Weser · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Sparkassensatzung in der Fassung vom 12.07.2018 wurde am 31.07.2018 in „Die Harke“ und der „Kreiszeitung“ bekannt gemacht; das Inkrafttreten der 2. Änderung ist nicht sicher belegt. In den Amtsblättern des Landkreises Nienburg seit Beginn des Online-Archivs am 10.11.2021 wurde keine Änderungssatzung gefunden; die Zeit davor und die Tageszeitungen sind nicht geprüft. Die Mitglieder des Zweckverbands sind offen."
+    },
+    {
+      "id": "zv-sparkasse-nienburg-sparkasse-nienburg",
+      "source": "zv-sparkasse-nienburg",
+      "target": "sparkasse-nienburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-satzung-2018",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung in der Fassung vom 12.07.2018 wurde am 31.07.2018 in „Die Harke“ und der „Kreiszeitung“ bekannt gemacht; das Inkrafttreten der 2. Änderung ist nicht sicher belegt. In den Amtsblättern des Landkreises Nienburg seit Beginn des Online-Archivs am 10.11.2021 wurde keine Änderungssatzung gefunden; die Zeit davor und die Tageszeitungen sind nicht geprüft. Die Mitglieder des Zweckverbands sind offen."
     }
   ],
-  "gaps": "In Niedersachsen sind erst sieben Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Emsland, LeerWittmund, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). Die Mitgliedsgemeinden des Sparkassenzweckverbands Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
+  "gaps": "In Niedersachsen sind erst 13 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -1762,7 +2799,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "7 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Emsland, LeerWittmund, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). 30 Sparkassen fehlen. Die Mitgliedsgemeinden des Sparkassenzweckverbands Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
+      "reason": "13 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen). 24 Sparkassen fehlen. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
@@ -1804,7 +2841,23 @@
         "stadt-leer",
         "stadt-weener",
         "zv-sparkasse-scheessel",
-        "sparkasse-scheessel"
+        "sparkasse-scheessel",
+        "landkreis-diepholz",
+        "kreissparkasse-diepholz",
+        "region-hannover",
+        "sparkasse-hannover",
+        "zv-sparkasse-lueneburg",
+        "sparkasse-lueneburg",
+        "landkreis-lueneburg",
+        "stadt-lueneburg",
+        "zv-sparkasse-rotenburg-osterholz",
+        "sparkasse-rotenburg-osterholz",
+        "landkreis-rotenburg",
+        "landkreis-osterholz",
+        "zv-sparkasse-celle-gifhorn-wolfsburg",
+        "sparkasse-celle-gifhorn-wolfsburg",
+        "zv-sparkasse-nienburg",
+        "sparkasse-nienburg"
       ],
       "regions": ["ni"]
     }

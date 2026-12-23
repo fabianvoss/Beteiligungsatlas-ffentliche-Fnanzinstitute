@@ -437,6 +437,84 @@
               "asOf": "2025-12-31"
             }
           ]
+        },
+        {
+          "id": "sparkasse-hannover",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 7 · PDF-S. 1",
+              "extract": "Sparkasse Hannover · Hannover · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-celle-gifhorn-wolfsburg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 51 · PDF-S. 2",
+              "extract": "Sparkasse Celle-Gifhorn-Wolfsburg · Gifhorn · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-diepholz",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 53 · PDF-S. 2",
+              "extract": "Kreissparkasse Diepholz · Syke · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-rotenburg-osterholz",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 134 · PDF-S. 4",
+              "extract": "Sparkasse Rotenburg Osterholz · Zeven · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-lueneburg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 154 · PDF-S. 4",
+              "extract": "Sparkasse Lüneburg · Lüneburg · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-nienburg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 225 · PDF-S. 6",
+              "extract": "Sparkasse Nienburg · Nienburg/Weser · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
         }
       ]
     },
