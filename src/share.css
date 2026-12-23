@@ -1,34 +1,31 @@
 .holdings {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
+}
+.holdings button {
+  gap: 7px;
+  padding: 8px 15px 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  font-size: 14px;
+  color: #d5d6e2;
+  white-space: nowrap;
+}
+.holdings button[aria-pressed="true"] {
+  color: #0b1020;
+  background: var(--blue);
+  border-color: var(--blue);
 }
 .holdings p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
   color: var(--muted);
-  max-width: 330px;
-}
-.view-switch button:disabled {
-  opacity: 0.45;
-  cursor: default;
-  background: none;
 }
 .edge.computed .stroke {
   stroke-dasharray: 9 6;
   stroke-width: 1.7;
   opacity: 0.95;
-}
-.edge.step {
-  opacity: 0.62;
-}
-.edge.traced {
-  opacity: 1;
-}
-.edge.traced .stroke {
-  stroke: white;
-  stroke-width: 2.2;
-  opacity: 1;
 }
 .edge.unproven .stroke {
   stroke-dasharray: 0.1 6;
@@ -51,22 +48,14 @@
   line-height: 1.25;
   opacity: 0.85;
 }
-.space .planet.member > span {
-  width: max-content;
-  max-width: var(--room);
-  white-space: normal;
-  line-height: 1.25;
-  text-align: left;
-  text-wrap: balance;
-}
-.space .planet.member.left > span {
-  text-align: right;
-}
 .legend .dashes {
   width: 22px;
   height: 0;
   border-radius: 0;
   border-top: 2px dashed #76b8ff;
+}
+.legend .solid {
+  border-top-style: solid;
 }
 .legend .dots {
   border-top-style: dotted;
@@ -78,25 +67,25 @@
     animation: appear 0.45s ease-out;
   }
 }
-@media (max-width: 880px) {
-  .space .planet.member:not(.branching) > span {
-    max-width: 122px;
-    text-align: center;
-  }
-}
 @media (max-width: 540px) {
   .quote small {
     font-size: 9.5px;
   }
 }
 @media (max-width: 760px) {
+  /* The note stands below. Its line stays free, so that the net keeps its place. */
   .holdings {
     width: 100%;
-    min-height: 46px;
-    gap: 8px;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .holdings button {
+    font-size: 13px;
+    padding: 6px 13px 6px 9px;
   }
   .holdings p {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 .panel h4 {

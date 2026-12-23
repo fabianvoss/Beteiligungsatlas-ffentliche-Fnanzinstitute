@@ -36,11 +36,11 @@ export function useNavigation() {
     visit(overview);
     setHistory([]);
   }
-  /** Whether the focus shows total instead of direct holdings. Independent of the history. */
-  const [total, setTotal] = useState(false);
-  function showTotal(next: boolean) {
+  /** Whether the focus shows indirect holdings without those between. Independent of the history. */
+  const [indirect, setIndirect] = useState(false);
+  function showIndirect(next: boolean) {
     setAnimate(true);
-    setTotal(next);
+    setIndirect(next);
   }
   return {
     view,
@@ -50,8 +50,8 @@ export function useNavigation() {
     focus,
     back,
     reset,
-    total,
-    showTotal,
+    indirect,
+    showIndirect,
   };
 }
 export type Navigation = ReturnType<typeof useNavigation>;

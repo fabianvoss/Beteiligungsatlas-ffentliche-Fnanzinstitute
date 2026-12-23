@@ -11,54 +11,181 @@ const trust = (source: string, target: string) => ({
   role: { value: "Treuhand", evidence },
 });
 type Net = ReturnType<typeof atlas.capitalNet>;
-const totals = (list: Net["stakes"]) =>
+const totals = ({ stakes }: Net) =>
   Object.fromEntries(
-    list.map((s) => [
+    stakes.map((s) => [
       s.source + " > " + s.target,
       s.share.total.bp ?? s.share.total.state,
     ]),
   );
 
-test("Das Netz um eine Institution enthält beide Richtungen samt Zwischengesellschaften mit dem Gesamtanteil", () => {
-  const net = loadAtlas(
-    snapshotOf([
-      ["A", "B", "50/100"],
-      ["A", "C", "10/100"],
-      ["B", "C", "40/100"],
-      ["C", "D", "50/100"],
-      ["X", "Y", "10/100"],
-    ]),
-  ).capitalNet("C");
-  assert.deepEqual(totals(net.stakes), {
-    "A > C": 3000,
-    "B > C": 4000,
-    "C > D": 5000,
+const full = { structure: "vollständig" };
+
+test("Das Netz um eine Institution endet bei den Eigentümern am Ende der Kette und bei den erreichten Beteiligungen", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["A", "Holding", "50/100"],
+        ["B", "Holding", "50/100"],
+        ["A", "Ziel", "10/100"],
+        ["Holding", "Ziel", "90/100"],
+        ["Ziel", "Zwischen", "50/100"],
+        ["Zwischen", "Enkel", "50/100"],
+        ["X", "Y", "10/100"],
+      ],
+      { structure: { Holding: "vollständig", Ziel: "vollständig" } },
+    ),
+  );
+  const net = capitalNet("Ziel");
+  assert.deepEqual(totals(net), {
+    "A > Ziel": 5500,
+    "B > Ziel": 4500,
+    "Ziel > Enkel": 2500,
   });
-  assert.deepEqual(net.steps.map((s) => s.id).sort(), [
-    "A-B",
-    "A-C",
-    "B-C",
-    "C-D",
-  ]);
-  assert.equal(net.differs, true);
+  assert.deepEqual(net.skipped, { above: ["Holding"], below: ["Zwischen"] });
+  // The way over the hidden company stays part of the calculation.
+  assert.deepEqual(
+    net.stakes.map((s) => [s.source, s.indirect, s.share.paths.length]),
+    [
+      ["A", true, 2],
+      ["B", true, 1],
+      ["Ziel", true, 1],
+    ],
+  );
 });
 
-test("Ohne mittelbare Beteiligung und Treuhand unterscheidet sich das Netz nicht von den erfassten Quoten", () => {
+test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   const { capitalNet } = loadAtlas(
     snapshotOf([
       ["A", "B", "50/100"],
       ["C", "B", "10/100"],
     ]),
   );
-  assert.equal(capitalNet("B").differs, false);
-  assert.equal(reference.capitalNet("nordlb").differs, false);
+  const none = { above: [], below: [] };
+  assert.deepEqual(capitalNet("B").skipped, none);
+  assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
   // A member without a recorded Verbandsanteil.
-  assert.deepEqual(atlas.capitalNet("ksk-kusel").stakes, []);
-  assert.equal(atlas.capitalNet("ksk-kusel").differs, false);
+  assert.deepEqual(atlas.capitalNet("ksk-kusel"), {
+    stakes: [],
+    skipped: none,
+  });
+});
+
+test("Ein nur teilweise erfasster Halter bleibt mit vollem Anteil stehen, seine Halter kommen nicht hinzu", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Land", "Lücke", "20/100"],
+        ["Land", "Bank", "100/100"],
+        ["Lücke", "Ziel", "60/100"],
+        ["Rest", "Ziel", "10/100"],
+        ["Bank", "Ziel", "30/100"],
+      ],
+      { structure: { Bank: "vollständig", Ziel: "vollständig" } },
+    ),
+  );
+  const net = capitalNet("Ziel");
+  assert.deepEqual(totals(net), {
+    "Lücke > Ziel": 6000,
+    "Rest > Ziel": 1000,
+    "Land > Ziel": 3000,
+  });
+  assert.deepEqual(net.skipped.above, ["Bank"]);
+  // Part of what the Land holds stands with the company in the net.
+  assert.deepEqual(
+    net.stakes.map((s) => [s.source, s.partial, s.elsewhere]),
+    [
+      ["Lücke", false, []],
+      ["Rest", false, []],
+      ["Land", true, ["Lücke"]],
+    ],
+  );
+});
+
+test("Hinter einem Regionalverband wird nicht weitergerechnet, hinter einem Sparkassenzweckverband schon", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Kasse", "Regionalverband", "100/100"],
+        ["Kreis", "Zweckverband", "100/100"],
+        ["Regionalverband", "Bank", "40/100"],
+        ["Zweckverband", "Bank", "60/100"],
+      ],
+      {
+        institution: {
+          Regionalverband: { kind: "Verband", ...full },
+          Zweckverband: {
+            kind: "Verband",
+            type: "Sparkassenzweckverband",
+            ...full,
+          },
+          Bank: { kind: "Bank", ...full },
+        },
+      },
+    ),
+  );
+  assert.deepEqual(totals(capitalNet("Bank")), {
+    "Regionalverband > Bank": 4000,
+    "Kreis > Bank": 6000,
+  });
+  // Seen from below, only the Zweckverband is a mere link.
+  assert.deepEqual(totals(capitalNet("Kasse")), {
+    "Kasse > Regionalverband": 10000,
+    "Kasse > Bank": 4000,
+  });
+  assert.deepEqual(totals(capitalNet("Kreis")), { "Kreis > Bank": 6000 });
+  assert.deepEqual(capitalNet("Kreis").skipped, {
+    above: [],
+    below: ["Zweckverband"],
+  });
+});
+
+test("Sind alle Halter bekannt, aber Anteile offen, stehen die Halter mit offenem Anteil da", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["A", "Holding", null],
+        ["B", "Holding", null],
+        ["Holding", "Ziel", "100/100"],
+      ],
+      { structure: { Holding: "vollständig" } },
+    ),
+  );
+  assert.deepEqual(totals(capitalNet("Ziel")), {
+    "A > Ziel": "offen",
+    "B > Ziel": "offen",
+  });
+});
+
+test("Wechselseitig Beteiligte bleiben stehen, auch wenn alle ihre Halter erfasst sind", () => {
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["A", "B", "100/100"],
+        ["B", "A", "100/100"],
+        ["B", "Ziel", "30/100"],
+        ["Ziel", "C", "50/100"],
+        ["C", "Ziel", "20/100"],
+      ],
+      { structure: { A: "vollständig", B: "vollständig" } },
+    ),
+  );
+  const net = capitalNet("Ziel");
+  assert.deepEqual(totals(net), {
+    "B > Ziel": 3000,
+    "C > Ziel": 2000,
+    "Ziel > C": "offen",
+  });
+  assert.deepEqual(net.skipped, { above: [], below: [] });
+  // The effect of the circle on the total is unsettled.
+  assert.deepEqual(
+    net.stakes.map((s) => s.partial),
+    [true, true, false],
+  );
 });
 
 test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigenen Kapital", () => {
-  const { capitalNet } = loadAtlas(
+  const { entrusted, capitalNet } = loadAtlas(
     snapshotOf(
       [
         ["Geber", "Ziel", "10/100"],
@@ -68,31 +195,101 @@ test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigen
       { relationships: [trust("Geber", "Hand")] },
     ),
   );
-  const giver = capitalNet("Geber");
-  assert.deepEqual(totals(giver.stakes), {
+  assert.deepEqual(entrusted("Geber", "Ziel"), ["Hand"]);
+  assert.deepEqual(entrusted("Geber", "Tochter"), ["Hand"]);
+  assert.deepEqual(entrusted("Hand", "Ziel"), []);
+  assert.deepEqual(totals(capitalNet("Ziel")), {
     "Geber > Ziel": 1000,
-    "Geber > Tochter": 500,
+    "Hand > Ziel": 3000,
+    "Ziel > Tochter": 5000,
   });
-  const entrusted = (net: Net) =>
-    net.trusts.map((t) => [t.source, t.trustee, t.target, t.share.total.bp]);
-  assert.deepEqual(entrusted(giver), [
-    ["Geber", "Hand", "Ziel", 3000],
-    ["Geber", "Hand", "Tochter", 1500],
-  ]);
-  assert.deepEqual(entrusted(capitalNet("Ziel")), [
-    ["Geber", "Hand", "Ziel", 3000],
-  ]);
-  assert.deepEqual(entrusted(capitalNet("Hand")), []);
+  assert.deepEqual(atlas.entrusted("dsgv-ev", "helaba"), ["beta"]);
 });
 
-test("DSGV e.V. ist an der Helaba nur über seine Treuhänderin beteiligt", () => {
-  for (const id of ["dsgv-ev", "helaba"]) {
-    const net = atlas.capitalNet(id);
-    assert.deepEqual(
-      net.trusts.map((t) => [t.source, t.trustee, t.target, t.share.total.bp]),
-      [["dsgv-ev", "beta", "helaba", 411]],
+/** The shares on one side of the net around an institution, in basis points. */
+const side = (id: string, from: "source" | "target", to: "source" | "target") =>
+  Object.fromEntries(
+    atlas
+      .capitalNet(id)
+      .stakes.filter((s) => s[from] === id)
+      .map((s) => [s[to], s.share.total.bp ?? s.share.total.state]),
+  );
+const owners = (id: string) => side(id, "target", "source");
+const investments = (id: string) => side(id, "source", "target");
+
+test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der Kette", () => {
+  assert.deepEqual(owners("bayernlb"), { by: 8017, svb: 1983 });
+  assert.deepEqual(atlas.capitalNet("bayernlb").skipped.above, [
+    "bayernlb-holding",
+  ]);
+  assert.deepEqual(owners("nordlb"), {
+    ni: 5811,
+    svn: 888,
+    st: 622,
+    gamma: 1189,
+    delta: 1189,
+    sbv: 178,
+    szv: 123,
+  });
+  assert.deepEqual(owners("sparkasse-osnabrueck"), {
+    "stadt-osnabrueck": 5000,
+    "landkreis-osnabrueck": 5000,
+  });
+  assert.deepEqual(owners("sparkasse-goettingen"), {
+    "stadt-goettingen": "offen",
+    "landkreis-goettingen": "offen",
+  });
+  // A Bank between two others remains, a holding does not.
+  const country = investments("ni");
+  assert.equal(country.nordlb, 5811);
+  assert.equal(country.nbank, 10000);
+  assert.ok(!("hanbg" in country));
+});
+
+test("Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %", () => {
+  const checked = atlas.graph.institutions.filter(({ id }) => {
+    const { structure, association, stakes } = atlas.profile(id);
+    const complete = {
+      Kapitalquote: structure.status === "vollständig",
+      Verbandsanteil: !!association?.complete,
+      "Alleinige Trägerschaft": stakes.rows.length > 0,
+    }[stakes.basis];
+    if (!complete) return false;
+    const shares = atlas
+      .capitalNet(id)
+      .stakes.filter((s) => s.target === id)
+      .map((s) => s.share.total);
+    if (shares.some((s) => s.state !== "berechnet")) return false;
+    const sum = shares.reduce(
+      (all, { value }) =>
+        all + Number(value!.numerator) / Number(value!.denominator),
+      0,
     );
-    assert.ok(net.stakes.every((s) => s.source !== "dsgv-ev"));
-    assert.equal(net.differs, true);
+    // Published quotes are themselves rounded.
+    const exact = shares.every((s) => s.exact);
+    assert.ok(Math.abs(sum - 1) < (exact ? 1e-9 : 0.0005), `${id}: ${sum}`);
+    return true;
+  });
+  assert.ok(checked.length > 40, String(checked.length));
+});
+
+test("Jeder Sparkassenzweckverband ist als solcher gekennzeichnet, kein anderer Verband", () => {
+  for (const { id } of atlas.graph.institutions) {
+    const { kind, name, type } = atlas.profile(id);
+    assert.equal(
+      type === "Sparkassenzweckverband",
+      kind === "Verband" &&
+        /sparkassenzweckverband|zweckverband der sparkasse/i.test(name ?? ""),
+      id,
+    );
   }
+  assert.throws(
+    () =>
+      loadAtlas(
+        snapshotOf([["A", "B", "50/100"]], {
+          institution: { A: { type: "Sparkassenzweckverband" } },
+        }),
+      ),
+    /Sparkassenzweckverband ohne Verband: A/,
+  );
 });

@@ -140,10 +140,18 @@ export function capitalShares(
     id: string,
   ) => Pick<
     ProfileData,
-    "kind" | "structure" | "capital" | "capitalBasis" | "association" | "stakes"
+    | "kind"
+    | "type"
+    | "structure"
+    | "capital"
+    | "capitalBasis"
+    | "association"
+    | "stakes"
   >,
   /** Kinds of relationships that do not count. */
   hidden: string[] = [],
+  /** Institutions whose own holders do not count. */
+  ends: Set<string> = new Set(),
 ) {
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
@@ -273,7 +281,7 @@ export function capitalShares(
   }
   function holdings(id: string) {
     const { basis, rows } = profile(id).stakes;
-    return hidden.includes(basisKinds[basis]) ? [] : rows;
+    return ends.has(id) || hidden.includes(basisKinds[basis]) ? [] : rows;
   }
   function chains(
     source: string,
@@ -364,7 +372,7 @@ export function capitalShares(
     ? []
     : proven.filter((r) => r.kinds.includes("Treuhand"));
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
-  function entrusted(source: string, target: string) {
+  function trusteesBetween(source: string, target: string) {
     const leading = reach(target, previous);
     return trustees.filter((r) => {
       if (!leading.has(r.target) || r.target === source) return false;
@@ -585,7 +593,7 @@ export function capitalShares(
     );
     const trusts = new Set([
       ...trustees.filter((r) => holders.has(r.target)),
-      ...entrusted(source, target),
+      ...trusteesBetween(source, target),
     ]);
     /** A trustee beside the holder's own capital says nothing about that capital. */
     const beside = (r: Connection) =>
@@ -606,55 +614,103 @@ export function capitalShares(
       },
     };
   }
-  /** What an institution holds and who holds it, in total along every chain. */
-  function capitalNet(id: string) {
-    const { holders, investments } = capitalChains(id);
-    const stakes = [
-      ...holders.map((h) => ({ ...h, source: h.id, target: id })),
-      ...investments.map((i) => ({ ...i, source: id, target: i.id })),
-    ].map(({ source, target, indirect }) => ({
-      source,
-      target,
-      indirect,
-      share: calculate(source, target),
-    }));
-    /** Holdings of a trustee, beside and never within the own capital of the one it acts for. */
-    const trusts = trustees.flatMap((r) => {
-      const targets =
-        r.source === id
-          ? capitalChains(r.target).investments.map((i) => i.id)
-          : holders.some((h) => h.id === r.target)
-            ? [id]
-            : [];
-      return targets
-        .filter((target) => target !== r.source)
-        .map((target) => ({
-          connection: r.id,
-          source: r.source,
-          trustee: r.target,
-          target,
-          share: calculate(r.target, target),
-        }));
-    });
-    const steps = new Map(
-      [...stakes, ...trusts]
-        .flatMap(({ share }) => share.paths)
-        .flatMap((p) => p.steps)
-        .map(({ id, source, target, basis }) => [
-          id,
-          { id, source, target, basis },
-        ]),
+  /** Trustees that hold a stake in the target on behalf of the source, beside and never within its own. */
+  const entrusted = (source: string, target: string) =>
+    trustees
+      .filter((r) => r.source === source && r.target !== target)
+      .map((r) => r.target)
+      .filter((trustee) => reach(trustee, below).has(target));
+
+  const isCircular = (id: string) =>
+    above(id).some((holder) => upstream(holder).has(id));
+  /** Whether the chain of holders ends here, because nobody is recorded behind or not everybody. */
+  function isEnd(id: string) {
+    const { kind, type, structure, stakes } = profile(id);
+    return (
+      !holdings(id).length ||
+      (kind === "Verband" && type !== "Sparkassenzweckverband") ||
+      (stakes.basis === "Kapitalquote"
+        ? structure.status !== "vollständig"
+        : structure.status === "teilweise") ||
+      isCircular(id)
     );
+  }
+  /** Whether an institution only passes on what is held through it. */
+  function isLink(id: string) {
+    const { kind, type } = profile(id);
+    return (
+      (kind === "Gesellschaft" || type === "Sparkassenzweckverband") &&
+      below(id).length > 0 &&
+      !isCircular(id)
+    );
+  }
+  /** The holders at the end of every chain above an institution and those between, nearest first. */
+  function owners(id: string) {
+    const last = new Set<string>();
+    // The institution itself comes first, so that the walk starts there.
+    const between = new Set([id]);
+    for (const at of between)
+      for (const holder of above(at))
+        if (holder !== id) (isEnd(holder) ? last : between).add(holder);
+    between.delete(id);
+    return { last, between };
+  }
+  /**
+   * An institution between the owners at the end of the chain and all that it holds.
+   * Links between them are skipped, their part remains in the shares.
+   */
+  function capitalNet(id: string) {
+    const { last, between } = owners(id);
+    const upwards = capitalShares(connections, profile, hidden, last);
+    const reached = [...reach(id, below)].filter((other) => other !== id);
+    const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
+      paths.some((p) => p.steps.length > 1);
     return {
-      stakes,
-      trusts,
-      /** The single holdings behind these totals, unproven ones included. */
-      steps: [...steps.values()],
-      /** Whether this shows more than the single holdings of the institution. */
-      differs: trusts.length > 0 || stakes.some((s) => s.indirect),
+      stakes: [
+        ...[...last].map((source) => {
+          const share = upwards.calculate(source, id);
+          const all = calculate(source, id);
+          return {
+            source,
+            target: id,
+            share,
+            indirect: isIndirect(share),
+            /** The holder has more or unsettled shares behind other ends. */
+            partial:
+              share.total.state === "berechnet" &&
+              (all.paths.length > share.paths.length ||
+                all.total.state === "offen"),
+            /** The ends that stand for the rest. */
+            elsewhere: [
+              ...new Set(
+                all.paths.flatMap((p) =>
+                  p.steps
+                    .slice(1)
+                    .map((s) => s.source)
+                    .filter((other) => last.has(other)),
+                ),
+              ),
+            ],
+          };
+        }),
+        ...reached
+          .filter((other) => !isLink(other))
+          .map((target) => {
+            const share = calculate(id, target);
+            return {
+              source: id,
+              target,
+              share,
+              indirect: isIndirect(share),
+              partial: false,
+              elsewhere: [] as string[],
+            };
+          }),
+      ],
+      skipped: { above: [...between], below: reached.filter(isLink) },
     };
   }
-  return { capitalShare, capitalChains, capitalNet };
+  return { capitalShare, capitalChains, capitalNet, entrusted, calculate };
 }
 export type CapitalShare = ReturnType<
   ReturnType<typeof capitalShares>["capitalShare"]

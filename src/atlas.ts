@@ -80,6 +80,8 @@ const institution = z.strictObject({
     "Kommune",
     "Unselbstständige Einheit",
   ]),
+  /** Set for a Verband that exists to hold a Sparkasse for its members, unlike a Regionalverband. */
+  type: z.literal("Sparkassenzweckverband").optional(),
   aliases: z.array(text).default([]),
   identity: evidence,
   context: evidence,
@@ -230,7 +232,9 @@ function validate(data: Snapshot) {
       .filter((i) => i.kind === "Unselbstständige Einheit")
       .map((i) => i.id),
   );
-  for (const i of institutions)
+  for (const i of institutions) {
+    if (i.type && i.kind !== "Verband")
+      throw Error(i.type + " ohne Verband: " + i.id);
     if (
       units.has(i.id) &&
       (i.structure !== "entfällt" || i.capital || i.capitalBasis)
@@ -238,6 +242,7 @@ function validate(data: Snapshot) {
       throw Error(
         "Unselbstständige Einheit mit eigener Kapitalstruktur: " + i.id,
       );
+  }
   for (const row of coverage) {
     unique(row.institutions ?? []);
     unique(row.regions ?? []);
@@ -764,7 +769,10 @@ export function loadAtlas(input: unknown) {
     return value;
   }
   const { asOf, updated, scope, gaps, sources, coverage } = data;
-  const shares = capitalShares(connections, profile);
+  const { capitalShare, capitalChains, capitalNet, entrusted } = capitalShares(
+    connections,
+    profile,
+  );
   return {
     asOf,
     updated,
@@ -776,13 +784,14 @@ export function loadAtlas(input: unknown) {
     profile,
     relationship,
     search,
-    ...shares,
+    capitalShare,
+    capitalChains,
+    entrusted,
     /** Relationships of a hidden kind do not count either. */
     capitalNet: (id: string, hidden: string[] = []) =>
-      (hidden.length
-        ? capitalShares(connections, profile, hidden)
-        : shares
-      ).capitalNet(id),
+      hidden.length
+        ? capitalShares(connections, profile, hidden).capitalNet(id)
+        : capitalNet(id),
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
