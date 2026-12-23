@@ -12,3 +12,4 @@
 - **2026-12-23**: Der Projektinhaber bestätigt für #56 die durchgerechnete Quote und wünscht sich dafür ein fokussiertes Netz um die gewählte Institution. Die Gesamtansicht bleibt davon unberührt.
 - **2026-12-23**: Der Projektinhaber möchte im Netz Knäuel statt gleicher Abstände. Aus einem Prototyp mit vier Anordnungen wählt er die einfachste: allein nach Verbindungen (#57, sofort). Feste Verbünde um Landesbanken lehnt er vorerst ab, weil auch Förderbanken, Versicherer und Sparkassen dazugehören. Nähe nach Höhe der Bindung wurde ebenfalls gezeigt und nicht gewählt.
 - **2026-12-23**: Recherche-Tickets ohne offene Vorgänger: #11, #18, #24, #25, #29, #35, #39, #40, #41, #42.
+- **2026-12-23**: Veröffentlicht: Netz nach Verbindungen (#57), Paket 1 der Sparkassen (#58, 7 von 37) und der Schalter „Unmittelbar | Gesamt“ (#56, `bbfeb20`). Kurz darauf folgte Paket 2 (#61, `2e050ed`, 13 von 37). Paket 3 ist begonnen.

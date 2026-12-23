@@ -13,5 +13,7 @@
 - **2026-12-23**: Der Projektinhaber erlaubt, die Modellstufe einer ganzen Aufgabenart anzuheben, wenn kleinere Modelle dort häufig schlechte Ergebnisse liefern.
 - **2026-12-23**: Erfahrung aus der ersten Etappe: Die mittlere Modellstufe genügte für Recherche und Belegprüfung. Die Belegprüfung fand 5 Fehler in 91 Angaben, darunter eine übersehene Satzungsänderung. Der Review der Beteiligungsrechnung (große Stufe) fand zwei irreführende Anzeigen und einen Absturz. Beide Prüfungen bleiben Pflicht.
 - **2026-12-23**: Paket 1 der Sparkassen (#58): sechs Sparkassen in rund 30 Minuten recherchiert, Prüfung in rund 15 Minuten. 59 von 64 Angaben bestätigt, kein falscher Name, Träger oder Auszug. Die fünf Abweichungen betrafen Aussagen darüber, was nicht gefunden oder nicht geprüft wurde. Solche Negativaussagen brauchen dieselbe Sorgfalt wie Belege.
+- **2026-12-23**: Paket 2 der Sparkassen (#61): Alle Namen, Sitze, Träger und Auszüge bestätigt, wieder waren nur Negativaussagen falsch. Eine Satzung galt als „nicht gefunden“, stand aber im Amtsblatt; ein Bekanntmachungsdatum stand auf der letzten Seite derselben PDF; eine „nicht abrufbare“ Ausgabe öffnete sich im Browser. Die Belegprüfung sucht deshalb jede als fehlend vermerkte Quelle selbst noch einmal.
+- **2026-12-23**: Große Recherche-Sitzungen füllen ihren Kontext nach etwa zwei Paketen. Ab Paket 3 bekommt jedes Paket eine frische Sitzung, die auf dem vorherigen Branch aufsetzt.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
