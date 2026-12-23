@@ -183,12 +183,16 @@ test("Entfernte Zwischengesellschaften rücken fließend heran", async ({
   const company = node("SRV GmbH & Co. KG");
   await expect(company).toBeAttached();
   const samples = await company.evaluate(async (el) => {
-    const at = () => el.getBoundingClientRect().x;
+    // The way may run in any direction, depending on where the layout puts it.
+    const at = () => {
+      const { x, y } = el.getBoundingClientRect();
+      return `${x} ${y}`;
+    };
     const frame = () => new Promise(requestAnimationFrame);
     // Let the preceding change of focus come to rest first.
     const rest = async () => {
       const seen = [at()];
-      while (seen.length < 10 || seen.slice(-10).some((x) => x !== seen.at(-1)))
+      while (seen.length < 10 || seen.slice(-10).some((p) => p !== seen.at(-1)))
         (await frame(), seen.push(at()));
       return seen;
     };
@@ -199,14 +203,14 @@ test("Entfernte Zwischengesellschaften rücken fließend heran", async ({
     )!;
     button.click();
     while (at() === start) await frame();
-    return [start, ...(await rest())];
+    return [start, ...(await rest())].map((p) => p.split(" ").map(Number));
   });
   const [from, to] = [samples[0], samples.at(-1)!];
-  expect(
-    samples.some(
-      (x) => Math.min(from, to) + 5 < x && x < Math.max(from, to) - 5,
-    ),
-  ).toBe(true);
+  const apart = (a: number[], b: number[]) =>
+    Math.hypot(a[0] - b[0], a[1] - b[1]);
+  expect(samples.some((p) => apart(p, from) > 5 && apart(p, to) > 5)).toBe(
+    true,
+  );
   await expect(company).toBeInViewport();
 });
 
