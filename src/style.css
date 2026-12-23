@@ -457,10 +457,40 @@ main {
   display: none;
 }
 .distant-node .core {
-  transform: scale(0.6);
+  transform: scale(calc(0.6 * var(--emphasis, 1)));
 }
 .distant-node:hover .core {
-  transform: scale(0.85);
+  transform: scale(calc(0.85 * var(--emphasis, 1)));
+}
+.space .distant-node.planet > span.hub-label {
+  right: auto;
+  bottom: auto;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  font:
+    500 12px/16px Plex,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 3px #030a16,
+    0 0 3px #030a16,
+    0 0 6px #030a16;
+  pointer-events: none;
+}
+/* A name may cover a small light, never the other way round. */
+.space .distant-node:has(.hub-label) {
+  z-index: 1;
+}
+.lone-caption {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
 }
 body:has(dialog[open]) {
   overflow: hidden;

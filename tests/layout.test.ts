@@ -1,0 +1,216 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  hubLabels,
+  layout,
+  neighborhood,
+  spacing,
+  type Point,
+} from "../src/layout.ts";
+import type { Graph, Institution } from "../src/atlas.ts";
+
+function graph(
+  ids: string[],
+  links: [string, string][],
+  kind: Institution["kind"] = "Bank",
+): Graph {
+  return {
+    institutions: ids.map((id) => ({ id, short: id, kind })),
+    relationships: links.map(([source, target]) => ({
+      id: source + ">" + target,
+      source,
+      target,
+      bp: null,
+      kind: "Trägerschaft",
+      kinds: ["Trägerschaft"],
+    })),
+  };
+}
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const mean = (values: number[]) =>
+  values.reduce((a, b) => a + b, 0) / values.length;
+
+// Six hubs with seven own partners each, the hubs linked in a chain.
+const ids: string[] = [];
+const links: [string, string][] = [];
+for (let h = 0; h < 6; h++) {
+  ids.push("hub" + h);
+  if (h) links.push(["hub" + (h - 1), "hub" + h]);
+  for (let n = 0; n < 7; n++) {
+    ids.push(`leaf${h}-${n}`);
+    links.push([`leaf${h}-${n}`, "hub" + h]);
+  }
+}
+const clusters = graph(ids, links);
+
+test("Verbundene Institutionen stehen im Mittel näher beieinander als unverbundene", () => {
+  const { positions } = layout(clusters);
+  const linked: number[] = [],
+    unlinked: number[] = [];
+  const pairs = new Set(links.flatMap(([a, b]) => [a + " " + b, b + " " + a]));
+  ids.forEach((a, i) => {
+    for (const b of ids.slice(i + 1))
+      (pairs.has(a + " " + b) ? linked : unlinked).push(
+        distance(positions.get(a)!, positions.get(b)!),
+      );
+  });
+  assert.ok(
+    mean(linked) < mean(unlinked) / 2.5,
+    `${mean(linked)} ${mean(unlinked)}`,
+  );
+});
+
+function closest(positions: Iterable<Point>) {
+  const points = [...positions];
+  let min = Infinity;
+  points.forEach((a, i) => {
+    for (const b of points.slice(i + 1)) min = Math.min(min, distance(a, b));
+  });
+  return min;
+}
+
+test("Derselbe Bestand ergibt unabhängig von der Reihenfolge dieselbe Anordnung", () => {
+  const shuffled = {
+    institutions: [...clusters.institutions].reverse(),
+    relationships: [...clusters.relationships].reverse(),
+  };
+  assert.deepEqual(
+    [...layout(shuffled).positions].sort(),
+    [...layout(clusters).positions].sort(),
+  );
+});
+
+test("Die Art der Institution ändert die Anordnung nicht", () => {
+  assert.deepEqual(
+    layout(graph(ids, links, "Land")).positions,
+    layout(clusters).positions,
+  );
+});
+
+// A deterministic graph with hubs, shared partners and unconnected ones.
+function synthetic(count: number) {
+  const all = Array.from({ length: count }, (_, i) => "n" + i);
+  const hubs = Math.ceil(count / 20);
+  const edges: [string, string][] = [];
+  for (let i = hubs; i < count; i++) {
+    if (i % 9 === 0) continue;
+    edges.push([all[i], all[i % hubs]]);
+    if (i % 4 === 0) edges.push([all[i], all[(i * 7) % hubs]]);
+  }
+  for (let h = 1; h < hubs; h++) edges.push([all[h], all[0]]);
+  return graph(all, edges);
+}
+
+test("Institutionen überdecken sich nicht", () => {
+  for (const sample of [
+    clusters,
+    synthetic(9),
+    synthetic(140),
+    synthetic(1000),
+  ])
+    assert.ok(closest(layout(sample).positions.values()) >= spacing - 1e-9);
+});
+
+test("Institutionen ohne Beziehung stehen unter dem Netz und verkleinern es nicht", () => {
+  const lone = Array.from({ length: 13 }, (_, i) => "lone" + i);
+  const connected = layout(clusters);
+  const both = layout(graph([...ids, ...lone], links));
+  assert.ok(both.extent <= connected.extent * 1.05);
+  const floor = Math.max(...ids.map((id) => both.positions.get(id)!.y));
+  for (const id of lone) {
+    const { x, y } = both.positions.get(id)!;
+    assert.ok(
+      y >= floor + 0.5 && y <= both.extent && Math.abs(x) <= both.extent,
+    );
+  }
+});
+
+test("Ein kleines Netz bleibt in der Gesamtansicht nah genug für Symbole und Quoten", () => {
+  // The view draws full symbols up to an extent of 1 / 0.72.
+  const hub = ids.slice(0, 9);
+  assert.ok(
+    layout(
+      graph(
+        hub,
+        hub.slice(1).map((id) => [id, hub[0]]),
+      ),
+    ).extent < 1.38,
+  );
+});
+
+test("Ohne jede Beziehung stehen alle Institutionen im Bild", () => {
+  const { positions, extent } = layout(graph(ids, []));
+  assert.ok(closest(positions.values()) >= spacing - 1e-9);
+  for (const { x, y } of positions.values())
+    assert.ok(Math.abs(x) <= extent && Math.abs(y) <= extent);
+});
+
+test("Im Fokus verdeckt keine andere Institution die Auswahl oder ihre Nachbarn", () => {
+  const base = layout(synthetic(140));
+  for (const focus of ["n0", "n3", "n11", "n139"]) {
+    const { positions } = neighborhood(base, focus);
+    for (const id of [focus, ...base.neighbors.get(focus)!])
+      for (const [other, p] of positions)
+        if (other !== id)
+          assert.ok(
+            distance(p, positions.get(id)!) >= 0.45,
+            `${focus}: ${id} ${other}`,
+          );
+  }
+});
+
+test("Im Fokus bleibt zwischen der Auswahl und ihren Nachbarn alles frei", () => {
+  const base = layout(synthetic(140));
+  for (const focus of ["n0", "n3"]) {
+    const { positions, extent } = neighborhood(base, focus);
+    const center = positions.get(focus)!;
+    for (const [id, p] of positions)
+      if (id !== focus && !base.neighbors.get(focus)!.has(id))
+        assert.ok(distance(p, center) > extent + 0.3, `${focus}: ${id}`);
+  }
+});
+
+test("Die Anordnung bleibt auch für große Bestände schnell", (t) => {
+  for (const [count, limit] of [
+    [140, 1000],
+    [1000, 15000],
+  ]) {
+    const sample = synthetic(count);
+    const start = performance.now();
+    layout(sample);
+    const ms = performance.now() - start;
+    t.diagnostic(`${count} Institutionen: ${Math.round(ms)} ms`);
+    assert.ok(ms < limit);
+  }
+});
+
+test("Namen erhalten die stark vernetzten Institutionen, soweit Platz ist", () => {
+  const node = (id: string, x: number, degree: number) => ({
+    id,
+    x,
+    y: 100,
+    degree,
+  });
+  const labels = hubLabels(
+    [
+      node("klein", 40, 1),
+      node("groß", 200, 9),
+      node("dicht daneben", 230, 4),
+      node("Rand", 396, 3),
+    ],
+    400,
+    () => 60,
+  );
+  assert.deepEqual(
+    labels.map((label) => label.id),
+    ["groß", "dicht daneben", "Rand"],
+  );
+  // No two names overlap, and none leaves the picture.
+  labels.forEach((a, i) => {
+    assert.ok(a.x - 30 >= 0 && a.x + 30 <= 400);
+    for (const b of labels.slice(i + 1))
+      assert.ok(Math.abs(a.x - b.x) >= 60 || Math.abs(a.y - b.y) >= 16);
+  });
+  const crowd = Array.from({ length: 20 }, (_, i) => node("n" + i, 200, 3));
+  assert.ok(hubLabels(crowd, 400, () => 60).length < 6);
+});
