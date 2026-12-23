@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { percent } from "./model.ts";
+import { associationLabel, percent } from "./model.ts";
 import {
   relationshipKinds,
   type Graph,
@@ -24,6 +24,7 @@ import {
 } from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
+import { basisKinds } from "./shares.ts";
 
 const relationshipColors: Record<RelationshipKind, string> = {
   Kapitalbeteiligung: "#76b8ff",
@@ -320,8 +321,15 @@ export function Network({
   const recorded = new Map(
     total ? graph.relationships.map((e) => [e.source + " " + e.target, e]) : [],
   );
+  const stepKinds = new Map(
+    total?.steps.map((s) => [s.id, basisKinds[s.basis]]) ?? [],
+  );
   const holds = (edge?: Graph["relationships"][number]) =>
-    !!edge?.kinds.includes("Kapitalbeteiligung");
+    !!edge &&
+    edge.kinds.some(
+      (kind) =>
+        kind === "Kapitalbeteiligung" || kind === stepKinds.get(edge.id),
+    );
   /** Recorded holdings of the focused institution carry its total. */
   const carriers = new Map<string, TotalNet["lines"][number]>();
   for (const t of total?.lines ?? []) {
@@ -346,7 +354,7 @@ export function Network({
     drawn: ReturnType<typeof line>,
     t?: TotalNet["lines"][number],
   ) => (drawn && t ? { ...drawn, label: totalLabel(t) } : drawn);
-  /** Between two others only what a total can rest on: capital and Treuhand. */
+  /** Between two others only what a total can rest on: shares and Treuhand. */
   const belongs = (edge: Graph["relationships"][number]) =>
     isMember(edge.source) &&
     isMember(edge.target) &&
@@ -363,7 +371,12 @@ export function Network({
             const kind = edge.kinds.includes("Kapitalbeteiligung")
               ? "Kapitalbeteiligung"
               : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
-            const caption = edge.bp === null ? "" : percent(edge.bp);
+            const bp = edge.bp ?? edge.associationBp ?? null;
+            const caption = bp === null ? "" : percent(bp);
+            const association =
+              edge.bp === null && bp !== null
+                ? associationLabel(edge.target) + " "
+                : "";
             const title = `${nodes.get(edge.source)!.short} → ${nodes.get(edge.target)!.short} · ${edge.kind}`;
             const carried = carriers.get(edge.id);
             return {
@@ -376,7 +389,8 @@ export function Network({
                 : {
                     caption: caption as ReactNode,
                     title,
-                    name: title + (caption ? " · " + caption : ""),
+                    name:
+                      title + (caption ? " · " + association + caption : ""),
                     calculated: false,
                     steps: [] as string[],
                     open: () => select(edge.id),
@@ -387,9 +401,7 @@ export function Network({
           .filter((t) => ![...carriers.values()].includes(t))
           .map((t) => ({
             id: "total " + t.source + " " + t.target,
-            kind: (t.trust
-              ? "Treuhand"
-              : "Kapitalbeteiligung") as RelationshipKind,
+            kind: t.kind,
             style: t.calculated ? ("computed" as const) : ("unproven" as const),
             // Another recorded relationship already takes the straight line.
             drawn: recorded.has(t.source + " " + t.target)
@@ -407,10 +419,11 @@ export function Network({
               !holds(recorded.get(s.source + " " + s.target)),
           )
           .map((s) => {
-            const title = `${nodes.get(s.source)!.short} → ${nodes.get(s.target)!.short} · Kapitalbeteiligung zum Stichtag nicht belegt`;
+            const kind: RelationshipKind = basisKinds[s.basis];
+            const title = `${nodes.get(s.source)!.short} → ${nodes.get(s.target)!.short} · ${kind} zum Stichtag nicht belegt`;
             return {
               id: s.id,
-              kind: "Kapitalbeteiligung" as RelationshipKind,
+              kind,
               style: "unproven" as const,
               drawn: line(s),
               caption: "" as ReactNode,

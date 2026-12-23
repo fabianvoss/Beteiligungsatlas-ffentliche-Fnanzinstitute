@@ -217,7 +217,9 @@ function App() {
             {view === "network" && holdings && (
               <HoldingsSwitch
                 total={navigation.total}
-                reason={"reason" in holdings ? holdings.reason : undefined}
+                {...("reason" in holdings
+                  ? { reason: holdings.reason }
+                  : { without: holdings.without })}
                 change={navigation.showTotal}
               />
             )}

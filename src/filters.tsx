@@ -23,6 +23,9 @@ export function useRelationshipFilters(fullGraph: Graph) {
                 kinds,
                 kind: kinds.join(" und "),
                 bp: kinds.includes("Kapitalbeteiligung") ? edge.bp : null,
+                associationBp: kinds.includes("Mitgliedschaft")
+                  ? edge.associationBp
+                  : null,
               },
             ]
           : [];

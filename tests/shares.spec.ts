@@ -133,14 +133,16 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
 
   await holder.selectOption("svn");
   await target.selectOption("helaba");
-  await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(result).toContainText("Kein Anteil erfasst");
   await expect(paths).toHaveCount(0);
   const institutional = panel.getByRole("region", {
     name: "Institutionelle Verbindungen",
   });
   await expect(institutional).toContainText("Mitgliedschaft");
   await expect(institutional).toContainText("Treuhand");
-  await expect(institutional).toContainText("kein Kapitalanteil");
+  await expect(institutional).toContainText(
+    "Beziehungen ohne festgelegten Anteil. Sie zählen in der Rechnung nicht mit.",
+  );
 
   await holder.selectOption("nordlb");
   await target.selectOption("ni");
@@ -182,7 +184,7 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
     panel.getByRole("region", { name: "Institutionelle Verbindungen" }),
   ).toContainText("FIDES Beta handelt für DSGV e.V. als Treuhänder.");
   await holder.selectOption("dsgv-ev");
-  await expect(result).toContainText("Keine Kapitalbeteiligung erfasst");
+  await expect(result).toContainText("Kein Anteil erfasst");
   await expect(result).toContainText(
     "Wem die von FIDES Beta gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.",
   );
@@ -460,4 +462,142 @@ test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichba
   await expect(holder).toBeFocused();
   await expect(target).toHaveValue("");
   await expect(list).toContainText("Land Niedersachsen an NORD/LB");
+});
+
+test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rechnung", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  const member = (source: string, share?: string) => ({
+    id: source + "-Verband",
+    source,
+    target: "Regionalverband",
+    role: { value: "Mitgliedschaft", evidence },
+    ...(share ? { associationShare: { value: share, evidence } } : {}),
+  });
+  await renderAtlas(
+    page,
+    snapshotOf([["Regionalverband", "Landesbank", "36/100"]], {
+      relationships: [
+        member("Sparkasse A", "7/18"),
+        member("Sparkasse B"),
+        member("Sparkasse C"),
+      ],
+      institution: { Regionalverband: { kind: "Verband" } },
+    }),
+  );
+  const { panel, holder, target, result, paths } = parts(page);
+  await page.getByRole("searchbox").fill("Regionalverband");
+  await page.getByRole("searchbox").press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const shares = panel.getByRole("region", { name: "Anteile am Verband" });
+  await expect(shares).toContainText("noch nicht vollständig erfasst");
+  await expect(shares.getByRole("img")).toHaveCount(0);
+  await expect(shares.getByRole("row", { name: "Sparkasse A" })).toContainText(
+    "38,89 %",
+  );
+  await expect(shares.getByRole("row", { name: "Sparkasse B" })).toContainText(
+    "offen",
+  );
+  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await target.selectOption("Landesbank");
+  await holder.selectOption("Sparkasse A");
+  await expect(result).toContainText("14,00 %");
+  await expect(result).not.toContainText("rund");
+  await expect(paths).toContainText("7/18 × 36,00 % = 14,00 %");
+  await holder.selectOption("Sparkasse B");
+  await expect(result).toContainText("Gesamtoffen");
+  await expect(result).toContainText(
+    "Der Anteil am Verband ist nicht belegt: Sparkasse B an Regionalverband.",
+  );
+  await expect(panel.locator(".open-step")).toContainText("Offene Stelle");
+});
+
+test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  const role = (value: string) => ({ value, evidence });
+  await renderAtlas(
+    page,
+    snapshotOf(
+      [
+        ["Investor", "Holding", "50/100"],
+        ["Holding", "Bank", "100/100"],
+        ["Verband", "Tochter", "40/100"],
+        ["Holding", "Tochter", "60/100"],
+        ["Fonds", "Firma", "50/100"],
+        ["Firma", "Werk", "50/100"],
+      ],
+      {
+        relationships: [
+          {
+            id: "Land-Bank",
+            source: "Land",
+            target: "Bank",
+            role: role("Trägerschaft"),
+            soleHolder: true,
+          },
+          {
+            id: "Tochter-Verband",
+            source: "Tochter",
+            target: "Verband",
+            role: role("Mitgliedschaft"),
+            associationShare: { value: "1/3", evidence },
+          },
+          {
+            id: "Stadt-Verband",
+            source: "Stadt",
+            target: "Verband",
+            role: role("Mitgliedschaft"),
+            associationShare: { value: "2/3", evidence },
+          },
+        ],
+        institution: { Verband: { kind: "Verband" } },
+      },
+    ),
+  );
+  const { panel, holder, target, result } = parts(page);
+  await openCalculation(page, "Investor");
+  await holder.selectOption("Land");
+  await target.selectOption("Bank");
+  await expect(result).toContainText("Kein Anteil erfasst");
+  await expect(result).toContainText(
+    "Land ist alleiniger Träger von Bank. Es zählt aber nur die Kapitalbeteiligung.",
+  );
+  await panel.getByRole("button", { name: "Beziehung Land zu Bank" }).click();
+  await expect(panel).toContainText(
+    "Es zählt aber nur die Kapitalbeteiligung.",
+  );
+  await expect(panel).not.toContainText("mit 100 %");
+  await panel.getByRole("button", { name: "Zurück" }).click();
+
+  await holder.selectOption("Stadt");
+  await target.selectOption("Tochter");
+  await expect(result).toContainText(
+    "Tochter an Verband (Anteil am Verband 33,33 %)",
+  );
+  await expect(result).toContainText("Verband an Tochter (40,00 %)");
+  // Only a Zweckverband is known to share out profit and assets that way.
+  await expect(result).toContainText("Den Anteil legt die Satzung fest.");
+  await expect(result).not.toContainText("Gewinn");
+  await panel.getByRole("button", { name: "Schließen" }).click();
+
+  const focus = async (name: string) => {
+    await page.getByRole("searchbox").fill(name);
+    await page.getByRole("searchbox").press("Enter");
+  };
+  const total = page.getByRole("button", { name: "Gesamt", exact: true });
+  await focus("Tochter");
+  await total.click();
+  await expect(total).toHaveAccessibleDescription(/über 100 %/);
+  await page.getByText("Beziehungen filtern").click();
+  await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
+  await expect(total).toHaveAttribute("aria-pressed", "true");
+  await expect(total).toHaveAccessibleDescription(
+    "Ohne Mitgliedschaften gerechnet.",
+  );
+  // Its totals rest on capital alone, so the filter changes nothing here.
+  await focus("Fonds");
+  await expect(total).toHaveAccessibleDescription(/über 100 %/);
 });
