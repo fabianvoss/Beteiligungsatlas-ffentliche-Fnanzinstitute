@@ -267,10 +267,10 @@
     },
     {
       "id": "servicegesellschaft-foerderbanken",
-      "short": "Servicegesellschaft für Förderbanken",
+      "short": "FöServ",
       "name": "Servicegesellschaft für Förderbanken mbH",
       "kind": "Gesellschaft",
-      "aliases": ["FöServ", "FöServ Servicegesellschaft für Förderbanken mbH"],
+      "aliases": ["FöServ Servicegesellschaft für Förderbanken mbH"],
       "identity": [
         {
           "source": "nbank-bericht-2025",

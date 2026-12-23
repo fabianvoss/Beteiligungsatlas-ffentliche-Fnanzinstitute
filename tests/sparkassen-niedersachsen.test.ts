@@ -96,7 +96,9 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
     covered.map((e) => e.id),
     [
       "sparkasse-hannover",
+      "landessparkasse-oldenburg",
       "sparkasse-hildesheim-goslar-peine",
+      "sparkasse-osnabrueck",
       "sparkasse-celle-gifhorn-wolfsburg",
       "kreissparkasse-diepholz",
       "sparkasse-emsland",
@@ -107,10 +109,16 @@ test("Der niedersächsische Bestand ist gegen die benannte Grundgesamtheit als t
       "sparkasse-leerwittmund",
       "sparkasse-aurich-norden",
       "sparkasse-schaumburg",
+      "sparkasse-uelzen-luechow-dannenberg",
+      "sparkasse-hameln-weserbergland",
       "kreissparkasse-nordhorn",
+      "kreissparkasse-bersenbrueck",
       "kreissparkasse-stade",
       "sparkasse-nienburg",
+      "kreissparkasse-walsrode",
+      "kreissparkasse-melle",
       "kreissparkasse-northeim",
+      "kreissparkasse-soltau",
       "sparkasse-osterode",
       "sparkasse-wilhelmshaven",
       "sparkasse-scheessel",
@@ -256,7 +264,48 @@ const paket3 = [
   ],
 ] as const;
 
-test("Paket 1 bis 3: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
+const paket4 = [
+  [
+    "landessparkasse-oldenburg",
+    ["zv-sparkasse-oldenburg"],
+    [
+      "stadt-delmenhorst",
+      "stadt-oldenburg",
+      "landkreis-ammerland",
+      "landkreis-cloppenburg",
+      "landkreis-friesland",
+      "landkreis-oldenburg",
+      "landkreis-vechta",
+      "landkreis-wesermarsch",
+    ],
+  ],
+  [
+    "sparkasse-osnabrueck",
+    ["zv-sparkasse-osnabrueck"],
+    ["stadt-osnabrueck", "landkreis-osnabrueck"],
+  ],
+  [
+    "sparkasse-uelzen-luechow-dannenberg",
+    ["zv-sparkasse-uelzen-luechow-dannenberg"],
+    ["landkreis-uelzen", "landkreis-luechow-dannenberg", "stadt-uelzen"],
+  ],
+  [
+    "sparkasse-hameln-weserbergland",
+    ["zv-sparkasse-hameln-weserbergland"],
+    [
+      "landkreis-hameln-pyrmont",
+      "stadt-hameln",
+      "stadt-hessisch-oldendorf",
+      "stadt-bodenwerder",
+    ],
+  ],
+  ["kreissparkasse-bersenbrueck", ["landkreis-osnabrueck"], []],
+  ["kreissparkasse-melle", ["landkreis-osnabrueck"], []],
+  ["kreissparkasse-walsrode", ["landkreis-heidekreis"], []],
+  ["kreissparkasse-soltau", ["landkreis-heidekreis"], []],
+] as const;
+
+test("Paket 1 bis 4: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitgliedschaft samt Fundstellen", () => {
   const proven = (source: string, target: string, kind: string) => {
     const r = link(source, target);
     assert.deepEqual(r.kinds, [kind], r.id);
@@ -270,7 +319,12 @@ test("Paket 1 bis 3: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitglie
       assert.ok(item?.url && item.retrieved, proof.source);
     }
   };
-  for (const [bank, holders, members] of [...paket1, ...paket2, ...paket3]) {
+  for (const [bank, holders, members] of [
+    ...paket1,
+    ...paket2,
+    ...paket3,
+    ...paket4,
+  ]) {
     const profile = atlas.profile(bank);
     assert.ok(profile.seats?.value, "Sitz: " + bank);
     assert.equal(profile.form?.value, "Anstalt des öffentlichen Rechts");

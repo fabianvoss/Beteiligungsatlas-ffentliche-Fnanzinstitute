@@ -25,7 +25,7 @@ Die veröffentlichten Quoten der erfassten Zeilen tragen keine Fußnote zu mitte
 | Galintis                                                                        | HanBG 22,73 %                                                           | Holding; verbindet die HanBG mit Förderinstituten anderer Länder  |
 | FIDES Delta                                                                     | DSGV e.V. als Treugeber, ohne Quote                                     | Treuhandgesellschaft                                              |
 
-Die Miteigentümer der Bürgschaftsbanken und der Wohnungsbaugesellschaften stehen nur als Hinweis bei der Beziehung. Ihre Listen gelten nicht belegt zum Stichtag, und die Landessparkasse zu Oldenburg ist noch nicht angelegt (Sparkassen-Pakete, #30). Wenn sie es ist, lassen sich ihre Anteile ergänzen.
+Die Miteigentümer der Bürgschaftsbanken und der Wohnungsbaugesellschaften stehen nur als Hinweis bei der Beziehung. Ihre Listen gelten nicht belegt zum Stichtag, deshalb ist daraus keine eigene Beziehung erfasst. Die Landessparkasse zu Oldenburg ist seit den Sparkassen-Paketen (#30) angelegt. Ihre Anteile an den vier Wohnungsbaugesellschaften lassen sich ergänzen, sobald ein Stand zum Stichtag belegt ist: Der Landkreis Ammerland nennt 16,13 % (Beteiligungsbericht zum Haushalt 2026), die GSG selbst 22,22 %, GEWOBAU und Wesermarsch nennen keine Quote.
 
 ## Ausgelegt und zu bestätigen
 

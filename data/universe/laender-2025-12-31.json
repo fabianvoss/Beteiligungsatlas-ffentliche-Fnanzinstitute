@@ -631,6 +631,110 @@
               "asOf": "2025-12-31"
             }
           ]
+        },
+        {
+          "id": "landessparkasse-oldenburg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 19 · PDF-S. 1",
+              "extract": "Landessparkasse zu Oldenburg · Oldenburg · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-osnabrueck",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 37 · PDF-S. 1",
+              "extract": "Sparkasse Osnabrück · Osnabrück · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-uelzen-luechow-dannenberg",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 185 · PDF-S. 5",
+              "extract": "Sparkasse Uelzen Lüchow-Dannenberg · Uelzen · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "sparkasse-hameln-weserbergland",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 192 · PDF-S. 5",
+              "extract": "Sparkasse Hameln-Weserbergland · Hameln · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-bersenbrueck",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 207 · PDF-S. 5",
+              "extract": "Kreissparkasse Bersenbrück · Bersenbrück · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-walsrode",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 241 · PDF-S. 6",
+              "extract": "Kreissparkasse Walsrode · Walsrode · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-melle",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 248 · PDF-S. 6",
+              "extract": "Kreissparkasse Melle · Melle · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
+        },
+        {
+          "id": "kreissparkasse-soltau",
+          "roles": ["Weitere Institution"],
+          "label": "Erfasste Sparkasse",
+          "evidence": [
+            {
+              "source": "dsgv-sparkassenrangliste-2025",
+              "location": "Rang 266 · PDF-S. 7",
+              "extract": "Kreissparkasse Soltau · Soltau · SVN",
+              "asOf": "2025-12-31"
+            }
+          ]
         }
       ]
     },
