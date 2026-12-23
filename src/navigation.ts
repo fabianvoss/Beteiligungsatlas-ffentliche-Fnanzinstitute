@@ -36,7 +36,23 @@ export function useNavigation() {
     visit(overview);
     setHistory([]);
   }
-  return { view, animate, setView, history, focus, back, reset };
+  /** Whether the focus shows total instead of direct holdings. Independent of the history. */
+  const [total, setTotal] = useState(false);
+  function showTotal(next: boolean) {
+    setAnimate(true);
+    setTotal(next);
+  }
+  return {
+    view,
+    animate,
+    setView,
+    history,
+    focus,
+    back,
+    reset,
+    total,
+    showTotal,
+  };
 }
 export type Navigation = ReturnType<typeof useNavigation>;
 

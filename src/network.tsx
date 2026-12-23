@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
 import { percent } from "./model.ts";
@@ -22,6 +23,7 @@ import {
   type Point,
 } from "./layout.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
+import type { TotalNet } from "./holdings.tsx";
 
 const relationshipColors: Record<RelationshipKind, string> = {
   Kapitalbeteiligung: "#76b8ff",
@@ -48,6 +50,42 @@ function between(from: Point, to: Point, t: number): Point {
   return {
     x: from.x + (to.x - from.x) * t,
     y: from.y + (to.y - from.y) * t,
+  };
+}
+
+/** An arc beside the straight line, for a second line between the same two. */
+function arc(from: Point, to: Point, clearance: number, center: Point) {
+  const x = to.x - from.x,
+    y = to.y - from.y;
+  const length = Math.hypot(x, y) || 1;
+  const offset = Math.min(60, length * 0.3);
+  // Bend away from the name beside the focused institution.
+  const below = from.y + to.y > 2 * center.y ? 1 : -1;
+  const side = below * (Math.sign(x) || 1) * offset;
+  const control = {
+    x: from.x + x / 2 - (y / length) * side,
+    y: from.y + y / 2 + (x / length) * side,
+  };
+  return curve(from, control, to, clearance);
+}
+
+// Shorten the quadratic curve along its final tangent so the arrow reaches
+// the rim of the target symbol even on a curved connection.
+function curve(from: Point, control: Point, to: Point, clearance: number) {
+  const tangent = Math.hypot(to.x - control.x, to.y - control.y) || 1;
+  const fraction = Math.max(0, 1 - clearance / (2 * tangent));
+  const clippedControl = between(from, control, fraction);
+  const bend = between(control, to, fraction);
+  const end = between(clippedControl, bend, fraction);
+  const middle = between(
+    between(from, clippedControl, 0.46),
+    between(clippedControl, end, 0.46),
+    0.46,
+  );
+  return {
+    path: `M ${from.x} ${from.y} Q ${clippedControl.x} ${clippedControl.y} ${end.x} ${end.y}`,
+    control: clippedControl,
+    label: { left: middle.x, top: middle.y },
   };
 }
 
@@ -82,21 +120,7 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
         x: from.x + x / 2 + nx * side * offset,
         y: from.y + y / 2 + ny * side * offset,
       };
-      // Shorten the quadratic curve along its final tangent so the arrow
-      // reaches the rim of the target symbol even on a curved connection.
-      const tangent = Math.hypot(to.x - control.x, to.y - control.y) || 1;
-      const fraction = Math.max(0, 1 - clearance / (2 * tangent));
-      const clippedControl = between(from, control, fraction);
-      const clippedEnd = between(
-        clippedControl,
-        between(control, to, fraction),
-        fraction,
-      );
-      return {
-        path: `M ${from.x} ${from.y} Q ${clippedControl.x} ${clippedControl.y} ${clippedEnd.x} ${clippedEnd.y}`,
-        control: clippedControl,
-        label,
-      };
+      return curve(from, control, to, clearance);
     }
   }
   return {
@@ -109,11 +133,16 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
 export function Network({
   graph,
   navigation,
+  holdings,
   select,
+  calculate,
 }: {
   graph: Graph;
   navigation: Navigation;
+  /** The total holdings of the focused institution, for the view "Gesamt". */
+  holdings?: TotalNet;
   select: (id: string) => void;
+  calculate?: (source: string, target: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [{ width, height }, resize] = useState({ width: 0, height: 0 });
@@ -126,14 +155,23 @@ export function Network({
     return () => observer.disconnect();
   }, []);
   const { view, focus, animate, history, reset } = navigation;
+  const total = navigation.total ? holdings : undefined;
   const base = useMemo(() => layout(graph), [graph]);
   const { positions, extent: fit } = useMemo(
-    () => neighborhood(base, view.focus),
-    [base, view.focus],
+    () => neighborhood(base, view.focus, total?.circle),
+    [base, view.focus, total],
   );
   const active = view.focus;
   const previous = history.at(-1)?.focus;
-  const neighbors = active ? base.neighbors.get(active)! : undefined;
+  const neighbors = useMemo(
+    () =>
+      total
+        ? new Set([...total.circle.above, ...total.circle.below])
+        : active
+          ? base.neighbors.get(active)!
+          : undefined,
+    [base, active, total],
+  );
   const center = active ? positions.get(active)! : { x: 0, y: 0 };
 
   const scale = view.zoom / fit;
@@ -201,50 +239,190 @@ export function Network({
   const lone = active
     ? []
     : [...nodes.values()].filter(({ id }) => !base.neighbors.get(id)!.size);
+  // Those that "Gesamt" draws together start their way outside the picture.
+  const joining = new Set([
+    ...(holdings?.circle.above ?? []),
+    ...(holdings?.circle.below ?? []),
+  ]);
   const visible = [...nodes.values()].filter(
-    ({ x, y }) => x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90,
+    ({ id, x, y }) =>
+      joining.has(id) ||
+      (x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90),
   );
   const parent =
     neighbors?.size === 1 ? nodes.get([...neighbors][0]) : undefined;
+  const clearance = distant ? 6 : narrow ? 28 : 40;
+  // Pointing at a total shows the chain behind it.
+  const [traced, trace] = useState<{ focus?: string; steps: string[] }>();
+  const isTraced = (id: string) =>
+    !!total && !!traced && traced.focus === active && traced.steps.includes(id);
+  const tracing = (steps: string[]) =>
+    steps.length
+      ? {
+          onPointerEnter: () => trace({ focus: active, steps }),
+          onPointerLeave: () => trace(undefined),
+        }
+      : {};
+  const isMember = (id: string) => id === active || !!neighbors?.has(id);
+  const line = (
+    { source, target }: { source: string; target: string },
+    beside = false,
+  ) => {
+    const from = nodes.get(source)!,
+      to = nodes.get(target)!;
+    const direct = !active || source === active || target === active;
+    const drawn = beside
+      ? arc(from, to, clearance, nodes.get(active!)!)
+      : connection(
+          from,
+          to,
+          clearance,
+          direct ? undefined : nodes.get(active!),
+        );
+    const { control } = drawn;
+    return Math.max(from.x, to.x, control.x) < 0 ||
+      Math.min(from.x, to.x, control.x) > width ||
+      Math.max(from.y, to.y, control.y) < 0 ||
+      Math.min(from.y, to.y, control.y) > height
+      ? null
+      : { direct, ...drawn };
+  };
+  /** Places on the ring in circular order, to set neighboring figures apart. */
+  const places = new Map(
+    total && neighbors
+      ? [...neighbors]
+          .map((id) => {
+            const p = positions.get(id)!;
+            return { id, at: Math.atan2(p.y - center.y, p.x - center.x) };
+          })
+          .sort((a, b) => a.at - b.at)
+          .map(({ id }, i) => [id, i])
+      : [],
+  );
+  /** The figure of a total, between the focused institution and the other one. */
+  const totalLabel = ({ source, target }: TotalNet["lines"][number]) => {
+    const other = source === active ? target : source;
+    const mutual = total!.lines.some(
+      (l) => l.source === target && l.target === source,
+    );
+    const share = mutual
+      ? source === active
+        ? 0.68
+        : 0.36
+      : narrow && places.size >= 6
+        ? places.get(other)! % 2
+          ? 0.64
+          : 0.44
+        : 0.5;
+    const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
+    return { left: x, top: y };
+  };
+  const recorded = new Map(
+    total ? graph.relationships.map((e) => [e.source + " " + e.target, e]) : [],
+  );
+  const holds = (edge?: Graph["relationships"][number]) =>
+    !!edge?.kinds.includes("Kapitalbeteiligung");
+  /** Recorded holdings of the focused institution carry its total. */
+  const carriers = new Map<string, TotalNet["lines"][number]>();
+  for (const t of total?.lines ?? []) {
+    const edge = recorded.get(t.source + " " + t.target);
+    if (edge && holds(edge)) carriers.set(edge.id, t);
+  }
+  const totalLink = (t: TotalNet["lines"][number]) => ({
+    caption: t.figures.map((figure) => (
+      <span key={figure.before + figure.value}>
+        {figure.before && <small>{figure.before}</small>}
+        {figure.value}
+        {figure.after && <small>{figure.after}</small>}
+      </span>
+    )) as ReactNode,
+    title: t.title,
+    name: t.title,
+    calculated: t.calculated,
+    steps: t.steps,
+    open: () => calculate?.(t.source, t.target),
+  });
+  const placed = (
+    drawn: ReturnType<typeof line>,
+    t?: TotalNet["lines"][number],
+  ) => (drawn && t ? { ...drawn, label: totalLabel(t) } : drawn);
+  /** Between two others only what a total can rest on: capital and Treuhand. */
+  const belongs = (edge: Graph["relationships"][number]) =>
+    isMember(edge.source) &&
+    isMember(edge.target) &&
+    (edge.source === active ||
+      edge.target === active ||
+      holds(edge) ||
+      edge.kinds.includes("Treuhand"));
   const links = compact
     ? []
-    : graph.relationships
-        .flatMap((edge) => {
-          const from = nodes.get(edge.source)!,
-            to = nodes.get(edge.target)!;
-          const direct =
-            !active || edge.source === active || edge.target === active;
-          const clearance = distant ? 6 : narrow ? 28 : 40;
-          const { path, label, control } = connection(
-            from,
-            to,
-            clearance,
-            direct ? undefined : nodes.get(active!),
-          );
-          if (
-            Math.max(from.x, to.x, control.x) < 0 ||
-            Math.min(from.x, to.x, control.x) > width ||
-            Math.max(from.y, to.y, control.y) < 0 ||
-            Math.min(from.y, to.y, control.y) > height
-          )
-            return [];
-          const kind = edge.kinds.includes("Kapitalbeteiligung")
-            ? "Kapitalbeteiligung"
-            : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
-          const caption = edge.bp === null ? "" : percent(edge.bp);
-          const title = `${from.short} → ${to.short} · ${edge.kind}`;
-          return [
-            {
-              edge,
-              direct,
+    : [
+        ...graph.relationships
+          .filter((edge) => !total || belongs(edge))
+          .map((edge) => {
+            const kind = edge.kinds.includes("Kapitalbeteiligung")
+              ? "Kapitalbeteiligung"
+              : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
+            const caption = edge.bp === null ? "" : percent(edge.bp);
+            const title = `${nodes.get(edge.source)!.short} → ${nodes.get(edge.target)!.short} · ${edge.kind}`;
+            const carried = carriers.get(edge.id);
+            return {
+              id: edge.id,
               kind,
-              caption,
+              style: "recorded" as "recorded" | "computed" | "unproven",
+              drawn: placed(line(edge), carriers.get(edge.id)),
+              ...(carried
+                ? totalLink(carried)
+                : {
+                    caption: caption as ReactNode,
+                    title,
+                    name: title + (caption ? " · " + caption : ""),
+                    calculated: false,
+                    steps: [] as string[],
+                    open: () => select(edge.id),
+                  }),
+            };
+          }),
+        ...(total?.lines ?? [])
+          .filter((t) => ![...carriers.values()].includes(t))
+          .map((t) => ({
+            id: "total " + t.source + " " + t.target,
+            kind: (t.trust
+              ? "Treuhand"
+              : "Kapitalbeteiligung") as RelationshipKind,
+            style: t.calculated ? ("computed" as const) : ("unproven" as const),
+            // Another recorded relationship already takes the straight line.
+            drawn: recorded.has(t.source + " " + t.target)
+              ? line(t, true)
+              : placed(line(t), t),
+            ...totalLink(t),
+          })),
+        ...(total?.steps ?? [])
+          .filter(
+            (s) =>
+              s.source !== active &&
+              s.target !== active &&
+              isMember(s.source) &&
+              isMember(s.target) &&
+              !holds(recorded.get(s.source + " " + s.target)),
+          )
+          .map((s) => {
+            const title = `${nodes.get(s.source)!.short} → ${nodes.get(s.target)!.short} · Kapitalbeteiligung zum Stichtag nicht belegt`;
+            return {
+              id: s.id,
+              kind: "Kapitalbeteiligung" as RelationshipKind,
+              style: "unproven" as const,
+              drawn: line(s),
+              caption: "" as ReactNode,
               title,
-              path,
-              label,
-            },
-          ];
-        })
+              name: title,
+              calculated: false,
+              steps: [],
+              open: () => select(s.id),
+            };
+          }),
+      ]
+        .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
         .sort((a, b) => Number(a.direct) - Number(b.direct));
   return (
     <>
@@ -310,12 +488,21 @@ export function Network({
                     />
                   </marker>
                 ))}
-                {links.map(({ edge, kind, direct, path, title }, i) => {
-                  return (
+                {links.map(
+                  (
+                    { id, kind, style, direct, path, title, open, steps },
+                    i,
+                  ) => (
                     <g
-                      key={edge.id}
-                      className={"edge " + (direct ? "" : "fade")}
-                      onClick={() => select(edge.id)}
+                      key={id}
+                      className={
+                        "edge " +
+                        style +
+                        (direct ? "" : total ? " step" : " fade") +
+                        (isTraced(id) ? " traced" : "")
+                      }
+                      {...tracing(steps)}
+                      onClick={open}
                     >
                       <title>{title}</title>
                       <path
@@ -325,6 +512,7 @@ export function Network({
                         strokeWidth="24"
                       />
                       <path
+                        className="stroke"
                         d={path}
                         fill="none"
                         stroke={relationshipColors[kind]}
@@ -332,36 +520,48 @@ export function Network({
                         opacity={distant ? 0.4 : 0.72}
                         markerEnd={`url(#${markerId(kind)})`}
                       />
-                      <path
-                        className="glint"
-                        style={{ animationDelay: -i * 1.37 + "s" }}
-                        d={path}
-                        fill="none"
-                        stroke="white"
-                        pathLength="100"
-                        strokeDasharray="3 100"
-                        strokeLinecap="round"
-                      />
+                      {style === "recorded" && (
+                        <path
+                          className="glint"
+                          style={{ animationDelay: -i * 1.37 + "s" }}
+                          d={path}
+                          fill="none"
+                          stroke="white"
+                          pathLength="100"
+                          strokeDasharray="3 100"
+                          strokeLinecap="round"
+                        />
+                      )}
                     </g>
-                  );
-                })}
+                  ),
+                )}
               </svg>
-              {links.map(({ edge, direct, kind, caption, title, label }) => {
-                if (!direct || distant) return null;
-                const displayed = detailed && caption;
+              {links.map((link) => {
+                if (!link.direct || distant) return null;
+                const displayed = detailed && link.caption;
                 return (
                   <button
-                    key={edge.id}
-                    className={"quote" + (displayed ? "" : " unlabeled")}
+                    key={link.id}
+                    className={
+                      "quote" +
+                      (displayed ? "" : " unlabeled") +
+                      (link.calculated ? " calculated" : "")
+                    }
                     style={
                       {
-                        ...label,
-                        "--tint": relationshipColors[kind],
+                        ...link.label,
+                        "--tint": relationshipColors[link.kind],
                       } as CSSProperties
                     }
-                    title={title}
-                    aria-label={title + (caption ? " · " + caption : "")}
-                    onClick={() => select(edge.id)}
+                    title={link.title}
+                    aria-label={link.name}
+                    onClick={link.open}
+                    {...tracing(link.steps)}
+                    onFocus={() =>
+                      link.steps.length &&
+                      trace({ focus: active, steps: link.steps })
+                    }
+                    onBlur={() => trace(undefined)}
                   >
                     {displayed}
                   </button>
@@ -371,14 +571,17 @@ export function Network({
                 const name = names.get(id);
                 const { Icon, color } = categories[kind];
 
-                const branching = base.neighbors.get(id)!.size > 1;
+                const branching =
+                  base.neighbors.get(id)!.size > 1 ||
+                  (!!total && id === active);
                 // Keep mobile labels clear of the line between a pair of
                 // neighbors and of the top and bottom of a crowded ring.
                 const verticalLabel =
                   narrow &&
                   neighbors &&
                   neighbors.has(id) &&
-                  (neighbors.size === 2 ||
+                  (!!total ||
+                    neighbors.size === 2 ||
                     (neighbors.size >= 8 &&
                       Math.abs((y - height / 2 - view.y) / ry) >
                         Math.abs((x - width / 2 - view.x) / rx)));
@@ -410,7 +613,8 @@ export function Network({
                           ? " north"
                           : " south") +
                       (dim ? " fade" : "") +
-                      (id === previous ? " previous" : "") +
+                      (id === previous && !total ? " previous" : "") +
+                      (total && !dim ? " member" : "") +
                       (distant ? " distant-node" : "")
                     }
                     style={
@@ -420,7 +624,13 @@ export function Network({
                         "--tint": color,
                         "--emphasis": emphasis(base.neighbors.get(id)!.size),
                         "--label-shift": verticalLabel
-                          ? Math.sign(x - width / 2 - view.x) * 10 + "px"
+                          ? (total
+                              ? Math.max(62, Math.min(width - 62, x)) - x
+                              : Math.sign(x - width / 2 - view.x) * 10) + "px"
+                          : undefined,
+                        // Long names at the edges break into lines.
+                        "--room": total
+                          ? Math.max(90, (left ? x : width - x) - 66) + "px"
                           : undefined,
                       } as CSSProperties
                     }
@@ -480,6 +690,18 @@ export function Network({
               {c.label}
             </span>
           ))}
+        {total && (
+          <span>
+            <i className="dashes" />
+            Gestrichelt: berechnet
+          </span>
+        )}
+        {links.some((link) => link.style === "unproven") && (
+          <span>
+            <i className="dashes dots" />
+            Gepunktet: nicht belegt
+          </span>
+        )}
       </div>
       <div className="zoom glass">
         <button

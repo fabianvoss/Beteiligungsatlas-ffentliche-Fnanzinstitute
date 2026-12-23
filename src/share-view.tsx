@@ -35,28 +35,14 @@ const shown = (share: Share) =>
 const alphabetical = (a: string, b: string) =>
   short(a).localeCompare(short(b), "de");
 
-export function ShareButton({
-  focus,
-  select,
-}: {
-  focus?: string | null;
-  select: Select;
-}) {
-  return (
-    <button
-      className="share-entry"
-      onClick={() => {
-        if (!focus) return select({ kind: "share" });
-        const { holders } = atlas.capitalChains(focus);
-        select({
-          kind: "share",
-          [holders.length ? "target" : "source"]: focus,
-        });
-      }}
-    >
-      <Percent size={15} /> Beteiligung berechnen
-    </button>
-  );
+/** The total or, while it is open, the proven part of it. */
+export function brief({
+  total,
+  known,
+  attributed,
+}: Pick<CapitalShare, "total" | "known" | "attributed">) {
+  const least = total.state === "offen" && known.state === "berechnet";
+  return { least, value: shown(least ? known : total), attributed };
 }
 
 function ShareRow({
@@ -70,7 +56,9 @@ function ShareRow({
   label: string;
   select: Select;
 }) {
-  const { total, known, attributed } = atlas.capitalShare(source, target);
+  const { least, value, attributed } = brief(
+    atlas.capitalShare(source, target),
+  );
   return (
     <button
       className="share-row"
@@ -81,10 +69,8 @@ function ShareRow({
         {attributed && <small>inkl. zugerechneter</small>}
       </span>
       <span>
-        {total.state === "offen" && known.state === "berechnet"
-          ? "mindestens " + shown(known)
-          : shown(total)}{" "}
-        <ChevronRight size={15} />
+        {least && "mindestens "}
+        {value} <ChevronRight size={15} />
       </span>
     </button>
   );
@@ -605,6 +591,41 @@ function PathCard({
   );
 }
 
+/** What trustees hold for the source, beside and never within its own capital. */
+function Entrusted({
+  source,
+  target,
+  select,
+}: {
+  source: string;
+  target: string;
+  select: Select;
+}) {
+  const heading = useId();
+  const trusts = atlas
+    .capitalNet(source)
+    .trusts.filter((t) => t.source === source && t.target === target);
+  if (!trusts.length) return null;
+  return (
+    <section aria-labelledby={heading}>
+      <h3 id={heading}>Über Treuhänder</h3>
+      {trusts.map((t) => (
+        <ShareRow
+          key={t.connection}
+          source={t.trustee}
+          target={target}
+          label={`${short(t.trustee)} an ${short(target)}`}
+          select={select}
+        />
+      ))}
+      <p>
+        Zählt für {short(source)} nicht als eigenes Kapital. Rechenweg und
+        Nachweise stehen beim Treuhänder.
+      </p>
+    </section>
+  );
+}
+
 const summaryUse: Record<CapitalShare["summaries"][number]["use"], string> = {
   Vergleich:
     "Er enthält dieselben Einzelanteile, dient dem Vergleich und wird nicht addiert.",
@@ -640,6 +661,7 @@ function Calculation({
   return (
     <>
       <Result share={share} show={show} />
+      <Entrusted source={share.source} target={share.target} select={select} />
       {paths.length > 0 && (
         <section ref={calculation}>
           <h3>Rechenweg</h3>
