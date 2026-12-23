@@ -123,3 +123,33 @@ Was geholfen hat:
 - **Auszüge vor dem Commit maschinell** gegen den Originaltext prüfen. Zweispaltige Amtsblätter liefern mit `pdftotext -layout` falsche Treffer, dann `-raw` verwenden.
 
 Nebenwirkung: Mit 130 statt 98 Institutionen überschreitet das Netz die Schwelle von 100 (`src/network.tsx`). Die Gesamtansicht zeichnet seitdem Lichtpunkte. Die erste Zeichnung nutzt eine Ersatzschrift, weil sie vor dem Laden der Schrift entsteht.
+
+## Paket 4 (#30), Recherche am 23.12.2026
+
+| Sparkasse                    | Träger                                            | Belegt durch                                                        | Offen                                                                               |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Landessparkasse zu Oldenburg | Zweckverband (8 Mitglieder)                       | Geschäftsbericht 2025 (Auszug)                                      | Satzung, Verbandsordnung, Anteile, SVN-Mitgliedschaft des Verbands                  |
+| Osnabrück                    | Zweckverband (Stadt und Landkreis, je zur Hälfte) | Verbandsordnung 2017, Satzung, Geschäftsbericht 2025                | Bekanntmachung im Kreis-Amtsblatt nicht geprüft, zwei Daten zur 3. Satzungsänderung |
+| Uelzen Lüchow-Dannenberg     | Zweckverband (46,4 : 36,0 : 17,6)                 | Verbandsordnung 2012, Jahresbericht 2025                            | Sparkassensatzung                                                                   |
+| Hameln-Weserbergland         | Zweckverband (4 Mitglieder)                       | Geschäftsbericht 2025                                               | Satzung, Verbandsordnung, Anteile                                                   |
+| Kreissparkasse Bersenbrück   | Landkreis Osnabrück                               | Geschäftsbericht 2025                                               | Sparkassensatzung                                                                   |
+| Kreissparkasse Melle         | Landkreis Osnabrück                               | Geschäftsbericht 2025 (als „Entwurf“ gekennzeichnet)                | Sparkassensatzung                                                                   |
+| Kreissparkasse Walsrode      | Landkreis Heidekreis                              | Geschäftsbericht 2025, Änderungssatzung 2015                        | Satzung von 2006                                                                    |
+| Kreissparkasse Soltau        | Landkreis Heidekreis                              | Änderungssatzung 2015 mit § 6 Abs. 2 NSpG, Website des Heidekreises | kein wörtlicher Trägersatz gelesen                                                  |
+
+Kein Sonderfall für Glossar oder Schema. Für die Belegprüfung zuerst ansehen:
+
+- **Soltau:** Die Trägerschaft ist aus Gesetz und Satzungsbeschluss abgeleitet, nicht wörtlich gelesen.
+- **Scans:** Die Zitate aus den Änderungssatzungen des Heidekreises (verschobene Zeichencodierung) und aus der Osnabrücker Verbandsordnung (Bildscan) sind am Seitenbild gelesen.
+
+Verbandsanteile und alleinige Träger (ADR 0006): Anteile sind für Osnabrück (je 1/2) und Uelzen (46,4 : 36,0 : 17,6 %) erfasst, für Oldenburg und Hameln-Weserbergland offen, weil deren Verbandsordnungen nicht gefunden wurden. Alleinige Träger sind überall vermerkt außer bei Soltau, wo kein gelesener Satz den Träger nennt.
+
+Was geholfen hat:
+
+- **Geschäftsberichte 2025** lagen für sieben der acht auf den Websites und nennen den Träger wörtlich, außer bei Uelzen (Auszug ohne Trägersatz). Die Links stehen teils nur in „Lightbox“-Unterseiten.
+- **Amtsblatt der Stadt Osnabrück** besteht aus Bildscans. `pdftotext` liefert nichts; „kein Treffer“ wäre ohne OCR falsch gewesen. `tesseract-ocr-deu` ließ sich per `apt-get` nachinstallieren, rund 290 Ausgaben brauchten etwa 25 Minuten.
+- **Ratsinformationssystem des Heidekreises** (`egov3.heidekreis.de`) brach alle Abrufe ab.
+
+Nebenwirkung: `tests/map-readability.spec.ts:130` schlug mit dem größeren Netz fehl (eine Linie überdeckte eine andere); auf `main` in `src/network.tsx` behoben.
+
+Nachtrag aus der Belegprüfung (23.12.2026): Geratene Adressmuster verfehlten beim Amtsblatt des Landkreises Uelzen 2014 und 2015 ganz; die [Archivseite](https://www.landkreis-uelzen.de/desktopdefault.aspx/tabid-37/) verlinkt alle Ausgaben. In Osnabrück fehlte in der Linkliste die Ausgabe Nr. 30/2026 mit einer Änderung der Verbandsordnung nach dem Stichtag. Die neueste Ausgabe vor dem Abschluss noch einmal gezielt prüfen.

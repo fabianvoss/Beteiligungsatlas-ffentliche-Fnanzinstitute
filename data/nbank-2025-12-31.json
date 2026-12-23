@@ -1,0 +1,517 @@
+{
+  "version": 2,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-23",
+  "scope": "NBank mit Träger und eigenen Beteiligungen",
+  "gaps": "Bei der NBank sind Stimm- und Organrechte nicht erfasst.",
+  "sources": [
+    {
+      "id": "nbank-gesetz",
+      "title": "Gesetz über die Investitions- und Förderbank Niedersachsen (NBankG), Fassung ab 10.05.2021",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/97ee3076-f84f-3f45-aff4-e36dfa113c4c",
+      "version": "2021-05-10",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2021-05-10"
+    },
+    {
+      "id": "nbank-gesetz-p1",
+      "title": "NBankG § 1",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/46a1f345-68f4-3a2d-9e30-80e1273f2ecd",
+      "version": "2008-01-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2008-01-01"
+    },
+    {
+      "id": "nbank-gesetz-p2",
+      "title": "NBankG § 2",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/de542d07-7bae-31e9-9039-1cd68729b5bf",
+      "version": "2008-01-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2008-01-01"
+    },
+    {
+      "id": "nbank-gesetz-p5",
+      "title": "NBankG § 5",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/98cbbff1-23c3-34f1-8159-5ce5ccc5b902",
+      "version": "2021-05-10",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2021-05-10"
+    },
+    {
+      "id": "nbank-gesetz-p8",
+      "title": "NBankG § 8",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/c2a18886-b606-3bd7-88d6-076fe244fb4b",
+      "version": "2008-01-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2008-01-01"
+    },
+    {
+      "id": "nbank-gesetz-p12",
+      "title": "NBankG § 12",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/eda6f1bc-2d6b-31f0-83c9-15f75fccc163",
+      "version": "2007-12-19",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2007-12-19"
+    },
+    {
+      "id": "nbank-verordnung",
+      "title": "Verordnung über die Investitions- und Förderbank Niedersachsen (NBankVO), Fassung 22.05.2015 bis 24.06.2026",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/c6719248-91cd-3d3a-ba17-52c0e3408b0e",
+      "version": "2015-05-22",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": "2026-06-24",
+      "from": "2015-05-22"
+    },
+    {
+      "id": "nbank-verordnung-p10",
+      "title": "NBankVO § 10",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/cd893cd6-13a3-32e1-a432-92ce9e1e13f7",
+      "version": "2008-07-23",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": "2008-07-23"
+    },
+    {
+      "id": "nbank-bericht-2025",
+      "title": "Geschäftsbericht 2025 der NBank",
+      "publisher": "Investitions- und Förderbank Niedersachsen",
+      "url": "https://www.nbank.de/medien/nb-media/Downloads/Publikationen/NBank-Gesch%C3%A4ftsberichte/Bericht-%C3%BCber-das-Gesch%C3%A4ftsjahr-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "nbank-bericht-2005",
+      "title": "Geschäftsbericht 2005 der NBank",
+      "publisher": "Investitions- und Förderbank Niedersachsen GmbH",
+      "url": "https://www.nbank.de/medien/nb-media/Downloads/Publikationen/NBank-Gesch%C3%A4ftsberichte/NBank-Gesch%C3%A4ftsbericht-2005.pdf",
+      "version": "2005-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "nbank-bericht-2007",
+      "title": "Geschäftsbericht 2007 der NBank",
+      "publisher": "Investitions- und Förderbank Niedersachsen GmbH",
+      "url": "https://www.nbank.de/medien/nb-media/Downloads/Publikationen/NBank-Gesch%C3%A4ftsberichte/NBank-Gesch%C3%A4ftsbericht-2007.pdf",
+      "version": "2007-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "isb-bericht-2025",
+      "title": "Geschäftsbericht 2025 der ISB",
+      "publisher": "Investitions- und Strukturbank Rheinland-Pfalz",
+      "url": "https://isb.rlp.de/fileadmin/Geschaeftsberichte/2025/ISB_GB_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "ifbhh-bericht-2025",
+      "title": "Jahresbericht 2025 der IFB Hamburg",
+      "publisher": "Hamburgische Investitions- und Förderbank",
+      "url": "https://www.ifbhh.de/resource/blob/13272/da7eef133b3d31d77283481fd506d831/jahresbericht-2025-data.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "to": null,
+      "from": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "nbank",
+      "short": "NBank",
+      "name": "Investitions- und Förderbank Niedersachsen",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "nbank-gesetz-p1",
+          "location": "§ 1 Abs. 1 Satz 1",
+          "extract": "\"Investitions- und Förderbank Niedersachsen (NBank)\""
+        }
+      ],
+      "structure": "vollständig",
+      "context": [
+        {
+          "source": "nbank-bericht-2005",
+          "location": "S. 39 · Lagebericht (PDF-S. 43)",
+          "extract": "Die NBank, die Investitions- und Förderbank Niedersachsen GmbH, hat zum 01.01.2004 ihre Geschäftstätigkeit aufgenommen. Ihre Gesellschafter sind zu gleichen Teilen das Land Niedersachsen und die Norddeutsche Landesbank (NORD/LB).",
+          "asOf": "2005-12-31"
+        },
+        {
+          "source": "nbank-bericht-2007",
+          "location": "S. 54 · Lagebericht (PDF-S. 58)",
+          "extract": "Die NORD/LB hat mit Wirkung zum 31.12.2007 ihre Anteile an der NBank veräußert. Das Land ist damit am Bilanzstichtag alleiniger Gesellschafter der NBank.",
+          "asOf": "2007-12-31"
+        },
+        {
+          "source": "nbank-gesetz-p2",
+          "location": "§ 2",
+          "extract": "Die Niedersächsische Landestreuhandstelle - Norddeutsche Landesbank Girozentrale - (im Folgenden: Landestreuhandstelle) wird aus dem Vermögen der Norddeutschen Landesbank - Girozentrale - (im Folgenden: Landesbank) abgespalten und auf die NBank übertragen."
+        }
+      ],
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p1",
+            "location": "§ 1 Abs. 1 Satz 1",
+            "extract": "wird die rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p1",
+            "location": "§ 1 Abs. 2",
+            "extract": "Sitz der NBank ist Hannover."
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Landes Niedersachsen",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p5",
+            "location": "§ 5 Abs. 1 Satz 1",
+            "extract": "Die NBank ist das zentrale Förderinstitut des Landes und unterstützt das Land bei der Erfüllung öffentlicher Aufgaben."
+          }
+        ]
+      },
+      "basis": {
+        "value": "NBankG vom 13.12.2007, zuletzt geändert am 28.04.2021, und NBankVO vom 12.07.2008, geändert am 09.05.2015",
+        "evidence": [
+          {
+            "source": "nbank-gesetz",
+            "location": "Bibliographie",
+            "extract": "Zuletzt geändert durch Artikel 2 des Gesetzes vom 28. April 2021 (Nds. GVBl. S. 240)"
+          },
+          {
+            "source": "nbank-verordnung-p10",
+            "location": "§ 10",
+            "extract": "Das Bekanntmachungsorgan der NBank ist das Niedersächsische Ministerialblatt."
+          },
+          {
+            "source": "nbank-verordnung",
+            "location": "Bibliographie",
+            "extract": "Vom 12. Juli 2008 (Nds. GVBl. S. 258 - VORIS 77000 -)"
+          },
+          {
+            "source": "nbank-verordnung",
+            "location": "Bibliographie",
+            "extract": "Geändert durch Verordnung vom 9. Mai 2015 (Nds. GVBl. S. 87)"
+          }
+        ]
+      },
+      "capital": {
+        "value": "15000000000",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p8",
+            "location": "§ 8 Abs. 1 Satz 1",
+            "extract": "Das Stammkapital der NBank beträgt 150 Millionen Euro."
+          },
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 44 · Bilanz zum 31.12.2025 · Passiva 8 a",
+            "extract": "gezeichnetes Kapital 150.000.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p8",
+            "location": "§ 8 Abs. 1 Satz 1",
+            "extract": "Das Stammkapital der NBank beträgt 150 Millionen Euro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "servicegesellschaft-foerderbanken",
+      "short": "Servicegesellschaft für Förderbanken",
+      "name": "Servicegesellschaft für Förderbanken mbH",
+      "kind": "Gesellschaft",
+      "aliases": ["FöServ", "FöServ Servicegesellschaft für Förderbanken mbH"],
+      "identity": [
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 50 · Anhang · Beteiligungen",
+          "extract": "Im Geschäftsjahr hat die NBank eine Beteiligung an der neugegründeten Servicegesellschaft für Förderbanken mbH, 55116 Mainz, erworben.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 50 · Anhang · Beteiligungen",
+            "extract": "Im Geschäftsjahr hat die NBank eine Beteiligung an der neugegründeten Servicegesellschaft für Förderbanken mbH, 55116 Mainz, erworben.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 50 · Anhang · Beteiligungen",
+            "extract": "Der Anteil beträgt TEUR 5 und beläuft sich damit auf 20% des Stammkapitals der Gesellschaft (TEUR 25).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "isb-bericht-2025",
+          "location": "S. 51 · Anteilbesitz",
+          "extract": "FöServ Servicegesellschaft für Förderbanken mbH, Mainz 2) · 20,00 [Beteiligungsquote %] · 2) Gründung in 2025",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ifbhh-bericht-2025",
+          "location": "S. 82 · Anhang",
+          "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben, deren Zweck in der gemeinsamen Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute besteht.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ni-nbank",
+      "source": "ni",
+      "target": "nbank",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p1",
+            "location": "§ 1 Abs. 1 Satz 3",
+            "extract": "Träger der NBank ist das Land."
+          },
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 3 · Grundlagen",
+            "extract": "Alleiniger Träger der NBank ist das Land Niedersachsen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "15000000000",
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p8",
+            "location": "§ 8 Abs. 1 Satz 1",
+            "extract": "Das Stammkapital der NBank beträgt 150 Millionen Euro."
+          },
+          {
+            "source": "nbank-gesetz-p8",
+            "location": "§ 8 Abs. 1 Satz 3",
+            "extract": "Das Land ist alleiniger Anteilsinhaber."
+          },
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 54 · Anhang · Eigenkapital",
+            "extract": "Das durch Bareinlage erbrachte Stammkapital der NBank beträgt gemäß § 8 NBankG 150 Mio. Euro. Alleiniger Anteilsinhaber ist das Land Niedersachsen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "nbank-gesetz-p8",
+            "location": "§ 8 Abs. 1 Satz 3",
+            "extract": "Das Land ist alleiniger Anteilsinhaber."
+          },
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 54 · Anhang · Eigenkapital",
+            "extract": "Das durch Bareinlage erbrachte Stammkapital der NBank beträgt gemäß § 8 NBankG 150 Mio. Euro. Alleiniger Anteilsinhaber ist das Land Niedersachsen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die NBank begann 2004 als GmbH; Gesellschafter waren zu gleichen Teilen das Land und die NORD/LB. Die NORD/LB veräußerte ihre Anteile mit Wirkung zum 31.12.2007 an das Land.",
+        "evidence": [
+          {
+            "source": "nbank-bericht-2005",
+            "location": "S. 39 · Lagebericht (PDF-S. 43)",
+            "extract": "Die NBank, die Investitions- und Förderbank Niedersachsen GmbH, hat zum 01.01.2004 ihre Geschäftstätigkeit aufgenommen. Ihre Gesellschafter sind zu gleichen Teilen das Land Niedersachsen und die Norddeutsche Landesbank (NORD/LB).",
+            "asOf": "2005-12-31"
+          },
+          {
+            "source": "nbank-bericht-2007",
+            "location": "S. 54 · Lagebericht (PDF-S. 58)",
+            "extract": "Die NORD/LB hat mit Wirkung zum 31.12.2007 ihre Anteile an der NBank veräußert. Das Land ist damit am Bilanzstichtag alleiniger Gesellschafter der NBank.",
+            "asOf": "2007-12-31"
+          },
+          {
+            "source": "nbank-bericht-2007",
+            "location": "S. 66 · Anhang (PDF-S. 70)",
+            "extract": "hat die NORD/LB mit Vertrag vom 18.12.2007 insbesondere ihren Geschäftsanteil mit Wirkung zum 31.12.2007 an das Land Niedersachsen verkauft. Das Land ist damit am Bilanzstichtag alleiniger Anteilsinhaber.",
+            "asOf": "2007-12-31"
+          }
+        ]
+      },
+      "open": "Die Kapitalrücklage (103 Mio. Euro) gehört nicht zum Stammkapital."
+    },
+    {
+      "id": "nbank-servicegesellschaft-foerderbanken",
+      "source": "nbank",
+      "target": "servicegesellschaft-foerderbanken",
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "nbank-bericht-2025",
+            "location": "S. 50 · Anhang · Beteiligungen",
+            "extract": "Der Anteil beträgt TEUR 5 und beläuft sich damit auf 20% des Stammkapitals der Gesellschaft (TEUR 25).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Geschäftsbericht nennt das Stammkapital nur in TEUR; ein centgenauer Betrag ist nicht erfasst. Die ISB hält ebenfalls 20 %. Die IFB Hamburg nennt 5 T€ an einer Servicegesellschaft von fünf Förderbanken, den Namen dort nicht; die Zuordnung ist geschlossen. Zwei Gesellschafter sind offen. Der Handelsregistereintrag erfolgte laut Drittanbieter erst im Januar 2026, das Original wurde nicht gelesen.",
+      "note": {
+        "value": "Aufgenommen, weil die Gesellschaft untersuchte Förderbanken verbindet: ein Zusammenschluss von fünf Förderbanken zur gemeinsamen Beschaffung.",
+        "evidence": [
+          {
+            "source": "isb-bericht-2025",
+            "location": "S. 51 · Anteilbesitz",
+            "extract": "FöServ Servicegesellschaft für Förderbanken mbH, Mainz 2) · 20,00 [Beteiligungsquote %] · 2) Gründung in 2025",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "S. 82 · Anhang",
+            "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben, deren Zweck in der gemeinsamen Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute besteht.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Niedersachsen",
+      "group": "NBank",
+      "institutions": ["nbank"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-23",
+      "universe": "NBankG §§ 1, 5, 7, 8 und 12 sowie Bilanz und Anhang des Jahresabschlusses 2025",
+      "reason": "Das Land ist alleiniger Träger und Anteilsinhaber. NBankG und Jahresabschluss stimmen überein. Das NBankG sieht nach den gelesenen Paragrafen keine Satzung vor; § 12 ermächtigt zur Verordnung.",
+      "evidence": [
+        {
+          "source": "nbank-gesetz-p1",
+          "location": "§ 1 Abs. 1 Satz 3",
+          "extract": "Träger der NBank ist das Land."
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 54 · Anhang · Eigenkapital",
+          "extract": "Das durch Bareinlage erbrachte Stammkapital der NBank beträgt gemäß § 8 NBankG 150 Mio. Euro. Alleiniger Anteilsinhaber ist das Land Niedersachsen.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-gesetz-p12",
+          "location": "§ 12",
+          "extract": "Die Landesregierung wird ermächtigt, durch Verordnung zu regeln"
+        }
+      ]
+    },
+    {
+      "region": "Niedersachsen",
+      "group": "NBank",
+      "institutions": ["nbank"],
+      "relationship": "Eigene Kapitalbeteiligungen",
+      "status": "geprüft",
+      "checked": "2026-12-23",
+      "universe": "Jahresabschluss 2025 der NBank: Bilanz, Aktiva 6 (Beteiligungen) und 7 (Anteile an verbundenen Unternehmen), mit Anhang",
+      "reason": "Von den Bilanzposten entfallen 5.000 Euro auf die erfasste Servicegesellschaft und 50.000 Euro auf zwei nicht erfasste Töchter: NBank Capital Beteiligungsgesellschaft mbH (100 %, S. 50) und NBank Capital Verwaltungsgesellschaft mbH (100 %, S. 50). Sie dienen dem Beteiligungsgeschäft mit geförderten Unternehmen und erfüllen kein Aufnahmekriterium; operative Töchter ohne Verbundfunktion bleiben draußen. Keine ist Bank, Versicherer, Bausparkasse oder Förderinstitut. Niedersachsen Beteiligungs GmbH & Co. KG: Der Bericht nennt keine Quote (S. 20, nur 500 € Einlage der NBank Capital). Nicht erfasst sind außerdem Beteiligungen der NBank Capital an geförderten Unternehmen (nicht recherchiert), treuhänderisch für fremde Rechnung gehaltene Beteiligungen (Mikromezzaninfonds) und die Anlage im Spezial-AIF.",
+      "evidence": [
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 43 · Bilanz zum 31.12.2025 · Aktiva 6",
+          "extract": "Beteiligungen 5.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 43 · Bilanz zum 31.12.2025 · Aktiva 7",
+          "extract": "Anteile an verbundenen Unternehmen 50.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 20 · Gruppendarstellung",
+          "extract": "Gleiches gilt für die Niedersachsen Beteiligungs GmbH & Co. KG, bei der die NBank Capital Beteiligungsgesellschaft mbH geschäftsführende Kommanditistin mit einer Einlage in Höhe von 500 Euro ist.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 52 · Anhang · Treuhandvermögen",
+          "extract": "Für Rechnung der Teilfonds MMF I bis III weist die Bank zum 31.12.2025 u. a. Beteiligungen in Höhe von 59,1 Mio. Euro (Vorjahr 60,0 Mio. Euro) aus",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 50 · Anhang · Anteile an verbundenen Unternehmen",
+          "extract": "Sie ist eine 100%ige Tochter der NBank und von dieser seit dem Gründungsjahr 2009 mit einem Stammkapital von TEUR 25 ausgestattet.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 50 · Anhang · Anteile an verbundenen Unternehmen",
+          "extract": "In 2015 hat die NBank zur Abwicklung des Beteiligungsgeschäfts mit der NBank Capital Verwaltungsgesellschaft mbH eine weitere 100%ige Tochter mit einem Stammkapital von TEUR 25 gegründet.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

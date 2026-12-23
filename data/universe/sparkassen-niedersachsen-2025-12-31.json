@@ -16,10 +16,11 @@
       "status": "erfasst"
     },
     {
+      "id": "landessparkasse-oldenburg",
       "rank": 19,
       "name": "Landessparkasse zu Oldenburg",
       "seat": "Oldenburg",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-hildesheim-goslar-peine",
@@ -29,10 +30,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-osnabrueck",
       "rank": 37,
       "name": "Sparkasse Osnabrück",
       "seat": "Osnabrück",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-celle-gifhorn-wolfsburg",
@@ -117,16 +119,18 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-uelzen-luechow-dannenberg",
       "rank": 185,
       "name": "Sparkasse Uelzen Lüchow-Dannenberg",
       "seat": "Uelzen",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "sparkasse-hameln-weserbergland",
       "rank": 192,
       "name": "Sparkasse Hameln-Weserbergland",
       "seat": "Hameln",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "kreissparkasse-nordhorn",
@@ -136,10 +140,11 @@
       "status": "erfasst"
     },
     {
+      "id": "kreissparkasse-bersenbrueck",
       "rank": 207,
       "name": "Kreissparkasse Bersenbrück",
       "seat": "Bersenbrück",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "kreissparkasse-stade",
@@ -162,16 +167,18 @@
       "status": "fehlt"
     },
     {
+      "id": "kreissparkasse-walsrode",
       "rank": 241,
       "name": "Kreissparkasse Walsrode",
       "seat": "Walsrode",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "kreissparkasse-melle",
       "rank": 248,
       "name": "Kreissparkasse Melle",
       "seat": "Melle",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "kreissparkasse-northeim",
@@ -181,10 +188,11 @@
       "status": "erfasst"
     },
     {
+      "id": "kreissparkasse-soltau",
       "rank": 266,
       "name": "Kreissparkasse Soltau",
       "seat": "Soltau",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "rank": 289,
