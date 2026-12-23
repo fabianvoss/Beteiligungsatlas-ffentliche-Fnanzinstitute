@@ -234,10 +234,8 @@ function App() {
             <Network
               graph={filters.graph}
               navigation={navigation}
-              total={
-                navigation.total && holdings && "net" in holdings
-                  ? holdings.net
-                  : undefined
+              holdings={
+                holdings && "net" in holdings ? holdings.net : undefined
               }
               select={(id) => select({ kind: "relationship", id })}
               calculate={(source, target) =>

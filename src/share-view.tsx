@@ -591,6 +591,41 @@ function PathCard({
   );
 }
 
+/** What trustees hold for the source, beside and never within its own capital. */
+function Entrusted({
+  source,
+  target,
+  select,
+}: {
+  source: string;
+  target: string;
+  select: Select;
+}) {
+  const heading = useId();
+  const trusts = atlas
+    .capitalNet(source)
+    .trusts.filter((t) => t.source === source && t.target === target);
+  if (!trusts.length) return null;
+  return (
+    <section aria-labelledby={heading}>
+      <h3 id={heading}>Über Treuhänder</h3>
+      {trusts.map((t) => (
+        <ShareRow
+          key={t.connection}
+          source={t.trustee}
+          target={target}
+          label={`${short(t.trustee)} an ${short(target)}`}
+          select={select}
+        />
+      ))}
+      <p>
+        Zählt für {short(source)} nicht als eigenes Kapital. Rechenweg und
+        Nachweise stehen beim Treuhänder.
+      </p>
+    </section>
+  );
+}
+
 const summaryUse: Record<CapitalShare["summaries"][number]["use"], string> = {
   Vergleich:
     "Er enthält dieselben Einzelanteile, dient dem Vergleich und wird nicht addiert.",
@@ -626,6 +661,7 @@ function Calculation({
   return (
     <>
       <Result share={share} show={show} />
+      <Entrusted source={share.source} target={share.target} select={select} />
       {paths.length > 0 && (
         <section ref={calculation}>
           <h3>Rechenweg</h3>

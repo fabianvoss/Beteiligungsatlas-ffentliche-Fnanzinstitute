@@ -31,7 +31,9 @@
   opacity: 1;
 }
 .edge.unproven .stroke {
-  stroke-dasharray: 1.5 5;
+  stroke-dasharray: 0.1 6;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
 .quote.calculated {
   border-style: dashed;
@@ -65,6 +67,9 @@
   height: 0;
   border-radius: 0;
   border-top: 2px dashed #76b8ff;
+}
+.legend .dots {
+  border-top-style: dotted;
 }
 @media (prefers-reduced-motion: no-preference) {
   .edge.computed,

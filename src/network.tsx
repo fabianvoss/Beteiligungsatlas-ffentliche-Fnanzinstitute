@@ -54,14 +54,17 @@ function between(from: Point, to: Point, t: number): Point {
 }
 
 /** An arc beside the straight line, for a second line between the same two. */
-function arc(from: Point, to: Point, clearance: number) {
+function arc(from: Point, to: Point, clearance: number, center: Point) {
   const x = to.x - from.x,
     y = to.y - from.y;
   const length = Math.hypot(x, y) || 1;
   const offset = Math.min(60, length * 0.3);
+  // Bend away from the name beside the focused institution.
+  const below = from.y + to.y > 2 * center.y ? 1 : -1;
+  const side = below * (Math.sign(x) || 1) * offset;
   const control = {
-    x: from.x + x / 2 - (y / length) * offset,
-    y: from.y + y / 2 + (x / length) * offset,
+    x: from.x + x / 2 - (y / length) * side,
+    y: from.y + y / 2 + (x / length) * side,
   };
   return curve(from, control, to, clearance);
 }
@@ -130,14 +133,14 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
 export function Network({
   graph,
   navigation,
-  total,
+  holdings,
   select,
   calculate,
 }: {
   graph: Graph;
   navigation: Navigation;
-  /** The total holdings of the focused institution, shown instead of its direct relationships. */
-  total?: TotalNet;
+  /** The total holdings of the focused institution, for the view "Gesamt". */
+  holdings?: TotalNet;
   select: (id: string) => void;
   calculate?: (source: string, target: string) => void;
 }) {
@@ -152,6 +155,7 @@ export function Network({
     return () => observer.disconnect();
   }, []);
   const { view, focus, animate, history, reset } = navigation;
+  const total = navigation.total ? holdings : undefined;
   const base = useMemo(() => layout(graph), [graph]);
   const { positions, extent: fit } = useMemo(
     () => neighborhood(base, view.focus, total?.circle),
@@ -235,8 +239,15 @@ export function Network({
   const lone = active
     ? []
     : [...nodes.values()].filter(({ id }) => !base.neighbors.get(id)!.size);
+  // Those that "Gesamt" draws together start their way outside the picture.
+  const joining = new Set([
+    ...(holdings?.circle.above ?? []),
+    ...(holdings?.circle.below ?? []),
+  ]);
   const visible = [...nodes.values()].filter(
-    ({ x, y }) => x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90,
+    ({ id, x, y }) =>
+      joining.has(id) ||
+      (x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90),
   );
   const parent =
     neighbors?.size === 1 ? nodes.get([...neighbors][0]) : undefined;
@@ -261,7 +272,7 @@ export function Network({
       to = nodes.get(target)!;
     const direct = !active || source === active || target === active;
     const drawn = beside
-      ? arc(from, to, clearance)
+      ? arc(from, to, clearance, nodes.get(active!)!)
       : connection(
           from,
           to,
@@ -298,22 +309,24 @@ export function Network({
       ? source === active
         ? 0.68
         : 0.36
-      : narrow && places.size >= 6 && places.get(other)! % 2
-        ? 0.63
-        : narrow
-          ? 0.46
-          : 0.5;
+      : narrow && places.size >= 6
+        ? places.get(other)! % 2
+          ? 0.64
+          : 0.44
+        : 0.5;
     const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
     return { left: x, top: y };
   };
   const recorded = new Map(
     total ? graph.relationships.map((e) => [e.source + " " + e.target, e]) : [],
   );
+  const holds = (edge?: Graph["relationships"][number]) =>
+    !!edge?.kinds.includes("Kapitalbeteiligung");
   /** Recorded holdings of the focused institution carry its total. */
   const carriers = new Map<string, TotalNet["lines"][number]>();
   for (const t of total?.lines ?? []) {
     const edge = recorded.get(t.source + " " + t.target);
-    if (edge?.kinds.includes("Kapitalbeteiligung")) carriers.set(edge.id, t);
+    if (edge && holds(edge)) carriers.set(edge.id, t);
   }
   const totalLink = (t: TotalNet["lines"][number]) => ({
     caption: t.figures.map((figure) => (
@@ -333,11 +346,19 @@ export function Network({
     drawn: ReturnType<typeof line>,
     t?: TotalNet["lines"][number],
   ) => (drawn && t ? { ...drawn, label: totalLabel(t) } : drawn);
+  /** Between two others only what a total can rest on: capital and Treuhand. */
+  const belongs = (edge: Graph["relationships"][number]) =>
+    isMember(edge.source) &&
+    isMember(edge.target) &&
+    (edge.source === active ||
+      edge.target === active ||
+      holds(edge) ||
+      edge.kinds.includes("Treuhand"));
   const links = compact
     ? []
     : [
         ...graph.relationships
-          .filter((e) => !total || (isMember(e.source) && isMember(e.target)))
+          .filter((edge) => !total || belongs(edge))
           .map((edge) => {
             const kind = edge.kinds.includes("Kapitalbeteiligung")
               ? "Kapitalbeteiligung"
@@ -369,7 +390,7 @@ export function Network({
             kind: (t.trust
               ? "Treuhand"
               : "Kapitalbeteiligung") as RelationshipKind,
-            style: "computed" as const,
+            style: t.calculated ? ("computed" as const) : ("unproven" as const),
             // Another recorded relationship already takes the straight line.
             drawn: recorded.has(t.source + " " + t.target)
               ? line(t, true)
@@ -383,7 +404,7 @@ export function Network({
               s.target !== active &&
               isMember(s.source) &&
               isMember(s.target) &&
-              !recorded.has(s.source + " " + s.target),
+              !holds(recorded.get(s.source + " " + s.target)),
           )
           .map((s) => {
             const title = `${nodes.get(s.source)!.short} → ${nodes.get(s.target)!.short} · Kapitalbeteiligung zum Stichtag nicht belegt`;
@@ -673,6 +694,12 @@ export function Network({
           <span>
             <i className="dashes" />
             Gestrichelt: berechnet
+          </span>
+        )}
+        {links.some((link) => link.style === "unproven") && (
+          <span>
+            <i className="dashes dots" />
+            Gepunktet: nicht belegt
           </span>
         )}
       </div>

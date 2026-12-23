@@ -16,7 +16,19 @@ Aus der Ferne erscheinen Institutionen als Lichtpunkte. Ab drei Verbindungen leu
 
 Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl. Bei drei oder mehr Nachbarn rücken alle anderen Institutionen aus diesem Ring hinaus, sonst nur jene, die ein Symbol oder einen Namen verdecken würden.
 
-Die Karte hat weder einen Umschalter zur Kapitalstruktur noch einen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
+Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
+
+## Unmittelbare und gesamte Beteiligung
+
+Mit einer Institution im Fokus steht über der Karte der Schalter „Unmittelbar“ und „Gesamt“. „Unmittelbar“ ist die beschriebene Ansicht mit den direkten Nachbarn. „Gesamt“ zieht das Netz um die gewählte Institution zusammen. Es gilt in beide Richtungen, also für alle, die an ihr beteiligt sind, und alle, an denen sie beteiligt ist.
+
+- **Wer dazugehört.** Alle Institutionen, die eine Kette von Kapitalbeteiligungen mit der Auswahl verbindet, samt den Zwischengesellschaften. Dazu kommen belegte Treuhänder der Auswahl mit ihren Beteiligungen und die Treugeber derer, die an ihr beteiligt sind. Verbindungen ohne Kapital, etwa Mitgliedschaften, treten in dieser Ansicht zurück. Übrige Institutionen bleiben blass außerhalb des Rings.
+- **Anordnung.** Alle stehen auf einem Ring, damit die Linie zur Mitte nie durch ein anderes Symbol führt. Gibt es beide Richtungen, stehen Beteiligte oben und eigene Beteiligungen unten. Glieder einer Kette stehen möglichst nebeneinander.
+- **Linien.** Durchgezogen ist eine erfasste Beziehung, gestrichelt eine nur berechnete Beteiligung, gepunktet eine zum Stichtag nicht belegte Kapitalbeteiligung. Eine gestrichelte Umrandung kennzeichnet Zahlen, die mittelbare Anteile enthalten. Unter der Karte steht dazu eine Legende. Mit der Maus oder dem Tastaturfokus auf einer Zahl tritt die Kette dahinter hell hervor.
+- **Zahlen.** Es ist der Gesamtanteil aus der unten beschriebenen Rechnung, mit denselben Zusätzen „mindestens“, „rund“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“. Ein Anteil beim Treuhänder steht beim Treugeber getrennt als „über Treuhänder“ und wird nicht zum eigenen Kapital addiert. Linie und Zahl öffnen die Rechnung für dieses Paar.
+- **Wann der Schalter wirkt.** Ohne Auswahl und in der Länderübersicht fehlt er. Ist keine mittelbare Beteiligung oder Treuhand erfasst, ist „Gesamt“ gesperrt und die Begründung steht daneben. Das gilt auch, solange Kapitalbeteiligungen ausgeblendet sind, und im historischen Stand, der keine mittelbaren Beteiligungen enthält. Die gewählte Einstellung bleibt bei Fokuswechsel und „Zurück“ erhalten.
+
+Die Gesamtansicht bleibt davon unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
 
 ## Länderübersicht
 
@@ -34,7 +46,7 @@ Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institu
 
 ## Beteiligung berechnen
 
-Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis. Ohne vollständige Auswahl zeigt eine Liste die passenden Gesamtanteile, offene sind eingeklappt.
+Die Berechnung öffnet sich über eine Zahl oder Linie in der Ansicht „Gesamt“ oder aus einem Profil. Ausgangs- und Zielinstitution lassen sich dort frei wählen und tauschen. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Kapitalanteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis. Ohne vollständige Auswahl zeigt eine Liste die passenden Gesamtanteile, offene sind eingeklappt.
 
 - **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis. Widerspricht er den belegten Einzelanteilen, ersetzt er sie nicht. Das Ergebnis und das Profil nennen den Widerspruch.
 - **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt zur Beteiligung oder zur Bezugsgröße, eine ungeklärte Überschneidung oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Das Ergebnis nennt den Grund, der belegte Teil steht als Mindestwert im Vordergrund. Der betroffene Schritt ist im Rechenweg farbig als „Offene Stelle“ hervorgehoben. „Im Rechenweg zeigen“ springt dorthin. Sind mehrere Beteiligungen nicht belegt, führt jeder Name zu seinem Schritt. Unabhängige Pfade behalten ihre Beträge und Nachweise.
@@ -43,7 +55,7 @@ Die Berechnung öffnet sich über der Karte oder aus einem Profil. Ausgangs- und
 - **Gerundete Quoten.** Liegt für eine Beteiligung nur eine veröffentlichte Prozentzahl vor, steht vor dem Ergebnis „rund“. Beträgt die Unschärfe mehr als 0,05 Prozentpunkte, nennt das Ergebnis die Spanne. Hält ein Beteiligter allein das gesamte, vollständig erfasste Kapital, steht dort genau „100 %“. Eine Summe über 100 % aus gerundeten Quoten wird erklärt.
 - **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft oder Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
 - **Grenzen.** Sind Kapitalstrukturen auf dem Weg zum Ziel noch nicht vollständig erfasst, heißt das Ergebnis „Gesamt, soweit erfasst“. Die betroffenen Institutionen lassen sich darunter aufklappen. Über sie können weitere mittelbare Anteile bestehen.
-- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. Der Anteil wird dem Treugeber nicht angerechnet.
+- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. Der Anteil wird dem Treugeber nicht angerechnet. Beim Treugeber steht er unter „Über Treuhänder“ und führt zur Rechnung des Treuhänders.
 
 ## Zwischen Profilen und Karte wechseln
 
