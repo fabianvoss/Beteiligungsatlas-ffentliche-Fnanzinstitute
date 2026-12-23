@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
+import { atlas } from "../src/model.ts";
 import { evidence, snapshotOf, type Stake } from "./example.ts";
 
 const role = (value: string) => ({ value, evidence });
@@ -235,4 +236,43 @@ test("Verbandsanteil und alleinige Trägerschaft werden nur widerspruchsfrei ang
     load({ ...member("A", "Verband"), soleHolder: true }),
     /ohne belegte Trägerschaft/,
   );
+});
+
+test("Festgelegte Anteile am Zweckverband reichen bis zur Sparkasse", () => {
+  for (const [name, members] of [
+    ["aurich-norden", { "landkreis-aurich": 8678, "stadt-norden": 1322 }],
+    ["lueneburg", { "landkreis-lueneburg": 6000, "stadt-lueneburg": 4000 }],
+    [
+      "rotenburg-osterholz",
+      { "landkreis-rotenburg": 5900, "landkreis-osterholz": 4100 },
+    ],
+  ] as const) {
+    const zv = "zv-sparkasse-" + name;
+    assert.equal(atlas.profile(zv).association?.complete, true);
+    for (const [member, bp] of Object.entries(members)) {
+      const r = atlas.relationship(member + "-" + zv);
+      assert.equal(r.associationBp, bp);
+      assert.match(r.associationShare!.evidence[0].location, /^§ 2 Abs\. 3 /);
+      const { total } = atlas.capitalShare(member, "sparkasse-" + name);
+      assert.equal(total.bp, bp);
+      assert.equal(total.exact, true);
+    }
+  }
+  // Its shares are not recorded yet, so nothing is told about its members.
+  assert.equal(
+    atlas.capitalShare("stadt-papenburg", "sparkasse-emsland").total.state,
+    "nicht erfasst",
+  );
+});
+
+test("Nur wo die Belege einen einzigen Träger nennen, zählt die Trägerschaft als 100 %", () => {
+  const total = (source: string, target: string) =>
+    atlas.capitalShare(source, target).total;
+  assert.equal(total("landkreis-verden", "kreissparkasse-verden").bp, 10000);
+  assert.equal(
+    total("zv-sparkasse-scheessel", "sparkasse-scheessel").state,
+    "nicht erfasst",
+  );
+  // An unselbstständige Einheit has no shares.
+  assert.equal(total("bsk1818", "berliner-sparkasse").state, "nicht erfasst");
 });
