@@ -807,7 +807,7 @@
       "version": "2006-11-02",
       "published": null,
       "retrieved": "2026-12-23",
-      "from": "2006-11-02",
+      "from": null,
       "to": null
     },
     {
@@ -907,6 +907,50 @@
       "published": null,
       "retrieved": "2026-12-23",
       "from": "2024-01-01",
+      "to": null
+    },
+    {
+      "id": "zv-weser-elbe-verbandsordnung-2024",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Weser-Elbe Sparkasse · Fassung vom 19. Juni 2024",
+      "publisher": "Sparkassenzweckverband Weser-Elbe Sparkasse",
+      "url": "https://szv-wespa.netactive.de/pdfs/Verbandsordnung.pdf",
+      "version": "2024-04-17",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2024-06-19",
+      "to": null
+    },
+    {
+      "id": "spk-weser-elbe-satzung-2024",
+      "title": "Satzung der Weser-Elbe Sparkasse · Fassung vom 1. Januar 2024",
+      "publisher": "Sparkassenzweckverband Weser-Elbe Sparkasse",
+      "url": "https://szv-wespa.netactive.de/pdfs/Satzung_WESPA_Stand_2024-01-01.pdf",
+      "version": "2024-01-01",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2024-01-01",
+      "to": null
+    },
+    {
+      "id": "stadt-emden-jahresabschluss-2022",
+      "title": "Jahresabschluss der Stadt Emden 2022",
+      "publisher": "Stadt Emden",
+      "url": "https://www.emden.de/fileadmin/media/stadtemden/PDF/FB_200/FD_220_Finanzen_und_Abgaben/Jahresabschluss_Stadt_Emden_2022.pdf",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2022-12-31",
+      "to": null
+    },
+    {
+      "id": "spk-cuxhaven-satzung-2006",
+      "title": "Satzung der Stadtsparkasse Cuxhaven vom 3. November 2006",
+      "publisher": "Amtsblatt für den Landkreis Cuxhaven Nr. 47/2006",
+      "url": "https://www.landkreis-cuxhaven.de/output/download.php?file=%2Fmedia%2Fcustom%2F578_4824_1.PDF%3F1331041120&fn=Amtsblatt_47_2006",
+      "version": "2006-11-03",
+      "published": "2006-12-14",
+      "retrieved": "2026-12-23",
+      "from": "2006-12-15",
       "to": null
     }
   ],
@@ -4263,6 +4307,11 @@
       "kind": "Bank",
       "identity": [
         {
+          "source": "spk-cuxhaven-satzung-2006",
+          "location": "§ 1 Abs. 3 · PDF-S. 4",
+          "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Cuxhaven."
+        },
+        {
           "source": "cuxhaven-beteiligungsbericht-2025",
           "location": "a) Sparkassen · PDF-S. 72",
           "extract": "Die Stadtsparkasse Cuxhaven ist eine Anstalt des öffentlichen Rechts; Träger ist die Stadt Cuxhaven."
@@ -4279,6 +4328,11 @@
       "seats": {
         "value": "Cuxhaven",
         "evidence": [
+          {
+            "source": "spk-cuxhaven-satzung-2006",
+            "location": "§ 1 Abs. 1 · PDF-S. 4",
+            "extract": "Die Sparkasse mit dem Sitz in Cuxhaven hat den Namen Stadtsparkasse Cuxhaven."
+          },
           {
             "source": "cuxhaven-beteiligungsbericht-2025",
             "location": "Stadtsparkasse Cuxhaven · Öffentlicher Zweck · PDF-S. 54",
@@ -4659,6 +4713,11 @@
           "source": "dsgv-sparkassenrangliste-2025",
           "location": "Rang 115 · PDF-S. 3",
           "extract": "Weser-Elbe Sparkasse · Bremerhaven · HSGV/SVN"
+        },
+        {
+          "source": "spk-weser-elbe-satzung-2024",
+          "location": "§ 1 Abs. 3 · PDF-S. 1",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Weser-Elbe Sparkasse."
         }
       ],
       "context": [],
@@ -4714,6 +4773,11 @@
         "value": "Träger der Weser-Elbe Sparkasse",
         "evidence": [
           {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse „Weser-Elbe Sparkasse“ (im Folgenden „Sparkasse“ genannt)."
+          },
+          {
             "source": "weser-elbe-staatsvertrag-2014",
             "location": "Staatsvertrag Art. 5 Abs. 1 · PDF-S. 15",
             "extract": "Träger der Sparkasse ist ein Sparkassenzweckverband."
@@ -4730,9 +4794,24 @@
         "value": "Bremerhaven",
         "evidence": [
           {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Der Verband hat seinen Sitz in Bremerhaven"
+          },
+          {
             "source": "weser-elbe-staatsvertrag-2014",
             "location": "Staatsvertrag Art. 5 Abs. 2 · PDF-S. 15",
             "extract": "Der Sparkassenzweckverband hat seinen Sitz in der Stadtgemeinde Bremerhaven."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
           }
         ]
       }
@@ -8183,6 +8262,11 @@
         "value": "Trägerschaft",
         "evidence": [
           {
+            "source": "spk-cuxhaven-satzung-2006",
+            "location": "§ 1 Abs. 3 · PDF-S. 4",
+            "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Cuxhaven."
+          },
+          {
             "source": "cuxhaven-beteiligungsbericht-2025",
             "location": "a) Sparkassen · PDF-S. 72",
             "extract": "Die Stadtsparkasse Cuxhaven ist eine Anstalt des öffentlichen Rechts; Träger ist die Stadt Cuxhaven."
@@ -8195,7 +8279,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Beteiligungsbericht 2025 der Stadt (Geschäftsjahr 2024, vom Rat am 04.12.2025 zur Kenntnis genommen). Er nennt eine zum 15.12.2006 neu gefasste Satzung; deren Text ist nicht gelesen. Ein Geschäftsbericht 2025 wurde nicht gefunden. In der Textebene von 96 am 23.12.2026 verlinkten Ausgaben 2025 und 2026 des Amtsblatts des Landkreises Cuxhaven wurde keine Sparkassensatzung gefunden; das Amtsblatt der Stadt Cuxhaven ist nicht durchsucht.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Satzung vom 03.11.2006 (in Kraft am Tag nach der Bekanntmachung vom 14.12.2006); der Beteiligungsbericht 2025 der Stadt nennt sie als Neufassung zum 15.12.2006. Ein Geschäftsbericht 2025 wurde nicht gefunden. In der Textebene von 96 am 23.12.2026 verlinkten Ausgaben 2025 und 2026 des Amtsblatts des Landkreises Cuxhaven wurde keine Sparkassensatzung gefunden; die übrigen Jahrgänge und das Amtsblatt der Stadt sind nicht auf Änderungen durchsucht.",
       "soleHolder": true
     },
     {
@@ -8206,6 +8290,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "spk-cuxhaven-satzung-2006",
+            "location": "§ 1 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
             "source": "dsgv-sparkassenrangliste-2025",
             "location": "Rang 289 · Spalte Verband · PDF-S. 7",
             "extract": "Stadtsparkasse Cuxhaven · Cuxhaven · SVN"
@@ -8213,7 +8302,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt allein durch das Verbandskürzel der DSGV-Rangliste; Satzung nicht gelesen."
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
     },
     {
       "id": "stadt-emden-sparkasse-emden",
@@ -8226,11 +8315,16 @@
             "source": "spk-emden-satzung-2006",
             "location": "§ 1 Abs. 3 · PDF-S. 1",
             "extract": "Träger (§§ 5, 30 NSpG) ist die Stadt Emden."
+          },
+          {
+            "source": "stadt-emden-jahresabschluss-2022",
+            "location": "PDF-S. 112",
+            "extract": "Zudem ist die Stadt Emden Trägerin der Sparkasse Emden"
           }
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Der Satzungstext von 2006 ist als Anlage zur Ratsvorlage gelesen (Bildscan, am Seitenbild), nicht in der bekannt gemachten Fassung. Die Änderungssatzung 2021 lässt den Träger unberührt. Eine weitere Änderung wurde in der Textebene der Amtsblätter des Landkreises Aurich und der Stadt Emden 2021–2023 (100, 69 und 52 Ausgaben) und der 144 am 23.12.2026 auf der Amtsblattseite der Stadt Emden verlinkten PDF nicht gefunden; 2006–2020 ist nicht durchsucht. Ein Geschäftsbericht 2025 wurde nicht gefunden.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Der Satzungstext von 2006 ist als Anlage zur Ratsvorlage gelesen (Bildscan, am Seitenbild), nicht in der bekannt gemachten Fassung. Das Inkrafttreten der Satzung von 2006 ist nicht belegt (§ 14: Tag nach der Bekanntmachung). Die Änderungssatzung 2021 lässt den Träger unberührt; der Jahresabschluss 2022 der Stadt nennt sie als Trägerin. Eine weitere Änderung wurde in der Textebene der Amtsblätter des Landkreises Aurich und der Stadt Emden 2021–2023 (100, 69 und 52 Ausgaben) und der 144 am 23.12.2026 auf der Amtsblattseite der Stadt Emden verlinkten PDF nicht gefunden; 2006–2020 ist nicht durchsucht. Ein Geschäftsbericht 2025 wurde nicht gefunden.",
       "soleHolder": true
     },
     {
@@ -8253,7 +8347,7 @@
         ]
       },
       "context": [],
-      "open": "Der Satzungstext von 2006 ist als Anlage zur Ratsvorlage gelesen (Bildscan, am Seitenbild), nicht in der bekannt gemachten Fassung. Die Änderungssatzung 2021 lässt den Träger unberührt. Eine weitere Änderung wurde in der Textebene der Amtsblätter des Landkreises Aurich und der Stadt Emden 2021–2023 (100, 69 und 52 Ausgaben) und der 144 am 23.12.2026 auf der Amtsblattseite der Stadt Emden verlinkten PDF nicht gefunden; 2006–2020 ist nicht durchsucht. Ein Geschäftsbericht 2025 wurde nicht gefunden."
+      "open": "Der Satzungstext von 2006 ist als Anlage zur Ratsvorlage gelesen (Bildscan, am Seitenbild), nicht in der bekannt gemachten Fassung. Das Inkrafttreten der Satzung von 2006 ist nicht belegt (§ 14: Tag nach der Bekanntmachung). Die Änderungssatzung 2021 lässt den Träger unberührt; der Jahresabschluss 2022 der Stadt nennt sie als Trägerin. Eine weitere Änderung wurde in der Textebene der Amtsblätter des Landkreises Aurich und der Stadt Emden 2021–2023 (100, 69 und 52 Ausgaben) und der 144 am 23.12.2026 auf der Amtsblattseite der Stadt Emden verlinkten PDF nicht gefunden; 2006–2020 ist nicht durchsucht. Ein Geschäftsbericht 2025 wurde nicht gefunden."
     },
     {
       "id": "stadt-bad-pyrmont-stadtsparkasse-bad-pyrmont",
@@ -8312,7 +8406,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Stand am Stichtag 31.12.2025: eigenständige Sparkasse mit der Stadt Burgdorf als Träger. Zum 01.01.2026 wurde sie mit der Sparkasse Hannover zusammengelegt (Geschäftsbericht 2025, PDF-S. 2); die Zusammenlegung ist im Netz nicht abgebildet.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Stand am Stichtag 31.12.2025: eigenständige Sparkasse mit der Stadt Burgdorf als Träger. Zum 01.01.2026 wurde sie mit der Sparkasse Hannover zusammengelegt (Geschäftsbericht 2025, PDF-S. 2); die Zusammenlegung ist im Netz nicht abgebildet. Die Sparkassensatzung ist nicht aufgefunden.",
       "soleHolder": true
     },
     {
@@ -8335,7 +8429,7 @@
         ]
       },
       "context": [],
-      "open": "Stand am Stichtag 31.12.2025: eigenständige Sparkasse mit der Stadt Burgdorf als Träger. Zum 01.01.2026 wurde sie mit der Sparkasse Hannover zusammengelegt (Geschäftsbericht 2025, PDF-S. 2); die Zusammenlegung ist im Netz nicht abgebildet."
+      "open": "Stand am Stichtag 31.12.2025: eigenständige Sparkasse mit der Stadt Burgdorf als Träger. Zum 01.01.2026 wurde sie mit der Sparkasse Hannover zusammengelegt (Geschäftsbericht 2025, PDF-S. 2); die Zusammenlegung ist im Netz nicht abgebildet. Die Sparkassensatzung ist nicht aufgefunden."
     },
     {
       "id": "zv-sparkasse-harburg-buxtehude-sparkasse-harburg-buxtehude",
@@ -8358,7 +8452,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Eine spätere Änderung wurde in den 2026 abgerufenen Verzeichnissen und Ausgaben nicht gefunden; die Suche ist insoweit unvollständig.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Ihr Vorspruch nennt einen Beschluss vom 09.08.2016, unterschrieben ist sie am 25.09.2025. In den 50 PDF des Amtsblatt-Ordners 2026 des Landkreises Stade wurde keine Änderung gefunden.",
       "soleHolder": true
     },
     {
@@ -8382,14 +8476,14 @@
         ]
       },
       "context": [],
-      "open": "Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Eine spätere Änderung wurde in den 2026 abgerufenen Verzeichnissen und Ausgaben nicht gefunden; die Suche ist insoweit unvollständig.",
+      "open": "Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Ihr Vorspruch nennt einen Beschluss vom 09.08.2016, unterschrieben ist sie am 25.09.2025. In den 50 PDF des Amtsblatt-Ordners 2026 des Landkreises Stade wurde keine Änderung gefunden.",
       "associationShare": {
         "value": 8000,
         "evidence": [
           {
             "source": "zv-harburg-buxtehude-verbandsordnung-2025",
             "location": "§ 2 Abs. 3 · Amtsblatt-PDF S. 42",
-            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Harburg 80 % · Stadt Buxtehude 20 %."
+            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Harburg 80 % Stadt Buxtehude 20 %."
           }
         ]
       }
@@ -8415,14 +8509,14 @@
         ]
       },
       "context": [],
-      "open": "Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Eine spätere Änderung wurde in den 2026 abgerufenen Verzeichnissen und Ausgaben nicht gefunden; die Suche ist insoweit unvollständig.",
+      "open": "Die Verbandsordnung vom 25.09.2025 ist in den Amtsblättern der Landkreise Harburg (Nr. 40/2025) und Stade (Nr. 38/2025) am 02.10.2025 bekannt gemacht und gilt seit dem 03.10.2025; sie ersetzt die Fassung mit der Änderung vom 02.09.2024. Ihr Vorspruch nennt einen Beschluss vom 09.08.2016, unterschrieben ist sie am 25.09.2025. In den 50 PDF des Amtsblatt-Ordners 2026 des Landkreises Stade wurde keine Änderung gefunden.",
       "associationShare": {
         "value": 2000,
         "evidence": [
           {
             "source": "zv-harburg-buxtehude-verbandsordnung-2025",
             "location": "§ 2 Abs. 3 · Amtsblatt-PDF S. 42",
-            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Harburg 80 % · Stadt Buxtehude 20 %."
+            "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Harburg 80 % Stadt Buxtehude 20 %."
           }
         ]
       }
@@ -8479,6 +8573,11 @@
         "value": "Trägerschaft",
         "evidence": [
           {
+            "source": "spk-weser-elbe-satzung-2024",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Weser-Elbe Sparkasse."
+          },
+          {
             "source": "weser-elbe-staatsvertrag-2014",
             "location": "Staatsvertrag Art. 5 Abs. 1 · PDF-S. 15",
             "extract": "Träger der Sparkasse ist ein Sparkassenzweckverband."
@@ -8492,7 +8591,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Verbandsordnung und Sparkassensatzung (Brem.ABl. 2014) sind nicht gelesen: Die bremischen Veröffentlichungsportale antworteten am 23.12.2026 mit HTTP 403. Eine Mitgliedschaft des Zweckverbands in SVN oder HSGV ist nicht belegt. Spätere Änderungen des Staatsvertrags sind nur an der VORIS-Fassung „ab 12.08.2014“ geprüft.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Verbandsordnung und Satzung sind in der auf der Website des Zweckverbands angebotenen Fassung gelesen. Ob es nach dem Stichtag eine Änderung gab, ist nicht systematisch geprüft.",
       "soleHolder": true
     },
     {
@@ -8516,10 +8615,15 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung und Sparkassensatzung (Brem.ABl. 2014) sind nicht gelesen: Die bremischen Veröffentlichungsportale antworteten am 23.12.2026 mit HTTP 403. Eine Mitgliedschaft des Zweckverbands in SVN oder HSGV ist nicht belegt. Spätere Änderungen des Staatsvertrags sind nur an der VORIS-Fassung „ab 12.08.2014“ geprüft.",
+      "open": "Verbandsordnung und Satzung sind in der auf der Website des Zweckverbands angebotenen Fassung gelesen. Ob es nach dem Stichtag eine Änderung gab, ist nicht systematisch geprüft.",
       "associationShare": {
-        "value": 5000,
+        "value": "1/2",
         "evidence": [
+          {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "An dem Verband sind der Landkreis Cuxhaven und die Sparkassenstiftung Bremerhaven je zur Hälfte beteiligt."
+          },
           {
             "source": "weser-elbe-geschaeftsbericht-2025",
             "location": "Lagebericht 2025 · Grundlagen · PDF-S. 4",
@@ -8550,10 +8654,15 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung und Sparkassensatzung (Brem.ABl. 2014) sind nicht gelesen: Die bremischen Veröffentlichungsportale antworteten am 23.12.2026 mit HTTP 403. Eine Mitgliedschaft des Zweckverbands in SVN oder HSGV ist nicht belegt. Spätere Änderungen des Staatsvertrags sind nur an der VORIS-Fassung „ab 12.08.2014“ geprüft.",
+      "open": "Verbandsordnung und Satzung sind in der auf der Website des Zweckverbands angebotenen Fassung gelesen. Ob es nach dem Stichtag eine Änderung gab, ist nicht systematisch geprüft.",
       "associationShare": {
-        "value": 5000,
+        "value": "1/2",
         "evidence": [
+          {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "An dem Verband sind der Landkreis Cuxhaven und die Sparkassenstiftung Bremerhaven je zur Hälfte beteiligt."
+          },
           {
             "source": "weser-elbe-geschaeftsbericht-2025",
             "location": "Lagebericht 2025 · Grundlagen · PDF-S. 4",
@@ -8570,6 +8679,11 @@
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
+          {
+            "source": "spk-weser-elbe-satzung-2024",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands"
+          },
           {
             "source": "weser-elbe-geschaeftsbericht-2025",
             "location": "Lagebericht 2025 · Grundlagen · PDF-S. 4",
@@ -8593,6 +8707,11 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "spk-weser-elbe-satzung-2024",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "und des Hanseatischen Sparkassen- und Giroverbands."
+          },
+          {
             "source": "weser-elbe-geschaeftsbericht-2025",
             "location": "Lagebericht 2025 · Grundlagen · PDF-S. 4",
             "extract": "des Hanseatischen Sparkassen- und Giroverbands (HSGV)"
@@ -8612,30 +8731,76 @@
       "source": "nordlb",
       "target": "braunschweigische-landessparkasse",
       "role": {
-        "value": "Organisatorische Zuordnung",
+        "value": "Trägerschaft",
         "evidence": [
           {
             "source": "nordlb-staatsvertrag-mf",
-            "location": "§ 13 Abs. 1 · PDF-S. 5",
-            "extract": "Die Bank führt die Braunschweigische Landessparkasse in deren Geschäftsgebiet als teilrechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Braunschweig fort."
-          },
-          {
-            "source": "blsk-statut-2024",
-            "location": "§ 1 Abs. 1 · PDF-S. 1",
-            "extract": "Die Braunschweigische Landessparkasse (nachfolgend BLSK) ist eine teilrechtsfähige Anstalt des öffentlichen Rechts in der Norddeutschen Landesbank - Girozentrale - (nachfolgend NORD/LB)."
-          },
-          {
-            "source": "blsk-statut-2024",
-            "location": "§ 1 Abs. 3 · PDF-S. 1",
-            "extract": "Die im Namen der BLSK im Rechtsverkehr begründeten Rechte und Pflichten sind Rechte und Pflichten der NORD/LB."
+            "location": "§ 13 Abs. 8 · PDF-S. 5",
+            "extract": "gehen mit dem Übergang des Vermögens des übertragenden auf den übernehmenden Rechtsträger die Trägerstellung der Bank an der Braunschweigischen Landessparkasse und die hiermit verbundenen Rechte und Pflichten auf den übernehmenden Rechtsträger über"
           }
         ]
       },
       "context": [],
-      "open": "Staatsvertrag und Statut nennen die NORD/LB nicht „Träger“ der BLSK, sondern ordnen die teilrechtsfähige Anstalt in die Bank ein. Kapital und Kapitalquote entfallen. Eine eigene Mitgliedschaft der BLSK im SVN ist nicht belegt; die SVN-Liste nennt sie neben den 36 kommunalen Sparkassen."
+      "open": "Die „Trägerstellung der Bank“ nennt § 13 Abs. 8 des Staatsvertrags im Zusammenhang mit einer möglichen Übertragung. Kapital und Kapitalquote entfallen, weil die teilrechtsfähige Anstalt eine unselbstständige Einheit der NORD/LB ist. Eine eigene Mitgliedschaft der BLSK im SVN ist nicht belegt; die SVN-Liste nennt sie neben den 36 kommunalen Sparkassen.",
+      "roles": [
+        {
+          "value": "Organisatorische Zuordnung",
+          "evidence": [
+            {
+              "source": "nordlb-staatsvertrag-mf",
+              "location": "§ 13 Abs. 1 · PDF-S. 5",
+              "extract": "Die Bank führt die Braunschweigische Landessparkasse in deren Geschäftsgebiet als teilrechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Braunschweig fort."
+            },
+            {
+              "source": "blsk-statut-2024",
+              "location": "§ 1 Abs. 1 · PDF-S. 1",
+              "extract": "Die Braunschweigische Landessparkasse (nachfolgend BLSK) ist eine teilrechtsfähige Anstalt des öffentlichen Rechts in der Norddeutschen Landesbank - Girozentrale - (nachfolgend NORD/LB)."
+            },
+            {
+              "source": "blsk-statut-2024",
+              "location": "§ 1 Abs. 3 · PDF-S. 1",
+              "extract": "Die im Namen der BLSK im Rechtsverkehr begründeten Rechte und Pflichten sind Rechte und Pflichten der NORD/LB."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zv-weser-elbe-sparkasse-svn",
+      "source": "zv-weser-elbe-sparkasse",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Der Verband ist Mitglied des Sparkassenverbandes Niedersachsen in Hannover und des Hanseatischen Sparkassen- und Giroverbandes in Hamburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+    },
+    {
+      "id": "zv-weser-elbe-sparkasse-hsgv",
+      "source": "zv-weser-elbe-sparkasse",
+      "target": "hsgv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-weser-elbe-verbandsordnung-2024",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Der Verband ist Mitglied des Sparkassenverbandes Niedersachsen in Hannover und des Hanseatischen Sparkassen- und Giroverbandes in Hamburg."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
     }
   ],
-  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Die Beteiligungsverhältnisse im Sparkassenzweckverband Stade-Altes Land sind nicht belegt. Verbandsordnung und Satzung zur Weser-Elbe Sparkasse sind nicht gelesen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
+  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Die Beteiligungsverhältnisse im Sparkassenzweckverband Stade-Altes Land sind nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -8644,7 +8809,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen, ebenso die Beteiligungsverhältnisse in Stade-Altes Land. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; weitere Fusionen wurden nicht gezielt gesucht.",
+      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen, ebenso die Beteiligungsverhältnisse in Stade-Altes Land. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; der Abgleich der DSGV-Rangliste mit der SVN-Liste zeigt um den Stichtag keine weitere Fusion; darüber hinaus wurden Fusionen nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
