@@ -100,3 +100,26 @@ Für #48: Das Ratsinformationssystem der Stadt Celle enthält eine [Beschlussvor
 Zurückgestellt: Northeim (Träger nur im Jahresabschluss gefunden), Emden und Cuxhaven (Satzungstext nicht gefunden).
 
 Die Auszüge aus dem Amtsblatt Rotenburg 23/2017 sind am Seitenbild geprüft, weil der automatische Vergleich mit der Textebene scheitert.
+
+## Paket 3 (#30), Recherche am 23.12.2026
+
+| Sparkasse                | Träger                               | Belegt durch                                                  | Offen                                                                     |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Hildesheim Goslar Peine  | Zweckverband (5 Mitglieder)          | Sparkassensatzung 2017, Verbandsordnung 2016                  | Änderung 2022 nur als Entwurf gefunden                                    |
+| Göttingen                | Zweckverband (Landkreis und Stadt)   | Sparkassensatzung 2022, Geschäftsbericht 2025, zwei Meldungen | Verbandsordnung von 2024 nicht abrufbar, deshalb keine Anteile am Verband |
+| Schaumburg               | Zweckverband (54 : 16 : 12 : 12 : 6) | Verbandsordnung 2025, Sparkassensatzung 2016                  | –                                                                         |
+| Grafschaft Bentheim      | Landkreis Grafschaft Bentheim        | Lagebericht und Deckblatt 2025                                | Sparkassensatzung nicht abgerufen                                         |
+| Kreissparkasse Stade     | Landkreis Stade                      | Sparkassensatzung 2006, Geschäftsbericht 2025                 | Bekanntmachung nicht gefunden; Änderungen vor 2020 nicht geprüft          |
+| Kreis-Sparkasse Northeim | Landkreis Northeim                   | Sparkassensatzung 2020, Geschäftsbericht 2025                 | Ausgaben 2020 nach Nr. 45 nicht auf Änderungen geprüft                    |
+| Osterode am Harz         | Zweckverband (4 : 3 : 2 : 1)         | Verbandsordnung, Lagebericht und Deckblatt 2025               | Sparkassensatzung nicht gefunden                                          |
+| Duderstadt               | Zweckverband (je zur Hälfte)         | Verbandsordnung 2025, Sparkassensatzung 2016                  | –                                                                         |
+
+Was geholfen hat:
+
+- **Das Deckblatt des Jahresabschlusses** im Geschäftsbericht nennt den Sitz („Sitz … eingetragen beim Amtsgericht …“). Dort nachsehen, bevor ein Sitz nur auf der DSGV-Rangliste ruht.
+- **Ortsrecht der Sitzstadt** und **Amtsblätter des Trägers** nach Neufassungen durchsuchen, auch wenn die Website der Sparkasse keine Satzung zeigt (Hildesheim, Northeim).
+- **Geschäftsberichte 2025** nennen Träger, Rechtsform und Verbandsmitgliedschaft oft wörtlich, auch wenn die Satzung fehlt. Ein Bericht für 2024 belegt nichts zum Stichtag und steht nur im Kontext.
+- **Scans ohne Textebene** mit `tesseract -l deu` lesen und die belegte Seite als Bild prüfen. „§§“ wird dabei oft als „88“ erkannt.
+- **Auszüge vor dem Commit maschinell** gegen den Originaltext prüfen. Zweispaltige Amtsblätter liefern mit `pdftotext -layout` falsche Treffer, dann `-raw` verwenden.
+
+Nebenwirkung: Mit 130 statt 98 Institutionen überschreitet das Netz die Schwelle von 100 (`src/network.tsx`). Die Gesamtansicht zeichnet seitdem Lichtpunkte. Die erste Zeichnung nutzt eine Ersatzschrift, weil sie vor dem Laden der Schrift entsteht.
