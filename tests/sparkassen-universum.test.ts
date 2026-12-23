@@ -9,7 +9,8 @@ test("Der Abgleich weist erfasste und fehlende Sparkassen der Grundgesamtheit au
   // 36 Ranglistenzeilen mit SVN und die Weser-Elbe Sparkasse
   assert.equal(result.expected, 37);
   assert.equal(result.found + result.missing.length, 37);
-  assert.ok(result.missing.some((e) => e.name === "Stadtsparkasse Burgdorf"));
+  assert.equal(result.found, 37);
+  assert.deepEqual(result.missing, []);
 });
 
 type Input = typeof universe;
@@ -21,7 +22,7 @@ const rejects = (change: (input: Input) => void, message: RegExp) => {
 const entry = (input: Input, name: string) => {
   const found = input.entries.find((e) => e.name === name);
   assert.ok(found, name);
-  return found as Input["entries"][number] & { id?: string };
+  return found as Omit<Input["entries"][number], "id"> & { id?: string };
 };
 
 test("Doppelte Identitäten in der Grundgesamtheit werden abgewiesen", () => {
@@ -79,6 +80,10 @@ test("Stichtag, Prüfzeitpunkt, Quellen und ausgewiesene Zahlen werden geprüft"
   }, /Quelle/);
   // Die Abdeckungszeile nennt eine andere Zahl als der Abgleich
   rejects((u) => {
-    u.entries = u.entries.filter((e) => e.name !== "Stadtsparkasse Burgdorf");
+    u.entries.push({ rank: 999, name: "Nicht erfasste Sparkasse" } as never);
+    Object.assign(entry(u, "Nicht erfasste Sparkasse"), {
+      seat: "Hannover",
+      status: "fehlt",
+    });
   }, /Abdeckung/);
 });

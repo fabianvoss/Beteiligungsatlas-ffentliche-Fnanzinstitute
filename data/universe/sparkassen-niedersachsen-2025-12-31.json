@@ -58,16 +58,18 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-harburg-buxtehude",
       "rank": 106,
       "name": "Sparkasse Harburg-Buxtehude",
       "seat": "Hamburg",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "weser-elbe-sparkasse",
       "rank": 115,
       "name": "Weser-Elbe Sparkasse",
       "seat": "Bremerhaven",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-goettingen",
@@ -161,10 +163,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-stade-altes-land",
       "rank": 237,
       "name": "Sparkasse Stade-Altes Land",
       "seat": "Stade",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "kreissparkasse-walsrode",
@@ -195,10 +198,11 @@
       "status": "erfasst"
     },
     {
+      "id": "stadtsparkasse-cuxhaven",
       "rank": 289,
       "name": "Stadtsparkasse Cuxhaven",
       "seat": "Cuxhaven",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-osterode",
@@ -215,10 +219,11 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-emden",
       "rank": 315,
       "name": "Sparkasse Emden",
       "seat": "Emden",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "sparkasse-scheessel",
@@ -235,22 +240,25 @@
       "status": "erfasst"
     },
     {
+      "id": "sparkasse-einbeck",
       "rank": 333,
       "name": "Sparkasse Einbeck",
       "seat": "Einbeck",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "stadtsparkasse-burgdorf",
       "rank": 335,
       "name": "Stadtsparkasse Burgdorf",
       "seat": "Burgdorf",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
+      "id": "stadtsparkasse-bad-pyrmont",
       "rank": 337,
       "name": "Stadtsparkasse Bad Pyrmont",
       "seat": "Bad Pyrmont",
-      "status": "fehlt"
+      "status": "erfasst"
     },
     {
       "id": "stadtsparkasse-barsinghausen",
@@ -268,7 +276,7 @@
     },
     {
       "name": "Stadtsparkasse Burgdorf",
-      "reason": "Zum Stichtag eigenständig und Teil der Rangliste. Die Fusion mit der Sparkasse Hannover war zum 1. Januar 2026 geplant; die SVN-Liste mit Stand Januar 2026 führt Burgdorf nicht mehr.",
+      "reason": "Zum Stichtag eigenständig und Teil der Rangliste, deshalb mitgezählt. Zum 1. Januar 2026 mit der Sparkasse Hannover zusammengelegt; die SVN-Liste mit Stand Januar 2026 führt Burgdorf nicht mehr.",
       "source": "spk-hannover-fusion-burgdorf"
     },
     {
@@ -278,7 +286,7 @@
     },
     {
       "name": "Braunschweigische Landessparkasse",
-      "reason": "In der SVN-Liste neben den 36 kommunalen Sparkassen genannt, nicht Teil der DSGV-Rangliste. Nicht mitgezählt.",
+      "reason": "In der SVN-Liste neben den 36 kommunalen Sparkassen genannt, nicht Teil der DSGV-Rangliste. Als unselbstständige Einheit der NORD/LB erfasst und nicht mitgezählt.",
       "source": "svn-mitgliedssparkassen-2026"
     }
   ]

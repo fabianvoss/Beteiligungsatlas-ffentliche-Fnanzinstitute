@@ -5,6 +5,7 @@ import {
   UsersRound,
   Building,
   Network,
+  HandHeart,
 } from "lucide-react";
 import { atlas } from "./model.ts";
 
@@ -13,6 +14,7 @@ export const categories = {
   Land: { label: "Land", Icon: Flag, color: "#76efdc" },
   Gesellschaft: { label: "Gesellschaft", Icon: Building2, color: "#c5b2ff" },
   Kommune: { label: "Kommune", Icon: Building, color: "#a1dec2" },
+  Stiftung: { label: "Stiftung", Icon: HandHeart, color: "#f0bcd8" },
   "Unselbstständige Einheit": {
     label: "Unselbstständige Einheit",
     Icon: Network,

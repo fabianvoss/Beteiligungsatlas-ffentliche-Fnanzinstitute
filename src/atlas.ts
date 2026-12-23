@@ -78,6 +78,7 @@ const institution = z.strictObject({
     "Land",
     "Verband",
     "Kommune",
+    "Stiftung",
     "Unselbstständige Einheit",
   ]),
   aliases: z.array(text).default([]),
