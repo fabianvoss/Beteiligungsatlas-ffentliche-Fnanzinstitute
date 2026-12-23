@@ -21,11 +21,24 @@ const parts = (page: Page) => {
   };
 };
 
-test("Der Anteil Niedersachsens an der NORD/LB ist von der Karte aus mit jedem Pfad nachvollziehbar", async ({
+/** The free choice of two institutions is reached from any profile with holdings. */
+async function openCalculation(page: Page, from = "NORD/LB") {
+  const search = page.getByRole("searchbox");
+  await search.fill(from);
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const { panel, holder, target } = parts(page);
+  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
+  await expect(holder).toHaveValue("");
+  await expect(target).toHaveValue("");
+}
+
+test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehbar", async ({
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result, paths } = parts(page);
   await holder.focus();
   await holder.selectOption({ label: "Land Niedersachsen" });
@@ -91,7 +104,7 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("bw");
   await target.selectOption("lbbw");
@@ -139,7 +152,7 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("svbw");
   await target.selectOption("lbbw");
@@ -179,7 +192,7 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, B
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("svbw");
   const list = panel.getByRole("region", { name: "Gesamtanteile" });
@@ -220,7 +233,7 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result, paths } = parts(page);
   await holder.selectOption("lbank");
   await target.selectOption("bwk");
@@ -252,7 +265,7 @@ test("Alleinige Beteiligungen lauten auf 100 %, mehrere offene Beteiligungen ste
   page,
 }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result } = parts(page);
   await holder.selectOption("seg");
   await target.selectOption("bsk1818");
@@ -330,7 +343,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
 }) => {
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
   await renderAtlas(page, synthetic);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page, "Kreis A");
   const { panel, holder, target, result, paths } = parts(page);
   const openStep = panel.locator(".open-step");
   const choose = async (name: string) => {
@@ -406,7 +419,7 @@ test("Der historische Datenstand nennt den Gruppenwert und die Grenze der erfass
   const historical = new URL(url);
   historical.searchParams.set("datenstand", "nordlb-2025-12-31");
   await page.goto(historical.href);
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await openCalculation(page);
   const { panel, holder, target, result } = parts(page);
   await holder.selectOption("ni");
   await target.selectOption("nordlb");
@@ -426,7 +439,11 @@ test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichba
   const search = page.getByRole("searchbox");
   await search.fill("LBBW");
   await search.press("Enter");
-  await page.getByRole("button", { name: "Beteiligung berechnen" }).click();
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Beteiligung berechnen" })
+    .click();
   const { panel, holder, target, result } = parts(page);
   const list = panel.getByRole("region", { name: "Gesamtanteile" });
   await expect(target).toHaveValue("lbbw");

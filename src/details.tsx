@@ -367,11 +367,25 @@ function Help() {
           </p>
         </>
       )}
-      <h3>Beteiligung berechnen</h3>
+      <h3>Unmittelbare und gesamte Beteiligung</h3>
       <p>
-        Wähle zwei Institutionen, um den unmittelbaren, mittelbaren und gesamten
-        Kapitalanteil mit Rechenweg zu sehen. Der Einstieg liegt über der Karte
-        und in den Profilen.
+        Ist eine Institution gewählt, wechselt der Schalter über der Karte
+        zwischen „Unmittelbar“ und „Gesamt“. „Gesamt“ sammelt alle, die über
+        Kapital mit ihr verbunden sind, auch über Zwischengesellschaften.
+        Gestrichelte Linien sind berechnet und keine erfasste Beziehung.
+        Gepunktete Beteiligungen sind zum Stichtag nicht belegt. „über
+        Treuhänder“ steht für Anteile, die ein anderer für die Institution hält.
+      </p>
+      <p>
+        Entlang einer Kette werden die Quoten multipliziert. Derselbe Anteil
+        erscheint so beim unmittelbaren Beteiligten und bei allen darüber.
+        Deshalb können die Gesamtanteile an einem Ziel zusammen über 100 %
+        liegen.
+      </p>
+      <p>
+        Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. In jedem
+        Profil mit Kapitalbeteiligungen führt „Beteiligung berechnen“ zur freien
+        Auswahl zweier Institutionen.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>
