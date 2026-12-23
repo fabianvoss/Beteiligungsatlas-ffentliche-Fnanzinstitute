@@ -313,7 +313,8 @@ test("Nur wo die Belege einen einzigen Träger nennen, zählt die Trägerschaft 
 
 test("Fehlt die geltende Verbandsordnung, bleibt der Anteil der Mitglieder offen", () => {
   const share = atlas.capitalShare("stadt-goettingen", "sparkasse-goettingen");
-  assert.equal(share.total.state, "nicht erfasst");
+  assert.equal(share.total.state, "offen");
+  assert.equal(share.total.bp, null);
   const { total } = atlas.capitalShare(
     "zv-sparkasse-goettingen",
     "sparkasse-goettingen",

@@ -4041,6 +4041,7 @@
           }
         ]
       },
+      "associationShare": { "value": null, "evidence": [] },
       "context": [
         {
           "source": "zv-goettingen-meldung-2024",
@@ -4071,6 +4072,7 @@
           }
         ]
       },
+      "associationShare": { "value": null, "evidence": [] },
       "context": [
         {
           "source": "zv-goettingen-meldung-2024",
