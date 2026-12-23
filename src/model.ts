@@ -81,13 +81,66 @@ export function connectionLabel({
   kind,
   kinds,
   bp,
+  associationBp,
 }: {
   kind: string | null;
   kinds: RelationshipKind[];
   bp: number | null;
+  associationBp?: number | null;
 }) {
   if (!kind) return "Prüfung offen";
-  return kinds.includes("Kapitalbeteiligung") ? percent(bp) : kind;
+  if (kinds.includes("Kapitalbeteiligung")) return percent(bp);
+  return associationBp == null ? kind : percent(associationBp);
+}
+
+const isZweckverband = (id: string) => {
+  const { name, short } = atlas.profile(id);
+  return /zweckverband/i.test(name ?? short);
+};
+/** What the Verbandsanteil is called at this Verband. */
+export const associationLabel = (id: string) =>
+  isZweckverband(id) ? "Anteil am Zweckverband" : "Anteil am Verband";
+/** What the Verbandsanteil decides, as far as that holds for all of these Verbände. */
+export const associationNote = (...ids: string[]) =>
+  ids.every(isZweckverband)
+    ? "Den Anteil legt die Verbandsordnung oder Satzung fest. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden."
+    : "Den Anteil legt die Satzung fest. Die Stimmen können davon abweichen.";
+/** A Verbandsanteil in percent, after the fraction that the statutes lay down. */
+export function associationFigure({
+  associationShare,
+  associationBp,
+}: Pick<Connection, "associationShare" | "associationBp">) {
+  const fraction = associationShare?.value?.fraction;
+  return fraction
+    ? `${fraction} (${percent(associationBp)})`
+    : percent(associationBp);
+}
+
+/** What this relationship counts for at its target, or null if something else counts there. */
+export function stakeOf(r: Connection) {
+  const { basis, rows } = atlas.profile(r.target).stakes;
+  if (!rows.includes(r)) return null;
+  return {
+    basis,
+    ...{
+      Kapitalquote: { label: "Kapitalquote", value: percent(r.bp) },
+      Verbandsanteil: {
+        label: associationLabel(r.target),
+        value: percent(r.associationBp),
+      },
+      "Alleinige Trägerschaft": {
+        label: "Alleinige Trägerschaft",
+        value: "100 %",
+      },
+    }[basis],
+  };
+}
+/** Whether the sole holder counts, or only the capital that others or it hold. */
+export function soleHolderText(r: Connection) {
+  const holder = `${atlas.profile(r.source).short} ist alleiniger Träger von ${atlas.profile(r.target).short}.`;
+  return stakeOf(r)?.basis === "Alleinige Trägerschaft"
+    ? `${holder} „Gesamt“ rechnet dafür mit 100 %. Das ist keine Kapitalquote.`
+    : `${holder} Es zählt aber nur die Kapitalbeteiligung.`;
 }
 
 /** What a published quote may contain besides the direct stake, in plain words. */

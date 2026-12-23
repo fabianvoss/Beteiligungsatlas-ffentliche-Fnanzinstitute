@@ -2846,8 +2846,8 @@
         }
       ],
       "open": "Geprüft ist die Verbandsordnung vom 07.09.2016. Laut unabhängiger Belegprüfung ergab eine Volltextsuche in den verlinkten Amtsblättern 2015–2026 zwischen dem 23.09.2016 und dem 31.12.2025 keine Änderung der Verbandsordnung; die Neufassung vom 10.06.2026 erschien am 10.07.2026. 22 Ausgaben aus 2020 und eine aus 2015 ohne Textebene waren nicht durchsuchbar.",
-      "note": {
-        "value": "Der Landkreis Aurich ist laut Verbandsordnung mit 86,78 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 8678,
         "evidence": [
           {
             "source": "zv-aurich-verbandsordnung-2016",
@@ -2898,8 +2898,8 @@
         }
       ],
       "open": "Der Beteiligungsbericht 2026 nennt „Stadt Emden“; laut Verbandsordnung ist die Stadt Norden Mitglied. Der Bericht des Landkreises Aurich führt „Stadt Emden“ mit 13,22 % auf S. 167, ebenso die Berichte 2022 (S. 142) und 2024 (S. 162). Die Verbandsordnungen von 2016 und 2026 nennen die Stadt Norden. Ein Fehler in den Berichten liegt nahe, eine amtliche Berichtigung ist nicht belegt. Geprüft ist die Verbandsordnung vom 07.09.2016. Laut unabhängiger Belegprüfung ergab eine Volltextsuche in den verlinkten Amtsblättern 2015–2026 zwischen dem 23.09.2016 und dem 31.12.2025 keine Änderung der Verbandsordnung; die Neufassung vom 10.06.2026 erschien am 10.07.2026. 22 Ausgaben aus 2020 und eine aus 2015 ohne Textebene waren nicht durchsuchbar.",
-      "note": {
-        "value": "Die Stadt Norden ist laut Verbandsordnung mit 13,22 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1322,
         "evidence": [
           {
             "source": "zv-aurich-verbandsordnung-2016",
@@ -2913,6 +2913,7 @@
       "id": "zv-sparkasse-aurich-norden-sparkasse-aurich-norden",
       "source": "zv-sparkasse-aurich-norden",
       "target": "sparkasse-aurich-norden",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3053,6 +3054,7 @@
       "id": "landkreis-verden-kreissparkasse-verden",
       "source": "landkreis-verden",
       "target": "kreissparkasse-verden",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3112,6 +3114,7 @@
       "id": "stadt-wilhelmshaven-sparkasse-wilhelmshaven",
       "source": "stadt-wilhelmshaven",
       "target": "sparkasse-wilhelmshaven",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3158,6 +3161,7 @@
       "id": "stadt-barsinghausen-stadtsparkasse-barsinghausen",
       "source": "stadt-barsinghausen",
       "target": "stadtsparkasse-barsinghausen",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3220,6 +3224,7 @@
       "id": "zv-sparkasse-emsland-sparkasse-emsland",
       "source": "zv-sparkasse-emsland",
       "target": "sparkasse-emsland",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3254,8 +3259,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
-      "note": {
-        "value": "Der Landkreis Emsland ist laut Verbandsordnung zu 88 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 8800,
         "evidence": [
           {
             "source": "zv-emsland-verbandsordnung-2024",
@@ -3281,8 +3286,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung vom 11.09.2024 gilt seit 31.10.2024, die Sparkassensatzung seit 15.11.2023. In den Amtsblättern des Landkreises Emsland wurde danach bis zum Stichtag keine Änderung gefunden; die Ausgabe 17/2025 war nicht abrufbar. Die Sparkassensatzung nennt noch die Verbandsordnung von 2014.",
-      "note": {
-        "value": "Die Stadt Papenburg ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1200,
         "evidence": [
           {
             "source": "zv-emsland-verbandsordnung-2024",
@@ -3342,6 +3347,7 @@
       "id": "zv-sparkasse-leerwittmund-sparkasse-leerwittmund",
       "source": "zv-sparkasse-leerwittmund",
       "target": "sparkasse-leerwittmund",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3390,8 +3396,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Leer ist laut Verbandsordnung zu 7/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "7/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -3424,8 +3430,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Wittmund ist laut Verbandsordnung zu 6/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "6/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -3458,8 +3464,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Stadt Leer ist laut Verbandsordnung zu 4/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "4/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -3492,8 +3498,8 @@
         }
       ],
       "open": "Die Verbandsordnung vom 12.06.2024 gilt seit 01.08.2024 bis zur Neufassung vom 01.07.2026, die sie ausdrücklich aufhebt. Die Sparkassensatzung gilt mit der 2. Änderung seit 31.10.2019. In den Amtsblättern der Landkreise Leer (2019–2025) und Wittmund (2024–2025) wurde bis zum Stichtag keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Stadt Weener ist laut Verbandsordnung zu 1/18 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/18",
         "evidence": [
           {
             "source": "zv-leerwittmund-verbandsordnung-2024",
@@ -3587,6 +3593,7 @@
       "id": "landkreis-diepholz-kreissparkasse-diepholz",
       "source": "landkreis-diepholz",
       "target": "kreissparkasse-diepholz",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3621,6 +3628,7 @@
       "id": "region-hannover-sparkasse-hannover",
       "source": "region-hannover",
       "target": "sparkasse-hannover",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3684,6 +3692,7 @@
       "id": "zv-sparkasse-lueneburg-sparkasse-lueneburg",
       "source": "zv-sparkasse-lueneburg",
       "target": "sparkasse-lueneburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3718,8 +3727,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Der Landkreis Lüneburg ist laut Verbandsordnung zu 60 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 6000,
         "evidence": [
           {
             "source": "zv-lueneburg-verbandsordnung-2025",
@@ -3745,8 +3754,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung in der Fassung vom 10.10.2025 wurde am 05.12.2025 bekannt gemacht und gilt seit 06.12.2025 (§ 17). In den späteren Amtsblättern 13a und 13b/2025 wurde keine weitere Änderung gefunden.",
-      "note": {
-        "value": "Die Hansestadt Lüneburg ist laut Verbandsordnung zu 40 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 4000,
         "evidence": [
           {
             "source": "zv-lueneburg-verbandsordnung-2025",
@@ -3799,6 +3808,7 @@
       "id": "zv-sparkasse-rotenburg-osterholz-sparkasse-rotenburg-osterholz",
       "source": "zv-sparkasse-rotenburg-osterholz",
       "target": "sparkasse-rotenburg-osterholz",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3833,8 +3843,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
-      "note": {
-        "value": "Der Landkreis Rotenburg (Wümme) ist laut Verbandsordnung zu 59 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 5900,
         "evidence": [
           {
             "source": "zv-rotenburg-osterholz-verbandsordnung",
@@ -3860,8 +3870,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 16.12.2017, die Sparkassensatzung seit 01.01.2018. Die Änderungen der Verbandsordnung vom 19.11.2024 (Videoteilnahme) und 18.11.2025 (Einladungen, Aufwandsentschädigung, Bekanntmachungen) berühren §§ 1 und 2 nicht; für die Änderung von 2025 ist kein Zeitpunkt des Inkrafttretens genannt. In den Amtsblättern des Landkreises Rotenburg 2017–2025 wurde keine Änderung der Sparkassensatzung gefunden.",
-      "note": {
-        "value": "Der Landkreis Osterholz ist laut Verbandsordnung zu 41 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 4100,
         "evidence": [
           {
             "source": "zv-rotenburg-osterholz-verbandsordnung",
@@ -3904,6 +3914,7 @@
       "id": "zv-sparkasse-celle-gifhorn-wolfsburg-sparkasse-celle-gifhorn-wolfsburg",
       "source": "zv-sparkasse-celle-gifhorn-wolfsburg",
       "target": "sparkasse-celle-gifhorn-wolfsburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3943,6 +3954,7 @@
       "id": "zv-sparkasse-nienburg-sparkasse-nienburg",
       "source": "zv-sparkasse-nienburg",
       "target": "sparkasse-nienburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -3989,6 +4001,7 @@
       "id": "zv-sparkasse-goettingen-sparkasse-goettingen",
       "source": "zv-sparkasse-goettingen",
       "target": "sparkasse-goettingen",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4028,6 +4041,7 @@
           }
         ]
       },
+      "associationShare": { "value": null, "evidence": [] },
       "context": [
         {
           "source": "zv-goettingen-meldung-2024",
@@ -4058,6 +4072,7 @@
           }
         ]
       },
+      "associationShare": { "value": null, "evidence": [] },
       "context": [
         {
           "source": "zv-goettingen-meldung-2024",
@@ -4117,6 +4132,7 @@
       "id": "zv-sparkasse-duderstadt-sparkasse-duderstadt",
       "source": "zv-sparkasse-duderstadt",
       "target": "sparkasse-duderstadt",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4151,8 +4167,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 16.07.2025 auf der Website des Zweckverbands bekannt gemacht und gilt seit dem folgenden Tag. In den Bekanntmachungen dort wurde keine spätere Verbandsordnung gefunden.",
-      "note": {
-        "value": "Der Landkreis Göttingen ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/2",
         "evidence": [
           {
             "source": "zv-duderstadt-verbandsordnung-2025",
@@ -4178,8 +4194,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 16.07.2025 auf der Website des Zweckverbands bekannt gemacht und gilt seit dem folgenden Tag. In den Bekanntmachungen dort wurde keine spätere Verbandsordnung gefunden.",
-      "note": {
-        "value": "Die Stadt Duderstadt ist laut Verbandsordnung zur Hälfte am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/2",
         "evidence": [
           {
             "source": "zv-duderstadt-verbandsordnung-2025",
@@ -4232,6 +4248,7 @@
       "id": "zv-sparkasse-osterode-sparkasse-osterode",
       "source": "zv-sparkasse-osterode",
       "target": "sparkasse-osterode",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4266,8 +4283,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
-      "note": {
-        "value": "Der Landkreis Göttingen ist laut Verbandsordnung mit 4/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "4/10",
         "evidence": [
           {
             "source": "zv-osterode-verbandsordnung-2025",
@@ -4293,8 +4310,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
-      "note": {
-        "value": "Die Stadt Osterode am Harz ist laut Verbandsordnung mit 3/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "3/10",
         "evidence": [
           {
             "source": "zv-osterode-verbandsordnung-2025",
@@ -4320,8 +4337,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
-      "note": {
-        "value": "Die Stadt Bad Lauterberg im Harz ist laut Verbandsordnung mit 2/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "2/10",
         "evidence": [
           {
             "source": "zv-osterode-verbandsordnung-2025",
@@ -4347,8 +4364,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung gilt seit 01.11.2025. In den später erschienenen Ausgaben des Amtsblatts des Landkreises Göttingen von 2025 wurde keine Änderung gefunden (Suche in der Textebene).",
-      "note": {
-        "value": "Die Stadt Bad Sachsa ist laut Verbandsordnung mit 1/10 am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": "1/10",
         "evidence": [
           {
             "source": "zv-osterode-verbandsordnung-2025",
@@ -4421,6 +4438,7 @@
       "id": "zv-sparkasse-hildesheim-goslar-peine-sparkasse-hildesheim-goslar-peine",
       "source": "zv-sparkasse-hildesheim-goslar-peine",
       "target": "sparkasse-hildesheim-goslar-peine",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4481,8 +4499,8 @@
         }
       ],
       "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
-      "note": {
-        "value": "Der Landkreis Hildesheim ist laut Verbandsordnung zu 29,5 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 2950,
         "evidence": [
           {
             "source": "zv-hgp-verbandsordnung-2016",
@@ -4515,8 +4533,8 @@
         }
       ],
       "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
-      "note": {
-        "value": "Die Stadt Hildesheim ist laut Verbandsordnung zu 29,5 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 2950,
         "evidence": [
           {
             "source": "zv-hgp-verbandsordnung-2016",
@@ -4549,8 +4567,8 @@
         }
       ],
       "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
-      "note": {
-        "value": "Der Landkreis Goslar ist laut Verbandsordnung zu 11,3 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1130,
         "evidence": [
           {
             "source": "zv-hgp-verbandsordnung-2016",
@@ -4583,8 +4601,8 @@
         }
       ],
       "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
-      "note": {
-        "value": "Die Stadt Goslar ist laut Verbandsordnung zu 8,7 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 870,
         "evidence": [
           {
             "source": "zv-hgp-verbandsordnung-2016",
@@ -4617,8 +4635,8 @@
         }
       ],
       "open": "Die Fassung von 2016 gilt seit 01.01.2017. Die Neufassung vom 04.11.2025 wurde erst im Amtsblatt vom 04.03.2026 bekannt gemacht, galt also am Stichtag noch nicht; Mitglieder und Beteiligungsverhältnisse sind darin gleich. Änderungen der Fassung von 2016 wurden in den Amtsblättern des Landkreises Hildesheim nur für die online angebotenen Ausgaben (2024 bis 2026) gesucht und nicht gefunden.",
-      "note": {
-        "value": "Der Landkreis Peine ist laut Verbandsordnung zu 21,0 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 2100,
         "evidence": [
           {
             "source": "zv-hgp-verbandsordnung-2016",
@@ -4678,6 +4696,7 @@
       "id": "zv-sparkasse-schaumburg-sparkasse-schaumburg",
       "source": "zv-sparkasse-schaumburg",
       "target": "sparkasse-schaumburg",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4719,8 +4738,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
-      "note": {
-        "value": "Der Landkreis Schaumburg ist laut Verbandsordnung zu 54 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 5400,
         "evidence": [
           {
             "source": "zv-schaumburg-verbandsordnung-2025",
@@ -4746,8 +4765,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
-      "note": {
-        "value": "Die Stadt Bückeburg ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1200,
         "evidence": [
           {
             "source": "zv-schaumburg-verbandsordnung-2025",
@@ -4773,8 +4792,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
-      "note": {
-        "value": "Die Stadt Obernkirchen ist laut Verbandsordnung zu 6 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 600,
         "evidence": [
           {
             "source": "zv-schaumburg-verbandsordnung-2025",
@@ -4800,8 +4819,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
-      "note": {
-        "value": "Die Stadt Rinteln ist laut Verbandsordnung zu 16 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1600,
         "evidence": [
           {
             "source": "zv-schaumburg-verbandsordnung-2025",
@@ -4827,8 +4846,8 @@
       },
       "context": [],
       "open": "Die Verbandsordnung ist am 30.12.2025 bekannt gemacht und gilt seit dem folgenden Tag, dem Stichtag.",
-      "note": {
-        "value": "Die Stadt Stadthagen ist laut Verbandsordnung zu 12 % am Zweckverband beteiligt. Das ist keine Kapitalquote an der Sparkasse.",
+      "associationShare": {
+        "value": 1200,
         "evidence": [
           {
             "source": "zv-schaumburg-verbandsordnung-2025",
@@ -4876,6 +4895,7 @@
       "id": "landkreis-northeim-kreissparkasse-northeim",
       "source": "landkreis-northeim",
       "target": "kreissparkasse-northeim",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4927,6 +4947,7 @@
       "id": "landkreis-grafschaft-bentheim-kreissparkasse-nordhorn",
       "source": "landkreis-grafschaft-bentheim",
       "target": "kreissparkasse-nordhorn",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -4966,6 +4987,7 @@
       "id": "landkreis-stade-kreissparkasse-stade",
       "source": "landkreis-stade",
       "target": "kreissparkasse-stade",
+      "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [

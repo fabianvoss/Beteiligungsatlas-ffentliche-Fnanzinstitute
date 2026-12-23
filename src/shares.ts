@@ -1,15 +1,23 @@
-import type { Connection, ProfileData } from "./atlas.ts";
+import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
 
-type Ratio = { numerator: bigint; denominator: bigint };
+/** What the stakes in an institution are measured by, and the Beziehungsart that carries it. */
+export const basisKinds = {
+  Kapitalquote: "Kapitalbeteiligung",
+  Verbandsanteil: "Mitgliedschaft",
+  "Alleinige Trägerschaft": "Trägerschaft",
+} as const satisfies Record<string, RelationshipKind>;
+export type Basis = keyof typeof basisKinds;
+
+export type Ratio = { numerator: bigint; denominator: bigint };
 const none: Ratio = { numerator: 0n, denominator: 1n };
-const whole: Ratio = { numerator: 1n, denominator: 1n };
-function reduce(numerator: bigint, denominator: bigint): Ratio {
+export const whole: Ratio = { numerator: 1n, denominator: 1n };
+export function reduce(numerator: bigint, denominator: bigint): Ratio {
   let [a, b] = [numerator, denominator];
   while (b) [a, b] = [b, a % b];
   return { numerator: numerator / a, denominator: denominator / a };
 }
 /** Equal denominators first, because shortening every step is slow with many paths. */
-function add(ratios: Ratio[]) {
+export function add(ratios: Ratio[]) {
   const parts = new Map<bigint, bigint>();
   for (const { numerator, denominator } of ratios)
     parts.set(denominator, (parts.get(denominator) ?? 0n) + numerator);
@@ -28,9 +36,9 @@ const multiply = (ratios: Ratio[]) =>
     ratios.reduce((all, r) => all * r.denominator, 1n),
   );
 
-const equal = (a: Ratio, b: Ratio) =>
+export const equal = (a: Ratio, b: Ratio) =>
   a.numerator === b.numerator && a.denominator === b.denominator;
-const greater = (a: Ratio, b: Ratio) =>
+export const greater = (a: Ratio, b: Ratio) =>
   a.numerator * b.denominator > b.numerator * a.denominator;
 
 export type Share =
@@ -122,16 +130,33 @@ export type OpenReason =
 /** More institutional connections than these are announced, not listed. */
 const connectionLimit = 10;
 
-/** Capital shares along chains of Kapitalbeteiligungen at the Stichtag of one validated snapshot. */
+/**
+ * Shares along chains of Kapitalquoten, Verbandsanteile and alleinige Trägerschaften
+ * at the Stichtag of one validated snapshot.
+ */
 export function capitalShares(
   connections: Connection[],
   profile: (
     id: string,
-  ) => Pick<ProfileData, "structure" | "capital" | "capitalBasis">,
+  ) => Pick<
+    ProfileData,
+    "kind" | "structure" | "capital" | "capitalBasis" | "association" | "stakes"
+  >,
+  /** Kinds of relationships that do not count. */
+  hidden: string[] = [],
 ) {
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
+  const basisOf = (r: Connection) => profile(r.target).stakes.basis;
   function measure(r: Connection) {
+    const basis = basisOf(r);
+    if (basis !== "Kapitalquote") {
+      const value =
+        basis === "Verbandsanteil" ? r.associationShare?.value : whole;
+      return value
+        ? { input: "festgelegt" as const, share: calculated(value) }
+        : { input: "offen" as const, share: open };
+    }
     const { base, status, rows } = profile(r.target).structure;
     /** Nobody else can hold a share, so the published 100 % are not rounded. */
     const sole =
@@ -157,11 +182,14 @@ export function capitalShares(
     if (
       r.capital?.conflict ||
       r.quote?.conflict ||
-      r.capitalParticipation?.conflict
+      r.capitalParticipation?.conflict ||
+      r.associationShare?.conflict
     )
       return "Quellenkonflikt";
-    if (!r.kinds.includes("Kapitalbeteiligung"))
-      return "Beteiligung nicht belegt";
+    const basis = basisOf(r);
+    if (!r.kinds.includes(basisKinds[basis])) return "Beteiligung nicht belegt";
+    if (basis !== "Kapitalquote")
+      return measure(r).input === "offen" ? "offene Quote" : null;
     if (r.bp === null)
       return stated && (capital?.conflict || capitalBasis?.conflict)
         ? "Quellenkonflikt zur Bezugsgröße"
@@ -179,6 +207,7 @@ export function capitalShares(
         id: r.id,
         source: r.source,
         target: r.target,
+        basis: basisOf(r),
         combined: combined(r),
         ...(conflicted ? { input: "offen" as const, share: open } : measure(r)),
         reason: reason && { reason, connection: r.id },
@@ -242,7 +271,10 @@ export function capitalShares(
       overlaps.flatMap((o) => [...(kept.includes(o) ? o.parts : o.through)]),
     );
   }
-  const holdings = (id: string) => profile(id).structure.rows;
+  function holdings(id: string) {
+    const { basis, rows } = profile(id).stakes;
+    return hidden.includes(basisKinds[basis]) ? [] : rows;
+  }
   function chains(
     source: string,
     target: string,
@@ -261,7 +293,7 @@ export function capitalShares(
   }
   const stakes = connections.filter((r) => holdings(r.target).includes(r));
   const investments = (id: string) => stakes.filter((r) => r.source === id);
-  /** Follow Kapitalbeteiligungen from an institution, itself included, without passing another one. */
+  /** Follow the stakes from an institution, itself included, without passing another one. */
   function reach(
     start: string,
     next: (id: string) => string[],
@@ -275,7 +307,7 @@ export function capitalShares(
   const above = (id: string) => holdings(id).map((r) => r.source);
   const below = (id: string) => investments(id).map((r) => r.target);
   const upstream = (id: string, stop?: string) => reach(id, above, stop);
-  /** The institutions connected with this one by a chain of Kapitalbeteiligungen in either direction. */
+  /** The institutions connected with this one by a chain of stakes in either direction. */
   function capitalChains(id: string) {
     const list = (next: typeof above) =>
       [...reach(id, next)]
@@ -308,6 +340,11 @@ export function capitalShares(
     }
     return found;
   }
+  const stakeIds = new Set(stakes.map((r) => r.id));
+  /** Whether a proven relationship is one that shares are calculated along. */
+  const counts = (r: Connection) =>
+    r.kinds.includes("Kapitalbeteiligung") ||
+    (stakeIds.has(r.id) && r.kinds.includes(basisKinds[basisOf(r)]));
   const proven = connections.filter((r) => r.kind);
   function provenBy(end: "source" | "target") {
     const index = new Map<string, Connection[]>();
@@ -323,7 +360,9 @@ export function capitalShares(
   const next = (id: string) => (outgoing.get(id) ?? []).map((r) => r.target);
   const previous = (id: string) =>
     (incoming.get(id) ?? []).map((r) => r.source);
-  const trustees = proven.filter((r) => r.kinds.includes("Treuhand"));
+  const trustees = hidden.includes("Treuhand")
+    ? []
+    : proven.filter((r) => r.kinds.includes("Treuhand"));
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function entrusted(source: string, target: string) {
     const leading = reach(target, previous);
@@ -332,13 +371,12 @@ export function capitalShares(
       if (r.source === target || r.target === target) return false;
       const rest = reach(target, previous, source, r.source, r.target);
       return (
-        investments(r.target).some(
-          (s) => s.kinds.includes("Kapitalbeteiligung") && rest.has(s.target),
-        ) && reach(source, next, r.target, target).has(r.source)
+        investments(r.target).some((s) => counts(s) && rest.has(s.target)) &&
+        reach(source, next, r.target, target).has(r.source)
       );
     });
   }
-  /** Shortest first. A chain made up of Kapitalbeteiligungen only is a capital path. */
+  /** Shortest first. A chain that shares are calculated along is a path of its own. */
   function institutional(source: string, target: string) {
     const leading = reach(target, previous);
     const paths: Connection[][] = [];
@@ -346,7 +384,7 @@ export function capitalShares(
     for (const path of queue) {
       const last = path.at(-1)?.target ?? source;
       if (last === target) {
-        if (path.every((r) => r.kinds.includes("Kapitalbeteiligung"))) continue;
+        if (path.every(counts)) continue;
         if (paths.length === connectionLimit) return { paths, more: true };
         paths.push(path);
         continue;
@@ -529,6 +567,15 @@ export function capitalShares(
       summaries: groups,
     };
   }
+  /** All that counts here is known, even though no Kapitalstruktur is recorded. */
+  function settled(id: string) {
+    const { kind, association, stakes } = profile(id);
+    return (
+      kind === "Kommune" ||
+      !!association?.complete ||
+      (stakes.basis === "Alleinige Trägerschaft" && stakes.rows.length > 0)
+    );
+  }
   function capitalShare(source: string, target: string) {
     if (source === target)
       throw Error("Ausgangs- und Zielinstitution sind identisch: " + source);
@@ -547,9 +594,11 @@ export function capitalShares(
       ...result,
       /** Holders on these paths act for someone else, so the economic attribution is unsettled. */
       trusts: [...trusts].filter((r) => !beside(r)),
-      /** Institutions whose own Kapitalstruktur may still hide further paths. */
-      incomplete: [...upstream(target, source)].filter((id) =>
-        ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),
+      /** Institutions whose own holders may still hide further paths. */
+      incomplete: [...upstream(target, source)].filter(
+        (id) =>
+          !settled(id) &&
+          ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),
       ),
       institutional: {
         ...institutional(source, target),
@@ -591,7 +640,10 @@ export function capitalShares(
       [...stakes, ...trusts]
         .flatMap(({ share }) => share.paths)
         .flatMap((p) => p.steps)
-        .map(({ id, source, target }) => [id, { id, source, target }]),
+        .map(({ id, source, target, basis }) => [
+          id,
+          { id, source, target, basis },
+        ]),
     );
     return {
       stakes,

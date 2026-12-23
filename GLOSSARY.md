@@ -37,11 +37,14 @@ _Avoid_: Beteiligung als Sammelbegriff für alle Beziehungen
 **Trägerschaft**:
 Die rechtlich begründete Stellung eines **Rechtsträgers** als Träger einer Institution. Eine Trägerschaft kann auch ohne Kapitalquote bestehen.
 
+**Alleinige Trägerschaft**:
+Eine **Trägerschaft**, bei der die Belege genau einen Träger nennen. Hat das Ziel keine erfassten **Kapitalbeteiligungen**, zählt sie in einer Kette als 100 %. Dass nur ein Träger erfasst ist, genügt dafür nicht.
+
 **Kapitalbeteiligung**:
 Eine Beteiligung am Kapital eines **Rechtsträgers** mit einer belegten oder offenen Quote und einer bestimmten Bezugsgröße.
 
 **Mitgliedschaft**:
-Die Zugehörigkeit eines Mitglieds zu einem Verband.
+Die Zugehörigkeit eines Mitglieds zu einem Verband. Sie kann mit einem **Verbandsanteil** verbunden sein.
 
 **Zentralbankfunktion**:
 Die Zuständigkeit einer Landesbank für die zentralbankbezogene Betreuung bestimmter Sparkassen.
@@ -69,11 +72,15 @@ Die **Kapitalbeteiligungen**, die eine **Institution** an anderen **Rechtsträge
 **Kapitalquote**:
 Der Anteil einer **Kapitalbeteiligung** an ihrer angegebenen Bezugsgröße.
 
+**Verbandsanteil**:
+Der in Verbandsordnung oder Satzung festgelegte Anteil eines Mitglieds an einem Verband, als Prozentwert oder Bruch. Die Anteile aller Mitglieder ergeben zusammen genau das Ganze. In der Anwendung heißt er „Anteil am Zweckverband“, bei anderen Verbänden „Anteil am Verband“. Er ist keine **Kapitalquote**, und **Stimmrechte** können davon abweichen.
+_Avoid_: Stimmanteil, Kapitalquote am Zweckverband
+
 **Unmittelbare Beteiligung**:
-Eine **Kapitalbeteiligung** am Ziel ohne dazwischenliegenden **Rechtsträger**.
+Eine **Kapitalbeteiligung**, ein **Verbandsanteil** oder eine **alleinige Trägerschaft** am Ziel ohne dazwischenliegenden **Rechtsträger**.
 
 **Mittelbare Beteiligung**:
-Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**.
+Eine Beteiligung am Ziel über eine durchgehende Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** und **alleinigen Trägerschaften**.
 
 **Gesamte Beteiligung**:
 Die Summe der **unmittelbaren Beteiligung** und aller **mittelbaren Beteiligungen** eines **Rechtsträgers** am selben Ziel zum selben **Stichtag**. Sie bleibt offen, solange ein Anteil offen oder seine Zurechnung ungeklärt ist. Enthält eine veröffentlichte Quote zugerechnete Anteile anderer, wird die Summe nur mit dem ausdrücklichen Zusatz „einschließlich zugerechneter Anteile“ angegeben.
