@@ -586,6 +586,174 @@
       "retrieved": "2026-12-23",
       "from": null,
       "to": null
+    },
+    {
+      "id": "lzo-geschaeftsjahr-2025",
+      "title": "Auszug aus dem Bericht über das Geschäftsjahr 2025",
+      "publisher": "Landessparkasse zu Oldenburg",
+      "url": "https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Geschaeftsjahr_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-osnabrueck-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht zum 31. Dezember 2025",
+      "publisher": "Sparkasse Osnabrück",
+      "url": "https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-osnabrueck-satzung",
+      "title": "Satzung der Sparkasse Osnabrück in der Fassung der 3. Änderungssatzung vom 28. Dezember 2022",
+      "publisher": "Sparkasse Osnabrück",
+      "url": "https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/satzung_internet.pdf?n=true",
+      "version": "2022-12-28",
+      "published": "2023-01-31",
+      "announcement": "https://informiert.osnabrueck.de/fileadmin/demokratisch/Amtsblatt/2023-01-27_Amtsblatt_3.pdf",
+      "retrieved": "2026-12-23",
+      "from": "2023-02-01",
+      "to": null
+    },
+    {
+      "id": "spk-uelzen-jahresbericht-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Sparkasse Uelzen Lüchow-Dannenberg",
+      "url": "https://www.sparkasse-uelzen-luechow-dannenberg.de/content/dam/myif/spk-ue-luechow-dannenberg/work/dokumente/pdf/allgemein/jahresbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "zv-uelzen-verbandsordnung-2012",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Uelzen/Lüchow-Dannenberg vom 17. Juli 2012 · Amtsblatt Nr. 17/2012",
+      "publisher": "Landkreis Uelzen / Amtsblatt",
+      "url": "https://www.landkreis-uelzen.de/PortalData/2/Resources/landkreis_uelzen/verwaltung/Amtsblatt_2012_-_Nr._17.pdf",
+      "version": "2012-07-17",
+      "published": "2012-09-14",
+      "retrieved": "2026-12-23",
+      "from": "2012-09-15",
+      "to": null
+    },
+    {
+      "id": "spk-hameln-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Hameln-Weserbergland",
+      "url": "https://www.spkhw.de/content/dam/myif/sk-hameln-weserbergland/work/dokumente/pdf/allgemein/jahresbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-bersenbrueck-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht für das Jahr 2025",
+      "publisher": "Kreissparkasse Bersenbrück",
+      "url": "https://www.ksk-bersenbrueck.de/content/dam/myif/ksk-bersenbrueck/work/dokumente/pdf/Geschaeftsbericht2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-melle-geschaeftsbericht-2025",
+      "title": "Bericht über das Geschäftsjahr 2025 (als „Entwurf“ gekennzeichnet)",
+      "publisher": "Kreissparkasse Melle",
+      "url": "https://www.ksk-melle.de/content/dam/myif/ksk-melle/work/dokumente/pdf/allgemein/2025_Geschaeftsbericht_KSK_Melle.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-walsrode-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Kreissparkasse Fallingbostel in Walsrode",
+      "url": "https://www.ksk-walsrode.de/content/dam/myif/spk-walsrode/work/dokumente/pdf/ihre-sparkasse/geschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "ksk-walsrode-satzung-aenderung-2015",
+      "title": "1. Satzung zur Änderung der Satzung der Kreissparkasse Fallingbostel in Walsrode vom 17. Februar 2015",
+      "publisher": "Landkreis Heidekreis",
+      "url": "https://www.heidekreis.de/_Resources/Persistent/6/7/4/3/6743a44401efbc3cd5a6426c74b973e731d9ba82/1._Satzung_zur_Aenderung_der_Satzung_der_Kreissparkasse_Fallingbostel_in_Walsrode.pdf",
+      "version": "2015-02-17",
+      "published": "2015-03-18",
+      "announcement": "https://www.heidekreis.de/verwaltung-politik/kreisverwaltung/verkuendete-satzungen-und-verordnungen-von-2012-bis-2022.html",
+      "retrieved": "2026-12-23",
+      "from": "2015-03-19",
+      "to": null
+    },
+    {
+      "id": "ksk-soltau-satzung-aenderung-2015",
+      "title": "1. Satzung zur Änderung der Satzung der Kreissparkasse Soltau vom 17. Februar 2015",
+      "publisher": "Landkreis Heidekreis",
+      "url": "https://www.heidekreis.de/_Resources/Persistent/6/c/1/6/6c16e3fb4e3e1b8130769c1aaa1da180ba806e11/1._Satzung_zur_Aenderung_der_Satzung_der_Kreissparkasse_Soltau.pdf",
+      "version": "2015-02-17",
+      "published": "2015-03-18",
+      "announcement": "https://www.heidekreis.de/verwaltung-politik/kreisverwaltung/verkuendete-satzungen-und-verordnungen-von-2012-bis-2022.html",
+      "retrieved": "2026-12-23",
+      "from": "2015-03-19",
+      "to": null
+    },
+    {
+      "id": "nspg-6",
+      "title": "§ 6 Niedersächsisches Sparkassengesetz (NSpG) · Sparkassenverordnung, Sparkassensatzung",
+      "publisher": "Land Niedersachsen · NI-VORIS",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/5e73292f-25f9-3377-a5a7-c968f2c148cb",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "heidekreis-unternehmen",
+      "title": "Unternehmen des Heidekreises",
+      "publisher": "Landkreis Heidekreis",
+      "url": "https://www.heidekreis.de/verwaltung-politik/zahlen-daten-fakten/unternehmen-und-beteiligungen.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ksk-soltau-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Soltau",
+      "url": "https://www.ksk-soltau.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-osnabrueck-verbandsordnung-2017",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Osnabrück (Stand: 11.12.2017) · Amtsblatt Nr. 2/2019",
+      "publisher": "Stadt Osnabrück / Amtsblatt",
+      "url": "https://www.osnabrueck.de/fileadmin/informiert/amtsblatt/amtsblaetter-2013-2021/2019-01-25_Amtsblatt_2.pdf",
+      "version": "2017-12-11",
+      "published": "2019-01-25",
+      "retrieved": "2026-12-23",
+      "from": "2019-01-26",
+      "to": null
     }
   ],
   "institutions": [
@@ -2814,6 +2982,804 @@
           }
         ]
       }
+    },
+    {
+      "id": "landessparkasse-oldenburg",
+      "short": "Landessparkasse zu Oldenburg",
+      "name": "Landessparkasse zu Oldenburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 19 · PDF-S. 1",
+          "extract": "Landessparkasse zu Oldenburg · Oldenburg · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["LzO"],
+      "seats": {
+        "value": "Oldenburg",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 19 · PDF-S. 1",
+            "extract": "Landessparkasse zu Oldenburg · Oldenburg · SVN"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Die Landessparkasse zu Oldenburg (LzO) ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-oldenburg",
+      "short": "Zweckverband Oldenburg",
+      "name": "Sparkassenzweckverband Oldenburg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Träger der Landessparkasse zu Oldenburg",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-delmenhorst",
+      "short": "Stadt Delmenhorst",
+      "name": "Stadt Delmenhorst",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-oldenburg",
+      "short": "Stadt Oldenburg",
+      "name": "Stadt Oldenburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-ammerland",
+      "short": "Landkreis Ammerland",
+      "name": "Landkreis Ammerland",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-cloppenburg",
+      "short": "Landkreis Cloppenburg",
+      "name": "Landkreis Cloppenburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-friesland",
+      "short": "Landkreis Friesland",
+      "name": "Landkreis Friesland",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-oldenburg",
+      "short": "Landkreis Oldenburg",
+      "name": "Landkreis Oldenburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-vechta",
+      "short": "Landkreis Vechta",
+      "name": "Landkreis Vechta",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-wesermarsch",
+      "short": "Landkreis Wesermarsch",
+      "name": "Landkreis Wesermarsch",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "lzo-geschaeftsjahr-2025",
+          "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-osnabrueck",
+      "short": "Sparkasse Osnabrück",
+      "name": "Sparkasse Osnabrück",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-osnabrueck-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 3",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Osnabrück."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 37 · PDF-S. 1",
+          "extract": "Sparkasse Osnabrück · Osnabrück · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Osnabrück",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Sparkasse mit dem Sitz in Osnabrück hat den Namen „Sparkasse Osnabrück“."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Unsere Sparkasse ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-osnabrueck",
+      "short": "Zweckverband Osnabrück",
+      "name": "Sparkassenzweckverband Osnabrück",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-osnabrueck-satzung",
+          "location": "§ 1 Abs. 3 · PDF-S. 3",
+          "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Osnabrück."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Osnabrück und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Osnabrück",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Osnabrück und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Osnabrück",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 3",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Osnabrück."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-osnabrueck",
+      "short": "Stadt Osnabrück",
+      "name": "Stadt Osnabrück",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-osnabrueck-verbandsordnung-2017",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-osnabrueck",
+      "short": "Landkreis Osnabrück",
+      "name": "Landkreis Osnabrück",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-osnabrueck-verbandsordnung-2017",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-uelzen-luechow-dannenberg",
+      "short": "Sparkasse Uelzen Lüchow-Dannenberg",
+      "name": "Sparkasse Uelzen Lüchow-Dannenberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "zv-uelzen-verbandsordnung-2012",
+          "location": "§ 2 Abs. 1 · Amtsblatt S. 112",
+          "extract": "Der Verband ist Träger der Zweckverbandssparkasse Uelzen/Lüchow-Dannenberg (im Folgenden „Sparkasse“ genannt)."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 185 · PDF-S. 5",
+          "extract": "Sparkasse Uelzen Lüchow-Dannenberg · Uelzen · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["Zweckverbandssparkasse Uelzen/Lüchow-Dannenberg"],
+      "seats": {
+        "value": "Uelzen",
+        "evidence": [
+          {
+            "source": "spk-uelzen-jahresbericht-2025",
+            "location": "Jahresabschluss, Vorbemerkung · PDF-S. 9",
+            "extract": "Die Sparkasse Uelzen Lüchow-Dannenberg mit Sitz in Uelzen"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-uelzen-jahresbericht-2025",
+            "location": "Jahresabschluss, Vorbemerkung · PDF-S. 9",
+            "extract": "ist eine mündelsichere, dem allgemeinen Nutzen dienende Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "short": "Zweckverband Uelzen/Lüchow-Dannenberg",
+      "name": "Sparkassenzweckverband Uelzen/Lüchow-Dannenberg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-uelzen-verbandsordnung-2012",
+          "location": "§ 1 Abs. 2 · Amtsblatt S. 112",
+          "extract": "Der Verband trägt den Namen „Sparkassenzweckverband Uelzen/Lüchow-Dannenberg“."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 112",
+            "extract": "Er ist eine Körperschaft des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Uelzen",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 2 · Amtsblatt S. 112",
+            "extract": "Der Verband hat seinen Sitz in Uelzen"
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Uelzen Lüchow-Dannenberg",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 112",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Uelzen/Lüchow-Dannenberg (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-uelzen",
+      "short": "Landkreis Uelzen",
+      "name": "Landkreis Uelzen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-uelzen-verbandsordnung-2012",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-luechow-dannenberg",
+      "short": "Landkreis Lüchow-Dannenberg",
+      "name": "Landkreis Lüchow-Dannenberg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-uelzen-verbandsordnung-2012",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-uelzen",
+      "short": "Stadt Uelzen",
+      "name": "Stadt Uelzen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-uelzen-verbandsordnung-2012",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-hameln-weserbergland",
+      "short": "Sparkasse Hameln-Weserbergland",
+      "name": "Sparkasse Hameln-Weserbergland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 192 · PDF-S. 5",
+          "extract": "Sparkasse Hameln-Weserbergland · Hameln · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Hameln",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 192 · PDF-S. 5",
+            "extract": "Sparkasse Hameln-Weserbergland · Hameln · SVN"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Die Sparkasse Hameln-Weserbergland ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-hameln-weserbergland",
+      "short": "Zweckverband Hameln-Weserbergland",
+      "name": "Sparkassenzweckverband Hameln-Weserbergland",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Hameln und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hameln",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Hameln und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Hameln-Weserbergland",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hameln-pyrmont",
+      "short": "Landkreis Hameln-Pyrmont",
+      "name": "Landkreis Hameln-Pyrmont",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-hameln",
+      "short": "Stadt Hameln",
+      "name": "Stadt Hameln",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-hessisch-oldendorf",
+      "short": "Stadt Hessisch Oldendorf",
+      "name": "Stadt Hessisch Oldendorf",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-bodenwerder",
+      "short": "Münchhausenstadt Bodenwerder",
+      "name": "Münchhausenstadt Bodenwerder",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-hameln-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-bersenbrueck",
+      "short": "Kreissparkasse Bersenbrück",
+      "name": "Kreissparkasse Bersenbrück",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-bersenbrueck-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Landkreis Osnabrück."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 207 · PDF-S. 5",
+          "extract": "Kreissparkasse Bersenbrück · Bersenbrück · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Bersenbrück",
+        "evidence": [
+          {
+            "source": "ksk-bersenbrueck-geschaeftsbericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 30",
+            "extract": "Sitz Bersenbrück"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-bersenbrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Die Sparkasse ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-melle",
+      "short": "Kreissparkasse Melle",
+      "name": "Kreissparkasse Melle",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-melle-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+          "extract": "Träger der Sparkasse ist der Landkreis Osnabrück."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 248 · PDF-S. 6",
+          "extract": "Kreissparkasse Melle · Melle · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Melle",
+        "evidence": [
+          {
+            "source": "ksk-melle-geschaeftsbericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 26",
+            "extract": "Sitz Melle"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-melle-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 2",
+            "extract": "Die Sparkasse ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-heidekreis",
+      "short": "Landkreis Heidekreis",
+      "name": "Landkreis Heidekreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "ksk-walsrode-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Landkreis Heidekreis."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-walsrode",
+      "short": "Kreissparkasse Walsrode",
+      "name": "Kreissparkasse Fallingbostel in Walsrode",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-walsrode-geschaeftsbericht-2025",
+          "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Landkreis Heidekreis."
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 241 · PDF-S. 6",
+          "extract": "Kreissparkasse Walsrode · Walsrode · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["Kreissparkasse Fallingbostel in Walsrode"],
+      "seats": {
+        "value": "Walsrode",
+        "evidence": [
+          {
+            "source": "ksk-walsrode-geschaeftsbericht-2025",
+            "location": "Jahresabschluss, Deckblatt · PDF-S. 38",
+            "extract": "Sitz Walsrode"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-walsrode-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 4",
+            "extract": "Die Kreissparkasse Fallingbostel in Walsrode ist gemäß § 3 NSpG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-soltau",
+      "short": "Kreissparkasse Soltau",
+      "name": "Kreissparkasse Soltau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ksk-soltau-satzung-aenderung-2015",
+          "location": "Eingangsformel · S. 1",
+          "extract": "hat der Kreistag des Landkreises Heidekreis in seiner Sitzung vom 13.02.2015 folgende Änderung der Satzung der Kreissparkasse Soltau beschlossen:"
+        },
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 266 · PDF-S. 7",
+          "extract": "Kreissparkasse Soltau · Soltau · SVN"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Soltau",
+        "evidence": [
+          {
+            "source": "ksk-soltau-impressum",
+            "location": "Herausgeber",
+            "extract": "Kreissparkasse Soltau Anstalt des öffentlichen Rechts Rühberg 9 - 11 29614 Soltau"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nspg-3",
+            "location": "§ 3 NSpG · Rechtsnatur",
+            "extract": "Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          },
+          {
+            "source": "ksk-soltau-impressum",
+            "location": "Herausgeber",
+            "extract": "Kreissparkasse Soltau Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -5005,9 +5971,801 @@
       },
       "context": [],
       "open": "Aus der Trägerschaft folgt keine Kapitalquote. Träger und Rechtsform sind durch den Geschäftsbericht 2025 belegt. Die Satzung ist auf den 27.11.2006 datiert (Tag und Monat handschriftlich); ihre Bekanntmachung wurde nicht gefunden. Bei der Belegprüfung wurde in den Amtsblättern des Landkreises Stade 2020–2025 keine Änderung gefunden, davor wurde nicht geprüft. Die Fassung auf der Website kann überholt sein."
+    },
+    {
+      "id": "landessparkasse-oldenburg-svn",
+      "source": "landessparkasse-oldenburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Sie ist Mitglied des Sparkassenverbandes Niedersachsen (SVN), Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 19 · PDF-S. 1",
+            "extract": "Landessparkasse zu Oldenburg · Oldenburg · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht."
+    },
+    {
+      "id": "zv-sparkasse-oldenburg-landessparkasse-oldenburg",
+      "source": "zv-sparkasse-oldenburg",
+      "target": "landessparkasse-oldenburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Ob der Zweckverband Mitglied des SVN ist, ist nicht belegt.",
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-delmenhorst-zv-sparkasse-oldenburg",
+      "source": "stadt-delmenhorst",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "stadt-oldenburg-zv-sparkasse-oldenburg",
+      "source": "stadt-oldenburg",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-ammerland-zv-sparkasse-oldenburg",
+      "source": "landkreis-ammerland",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-cloppenburg-zv-sparkasse-oldenburg",
+      "source": "landkreis-cloppenburg",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-friesland-zv-sparkasse-oldenburg",
+      "source": "landkreis-friesland",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-oldenburg-zv-sparkasse-oldenburg",
+      "source": "landkreis-oldenburg",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-vechta-zv-sparkasse-oldenburg",
+      "source": "landkreis-vechta",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "landkreis-wesermarsch-zv-sparkasse-oldenburg",
+      "source": "landkreis-wesermarsch",
+      "target": "zv-sparkasse-oldenburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "lzo-geschaeftsjahr-2025",
+            "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "sparkasse-osnabrueck-svn",
+      "source": "sparkasse-osnabrueck",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 3",
+            "extract": "Die Sparkasse ist Mitglied des Niedersächsischen Sparkassen- und Giroverbands."
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 37 · PDF-S. 1",
+            "extract": "Sparkasse Osnabrück · Osnabrück · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer."
+    },
+    {
+      "id": "zv-sparkasse-osnabrueck-svn",
+      "source": "zv-sparkasse-osnabrueck",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 3",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          },
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Osnabrück und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Nach dem Stichtag, am 26.10.2026, wurden die §§ 7, 15 und 16 der Fassung vom 11.12.2017 geändert (Amtsblatt der Stadt Osnabrück Nr. 30 vom 18.12.2026, S. 182); die §§ 1 und 2 sind nicht betroffen. Eine frühere Änderung oder spätere Neufassung wurde in 288 der 291 verlinkten Ausgaben des Stadt-Amtsblatts (per OCR, 2026 bis Nr. 29) und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-osnabrueck-sparkasse-osnabrueck",
+      "source": "zv-sparkasse-osnabrueck",
+      "target": "sparkasse-osnabrueck",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-osnabrueck-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 3",
+            "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Osnabrück."
+          },
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung von der Website nennt die 3. Änderungssatzung mit Wirkung zum 01.02.2023 und als Bekanntmachung den 31.01.2023; das Amtsblatt der Stadt Osnabrück druckt diese Änderung bereits am 27.01.2023 (Nr. 3) und erneut am 03.03.2023 (Nr. 6). Eine spätere Änderung wurde in den per OCR durchsuchten 288 abrufbaren der 291 am 23.12.2026 auf der Amtsblattseite der Stadt verlinkten PDF (Links ab 2013; drei liefern 404) nicht gefunden; die OCR kann Stellen übersehen. Das Amtsblatt des Landkreises ist nur für 2025 durchsucht, dort kein Treffer.",
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-osnabrueck-zv-sparkasse-osnabrueck",
+      "source": "stadt-osnabrueck",
+      "target": "zv-sparkasse-osnabrueck",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+          },
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Nach dem Stichtag, am 26.10.2026, wurden die §§ 7, 15 und 16 der Fassung vom 11.12.2017 geändert (Amtsblatt der Stadt Osnabrück Nr. 30 vom 18.12.2026, S. 182); die §§ 1 und 2 sind nicht betroffen. Eine frühere Änderung oder spätere Neufassung wurde in 288 der 291 verlinkten Ausgaben des Stadt-Amtsblatts (per OCR, 2026 bis Nr. 29) und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
+      "associationShare": {
+        "value": "1/2",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 3",
+            "extract": "An dem Verband sind der Landkreis Osnabrück und die Stadt Osnabrück je zur Hälfte beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-osnabrueck-zv-sparkasse-osnabrueck",
+      "source": "landkreis-osnabrueck",
+      "target": "zv-sparkasse-osnabrueck",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 3",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Osnabrück und die Stadt Osnabrück."
+          },
+          {
+            "source": "spk-osnabrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband Osnabrück, der von der Stadt Osnabrück und dem Landkreis Osnabrück gebildet wird."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung steht im Amtsblatt der Stadt Osnabrück vom 25.01.2019 (Bildscan, am Seitenbild gelesen). Nach ihrem § 16 ist auch im Amtsblatt des Landkreises bekannt zu machen; diese Bekanntmachung wurde nicht geprüft. Nach dem Stichtag, am 26.10.2026, wurden die §§ 7, 15 und 16 der Fassung vom 11.12.2017 geändert (Amtsblatt der Stadt Osnabrück Nr. 30 vom 18.12.2026, S. 182); die §§ 1 und 2 sind nicht betroffen. Eine frühere Änderung oder spätere Neufassung wurde in 288 der 291 verlinkten Ausgaben des Stadt-Amtsblatts (per OCR, 2026 bis Nr. 29) und in den 27 Ausgaben des Kreis-Amtsblatts für 2025 nicht gefunden.",
+      "associationShare": {
+        "value": "1/2",
+        "evidence": [
+          {
+            "source": "zv-osnabrueck-verbandsordnung-2017",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 3",
+            "extract": "An dem Verband sind der Landkreis Osnabrück und die Stadt Osnabrück je zur Hälfte beteiligt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-uelzen-luechow-dannenberg-svn",
+      "source": "sparkasse-uelzen-luechow-dannenberg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-uelzen-jahresbericht-2025",
+            "location": "Jahresabschluss, Vorbemerkung · PDF-S. 9",
+            "extract": "Sie ist Mitglied des Sparkassenverbandes Niedersachsen"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 185 · PDF-S. 5",
+            "extract": "Sparkasse Uelzen Lüchow-Dannenberg · Uelzen · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Eine Sparkassensatzung wurde nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-uelzen-luechow-dannenberg-svn",
+      "source": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 3 · Amtsblatt S. 112",
+            "extract": "Der Verband ist Mitglied des Niedersächsischen Sparkassen- und Giroverbandes, Hannover."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den am 23.12.2026 auf der Archivseite des Landkreises Uelzen angebotenen Ausgaben von 2012 (ab Nr. 17) bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden (2012 Nr. 18 ist nicht abrufbar, eine Anlage zu 2019 Nr. 7 hat keine Textebene). Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft."
+    },
+    {
+      "id": "zv-sparkasse-uelzen-luechow-dannenberg-sparkasse-uelzen-luechow-dannenberg",
+      "source": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "target": "sparkasse-uelzen-luechow-dannenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 2 Abs. 1 · Amtsblatt S. 112",
+            "extract": "Der Verband ist Träger der Zweckverbandssparkasse Uelzen/Lüchow-Dannenberg (im Folgenden „Sparkasse“ genannt)."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den am 23.12.2026 auf der Archivseite des Landkreises Uelzen angebotenen Ausgaben von 2012 (ab Nr. 17) bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden (2012 Nr. 18 ist nicht abrufbar, eine Anlage zu 2019 Nr. 7 hat keine Textebene). Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft. Eine Sparkassensatzung wurde nicht gefunden; der Jahresbericht 2025 ist ein Auszug ohne vollständigen Lagebericht.",
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-uelzen-zv-sparkasse-uelzen-luechow-dannenberg",
+      "source": "landkreis-uelzen",
+      "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den am 23.12.2026 auf der Archivseite des Landkreises Uelzen angebotenen Ausgaben von 2012 (ab Nr. 17) bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden (2012 Nr. 18 ist nicht abrufbar, eine Anlage zu 2019 Nr. 7 hat keine Textebene). Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
+      "associationShare": {
+        "value": 4640,
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 112",
+            "extract": "Landkreis Uelzen zu 46,4 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-luechow-dannenberg-zv-sparkasse-uelzen-luechow-dannenberg",
+      "source": "landkreis-luechow-dannenberg",
+      "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den am 23.12.2026 auf der Archivseite des Landkreises Uelzen angebotenen Ausgaben von 2012 (ab Nr. 17) bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden (2012 Nr. 18 ist nicht abrufbar, eine Anlage zu 2019 Nr. 7 hat keine Textebene). Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
+      "associationShare": {
+        "value": 3600,
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 112",
+            "extract": "Landkreis Lüchow-Dannenberg zu 36,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-uelzen-zv-sparkasse-uelzen-luechow-dannenberg",
+      "source": "stadt-uelzen",
+      "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 112",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind der Landkreis Uelzen, der Landkreis Lüchow-Dannenberg und die Stadt Uelzen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Verbandsordnung von 2012 gilt ab dem Tag nach ihrer Bekanntmachung am 14.09.2012. In den am 23.12.2026 auf der Archivseite des Landkreises Uelzen angebotenen Ausgaben von 2012 (ab Nr. 17) bis 2025 wurde in der Textebene keine spätere Verbandsordnung oder Änderung gefunden (2012 Nr. 18 ist nicht abrufbar, eine Anlage zu 2019 Nr. 7 hat keine Textebene). Das Amtsblatt des Landkreises Lüchow-Dannenberg ist nicht geprüft.",
+      "associationShare": {
+        "value": 1760,
+        "evidence": [
+          {
+            "source": "zv-uelzen-verbandsordnung-2012",
+            "location": "§ 2 Abs. 3 · Amtsblatt S. 112",
+            "extract": "Stadt Uelzen zu 17,6 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hameln-weserbergland-svn",
+      "source": "sparkasse-hameln-weserbergland",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Sie ist Mitglied des Sparkassenverbandes Niedersachsen (SVN), Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 192 · PDF-S. 5",
+            "extract": "Sparkasse Hameln-Weserbergland · Hameln · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft."
+    },
+    {
+      "id": "zv-sparkasse-hameln-weserbergland-svn",
+      "source": "zv-sparkasse-hameln-weserbergland",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Hameln und ist ebenfalls Mitglied des SVN."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+    },
+    {
+      "id": "zv-sparkasse-hameln-weserbergland-sparkasse-hameln-weserbergland",
+      "source": "zv-sparkasse-hameln-weserbergland",
+      "target": "sparkasse-hameln-weserbergland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft.",
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-hameln-pyrmont-zv-sparkasse-hameln-weserbergland",
+      "source": "landkreis-hameln-pyrmont",
+      "target": "zv-sparkasse-hameln-weserbergland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "stadt-hameln-zv-sparkasse-hameln-weserbergland",
+      "source": "stadt-hameln",
+      "target": "zv-sparkasse-hameln-weserbergland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "stadt-hessisch-oldendorf-zv-sparkasse-hameln-weserbergland",
+      "source": "stadt-hessisch-oldendorf",
+      "target": "zv-sparkasse-hameln-weserbergland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "stadt-bodenwerder-zv-sparkasse-hameln-weserbergland",
+      "source": "stadt-bodenwerder",
+      "target": "zv-sparkasse-hameln-weserbergland",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-hameln-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Hameln-Weserbergland, an dem der Landkreis Hameln-Pyrmont, die Stadt Hameln, die Stadt Hessisch Oldendorf und die Münchhausenstadt Bodenwerder beteiligt sind."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "kreissparkasse-bersenbrueck-svn",
+      "source": "kreissparkasse-bersenbrueck",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksk-bersenbrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Sie ist Mitglied des Sparkassenverbands Niedersachsen (SVN), Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 207 · PDF-S. 5",
+            "extract": "Kreissparkasse Bersenbrück · Bersenbrück · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft."
+    },
+    {
+      "id": "landkreis-osnabrueck-kreissparkasse-bersenbrueck",
+      "source": "landkreis-osnabrueck",
+      "target": "kreissparkasse-bersenbrueck",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-bersenbrueck-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Landkreis Osnabrück."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft.",
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-melle-svn",
+      "source": "kreissparkasse-melle",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksk-melle-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 2",
+            "extract": "Sie ist Mitglied des Sparkassenverbands Niedersachsen (SVN) in Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 248 · PDF-S. 6",
+            "extract": "Kreissparkasse Melle · Melle · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet."
+    },
+    {
+      "id": "landkreis-osnabrueck-kreissparkasse-melle",
+      "source": "landkreis-osnabrueck",
+      "target": "kreissparkasse-melle",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-melle-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Osnabrück."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet.",
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-walsrode-svn",
+      "source": "kreissparkasse-walsrode",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "ksk-walsrode-geschaeftsbericht-2025",
+            "location": "Lagebericht · PDF-S. 4",
+            "extract": "Sie ist Mitglied des Sparkassenverbands Niedersachsen (SVN), Hannover"
+          },
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 241 · PDF-S. 6",
+            "extract": "Kreissparkasse Walsrode · Walsrode · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 und die 1. Änderungssatzung von 2015. Die Satzung vom 28.12.2006 selbst wurde nicht gefunden. In den 2022 bis 2025 auf der Amtsblattseite des Heidekreises angebotenen Ausgaben wurde am 23.12.2026 in der Textebene keine Sparkasse erwähnt. Die Übersicht verkündeter Satzungen 2012 bis 2022 führt nur die 1. Änderung von 2015."
+    },
+    {
+      "id": "landkreis-heidekreis-kreissparkasse-walsrode",
+      "source": "landkreis-heidekreis",
+      "target": "kreissparkasse-walsrode",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-walsrode-geschaeftsbericht-2025",
+            "location": "Lagebericht · Grundlagen der Geschäftstätigkeit · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Landkreis Heidekreis."
+          },
+          {
+            "source": "ksk-walsrode-satzung-aenderung-2015",
+            "location": "Art. I Nr. 1 · S. 1",
+            "extract": "In Absatz 3 wird das Wort „Soltau-Fallingbostel“ durch „Heidekreis“ ersetzt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025 und die 1. Änderungssatzung von 2015. Die Satzung vom 28.12.2006 selbst wurde nicht gefunden. In den 2022 bis 2025 auf der Amtsblattseite des Heidekreises angebotenen Ausgaben wurde am 23.12.2026 in der Textebene keine Sparkasse erwähnt. Die Übersicht verkündeter Satzungen 2012 bis 2022 führt nur die 1. Änderung von 2015.",
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-soltau-svn",
+      "source": "kreissparkasse-soltau",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "dsgv-sparkassenrangliste-2025",
+            "location": "Rang 266 · PDF-S. 7",
+            "extract": "Kreissparkasse Soltau · Soltau · SVN"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Die Mitgliedschaft ist nur durch das Verbandskürzel der DSGV-Rangliste 2025 belegt."
+    },
+    {
+      "id": "landkreis-heidekreis-kreissparkasse-soltau",
+      "source": "landkreis-heidekreis",
+      "target": "kreissparkasse-soltau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ksk-soltau-satzung-aenderung-2015",
+            "location": "Eingangsformel · S. 1",
+            "extract": "hat der Kreistag des Landkreises Heidekreis in seiner Sitzung vom 13.02.2015 folgende Änderung der Satzung der Kreissparkasse Soltau beschlossen:"
+          },
+          {
+            "source": "nspg-6",
+            "location": "§ 6 Abs. 2 NSpG",
+            "extract": "durch Satzung geregelt, die der Träger beschließt."
+          },
+          {
+            "source": "ksk-soltau-satzung-aenderung-2015",
+            "location": "Art. I Nr. 1 · S. 1",
+            "extract": "In Absatz 3 wird das Wort „Soltau-Fallingbostel“ durch „Heidekreis“ ersetzt."
+          },
+          {
+            "source": "heidekreis-unternehmen",
+            "location": "Unternehmen",
+            "extract": "Kreissparkasse Soltau"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Kein am 23.12.2026 gelesenes Dokument nennt den Träger wörtlich. Die Trägerschaft folgt daraus, dass nach § 6 Abs. 2 NSpG der Träger die Satzung beschließt und der Kreistag des Heidekreises die Satzungsänderung von 2015 beschlossen hat; sie ersetzt in § 1 Abs. 3 „Soltau-Fallingbostel“ durch „Heidekreis“. Die Satzung vom 29.09.2006 selbst und der Jahresabschluss 2025 wurden nicht gelesen. § 6 NSpG wurde in der am Abruftag angezeigten Fassung gelesen. In den 2022 bis 2025 auf der Amtsblattseite des Heidekreises angebotenen Ausgaben wurde am 23.12.2026 in der Textebene keine Sparkasse erwähnt. Die Übersicht verkündeter Satzungen 2012 bis 2022 führt nur die 1. Änderung von 2015."
     }
   ],
-  "gaps": "In Niedersachsen sind erst 21 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
+  "gaps": "In Niedersachsen sind erst 29 Sparkassen mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -5016,7 +6774,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-23",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "21 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade). 16 Sparkassen fehlen. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
+      "reason": "29 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau). 8 Sparkassen fehlen. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Die Braunschweigische Landessparkasse ist nicht Teil der Rangliste und noch nicht erfasst. Die Fusion der Stadtsparkasse Burgdorf mit der Sparkasse Hannover war zum 01.01.2026 geplant, die SVN-Liste führt Burgdorf seither nicht mehr; weitere Fusionen wurden nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
@@ -5106,7 +6864,37 @@
         "landkreis-grafschaft-bentheim",
         "kreissparkasse-nordhorn",
         "landkreis-stade",
-        "kreissparkasse-stade"
+        "kreissparkasse-stade",
+        "landessparkasse-oldenburg",
+        "zv-sparkasse-oldenburg",
+        "stadt-delmenhorst",
+        "stadt-oldenburg",
+        "landkreis-ammerland",
+        "landkreis-cloppenburg",
+        "landkreis-friesland",
+        "landkreis-oldenburg",
+        "landkreis-vechta",
+        "landkreis-wesermarsch",
+        "sparkasse-osnabrueck",
+        "zv-sparkasse-osnabrueck",
+        "stadt-osnabrueck",
+        "landkreis-osnabrueck",
+        "sparkasse-uelzen-luechow-dannenberg",
+        "zv-sparkasse-uelzen-luechow-dannenberg",
+        "landkreis-uelzen",
+        "landkreis-luechow-dannenberg",
+        "stadt-uelzen",
+        "sparkasse-hameln-weserbergland",
+        "zv-sparkasse-hameln-weserbergland",
+        "landkreis-hameln-pyrmont",
+        "stadt-hameln",
+        "stadt-hessisch-oldendorf",
+        "stadt-bodenwerder",
+        "kreissparkasse-bersenbrueck",
+        "kreissparkasse-melle",
+        "landkreis-heidekreis",
+        "kreissparkasse-walsrode",
+        "kreissparkasse-soltau"
       ],
       "regions": ["ni"]
     }
