@@ -5,5 +5,10 @@
 - **2026-12-23**: Bis dahin lief die CI nur nach einem Push auf `main` (Stand `b519c6e`). Weil ohne menschliche Prüfung gemergt wird, prüft der Workflow seither auch Pull Requests. Regel der Leitung: gemergt wird erst bei grüner CI.
 - **2026-12-23**: Das Wiki liegt in `docs/wiki/`, gewählt von der Leitung. Das Repository ist öffentlich, deshalb keine persönlichen Daten.
 - **2026-12-23**: Der Projektinhaber erlaubt, die Vorgaben im Repository anzupassen.
+- **2026-12-23**: Der Projektinhaber erlaubt, direkt auf `main` zu pushen. Die Leitung nutzt das für Dokumentation. Daten und Code laufen weiter über Pull Requests, damit die CI vor der Veröffentlichung prüft.
+- **2026-12-23**: Abnahme durch den Projektinhaber: Er beurteilt nur das Ergebnis im Browser über GitHub Pages, keinen Code und keine Screenshots. Nach jeder überschaubaren Etappe bekommt er einen Link mit einem Hinweis, was neu ist.
+- **2026-12-23**: Die Leitung orientiert sich an den Skills von Matt Pocock. Eine eigene Prüfung für Rechercheergebnisse enthielten sie nicht (Stand `6634aff`): `research` verlangt Primärquellen und Belege, `code-review` prüft Code. Deshalb überträgt das Projekt das Muster von `code-review`: Ein zweiter Agent ohne Kenntnis der Recherche gleicht jede Angabe mit dem Original ab.
+- **2026-12-23**: Der Projektinhaber möchte je Aufgabe das günstigste Modell, das sie zuverlässig erledigt. Die Spec nennt dafür die Stufen klein, mittel und groß. Bei wesentlichen Fehlern in der Prüfung wird eine Stufe höher wiederholt.
+- **2026-12-23**: Der Projektinhaber erlaubt uneingeschränkte Recherche. Recherche-Tickets laufen in eigenen Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
