@@ -15,7 +15,7 @@ import type { Select, Selection } from "./links.tsx";
 import { atlas, date, historical, regionalOverview } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { Regions } from "./regional-view.tsx";
-import { HoldingsSwitch, totalNet } from "./holdings.tsx";
+import { IndirectToggle, totalNet } from "./holdings.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -227,12 +227,10 @@ function App() {
             )}
             <RelationshipFilters filters={filters} />
             {view === "network" && holdings && (
-              <HoldingsSwitch
-                total={navigation.total}
-                {...("reason" in holdings
-                  ? { reason: holdings.reason }
-                  : { without: holdings.without })}
-                change={navigation.showTotal}
+              <IndirectToggle
+                active={navigation.indirect}
+                note={holdings.note}
+                change={navigation.showIndirect}
               />
             )}
           </div>
@@ -248,9 +246,7 @@ function App() {
             <Network
               graph={filters.graph}
               navigation={navigation}
-              holdings={
-                holdings && "net" in holdings ? holdings.net : undefined
-              }
+              holdings={holdings?.net}
               select={(id) => select({ kind: "relationship", id })}
               calculate={(source, target) =>
                 select({ kind: "share", source, target })

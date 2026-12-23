@@ -35,13 +35,6 @@ const figure = (share: Share) =>
       : share.bp === 0 && share.value.numerator > 0n
         ? "unter 0,01 %"
         : percent(share.bp);
-/** Results based on published, rounded quotes are themselves only approximate. */
-const shown = (share: Share) =>
-  share.state === "berechnet" &&
-  !share.exact &&
-  (share.bp > 0 || share.value.numerator === 0n)
-    ? "rund " + figure(share)
-    : figure(share);
 const alphabetical = (a: string, b: string) =>
   short(a).localeCompare(short(b), "de");
 
@@ -52,7 +45,7 @@ export function brief({
   attributed,
 }: Pick<CapitalShare, "total" | "known" | "attributed">) {
   const least = total.state === "offen" && known.state === "berechnet";
-  return { least, value: shown(least ? known : total), attributed };
+  return { least, value: figure(least ? known : total), attributed };
 }
 
 function ShareRow({
@@ -460,7 +453,7 @@ function Result({
         {partly && (
           <div className="total">
             <dt>{label("Mindestens belegt")}</dt>
-            <dd>{shown(known)}</dd>
+            <dd>{figure(known)}</dd>
           </div>
         )}
         <div className={partly ? undefined : "total"}>
@@ -472,7 +465,7 @@ function Result({
                 )
               : "Gesamt"}
           </dt>
-          <dd>{shown(total)}</dd>
+          <dd>{figure(total)}</dd>
         </div>
         <div>
           <dt>Unmittelbar</dt>
@@ -481,12 +474,12 @@ function Result({
               ? "nicht gesondert veröffentlicht"
               : direct.state === "nicht erfasst"
                 ? "–"
-                : shown(direct)}
+                : figure(direct)}
           </dd>
         </div>
         <div>
           <dt>Mittelbar</dt>
-          <dd>{indirect.state === "nicht erfasst" ? "–" : shown(indirect)}</dd>
+          <dd>{indirect.state === "nicht erfasst" ? "–" : figure(indirect)}</dd>
         </div>
       </dl>
       <Rounding share={partly ? known : total} partly={partly} />
@@ -511,10 +504,13 @@ const quotePrecision = {
 function PathCard({
   path,
   share,
+  end,
   select,
 }: {
   path: Path;
   share: CapitalShare;
+  /** Who stands for this path in the net around the target. */
+  end?: string;
   select: Select;
 }) {
   const { steps } = path;
@@ -535,7 +531,7 @@ function PathCard({
       <div className="share-title">
         <strong>{title}</strong>
         <strong className={path.share.state === "offen" ? "open" : undefined}>
-          {shown(path.share)}
+          {figure(path.share)}
         </strong>
       </div>
       {steps.map((step) => {
@@ -661,6 +657,12 @@ function PathCard({
           <strong>{figure(path.share)}</strong>
         </p>
       )}
+      {end && (
+        <p>
+          Im Netz um {short(share.target)} gehört dieser Teil zum Anteil von{" "}
+          {short(end)}.
+        </p>
+      )}
       {path.replaced && (
         <p>In der Summe durch den veröffentlichten Gruppenwert ersetzt.</p>
       )}
@@ -695,19 +697,17 @@ function Entrusted({
   select: Select;
 }) {
   const heading = useId();
-  const trusts = atlas
-    .capitalNet(source)
-    .trusts.filter((t) => t.source === source && t.target === target);
-  if (!trusts.length) return null;
+  const trustees = atlas.entrusted(source, target);
+  if (!trustees.length) return null;
   return (
     <section aria-labelledby={heading}>
       <h3 id={heading}>Über Treuhänder</h3>
-      {trusts.map((t) => (
+      {trustees.map((trustee) => (
         <ShareRow
-          key={t.connection}
-          source={t.trustee}
+          key={trustee}
+          source={trustee}
           target={target}
-          label={`${short(t.trustee)} an ${short(target)}`}
+          label={`${short(trustee)} an ${short(target)}`}
           select={select}
         />
       ))}
@@ -743,6 +743,11 @@ function Calculation({
     ...paths.filter((p) => p.counted).map((p) => p.share),
     ...replacing.flatMap((s) => (s.share ? [s.share] : [])),
   ].filter((s) => s.state === "berechnet");
+  /** In the net the chain may end earlier, so that the source stands there with less. */
+  const { elsewhere = [] } =
+    atlas
+      .capitalNet(share.target)
+      .stakes.find((s) => s.source === share.source) ?? {};
   const calculation = useRef<HTMLElement>(null);
   function show(reason: number) {
     const step = calculation.current?.querySelector<HTMLElement>(
@@ -764,6 +769,10 @@ function Calculation({
                 key={path.steps.map((s) => s.id).join(" ")}
                 path={path}
                 share={share}
+                end={path.steps
+                  .slice(1)
+                  .map((s) => s.source)
+                  .find((id) => elsewhere.includes(id))}
                 select={select}
               />
             ))}

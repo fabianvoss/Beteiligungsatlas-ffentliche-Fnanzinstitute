@@ -396,7 +396,7 @@
       "id": "landschaftliche-brandkasse-hannover",
       "short": "Brandkasse Hannover",
       "name": "Landschaftliche Brandkasse Hannover",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["VGH", "VGH Versicherungen", "ÖVB", "ÖVB Versicherungen"],
       "identity": [
         {
@@ -469,7 +469,7 @@
       "id": "provinzial-leben-hannover",
       "short": "Provinzial Leben Hannover",
       "name": "Provinzial Lebensversicherung Hannover",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["VGH", "VGH Versicherungen"],
       "identity": [
         {
@@ -545,7 +545,7 @@
       "id": "provinzial-kranken-hannover",
       "short": "Provinzial Kranken Hannover",
       "name": "Provinzial Krankenversicherung Hannover AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["VGH", "VGH Versicherungen"],
       "identity": [
         {
@@ -584,7 +584,7 @@
       "id": "provinzial-pensionskasse-hannover",
       "short": "Provinzial Pensionskasse",
       "name": "Provinzial Pensionskasse Hannover AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["VGH", "VGH Versicherungen"],
       "identity": [
         {
@@ -833,7 +833,7 @@
       "id": "oerag",
       "short": "ÖRAG",
       "name": "ÖRAG Rechtsschutzversicherungs-AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": [],
       "identity": [
         {
@@ -872,7 +872,7 @@
       "id": "voev-rueck",
       "short": "VöV Rück",
       "name": "VöV Rückversicherung KöR",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["Verband öffentlicher Versicherer", "VöV Rückversicherung"],
       "identity": [
         {
@@ -940,7 +940,7 @@
       "id": "oldenburgische-landesbrandkasse",
       "short": "Landesbrandkasse Oldenburg",
       "name": "Oldenburgische Landesbrandkasse",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": [
         "Öffentliche Versicherungen Oldenburg",
         "Öffentliche Oldenburg"
@@ -1028,7 +1028,7 @@
       "id": "oeffentliche-leben-oldenburg",
       "short": "Öffentliche Leben Oldenburg",
       "name": "Öffentliche Lebensversicherungsanstalt Oldenburg",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": [
         "Öffentliche Versicherungen Oldenburg",
         "Öffentliche Oldenburg"
@@ -1112,7 +1112,7 @@
       "id": "ostfriesische-brandkasse",
       "short": "Ostfriesische Brandkasse",
       "name": "Ostfriesische Landschaftliche Brandkasse",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["Die Ostfriesische"],
       "identity": [
         {
@@ -1205,7 +1205,7 @@
       "id": "oesa-feuer",
       "short": "ÖSA Feuer",
       "name": "Öffentliche Feuerversicherung Sachsen-Anhalt",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["ÖSA", "ÖSA Versicherungen"],
       "identity": [
         {
@@ -1261,7 +1261,7 @@
       "id": "oesa-leben",
       "short": "ÖSA Leben",
       "name": "Öffentliche Lebensversicherung Sachsen-Anhalt",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["ÖSA", "ÖSA Versicherungen"],
       "identity": [
         {
@@ -1356,7 +1356,7 @@
       "id": "alte-oldenburger-kranken",
       "short": "ALTE OLDENBURGER Kranken",
       "name": "ALTE OLDENBURGER Krankenversicherung AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["ALTE OLDENBURGER"],
       "identity": [
         {
@@ -1395,7 +1395,7 @@
       "id": "alte-oldenburger-vvag",
       "short": "ALTE OLDENBURGER VVaG",
       "name": "ALTE OLDENBURGER Krankenversicherung von 1927 V.V.a.G.",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": [],
       "identity": [
         {
@@ -1473,7 +1473,7 @@
       "id": "deutsche-rueck",
       "short": "Deutsche Rück",
       "name": "Deutsche Rückversicherung AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "aliases": ["Deutsche Rückversicherung Aktiengesellschaft"],
       "identity": [
         {
