@@ -97,6 +97,7 @@ for (const [index, window] of ["großen", "kleinen"].entries())
       "DSGV e.V.",
       "VöV Rück",
       "SVN",
+      "SVBW",
       "BWK",
       "Land Hessen",
       "BayernLB",

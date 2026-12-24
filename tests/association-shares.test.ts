@@ -332,3 +332,33 @@ test("Fehlt die geltende Verbandsordnung, bleibt der Anteil der Mitglieder offen
   );
   assert.equal(total.bp, 10000);
 });
+
+test("Gerundete Verbandsanteile dürfen nur um die gerundete Stelle von 100 % abweichen", () => {
+  const share = atlas.capitalShare(
+    "stadt-oldenburg",
+    "landessparkasse-oldenburg",
+  ).total;
+  assert.equal(share.bp, 1989);
+  assert.equal(share.exact, false);
+  const members = atlas.graph.relationships.filter(
+    (r) => r.target === "zv-sparkasse-oldenburg" && r.associationBp,
+  );
+  assert.equal(
+    members.reduce((sum, r) => sum + r.associationBp!, 0),
+    9999,
+  );
+  assert.equal(
+    atlas.profile("zv-sparkasse-oldenburg").association?.complete,
+    true,
+  );
+  const printed = (bps: number[]) =>
+    bps.map((bp, i) => ({
+      ...member("Mitglied " + i, "Verband", bp),
+      roundedShare: true,
+    }));
+  assert.doesNotThrow(() => network(printed([3333, 3333, 3333])));
+  assert.throws(
+    () => network(printed([3333, 3333, 3332])),
+    /Verbandsanteile ergeben nicht 100 %/,
+  );
+});

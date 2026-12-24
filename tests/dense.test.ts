@@ -31,6 +31,13 @@ test("Ab neun Verbindungen am Handy und fünfzehn am Rechner gilt ein Netz als d
   assert.ok(isDense(15, desktop.width));
 });
 
+test("Mit mittelbaren Beteiligungen gilt ein Netz schon ab sieben und elf Verbindungen als dicht", () => {
+  assert.ok(!isDense(6, phone.width, true));
+  assert.ok(isDense(7, phone.width, true));
+  assert.ok(!isDense(10, desktop.width, true));
+  assert.ok(isDense(11, desktop.width, true));
+});
+
 test("In Spalten überdeckt nichts etwas anderes, alles bleibt im Bild und außerhalb der Mitte", () => {
   for (const [view, count] of [
     [phone, 10],

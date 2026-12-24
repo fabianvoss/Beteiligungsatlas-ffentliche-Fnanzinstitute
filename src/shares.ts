@@ -161,8 +161,15 @@ export function capitalShares(
     if (basis !== "Kapitalquote") {
       const value =
         basis === "Verbandsanteil" ? r.associationShare?.value : whole;
+      const printed = basis === "Verbandsanteil" && r.roundedShare;
       return value
-        ? { input: "festgelegt" as const, share: calculated(value) }
+        ? {
+            input: "festgelegt" as const,
+            share:
+              printed && r.associationBp != null
+                ? published(r.associationBp, 1)
+                : calculated(value),
+          }
         : { input: "offen" as const, share: open };
     }
     const { base, status, rows } = profile(r.target).structure;

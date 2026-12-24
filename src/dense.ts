@@ -12,8 +12,13 @@ export type Card = {
 
 const narrow = (width: number) => width <= 880;
 
-/** More neighbors than one ring holds with their names and figures. */
-export function isDense(count: number, width: number) {
+/**
+ * More neighbors than one ring holds with their names and figures. In a net of
+ * totals every neighbor has a figure and none is connected to another, so the
+ * columns start earlier there and hide no line.
+ */
+export function isDense(count: number, width: number, totals = false) {
+  if (totals) return count >= (narrow(width) ? 7 : 11);
   return count >= (narrow(width) ? 9 : 15);
 }
 

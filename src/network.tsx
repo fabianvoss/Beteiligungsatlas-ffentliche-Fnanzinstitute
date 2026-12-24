@@ -187,7 +187,8 @@ export function Network({
   // Too many neighbors for one ring stand in columns beside the focused
   // institution, and if their names don't fit there either, on several rings.
   // Both are measured in pixels.
-  const dense = !!neighbors && width > 0 && isDense(neighbors.size, width);
+  const dense =
+    !!neighbors && width > 0 && isDense(neighbors.size, width, !!total);
   const arranged = dense ? arrange() : undefined;
   function arrange() {
     const members = [...neighbors!];
@@ -585,43 +586,49 @@ export function Network({
       figures,
       named.map(({ id, x, y }) => ({ x, y, ...sizeOf("symbol " + id) })),
     );
-  labels = arranged
-    ? listedNames()
-    : placeNames(
-        named.map((node) => ({
-          id: node.id,
-          symbol: symbolOf(node),
-          ...sizeOf("name " + node.id),
-          side: sideOf(node),
-        })),
-        figures.map((link) => ({
-          x: link.label.left - view.x,
-          y: link.label.top - view.y,
-          ...boxOf(link),
-        })),
-        { width, height },
-        { beside, above: 10 },
-      );
-  // Where no place for a name was free of figures, the figure moves once more.
-  if (active && !dense && !distant)
-    settle(
-      figures,
-      named.flatMap(({ id, x, y }) => {
-        const label = labels!.get(id);
-        return [
-          { x, y, ...sizeOf("symbol " + id) },
-          ...(label
-            ? [
-                {
-                  x: label.x + view.x,
-                  y: label.y + view.y,
-                  ...sizeOf("name " + id),
-                },
-              ]
-            : []),
-        ];
-      }),
+  const namesAroundFigures = () =>
+    placeNames(
+      named.map((node) => ({
+        id: node.id,
+        symbol: symbolOf(node),
+        ...sizeOf("name " + node.id),
+        side: sideOf(node),
+      })),
+      figures.map((link) => ({
+        x: link.label.left - view.x,
+        y: link.label.top - view.y,
+        ...boxOf(link),
+      })),
+      { width, height },
+      { beside, above: 10 },
     );
+  labels = arranged ? listedNames() : namesAroundFigures();
+  // Where no place for a name was free of figures, the figure moves once more.
+  // A figure hemmed in between two names moves them in turn.
+  if (active && !dense && !distant) {
+    const settleBesideNames = () =>
+      settle(
+        figures,
+        named.flatMap(({ id, x, y }) => {
+          const label = labels!.get(id);
+          return [
+            { x, y, ...sizeOf("symbol " + id) },
+            ...(label
+              ? [
+                  {
+                    x: label.x + view.x,
+                    y: label.y + view.y,
+                    ...sizeOf("name " + id),
+                  },
+                ]
+              : []),
+          ];
+        }),
+      );
+    settleBesideNames();
+    labels = namesAroundFigures();
+    settleBesideNames();
+  }
   function listedNames() {
     const { column, cards, places, floor } = arranged!;
     const result = new Map<string, Point & { hidden?: boolean }>();

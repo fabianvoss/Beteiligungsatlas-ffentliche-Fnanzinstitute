@@ -48,6 +48,11 @@
   line-height: 1.25;
   opacity: 0.85;
 }
+
+/* Room for the descenders above the border. */
+.space .quote.listed:not(.unlabeled):has(small) {
+  padding-bottom: 2px;
+}
 .legend .dashes {
   width: 22px;
   height: 0;
@@ -70,6 +75,13 @@
 @media (max-width: 540px) {
   .quote small {
     font-size: 9.5px;
+  }
+  /* The narrowest column is 90 px wide, see columnCount. */
+  .space .quote.listed:not(.unlabeled):has(small) {
+    padding-inline: 3px;
+  }
+  .quote.listed small {
+    font-size: 9px;
   }
 }
 @media (max-width: 760px) {
