@@ -507,6 +507,12 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
   await expect(toggle).toBeEnabled();
   const company = node("SRV Komplementär-GmbH");
   await expect(company).toBeAttached();
+  // Without a graphics card a frame can take longer than the whole movement.
+  // So stretch it, once it is certain that the app itself asks for it.
+  await expect(company).toHaveCSS("transition-property", /left, top/);
+  await page.addStyleTag({
+    content: ".moving button { transition-duration: 2s !important }",
+  });
   const samples = await company.evaluate(async (el) => {
     const at = () => el.getBoundingClientRect().x;
     const frame = () => new Promise(requestAnimationFrame);

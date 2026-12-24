@@ -9,7 +9,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Umgebung
 
-- [Cloud-Umgebung](cloud-umgebung.md): Netzwerksperren, `gh`-Grenzen und Browser-Tests in Cloud-Sitzungen
+- [Cloud-Umgebung](cloud-umgebung.md): Netzwerksperren, `gh`-Grenzen und Browser-Tests (Chromium und WebKit) in Cloud-Sitzungen
 
 ## Planung
 
