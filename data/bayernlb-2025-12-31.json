@@ -121,7 +121,7 @@
         "evidence": [
           {
             "source": "bayernlb-bericht",
-            "location": "S. 19 · Operative Segmente des Konzerns · PDF-S. 19",
+            "location": "S. 20 · Operative Segmente des Konzerns · PDF-S. 20",
             "extract": "Als Geschäftsbank, Sparkassenzentralbank, Hausbank des Freistaats Bayern und Förderbank",
             "asOf": "2025-12-31"
           }
@@ -133,7 +133,7 @@
           {
             "source": "bayernlb-satzung",
             "location": "§ 2 Abs. 1 und § 3",
-            "extract": "Art. 3 Abs. 1 Satz 2 BayLaBG; Art. 2 BayLaBG"
+            "extract": "Art. 3 Abs. 1 Satz 2 BayLaBG […] Art. 2 BayLaBG"
           }
         ]
       },

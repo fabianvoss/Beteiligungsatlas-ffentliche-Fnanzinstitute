@@ -56,6 +56,10 @@ Der Weg führt über die Fonds, damit im Netz steht, wofür die Gesellschaften h
 - **Gesellschafterquoten, Treuhandverträge, Weisungsrechte, Anteil je Verband oder Fonds:** in keiner gelesenen Quelle.
 - Ein früherer DSGV-Jahresabschluss (2023) war unter der per Suche gefundenen Adresse nicht abrufbar (404).
 
+## Trefferliste im Bundesanzeiger
+
+Die Trefferliste hat keine eigene Adresse. Weg dorthin: auf der [Startseite](https://www.bundesanzeiger.de/pub/de/start) „FIDES Alpha“ oder „FIDES Beta“ ins Suchfeld eingeben. Die Einträge stehen unter „Rechnungslegung/Finanzberichte“. Am 2026-12-24 standen dort die drei erfassten Auszüge; `pnpm belege` meldet sie als nicht gefunden, weil es die Suche nicht ausführt.
+
 ## Nach dem Stichtag
 
 Laut [Börsen-Zeitung vom 09.12.2026](https://www.boersen-zeitung.de/banken-finanzen/sparkassen-beenden-stuetzungsmassnahmen-bei-nord-lb) sind die Stützungsmaßnahmen bei der NORD/LB beendet. Das ist keine Primärquelle und nicht in den Bestand übernommen.

@@ -20,3 +20,5 @@
 - **2026-12-24**: Belegabgleich (`pnpm belege`) über den ganzen Bestand: 2.686 Belege aus 353 Quellen. Mehrere Server brachen Abrufe aus der Cloud-Sitzung ab (unter anderem gesetze-im-internet.de, dokumente.landtag.rlp.de, helaba.com) oder antworteten mit 403 oder 404. Solche Quellen bleiben „nicht lesbar“; das Ergebnis hängt deshalb vom Ort und Zeitpunkt des Laufs ab. Node nutzt den Proxy der Sitzung nur mit `--use-env-proxy`, das pnpm-Skript setzt es.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-24**: Unter einer unveränderten Adresse kann eine neue Fassung liegen: Der Beteiligungsbericht des Regionalverbands Saarbrücken war inzwischen der Jahrgang 2023, die DSGV-Verbandsübersicht hatte den Satz zum SVB umformuliert. Beim Berichtigen eines Auszugs deshalb auch Titel, Fassung und Stichtag der Quelle prüfen. gesetze-im-internet.de war nicht abrufbar; der Wortlaut der Präambel wurde an der [Textausgabe der bpb](https://www.bpb.de/system/files/dokument_pdf/bpb_Grundgesetz_DE_2025.pdf) geprüft.
