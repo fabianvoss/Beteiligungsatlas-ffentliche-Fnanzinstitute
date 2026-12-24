@@ -12,8 +12,13 @@ export type Card = {
 
 const narrow = (width: number) => width <= 880;
 
-/** More neighbors than one ring holds with their names and figures. */
-export function isDense(count: number, width: number) {
+/**
+ * More neighbors than one ring holds with their names and figures. In a net of
+ * totals every neighbor has a figure and none is connected to another, so the
+ * columns start earlier there and hide no line.
+ */
+export function isDense(count: number, width: number, totals = false) {
+  if (totals) return count >= (narrow(width) ? 7 : 11);
   return count >= (narrow(width) ? 9 : 15);
 }
 
@@ -198,51 +203,4 @@ export function placeFigure(
     if (cost(p) < least) [best, least] = [p, cost(p)];
   }
   return best;
-}
-
-/**
- * Places for all figures at once where none covers another or what is taken,
- * for when they can't find them one after another. Undefined if there are none.
- */
-export function placeFigures(
-  figures: { size: Size; from: Point; to: Point }[],
-  taken: Box[],
-) {
-  const options = figures.map(({ size, from, to }) => {
-    const places: Box[] = [];
-    // Nearest to the middle of the line first.
-    for (let step = 0; step < 71; step++) {
-      const share = 0.5 + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.01;
-      const place = {
-        x: from.x + (to.x - from.x) * share,
-        y: from.y + (to.y - from.y) * share,
-        ...size,
-      };
-      if (taken.every((box) => !covered(place, box))) places.push(place);
-    }
-    return places;
-  });
-  const found = new Map<number, Box>();
-  // Dead ends can multiply; give up rather than hold up the picture.
-  let tries = 20000;
-  function fill(open: [number, Box[]][]): boolean {
-    if (!open.length) return true;
-    // The figure with the fewest places left goes first.
-    const [index, places] = open.reduce((a, b) =>
-      b[1].length < a[1].length ? b : a,
-    );
-    for (const place of places) {
-      if (!tries--) return false;
-      found.set(index, place);
-      const rest = open.flatMap(([i, others]): [number, Box[]][] =>
-        i === index
-          ? []
-          : [[i, others.filter((other) => !covered(other, place))]],
-      );
-      if (rest.every(([, others]) => others.length) && fill(rest)) return true;
-    }
-    return false;
-  }
-  if (!fill(options.map((places, i) => [i, places]))) return;
-  return figures.map((_, i) => found.get(i)!);
 }

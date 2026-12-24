@@ -18,7 +18,7 @@ Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl, bei sehr vi
 
 ### Viele Nachbarn
 
-Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 9 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht.
+Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 9 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht, mit mittelbaren Beteiligungen schon ab 7 und 11. Dort hat jeder Nachbar eine Zahl, und Linien zwischen Nachbarn gibt es nicht.
 
 - **Spalten.** Die Nachbarn stehen links und rechts der Auswahl, Träger und Kapitalgeber oben, darunter die übrigen, jeweils nach Art und Name. Jedes Symbol weist zur Mitte, Name und Prozentzahl stehen außen daneben. Die Prozentzahl gehört damit zur Institution und nicht auf die Linie. Am Rechner sind es bis zu drei Spalten je Seite, am Handy eine. Die Linien verlaufen waagerecht zum Nachbarn, ohne eine andere Karte zu kreuzen.
 - **Ringe.** Passen die Namen auch in Spalten nicht, stehen die Symbole allein auf mehreren Ringen. Namen und Zahlen erscheinen, wo Platz ist, beim Vergrößern also mehr. Ein Hinweis unter dem Netz nennt das und das Profil.

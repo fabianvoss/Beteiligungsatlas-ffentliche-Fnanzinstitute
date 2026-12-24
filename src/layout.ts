@@ -420,14 +420,12 @@ function overlap(a: Box, b: Box) {
 /**
  * The centers of the names around their symbols. A name keeps its side unless it
  * would cover a figure, another symbol or another name there, or leave the picture.
- * With `whole`, staying in the picture comes before keeping a figure free.
  */
 export function placeNames(
   labels: Label[],
   figures: Box[],
   view: { width: number; height: number },
   gap: { beside: number; above: number },
-  whole = false,
 ) {
   const placed = new Map<string, Box>();
   const outside = ({ x, y, width, height }: Box) => {
@@ -485,9 +483,7 @@ export function placeNames(
       // The first place wins unless something is really in the way.
       cost:
         i +
-        // In a tight net, a name below would take the room of the figures.
-        (whole && box.y >= label.symbol.y ? 2 : 0) +
-        (inside ? (whole ? 1e7 : 4) * outside(box) : 0) +
+        (inside ? 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
         labels.reduce(

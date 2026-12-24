@@ -48,6 +48,11 @@
   line-height: 1.25;
   opacity: 0.85;
 }
+
+/* Room for the descenders above the border. */
+.space .quote.listed:not(.unlabeled):has(small) {
+  padding-bottom: 2px;
+}
 .legend .dashes {
   width: 22px;
   height: 0;
