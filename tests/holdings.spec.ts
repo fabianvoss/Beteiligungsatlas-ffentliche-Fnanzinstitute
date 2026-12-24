@@ -129,18 +129,27 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Osnabrück.",
   );
-  await expect(figures).toHaveCount(3);
+  // Three Sparkassen and, through their SVN shares, nine institutions more.
+  await expect(figures).toHaveCount(12);
   for (const [bank, share] of [
+    ["SVN", "5,72 %"],
+    ["NORD/LB", "0,51 %"],
     ["Sparkasse Osnabrück", "50,00 %"],
     ["Kreissparkasse Bersenbrück", "100 %"],
     ["Kreissparkasse Melle", "100 %"],
   ])
     await expect(figure("Landkreis Osnabrück", bank)).toHaveText(share);
   await choose("Sparkasse Osnabrück");
-  await expect(figures).toHaveText(["50,00 %", "50,00 %"]);
+  // Its two owners and, through its SVN share, nine holdings.
+  await expect(figures).toHaveCount(11);
+  for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
+    await expect(figure(owner, "Sparkasse Osnabrück")).toHaveText("50,00 %");
   // All members are known, their shares are not.
   await choose("Sparkasse Göttingen");
-  await expect(figures).toHaveText(["offen", "offen"]);
+  await expect(figures).toHaveCount(11);
+  for (const owner of ["Stadt Göttingen", "Landkreis Göttingen"])
+    await expect(figure(owner, "Sparkasse Göttingen")).toHaveText("offen");
+  await expect(figure("Sparkasse Göttingen", "SVN")).toHaveText("3,54 %");
   await choose("Landkreis Göttingen");
   await expect(toggle).toHaveAccessibleDescription(
     /^Ohne Zweckverband .+ und 2 weitere\.$/,
@@ -158,7 +167,8 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Weser-Elbe.",
   );
-  await expect(figures).toHaveCount(2);
+  await expect(figures).toHaveCount(11);
+  await expect(figure("Weser-Elbe Sparkasse", "SVN")).toHaveText("1,81 %");
   for (const owner of ["Landkreis Cuxhaven", "Sparkassenstiftung Bremerhaven"])
     await expect(figure(owner, "Weser-Elbe Sparkasse")).toHaveText("50,00 %");
 });
@@ -242,7 +252,9 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await choose("SVN");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription("");
-  await expect(figures).toHaveCount(8);
+  // Its 25 Sparkassen stand there themselves, beside eight holdings.
+  await expect(figures).toHaveCount(33);
+  await expect(figure("Sparkasse Hannover", "SVN")).toHaveText("16,66 %");
   await expect(figure("SVN", "Provinzial Leben Hannover")).toHaveText(
     "10,00 %",
   );
@@ -261,7 +273,7 @@ test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
     "LBBW",
     "BayernLB Holding AG",
     "Provinzial Leben Hannover",
-    "Sparkasse Hannover",
+    "Sparkasse Emden",
   ]) {
     await choose(name);
     await expect(toggle).toHaveCount(0);
@@ -327,7 +339,7 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
     ["Land Baden-Württemberg", 5],
     ["L-Bank", 5],
     ["Austria Beteiligung", 4],
-    ["Landessparkasse zu Oldenburg", 8],
+    ["Landessparkasse zu Oldenburg", 17],
   ] as const) {
     await choose(name);
     if ((await toggle.getAttribute("aria-pressed")) === "false")

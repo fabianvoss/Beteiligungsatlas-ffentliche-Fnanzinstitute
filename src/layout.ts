@@ -452,7 +452,7 @@ export function placeNames(
     ];
     const half = width / 2;
     const slide = Math.max(0, half - symbol.width / 2);
-    return [0, -1, 1].flatMap((shift) =>
+    const near = [0, -1, 1].flatMap((shift) =>
       sides.map((place): Box => {
         if (place === "left" || place === "right")
           return {
@@ -474,6 +474,21 @@ export function placeNames(
         };
       }),
     );
+    // Farther away, only for a name that would be cut off everywhere near.
+    const far = [0.75, 1.5, 2.25, 3, 4, 5].flatMap((more) =>
+      [-1, 1].flatMap((way) =>
+        [0, -1, 1].map((shift): Box => ({
+          x: Math.min(
+            view.width - half,
+            Math.max(half, symbol.x + shift * slide),
+          ),
+          y: symbol.y + way * (dy + more * height),
+          width,
+          height,
+        })),
+      ),
+    );
+    return inside ? [...near, ...far] : near;
   }
   const options = labels.map((label) => {
     // Out there, no place would be inside.
@@ -483,7 +498,8 @@ export function placeNames(
       // The first place wins unless something is really in the way.
       cost:
         i +
-        (inside ? 4 * outside(box) : 0) +
+        // Cut off at the edge, a name is worse off than close to a symbol or name.
+        (inside && outside(box) ? 5e5 + 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
         labels.reduce(

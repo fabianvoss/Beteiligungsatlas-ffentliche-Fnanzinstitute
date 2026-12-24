@@ -45,7 +45,7 @@ test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehba
   await expect(holder).toBeFocused();
   await target.selectOption({ label: "NORD/LB" });
   await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
-  await expect(result).toContainText("FIDES Delta und FIDES Gamma");
+  await expect(result).toContainText("FIDES Delta, FIDES Gamma,");
   await expect(result).toContainText("Unmittelbar9,12 %");
   await expect(result).toContainText("Mittelbar48,99 %");
   await expect(paths).toHaveCount(2);
