@@ -94,10 +94,10 @@
     },
     {
       "id": "spk-abi-satzung",
-      "title": "Satzung der Kreissparkasse Anhalt-Bitterfeld",
+      "title": "Satzung der Kreissparkasse Anhalt-Bitterfeld vom 27. März 2008, mit Änderungssatzungen vom 26. Mai 2011 und 8. Mai 2014",
       "publisher": "Kreissparkasse Anhalt-Bitterfeld",
       "url": "https://www.ksk-anhalt-bitterfeld.de/content/dam/myif/ksk-anhalt-bitterfeld/work/dokumente/pdf/allgemein/Satzung.pdf",
-      "version": null,
+      "version": "2014-05-08",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -284,6 +284,50 @@
       "title": "Gremien & Organe: Gesellschafter der MBG",
       "publisher": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt",
       "url": "https://mbg-st.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "halle-oerv-2007",
+      "title": "Öffentlich-rechtliche Vereinbarung über die Vereinigung der Sparkassen und die gemeinsame Trägerschaft über die Saalesparkasse",
+      "publisher": "Stadt Halle (Saale)",
+      "url": "https://buergerinfo.halle.de/getfile.asp?id=220019&type=do",
+      "version": "2007-12-05",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "halle-oerv-2015",
+      "title": "Änderungsvereinbarung zur Vereinbarung über die Saalesparkasse",
+      "publisher": "Stadt Halle (Saale)",
+      "url": "https://buergerinfo.halle.de/getfile.asp?id=220020&type=do",
+      "version": "2015-07-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "halle-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Stadt Halle (Saale)",
+      "url": "https://halle.de/fileadmin/Binaries/Publikationen/BMA/Beteiligungsbericht_2024_Stadt_Halle.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-harz-ja-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Harzsparkasse",
+      "url": "https://www.harzsparkasse.de/content/dam/myif/harzsparkasse/work/dokumente/pdf/allgemein/geschaeftsbericht-der-harzsparkasse.pdf",
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
@@ -846,6 +890,21 @@
             "extract": "Salzlandsparkasse Anstalt des öffentlichen Rechts"
           }
         ]
+      },
+      "seats": {
+        "value": "Staßfurt",
+        "evidence": [
+          {
+            "source": "spk-salzland-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Salzlandsparkasse Anstalt des öffentlichen Rechts Lehrter Str. 15 39418 Staßfurt"
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Salzlandsparkasse Lehrter Straße 15 39418 Staßfurt"
+          }
+        ]
       }
     },
     {
@@ -898,10 +957,15 @@
       ],
       "context": [
         {
-          "source": "halle-beteiligungsbericht-2023",
-          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 662",
-          "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt 19,76",
-          "asOf": "2023-12-31"
+          "source": "halle-oerv-2007",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "werden mit Wirkung zum 30. Dezember 2007 zur Saalesparkasse vereinigt."
+        },
+        {
+          "source": "halle-beteiligungsbericht-2024",
+          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 669",
+          "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt 20,43",
+          "asOf": "2024-12-31"
         }
       ],
       "structure": "nicht erfasst",
@@ -1183,7 +1247,14 @@
       "id": "landkreis-harz-harzsparkasse",
       "source": "landkreis-harz",
       "target": "harzsparkasse",
-      "context": [],
+      "context": [
+        {
+          "source": "spk-harz-ja-2025",
+          "location": "Lagebericht · PDF-S. 7",
+          "extract": "Träger der Harzsparkasse ist der Landkreis Harz.",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -1211,7 +1282,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1221,7 +1292,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; der Jahresabschluss 2025 der Harzsparkasse nennt keinen."
     },
     {
       "id": "landkreis-boerde-kreissparkasse-boerde",
@@ -1255,7 +1326,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1265,7 +1336,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "burgenlandkreis-sparkasse-burgenlandkreis",
@@ -1299,7 +1370,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1309,7 +1380,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "stadt-dessau-rosslau-stadtsparkasse-dessau",
@@ -1343,7 +1414,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1353,7 +1424,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "landkreis-mansfeld-suedharz-sparkasse-mansfeld-suedharz",
@@ -1387,7 +1458,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1397,7 +1468,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "landkreis-anhalt-bitterfeld-kreissparkasse-anhalt-bitterfeld",
@@ -1431,7 +1502,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1441,7 +1512,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "landkreis-wittenberg-sparkasse-wittenberg",
@@ -1477,7 +1548,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1487,7 +1558,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "altmarkkreis-salzwedel-sparkasse-altmark-west",
@@ -1523,7 +1594,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1533,7 +1604,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "landkreis-stendal-kreissparkasse-stendal",
@@ -1569,7 +1640,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1579,7 +1650,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "salzlandkreis-salzlandsparkasse",
@@ -1608,7 +1679,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1618,7 +1689,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag bei der Recherche nicht vor."
     },
     {
       "id": "stadt-halle-saalesparkasse",
@@ -1639,6 +1710,29 @@
             "source": "st-osv-jahresbericht-2025",
             "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
             "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+          },
+          {
+            "source": "halle-oerv-2007",
+            "location": "Titel · PDF-S. 1",
+            "extract": "Öffentlich-rechtliche Vereinbarung zwischen dem Landkreis Saalekreis und der Stadt Halle (Saale) über die Vereinigung der Stadt- und Saalkreissparkasse Halle und der Kreissparkasse Merseburg-Querfurt und die gemeinsame Trägerschaft über die Saalesparkasse"
+          }
+        ]
+      },
+      "note": {
+        "value": "An den Ausschüttungen nehmen die Träger seit 18.02.2015 nach dem jährlichen Geschäftsvolumen im jeweiligen Trägergebiet teil; die früheren festen Anteile (Halle 55 %, Saalekreis 45 %) sind aufgehoben.",
+        "evidence": [
+          {
+            "source": "halle-oerv-2015",
+            "location": "I. Nr. 3 (§ 7 Abs. 1) · PDF-S. 1",
+            "extract": "Die Träger nehmen an Ausschüttungen aus dem Jahresüberschuss der Sparkasse nach dem Verhältnis teil, welches sich aus dem entsprechenden jährlichen Geschäftsvolumen, bezogen auf das Gebiet des jeweiligen Trägers, an der Sparkasse ergibt.",
+            "from": "2015-02-18"
+          },
+          {
+            "source": "halle-oerv-2007",
+            "location": "§ 7 Abs. 1 · PDF-S. 5",
+            "extract": "Die Träger nehmen an den Ausschüttungen aus dem Jahresüberschuss der Sparkasse nach folgendem Verhältnis teil: Landkreis Saalekreis 45 % Stadt Halle (Saale) 55 %.",
+            "asOf": null,
+            "to": "2015-02-17"
           }
         ]
       }
@@ -1662,6 +1756,29 @@
             "source": "st-osv-jahresbericht-2025",
             "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
             "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+          },
+          {
+            "source": "halle-oerv-2007",
+            "location": "Titel · PDF-S. 1",
+            "extract": "Öffentlich-rechtliche Vereinbarung zwischen dem Landkreis Saalekreis und der Stadt Halle (Saale) über die Vereinigung der Stadt- und Saalkreissparkasse Halle und der Kreissparkasse Merseburg-Querfurt und die gemeinsame Trägerschaft über die Saalesparkasse"
+          }
+        ]
+      },
+      "note": {
+        "value": "An den Ausschüttungen nehmen die Träger seit 18.02.2015 nach dem jährlichen Geschäftsvolumen im jeweiligen Trägergebiet teil; die früheren festen Anteile (Halle 55 %, Saalekreis 45 %) sind aufgehoben.",
+        "evidence": [
+          {
+            "source": "halle-oerv-2015",
+            "location": "I. Nr. 3 (§ 7 Abs. 1) · PDF-S. 1",
+            "extract": "Die Träger nehmen an Ausschüttungen aus dem Jahresüberschuss der Sparkasse nach dem Verhältnis teil, welches sich aus dem entsprechenden jährlichen Geschäftsvolumen, bezogen auf das Gebiet des jeweiligen Trägers, an der Sparkasse ergibt.",
+            "from": "2015-02-18"
+          },
+          {
+            "source": "halle-oerv-2007",
+            "location": "§ 7 Abs. 1 · PDF-S. 5",
+            "extract": "Die Träger nehmen an den Ausschüttungen aus dem Jahresüberschuss der Sparkasse nach folgendem Verhältnis teil: Landkreis Saalekreis 45 % Stadt Halle (Saale) 55 %.",
+            "asOf": null,
+            "to": "2015-02-17"
           }
         ]
       }
@@ -1672,10 +1789,10 @@
       "target": "osv",
       "context": [
         {
-          "source": "halle-beteiligungsbericht-2023",
-          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 662",
-          "extract": "Ostdeutscher Sparkassenverband 4,07",
-          "asOf": "2023-12-31"
+          "source": "halle-beteiligungsbericht-2024",
+          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 669",
+          "extract": "Ostdeutscher Sparkassenverband 4,24",
+          "asOf": "2024-12-31"
         }
       ],
       "role": {
@@ -1683,7 +1800,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -1693,7 +1810,7 @@
           }
         ]
       },
-      "open": "Anteil am Stammkapital des OSV: 4,07 % zum 31.12.2023 laut Beteiligungsbericht der Stadt Halle 2023, PDF-S. 662. Ein Wert zum 31.12.2025 liegt nicht vor und ist deshalb nicht erfasst."
+      "open": "Anteil am Stammkapital des OSV: 4,24 % zum 31.12.2024 laut Beteiligungsbericht der Stadt Halle 2024, PDF-S. 669. Ein Wert zum 31.12.2025 liegt nicht vor und ist deshalb nicht erfasst."
     },
     {
       "id": "zv-sparkasse-magdeburg-sparkasse-magdeburg",
@@ -1749,7 +1866,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung war beim Landkreis Jerichower Land nicht abrufbar; in den Jahresabschlüssen 2021, 2024 und 2025 der Sparkasse steht er nicht."
+      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung (lkjl.de, Datei id/7968) und die 1. Änderungssatzung (id/68398) waren nicht abrufbar; 73,5 % (Magdeburg) und 26,5 % (Jerichower Land) sind nur aus Suchtreffern bekannt und deshalb nicht erfasst. Die Jahresabschlüsse 2021, 2024 und 2025 der Sparkasse nennen den Anteil nicht."
     },
     {
       "id": "landkreis-jerichower-land-zv-sparkasse-magdeburg",
@@ -1782,7 +1899,7 @@
           }
         ]
       },
-      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung war beim Landkreis Jerichower Land nicht abrufbar; in den Jahresabschlüssen 2021, 2024 und 2025 der Sparkasse steht er nicht."
+      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung (lkjl.de, Datei id/7968) und die 1. Änderungssatzung (id/68398) waren nicht abrufbar; 73,5 % (Magdeburg) und 26,5 % (Jerichower Land) sind nur aus Suchtreffern bekannt und deshalb nicht erfasst. Die Jahresabschlüsse 2021, 2024 und 2025 der Sparkasse nennen den Anteil nicht."
     },
     {
       "id": "sparkasse-magdeburg-osv",
@@ -1794,7 +1911,7 @@
         "evidence": [
           {
             "source": "st-osv-satzung-2024",
-            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
             "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
           },
           {
@@ -2006,7 +2123,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Sparkassen mit Sitz in Sachsen-Anhalt zum 31.12.2025: 12 Institute der DSGV-Rangliste 2025 mit Verbandskürzel OSV.",
-      "reason": "12 von 12 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile am Zweckverband Magdeburg, die Anteile am OSV (belegt nur Sparkasse MagdeBurg) und am SBV zum 31.12.2025 (belegt nur Sparkasse MagdeBurg), die Satzung der Salzlandsparkasse und die Sitzangabe der Salzlandsparkasse. Stimm- und Organrechte sind nicht erfasst.",
+      "reason": "12 von 12 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile am Zweckverband Magdeburg, die Anteile am OSV (belegt nur Sparkasse MagdeBurg) und am SBV zum 31.12.2025 (belegt nur Sparkasse MagdeBurg), und die Satzung der Salzlandsparkasse. Stimm- und Organrechte sind nicht erfasst.",
       "evidence": [
         {
           "source": "st-dsgv-rangliste-2025",

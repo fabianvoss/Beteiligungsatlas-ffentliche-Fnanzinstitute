@@ -22,7 +22,7 @@
       "id": "salzlandsparkasse",
       "rank": 155,
       "name": "Salzlandsparkasse",
-      "seat": "Bernburg",
+      "seat": "Staßfurt",
       "status": "erfasst"
     },
     {
@@ -97,8 +97,8 @@
     },
     {
       "name": "Salzlandsparkasse",
-      "reason": "Die Rangliste nennt als Sitz Bernburg, das Impressum eine Anschrift in Staßfurt; ein Sitz ist deshalb nicht erfasst.",
-      "source": "spk-salzland-impressum"
+      "reason": "Die Rangliste nennt als Sitz Bernburg; Impressum und OSV-Jahresbericht 2025 nennen die Anschrift in Staßfurt, die erfasst ist.",
+      "source": "st-dsgv-rangliste-2025"
     }
   ]
 }
