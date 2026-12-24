@@ -195,5 +195,7 @@ test("Ein Zahlenfeld in der Spalte führt zum Rechenweg und bleibt mit der Tasta
   });
   await figure.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toContainText("Beteiligung berechnen");
+  await expect(page.getByRole("dialog")).toContainText(
+    "Berechnete Beteiligung",
+  );
 });
