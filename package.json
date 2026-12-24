@@ -7,9 +7,10 @@
     "typecheck": "tsc --noEmit",
     "test:domain": "node --test tests/*.test.ts",
     "build": "node build.ts",
+    "format:check": "prettier --check src tests docs data README.md GLOSSARY.md",
     "belege": "node --use-env-proxy scripts/check-evidence.ts",
     "test:browser": "playwright test",
-    "test": "pnpm typecheck && pnpm test:domain && pnpm build && pnpm test:browser"
+    "test": "pnpm typecheck && pnpm format:check && pnpm test:domain && pnpm build && pnpm test:browser"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
