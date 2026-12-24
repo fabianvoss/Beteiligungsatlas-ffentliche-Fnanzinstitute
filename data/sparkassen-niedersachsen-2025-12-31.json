@@ -1097,10 +1097,10 @@
       "to": null
     },
     {
-      "id": "lk-wesermarsch-haushalt-2025",
-      "title": "Haushaltsplan 2025 · Beteiligungen des Landkreises Wesermarsch",
-      "publisher": "Landkreis Wesermarsch",
-      "url": "https://wesermarsch.de/wp-content/uploads/2025/01/Haushaltsplan-2025.pdf",
+      "id": "lk-ammerland-haushalt-2026",
+      "title": "Haushalt 2026 · Beteiligungsbericht, Abschnitt 3.8 Sparkassenzweckverband Oldenburg",
+      "publisher": "Landkreis Ammerland",
+      "url": "https://ammerland.de/media/custom/3047_1127_1.PDF?1772023148=",
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
@@ -1108,43 +1108,10 @@
       "to": null
     },
     {
-      "id": "lk-wesermarsch-haushalt-2026-entwurf",
-      "title": "Haushaltsplanentwurf 2026 (Kreistag)",
-      "publisher": "Landkreis Wesermarsch",
-      "url": "https://wesermarsch.de/wp-content/uploads/2026/02/Kreistag_Haushaltsplanentwurf_2026.pdf",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "stadt-delmenhorst-haushalt-2025",
-      "title": "Haushalt 2025 · Beteiligungen der Stadt Delmenhorst (Schaubild, Stand 31. Dezember 2023)",
-      "publisher": "Stadt Delmenhorst",
-      "url": "https://www.delmenhorst.de/medien/bindata/rat-politik/Haushalt-2025-Stadt-Delmenhorst.pdf",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "stadt-delmenhorst-haushalt-2026",
-      "title": "Produkthaushalt 2026 · Beteiligungsbericht für das Geschäftsjahr 2024 (Stand 31. Dezember 2024)",
-      "publisher": "Stadt Delmenhorst",
-      "url": "https://www.delmenhorst.de/medien/bindata/rat-politik/Produkthaushalt-2026.pdf",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "lk-friesland-beteiligungen",
-      "title": "Beteiligungen des Landkreises Friesland (Webseite ohne Datumsangabe)",
-      "publisher": "Landkreis Friesland",
-      "url": "https://www.friesland.de/portal/seiten/beteiligungen-des-landkreises-friesland-901000444-20800.html",
+      "id": "stadt-nienburg-vorlage-11-128-2021",
+      "title": "Vorlage 11/128/2021 · Entsendung von Mitgliedern in die Verbandsversammlung des Sparkassenzweckverbandes Nienburg",
+      "publisher": "Stadt Nienburg/Weser",
+      "url": "https://ratsinfo.nienburg.de/bineu/vo0050.php?__kvonr=50953",
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
@@ -2411,6 +2378,12 @@
           "source": "zv-nienburg-aenderung-2025",
           "location": "Einleitung · PDF-S. 1",
           "extract": "Änderung der Verbandsordnung für den Sparkassenzweckverband Nienburg vom 22. August 2013 in der Fassung der 3. Änderung vom 18. Oktober 2021"
+        },
+        {
+          "source": "stadt-nienburg-vorlage-11-128-2021",
+          "location": "Sachdarstellung und Anlage",
+          "extract": "Anlage: Verbandsordnung für den Sparkassenzweckverband Nienburg vom 22. August 2013 in der Fassung 3. Änderung vom 18.10.2021 - nur online einsehbar in der Gremieninfo",
+          "asOf": null
         }
       ],
       "structure": "nicht erfasst",
@@ -6967,6 +6940,12 @@
           "asOf": null
         },
         {
+          "source": "stadt-goettingen-beteiligungsbericht-2025",
+          "location": "Vorwort · PDF-S. 2",
+          "extract": "Zum Stichtag 31. Dezember 2024",
+          "asOf": null
+        },
+        {
           "source": "zv-goettingen-meldung-2024",
           "location": "Meldung vom 28.08.2024",
           "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
@@ -8041,25 +8020,24 @@
           }
         ]
       },
-      "context": [
-        {
-          "source": "stadt-delmenhorst-haushalt-2025",
-          "location": "Schaubild Beteiligungen · PDF-S. 887",
-          "extract": "Sparkassenzweckverband Oldenburg 6,48%",
-          "asOf": null
-        },
-        {
-          "source": "stadt-delmenhorst-haushalt-2026",
-          "location": "Schaubild Beteiligungen · PDF-S. 929",
-          "extract": "Sparkassenzweckverband Oldenburg 6,48%",
-          "asOf": null
-        }
-      ],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht. Die Stadt nennt 6,48 % zum 31.12.2023 und 31.12.2024; das belegt den Stichtag nicht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 648,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Stadt Delmenhorst 6,48"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "stadt-oldenburg-zv-sparkasse-oldenburg",
@@ -8075,12 +8053,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1989,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Stadt Oldenburg 19,89"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-ammerland-zv-sparkasse-oldenburg",
@@ -8096,12 +8086,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1345,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Ammerland 13,45"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-cloppenburg-zv-sparkasse-oldenburg",
@@ -8117,12 +8119,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1616,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Cloppenburg 16,16"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-friesland-zv-sparkasse-oldenburg",
@@ -8138,19 +8152,24 @@
           }
         ]
       },
-      "context": [
-        {
-          "source": "lk-friesland-beteiligungen",
-          "location": "Tabelle Beteiligungen",
-          "extract": "Sparkassenzweckverband Oldenburg 10,22",
-          "asOf": null
-        }
-      ],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht. Der Landkreis nennt 10,22 % auf einer Webseite ohne Datum.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 910,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Friesland 9,10"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-oldenburg-zv-sparkasse-oldenburg",
@@ -8166,12 +8185,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1268,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Oldenburg 12,68"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-vechta-zv-sparkasse-oldenburg",
@@ -8187,12 +8218,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1392,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Vechta 13,92"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-wesermarsch-zv-sparkasse-oldenburg",
@@ -8208,25 +8251,24 @@
           }
         ]
       },
-      "context": [
-        {
-          "source": "lk-wesermarsch-haushalt-2026-entwurf",
-          "location": "Beteiligungen des Landkreises · PDF-S. 408",
-          "extract": "Sparkassenzweckverband Oldenburg Anteil Landkreis = 8,31 %",
-          "asOf": null
-        }
-      ],
-      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt. Die Verbandsordnung wurde nicht im Wortlaut gefunden; Amtsblätter wurden nicht durchsucht. Amtliche Anteile zum Stichtag sind nur für den Landkreis Wesermarsch erfasst. Ohne Treffer zu den übrigen Anteilen blieben die Haushaltspläne der Landkreise Vechta (2025, 2026) und Cloppenburg (2025) und der Beteiligungsbericht 2024 der Stadt Oldenburg. Der Beteiligungsbericht des Landkreises Ammerland ließ sich nicht automatisiert abrufen; die Veröffentlichungen des Landkreises Oldenburg sind nicht durchsucht.",
       "associationShare": {
         "value": 831,
         "evidence": [
           {
-            "source": "lk-wesermarsch-haushalt-2025",
-            "location": "Beteiligungen des Landkreises · PDF-S. 398",
-            "extract": "Sparkassenzweckverband Oldenburg Anteil Landkreis = 8,31 %"
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Wesermarsch 8,31"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
           }
         ]
-      }
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "sparkasse-osnabrueck-svn",
@@ -10259,7 +10301,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "stadt-nienburg-zv-sparkasse-nienburg",
@@ -10280,7 +10322,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-landesbergen-zv-sparkasse-nienburg",
@@ -10301,7 +10343,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-leese-zv-sparkasse-nienburg",
@@ -10322,7 +10364,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-pennigsehl-zv-sparkasse-nienburg",
@@ -10343,7 +10385,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-raddestorf-zv-sparkasse-nienburg",
@@ -10364,7 +10406,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "stadt-rehburg-loccum-zv-sparkasse-nienburg",
@@ -10385,7 +10427,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "flecken-steyerberg-zv-sparkasse-nienburg",
@@ -10406,7 +10448,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-stolzenau-zv-sparkasse-nienburg",
@@ -10427,7 +10469,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "flecken-wiedensahl-zv-sparkasse-nienburg",
@@ -10448,7 +10490,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "flecken-diepenau-zv-sparkasse-nienburg",
@@ -10469,7 +10511,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "flecken-uchte-zv-sparkasse-nienburg",
@@ -10490,7 +10532,7 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     },
     {
       "id": "gemeinde-warmsen-zv-sparkasse-nienburg",
@@ -10511,10 +10553,10 @@
         "evidence": []
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025)."
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     }
   ],
-  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst. Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen und für Oldenburg bis auf den Landkreis Wesermarsch. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst. Die Anteile am Stammkapital des SVN zum 31.12.2025 sind für 24 von 37 Sparkassen erfasst, zusammen 65,84 %.",
+  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst. Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst. Die Anteile am Stammkapital des SVN zum 31.12.2025 sind für 24 von 37 Sparkassen erfasst, zusammen 65,84 %.",
   "coverage": [
     {
       "region": "Niedersachsen",
@@ -10523,7 +10565,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst; die Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen und für Oldenburg bis auf den Landkreis Wesermarsch. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; der Abgleich der DSGV-Rangliste mit der SVN-Liste zeigt um den Stichtag keine weitere Fusion; darüber hinaus wurden Fusionen nicht gezielt gesucht.",
+      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst; die Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; der Abgleich der DSGV-Rangliste mit der SVN-Liste zeigt um den Stichtag keine weitere Fusion; darüber hinaus wurden Fusionen nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",

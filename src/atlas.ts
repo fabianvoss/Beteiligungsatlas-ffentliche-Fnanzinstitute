@@ -150,6 +150,8 @@ const relationship = z
       .optional(),
     /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
     associationShare: fact(associationShare.nullable()).optional(),
+    /** The source prints the Verbandsanteil rounded to two decimals of a percent. */
+    roundedShare: z.literal(true).optional(),
     /** The evidence of the Trägerschaft names this holder as the only one. */
     soleHolder: z.literal(true).optional(),
     note: fact(text).optional(),
@@ -484,21 +486,35 @@ function associationShares(
   if (incoming.some((r) => r.capital || r.quote || r.capitalParticipation))
     throw Error("Verbandsanteil neben Kapitalbeteiligung: " + target.id);
   const known = stated.flatMap((r) => r.associationShare?.value ?? []);
-  const total = add(known);
+  // Rounded shares need not add up: half a basis point either way for each.
+  const spread = stated.map((r) => {
+    const value = r.associationShare?.value;
+    if (!value || !r.roundedShare) return value;
+    const { min, max } = rounded(
+      Number(quote(value.numerator, value.denominator)),
+      1,
+    );
+    return { min: reduce(min, 20000n), max: reduce(max, 20000n) };
+  });
+  const low = add(spread.flatMap((s) => (s ? ["min" in s ? s.min : s] : [])));
+  const high = add(spread.flatMap((s) => (s ? ["max" in s ? s.max : s] : [])));
   const members = incoming.filter(
     (r) => r.associationShare || r.kinds.includes("Mitgliedschaft"),
   );
   // Only "teilweise" leaves room for members that are not recorded yet.
   if (
-    greater(total, whole) ||
+    greater(low, whole) ||
     (known.length === members.length &&
       target.structure !== "teilweise" &&
-      !equal(total, whole))
+      greater(whole, high))
   )
     throw Error(
       `Verbandsanteile ergeben nicht 100 %: ${target.id}. Sind noch nicht alle Mitglieder erfasst, braucht der Verband structure: "teilweise".`,
     );
-  const complete = known.length === stated.length && equal(total, whole);
+  const complete =
+    known.length === stated.length &&
+    !greater(low, whole) &&
+    !greater(whole, high);
   return {
     complete,
     /** Beside complete shares the other members have none, otherwise theirs are open. */
