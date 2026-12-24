@@ -95,10 +95,11 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
   const differing = (id: string) => atlas.capitalNet(id).differs;
   for (const id of ["svn", "stuttgart", "bayernlb", "nordlb"])
     assert.equal(differing(id), true, id);
-  // Its owners stand there with their direct shares alone.
-  // Helaba holds the MBG Thüringen also through the Bürgschaftsbank.
+  // Its owners stand there with their direct shares alone. The LBBW is no such
+  // case since it reaches the MBG Sachsen also through the Bürgschaftsbank,
+  // and so does the Helaba the MBG Thüringen.
   assert.equal(differing("helaba"), true);
-  for (const id of ["lbbw", "saarlb", "provinzial-leben-hannover"])
+  for (const id of ["saarlb", "provinzial-leben-hannover"])
     assert.equal(differing(id), false, id);
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, differs } = atlas.capitalNet(id);
@@ -431,7 +432,7 @@ test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
-      /versicherung|brandkasse|pensionskasse/i.test(name ?? "") &&
+      /versicherung|brandkasse|pensionskasse|pojišťovna/i.test(name ?? "") &&
         !/gesellschaft|holding/i.test(name ?? ""),
       id,
     );
