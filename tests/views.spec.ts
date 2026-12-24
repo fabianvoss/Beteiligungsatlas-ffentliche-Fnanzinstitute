@@ -207,7 +207,11 @@ test("Die Treuhand steht nicht am Wert, aber im Namen der Linie, im Weg und im R
     const share = link(page, fund, "NORD/LB");
     await expect(share).toHaveText("11,89 %");
     await expect(share).toHaveAccessibleName(/, über FIDES Gamma$/);
-    await expect(page.locator(".holdings p")).not.toContainText("Treuhänder");
+    const hint = page.locator(".holdings p");
+    await expect(hint).not.toContainText("Treuhänder");
+    // On one line.
+    const height = (await hint.boundingBox())!.height;
+    expect(height).toBeLessThan(phone(page) ? 25 : 34);
     await share.click();
     await expect(anyWay(page).getByRole("listitem")).toContainText([
       fund,

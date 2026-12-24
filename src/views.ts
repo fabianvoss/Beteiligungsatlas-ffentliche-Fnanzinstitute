@@ -50,6 +50,8 @@ export type ViewStake = {
   kind: RelationshipKind;
   /** Trustees whose holdings count at the Treugeber here. */
   via: string[];
+  /** For whom the source itself holds as a trustee. */
+  principals: string[];
   /** Ends that stand for the rest of the holder's share. */
   elsewhere: string[];
   /** The way down from the source to the target. */
@@ -281,6 +283,7 @@ export function netViews(core: ShareCore) {
           ? "Treuhand"
           : colorOf([...parts.map((p) => p.row), ...links].map((h) => h.kind)),
         via,
+        principals: principalsOf(source),
         elsewhere: [],
         steps: distinct([
           ...links.map((h) => stepOf(h, h.at)),
@@ -424,6 +427,7 @@ export function netViews(core: ShareCore) {
       proven: paths.every((p) => p.steps.every((s) => core.isProven(s))),
       kind: via.length ? "Treuhand" : colorOf(parts.flatMap((p) => p.kinds)),
       via,
+      principals: principalsOf(source),
       elsewhere: unique([...parts.flatMap((p) => p.elsewhere), ...rest]),
       steps: distinct([
         ...via.map((trustee) => ({
@@ -526,5 +530,5 @@ export function netViews(core: ShareCore) {
     };
   }
 
-  return { influenceNet, assetsNet, principalsOf };
+  return { influenceNet, assetsNet };
 }

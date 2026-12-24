@@ -145,21 +145,25 @@ export function Way({
 }
 
 /** Where the share counts if a trustee holds it. */
-function trustSentence({ source, via }: ViewStake) {
-  const principals = via.length ? [source] : atlas.principalsOf(source);
+function trustSentence({ source, via, principals }: ViewStake) {
+  if (via.length)
+    return (
+      `Treuhand belegt: Der Anteil zählt beim Treugeber ${short(source)}, über ${listing.format(via.map(short))}.` +
+      collectiveSentence(source)
+    );
   if (!principals.length) return undefined;
   if (principals.length > 1)
     return `Treuhand: ${short(source)} hält für mehrere Treugeber. Der Anteil bleibt beim Treuhänder.`;
-  const [principal] = principals;
   return (
-    (via.length
-      ? `Treuhand belegt: Der Anteil zählt beim Treugeber ${short(source)}, über ${listing.format(via.map(short))}.`
-      : `Treuhand: ${short(source)} hält für ${short(principal)}. Der Anteil zählt beim Treugeber.`) +
-    (atlas.profile(principal).collective
-      ? ` Hinter ${short(principal)} stehen mehrere Fonds gemeinsam, nach den Belegen hat keiner allein die Mehrheit.`
-      : "")
+    `Treuhand: ${short(source)} hält für ${short(principals[0])}. Der Anteil zählt beim Treugeber.` +
+    collectiveSentence(principals[0])
   );
 }
+/** Who stands behind a Treugeber that is a collective node. */
+const collectiveSentence = (id: string) =>
+  atlas.profile(id).collective
+    ? ` Hinter ${short(id)} stehen mehrere Fonds gemeinsam, nach den Belegen hat keiner allein die Mehrheit.`
+    : "";
 
 /** Why something counts by influence, one sentence each. */
 function reasons(stake: ViewStake) {
