@@ -7,6 +7,7 @@
     "typecheck": "tsc --noEmit",
     "test:domain": "node --test tests/*.test.ts",
     "build": "node build.ts",
+    "belege": "node --use-env-proxy scripts/check-evidence.ts",
     "test:browser": "playwright test",
     "test": "pnpm typecheck && pnpm test:domain && pnpm build && pnpm test:browser"
   },
