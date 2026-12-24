@@ -15,36 +15,55 @@ const parts = (page: Page) => {
   const panel = page.getByRole("dialog");
   return {
     panel,
-    holder: panel.getByLabel("Wer hält Anteile?"),
-    target: panel.getByLabel("An wem?"),
     result: panel.getByRole("region", { name: "Ergebnis" }),
     paths: panel.getByRole("listitem", { name: /^(Unmittelbar|Mittelbar)/ }),
   };
 };
 
-/** The free choice of two institutions is reached from any profile with holdings. */
-async function openCalculation(page: Page, from = "NORD/LB") {
+/** A search that starts over, with the panel of the previous step closed. */
+async function choose(page: Page, name: string) {
+  const close = page.getByRole("button", { name: "Schließen" });
+  if (await page.getByRole("dialog").count()) await close.click();
   const search = page.getByRole("searchbox");
-  await search.fill(from);
+  await search.fill(name);
   await search.press("Enter");
+}
+
+/** The calculation behind a row under "Mittelbare Beteiligungen" in a profile. */
+async function fromProfile(page: Page, profile: string, row: string) {
+  await choose(page, profile);
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const { panel, holder, target } = parts(page);
-  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
-  await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
-  await expect(holder).toHaveValue("");
-  await expect(target).toHaveValue("");
+  // "NORD/LB" alone would also match "NORD/LB Luxembourg".
+  await page
+    .getByRole("region", { name: "Mittelbare Beteiligungen" })
+    .getByRole("button", {
+      name: new RegExp(
+        `^${row}( inkl\\. zugerechneter)? ?(mindestens|offen|\\d)`,
+      ),
+    })
+    .click();
+}
+
+/** The calculation behind a figure in the net, which alone leads to a direct share. */
+async function fromNet(page: Page, source: string, target: string) {
+  await choose(page, source);
+  const toggle = page.getByRole("button", {
+    name: "Mittelbare Beteiligungen anzeigen",
+  });
+  if ((await toggle.getAttribute("aria-pressed")) === "false")
+    await toggle.click();
+  await page
+    .getByRole("region", { name: "Beteiligungsnetz" })
+    .getByRole("button", { name: `${source} → ${target} · ` })
+    .click();
 }
 
 test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehbar", async ({
   page,
 }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result, paths } = parts(page);
-  await holder.focus();
-  await holder.selectOption({ label: "Land Niedersachsen" });
-  await expect(holder).toBeFocused();
-  await target.selectOption({ label: "NORD/LB" });
+  await fromProfile(page, "NORD/LB", "Land Niedersachsen");
+  const { panel, result, paths } = parts(page);
   await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
   await expect(result).toContainText("FIDES Delta, FIDES Gamma,");
   await expect(result).toContainText("Unmittelbar9,12 %");
@@ -72,8 +91,7 @@ test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehba
     .click();
   await expect(panel).toContainText("1.559.057.868,59 €");
   await panel.getByRole("button", { name: "Zurück" }).click();
-  await expect(holder).toHaveValue("ni");
-  await expect(target).toHaveValue("nordlb");
+  await expect(result).toContainText("Land Niedersachsen an NORD/LB");
   await expect(result).toContainText("58,11 %");
 });
 
@@ -82,7 +100,7 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
 }) => {
   await page.goto(url);
   const search = page.getByRole("searchbox");
-  const { panel, holder, target, result } = parts(page);
+  const { panel, result } = parts(page);
   for (const [term, other] of [
     ["NORD/LB", "Land Niedersachsen"],
     ["Land Niedersachsen", "NORD/LB"],
@@ -97,21 +115,16 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
     await section
       .getByRole("button", { name: new RegExp(`^${other} \\d`) })
       .click();
-    await expect(holder).toHaveValue("ni");
-    await expect(target).toHaveValue("nordlb");
+    await expect(result).toContainText("Land Niedersachsen an NORD/LB");
     await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
     await panel.getByRole("button", { name: "Schließen" }).click();
   }
 });
 
-test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme", async ({
-  page,
-}) => {
+test("Ein offener Schritt ergibt keine Gesamtsumme", async ({ page }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result, paths } = parts(page);
-  await holder.selectOption("bw");
-  await target.selectOption("lbbw");
+  await fromProfile(page, "LBBW", "Land Baden-Württemberg");
+  const { panel, result, paths } = parts(page);
   await expect(result).toContainText("Mindestens belegt26,88 %");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
@@ -134,46 +147,25 @@ test("Ein offener Schritt und reine Mitgliedschaften ergeben keine Gesamtsumme",
   await expect(paths.filter({ hasText: "über L-Bank" })).toContainText(
     "100 % × 12,14 % × 15,55 % ≈ 1,89 %",
   );
-
-  await holder.selectOption("svn");
-  await target.selectOption("helaba");
-  await expect(result).toContainText("Kein Anteil erfasst");
-  await expect(paths).toHaveCount(0);
-  const institutional = panel.getByRole("region", {
-    name: "Institutionelle Verbindungen",
-  });
-  await expect(institutional).toContainText("Mitgliedschaft");
-  await expect(institutional).toContainText("Treuhand");
-  await expect(institutional).toContainText(
-    "Beziehungen ohne festgelegten Anteil. Sie zählen in der Rechnung nicht mit.",
-  );
-
-  await holder.selectOption("nordlb");
-  await target.selectOption("ni");
-  await panel.getByRole("button", { name: "Richtung tauschen" }).click();
-  await expect(result).toContainText("58,11 %");
 });
 
 test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   page,
 }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result, paths } = parts(page);
-  await holder.selectOption("svbw");
-  await target.selectOption("lbbw");
+  const { panel, result, paths } = parts(page);
+  await fromNet(page, "SVBW", "LBBW");
   await expect(result).toContainText("40,53 %");
   const note =
     "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu";
   await expect(paths).toContainText(note);
   await expect(result).not.toContainText(note);
-  await holder.selectOption("alpha");
-  await target.selectOption("helaba");
+  await fromNet(page, "FIDES Alpha", "Helaba");
   await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
   await expect(paths).toContainText(
     "Treuhandschaft für die Sparkassen-Regionalverbände",
   );
-  await holder.selectOption("beta");
+  await fromNet(page, "FIDES Beta", "Helaba");
   await expect(result).toContainText(
     "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
   );
@@ -181,16 +173,19 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
     "wirtschaftlich zuzurechnen sind, ist ungeklärt",
   );
   // The own 50 % of this holder have nothing to do with the trustee.
-  await holder.selectOption("sgvht");
+  await fromNet(page, "SGVHT", "Helaba");
   await expect(result).toContainText("50,00 %");
   await expect(result).not.toContainText("Treuhänder");
-  await expect(
-    panel.getByRole("region", { name: "Institutionelle Verbindungen" }),
-  ).toContainText("FIDES Beta handelt für DSGV e.V. als Treuhänder.");
-  await holder.selectOption("dsgv-ev");
-  await expect(result).toContainText("Kein Anteil erfasst");
-  await expect(result).toContainText(
-    "Wem die von FIDES Beta gehaltenen Anteile wirtschaftlich zuzurechnen sind, ist ungeklärt.",
+  const institutional = panel.getByRole("region", {
+    name: "Institutionelle Verbindungen",
+  });
+  await expect(institutional).toContainText(
+    "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
+  );
+  await expect(institutional).toContainText("Mitgliedschaft");
+  await expect(institutional).toContainText("Treuhand");
+  await expect(institutional).toContainText(
+    "Beziehungen ohne festgelegten Anteil. Sie zählen in der Rechnung nicht mit.",
   );
 });
 
@@ -198,23 +193,22 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, B
   page,
 }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result, paths } = parts(page);
-  await holder.selectOption("svbw");
-  const list = panel.getByRole("region", { name: "Gesamtanteile" });
+  await choose(page, "SVBW");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const { panel, result, paths } = parts(page);
+  const list = panel.getByRole("region", { name: "Mittelbare Beteiligungen" });
   for (const [name, value] of [
-    ["LBBW", "40,53 %"],
     ["Austria Beteiligung", "27,02 %"],
     ["BWK", "16,21 %"],
     ["LBBW Berlin Beteiligungs-AG", "40,53 %"],
   ])
     await expect(
       list.getByRole("button", {
-        name: `SVBW an ${name} inkl. zugerechneter ${value}`,
+        name: `${name} inkl. zugerechneter ${value}`,
         exact: true,
       }),
     ).toBeVisible();
-  await target.selectOption("lbbw");
+  await fromNet(page, "SVBW", "LBBW");
   const marker =
     "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
   await expect(result).toContainText(
@@ -239,10 +233,8 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
   page,
 }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result, paths } = parts(page);
-  await holder.selectOption("lbank");
-  await target.selectOption("bwk");
+  await fromProfile(page, "BWK", "L-Bank");
+  const { panel, result, paths } = parts(page);
   await expect(result).toContainText("Mindestens belegt10,00 %");
   await expect(result).toContainText("Gesamtoffen");
   await expect(panel).not.toContainText("10,75 %");
@@ -257,9 +249,7 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
     "Möglicherweise bereits enthalten in der Quote L-Bank an BWK. Zählt nicht zusätzlich.",
   );
   // Without another path the quote stands, its open question remains visible.
-  await holder.selectOption("lbbw");
-  await expect(result).toContainText("Gesamt, soweit erfasst40,00 %");
-  await expect(paths).toContainText(
+  await expect(paths.nth(1)).toContainText(
     "Ungeklärt ist, ob die veröffentlichte Quote LBBW an BWK auch mittelbar gehaltene Anteile enthält.",
   );
   await paths.getByRole("button", { name: "Beziehung LBBW zu BWK" }).click();
@@ -271,14 +261,11 @@ test("Alleinige Beteiligungen lauten auf 100 %, mehrere offene Beteiligungen ste
   page,
 }) => {
   await page.goto(url);
-  await openCalculation(page);
-  const { panel, holder, target, result } = parts(page);
-  await holder.selectOption("seg");
-  await target.selectOption("bsk1818");
+  await fromProfile(page, "BSK 1818 AG", "SEG");
+  const { panel, result } = parts(page);
   await expect(result).toContainText("Gesamt100 %");
   await expect(result).not.toContainText("rund");
-  await holder.selectOption("svsaar");
-  await target.selectOption("saarlb");
+  await fromProfile(page, "SaarLB", "SV Saar");
   await expect(result.getByRole("listitem")).toHaveCount(1);
   const links = result.getByRole("listitem").getByRole("button");
   await expect(links).toHaveCount(5);
@@ -324,6 +311,7 @@ const synthetic = snapshotOf(
     ["Summe A", "Summe B", "50/100"],
     ["Summe B", "Summe C", "20"],
     ["Basis A", "Basis C", "40"],
+    ["Basis X", "Basis A", "100/100"],
     // The circle touches only a path that the quote may already contain
     ["Umweg A", "Umweg B", "50/100"],
     ["Umweg B", "Umweg C", "20"],
@@ -349,15 +337,12 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
 }) => {
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
   await renderAtlas(page, synthetic);
-  await openCalculation(page, "Kreis A");
-  const { panel, holder, target, result, paths } = parts(page);
+  const { panel, result, paths } = parts(page);
   const openStep = panel.locator(".open-step");
-  const choose = async (name: string) => {
-    await holder.selectOption(name + " A");
-    await target.selectOption(name + " C");
-  };
+  const calculate = (name: string, holder = "A") =>
+    fromProfile(page, `${name} C`, `${name} ${holder}`);
 
-  await choose("Kreis");
+  await calculate("Kreis");
   await expect(result).toContainText("Mindestens belegt30,00 %");
   await expect(result).toContainText(
     "sind wechselseitig aneinander beteiligt: Kreis B an Kreis C (40,00 %) und Kreis C an Kreis B (20,00 %)",
@@ -368,7 +353,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
     openStep.getByRole("button", { name: "Beziehung Kreis B zu Kreis C" }),
   ).toBeVisible();
 
-  await choose("Summe");
+  await calculate("Summe");
   await expect(result).toContainText(
     "Mindestens belegt, einschließlich zugerechneter Anteile40,00 %",
   );
@@ -378,7 +363,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await expect(paths.nth(1)).toContainText("Möglicherweise bereits enthalten");
   await expect(openStep).toContainText("Summe A an Summe C");
 
-  await choose("Umweg");
+  await calculate("Umweg");
   await expect(result).toContainText("Mindestens belegt40,00 %");
   const links = result.getByRole("button", { name: "Im Rechenweg zeigen" });
   await expect(links).toHaveCount(2);
@@ -387,7 +372,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
     await expect(panel.locator(".open-step:focus")).toBeInViewport();
   }
 
-  await choose("Gruppe");
+  await calculate("Gruppe");
   await expect(result).toContainText("Mindestens belegt30,00 %");
   await expect(result).toContainText(
     "Der veröffentlichte Gruppenwert „Gruppe gesamt“ (5,00 %) passt nicht zu den belegten Einzelanteilen",
@@ -403,14 +388,14 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   );
   await panel.getByRole("button", { name: "Zurück" }).click();
 
-  await choose("Rund");
+  await calculate("Rund");
   await expect(result).toContainText("Gesamt, soweit erfasst100,01 %");
   await expect(result).toContainText(
     "nur deshalb über 100 %, weil die veröffentlichten Quoten gerundet sind",
   );
   await expect(openStep).toHaveCount(0);
 
-  await choose("Basis");
+  await calculate("Basis", "X");
   await expect(result).toContainText("Zum Kapital von Basis C");
   await expect(result).toContainText("widersprechen sich die Quellen");
   await expect(openStep).toContainText("Stammkapital oder Haftkapital?");
@@ -419,53 +404,38 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await expect(openStep).toContainText("Tabelle 2");
 });
 
-test("Der historische Datenstand nennt den Gruppenwert und die Grenze der erfassten Summe", async ({
+test("Ein Treuhänderanteil steht neben dem eigenen Kapital und führt zu seiner Rechnung", async ({
   page,
 }) => {
-  const historical = new URL(url);
-  historical.searchParams.set("datenstand", "nordlb-2025-12-31");
-  await page.goto(historical.href);
-  await openCalculation(page);
-  const { panel, holder, target, result } = parts(page);
-  await holder.selectOption("ni");
-  await target.selectOption("nordlb");
-  await expect(result).toContainText("Gesamt, soweit erfasst9,12 %");
-  await expect(result).toContainText("HanBG");
-  const summary = panel.getByRole("region", {
-    name: "Veröffentlichte Zusammenfassung",
-  });
-  await expect(summary).toContainText("58,11 %");
-  await expect(summary).toContainText("wird nicht addiert");
-});
-
-test("Die Startliste folgt der Auswahl und ist vom Ergebnis aus wieder erreichbar", async ({
-  page,
-}) => {
-  await page.goto(url);
-  const search = page.getByRole("searchbox");
-  await search.fill("LBBW");
-  await search.press("Enter");
-  await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Beteiligung berechnen" })
-    .click();
-  const { panel, holder, target, result } = parts(page);
-  const list = panel.getByRole("region", { name: "Gesamtanteile" });
-  await expect(target).toHaveValue("lbbw");
-  await expect(list.getByRole("button", { name: /SVBW/ })).toBeVisible();
-  await expect(list).not.toContainText("NORD/LB");
-  const open = list.getByRole("button", { name: /Land Baden-Württemberg/ });
-  await expect(open).toBeHidden();
-  await list.getByText("1 offener Gesamtanteil").click();
-  await expect(open).toContainText("mindestens 26,88 %");
-  await open.click();
-  await expect(result).toContainText("Mindestens belegt26,88 %");
-  await panel.getByRole("button", { name: "Auswahl zurücksetzen" }).click();
-  await expect(holder).toHaveValue("");
-  await expect(holder).toBeFocused();
-  await expect(target).toHaveValue("");
-  await expect(list).toContainText("Land Niedersachsen an NORD/LB");
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  await renderAtlas(
+    page,
+    snapshotOf(
+      [
+        ["Geber", "Mitte", "100/100"],
+        ["Mitte", "Ziel", "10/100"],
+        ["Hand", "Ziel", "30/100"],
+      ],
+      {
+        relationships: [
+          {
+            id: "Geber-Hand",
+            source: "Geber",
+            target: "Hand",
+            role: { value: "Treuhand", evidence },
+          },
+        ],
+      },
+    ),
+  );
+  await fromProfile(page, "Ziel", "Geber");
+  const { panel, result } = parts(page);
+  await expect(result).toContainText("10,00 %");
+  const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });
+  await expect(entrusted).toContainText("nicht als eigenes Kapital");
+  await entrusted.getByRole("button", { name: "Hand an Ziel 30,00 %" }).click();
+  await expect(result).toContainText("Hand an Ziel");
+  await expect(result).toContainText("30,00 %");
 });
 
 test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rechnung", async ({
@@ -490,9 +460,8 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
       institution: { Regionalverband: { kind: "Verband" } },
     }),
   );
-  const { panel, holder, target, result, paths } = parts(page);
-  await page.getByRole("searchbox").fill("Regionalverband");
-  await page.getByRole("searchbox").press("Enter");
+  const { panel, result, paths } = parts(page);
+  await choose(page, "Regionalverband");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const shares = panel.getByRole("region", { name: "Anteile am Verband" });
   await expect(shares).toContainText("noch nicht vollständig erfasst");
@@ -503,13 +472,11 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   await expect(shares.getByRole("row", { name: "Sparkasse B" })).toContainText(
     "offen",
   );
-  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
-  await target.selectOption("Landesbank");
-  await holder.selectOption("Sparkasse A");
+  await fromProfile(page, "Landesbank", "Sparkasse A");
   await expect(result).toContainText("14,00 %");
   await expect(result).not.toContainText("rund");
   await expect(paths).toContainText("7/18 × 36,00 % = 14,00 %");
-  await holder.selectOption("Sparkasse B");
+  await fromProfile(page, "Landesbank", "Sparkasse B");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
     "Der Anteil am Verband ist nicht belegt: Sparkasse B an Regionalverband.",
@@ -562,23 +529,18 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
       },
     ),
   );
-  const { panel, holder, target, result } = parts(page);
-  await openCalculation(page, "Investor");
-  await holder.selectOption("Land");
-  await target.selectOption("Bank");
-  await expect(result).toContainText("Kein Anteil erfasst");
-  await expect(result).toContainText(
-    "Land ist alleiniger Träger von Bank. Es zählt aber nur die Kapitalbeteiligung.",
-  );
-  await panel.getByRole("button", { name: "Beziehung Land zu Bank" }).click();
+  const { panel, result } = parts(page);
+  await choose(page, "Bank");
+  await page
+    .getByRole("region", { name: "Beteiligungsnetz" })
+    .getByRole("button", { name: "Land → Bank · " })
+    .click();
   await expect(panel).toContainText(
     "Es zählt aber nur die Kapitalbeteiligung.",
   );
   await expect(panel).not.toContainText("mit 100 %");
-  await panel.getByRole("button", { name: "Zurück" }).click();
 
-  await holder.selectOption("Stadt");
-  await target.selectOption("Tochter");
+  await fromProfile(page, "Tochter", "Stadt");
   await expect(result).toContainText(
     "Tochter an Verband (Anteil am Verband 33,33 %)",
   );
@@ -588,14 +550,10 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await expect(result).not.toContainText("Gewinn");
   await panel.getByRole("button", { name: "Schließen" }).click();
 
-  const focus = async (name: string) => {
-    await page.getByRole("searchbox").fill(name);
-    await page.getByRole("searchbox").press("Enter");
-  };
   const toggle = page.getByRole("button", {
     name: "Mittelbare Beteiligungen anzeigen",
   });
-  await focus("Stadt");
+  await choose(page, "Stadt");
   await toggle.click();
   await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
   await toggleFilters(page);
@@ -605,6 +563,6 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
     "Ohne Firma. Ohne Mitgliedschaften gerechnet.",
   );
   // These totals rest on capital alone, so the filter changes nothing here.
-  await focus("Fonds");
+  await choose(page, "Fonds");
   await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
 });

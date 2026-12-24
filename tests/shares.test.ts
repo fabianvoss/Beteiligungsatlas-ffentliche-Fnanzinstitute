@@ -1059,6 +1059,14 @@ test("Ein Anteil in der Hand eines Treuhänders wird dem Treugeber nicht angerec
     share.trusts.map((r) => [r.source, r.target]),
     [["dsgv-ev", "beta"]],
   );
+  assert.equal(
+    atlas.capitalShare("svn", "helaba").total.state,
+    "nicht erfasst",
+  );
+  const kinds = atlas
+    .capitalShare("svn", "helaba")
+    .institutional.paths.flatMap((path) => path.map((r) => r.kind));
+  assert.ok(kinds.includes("Mitgliedschaft") && kinds.includes("Treuhand"));
   // A member of the settlor reaches the trustee's stake in the same way.
   assert.deepEqual(
     atlas.capitalShare("svn", "helaba").trusts.map((r) => r.id),
