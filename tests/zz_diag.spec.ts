@@ -4,132 +4,121 @@ import { pathToFileURL } from "node:url";
 const url = pathToFileURL("dist/index.html").href;
 
 test("diag frames", async ({ page }) => {
+  test.setTimeout(150000);
   await page.goto(url);
-  const frames = (label: string, css = "") =>
-    page
-      .evaluate(async (css) => {
-        const style = document.head.appendChild(
-          document.createElement("style"),
-        );
-        style.textContent = css;
-        const frame = () => new Promise(requestAnimationFrame);
-        for (let i = 0; i < 5; i++) await frame();
-        const start = performance.now();
-        for (let i = 0; i < 20; i++) await frame();
-        const ms = (performance.now() - start) / 20;
-        style.remove();
-        return Math.round(ms);
-      }, css)
-      .then((ms) => console.log("FRAME", label, ms));
-  const all = async (where: string) => {
-    await frames(where);
-    await frames(where + " no-glint", ".glint{display:none!important}");
-    await frames(
-      where + " no-backdrop",
-      "*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
-    );
-    await frames(where + " no-shadow", "*{box-shadow:none!important}");
-  };
-  await all("overview");
   await page.getByRole("searchbox").fill("NORD/LB");
   await page.getByRole("searchbox").press("Enter");
-  await all("focus");
-  await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await all("dialog");
+  await page.waitForTimeout(1500);
+  const variants: Record<string, string> = {
+    base: "",
+    "no-glint": ".glint{display:none!important}",
+    "links-will-change": ".links{will-change:transform}",
+    "links-translateZ": ".links{transform:translateZ(0)}",
+    "links-contain": ".links{contain:paint;will-change:transform}",
+    "glint-will-change": ".glint{will-change:stroke-dashoffset,opacity}",
+    "glint-no-opacity":
+      ".glint{animation-name:t2!important}@keyframes t2{to{stroke-dashoffset:-98}}",
+    "glint-steps": ".glint{animation-timing-function:steps(20)!important}",
+    "one-glint": ".edge:not(:first-of-type) .glint{display:none!important}",
+    "plain-stage": ".stage{background:#05101f!important}",
+    "plain-planets":
+      ".planet,.planet:before{box-shadow:none!important;background:none!important}.fade{opacity:1!important}",
+    "layers-everything": ".links,.planet,.quote{will-change:transform}",
+    "quotes-and-planets-hidden": ".planet,.quote{visibility:hidden!important}",
+    "header-no-blur": "header{backdrop-filter:none!important}",
+  };
+  for (const [label, css] of Object.entries(variants)) {
+    const result = await page.evaluate(async (css) => {
+      const style = document.head.appendChild(document.createElement("style"));
+      style.textContent = css;
+      const frame = () => new Promise(requestAnimationFrame);
+      for (let i = 0; i < 3; i++) await frame();
+      const start = performance.now();
+      let n = 0;
+      while (performance.now() - start < 2500) (await frame(), n++);
+      const ms = (performance.now() - start) / n;
+      style.remove();
+      return Math.round(ms);
+    }, css);
+    console.log("FRAME", label, result);
+  }
 });
 
-test("diag ring", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("diag viewport", async ({ page }) => {
   await page.goto(url);
   await page.setViewportSize({ width: 393, height: 852 });
-  await page.getByRole("searchbox").fill("SVN");
-  await page.getByRole("searchbox").press("Enter");
-  await page.waitForTimeout(1000);
   console.log(
-    "RING",
-    JSON.stringify(
-      await page.evaluate(() => {
-        const box = (el: Element) => {
-          const b = el.getBoundingClientRect();
-          return [b.x, b.y, b.width, b.height].map(Math.round);
-        };
-        return {
-          inner: [innerWidth, innerHeight, scrollX, scrollY],
-          visual: [visualViewport!.width, visualViewport!.height],
-          doc: document.documentElement.scrollHeight,
-          net: box(document.querySelector(".viewport")!),
-          symbols: [...document.querySelectorAll(".planet:not(.fade)")]
-            .slice(0, 12)
-            .map((el) => [el.getAttribute("aria-label"), ...box(el)]),
-        };
-      }),
+    "VIEW",
+    await page.evaluate(
+      () =>
+        new Promise((done) => {
+          const el = document.body.appendChild(document.createElement("div"));
+          el.style.cssText =
+            "position:fixed;left:0;top:760px;width:10px;height:10px";
+          new IntersectionObserver(([e], o) => {
+            o.disconnect();
+            done(
+              JSON.stringify([
+                innerHeight,
+                e.intersectionRatio,
+                e.rootBounds?.height,
+              ]),
+            );
+          }).observe(el);
+        }),
     ),
   );
 });
 
-test("diag motion", async ({ page }) => {
-  await page.goto(url);
-  await page.getByRole("searchbox").fill("SV Saar");
-  await page.getByRole("searchbox").press("Enter");
-  const company = page
-    .getByRole("region", { name: "Beteiligungsnetz" })
-    .getByRole("button", { name: "SRV Komplementär-GmbH", exact: true });
-  await company.waitFor({ state: "attached" });
-  await page.waitForTimeout(2000);
-  console.log(
-    "MOTION",
-    await company.evaluate(async (el) => {
-      const seen: unknown[] = [];
-      const start = performance.now();
-      const note = () =>
-        seen.push([
-          Math.round(performance.now() - start),
-          Math.round(el.getBoundingClientRect().x),
-          el.getAnimations().length,
-          el.isConnected,
+test("diag fonts", async ({ page }) => {
+  const source = (await import("node:fs")).readFileSync(
+    "node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
+  );
+  for (const delay of [0, 1500]) {
+    let deliver = () => {};
+    const drawn = new Promise<void>((resolve) => (deliver = resolve));
+    await page.route("https://schrift.test/plex.woff2", async (route) => {
+      await drawn;
+      await route.fulfill({
+        body: source,
+        contentType: "font/woff2",
+        headers: { "access-control-allow-origin": "*" },
+      });
+    });
+    await page.setContent(
+      `<style>@font-face{font-family:Plex;src:url(https://schrift.test/plex.woff2?${delay});font-display:swap}p{font:500 12px Plex}</style><p>Text</p>`,
+    );
+    await page.unroute("https://schrift.test/plex.woff2");
+    await page.route("https://schrift.test/**", async (route) => {
+      await drawn;
+      await route.fulfill({
+        body: source,
+        contentType: "font/woff2",
+        headers: { "access-control-allow-origin": "*" },
+      });
+    });
+    await page.waitForTimeout(delay);
+    await page.evaluate(() => {
+      const font = "500 12px Plex, Arial, sans-serif";
+      const log: unknown[] = ((window as any).log = []);
+      const note = (what: string) =>
+        log.push([
+          what,
+          Math.round(performance.now()),
+          document.fonts.check(font),
+          document.fonts.status,
         ]);
-      el.addEventListener("transitionrun", (e) =>
-        seen.push(["run", (e as TransitionEvent).propertyName]),
-      );
-      note();
-      document.querySelector<HTMLElement>(".holdings button")!.click();
-      note();
-      while (performance.now() - start < 1500) {
-        await new Promise(requestAnimationFrame);
-        note();
-      }
-      return JSON.stringify(seen.slice(0, 60));
-    }),
-  );
-});
-
-test("diag desktop size", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
-  await page.setViewportSize({ width: 1400, height: 900 });
-  await page.getByRole("searchbox").fill("SVN");
-  await page.getByRole("searchbox").press("Enter");
-  await page.waitForTimeout(1500);
-  console.log(
-    "WIDE",
-    JSON.stringify(
-      await page.evaluate(() =>
-        [
-          ...document.querySelectorAll<HTMLElement>(
-            ".planet:not(.fade) > span:not(.map-tooltip), .quote:not(.unlabeled)",
-          ),
-        ]
-          .map((el) => {
-            const b = el.getBoundingClientRect();
-            return [
-              el.textContent,
-              ...[b.x, b.y, b.width, b.height].map(Math.round),
-              el.offsetWidth,
-              el.offsetHeight,
-            ];
-          })
-          .filter((row) => /Weser|14,43/.test(String(row[0]))),
-      ),
-    ),
-  );
+      note("start");
+      document.fonts.addEventListener("loadingdone", () => note("done"));
+      document.fonts.load(font).then((f) => note("load " + f.length));
+    });
+    await page.waitForTimeout(500);
+    deliver();
+    await page.waitForTimeout(1500);
+    console.log(
+      "FONTS",
+      delay,
+      JSON.stringify(await page.evaluate(() => (window as any).log)),
+    );
+  }
 });

@@ -123,8 +123,10 @@ test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
 test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu den Namen", async ({
   page,
 }, info) => {
-  await page.goto(url);
+  // Sized before the page loads: WebKit's emulation otherwise keeps the old
+  // height when it decides what is in the viewport.
   await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto(url);
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
   const search = page.getByRole("searchbox");
   await search.fill("SVN");
