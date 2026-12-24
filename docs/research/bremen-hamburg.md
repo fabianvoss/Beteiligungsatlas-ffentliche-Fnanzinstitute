@@ -42,9 +42,11 @@ Die Anteile am Stammkapital stammen aus den Abschlüssen der Mitglieder: Haspa 7
 - Die Anteile der Sparkassen Harburg-Buxtehude und Stade-Altes Land an der Bürgschaftsbank Hamburg sind ohne Höhe erfasst.
 - Die Beteiligung der IFB an der Servicegesellschaft ist der FöServ zugeordnet, ohne dass der Bericht sie beim Namen nennt.
 - Träger der Sparkasse Harburg-Buxtehude: Verteilung im Zweckverband offen wie bisher.
+  - Nachtrag 2026-12-24: Trifft nicht zu. Die Anteile (Landkreis Harburg 80 %, Buxtehude 20 %) sind seit #73 (`3712fa9`) erfasst, siehe [Referenzfall, Paket 5](sparkassen-niedersachsen-referenzfall.md).
 - HASPA Finanzholding an der neue leben Pensionskasse: nur für 2011 belegt (21,176 %, [Geschäftsbericht 2011](https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2011_gb_neue_leben_le_pk_unf_de.pdf), PDF-S. 6); keine Beziehung.
 - Die Talanx-Liste 2025 nennt für die 49 % an der Pensionskasse keinen Inhaber; die Zuordnung zur neue leben Holding ist geschlossen.
 - Weser-Elbe Sparkasse an der Bürgschaftsbank Bremen: nur für 2019 belegt ([Geschäftsbericht 2019](https://hb.ermoeglicher.de/media/documents/Geschaeftsbericht_2019.pdf), PDF-S. 9); keine Beziehung.
 - Sparkasse Holstein ist Gesellschafterin der MBG Hamburg (Geschäftsbericht 2025, PDF-S. 19); mit [#93](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/pull/93) ergänzen.
+  - Nachtrag 2026-12-24: Ergänzt, die Beziehung steht zum Stand `8e5d402` in `data/bremen-hamburg-2025-12-31.json`.
 - Für [#31](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/31): Die Mittelbrandenburgische Sparkasse hält 1,5 % der neue leben Holding (SFCR 2025 der neue leben Lebensversicherung, PDF-S. 6).
 - Für [#27](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/27): Deutsche Leasing hält 53 %, die Landesbank Berlin 12 % der Deutschen Factoring Bank (Mitgliedsverzeichnis, undatiert).

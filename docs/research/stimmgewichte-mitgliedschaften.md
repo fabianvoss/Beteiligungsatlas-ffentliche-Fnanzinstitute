@@ -79,6 +79,8 @@ Die Osteroder Schwelle „mehr als 75 v. H. der auf Ja oder Nein lautenden Stimm
 
 „S.“ ist die Amtsblattseite, „PDF-S.“ die Seite der Datei. Die URLs stehen in den `sources` von `data/sparkassen-niedersachsen-2025-12-31.json`; Duderstadt, Osterode, Hildesheim Goslar Peine und Schaumburg bisher nur auf dem Branch `claude/sparkassen-niedersachsen-paket-3`.
 
+Nachtrag 2026-12-24: Überholt ist „bisher nur auf dem Branch“: Die vier Quellen stehen seit #62 (`60b4c9b`) in der Datendatei auf `main`.
+
 ### Aurich-Norden
 
 - **Beteiligung**, § 2 Abs. 3, S. 506 (PDF-S. 12): „An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: Landkreis Aurich 86,78 v. H. Stadt Norden 13,22 v. H.“
@@ -144,6 +146,8 @@ Fassungen: Aurich-Norden 2016, Emsland 2024, LeerWittmund 2024, Scheeßel 2021, 
 ## Nebenbefund Sparkassenverband Niedersachsen
 
 Nicht weiter verfolgt (Umfang verkleinert). Mitglieder sind „die niedersächsischen Sparkassen und ihre Träger“ ([§ 28 Abs. 1 NSpG](https://voris.wolterskluwer-online.de/browse/document/31e79923-e0cb-397b-93b3-472b493a4ab9)). Stimmen werden gezählt („Mehrheit der in der Sitzung vertretenen Stimmen“, § 12 Abs. 4 der Satzung, [Nds. MBl. 2008 S. 346](https://www.niedersachsen.de/download/66371/Nds._MBl._Nr._08_2008_vom_20.02.2008_S._346-370.pdf)); Zahl und Gewichtung je Mitglied sind offen, der Satzungsvolltext wurde nicht gefunden. Einzelne Sparkassen nennen im Anhang ihren Anteil am Stammkapital des Verbands, etwa [Harburg-Buxtehude](https://www.spkhb.de/content/dam/myif/sk-harburg-buxtehude/work/dokumente/pdf/allgemein/jahresbericht_spkhb_aktuell.pdf?stref=iconbox) (2025, PDF-S. 42): „Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 3,11 % beteiligt.“
+
+Nachtrag 2026-12-24: Überholt ist „nicht weiter verfolgt“: Die Anteile am Stammkapital des SVN sind mit #65 (`5983260`) erfasst, siehe [Recherchenotiz](svn-stammkapital-anteile.md).
 
 ## Offene Punkte
 
