@@ -97,8 +97,9 @@ test("Freie Sparkassen zeigen ihre Aktionäre und keinen Träger", () => {
     4990,
   );
   assert.match(
-    link("haspa-finanzholding", "bordesholmer-sparkasse").open ?? "",
-    /Lagebericht 2024/,
+    link("wirtschaftsverein-bordesholmer-sparkasse", "bordesholmer-sparkasse")
+      .open ?? "",
+    /zwei Wirtschaftsvereine/,
   );
 });
 
@@ -112,6 +113,13 @@ test("IB.SH und die Kieler Provinzial-Versicherer sind angebunden", () => {
     assert.equal(atlas.profile(id).kind, "Versicherer");
     assert.equal(link("provinzial-holding", id).bp, 10000);
   }
+});
+
+test("An der Bürgschaftsbank sind Land und SGVSH beteiligt", () => {
+  const bank = "buergschaftsbank-schleswig-holstein";
+  assert.equal(link("sh", bank).cents, 114900000n);
+  assert.equal(link("sgvsh", bank).bp, 2058);
+  assert.equal(atlas.profile(bank).structure.rows.length, 2);
 });
 
 test("Ungesicherte Angaben bleiben als offene Punkte sichtbar", () => {

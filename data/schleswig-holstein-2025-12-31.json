@@ -237,22 +237,11 @@
       "to": null
     },
     {
-      "id": "spk-bordesholm-mitglieder",
-      "title": "Mitgliedschaft und Unternehmensstruktur",
+      "id": "bordesholm-lagebericht-2025",
+      "title": "Lagebericht 2025",
       "publisher": "Bordesholmer Sparkasse AG",
-      "url": "https://www.bordesholmer-sparkasse.de/de/home/ihre-sparkasse/mitglieder.html",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "spk-bordesholm-lagebericht-2024",
-      "title": "Lagebericht 2024 der Bordesholmer Sparkasse AG",
-      "publisher": "Bordesholmer Sparkasse AG",
-      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/preise-leistungen/Lagebericht-2024.pdf",
-      "version": "2024-12-31",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/preise-leistungen/Lagebericht%202025.pdf",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -303,22 +292,22 @@
       "to": null
     },
     {
-      "id": "provinzial-beteiligungsstruktur",
-      "title": "Provinzial Beteiligungsstruktur (Grafik, Dateiname 260115)",
+      "id": "provinzial-gb-2025",
+      "title": "Konzerngeschäftsbericht 2025",
       "publisher": "Provinzial Holding AG",
-      "url": "https://www.provinzial-konzern.de/dam/jcr:ae042c5c-796a-4bb7-a263-6d20c138d9ac/260115_Provinzial_Beteiligungsstruktur.svg",
-      "version": null,
+      "url": "https://www.provinzial-konzern.de/dam/jcr:87dd973a-175d-49a9-9b82-fdfb874d22fa/GB%20Konzern%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
     },
     {
-      "id": "voev-beteiligungen",
-      "title": "Beteiligungen und Trägerschaften",
-      "publisher": "Verband öffentlicher Versicherer",
-      "url": "https://voev.de/beteiligungen-und-traegerschaften",
-      "version": null,
+      "id": "bbsh-gb-2025",
+      "title": "Geschäftsbericht 2025 der Bürgschaftsbank Schleswig-Holstein",
+      "publisher": "Bürgschaftsbank Schleswig-Holstein GmbH",
+      "url": "https://sh.ermoeglicher.de/media/documents/Gesch%C3%A4ftsbericht_2025_BB-SH.pdf",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -743,7 +732,7 @@
       "aliases": ["Bordesholmer Sparkasse AG"],
       "identity": [
         {
-          "source": "spk-bordesholm-lagebericht-2024",
+          "source": "bordesholm-lagebericht-2025",
           "location": "Lagebericht · Grundlagen · PDF-S. 2",
           "extract": "Die Sparkasse ist ein wirtschaftlich selbstständiges Unternehmen in der Rechtsform einer Aktiengesell"
         },
@@ -759,7 +748,7 @@
         "value": "Bordesholm",
         "evidence": [
           {
-            "source": "spk-bordesholm-lagebericht-2024",
+            "source": "bordesholm-lagebericht-2025",
             "location": "Lagebericht · Grundlagen · PDF-S. 2",
             "extract": "Sie ist beim Amtsgericht Kiel un-"
           }
@@ -769,7 +758,7 @@
         "value": "Aktiengesellschaft",
         "evidence": [
           {
-            "source": "spk-bordesholm-lagebericht-2024",
+            "source": "bordesholm-lagebericht-2025",
             "location": "Lagebericht · Grundlagen · PDF-S. 2",
             "extract": "Unternehmen in der Rechtsform einer Aktiengesell"
           }
@@ -1624,7 +1613,7 @@
       "aliases": [],
       "identity": [
         {
-          "source": "spk-bordesholm-lagebericht-2024",
+          "source": "bordesholm-lagebericht-2025",
           "location": "Lagebericht · Grundlagen · PDF-S. 2",
           "extract": "Wirtschaftsvereins Bordesholmer Sparkasse Finanzhol"
         }
@@ -1792,6 +1781,62 @@
             "source": "provinzial-konzern",
             "location": "Konzernunternehmen",
             "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-schleswig-holstein",
+      "short": "Bürgschaftsbank Schleswig-Holstein",
+      "name": "Bürgschaftsbank Schleswig-Holstein GmbH",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "bbsh-gb-2025",
+          "location": "Anhang · Vorbemerkung · PDF-S. 30",
+          "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH mit Sitz in Kiel wird"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Vorbemerkung · PDF-S. 30",
+            "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Vorbemerkung · PDF-S. 30",
+            "extract": "mit Sitz in Kiel"
+          }
+        ]
+      },
+      "capital": {
+        "value": "399500000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
           }
         ]
       }
@@ -2829,51 +2874,38 @@
       "id": "wirtschaftsverein-bordesholmer-sparkasse-bordesholmer-sparkasse",
       "source": "wirtschaftsverein-bordesholmer-sparkasse",
       "target": "bordesholmer-sparkasse",
-      "context": [
-        {
-          "source": "spk-bordesholm-lagebericht-2024",
-          "location": "Lagebericht · Grundlagen · PDF-S. 2",
-          "extract": "ding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
-          "asOf": "2024-12-31"
-        }
-      ],
+      "context": [],
       "quote": {
         "value": 8500,
         "evidence": [
           {
-            "source": "spk-bordesholm-mitglieder",
-            "location": "Träger unserer Sparkasse",
-            "extract": "und zwei Wirtschaftsvereine mit mehr als 2.400 Mitgliedern und einem Anteilswert von 85%."
+            "source": "bordesholm-lagebericht-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 2",
+            "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85%",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "quotePrecision": 100,
-      "open": "Stand der Quoten: Lagebericht 2024 und Website (abgerufen 2026); ein Abschluss 2025 wurde nicht gefunden. Die Website nennt „zwei Wirtschaftsvereine“ mit zusammen 85 %, der Lagebericht nur den Wirtschaftsverein Bordesholmer Sparkasse Finanzholding."
+      "open": "Die Website der Sparkasse nennt „zwei Wirtschaftsvereine“ mit zusammen 85 %, der Lagebericht 2025 nur den Wirtschaftsverein Bordesholmer Sparkasse Finanzholding."
     },
     {
       "id": "haspa-finanzholding-bordesholmer-sparkasse",
       "source": "haspa-finanzholding",
       "target": "bordesholmer-sparkasse",
-      "context": [
-        {
-          "source": "spk-bordesholm-lagebericht-2024",
-          "location": "Lagebericht · Grundlagen · PDF-S. 2",
-          "extract": "ding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
-          "asOf": "2024-12-31"
-        }
-      ],
+      "context": [],
       "quote": {
         "value": 1500,
         "evidence": [
           {
-            "source": "spk-bordesholm-mitglieder",
-            "location": "Träger unserer Sparkasse",
-            "extract": "Finanzholding mit einem Anteilswert von 15%"
+            "source": "bordesholm-lagebericht-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 2",
+            "extract": "beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 100,
-      "open": "Stand der Quoten: Lagebericht 2024 und Website (abgerufen 2026); ein Abschluss 2025 wurde nicht gefunden. Die Website nennt „zwei Wirtschaftsvereine“ mit zusammen 85 %, der Lagebericht nur den Wirtschaftsverein Bordesholmer Sparkasse Finanzholding."
+      "quotePrecision": 100
     },
     {
       "id": "sparkasse-holstein-sgvsh",
@@ -3344,14 +3376,15 @@
         "value": 1028,
         "evidence": [
           {
-            "source": "voev-beteiligungen",
-            "location": "Provinzial Konzern · Provinzial Holding AG",
-            "extract": "10,28 % Sparkassen- und Giroverband für Schleswig-Holstein (SGVSH)"
+            "source": "provinzial-gb-2025",
+            "location": "Eigentümer der Provinzial Holding AG · PDF-S. 14",
+            "extract": "dem Sparkassen- und Giroverband für Schleswig-Holstein (ca. 10,28 %)",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "quotePrecision": 1,
-      "open": "Quote nach der undatierten Übersicht des Verbands öffentlicher Versicherer; ein Geschäftsbericht der Holding mit Quoten wurde nicht gefunden. Die weiteren Aktionäre liegen außerhalb dieses Pakets."
+      "open": "Die weiteren Aktionäre liegen außerhalb dieses Pakets."
     },
     {
       "id": "provinzial-holding-provinzial-nord-brandkasse",
@@ -3362,9 +3395,10 @@
         "value": 10000,
         "evidence": [
           {
-            "source": "provinzial-beteiligungsstruktur",
-            "location": "Grafik (Text als Pfade, abgelesen)",
-            "extract": "Provinzial Nord Brandkasse AG 100 %"
+            "source": "provinzial-gb-2025",
+            "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
+            "extract": "Provinzial Nord Brandkasse AG, Kiel 100,00",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3379,16 +3413,88 @@
         "value": 10000,
         "evidence": [
           {
-            "source": "provinzial-beteiligungsstruktur",
-            "location": "Grafik (Text als Pfade, abgelesen)",
-            "extract": "Provinzial Lebensversicherung AG 100 %"
+            "source": "provinzial-gb-2025",
+            "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
+            "extract": "Provinzial Lebensversicherung AG, Kiel 100,00",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "quotePrecision": 100
+    },
+    {
+      "id": "sh-buergschaftsbank-schleswig-holstein",
+      "source": "sh",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2876,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Land Schleswig-Holstein 1.149 28,76 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "114900000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Land Schleswig-Holstein 1.149 28,76 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-buergschaftsbank-schleswig-holstein",
+      "source": "sgvsh",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2058,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein 822 20,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "82200000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein 822 20,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Bürgschaftsbank Schleswig-Holstein",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die Anteile des Landes und des SGVSH sind erfasst; die Banken und die übrigen Gesellschafter fehlen.",
+      "evidence": [
+        {
+          "source": "bbsh-gb-2025",
+          "location": "Anhang · Vorbemerkung · PDF-S. 30",
+          "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH mit Sitz in Kiel wird"
+        }
+      ]
+    },
     {
       "region": "Schleswig-Holstein",
       "group": "Sparkassen und kommunale Träger",

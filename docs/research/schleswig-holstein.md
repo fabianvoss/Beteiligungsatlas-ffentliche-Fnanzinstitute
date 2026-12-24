@@ -22,6 +22,8 @@ Fusionen: Um den Stichtag wurde keine gefunden (DSGV-Rangliste 2025, SGVSH-Websi
 | LBS NordOst, DekaBank und weitere Beteiligungen des SGVSH       | nicht aufgenommen                                                     | kein Sitz in Schleswig-Holstein                                  |
 | Privataktionäre der Sparkasse Mittelholstein (6,9 %)            | nicht aufgenommen                                                     | keine Personen; die Struktur steht als „teilweise“               |
 
+Bürgschaftsbank Schleswig-Holstein GmbH (Kiel): aufgenommen, weil sie Land, SGVSH und Haspa verbindet. Erfasst sind Land (28,76 %) und SGVSH (20,58 %) aus dem Geschäftsbericht 2025. Die Haspa (7,18 %) folgt, sobald ihre Kennung aus dem Hamburg-Paket (PR #91) im `main` ist. Banken ohne eigene Erfassung fehlen; ihre Beteiligung an der MBG Schleswig-Holstein (10,1 %) ist nicht aufgenommen.
+
 ## Modellentscheidungen
 
 - Die Einzelanteile nach § 8 Abs. 5 der SGVSH-Satzung sind als Quoten geführt. Die Einlagen nach § 8 Abs. 2 weichen davon ab (Holstein 15,7 % statt 16,13 %) und sind nicht als Betrag geführt.
@@ -38,7 +40,3 @@ Fusionen: Um den Stichtag wurde keine gefunden (DSGV-Rangliste 2025, SGVSH-Websi
 | Mitglieder des Zweckverbands Garding/St. Peter-Ording                                    | Websuche; amt-eiderstedt.de und das Amtsblatt auf nordfriesland.de brachen die Verbindung ab                                                                                                                                    |
 | Mitglieder der Zweckverbände Hennstedt-Wesselburen und Mittelholstein                    | nicht gesucht über den Geschäftsbericht Mittelholstein 2025 hinaus                                                                                                                                                              |
 | Satzungsänderung beim Zweckverband NOSPA nach 2014                                       | Geschäftsbericht 2025 nennt „sieben weitere“ Kommunen, die Satzung sechs; Beteiligungsberichte Schleswig-Flensburg 2024 und Flensburg 2026                                                                                      |
-| Quoten Bordesholm zum 31.12.2025                                                         | Lagebericht 2025 und Offenlegungsbericht 2025 unter den üblichen Adressen nicht vorhanden; Lagebericht 2024 und Website                                                                                                         |
-| Quote des SGVSH an der Provinzial Holding aus Primärquelle                               | Konzernwebsite, Beteiligungsgrafik ohne Aktionärsquoten; Zahl vom Verband öffentlicher Versicherer                                                                                                                              |
-
-Die Beteiligungsgrafik der Provinzial ist eine SVG ohne Textebene; die 100 % an den beiden Kieler Versicherern sind abgelesen.
