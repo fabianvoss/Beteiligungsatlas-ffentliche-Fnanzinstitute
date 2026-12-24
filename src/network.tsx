@@ -33,7 +33,6 @@ import {
   covered,
   isDense,
   placeFigure,
-  placeFigures,
   rings,
   type Card,
 } from "./dense.ts";
@@ -188,7 +187,8 @@ export function Network({
   // Too many neighbors for one ring stand in columns beside the focused
   // institution, and if their names don't fit there either, on several rings.
   // Both are measured in pixels.
-  const dense = !!neighbors && width > 0 && isDense(neighbors.size, width);
+  const dense =
+    !!neighbors && width > 0 && isDense(neighbors.size, width, !!total);
   const arranged = dense ? arrange() : undefined;
   function arrange() {
     const members = [...neighbors!];
@@ -586,7 +586,7 @@ export function Network({
       figures,
       named.map(({ id, x, y }) => ({ x, y, ...sizeOf("symbol " + id) })),
     );
-  const namesAroundFigures = (whole?: boolean) =>
+  const namesAroundFigures = () =>
     placeNames(
       named.map((node) => ({
         id: node.id,
@@ -601,55 +601,33 @@ export function Network({
       })),
       { width, height },
       { beside, above: 10 },
-      whole,
     );
   labels = arranged ? listedNames() : namesAroundFigures();
   // Where no place for a name was free of figures, the figure moves once more.
   // A figure hemmed in between two names moves them in turn.
   if (active && !dense && !distant) {
-    const besideNames = () =>
-      named.flatMap(({ id, x, y }) => {
-        const label = labels!.get(id);
-        return [
-          { x, y, ...sizeOf("symbol " + id) },
-          ...(label
-            ? [
-                {
-                  x: label.x + view.x,
-                  y: label.y + view.y,
-                  ...sizeOf("name " + id),
-                },
-              ]
-            : []),
-        ];
-      });
-    const settleBesideNames = () => settle(figures, besideNames());
+    const settleBesideNames = () =>
+      settle(
+        figures,
+        named.flatMap(({ id, x, y }) => {
+          const label = labels!.get(id);
+          return [
+            { x, y, ...sizeOf("symbol " + id) },
+            ...(label
+              ? [
+                  {
+                    x: label.x + view.x,
+                    y: label.y + view.y,
+                    ...sizeOf("name " + id),
+                  },
+                ]
+              : []),
+          ];
+        }),
+      );
     settleBesideNames();
     labels = namesAroundFigures();
     settleBesideNames();
-    // A name cut off at the rim is worse than a figure that has to move on.
-    if (narrow && nameCutOff()) {
-      labels = namesAroundFigures(true);
-      const places = placeFigures(
-        figures.map((link) => {
-          const [from, to] = link.ends.map((id) => nodes.get(id)!);
-          return { size: boxOf(link), from, to };
-        }),
-        besideNames(),
-      );
-      if (places)
-        figures.forEach((link, i) => {
-          link.label = { left: places[i].x, top: places[i].y };
-        });
-      else settleBesideNames();
-    }
-  }
-  function nameCutOff() {
-    return named.some(({ id }) => {
-      const { x } = labels!.get(id)!;
-      const half = sizeOf("name " + id).width / 2;
-      return x < half || x > width - half;
-    });
   }
   function listedNames() {
     const { column, cards, places, floor } = arranged!;

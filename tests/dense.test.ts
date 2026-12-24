@@ -27,6 +27,10 @@ const cards = (count: number, figure = true): Card[] =>
 test("Ab neun Verbindungen am Handy und fünfzehn am Rechner gilt ein Netz als dicht", () => {
   assert.ok(!isDense(8, phone.width));
   assert.ok(isDense(9, phone.width));
+  // The two-line figures of totals need the columns sooner, on a phone only.
+  assert.ok(!isDense(6, phone.width, true));
+  assert.ok(isDense(7, phone.width, true));
+  assert.ok(!isDense(14, desktop.width, true));
   assert.ok(!isDense(14, desktop.width));
   assert.ok(isDense(15, desktop.width));
 });
