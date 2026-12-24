@@ -1,0 +1,2845 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen in Brandenburg mit Trägern, ILB, IBB, Feuersozietät, Bürgschaftsbanken und MBG Berlin-Brandenburg",
+  "gaps": "In Brandenburg sind die Anteile an den Zweckverbänden nicht, die Anteile am OSV nur für eine Sparkasse belegt.",
+  "sources": [
+    {
+      "id": "bb-dsgv-rangliste-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-osv-jahresbericht-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/OSV_Jahresbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-sparkassengesetz",
+      "title": "Brandenburgisches Sparkassengesetz (BbgSpkG)",
+      "publisher": "Land Brandenburg",
+      "url": "https://bravors.brandenburg.de/gesetze/bbgspkg",
+      "version": "2024-03-05",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-opr-satzung",
+      "title": "Satzung der Sparkasse Ostprignitz-Ruppin",
+      "publisher": "Landkreis Ostprignitz-Ruppin",
+      "url": "https://www.ostprignitz-ruppin.de/media/custom/3039_3883_1.PDF?1728991593=",
+      "version": "2024-10-02",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-prignitz-satzung",
+      "title": "Satzung der Sparkasse Prignitz",
+      "publisher": "Landkreis Prignitz",
+      "url": "https://www.landkreis-prignitz.de/globalcontent/documents/landkreis-verwaltung/kreisrecht/Satzung_Sparkasse_2018.pdf",
+      "version": "2019-01-01",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-mol-satzung",
+      "title": "Satzung der Kreissparkasse Märkisch-Oderland",
+      "publisher": "Landkreis Märkisch-Oderland",
+      "url": "https://www.maerkisch-oderland.de/_Resources/Persistent/9/b/1/d/9b1da6e2a72e6fced50ab914d1442ab25646407b/satzung_sparkasse_mol.pdf",
+      "version": "2014-03-26",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-schwedt-satzung",
+      "title": "Satzung der Stadtsparkasse Schwedt (Ortsrecht)",
+      "publisher": "Stadt Schwedt/Oder",
+      "url": "https://www.schwedt.eu/media_fast/4/2_2_05_2025_07.pdf",
+      "version": "2025-07-01",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-uckermark-ja-2025",
+      "title": "Jahresabschluss zum 31. Dezember 2025",
+      "publisher": "Sparkasse Uckermark (Ratsinformation Landkreis Uckermark)",
+      "url": "https://service.uckermark.de/sessionnet/bi/getfile.php?id=81083&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-niederlausitz-ja-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Niederlausitz",
+      "url": "https://www.sparkasse-niederlausitz.de/content/dam/myif/sk-niederlausitz/work/dokumente/pdf/allgemein/jahresabschluss.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-los-satzung",
+      "title": "Satzung des Zweckverbandes für die Sparkasse Oder-Spree (Anlage zur Drucksache 037/2019)",
+      "publisher": "Landkreis Oder-Spree",
+      "url": "https://web.landkreis-oder-spree.de/somacos/sessionnet/bi/getfile.php?id=26137&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-los-aenderung-2009",
+      "title": "Erste Satzung zur Änderung der Verbandssatzung des Zweckverbandes für die Sparkasse Oder-Spree (Amtsblatt für Brandenburg Nr. 10/2009)",
+      "publisher": "Ministerium des Innern Brandenburg",
+      "url": "https://bravors.brandenburg.de/fm/76/Amtsblatt%2010_09.pdf",
+      "version": null,
+      "published": "2009-03-18",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-spn-aenderung-2024",
+      "title": "Zweite Satzung zur Änderung der Verbandssatzung des Zweckverbandes für die Sparkasse Spree-Neiße (Amtsblatt für Brandenburg Nr. 49/2024)",
+      "publisher": "Ministerium des Innern und für Kommunales Brandenburg",
+      "url": "https://bravors.brandenburg.de/fm/76/Amtsblatt%2049_24.pdf",
+      "version": null,
+      "published": "2024-12-11",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-ilb-gb-2025",
+      "title": "ILB auf einen Blick · Geschäftsbericht 2025",
+      "publisher": "Investitionsbank des Landes Brandenburg",
+      "url": "https://ilb-geschaeftsbericht.de/ilb-auf-einen-blick/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-ilb-pm-2026",
+      "title": "Die neue ILB ist 100 Prozent Brandenburg (Pressemitteilung)",
+      "publisher": "Ministerium der Finanzen des Landes Brandenburg",
+      "url": "https://mdf.brandenburg.de/sixcms/media.php/9/260824%20PM%20MdF%20und%20ILB_Neuaufstellung%20der%20Investitionsbank%20des%20Landes%20Brandenburg%20%28ILB%29.pdf",
+      "version": null,
+      "published": "2026-08-24",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-ilb-gesetz",
+      "title": "Gesetz über die Investitionsbank des Landes Brandenburg",
+      "publisher": "Land Brandenburg",
+      "url": "https://bravors.brandenburg.de/gesetze/investitionsbank_bb",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nrwbank-finanzbericht-2025",
+      "title": "Finanzbericht 2025",
+      "publisher": "NRW.BANK",
+      "url": "https://www.nrwbank.de/.galleries/downloads/Info-und-Service/Finanzberichte/nrwbank-finanzbericht-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nrwbank-gesetz",
+      "title": "Gesetz über die NRW.BANK",
+      "publisher": "Land Nordrhein-Westfalen",
+      "url": "https://www.nrwbank.de/.galleries/downloads/Rechtliche-Grundlagen/nrwbank-gesetz.pdf",
+      "version": "2024-01-01",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ibb-ja-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Investitionsbank Berlin",
+      "url": "https://www.ibb.de/media/dokumente/ueber-die-ibb/jahresabschluss/ibb-jahresabschluss-und-lagebericht-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "feuersozietaet-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Feuersozietät Berlin Brandenburg Versicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/ae/ce/784188/VKB_GB25_FS.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "vkb-aoer-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts",
+      "url": "https://www.lobbyregister.bundestag.de/media/c7/96/784035/VKB_GB25_VKB_AoeR.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bb-bbbrb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Bürgschaftsbank Brandenburg GmbH",
+      "url": "https://bb-br.de/wp-content/uploads/2026/06/BB-Geschaeftsbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-bb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH",
+      "url": "https://www.mbg-bb.de/wp-content/uploads/2026/06/Geschaeftsbericht-MBG-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bbb-berlin-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "BBB Bürgschaftsbank zu Berlin-Brandenburg GmbH",
+      "url": "https://be.ermoeglicher.de/media/documents/Gesch%C3%A4ftsbericht_2025_baR3yO1.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bbb-berlin-gremien",
+      "title": "Gremien und Organe: Gesellschafter",
+      "publisher": "BBB Bürgschaftsbank zu Berlin-Brandenburg GmbH",
+      "url": "https://be.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "sparkasse-ostprignitz-ruppin",
+      "short": "Sparkasse Ostprignitz-Ruppin",
+      "name": "Sparkasse Ostprignitz-Ruppin",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 264 · PDF-S. 6",
+          "extract": "Sparkasse Ostprignitz-Ruppin Neuruppin OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Neuruppin",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 264 · PDF-S. 6",
+            "extract": "Sparkasse Ostprignitz-Ruppin Neuruppin OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ostprignitz-ruppin",
+      "short": "Landkreis Ostprignitz-Ruppin",
+      "name": "Landkreis Ostprignitz-Ruppin",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-opr-satzung",
+          "location": "§ 2 · PDF-S. 1",
+          "extract": "Träger der Sparkasse ist der Landkreis Ostprignitz-Ruppin."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-prignitz",
+      "short": "Sparkasse Prignitz",
+      "name": "Sparkasse Prignitz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 304 · PDF-S. 7",
+          "extract": "Sparkasse Prignitz Pritzwalk OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Pritzwalk",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 304 · PDF-S. 7",
+            "extract": "Sparkasse Prignitz Pritzwalk OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-prignitz",
+      "short": "Landkreis Prignitz",
+      "name": "Landkreis Prignitz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-prignitz-satzung",
+          "location": "§ 2 · PDF-S. 1",
+          "extract": "Träger der Sparkasse ist der Landkreis Prignitz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-maerkisch-oderland",
+      "short": "Sparkasse Märkisch-Oderland",
+      "name": "Sparkasse Märkisch-Oderland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 204 · PDF-S. 5",
+          "extract": "Sparkasse Märkisch-Oderland Strausberg OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["Kreissparkasse Märkisch-Oderland"],
+      "seats": {
+        "value": "Strausberg",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 204 · PDF-S. 5",
+            "extract": "Sparkasse Märkisch-Oderland Strausberg OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-maerkisch-oderland",
+      "short": "Landkreis Märkisch-Oderland",
+      "name": "Landkreis Märkisch-Oderland",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-mol-satzung",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Träger der Sparkasse ist der Landkreis Märkisch-Oderland."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadtsparkasse-schwedt",
+      "short": "Stadtsparkasse Schwedt",
+      "name": "Stadtsparkasse Schwedt",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 324 · PDF-S. 8",
+          "extract": "Stadtsparkasse Schwedt Schwedt/Oder OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Schwedt/Oder",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 324 · PDF-S. 8",
+            "extract": "Stadtsparkasse Schwedt Schwedt/Oder OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwedt",
+      "short": "Stadt Schwedt/Oder",
+      "name": "Stadt Schwedt/Oder",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-schwedt-satzung",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Träger der Sparkasse ist die Stadt Schwedt/Oder."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-uckermark",
+      "short": "Sparkasse Uckermark",
+      "name": "Sparkasse Uckermark",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-uckermark-ja-2025",
+          "location": "Titelblatt · PDF-S. 1",
+          "extract": "Sparkasse Uckermark",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 286 · PDF-S. 7",
+          "extract": "Sparkasse Uckermark Prenzlau OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Prenzlau",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 286 · PDF-S. 7",
+            "extract": "Sparkasse Uckermark Prenzlau OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-uckermark",
+      "short": "Landkreis Uckermark",
+      "name": "Landkreis Uckermark",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 44",
+          "extract": "Sparkasse Uckermark […] Träger […] Landkreis Uckermark",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-barnim",
+      "short": "Sparkasse Barnim",
+      "name": "Sparkasse Barnim",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 196 · PDF-S. 5",
+          "extract": "Sparkasse Barnim Eberswalde OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Eberswalde",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 196 · PDF-S. 5",
+            "extract": "Sparkasse Barnim Eberswalde OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-barnim",
+      "short": "Landkreis Barnim",
+      "name": "Landkreis Barnim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Sparkasse Barnim […] Träger […] Landkreis Barnim",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-elbe-elster",
+      "short": "Sparkasse Elbe-Elster",
+      "name": "Sparkasse Elbe-Elster",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 218 · PDF-S. 5",
+          "extract": "Sparkasse Elbe-Elster Finsterwalde OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Finsterwalde",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 218 · PDF-S. 5",
+            "extract": "Sparkasse Elbe-Elster Finsterwalde OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-elbe-elster",
+      "short": "Landkreis Elbe-Elster",
+      "name": "Landkreis Elbe-Elster",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Sparkasse Elbe-Elster […] Träger […] Landkreis Elbe-Elster",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-niederlausitz",
+      "short": "Sparkasse Niederlausitz",
+      "name": "Sparkasse Niederlausitz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 230 · PDF-S. 6",
+          "extract": "Sparkasse Niederlausitz Senftenberg OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Senftenberg",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 230 · PDF-S. 6",
+            "extract": "Sparkasse Niederlausitz Senftenberg OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-oberspreewald-lausitz",
+      "short": "Landkreis Oberspreewald-Lausitz",
+      "name": "Landkreis Oberspreewald-Lausitz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-niederlausitz-ja-2025",
+          "location": "Anhang · PDF-S. 24",
+          "extract": "Träger der Sparkasse ist der Landkreis Oberspreewald-Lausitz (OSL).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "mbs",
+      "short": "MBS",
+      "name": "Mittelbrandenburgische Sparkasse in Potsdam",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 9 · PDF-S. 1",
+          "extract": "Mittelbrandenburgische Sparkasse in Potsdam Potsdam OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": ["Mittelbrandenburgische Sparkasse"],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 9 · PDF-S. 1",
+            "extract": "Mittelbrandenburgische Sparkasse in Potsdam Potsdam OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-mbs",
+      "short": "Zweckverband MBS",
+      "name": "Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Sparkasse in Potsdam, bestehend aus:",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der MBS",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dahme-spreewald",
+      "short": "Landkreis Dahme-Spreewald",
+      "name": "Landkreis Dahme-Spreewald",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Dahme-Spreewald",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-havelland",
+      "short": "Landkreis Havelland",
+      "name": "Landkreis Havelland",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Havelland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-oberhavel",
+      "short": "Landkreis Oberhavel",
+      "name": "Landkreis Oberhavel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Oberhavel",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-potsdam-mittelmark",
+      "short": "Landkreis Potsdam-Mittelmark",
+      "name": "Landkreis Potsdam-Mittelmark",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Potsdam-Mittelmark",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-teltow-flaeming",
+      "short": "Landkreis Teltow-Fläming",
+      "name": "Landkreis Teltow-Fläming",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Teltow-Fläming",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-brandenburg-havel",
+      "short": "Stadt Brandenburg an der Havel",
+      "name": "Stadt Brandenburg an der Havel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Stadt Brandenburg an der Havel",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-potsdam",
+      "short": "Landeshauptstadt Potsdam",
+      "name": "Landeshauptstadt Potsdam",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 42",
+          "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landeshauptstadt Potsdam",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-oder-spree",
+      "short": "Sparkasse Oder-Spree",
+      "name": "Sparkasse Oder-Spree",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 130 · PDF-S. 3",
+          "extract": "Sparkasse Oder-Spree Frankfurt (Oder) OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Frankfurt (Oder)",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 130 · PDF-S. 3",
+            "extract": "Sparkasse Oder-Spree Frankfurt (Oder) OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-oder-spree",
+      "short": "Zweckverband Sparkasse Oder-Spree",
+      "name": "Sparkassenzweckverband für die Sparkasse Oder-Spree",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-los-satzung",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer"
+        },
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 43",
+          "extract": "Zweckverband für die Sparkasse",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Oder-Spree",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 43",
+            "extract": "Zweckverband für die Sparkasse",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-oder-spree",
+      "short": "Landkreis Oder-Spree",
+      "name": "Landkreis Oder-Spree",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-los-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-frankfurt-oder",
+      "short": "Stadt Frankfurt (Oder)",
+      "name": "Stadt Frankfurt (Oder)",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-los-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-spree-neisse",
+      "short": "Sparkasse Spree-Neiße",
+      "name": "Sparkasse Spree-Neiße",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 94 · PDF-S. 3",
+          "extract": "Sparkasse Spree-Neiße Cottbus OSV",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Cottbus",
+        "evidence": [
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 94 · PDF-S. 3",
+            "extract": "Sparkasse Spree-Neiße Cottbus OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkassen sind rechtsfähige Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-spree-neisse",
+      "short": "Zweckverband Sparkasse Spree-Neiße",
+      "name": "Zweckverband für die Sparkasse Spree-Neiße",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "zv-spn-aenderung-2024",
+          "location": "S. 1239 · PDF-S. 1",
+          "extract": "des Zweckverbandes für die Sparkasse Spree-Neiße"
+        },
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 44",
+          "extract": "für die Sparkasse Spree-Neiße,",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Spree-Neiße",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-spree-neisse",
+      "short": "Landkreis Spree-Neiße",
+      "name": "Landkreis Spree-Neiße",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 44",
+          "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-cottbus",
+      "short": "Stadt Cottbus",
+      "name": "Stadt Cottbus",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "bb-osv-jahresbericht-2025",
+          "location": "Sparkassen in Brandenburg · PDF-S. 44",
+          "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "bg-sparkassen-brandenburg",
+      "short": "Beteiligungsgesellschaft der Brandenburger Sparkassen",
+      "name": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "mbg-bb-gb-2025",
+          "location": "Gesellschafter · PDF-S. 3",
+          "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "aliases": [
+        "Beteiligungsgesellschaft des Landes Brandenburg mbH & Co. KG"
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ilb",
+      "short": "ILB",
+      "name": "Investitionsbank des Landes Brandenburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-ilb-gesetz",
+          "location": "§ 1 Abs. 1",
+          "extract": "Die Investitionsbank des Landes Brandenburg (Bank) ist ein vom Land Brandenburg errichtetes Unternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+        }
+      ],
+      "context": [
+        {
+          "source": "bb-ilb-gesetz",
+          "location": "§ 3 Abs. 1",
+          "extract": "Das Land Brandenburg ist an dem Stammkapital der Bank mit mindestens 25 vom Hundert beteiligt"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bb-ilb-gesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Investitionsbank des Landes Brandenburg (Bank) ist ein vom Land Brandenburg errichtetes Unternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anstalt des öffentlichen Rechts mit Sitz in Potsdam"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Landes Brandenburg",
+        "evidence": [
+          {
+            "source": "bb-ilb-gesetz",
+            "location": "§ 2 Abs. 1",
+            "extract": "Die Bank ist das zentrale Förderinstitut des Landes Brandenburg."
+          }
+        ]
+      },
+      "capital": {
+        "value": "11000000000",
+        "evidence": [
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nrw-bank",
+      "short": "NRW.BANK",
+      "name": "NRW.BANK",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "nrwbank-gesetz",
+          "location": "§ 1 · PDF-S. 1",
+          "extract": "Die NRW.BANK ist ein Kreditinstitut"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "nrwbank-gesetz",
+            "location": "§ 1 · PDF-S. 1",
+            "extract": "Anstalt des öffentlichen Rechts mit dem Sitz in Düsseldorf"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf und Münster",
+        "evidence": [
+          {
+            "source": "nrwbank-gesetz",
+            "location": "§ 1 · PDF-S. 1",
+            "extract": "mit dem Sitz in Düsseldorf und"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ibb",
+      "short": "IBB",
+      "name": "Investitionsbank Berlin",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Die Investitionsbank Berlin AöR (IBB)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Investitionsbank Berlin AöR (IBB)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ibb-uv",
+      "short": "IBB UV",
+      "name": "IBB Unternehmensverwaltung AöR",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Trägerin der IBB",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb",
+      "short": "Versicherungskammer Bayern",
+      "name": "Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "feuersozietaet-gb-2025",
+          "location": "Anhang · PDF-S. 55",
+          "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · PDF-S. 55",
+            "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · PDF-S. 55",
+            "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feuersozietaet-bb",
+      "short": "Feuersozietät Berlin Brandenburg",
+      "name": "Feuersozietät Berlin Brandenburg Versicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "feuersozietaet-gb-2025",
+          "location": "Anhang · PDF-S. 55",
+          "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "mbg-bb-gb-2025",
+          "location": "Gesellschafter · PDF-S. 3",
+          "extract": "Feuersozietät Berlin Brandenburg Versicherung AG",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 55",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung […] Berlin 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1000000000",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · PDF-S. 55",
+            "extract": "Das gezeichnete Kapital beträgt 10.000.000 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · PDF-S. 55",
+            "extract": "Das gezeichnete Kapital beträgt 10.000.000 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-brandenburg",
+      "short": "Bürgschaftsbank Brandenburg",
+      "name": "Bürgschaftsbank Brandenburg GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bb-bbbrb-gb-2025",
+          "location": "PDF-S. 27",
+          "extract": "Bürgschaftsbank Brandenburg GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "PDF-S. 27",
+            "extract": "Bürgschaftsbank Brandenburg GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-berlin",
+      "short": "Bürgschaftsbank Berlin",
+      "name": "BBB Bürgschaftsbank zu Berlin-Brandenburg GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bbb-berlin-gb-2025",
+          "location": "PDF-S. 1",
+          "extract": "Bürgschaftsbank zu Berlin-Brandenburg GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bbb-berlin-gb-2025",
+            "location": "PDF-S. 1",
+            "extract": "Bürgschaftsbank zu Berlin-Brandenburg GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-berlin-brandenburg",
+      "short": "MBG Berlin-Brandenburg",
+      "name": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "mbg-bb-gb-2025",
+          "location": "PDF-S. 10",
+          "extract": "Mittelständische Beteiligungsgesellschaft […] Berlin-Brandenburg GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "PDF-S. 10",
+            "extract": "Berlin-Brandenburg GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "landkreis-ostprignitz-ruppin-sparkasse-ostprignitz-ruppin",
+      "source": "landkreis-ostprignitz-ruppin",
+      "target": "sparkasse-ostprignitz-ruppin",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-opr-satzung",
+            "location": "§ 2 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Ostprignitz-Ruppin."
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 43",
+            "extract": "Sparkasse Ostprignitz-Ruppin […] Träger […] Landkreis Ostprignitz-Ruppin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-prignitz-sparkasse-prignitz",
+      "source": "landkreis-prignitz",
+      "target": "sparkasse-prignitz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-prignitz-satzung",
+            "location": "§ 2 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Prignitz."
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 43",
+            "extract": "Sparkasse Prignitz […] Träger […] Landkreis Prignitz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-maerkisch-oderland-sparkasse-maerkisch-oderland",
+      "source": "landkreis-maerkisch-oderland",
+      "target": "sparkasse-maerkisch-oderland",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-mol-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Märkisch-Oderland."
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Sparkasse Märkisch-Oderland […] Träger […] Landkreis Märkisch-Oderland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-schwedt-stadtsparkasse-schwedt",
+      "source": "stadt-schwedt",
+      "target": "stadtsparkasse-schwedt",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-schwedt-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist die Stadt Schwedt/Oder."
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "Stadtsparkasse Schwedt […] Träger […] Stadt Schwedt",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-uckermark-sparkasse-uckermark",
+      "source": "landkreis-uckermark",
+      "target": "sparkasse-uckermark",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "Sparkasse Uckermark […] Träger […] Landkreis Uckermark",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-barnim-sparkasse-barnim",
+      "source": "landkreis-barnim",
+      "target": "sparkasse-barnim",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Sparkasse Barnim […] Träger […] Landkreis Barnim",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-elbe-elster-sparkasse-elbe-elster",
+      "source": "landkreis-elbe-elster",
+      "target": "sparkasse-elbe-elster",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Sparkasse Elbe-Elster […] Träger […] Landkreis Elbe-Elster",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-oberspreewald-lausitz-sparkasse-niederlausitz",
+      "source": "landkreis-oberspreewald-lausitz",
+      "target": "sparkasse-niederlausitz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-niederlausitz-ja-2025",
+            "location": "Anhang · PDF-S. 24",
+            "extract": "Träger der Sparkasse ist der Landkreis Oberspreewald-Lausitz (OSL).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 43",
+            "extract": "Sparkasse Niederlausitz […] Träger […] Landkreis Oberspreewald-Lausitz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-mbs-mbs",
+      "source": "zv-mbs",
+      "target": "mbs",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Sparkasse in Potsdam, bestehend aus:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-dahme-spreewald-zv-mbs",
+      "source": "landkreis-dahme-spreewald",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Dahme-Spreewald",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Dahme-Spreewald",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "landkreis-havelland-zv-mbs",
+      "source": "landkreis-havelland",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Havelland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Havelland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "landkreis-oberhavel-zv-mbs",
+      "source": "landkreis-oberhavel",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Oberhavel",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Oberhavel",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "landkreis-potsdam-mittelmark-zv-mbs",
+      "source": "landkreis-potsdam-mittelmark",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Potsdam-Mittelmark",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Potsdam-Mittelmark",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "landkreis-teltow-flaeming-zv-mbs",
+      "source": "landkreis-teltow-flaeming",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Teltow-Fläming",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landkreis Teltow-Fläming",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "stadt-brandenburg-havel-zv-mbs",
+      "source": "stadt-brandenburg-havel",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Stadt Brandenburg an der Havel",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Stadt Brandenburg an der Havel",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "stadt-potsdam-zv-mbs",
+      "source": "stadt-potsdam",
+      "target": "zv-mbs",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landeshauptstadt Potsdam",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 42",
+            "extract": "Zweckverband für die Mittelbrandenburgische […] bestehend aus: […] Landeshauptstadt Potsdam",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Weder die Änderungssatzungen noch die ausgewerteten Berichte nennen einen Schlüssel; die Ausgangssatzung von 2003 liegt nicht vor."
+    },
+    {
+      "id": "zv-sparkasse-oder-spree-sparkasse-oder-spree",
+      "source": "zv-sparkasse-oder-spree",
+      "target": "sparkasse-oder-spree",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer"
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 43",
+            "extract": "Zweckverband für die Sparkasse",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-oder-spree-zv-sparkasse-oder-spree",
+      "source": "landkreis-oder-spree",
+      "target": "zv-sparkasse-oder-spree",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+          },
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 12 Abs. 1 · PDF-S. 6",
+            "extract": "an die Verbandsmitglieder nach dem Verhältnis der gesamten […] Kundeneinlagen"
+          }
+        ]
+      },
+      "open": "Es gibt keinen festen Anteil: Die Satzung verteilt Ausschüttungen und Haftung nach den Kundeneinlagen in den Gebieten der Mitglieder; der Wert zum 31.12.2025 ist nicht veröffentlicht."
+    },
+    {
+      "id": "stadt-frankfurt-oder-zv-sparkasse-oder-spree",
+      "source": "stadt-frankfurt-oder",
+      "target": "zv-sparkasse-oder-spree",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Verbandsmitglieder sind der Landkreis Oder-Spree und die Stadt […] Frankfurt (Oder)"
+          },
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 12 Abs. 1 · PDF-S. 6",
+            "extract": "an die Verbandsmitglieder nach dem Verhältnis der gesamten […] Kundeneinlagen"
+          }
+        ]
+      },
+      "open": "Es gibt keinen festen Anteil: Die Satzung verteilt Ausschüttungen und Haftung nach den Kundeneinlagen in den Gebieten der Mitglieder; der Wert zum 31.12.2025 ist nicht veröffentlicht."
+    },
+    {
+      "id": "zv-sparkasse-spree-neisse-sparkasse-spree-neisse",
+      "source": "zv-sparkasse-spree-neisse",
+      "target": "sparkasse-spree-neisse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-spn-aenderung-2024",
+            "location": "S. 1239 · PDF-S. 1",
+            "extract": "des Zweckverbandes für die Sparkasse Spree-Neiße"
+          },
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "für die Sparkasse Spree-Neiße,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-spree-neisse-zv-sparkasse-spree-neisse",
+      "source": "landkreis-spree-neisse",
+      "target": "zv-sparkasse-spree-neisse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzung von 2024 regelt nur die Verbandsversammlung; Ausgangssatzung von 2003 und Änderung von 2007 liegen nicht vor."
+    },
+    {
+      "id": "stadt-cottbus-zv-sparkasse-spree-neisse",
+      "source": "stadt-cottbus",
+      "target": "zv-sparkasse-spree-neisse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "bb-osv-jahresbericht-2025",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzung von 2024 regelt nur die Verbandsversammlung; Ausgangssatzung von 2003 und Änderung von 2007 liegen nicht vor."
+    },
+    {
+      "id": "sparkasse-ostprignitz-ruppin-osv",
+      "source": "sparkasse-ostprignitz-ruppin",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 264 · PDF-S. 6",
+            "extract": "Sparkasse Ostprignitz-Ruppin Neuruppin OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-prignitz-osv",
+      "source": "sparkasse-prignitz",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 304 · PDF-S. 7",
+            "extract": "Sparkasse Prignitz Pritzwalk OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-maerkisch-oderland-osv",
+      "source": "sparkasse-maerkisch-oderland",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 204 · PDF-S. 5",
+            "extract": "Sparkasse Märkisch-Oderland Strausberg OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "stadtsparkasse-schwedt-osv",
+      "source": "stadtsparkasse-schwedt",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 324 · PDF-S. 8",
+            "extract": "Stadtsparkasse Schwedt Schwedt/Oder OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-uckermark-osv",
+      "source": "sparkasse-uckermark",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 286 · PDF-S. 7",
+            "extract": "Sparkasse Uckermark Prenzlau OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 14",
+            "extract": "Ostdeutscher […] 180.177 […] 0,87",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 87,
+        "evidence": [
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 14",
+            "extract": "Ostdeutscher […] 180.177 […] 0,87",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-barnim-osv",
+      "source": "sparkasse-barnim",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 196 · PDF-S. 5",
+            "extract": "Sparkasse Barnim Eberswalde OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-elbe-elster-osv",
+      "source": "sparkasse-elbe-elster",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 218 · PDF-S. 5",
+            "extract": "Sparkasse Elbe-Elster Finsterwalde OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-niederlausitz-osv",
+      "source": "sparkasse-niederlausitz",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 230 · PDF-S. 6",
+            "extract": "Sparkasse Niederlausitz Senftenberg OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Sparkasse nennt zum OSV 1,344 %, nach eigener Angabe aus dessen Jahresabschluss zum 31.12.2024.",
+        "evidence": [
+          {
+            "source": "spk-niederlausitz-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 12",
+            "extract": "Die Angaben zum OSV haben wir dem letzten vorliegenden Jahresabschluss per 31. Dezember",
+            "asOf": "2024-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "mbs-osv",
+      "source": "mbs",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 9 · PDF-S. 1",
+            "extract": "Mittelbrandenburgische Sparkasse in Potsdam Potsdam OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-oder-spree-osv",
+      "source": "sparkasse-oder-spree",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 130 · PDF-S. 3",
+            "extract": "Sparkasse Oder-Spree Frankfurt (Oder) OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-spree-neisse-osv",
+      "source": "sparkasse-spree-neisse",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bb-sparkassengesetz",
+            "location": "§ 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+          },
+          {
+            "source": "bb-dsgv-rangliste-2025",
+            "location": "Rang 94 · PDF-S. 3",
+            "extract": "Sparkasse Spree-Neiße Cottbus OSV",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "sparkasse-uckermark-bg-sparkassen-brandenburg",
+      "source": "sparkasse-uckermark",
+      "target": "bg-sparkassen-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 14",
+            "extract": "Landes Brandenburg mbH & Co. […] 10.256 […] 4,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 400,
+        "evidence": [
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 14",
+            "extract": "Landes Brandenburg mbH & Co. […] 10.256 […] 4,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-niederlausitz-bg-sparkassen-brandenburg",
+      "source": "sparkasse-niederlausitz",
+      "target": "bg-sparkassen-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-niederlausitz-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 12",
+            "extract": "15,98",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1598,
+        "evidence": [
+          {
+            "source": "spk-niederlausitz-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 12",
+            "extract": "15,98",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bb-ilb",
+      "source": "bb",
+      "target": "ilb",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bb-ilb-gesetz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Investitionsbank des Landes Brandenburg (Bank) ist ein vom Land Brandenburg errichtetes Unternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+          },
+          {
+            "source": "bb-ilb-gesetz",
+            "location": "§ 1 Abs. 2",
+            "extract": "Das Land Brandenburg stellt sicher, dass die Bank ihre Aufgaben erfüllen kann (Anstaltslast)."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Erwerb der Anteile der NRW.BANK durch das Land wurde erst nach dem Stichtag angekündigt.",
+        "evidence": [
+          {
+            "source": "bb-ilb-pm-2026",
+            "location": "PDF-S. 1",
+            "extract": "die bisher die […] NRW.BANK hält"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nrw-bank-ilb",
+      "source": "nrw-bank",
+      "target": "ilb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "nrwbank-finanzbericht-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 128",
+            "extract": "Investitionsbank des Landes Brandenburg (ILB), Potsdam 50,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "nrwbank-finanzbericht-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 128",
+            "extract": "Investitionsbank des Landes Brandenburg (ILB), Potsdam 50,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bb-ilb-gb-2025",
+            "location": "ILB auf einen Blick",
+            "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nw-nrw-bank",
+      "source": "nw",
+      "target": "nrw-bank",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "nrwbank-gesetz",
+            "location": "PDF-S. 3",
+            "extract": "Gewährträger der NRW.BANK ist das Land Nordrhein-Westfalen."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "ibb-uv-ibb",
+      "source": "ibb-uv",
+      "target": "ibb",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 12",
+            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "be-ibb-uv",
+      "source": "be",
+      "target": "ibb-uv",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ibb-ja-2025",
+            "location": "PDF-S. 40",
+            "extract": "die Rolle des Landes Berlin als alleiniger Eigentümer der IBB Unternehmensverwaltung und somit mittelbar auch der IBB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "vkb-feuersozietaet-bb",
+      "source": "vkb",
+      "target": "feuersozietaet-bb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · PDF-S. 55",
+            "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 55",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung […] Berlin 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 55",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung […] Berlin 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbs-neue-leben-holding",
+      "source": "mbs",
+      "target": "neue-leben-holding",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie und der Mittelbrandenburgischen Sparkasse in Potsdam zu 1,5 % gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 150,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie und der Mittelbrandenburgischen Sparkasse in Potsdam zu 1,5 % gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bsk1818-buergschaftsbank-brandenburg",
+      "source": "bsk1818",
+      "target": "buergschaftsbank-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "Unsere Gesellschafter · PDF-S. 21",
+            "extract": "BSK 1818 AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "bg-sparkassen-brandenburg-buergschaftsbank-brandenburg",
+      "source": "bg-sparkassen-brandenburg",
+      "target": "buergschaftsbank-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "Unsere Gesellschafter · PDF-S. 21",
+            "extract": "Beteiligungsgesellschaft der Sparkassen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "bsk1818-buergschaftsbank-berlin",
+      "source": "bsk1818",
+      "target": "buergschaftsbank-berlin",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbb-berlin-gremien",
+            "location": "Gesellschafter",
+            "extract": "BSK 1818 AG"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "bsk1818-mbg-berlin-brandenburg",
+      "source": "bsk1818",
+      "target": "mbg-berlin-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "BSK 1818 AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "bg-sparkassen-brandenburg-mbg-berlin-brandenburg",
+      "source": "bg-sparkassen-brandenburg",
+      "target": "mbg-berlin-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "feuersozietaet-bb-mbg-berlin-brandenburg",
+      "source": "feuersozietaet-bb",
+      "target": "mbg-berlin-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Brandenburg",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "Sparkassen mit Sitz in Brandenburg zum 31.12.2025: 11 Institute der DSGV-Rangliste 2025 mit Verbandskürzel OSV.",
+      "reason": "11 von 11 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile an den Zweckverbänden der MBS, der Sparkasse Oder-Spree und der Sparkasse Spree-Neiße und die Anteile am OSV zum 31.12.2025 (belegt nur Sparkasse Uckermark). Die Anteile an der Beteiligungsgesellschaft der Sparkassen sind nur für die Sparkassen Uckermark und Niederlausitz erfasst. Stimm- und Organrechte sind nicht erfasst.",
+      "evidence": [
+        {
+          "source": "bb-dsgv-rangliste-2025",
+          "location": "Rang 9 · PDF-S. 1",
+          "extract": "Mittelbrandenburgische Sparkasse in Potsdam Potsdam OSV",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bb-sparkassengesetz",
+          "location": "§ 2 Abs. 4",
+          "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes."
+        }
+      ]
+    },
+    {
+      "region": "Brandenburg",
+      "group": "Förderbank ILB",
+      "relationship": "Trägerschaft und Kapitalbeteiligung",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "ILB-Gesetz, Geschäftsbericht 2025 der ILB und Finanzbericht 2025 der NRW.BANK",
+      "reason": "Beide Anteilseigner der ILB sind mit je 50 % erfasst.",
+      "evidence": [
+        {
+          "source": "bb-ilb-gb-2025",
+          "location": "ILB auf einen Blick",
+          "extract": "Anteilseigner der Bank sind zu je 50 Prozent das Land Brandenburg und die NRW.BANK mit einem Stammkapital in Höhe von insgesamt 110 Millionen Euro.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nrwbank-finanzbericht-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 128",
+          "extract": "Investitionsbank des Landes Brandenburg (ILB), Potsdam 50,00",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Brandenburg",
+      "group": "Versicherer, Bürgschaftsbank und MBG",
+      "relationship": "Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "Geschäftsberichte 2025 der Feuersozietät, der Bürgschaftsbank Brandenburg und der MBG Berlin-Brandenburg",
+      "reason": "Die Alleinaktionärin der Feuersozietät und die Gesellschafter von Bürgschaftsbank und MBG aus dem erfassten Bestand sind abgeglichen. Kammern, Wirtschaftsverbände, private Banken und private Versicherer sind nicht erfasst; Quoten an Bürgschaftsbank und MBG sind nicht belegt.",
+      "evidence": [
+        {
+          "source": "bb-bbbrb-gb-2025",
+          "location": "Unsere Gesellschafter · PDF-S. 21",
+          "extract": "BSK 1818 AG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "mbg-bb-gb-2025",
+          "location": "Gesellschafter · PDF-S. 3",
+          "extract": "BSK 1818 AG",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Berlin",
+      "group": "Förderbank IBB",
+      "relationship": "Trägerschaft",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "Jahresabschluss 2025 der IBB",
+      "reason": "Die Trägerkette vom Land Berlin über die IBB Unternehmensverwaltung zur IBB ist vollständig erfasst.",
+      "evidence": [
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 40",
+          "extract": "die Rolle des Landes Berlin als alleiniger Eigentümer der IBB Unternehmensverwaltung und somit mittelbar auch der IBB",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Berlin",
+      "group": "Versicherer und Bürgschaftsbank",
+      "relationship": "Kapitalbeteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "Geschäftsbericht 2025 der Feuersozietät und Gesellschafterliste der BBB Bürgschaftsbank",
+      "reason": "Die Feuersozietät mit Sitz in Berlin und der Gesellschafter BSK 1818 AG der BBB Bürgschaftsbank sind erfasst. Die Gesellschafterliste ist nicht datiert und nennt keine Quoten.",
+      "evidence": [
+        {
+          "source": "bbb-berlin-gremien",
+          "location": "Gesellschafter",
+          "extract": "BSK 1818 AG"
+        },
+        {
+          "source": "feuersozietaet-gb-2025",
+          "location": "Anhang · PDF-S. 55",
+          "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
