@@ -238,6 +238,8 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
     await dialog.getByRole("button", { name: "Schließen" }).click();
     await expect(active).toHaveAttribute("aria-pressed", "true");
   }
+  // Lines beyond the neighbors only show from farther away.
+  await zoom(page, "out");
   await toggleFilters(page);
   const capital = page.getByRole("checkbox", {
     name: "Kapitalbeteiligung",
@@ -265,6 +267,8 @@ test("Linien aus dem Hintergrund liegen unter denen zwischen sichtbaren Nachbarn
   await expect(
     network.getByRole("button", { name: "HanBG", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+  // The background only shows from farther away.
+  await zoom(page, "out");
   // In SVG the last element is painted on top and receives the click.
   const lines = network.locator(".edge.fade title");
   expect(await lines.count()).toBeGreaterThan(1);

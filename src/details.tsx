@@ -403,10 +403,12 @@ function Help() {
         zeigen wieder alle Institutionen.
       </p>
       <p>
-        Bei vielen Verbindungen stehen die Institutionen in Spalten neben der
-        gewählten, die Prozentzahl unter dem Namen. Sind es zu viele für alle
-        Namen, stehen sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil
-        alle Verbindungen.
+        Um eine gewählte Institution zeigt das Netz nur ihre Nachbarn.
+        Verkleinern blendet die übrigen Institutionen blass ein. Bei vielen
+        Verbindungen stehen die Institutionen in Spalten neben der gewählten,
+        die Prozentzahl unter dem Namen. Sind es zu viele für alle Namen, stehen
+        sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil alle
+        Verbindungen.
       </p>
       <h3>Farben und Zeichen</h3>
       {phone && (

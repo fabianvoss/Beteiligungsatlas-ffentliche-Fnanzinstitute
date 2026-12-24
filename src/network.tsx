@@ -202,9 +202,8 @@ export function Network({
     const members = [...neighbors!];
     const symbol =
       members.map((id) => sizeOf("symbol " + id).width).find(Boolean) ?? 40;
-    // Legend and zoom lie on top of the net where the screen is wide.
     const top = 6,
-      bottom = window.innerWidth > 760 ? 90 : 6;
+      bottom = 6;
     const area = { width, height: height - top - bottom };
     const layout = columnCount(members.length, area, symbol);
     /** The captions of the lines between the focus and each neighbor. */
@@ -494,12 +493,16 @@ export function Network({
           t.recorded ? select(t.recorded) : calculate?.(t.source, t.target),
       };
     });
+  /** Around the focus, the rest of the net only shows from farther away. */
+  const beyond = !active || view.zoom < 1;
   const links = compact
     ? []
     : (total ? totalLinks(total) : recordedLinks())
         .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
         // Between the columns, lines among the neighbors would cross them.
         .filter((link) => !dense || link.direct)
+        // Lines to institutions beyond the neighbors lead out of the picture.
+        .filter((link) => link.layer || beyond)
         .sort((a, b) => a.layer - b.layer);
   // A line without a figure has a place to tap instead, names keep clear of both.
   const figures = distant ? [] : links.filter((link) => link.direct);
@@ -847,6 +850,7 @@ export function Network({
       if (
         isDim(id) &&
         (dense ||
+          !beyond ||
           boxes.some((box) =>
             covered(box, {
               x: x - view.x,
@@ -872,7 +876,10 @@ export function Network({
             className="lone-caption"
             style={{
               left: width / 2 + view.x,
-              top: Math.min(...lone.map((node) => node.y)) - 26,
+              // Among the lights, names end right above the row.
+              top: compact
+                ? Math.max(...lone.map((node) => node.y)) + 12
+                : Math.min(...lone.map((node) => node.y)) - 26,
             }}
           >
             Noch ohne erfasste Beziehungen
@@ -1103,7 +1110,9 @@ export function Network({
       <div className="legend">
         {Object.entries(categories)
           .filter(([kind]) =>
-            graph.institutions.some((node) => node.kind === kind),
+            graph.institutions.some(
+              (node) => node.kind === kind && (beyond || isMember(node.id)),
+            ),
           )
           .map(([, c]) => (
             <span key={c.label}>

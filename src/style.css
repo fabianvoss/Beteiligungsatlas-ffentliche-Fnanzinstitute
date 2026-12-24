@@ -103,7 +103,7 @@ header {
 }
 header .wrap {
   padding: 0 var(--pad);
-  height: 78px;
+  height: 58px;
   justify-content: space-between;
 }
 .brand {
@@ -133,7 +133,7 @@ header .wrap {
 .search input {
   min-width: 0;
   width: 100%;
-  padding: 11px 0;
+  padding: 8px 0;
   outline: none;
   color: white;
 }
@@ -192,17 +192,6 @@ main {
   flex-direction: column;
   position: relative;
 }
-.heading {
-  padding: clamp(22px, 3.8vh, 52px) var(--pad) 0;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.heading p {
-  color: #c6c7d4;
-  font-size: 16px;
-  letter-spacing: -0.2px;
-  margin: 6px 0 11px;
-}
 .date {
   font-size: 13px;
   color: var(--muted);
@@ -236,14 +225,14 @@ main {
 .legend,
 .zoom {
   position: absolute;
-  bottom: 28px;
-  height: 49px;
+  bottom: 7px;
+  height: 38px;
 }
 .legend {
   left: var(--pad);
   gap: 21px;
   color: #c5c6d3;
-  font-size: 13px;
+  font-size: 12px;
 }
 .legend span {
   gap: 8px;
@@ -255,10 +244,10 @@ main {
 }
 .zoom {
   right: var(--pad);
-  padding: 4px 8px;
+  padding: 2px 6px;
 }
 .zoom button {
-  padding: 10px;
+  padding: 8px;
   color: #d7d8e6;
 }
 .zoom button:last-child {
@@ -280,7 +269,7 @@ main {
 .viewport {
   flex: 1;
   position: relative;
-  min-height: 415px;
+  min-height: 320px;
   user-select: none;
   touch-action: none;
   cursor: grab;
@@ -765,9 +754,6 @@ details {
     font-size: 13px;
     padding: 3px 7px;
   }
-  .viewport {
-    min-height: 510px;
-  }
 }
 @media (max-width: 760px) {
   :root {
@@ -955,56 +941,85 @@ details {
     gap: 3px;
   }
 }
+/* One line for the title and what belongs to it. */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 7px var(--pad) 0;
+}
+.map .focused .heading {
+  flex: 1;
+  min-width: 0;
+}
 .map h1 {
-  font-size: clamp(28px, 3vw, 44px);
-  letter-spacing: -0.045em;
+  font-size: 22px;
+  letter-spacing: -0.03em;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .map .heading > div:first-child {
-  min-height: 104px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 7px;
+  align-items: baseline;
+  gap: 16px;
 }
-.preview {
-  position: relative;
-  padding-right: 215px;
+.map .focused .heading > .preview {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
 }
-.title p span {
-  display: block;
-}
-.preview .back,
-.preview .profile {
-  font-size: 14px;
+.preview .back {
+  width: 36px;
+  height: 40px;
+  margin-left: -9px;
+  flex: none;
   color: var(--blue);
 }
+.preview .title {
+  flex: 1;
+  min-width: 0;
+}
+.preview p {
+  display: flex;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #c6c7d4;
+  white-space: nowrap;
+}
+/* On one line the long name comes last, where it may be cut off. */
+.title p span + span {
+  order: -1;
+  flex: none;
+}
+.title p span + span:after {
+  content: "·";
+  margin: 0 6px;
+}
+.title p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .preview .actions {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  flex: none;
   display: flex;
   gap: 8px;
 }
 .preview .actions button {
   border: 1px solid var(--line);
   border-radius: 30px;
-  height: 40px;
-}
-.preview .profile {
-  padding: 0 14px;
-  white-space: pre;
-}
-.preview .release {
-  width: 40px;
+  height: 38px;
+  font-size: 14px;
   color: #d5d6e2;
 }
-.preview p {
-  margin: 0;
-  font-size: 14px;
+.preview .profile {
+  padding: 0 15px 0 12px;
+  gap: 7px;
+}
+.preview .release {
+  width: 38px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .moving button {
@@ -1017,73 +1032,53 @@ details {
     transition: d 0.35s ease;
   }
 }
-@media (max-width: 1050px) {
-  .map h1 {
-    font-size: 26px;
-  }
-  .preview p {
-    max-width: 320px;
-  }
-}
 @media (max-width: 760px) {
-  /* One line for the title and what belongs to it. */
   .controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    min-height: 0;
     padding: 8px 10px 0 var(--pad);
   }
   .controls.focused {
-    display: block;
     padding: 8px 6px 0;
   }
-  .map .heading {
-    padding: 0;
-  }
   .map .heading > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     gap: 2px;
     min-height: 48px;
   }
   .map h1 {
     font-size: 19px;
-  }
-  .focused .heading {
-    display: block;
+    line-height: 1.15;
   }
   .map .focused .heading > .preview {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 2px;
-    padding: 0;
-    position: static;
   }
   .preview .back {
     width: 40px;
     height: 44px;
-    flex: none;
-  }
-  .preview .title {
-    flex: 1;
-    min-width: 0;
+    margin: 0;
   }
   .map .preview p {
+    display: block;
     font-size: 12px;
     line-height: 1.3;
   }
   .title p span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: block;
+  }
+  .title p span + span:after {
+    content: none;
   }
   .preview .actions {
-    position: static;
-    transform: none;
     gap: 4px;
     margin-left: 4px;
   }
   .map .preview .actions button {
     width: 40px;
+    height: 40px;
     padding: 0;
   }
   .preview .shown {
@@ -1117,15 +1112,15 @@ details {
 }
 
 @media (min-width: 761px) and (max-width: 950px) {
-  .map .legend {
-    position: static;
-    height: auto;
-    margin: 8px auto;
+  /* No room for the long name, which the profile shows as well. */
+  .title p span:first-child:not(:last-child),
+  .title p span + span:after {
+    display: none;
   }
 }
 
 .map main {
-  padding-bottom: 86px;
+  padding-bottom: 50px;
 }
 .date i,
 .legend i {
@@ -1232,8 +1227,8 @@ details {
 h2 .name {
   letter-spacing: inherit;
 }
-@media (max-width: 930px) {
-  .coverage span span {
+@media (max-width: 1050px) {
+  .resources .on-wide {
     display: none;
   }
 }
@@ -1250,11 +1245,10 @@ h2 .name {
 
 .relationship-filters {
   position: relative;
-  align-self: flex-start;
-  margin: 0 var(--pad) 4px;
-  font-size: 13px;
+  margin: 0;
   z-index: 3;
-  color: #c5c6d3;
+  font-size: inherit;
+  color: inherit;
 }
 .relationship-filters summary {
   cursor: pointer;
@@ -1265,6 +1259,8 @@ h2 .name {
 }
 .relationship-filters > div {
   position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   min-width: max-content;
   display: grid;
   gap: 8px;
@@ -1282,30 +1278,10 @@ h2 .name {
 .legend {
   flex-wrap: wrap;
   max-width: calc(100% - var(--pad) - 155px);
-  gap: 5px 16px;
+  gap: 0 16px;
+  align-content: center;
 }
 
-.view-toolbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0 var(--pad) 8px;
-}
-.view-switch {
-  border: 1px solid var(--line);
-}
-.view-switch button[aria-pressed="true"] {
-  color: #fff;
-  background: #ffffff19;
-}
-.view-toolbar .relationship-filters {
-  margin: 0;
-  align-self: center;
-}
-.view-switch button {
-  gap: 7px;
-}
 .relationship-filters summary {
   list-style: none;
 }
@@ -1466,9 +1442,6 @@ h2 .name {
 @media (max-width: 760px) {
   .relationship-filters {
     position: static;
-    margin: 0;
-    align-self: center;
-    color: inherit;
   }
   .relationship-filters summary {
     min-width: 40px;
