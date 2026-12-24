@@ -677,7 +677,12 @@ export function Network({
     const { column, cards, places, floor } = arranged!;
     const result = new Map<string, Point & { hidden?: boolean }>();
     const hub = named.find(({ id }) => id === active);
-    const taken = named.map(symbolOf);
+    // The focused symbol is larger than those around it.
+    const taken = named.map((node) =>
+      node === hub
+        ? { ...symbolOf(node), ...sizeOf("symbol " + node.id) }
+        : symbolOf(node),
+    );
     if (hub) {
       const size = sizeOf("name " + hub.id);
       const at = {

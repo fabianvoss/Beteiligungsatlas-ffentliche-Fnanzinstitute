@@ -591,6 +591,18 @@
           "source": "nordlb-stv-voris",
           "location": "§ 3 Abs. 3 Satz 1",
           "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+        },
+        {
+          "source": "sisy-eu-sa49094",
+          "location": "Rn. 40, S. 8",
+          "extract": "Both entities are controlled by the DSGV in its function for the IPS for the savings bank sector.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sisy-nds-18-5173",
+          "location": "S. 4",
+          "extract": "haben der DSGV und zwei vom DSGV gegründete Gesellschaften (FIDES Delta GmbH [FIDES Delta] und FIDES Gamma GmbH [FIDES Gamma])",
+          "asOf": "2025-12-31"
         }
       ],
       "structure": "nicht erfasst",
@@ -612,6 +624,26 @@
             "source": "bank",
             "location": "Anm. 4",
             "extract": "Fides Gamma: […] DSGV/Sparkassen"
+          }
+        ]
+      },
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "sisy-nordlb-konzern-2025",
+            "location": "Tabelle 12, S. 127",
+            "extract": "FIDES Gamma GmbH, Berlin und FIDES Delta GmbH, Berlin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "sisy-nordlb-konzern-2025",
+            "location": "Tabelle 12, S. 127",
+            "extract": "FIDES Gamma GmbH, Berlin und FIDES Delta GmbH, Berlin"
           }
         ]
       }
@@ -644,6 +676,18 @@
           "source": "nordlb-stv-voris",
           "location": "§ 3 Abs. 3 Satz 1",
           "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+        },
+        {
+          "source": "sisy-eu-sa49094",
+          "location": "Rn. 40, S. 8",
+          "extract": "Both entities are controlled by the DSGV in its function for the IPS for the savings bank sector.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sisy-nds-18-5173",
+          "location": "S. 4",
+          "extract": "haben der DSGV und zwei vom DSGV gegründete Gesellschaften (FIDES Delta GmbH [FIDES Delta] und FIDES Gamma GmbH [FIDES Gamma])",
+          "asOf": "2025-12-31"
         }
       ],
       "structure": "nicht erfasst",
@@ -665,6 +709,26 @@
             "source": "bank",
             "location": "Anm. 5",
             "extract": "Fides Delta: […] DSGV/Landesbanken"
+          }
+        ]
+      },
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "sisy-nordlb-konzern-2025",
+            "location": "Tabelle 12, S. 127",
+            "extract": "FIDES Gamma GmbH, Berlin und FIDES Delta GmbH, Berlin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "sisy-nordlb-konzern-2025",
+            "location": "Tabelle 12, S. 127",
+            "extract": "FIDES Gamma GmbH, Berlin und FIDES Delta GmbH, Berlin"
           }
         ]
       }

@@ -17,6 +17,7 @@ import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
 import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import sicherungssystem from "../data/sicherungssystem-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -61,6 +62,7 @@ const versions = loadAtlasVersions([
       nbank,
       vgh,
       nordlbBeteiligungen,
+      sicherungssystem,
     ),
   },
 ]);

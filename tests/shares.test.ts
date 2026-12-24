@@ -1062,7 +1062,7 @@ test("Ein Anteil in der Hand eines Treuhänders wird dem Treugeber nicht angerec
   // A member of the settlor reaches the trustee's stake in the same way.
   assert.deepEqual(
     atlas.capitalShare("svn", "helaba").trusts.map((r) => r.id),
-    ["beta-dsgv-ev-treuhand"],
+    ["beta-dsgv-ev-treuhand", "svn-alpha-treuhand"],
   );
 });
 

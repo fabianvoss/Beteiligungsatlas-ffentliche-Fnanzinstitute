@@ -699,6 +699,17 @@ function Entrusted({
   const heading = useId();
   const trustees = atlas.entrusted(source, target);
   if (!trustees.length) return null;
+  /** A trustee of several holds its stake for them together. */
+  const shared = trustees.filter((trustee) =>
+    atlas
+      .profile(trustee)
+      .institutionalConnections.some(
+        (r) =>
+          r.target === trustee &&
+          r.source !== source &&
+          r.kinds.includes("Treuhand"),
+      ),
+  );
   return (
     <section aria-labelledby={heading}>
       <h3 id={heading}>Über Treuhänder</h3>
@@ -711,6 +722,13 @@ function Entrusted({
           select={select}
         />
       ))}
+      {shared.length > 0 && (
+        <p>
+          {shared.map(short).join(" und ")}{" "}
+          {shared.length > 1 ? "handeln" : "handelt"} für mehrere Treugeber. Wie
+          viel davon auf {short(source)} entfällt, ist nicht bekannt.
+        </p>
+      )}
       <p>
         Zählt für {short(source)} nicht als eigenes Kapital. Rechenweg und
         Nachweise stehen beim Treuhänder.
