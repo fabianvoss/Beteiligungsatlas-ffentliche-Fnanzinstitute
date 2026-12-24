@@ -63,6 +63,8 @@ pnpm test
 
 `pnpm test` prüft die Typen, führt die Fachtests aus, baut die Datei und prüft sie auf Desktop- und Handybreite bei deaktiviertem Netz. Einzelaufrufe sind `pnpm typecheck`, `pnpm test:domain`, `pnpm build` und `pnpm test:browser`. Mit installiertem Chrome kann der Browserdownload entfallen (`CHROME_CHANNEL=chrome pnpm test`).
 
+`pnpm belege [Datendatei …]` gleicht die Belegauszüge mit den Originalen im Netz ab. Der Lauf braucht `pdftotext` und gehört nicht zur CI, siehe [Recherche](docs/agents/recherche.md#prüfungen-vor-dem-push).
+
 Bei einem Push auf `main` veröffentlicht GitHub Actions die geprüfte Datei über GitHub Pages (Quelle „GitHub Actions“). Für den Test der Veröffentlichung in einem frischen Browserkontext folgenden Aufruf verwenden.
 
 ```sh

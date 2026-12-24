@@ -41,11 +41,14 @@ DSGV-Rangliste 2025: 36 Zeilen mit „SVN“ und die Weser-Elbe Sparkasse („HS
 
 **Schema:** trägt den Fall ohne Änderung. Sparkasse ist `Bank`, Zweckverband `Verband`, Landkreis und Stadt sind `Kommune`; Mitgliedschaft und Trägerschaft gibt es. Das Beteiligungsverhältnis im Zweckverband steht als Einordnung, weil ein `quote` eine Kapitalquote wäre.
 
+Nachtrag 2026-12-24: Überholt ist, dass das Beteiligungsverhältnis nur als Einordnung steht: Seit #64 (`a8e63ca`) ist es als Verbandsanteil erfasst ([ADR-0006](../adr/0006-verbandsanteile-in-beteiligungsketten.md)).
+
 **Dateilayout:** trägt, mit Ergänzungen.
 
 - Alle Sparkassen können in dieselbe Datei. Sie wird bei rund 37 Fällen mehrere tausend Zeilen lang; eine Teilung in Fragmente je Paket geht mit `composeSnapshot`. `gaps` und die Abdeckungszeile müssen dann fortgeschrieben werden (`gaps` wird angehängt, nicht ersetzt).
 - Überholt seit Paket 1: Die Universumsdatei hatte noch keinen Lader. Den in #30 verlangten Abgleich (Vollständigkeit, doppelte Identitäten) erledigt `loadSparkassenUniverse` in [`src/sparkassen.ts`](../../src/sparkassen.ts).
 - Offen zu entscheiden: Braunschweigische Landessparkasse (in der NORD/LB), Weser-Elbe (Träger auch aus Bremen), Harburg-Buxtehude (Sitz in Hamburg) und Burgdorf (am Stichtag erfassen).
+  - Nachtrag 2026-12-24: Entschieden und erfasst mit [#73](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/pull/73), siehe Paket 5.
 
 ## Paket 1 (#30), Recherche am 23.12.2026
 
@@ -71,6 +74,8 @@ Der Aufwand ist Uhrzeit bei parallel laufenden Abrufen, aufgeteilt nach Augenma�
 - **Suchmaschinen** finden Satzungen selten direkt. Der Weg über das Amtsblatt-Archiv des Trägers ist verlässlicher.
 - **Kleine Städte mit eigener Sparkasse** sind am schwersten: Die Stadt Barsinghausen macht heute [in der Calenberger Zeitung](https://www.barsinghausen.de/rathaus/buergerservice/veroeffentlichungen/bekanntmachungen/) bekannt, nicht im Gemeinsamen Amtsblatt der Region Hannover. Ob das 2014 galt, ist offen.
 - **Für spätere Pakete:** Der Sparkassenzweckverband Rotenburg Osterholz hat seine Verbandsordnung am 18.11.2025 geändert. Für Emden und Cuxhaven wurde bei kurzer Suche kein Satzungstext gefunden.
+
+Nachtrag 2026-12-24: Die offenen Mitglieder von Scheeßel sind mit #48 erfasst, siehe den Abschnitt zu den Mitgliedskommunen.
 
 ## Paket 2 (#30), Recherche am 23.12.2026
 
@@ -100,6 +105,8 @@ Für #48: Das Ratsinformationssystem der Stadt Celle enthält eine [Beschlussvor
 Zurückgestellt: Northeim (Träger nur im Jahresabschluss gefunden), Emden und Cuxhaven (Satzungstext nicht gefunden).
 
 Die Auszüge aus dem Amtsblatt Rotenburg 23/2017 sind am Seitenbild geprüft, weil der automatische Vergleich mit der Textebene scheitert.
+
+Nachtrag 2026-12-24: Northeim, Emden und Cuxhaven sind nicht mehr zurückgestellt, sie sind mit Paket 3 und Paket 5 erfasst. Die Mitglieder von Celle-Gifhorn-Wolfsburg und Nienburg sind mit #48 erfasst.
 
 ## Paket 3 (#30), Recherche am 23.12.2026
 
@@ -153,6 +160,8 @@ Was geholfen hat:
 Nebenwirkung: `tests/map-readability.spec.ts:130` schlug mit dem größeren Netz fehl (eine Linie überdeckte eine andere); auf `main` in `src/network.tsx` behoben.
 
 Nachtrag aus der Belegprüfung (23.12.2026): Geratene Adressmuster verfehlten beim Amtsblatt des Landkreises Uelzen 2014 und 2015 ganz; die [Archivseite](https://www.landkreis-uelzen.de/desktopdefault.aspx/tabid-37/) verlinkt alle Ausgaben. In Osnabrück fehlte in der Linkliste die Ausgabe Nr. 30/2026 mit einer Änderung der Verbandsordnung nach dem Stichtag. Die neueste Ausgabe vor dem Abschluss noch einmal gezielt prüfen.
+
+Nachtrag 2026-12-24: Überholt für Oldenburg: Die Anteile aller acht Mitglieder sind mit #48 (`8e9bb36`) erfasst, siehe unten. Hameln-Weserbergland bleibt offen.
 
 ## Paket 5 (#30), Recherche am 23.12.2026
 
