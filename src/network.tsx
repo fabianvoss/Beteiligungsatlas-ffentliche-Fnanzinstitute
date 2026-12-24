@@ -577,7 +577,8 @@ export function Network({
   const symbolOf = (node: (typeof visible)[number]) => ({
     x: node.x - view.x,
     y: node.y - view.y,
-    ...(arranged
+    // The focused symbol is larger than the listed ones around it.
+    ...(arranged && node.id !== active
       ? { width: arranged.symbol, height: arranged.symbol }
       : sizeOf("symbol " + node.id)),
   });
@@ -590,6 +591,23 @@ export function Network({
       figures,
       named.map(({ id, x, y }) => ({ x, y, ...sizeOf("symbol " + id) })),
     );
+  /**
+   * The middle of each short line between two neighbors. A name there would
+   * leave nowhere to tap the line.
+   */
+  const shortLines = () =>
+    links.flatMap(({ ends }) => {
+      if (ends.includes(active!) || !ends.every((id) => neighbors!.has(id)))
+        return [];
+      const [from, to] = ends.map((id) => nodes.get(id)!);
+      if (Math.hypot(from.x - to.x, from.y - to.y) > 160) return [];
+      return {
+        x: (from.x + to.x) / 2 - view.x,
+        y: (from.y + to.y) / 2 - view.y,
+        width: 24,
+        height: 24,
+      };
+    });
   const namesAroundFigures = () =>
     placeNames(
       named.map((node) => ({
@@ -608,6 +626,7 @@ export function Network({
         : [],
       { width, height },
       { beside, above: 10 },
+      active ? shortLines() : [],
     );
   labels = arranged ? listedNames() : namesAroundFigures();
   // Where no place for a name was free of figures, the figure moves once more.
