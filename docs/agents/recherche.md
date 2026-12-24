@@ -7,7 +7,7 @@ Gilt für jeden Rechercheauftrag und jede Belegprüfung. Ein Auftrag verweist hi
 1. **Auftrag** (Leitung): Ticket, Umfang, Branch, Modellstufe, dazu ein geplanter Blick auf die Sitzung ([Arbeitsweise](../wiki/arbeitsweise.md)). Die Recherche läuft in der Umgebung „Recherche“ ([Cloud-Umgebung](../wiki/cloud-umgebung.md)), je Paket in einer frischen Sitzung. In einem Branch arbeitet gleichzeitig nur eine Sitzung.
 2. **Recherche**: Daten, Notiz und Test nach dem Aufbau unten; Zwischenstände früh pushen. Fertig, wenn jede Institution der Grundgesamtheit erfasst oder begründet ausgelassen ist und jeder offene Punkt seine Suchorte nennt.
 3. **Belegprüfung**: ein zweiter Agent ohne Kenntnis der Erfassung prüft am Original. Der Prüfauftrag nennt die offenen Punkte; die Prüfung sucht jeden selbst, auch in anderen Jahrgängen. Fertig, wenn jeder Beleg und jeder offene Punkt ein Ergebnis hat.
-4. **Einarbeiten und prüfen** (unten), dann Entwurfs-PR gegen `main`. Commits deutsch im Imperativ. Auf die CI wartet das PR-Abo, das die Sitzung weckt; kein `sleep`.
+4. **Einarbeiten** in einer frischen Sitzung, weil die erfassende schon einen vollen Kontext hat, und **prüfen** (unten), dann Entwurfs-PR gegen `main`. Commits deutsch im Imperativ. Auf die CI wartet das PR-Abo, das die Sitzung weckt; kein `sleep`.
 5. **Merge** (Leitung), sobald die CI grün ist.
 
 ## Dateien je Land
