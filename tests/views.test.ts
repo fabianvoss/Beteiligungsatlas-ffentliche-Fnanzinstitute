@@ -1,0 +1,375 @@
+// „Einfluss“ und „Vermögen“ (#94): jede Regel an kleinen Netzen, dazu der ganze Bestand.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadAtlas } from "../src/atlas.ts";
+import { atlas } from "../src/model.ts";
+import type { NetView } from "../src/views.ts";
+import { evidence, snapshotOf, type Stake } from "./example.ts";
+
+/** Each line as "source > target": the basis points, "mindestens n" or "offen". */
+const figures = ({ stakes }: NetView) =>
+  Object.fromEntries(
+    stakes.map((s) => [
+      s.source + " > " + s.target,
+      s.total.bp ??
+        (s.known.state === "berechnet" ? "mindestens " + s.known.bp : "offen"),
+    ]),
+  );
+const owners = (view: NetView, id: string) =>
+  Object.fromEntries(
+    Object.entries(figures(view))
+      .filter(([line]) => line.endsWith("> " + id))
+      .map(([line, value]) => [line.split(" > ")[0], value]),
+  );
+const holdings = (view: NetView, id: string) =>
+  Object.fromEntries(
+    Object.entries(figures(view))
+      .filter(([line]) => line.startsWith(id + " >"))
+      .map(([line, value]) => [line.split(" > ")[1], value]),
+  );
+const load = (stakes: Stake[], extra?: Parameters<typeof snapshotOf>[1]) =>
+  loadAtlas(snapshotOf(stakes, extra));
+const trust = (source: string, target: string) => ({
+  id: source + "-" + target,
+  source,
+  target,
+  role: { value: "Treuhand", evidence },
+});
+const full = "vollständig";
+
+test("Wer mehr als 50 % hat, dem zählen deren Anteile voll, zusammen mit den eigenen", () => {
+  const net = load(
+    [
+      ["Land", "Holding", "60/100"],
+      ["X", "Holding", "40/100"],
+      ["Land", "Bank", "10/100"],
+      ["Holding", "Bank", "50/100"],
+      ["Y", "Bank", "40/100"],
+    ],
+    { structure: { Holding: full, Bank: full } },
+  );
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+    Land: 6000,
+    Y: 4000,
+  });
+  assert.deepEqual(net.influenceNet("Bank").skipped.above, ["Holding"]);
+  assert.deepEqual(holdings(net.influenceNet("Land"), "Land"), { Bank: 6000 });
+  // The wealth view multiplies as before.
+  assert.deepEqual(owners(net.assetsNet("Bank"), "Bank"), {
+    Land: 4000,
+    X: 2000,
+    Y: 4000,
+  });
+});
+
+test("Genau 50 % sind keine Mehrheit, die Gesellschaft bleibt selbst stehen", () => {
+  const net = load(
+    [
+      ["A", "Holding", "50/100"],
+      ["B", "Holding", "50/100"],
+      ["Holding", "Bank", "80/100"],
+      ["A", "Bank", "20/100"],
+      ["Bank", "Tochter", "100/100"],
+    ],
+    {
+      structure: { Holding: full, Bank: full, Tochter: full },
+      institution: { Bank: { kind: "Bank" } },
+    },
+  );
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+    Holding: 8000,
+    A: 2000,
+  });
+  // Nobody moves up: A holds the Holding itself, not what lies behind it.
+  assert.deepEqual(holdings(net.influenceNet("B"), "B"), { Holding: 5000 });
+  assert.deepEqual(holdings(net.assetsNet("B"), "B"), {
+    Bank: 4000,
+    Tochter: 4000,
+  });
+});
+
+test("Die Mehrheit kann auch erst mit den Anteilen der Beherrschten entstehen", () => {
+  const net = load(
+    [
+      ["A", "Tochter", "100/100"],
+      ["A", "Ziel", "30/100"],
+      ["Tochter", "Ziel", "30/100"],
+      ["B", "Ziel", "40/100"],
+      ["Ziel", "Enkel", "70/100"],
+    ],
+    { structure: { Tochter: full, Ziel: full } },
+  );
+  assert.deepEqual(owners(net.influenceNet("Enkel"), "Enkel"), { A: 7000 });
+});
+
+test("Bei gegenseitiger Beteiligung zählt jeder Anteil genau einmal", () => {
+  const net = load(
+    [
+      ["A", "B", "60/100"],
+      ["X", "B", "40/100"],
+      ["B", "A", "60/100"],
+      ["Y", "A", "40/100"],
+      ["A", "Ziel", "30/100"],
+      ["B", "Ziel", "70/100"],
+    ],
+    { structure: { A: full, B: full, Ziel: full } },
+  );
+  const view = net.influenceNet("Ziel");
+  const total = view.stakes
+    .filter((s) => s.target === "Ziel")
+    .reduce((sum, s) => sum + s.total.bp!, 0);
+  assert.equal(total, 10000);
+});
+
+test("Ohne Treugeber-Mehrheit und ohne Kette bleibt nichts liegen: Treuhand zählt beim Treugeber", () => {
+  const net = load(
+    [
+      ["Treuhaender", "Bank", "20/100"],
+      ["Land", "Bank", "80/100"],
+    ],
+    {
+      relationships: [trust("Geber", "Treuhaender")],
+      structure: { Bank: full },
+    },
+  );
+  const view = net.influenceNet("Bank");
+  assert.deepEqual(owners(view, "Bank"), { Geber: 2000, Land: 8000 });
+  assert.deepEqual(view.stakes.find((s) => s.source === "Geber")!.via, [
+    "Treuhaender",
+  ]);
+  assert.deepEqual(owners(net.assetsNet("Bank"), "Bank"), {
+    Geber: 2000,
+    Land: 8000,
+  });
+  // Also seen from the Treugeber, in both views.
+  assert.deepEqual(holdings(net.influenceNet("Geber"), "Geber"), {
+    Bank: 2000,
+  });
+  assert.deepEqual(holdings(net.assetsNet("Geber"), "Geber"), { Bank: 2000 });
+  assert.ok(net.influenceNet("Geber").differs);
+});
+
+test("Bei mehreren Treugebern ohne Mehrheit bleibt der Anteil nach Einfluss beim Treuhänder", () => {
+  for (const extra of [
+    // A collective node stands for several.
+    {
+      relationships: [trust("Fonds", "Treuhaender")],
+      institution: { Fonds: { collective: true } },
+    },
+    {
+      relationships: [
+        trust("Fonds", "Treuhaender"),
+        trust("Zweiter", "Treuhaender"),
+      ],
+    },
+  ]) {
+    const net = load([["Treuhaender", "Bank", "100/100"]], {
+      ...extra,
+      structure: { Bank: full },
+    });
+    assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+      Treuhaender: 10000,
+    });
+  }
+  // By wealth it is the Treugeber's, if there is exactly one node to name.
+  const net = load([["Treuhaender", "Bank", "100/100"]], {
+    relationships: [trust("Fonds", "Treuhaender")],
+    institution: { Fonds: { collective: true } },
+    structure: { Bank: full },
+  });
+  assert.deepEqual(owners(net.assetsNet("Bank"), "Bank"), { Fonds: 10000 });
+});
+
+test("Fehlt in der Kette ein belegter Anteil, heißt es mindestens, ohne jeden Anteil nur offen", () => {
+  const net = load(
+    [
+      ["Land", "Bank", "30/100"],
+      ["Land", "Holding", null],
+      ["Holding", "Bank", "20/100"],
+      ["Verein", "Bank", null],
+    ],
+    {
+      institution: { Land: { kind: "Land" } },
+    },
+  );
+  for (const view of [net.influenceNet("Bank"), net.assetsNet("Bank")]) {
+    const { Land, Verein } = owners(view, "Bank");
+    assert.equal(Land, "mindestens 3000");
+    assert.equal(Verein, "offen");
+  }
+});
+
+test("Träger ohne Anteil bleiben mit offen stehen, reine Mitgliedschaften entfallen", () => {
+  const role = (source: string, target: string, value: string) => ({
+    id: source + "-" + target,
+    source,
+    target,
+    role: { value, evidence },
+  });
+  const net = load(
+    [
+      ["Versicherer", "Tochter", "100/100"],
+      ["Tochter", "Enkel", "100/100"],
+    ],
+    {
+      relationships: [
+        role("Traeger", "Versicherer", "Trägerschaft"),
+        role("Mitglied", "Versicherer", "Mitgliedschaft"),
+        role("GP", "Versicherer", "Komplementärstellung"),
+      ],
+    },
+  );
+  for (const view of [
+    net.influenceNet("Versicherer"),
+    net.assetsNet("Versicherer"),
+  ]) {
+    assert.deepEqual(
+      view.supported.map((s) => [s.source, s.open]),
+      [["Traeger", true]],
+    );
+    assert.deepEqual(owners(view, "Versicherer"), {});
+  }
+});
+
+test("Ein Anteil am Zweckverband über 50 % zählt wie eine Mehrheit", () => {
+  const member = (source: string, share: number) => ({
+    id: source + "-zv",
+    source,
+    target: "ZV",
+    role: { value: "Mitgliedschaft", evidence },
+    associationShare: { value: share, evidence },
+  });
+  const net = load([], {
+    relationships: [
+      member("Kreis", 8800),
+      member("Stadt", 1200),
+      {
+        id: "zv-sparkasse",
+        source: "ZV",
+        target: "Sparkasse",
+        role: { value: "Trägerschaft", evidence },
+        soleHolder: true,
+      },
+    ],
+    structure: { ZV: "nicht erfasst", Sparkasse: "nicht erfasst" },
+    institution: {
+      ZV: { kind: "Verband", type: "Sparkassenzweckverband" },
+      Sparkasse: { kind: "Bank" },
+    },
+  });
+  assert.deepEqual(owners(net.influenceNet("Sparkasse"), "Sparkasse"), {
+    Kreis: 10000,
+  });
+  assert.deepEqual(owners(net.assetsNet("Sparkasse"), "Sparkasse"), {
+    Kreis: 8800,
+    Stadt: 1200,
+  });
+});
+
+test("Hinter einem Regionalverband wird nicht weiter nach oben gezählt", () => {
+  const net = load(
+    [
+      ["Sparkasse", "Verband", "60/100"],
+      ["Verband", "Bank", "100/100"],
+    ],
+    { institution: { Verband: { kind: "Verband" } } },
+  );
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+    Verband: 10000,
+  });
+});
+
+test("Die vier Fälle des Entwurfs", () => {
+  const ol = "oeffentliche-leben-oldenburg";
+  assert.deepEqual(owners(atlas.influenceNet(ol), ol), {
+    "landschaftliche-brandkasse-hannover": 9000,
+    ni: 1000,
+  });
+  assert.deepEqual(owners(atlas.assetsNet(ol), ol), {
+    "landschaftliche-brandkasse-hannover": 7200,
+    ni: 1900,
+    svn: 900,
+  });
+  for (const view of [
+    atlas.influenceNet("nordlb"),
+    atlas.assetsNet("nordlb"),
+  ]) {
+    assert.equal(owners(view, "nordlb").ni, 5811);
+    assert.equal(holdings(atlas.influenceNet("ni"), "ni").nordlb, 5811);
+  }
+  const brandkasse = "ostfriesische-brandkasse";
+  for (const view of [
+    atlas.influenceNet(brandkasse),
+    atlas.assetsNet(brandkasse),
+  ])
+    assert.deepEqual(owners(view, brandkasse), {
+      "ostfriesische-landschaft": 5000,
+      "landschaftliche-brandkasse-hannover": 2500,
+      svn: 2500,
+    });
+  for (const view of [
+    atlas.influenceNet("saarlb"),
+    atlas.assetsNet("saarlb"),
+  ]) {
+    const values = Object.values(owners(view, "saarlb"));
+    assert.ok(values.length && values.every((v) => v === "offen"));
+  }
+});
+
+test("Treuhand an der NORD/LB: Sicherungsreserve über Delta, die Fonds bleiben bei Gamma", () => {
+  const influence = owners(atlas.influenceNet("nordlb"), "nordlb");
+  assert.equal(influence.sicherungsreserve, 1189);
+  assert.equal(influence.gamma, 1189);
+  const assets = owners(atlas.assetsNet("nordlb"), "nordlb");
+  assert.equal(assets.sicherungsreserve, 1189);
+  assert.equal(assets.sparkassenstuetzungsfonds, 1189);
+});
+
+test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 100 %", () => {
+  let checked = 0;
+  for (const { id, short } of atlas.graph.institutions) {
+    const { stakes, structure, association } = atlas.profile(id);
+    const complete =
+      stakes.basis === "Kapitalquote"
+        ? structure.status === "vollständig" &&
+          stakes.rows.every((r) => r.bp !== null)
+        : stakes.basis === "Verbandsanteil"
+          ? !!association?.complete
+          : stakes.rows.length > 0;
+    if (!complete) continue;
+    checked++;
+    // What is counted. "mindestens" says that a share may yet move here.
+    const shares = atlas
+      .influenceNet(id)
+      .stakes.filter((s) => s.target === id)
+      .map((s) => s.known);
+    let min = 0;
+    let max = 0;
+    for (const share of shares) {
+      assert.equal(share.state, "berechnet", short);
+      if (share.state !== "berechnet") continue;
+      min += Number(share.min.numerator) / Number(share.min.denominator);
+      max += Number(share.max.numerator) / Number(share.max.denominator);
+    }
+    // Published quotes are rounded, so 100 % has to lie within their bounds.
+    assert.ok(min <= 1 + 1e-9 && max >= 1 - 1e-9, `${short}: ${min} – ${max}`);
+  }
+  assert.ok(checked > 80, String(checked));
+});
+
+test("Nach Einfluss zählt jeder unmittelbare Anteil genau einmal", () => {
+  for (const { id, short } of atlas.graph.institutions) {
+    const counted = atlas
+      .influenceNet(id)
+      .stakes.filter((s) => s.target === id)
+      .flatMap((s) => s.holders);
+    assert.deepEqual(
+      counted.toSorted(),
+      atlas
+        .profile(id)
+        .stakes.rows.map((r) => r.source)
+        .toSorted(),
+      short,
+    );
+  }
+});

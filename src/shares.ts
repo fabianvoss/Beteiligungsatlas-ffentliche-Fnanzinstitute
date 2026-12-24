@@ -98,6 +98,8 @@ function published(bp: number, precision: number): Share {
 }
 const unknown = { value: null, bp: null, exact: null, range: null };
 const open: Share = { state: "offen", ...unknown };
+/** A share of which nothing can be stated. */
+export const unsettled = open;
 const unrecorded: Share = { state: "nicht erfasst", ...unknown };
 /** An open share is never counted as zero: it keeps the whole result open. */
 function combine(shares: Share[], apply: typeof add): Share {
@@ -109,7 +111,7 @@ function combine(shares: Share[], apply: typeof add): Share {
     apply(known.map((s) => s.max)),
   );
 }
-const sum = (shares: Share[]) =>
+export const sum = (shares: Share[]) =>
   shares.length ? combine(shares, add) : unrecorded;
 const product = (shares: Share[]) => combine(shares, multiply);
 
@@ -147,6 +149,7 @@ export function capitalShares(
     | "capitalBasis"
     | "association"
     | "stakes"
+    | "collective"
   >,
   /** Kinds of relationships that do not count. */
   hidden: string[] = [],
@@ -767,8 +770,45 @@ export function capitalShares(
         .map((r) => r.id),
     };
   }
-  return { capitalShare, capitalChains, capitalNet, entrusted, calculate };
+  /** What the views on top of the calculation build on. */
+  const core = {
+    profile,
+    holdings,
+    below,
+    isRegional,
+    isLink,
+    trustees,
+    calculate,
+    capitalNet,
+    wholeShare: calculated(whole),
+    sponsorships: connections.filter((r) =>
+      r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
+    ),
+    /** One step from a holder to its target. */
+    step(r: Connection) {
+      const reason = openReason(r, false);
+      return {
+        share: measure(r).share,
+        reason,
+        basis: basisOf(r),
+        combined: combined(r),
+      };
+    },
+    isProven: (step: { id: string; basis: Basis }) =>
+      connections
+        .find((r) => r.id === step.id)!
+        .kinds.includes(basisKinds[step.basis]),
+  };
+  return {
+    capitalShare,
+    capitalChains,
+    capitalNet,
+    entrusted,
+    calculate,
+    core,
+  };
 }
+export type ShareCore = ReturnType<typeof capitalShares>["core"];
 export type CapitalShare = ReturnType<
   ReturnType<typeof capitalShares>["capitalShare"]
 >;

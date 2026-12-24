@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { netViews } from "./views.ts";
 import {
   add,
   capitalShares,
@@ -84,6 +85,8 @@ const institution = z.strictObject({
   ]),
   /** Set for a Verband that exists to hold a Sparkasse for its members, unlike a Regionalverband. */
   type: z.literal("Sparkassenzweckverband").optional(),
+  /** One node that stands for several, which are not recorded one by one. */
+  collective: z.literal(true).optional(),
   aliases: z.array(text).default([]),
   identity: evidence,
   context: evidence,
@@ -787,10 +790,14 @@ export function loadAtlas(input: unknown) {
     return value;
   }
   const { asOf, updated, scope, gaps, sources, coverage } = data;
-  const { capitalShare, capitalChains, capitalNet, entrusted } = capitalShares(
-    connections,
-    profile,
-  );
+  const { capitalShare, capitalChains, capitalNet, entrusted, core } =
+    capitalShares(connections, profile);
+  const views = netViews(core);
+  /** Relationships of a hidden kind do not count either. */
+  const viewsWithout = (hidden: string[]) =>
+    hidden.length
+      ? netViews(capitalShares(connections, profile, hidden).core)
+      : views;
   return {
     asOf,
     updated,
@@ -805,6 +812,10 @@ export function loadAtlas(input: unknown) {
     capitalShare,
     capitalChains,
     entrusted,
+    influenceNet: (id: string, hidden: string[] = []) =>
+      viewsWithout(hidden).influenceNet(id),
+    assetsNet: (id: string, hidden: string[] = []) =>
+      viewsWithout(hidden).assetsNet(id),
     /** Relationships of a hidden kind do not count either. */
     capitalNet: (id: string, hidden: string[] = []) =>
       hidden.length

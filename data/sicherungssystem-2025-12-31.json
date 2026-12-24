@@ -186,6 +186,7 @@
       "short": "Sparkassenstützungsfonds",
       "name": "Sparkassenstützungsfonds der Regionalverbände",
       "kind": "Unselbstständige Einheit",
+      "collective": true,
       "aliases": ["Sparkassen-Teilfonds"],
       "identity": [
         {

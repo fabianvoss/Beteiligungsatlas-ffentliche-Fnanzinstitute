@@ -1,0 +1,401 @@
+// „Einfluss“ und „Vermögen“: wer über Anteile verfügt und wem sie rechnerisch
+// gehören (ADR-0009). Gemessen wird wie in shares.ts.
+import type { RelationshipKind } from "./atlas.ts";
+import {
+  basisKinds,
+  greater,
+  sum,
+  unsettled,
+  whole,
+  type CapitalNet,
+  type Share,
+  type ShareCore,
+} from "./shares.ts";
+
+export type ViewStake = {
+  source: string;
+  target: string;
+  /** Open as soon as more than the known part is possible. */
+  total: Share;
+  /** The proven part. */
+  known: Share;
+  attributed: boolean;
+  /** The direct holders of the target whose shares this line counts. */
+  holders: string[];
+  /** Whether it runs over others at least in part. */
+  indirect: boolean;
+  /** Whether every relationship it rests on is proven at the Stichtag. */
+  proven: boolean;
+  /** What colors the line. */
+  kind: RelationshipKind;
+  /** Trustees whose holdings count at the Treugeber here. */
+  via: string[];
+  /** Ends that stand for the rest of the holder's share. */
+  elsewhere: string[];
+};
+export type NetView = {
+  stakes: ViewStake[];
+  /** Who stands between and is left out. */
+  skipped: CapitalNet["skipped"];
+  /** Trägerschaften without a share. A share is open there unless none can exist. */
+  supported: { id: string; source: string; target: string; open: boolean }[];
+  /** Whether the view shows more than the direct shares. */
+  differs: boolean;
+};
+
+const half = { numerator: 1n, denominator: 2n };
+const unique = <T>(list: T[]) => [...new Set(list)];
+const proven = (shares: Share[]) =>
+  sum(shares.filter((s) => s.state === "berechnet"));
+
+/** The color of whatever is not capital, so that it is not mistaken for capital. */
+const colorOf = (kinds: RelationshipKind[]) =>
+  kinds.find((kind) => kind !== "Kapitalbeteiligung") ?? "Kapitalbeteiligung";
+
+export function netViews(core: ShareCore) {
+  const { capitalNet, calculate, profile, trustees } = core;
+
+  /** The one Treugeber of a trustee, if there is exactly one node to name. */
+  function principalOf(id: string) {
+    const list = trustees.filter((r) => r.target === id);
+    return list.length === 1 ? list[0].source : undefined;
+  }
+  const isUnit = (id: string) =>
+    profile(id).kind === "Unselbstständige Einheit";
+
+  /** Trägerschaften of the institution or by it that no line with a share stands for. */
+  function supportedBeside(id: string, known: Set<string>) {
+    return core.sponsorships
+      .filter(
+        (r) =>
+          (r.target === id && !known.has(r.source)) ||
+          (r.source === id && !known.has(r.target)),
+      )
+      .map(({ id, source, target }) => ({
+        id,
+        source,
+        target,
+        open: !isUnit(target),
+      }));
+  }
+
+  /* Einfluss */
+
+  /** A holder of a stake. A Treuhand counts like the whole of the trustee. */
+  type Holder = {
+    source: string;
+    share: Share;
+    proven: boolean;
+    combined: boolean;
+    kind: RelationshipKind;
+    trustee?: string;
+  };
+  function holdersOf(id: string): Holder[] {
+    const principal = principalOf(id);
+    // Several behind a collective node never make a majority.
+    if (principal && !profile(principal).collective)
+      return [
+        {
+          source: principal,
+          share: core.wholeShare,
+          proven: true,
+          combined: false,
+          kind: "Treuhand",
+          trustee: id,
+        },
+      ];
+    return core.holdings(id).map((r) => {
+      const { share, reason, basis, combined } = core.step(r);
+      return {
+        source: r.source,
+        share: reason ? unsettled : share,
+        proven: reason !== "Beteiligung nicht belegt",
+        combined: combined === "zugerechnete Anteile",
+        kind: basisKinds[basis],
+      };
+    });
+  }
+
+  function influenceNet(id: string): NetView {
+    /** Behind a Regionalverband nothing is attributed further up. */
+    const above = (at: string) =>
+      core.isRegional(at) && at !== id ? [] : holdersOf(at);
+    const ancestors = (at: string) => {
+      const ids = new Set([at]);
+      for (const one of ids) for (const h of above(one)) ids.add(h.source);
+      return ids;
+    };
+    /** More than half, with what the controlled ones hold as well. */
+    function controlled(who: string, among: Set<string>) {
+      const held = new Set([who]);
+      for (let grown = true; grown;) {
+        grown = false;
+        for (const at of among) {
+          if (held.has(at)) continue;
+          const { value } = proven(
+            above(at)
+              .filter((h) => held.has(h.source))
+              .map((h) => h.share),
+          );
+          if (value && greater(value, half)) {
+            held.add(at);
+            grown = true;
+          }
+        }
+      }
+      return held;
+    }
+    /** Who a direct holder's share counts for: whoever controls it and is not controlled. */
+    function top(holder: string) {
+      const all = ancestors(holder);
+      const reach = new Map([...all].map((a) => [a, controlled(a, all)]));
+      const masters = [...all].filter(
+        (a) => a !== holder && reach.get(a)!.has(holder),
+      );
+      // In a circle of control nobody stands above the others.
+      if (masters.some((a) => reach.get(holder)!.has(a))) return holder;
+      const tops = masters.filter((a) =>
+        [...all].every(
+          (other) => !reach.get(other)!.has(a) || reach.get(a)!.has(other),
+        ),
+      );
+      return tops.toSorted()[0] ?? holder;
+    }
+    /** Whether a chain with an unknown share may add to what `from` has at `at`. */
+    function openWay(
+      from: string,
+      at: string,
+      open = false,
+      seen = new Set<string>(),
+    ): boolean {
+      return above(at).some((h) => {
+        const unknown =
+          open || (h.share.state !== "berechnet" && !taken(at, from));
+        if (h.source === from) return unknown;
+        if (seen.has(h.source)) return false;
+        return openWay(from, h.source, unknown, new Set([...seen, at]));
+      });
+    }
+    /** Whether somebody else controls this institution, so that nothing unknown moves it. */
+    const taken = (at: string, from: string) => {
+      if (at === id) return false;
+      const all = ancestors(at);
+      return [...all].some(
+        (other) =>
+          other !== at && other !== from && controlled(other, all).has(at),
+      );
+    };
+    /** The institutions below `owner` on the way to a holder, the holder included. */
+    function chain(owner: string, holder: string) {
+      const held = controlled(owner, ancestors(holder));
+      return [...ancestors(holder)].filter((a) => a !== owner && held.has(a));
+    }
+    function line(
+      source: string,
+      target: string,
+      parts: { holder: string; row: Holder; through: string[] }[],
+      open: boolean,
+    ): ViewStake {
+      const shares = parts.map((p) => p.row.share);
+      const known = proven(shares);
+      const links = parts.flatMap((p) =>
+        p.through.flatMap((at) =>
+          above(at).filter(
+            (h) => h.source === source || p.through.includes(h.source),
+          ),
+        ),
+      );
+      const via = unique(
+        [...links, ...parts.map((p) => p.row)].flatMap((h) =>
+          h.trustee ? [h.trustee] : [],
+        ),
+      );
+      return {
+        source,
+        target,
+        total: open && known.state === "berechnet" ? unsettled : sum(shares),
+        known,
+        attributed: parts.some(
+          (p) => p.row.combined && p.row.share.state === "berechnet",
+        ),
+        holders: unique(parts.map((p) => p.holder)),
+        indirect: parts.some((p) => p.holder !== source),
+        proven: parts.every((p) => p.row.proven),
+        kind: via.length
+          ? "Treuhand"
+          : colorOf([...parts.map((p) => p.row), ...links].map((h) => h.kind)),
+        via,
+        elsewhere: [],
+      };
+    }
+
+    // Owners: each direct share of the institution counts exactly once.
+    const owned = new Map<
+      string,
+      { holder: string; row: Holder; through: string[] }[]
+    >();
+    const between = new Set<string>();
+    for (const row of holdersOf(id)) {
+      if (row.trustee) continue;
+      const owner = core.isRegional(id) ? row.source : top(row.source);
+      const through = owner === row.source ? [] : chain(owner, row.source);
+      through.forEach((at) => between.add(at));
+      (owned.get(owner) ?? owned.set(owner, []).get(owner)!).push({
+        holder: row.source,
+        row,
+        through,
+      });
+    }
+    const stakes = [...owned].map(([owner, parts]) =>
+      line(owner, id, parts, openWay(owner, id)),
+    );
+
+    // Holdings: what the institution and those it controls hold together.
+    const reached = new Set([id]);
+    for (const at of reached) {
+      core.below(at).forEach((next) => reached.add(next));
+      for (const r of trustees) if (r.source === at) reached.add(r.target);
+    }
+    const passed = new Set<string>();
+    const skippedBelow: string[] = [];
+    for (const target of reached) {
+      if (target === id) continue;
+      const held = controlled(id, ancestors(target));
+      const parts = above(target)
+        .filter((row) => !row.trustee && held.has(row.source))
+        .map((row) => ({
+          holder: row.source,
+          row,
+          through: row.source === id ? [] : chain(id, row.source),
+        }));
+      if (!parts.length) continue;
+      parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
+      // What a controlled link holds stands for it.
+      if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
+      else stakes.push(line(id, target, parts, openWay(id, target)));
+    }
+
+    const trustLines = new Set(stakes.flatMap((s) => s.via));
+    const skipped = {
+      above: [...between].filter((at) => !trustLines.has(at)),
+      below: skippedBelow.filter((at) => passed.has(at)),
+    };
+    const known = new Set([
+      ...stakes.flatMap((s) => [s.source, s.target, ...s.via]),
+      ...between,
+      ...skippedBelow,
+    ]);
+    return {
+      stakes,
+      skipped,
+      supported: supportedBeside(id, known),
+      differs:
+        skipped.above.length > 0 ||
+        skipped.below.length > 0 ||
+        stakes.some((s) => s.indirect || s.via.length > 0),
+    };
+  }
+
+  /* Vermögen */
+
+  type Calculated = ReturnType<typeof calculate>;
+  type Part = {
+    share: Calculated;
+    trustee?: string;
+    partial: boolean;
+    elsewhere: string[];
+    kinds: RelationshipKind[];
+  };
+  function merge(source: string, target: string, parts: Part[]): ViewStake {
+    const shares = parts.map((p) => p.share);
+    const known = proven(shares.map((s) => s.known));
+    const partial = parts.some((p) => p.partial);
+    const paths = shares.flatMap((s) => s.paths);
+    const via = unique(parts.flatMap((p) => (p.trustee ? [p.trustee] : [])));
+    const indirect = via.length > 0 || paths.some((p) => p.steps.length > 1);
+    return {
+      source,
+      target,
+      total:
+        partial && known.state === "berechnet"
+          ? unsettled
+          : sum(shares.map((s) => s.total)),
+      known,
+      attributed: shares.some((s) => s.attributed),
+      holders: unique(paths.map((p) => p.steps.at(-1)!.source)),
+      indirect,
+      proven: paths.every((p) => p.steps.every((s) => core.isProven(s))),
+      kind: via.length ? "Treuhand" : colorOf(parts.flatMap((p) => p.kinds)),
+      via,
+      elsewhere: unique(parts.flatMap((p) => p.elsewhere)),
+    };
+  }
+  const kindsOf = (share: Calculated) =>
+    share.paths.flatMap((p) => p.steps.map((s) => basisKinds[s.basis]));
+  const group = (parts: [string, Part][]) => {
+    const groups = new Map<string, Part[]>();
+    for (const [key, part] of parts)
+      (groups.get(key) ?? groups.set(key, []).get(key)!).push(part);
+    return [...groups];
+  };
+
+  /** The net of today, only that what a trustee holds counts at the Treugeber. */
+  function assetsNet(id: string): NetView {
+    const net = capitalNet(id);
+    const owners = group(
+      net.stakes
+        .filter((s) => s.target === id)
+        .map((s): [string, Part] => {
+          const principal = principalOf(s.source);
+          return [
+            principal ?? s.source,
+            {
+              share: s.share,
+              trustee: principal && s.source,
+              partial: s.partial,
+              elsewhere: s.elsewhere,
+              kinds: kindsOf(s.share),
+            },
+          ];
+        }),
+    );
+    const held = group(
+      [
+        undefined,
+        ...trustees.filter((r) => r.source === id).map((r) => r.target),
+      ]
+        .filter((trustee) => !trustee || principalOf(trustee) === id)
+        .flatMap((trustee) =>
+          capitalNet(trustee ?? id)
+            .stakes.filter((s) => s.source === (trustee ?? id))
+            .map((s): [string, Part] => [
+              s.target,
+              {
+                share: calculate(trustee ?? id, s.target),
+                trustee,
+                partial: false,
+                elsewhere: [],
+                kinds: kindsOf(s.share),
+              },
+            ]),
+        ),
+    );
+    const stakes = [
+      ...owners.map(([source, parts]) => merge(source, id, parts)),
+      ...held.map(([target, parts]) => merge(id, target, parts)),
+    ];
+    const known = new Set([
+      ...stakes.flatMap((s) => [s.source, s.target, ...s.via]),
+      ...net.skipped.above,
+      ...net.skipped.below,
+    ]);
+    return {
+      stakes,
+      skipped: net.skipped,
+      supported: supportedBeside(id, known),
+      differs: net.differs || stakes.some((s) => s.via.length > 0),
+    };
+  }
+
+  return { influenceNet, assetsNet };
+}
