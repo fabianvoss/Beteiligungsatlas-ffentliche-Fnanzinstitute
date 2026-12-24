@@ -31,7 +31,10 @@ export async function renderAtlas(page: Page, fixture: object) {
       },
     ],
   });
-  await page.setContent('<div id="root"></div>');
+  // As in the built page: without it a phone lays the page out 980 px wide.
+  await page.setContent(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div>',
+  );
   // Styles first, as in the built page: a canvas must not be drawn before the
   // browser knows the font it is meant to carry.
   for (const file of outputFiles)

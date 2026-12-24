@@ -907,6 +907,12 @@ details {
   display: none;
   pointer-events: none;
 }
+@media (max-width: 760px) {
+  /* The panel covers the whole screen: nothing to animate behind it. */
+  body:has(dialog[open]) .glint {
+    animation-play-state: paused;
+  }
+}
 @media (min-width: 761px) {
   dialog {
     width: min(570px, 48vw);
