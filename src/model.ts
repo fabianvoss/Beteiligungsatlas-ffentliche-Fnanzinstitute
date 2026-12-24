@@ -68,9 +68,10 @@ const versions = loadAtlasVersions([
       {
         ...helaba,
         // Thüringen records the first shares in the SGVHT.
-        institutions: helaba.institutions.map(
+        // The fixture's files are empty.
+        institutions: helaba.institutions?.map(
           (institution) =>
-            thueringen.institutions.find((i) => i.id === institution.id) ??
+            thueringen.institutions?.find((i) => i.id === institution.id) ??
             institution,
         ),
       },

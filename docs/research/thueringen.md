@@ -32,7 +32,7 @@ Fusionen: Um den Stichtag wurde keine gefunden (beide Listen, Websuche).
 - Anteile am SGVHT aus dem Anteilsbesitz 2025: Mittelthüringen 2,59 %, Gotha 0,71 %, Unstrut-Hainich 0,707 % (gerundet auf 0,71 %), Sonneberg 0,57 %.
 - SV Holding: Die Anteile stammen aus der Tabelle im Anhang (63,30 / 33,03 / 3,67 %); der Lagebericht rundet auf 63,3 / 33,0 / 3,7 %.
 - Die Gesellschafterlisten von Bürgschaftsbank und MBG sind undatiert und nennen keine Quoten.
-- Test `tests/capital-net.test.ts`: Helaba hält die MBG auch mittelbar über die Bürgschaftsbank, deshalb zeigt ihr Netz mehr als die direkten Anteile. Holdings mit „Versicherung“ im Namen gelten nicht als Versicherer.
+- Tests `tests/capital-net.test.ts` und `tests/holdings.spec.ts`: Helaba hält die MBG auch mittelbar über die Bürgschaftsbank, deshalb zeigt ihr Netz mehr als die direkten Anteile. Holdings mit „Versicherung“ im Namen gelten nicht als Versicherer.
 
 ## Offene Punkte und wo gesucht wurde
 

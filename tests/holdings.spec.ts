@@ -338,7 +338,6 @@ test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await toggle.click();
   for (const name of [
     "Kreissparkasse Kusel",
-    "Helaba",
     "LBBW",
     "Provinzial Leben Hannover",
     "Sparkasse Emden",
