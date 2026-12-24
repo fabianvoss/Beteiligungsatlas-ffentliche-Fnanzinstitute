@@ -256,6 +256,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sn-sfg-ka-2025",
+      "title": "Sachsen-Finanzgruppe: Konzernabschluss 2025",
+      "publisher": "Sachsen-Finanzgruppe",
+      "url": "https://www.sachsen-finanzgruppe.de/files/2026/07/Konzernabschluss-Sachsen-Finanzgruppe_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1304,7 +1315,18 @@
       ],
       "context": [],
       "structure": "teilweise",
-      "aliases": ["BBS"]
+      "aliases": ["BBS"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "mbg-sachsen",
@@ -1313,13 +1335,63 @@
       "kind": "Gesellschaft",
       "identity": [
         {
-          "source": "sn-mbg-gremien",
-          "location": "Gesellschafter",
-          "extract": "Gesellschafter"
+          "source": "sn-sachsen-bb-2025",
+          "location": "PDF-S. 172",
+          "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH Sitz Dresden",
+          "asOf": "2024-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sc-kapitalbeteiligungsgesellschaft",
+      "short": "SC-Kapitalbeteiligung",
+      "name": "SC-Kapitalbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-chemnitz-bb-2025",
+          "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+          "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Erwirbt, hält und veräußert Unternehmensbeteiligungen.",
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Gegenstand des Unternehmens ist der Erwerb, das Halten, die Verwaltung und die Veräußerung von Unternehmensbeteiligungen im Sinne von § 1a Abs. 3 UBGG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1352,6 +1424,12 @@
             "source": "sn-sfg-anteilseigner",
             "location": "Anteilseigner",
             "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1397,6 +1475,12 @@
             "source": "sn-sfg-anteilseigner",
             "location": "Anteilseigner",
             "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1431,6 +1515,12 @@
             "source": "sn-sfg-anteilseigner",
             "location": "Anteilseigner",
             "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1486,7 +1576,14 @@
       "id": "landkreis-saechsische-schweiz-osterzgebirge-zv-elbtal-westlausitz",
       "source": "landkreis-saechsische-schweiz-osterzgebirge",
       "target": "zv-elbtal-westlausitz",
-      "context": [],
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Landkreis Sächsische Schweiz - Osterzgebirge · 2 · Stimmen",
+          "asOf": "2023-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -1504,7 +1601,14 @@
       "id": "landkreis-bautzen-zv-elbtal-westlausitz",
       "source": "landkreis-bautzen",
       "target": "zv-elbtal-westlausitz",
-      "context": [],
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Landkreis Bautzen · 1 · Stimme",
+          "asOf": "2023-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -1533,7 +1637,14 @@
       "id": "stadt-hoyerswerda-zv-elbtal-westlausitz",
       "source": "stadt-hoyerswerda",
       "target": "zv-elbtal-westlausitz",
-      "context": [],
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Stadt Hoyerswerda · 1 · Stimme",
+          "asOf": "2023-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -1891,7 +2002,7 @@
         ]
       },
       "note": {
-        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Ob er auch für das Auflösungsvermögen gilt, ist ohne die Verbandssatzung offen.",
+        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Quelle ist der Jahresabschluss des Verbandes, nicht die Satzung.",
         "evidence": [
           {
             "source": "sn-vogtland-zv-ja-2025",
@@ -1929,7 +2040,7 @@
         ]
       },
       "note": {
-        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Ob er auch für das Auflösungsvermögen gilt, ist ohne die Verbandssatzung offen.",
+        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Quelle ist der Jahresabschluss des Verbandes, nicht die Satzung.",
         "evidence": [
           {
             "source": "sn-vogtland-zv-ja-2025",
@@ -2068,7 +2179,18 @@
           }
         ]
       },
-      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "Beteiligungen beim Ostdeutschen Sparkassenverband (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-mittelsachsen-osv",
@@ -2225,6 +2347,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates mbH · 51 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2235,6 +2363,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates mbH · 51 % · S.V. Holding AG (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2253,6 +2387,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH · 49 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2263,6 +2403,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH · 49 % · S.V. Holding AG (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2287,6 +2433,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die SVH ist an der SLS und der SAS mit jeweils 100 % beteiligt.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2297,6 +2449,12 @@
             "source": "sn-sas-gb-2025",
             "location": "Anhang · PDF-S. 43",
             "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG, Dresden (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2321,6 +2479,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Die SVH ist an der SLS und der SAS mit jeweils 100 % beteiligt.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Lebensversicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2331,6 +2495,12 @@
             "source": "sn-sls-gb-2025",
             "location": "Anhang · PDF-S. 50",
             "extract": "Das Eigenkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Lebensversicherung AG, Dresden (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2349,6 +2519,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · SV pojišťovna a.s., Prag (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2359,6 +2535,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · SV pojišťovna a.s., Prag (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2377,6 +2559,12 @@
             "location": "Anteilsbesitz · PDF-S. 57",
             "extract": "BSÖ Beteiligungsgesellschaft mbH, München 55,00 SVH",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "SV Holding AG · 55 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2387,6 +2575,12 @@
             "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anteilsbesitz · PDF-S. 57",
             "extract": "BSÖ Beteiligungsgesellschaft mbH, München 55,00 SVH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "SV Holding AG · 55 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2405,6 +2599,12 @@
             "location": "Anteilsbesitz · PDF-S. 59",
             "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 45 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2415,6 +2615,12 @@
             "source": "sn-bl-gb-2025",
             "location": "Anteilsbesitz · PDF-S. 59",
             "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 45 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2438,6 +2644,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2468,6 +2680,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2485,6 +2703,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2508,6 +2732,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2538,6 +2768,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2555,6 +2791,18 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH (Transkription)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2578,6 +2826,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2608,6 +2862,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2625,6 +2885,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2644,6 +2910,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2662,6 +2934,12 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2679,6 +2957,12 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2717,14 +3001,41 @@
       "source": "lbbw",
       "target": "buergschaftsbank-sachsen",
       "context": [],
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "sn-bbs-gremien",
             "location": "Gesellschafter",
             "extract": "Landesbank Baden-Württemberg"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2796,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Stimmrechte weichen mit 18,44 % vom Kapitalanteil ab.",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2742,6 +3053,17 @@
             "source": "sn-bbs-gremien",
             "location": "Gesellschafter",
             "extract": "Ostdeutscher Sparkassenverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Sparkasse Vogtland führt eine Unterbeteiligung über den OSV an der Bürgschaftsbank Sachsen.",
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "OSV Unterbeteiligung Bürgschaftsbank Sachsen GmbH (Transkription)",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2779,14 +3101,30 @@
       "source": "lbbw",
       "target": "mbg-sachsen",
       "context": [],
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "sn-mbg-gremien",
             "location": "Gesellschafter",
             "extract": "Landesbank Baden-Württemberg"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2527,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2868,6 +3206,62 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-chemnitz-sc-kapitalbeteiligungsgesellschaft",
+      "source": "sparkasse-chemnitz",
+      "target": "sc-kapitalbeteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz […] 7.222.750 · 80,24 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 8024,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz […] 7.222.750 · 80,24 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelsachsen-sc-kapitalbeteiligungsgesellschaft",
+      "source": "sparkasse-mittelsachsen",
+      "target": "sc-kapitalbeteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH · 19,76 · Sparkasse Mittelsachsen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1976,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH · 19,76 · Sparkasse Mittelsachsen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -2928,7 +3322,7 @@
       "relationship": "Beteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "LBBW, OSV und SAB sind erfasst; die privaten und genossenschaftlichen Banken, Kammern, Verbände und Versicherer fehlen.",
+      "reason": "LBBW, OSV und SAB sind erfasst, mit Quote zum Stichtag nur die LBBW; die privaten und genossenschaftlichen Banken, Kammern, Verbände und Versicherer fehlen.",
       "evidence": [
         {
           "source": "sn-bbs-gremien",
@@ -2943,7 +3337,7 @@
       "relationship": "Beteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "LBBW, SAB, SLS und die Bürgschaftsbank sind erfasst; die privaten und genossenschaftlichen Banken, Kammern, der Verband und ein Versicherer fehlen.",
+      "reason": "LBBW, SAB, SLS und die Bürgschaftsbank sind erfasst, mit Quote zum Stichtag nur LBBW und SLS; die privaten und genossenschaftlichen Banken, Kammern, der Verband und ein Versicherer fehlen.",
       "evidence": [
         {
           "source": "sn-mbg-gremien",

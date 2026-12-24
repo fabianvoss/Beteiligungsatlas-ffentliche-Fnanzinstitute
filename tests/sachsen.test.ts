@@ -137,11 +137,11 @@ test("Förderbank, Bürgschaftsbank und MBG zeigen Träger und erfasste Gesellsc
     ["sn"],
   );
   assert.equal(link("sn", "sab").bp, null);
+  assert.equal(link("lbbw", "buergschaftsbank-sachsen").bp, 2796);
+  assert.equal(link("lbbw", "mbg-sachsen").bp, 2527);
   for (const [source, target] of [
-    ["lbbw", "buergschaftsbank-sachsen"],
     ["osv", "buergschaftsbank-sachsen"],
     ["sab", "buergschaftsbank-sachsen"],
-    ["lbbw", "mbg-sachsen"],
     ["sab", "mbg-sachsen"],
     ["buergschaftsbank-sachsen", "mbg-sachsen"],
   ]) {
@@ -149,7 +149,20 @@ test("Förderbank, Bürgschaftsbank und MBG zeigen Träger und erfasste Gesellsc
     assert.equal(r.bp, null, r.id);
     assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
   }
+  for (const id of ["buergschaftsbank-sachsen", "mbg-sachsen"])
+    assert.equal(atlas.profile(id).seats?.value, "Dresden", id);
   assert.equal(link("sv-sachsen-leben", "mbg-sachsen").bp, 493);
+});
+
+test("Die SC-Kapitalbeteiligungsgesellschaft verbindet zwei Sparkassen", () => {
+  assert.equal(
+    link("sparkasse-chemnitz", "sc-kapitalbeteiligungsgesellschaft").bp,
+    8024,
+  );
+  assert.equal(
+    link("sparkasse-mittelsachsen", "sc-kapitalbeteiligungsgesellschaft").bp,
+    1976,
+  );
 });
 
 test("Sachsen ist nur im aktuellen Stand und als teilweise erfasst geführt", () => {
