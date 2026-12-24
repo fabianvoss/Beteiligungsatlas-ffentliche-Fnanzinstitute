@@ -32,6 +32,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
 - [Sachsen-Anhalt](../research/sachsen-anhalt.md): zwölf Sparkassen, Investitionsbank, Aufnahmefälle und offene Anteile (#89, #42)
 - [Sachsen](../research/sachsen.md): zwölf Sparkassen, Sachsen-Finanzgruppe, Sparkassen-Versicherung, SAB und offene Anteile (#98)
+- [Brandenburg und Berlin](../research/brandenburg-berlin.md): elf Sparkassen, ILB, IBB, Feuersozietät, Aufnahmefälle und offene Anteile (#31)
 - [Anteile am Stammkapital des SVN](../research/svn-stammkapital-anteile.md): Quoten der Sparkassen zum 31.12.2025 und offene Fälle (#65)
 - [Mecklenburg-Vorpommern](../research/mecklenburg-vorpommern.md): Grundgesamtheit, Träger, OSV- und SZV-Anteile, LFI und offene Zweckverbandsanteile (#88)
 - [Stimmgewichte in Mitgliedschaften](../research/stimmgewichte-mitgliedschaften.md): was Satzungen zu Stimmen in Verbänden festlegen
