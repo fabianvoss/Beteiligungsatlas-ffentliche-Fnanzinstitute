@@ -34,7 +34,12 @@ export function loadSparkassenUniverse(
   atlas: ReturnType<typeof loadAtlas>,
   input: unknown,
   /** The Verbandsgebiet; free Sparkassen have shareholders instead of a Träger. */
-  area = { association: "svn", region: "Niedersachsen" },
+  area: {
+    association: string;
+    region: string;
+    /** Sparkassen of another Land in the same Verbandsgebiet, compared there. */
+    elsewhere?: string[];
+  } = { association: "svn", region: "Niedersachsen" },
 ) {
   const universe = schema.parse(input);
   unique(universe.entries.map((e) => normalize(e.name)));
@@ -63,7 +68,7 @@ export function loadSparkassenUniverse(
   // A Sparkasse counts as covered once the network shows a holder and the
   // membership in the Regionalverband.
   const covered = atlas.graph.institutions
-    .filter((i) => i.kind === "Bank")
+    .filter((i) => i.kind === "Bank" && !area.elsewhere?.includes(i.id))
     .map((i) => atlas.profile(i.id))
     .filter(
       (p) =>
