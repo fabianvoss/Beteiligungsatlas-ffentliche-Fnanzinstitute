@@ -10,11 +10,17 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  # A newer push makes a pull request's run obsolete. A run on main publishes
+  # and is never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # The same Ubuntu release as the cloud sessions, for the same browser
+    # builds, FreeType and system fonts. Move both together.
+    runs-on: ubuntu-24.04
+    # Usually 3 minutes. A slow package mirror has stretched a run to 22.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -35,7 +41,10 @@ jobs:
           path: dist
 
   iphone:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # Usually 4 minutes. A slow package mirror has stretched a run to 18, and
+    # a hanging one to 34.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +72,8 @@ jobs:
     needs: [test, iphone]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # Usually 10 seconds. deploy-pages gives up by itself after 10 minutes.
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write

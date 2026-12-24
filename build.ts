@@ -31,3 +31,6 @@ await writeFile(
 <style>/* ${fontLicense} */${content(".css")}</style></head>
 <body><div id="root"></div><script>${content(".js")}</script></body></html>`,
 );
+
+// Entwurf zu #94: eigene Seite neben dem Atlas, nirgends verlinkt.
+await import("./src/entwurf/build.ts");

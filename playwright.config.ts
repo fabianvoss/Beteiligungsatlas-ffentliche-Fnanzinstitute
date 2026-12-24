@@ -19,6 +19,8 @@ export default defineConfig({
       ? [
           {
             name: "iPhone",
+            // WebKit draws in software. Side by side, tests run out of time.
+            workers: 1,
             use: {
               ...devices["iPhone 15"],
               channel: undefined,

@@ -8,7 +8,7 @@
 - **2026-12-23**: In der Sitzung zu #29 war der Netzzugang offen. Die Websites der Sparkassen Scheeßel und Harburg-Buxtehude brachen Abrufe dennoch ab. Siehe [Recherchenotiz](../research/sparkassen-niedersachsen-referenzfall.md).
 - **2026-12-23**: `tesseract` war in der Cloud-Sitzung zu #30 Paket 4 nicht vorinstalliert, `apt-get install tesseract-ocr tesseract-ocr-deu` funktionierte. Manche Amtsblätter sind reine Bildscans (Stadt Osnabrück).
 - **2026-12-23**: Klicks auf Suchtreffer blieben auf dem iPhone wirkungslos. WebKit (Safari und alle Browser auf dem iPhone) gibt angeklickten Schaltflächen keinen Fokus, das Suchfeld schloss die Liste deshalb vor dem Klick. Die Browser-Tests liefen nur mit Chromium und zeigten das nicht. Folgerung: Schließen beim Verlassen nie allein an `onBlur` ohne `relatedTarget` hängen; `tests/search.spec.ts` ahmt das Verhalten nach.
-- **2026-12-24**: Die CI prüft zusätzlich mit WebKit und den Maßen eines iPhones (Projekt „iPhone“, Job `iphone`, zwei Teilläufe mit je einem Worker). In der Cloud-Sitzung war WebKit nicht vorinstalliert, diese Tests liefen nur in der CI eines Entwurfs-PRs. Wo WebKit installiert ist: `pnpm build && WEBKIT=1 pnpm exec playwright test --project=iPhone --trace off`. Fehlersuche ohne WebKit: Chromium mit `devices["iPhone 15"]` (ohne `defaultBrowserType`) zeigt alles, was nur an den Maßen liegt.
+- **2026-12-24**: Die CI prüft zusätzlich mit WebKit und den Maßen eines iPhones (Projekt „iPhone“, Job `iphone`, zwei Teilläufe mit je einem Worker). In der Cloud-Sitzung war WebKit nicht vorinstalliert, diese Tests liefen nur in der CI eines Entwurfs-PRs. Wo WebKit installiert ist: `pnpm build && WEBKIT=1 pnpm exec playwright test --project=iPhone --trace off`. (Teils überholt, siehe den Eintrag zum Setup-Skript unten: WebKit lässt sich nachladen.) Fehlersuche ohne WebKit: Chromium mit `devices["iPhone 15"]` (ohne `defaultBrowserType`) zeigt alles, was nur an den Maßen liegt.
 - **2026-12-24**: Was mit WebKit anders ist:
   - Tests unterscheiden nach Eigenschaften (`hasTouch`, Fensterbreite), nicht nach Projektnamen. Das iPhone-Fenster ist nur 659 px hoch, Teile des Netzes liegen darunter.
   - Kein Mausrad, und Playwright kann nur einzeln tippen. Ziehen und Aufziehen ahmt `tests/atlas.spec.ts` mit Zeigerereignissen nach.
@@ -18,5 +18,19 @@
 - **2026-12-24**: Der wandernde Lichtpunkt ließ WebKit in jedem Bild alle Symbole neu zeichnen (in der CI 240 ms je Bild, hinter dem geöffneten Profil 390 ms). Seither liegen die Linien auf einer eigenen Ebene (29 ms), und der Punkt ruht, solange das Profil den ganzen Bildschirm deckt. Folgerung: Dauerhaft laufende Animationen auf eine eigene Ebene legen.
 - **2026-12-24** (gefunden in #80): WebKit animiert den CSS-Übergang auf `d` nicht. Beim Umschalten auf mittelbare Beteiligungen springen die Linien ans Ziel, während die Symbole gleiten; kein Test deckt das ab. Offen in [#81](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/81).
 - **2026-12-24**: Belegabgleich (`pnpm belege`) über den ganzen Bestand: 2.686 Belege aus 353 Quellen. Mehrere Server brachen Abrufe aus der Cloud-Sitzung ab (unter anderem gesetze-im-internet.de, dokumente.landtag.rlp.de, helaba.com) oder antworteten mit 403 oder 404. Solche Quellen bleiben „nicht lesbar“; das Ergebnis hängt deshalb vom Ort und Zeitpunkt des Laufs ab. Node nutzt den Proxy der Sitzung nur mit `--use-env-proxy`, das pnpm-Skript setzt es.
+- **2026-12-24**: Die zum Lockfile passenden Browser (Chromium 1260, WebKit 2413) ließen sich in einer Sitzung mit unbeschränktem Netz nachladen, obwohl das Image `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` setzt. Die ganze Testfolge einschließlich iPhone lief damit ohne `CHROMIUM_PATH` grün. Geladen wird von `cdn.playwright.dev`; ob die Umgebung „Default“ das zulässt, ist nicht geprüft. Erprobtes Setup-Skript, ausgeführt im Ordner über dem Repository (in einer neuen Umgebung noch nicht gelaufen):
+
+  ```sh
+  if [ -d Beteiligungsatlas-ffentliche-Fnanzinstitute ]; then
+    (cd Beteiligungsatlas-ffentliche-Fnanzinstitute &&
+      pnpm install --frozen-lockfile &&
+      pnpm exec playwright install --with-deps chromium webkit)
+  fi
+  ```
+
+  Ohne dieses Skript gilt weiter `CHROMIUM_PATH`, oder man führt den letzten Befehl einmal in der Sitzung aus.
+
+- **2026-12-24**: Die Browser-Jobs der CI laufen seither auf `ubuntu-24.04` wie die Sitzungen (vorher `ubuntu-latest`, damals 26.04). Damit sollen Browser-Builds, FreeType und Systemschriften übereinstimmen. Beides nur zusammen anheben. In den geprüften Ansichten (Start, NORD/LB, Land Niedersachsen, SVN, mit Chromium) stammte jedes Zeichen aus der mitgelieferten IBM Plex Sans; zusätzliche Schriften waren dafür nicht nötig.
+- **2026-12-24**: WebKit-Tests nebeneinander liefen lokal in das Zeitlimit (dichte Netze). Das Projekt „iPhone“ läuft deshalb wie in der CI mit einem Worker. Die ganze Folge dauerte so knapp 8 Minuten.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
