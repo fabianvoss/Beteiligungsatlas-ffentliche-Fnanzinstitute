@@ -1,0 +1,3731 @@
+{
+  "version": 2,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen in Schleswig-Holstein mit Trägern und Aktionären · Anteile am Stammkapital des SGVSH · IB.SH · öffentliche Versicherer mit Sitz in Kiel",
+  "gaps": "In Schleswig-Holstein sind nachgeordnete Zweckverbände nur teilweise und mehrere Verbandssatzungen nicht gefunden.",
+  "sources": [
+    {
+      "id": "kreis-ploen-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024 des Kreises Plön",
+      "publisher": "Kreis Plön",
+      "url": "https://www.kreis-ploen.de/loadDocument.phtml?FID=3932.548.1&Ext=PDF",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "wesselburener-deichhausen-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024 der Gemeinde Wesselburener Deichhausen",
+      "publisher": "Gemeinde Wesselburener Deichhausen",
+      "url": "https://www.amt-buesum-wesselburen.de/angehoerige-gemeinden/wesselburener-deichhausen/beteiligungsbericht/",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "buesum-beteiligungsbericht-2026",
+      "title": "Beteiligungsbericht 2026 der Gemeinde Büsum",
+      "publisher": "Gemeinde Büsum",
+      "url": "https://www.amt-buesum-wesselburen.de/angehoerige-gemeinden/buesum/beteiligungsbericht/",
+      "version": "2026-12-02",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-lauenburg-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Herzogtum Lauenburg",
+      "url": "https://www.ksk-ratzeburg.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-elmshorn-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Elmshorn",
+      "url": "https://www.sparkasse-elmshorn.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-wedel-impressum",
+      "title": "Impressum",
+      "publisher": "Stadtsparkasse Wedel",
+      "url": "https://www.sparkasse-wedel.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-sh-gesellschafter",
+      "title": "Die MBG · Unsere Gesellschafter",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "url": "https://www.mbg-sh.de/mbg/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-sh-impressum",
+      "title": "Impressum",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "url": "https://www.mbg-sh.de/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "dsgv-rangliste-2025-sh",
+      "title": "Sparkassenrangliste 2025 · Daten zum Jahresende · Schleswig-Holstein",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sgvsh-satzung-anteile",
+      "title": "Satzung des Sparkassen- und Giroverbandes für Schleswig-Holstein · Stammkapital und Einzelanteile",
+      "publisher": "Sparkassen- und Giroverband für Schleswig-Holstein",
+      "url": "https://www.sgvsh.de/fileadmin/dokumente-verband/Verband/Satzung_SGVSH.pdf",
+      "version": "2021-05-28",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2021-07-01",
+      "to": null
+    },
+    {
+      "id": "sgvsh-sparkassen",
+      "title": "Die Sparkassen Schleswig-Holsteins",
+      "publisher": "Sparkassen- und Giroverband für Schleswig-Holstein",
+      "url": "https://www.sgvsh.de/sparkassen-schleswig-holsteins",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-holstein-satzung-2009",
+      "title": "Satzung für den Zweckverband Sparkasse Holstein (Fassung 2009 bis 2026)",
+      "publisher": "Zweckverband Sparkasse Holstein",
+      "url": "https://www.sparkasse-holstein.de/content/dam/myif/spk-holstein/work/dokumente/pdf/zweckverband/Satzung_Zweckverband_Sparkasse_Holstein_2009.pdf",
+      "version": "2009-02-24",
+      "published": "2009-03-10",
+      "retrieved": "2026-12-24",
+      "from": "2009-03-11",
+      "to": "2026-12-22"
+    },
+    {
+      "id": "spk-holstein-satzung",
+      "title": "Satzung der Sparkasse Holstein (Stand 4. Januar 2024)",
+      "publisher": "Sparkasse Holstein",
+      "url": "https://www.sparkasse-holstein.de/content/dam/myif/spk-holstein/work/dokumente/pdf/zweckverband/Satzung_Sparkasse_Holstein.pdf",
+      "version": "2024-01-04",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2024-01-04",
+      "to": null
+    },
+    {
+      "id": "zv-suedholstein-satzung",
+      "title": "Satzung für den Zweckverband Sparkasse Südholstein (Lesefassung ab 15.09.2022)",
+      "publisher": "Zweckverband Sparkasse Südholstein",
+      "url": "https://www.spk-suedholstein.de/content/dam/myif/spk-suedholstein/work/dokumente/pdf/zweckverband/Satzung/Lesefassung%20Satzung%20Zweckverband%20Sparkasse%20S%C3%BCdholstein%20ab%2015.09.2022.pdf",
+      "version": "2022-08-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2022-09-15",
+      "to": null
+    },
+    {
+      "id": "spk-suedholstein-satzung",
+      "title": "Satzung der Sparkasse Südholstein (ab 30.06.2023)",
+      "publisher": "Sparkasse Südholstein",
+      "url": "https://www.spk-suedholstein.de/content/dam/myif/spk-suedholstein/work/dokumente/pdf/zweckverband/Satzung/Satzung%20Sparkasse%20S%C3%BCdholstein%20ab%2030.06.2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2023-06-30",
+      "to": null
+    },
+    {
+      "id": "zv-nospa-satzung",
+      "title": "Satzung des Zweckverbandes Nord-Ostsee Sparkasse (Stand 1. Januar 2014)",
+      "publisher": "Zweckverband Nord-Ostsee Sparkasse",
+      "url": "https://www.nospa.de/content/dam/myif/nord-ostsee-spk/work/dokumente/pdf/ihre-sparkasse/wir-ueber-uns/Satzung_ZV_Nospa.pdf",
+      "version": "2014-01-01",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2014-01-01",
+      "to": null
+    },
+    {
+      "id": "spk-nospa-satzung",
+      "title": "Satzung der Nord-Ostsee Sparkasse (4. Änderung vom 21.06.2022)",
+      "publisher": "Nord-Ostsee Sparkasse",
+      "url": "https://www.nospa.de/content/dam/myif/nord-ostsee-spk/work/dokumente/pdf/ihre-sparkasse/wir-ueber-uns/satzung.pdf",
+      "version": "2022-06-21",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-foerde-satzung",
+      "title": "Satzung der Förde Sparkasse",
+      "publisher": "Förde Sparkasse",
+      "url": "https://www.foerde-sparkasse.de/content/dam/myif/foerde-spk/work/dokumente/pdf/preise-leistungen/satzung.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2023-06-30",
+      "to": null
+    },
+    {
+      "id": "spk-foerde-gb-2025",
+      "title": "Geschäftsbericht 2025 der Förde Sparkasse",
+      "publisher": "Förde Sparkasse",
+      "url": "https://www.foerde-sparkasse.de/content/dam/myif/foerde-spk/work/dokumente/pdf/allgemein/1%20Gesch%C3%A4ftsbericht%202025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "kreis-rdeck-haushalt-2024",
+      "title": "1. Nachtragshaushaltssatzung und Nachtragshaushaltsplan 2024 des Kreises Rendsburg-Eckernförde",
+      "publisher": "Kreis Rendsburg-Eckernförde",
+      "url": "https://www.kreis-rendsburg-eckernfoerde.de/fileadmin/download/Politik_und_Verwaltung/Politik_und_Verwaltung_des_Kreises/Haushalt/Gesamtausgaben2024/1._Nachtragshaushaltssatzung_2024_und_Nachtragshaushaltsplan_2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-westholstein-jahresabschluss-2025",
+      "title": "Jahresabschluss 2025 der Sparkasse Westholstein",
+      "publisher": "Sparkasse Westholstein",
+      "url": "https://www.spk-westholstein.de/content/dam/myif/spk-westholstein/work/dokumente/pdf/allgemein/Jahresabschluss_2025_SWH.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-wedel-jahresabschluss-2025",
+      "title": "Jahresabschluss und Lagebericht 2025 der Stadtsparkasse Wedel",
+      "publisher": "Stadtsparkasse Wedel",
+      "url": "https://www.sparkasse-wedel.de/content/dam/myif/ssk-wedel/work/dokumente/pdf/Jahresabschluss/Lagebericht/Jahresabschluss-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-lauenburg-satzung",
+      "title": "Satzung der Kreissparkasse Herzogtum Lauenburg (2022)",
+      "publisher": "Kreis Herzogtum Lauenburg",
+      "url": "https://kreis-rz.de/media/custom/3150_1260_1.PDF",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2022-09-30",
+      "to": null
+    },
+    {
+      "id": "spk-elmshorn-gb-2025",
+      "title": "Geschäftsbericht 2025 der Sparkasse Elmshorn",
+      "publisher": "Sparkasse Elmshorn",
+      "url": "https://www.sparkasse-elmshorn.de/content/dam/myif/sk-elmshorn/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-luebeck-jahresabschluss-2025",
+      "title": "Jahresabschluss zum 31. Dezember 2025 der Sparkasse zu Lübeck AG",
+      "publisher": "Sparkasse zu Lübeck AG",
+      "url": "https://www.spk-luebeck.de/content/dam/myif/spk-luebeck/work/dokumente/pdf/berichte/Jahresabschluss.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-mittelholstein-gb-2025",
+      "title": "Geschäftsbericht 2025 der Sparkasse Mittelholstein AG",
+      "publisher": "Sparkasse Mittelholstein AG",
+      "url": "https://www.spk-mittelholstein.de/content/dam/myif/spk-mittelholstein/work/dokumente/regional/pdf/ihre_sparkasse/geschaeftsbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bordesholm-lagebericht-2025",
+      "title": "Lagebericht 2025",
+      "publisher": "Bordesholmer Sparkasse AG",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/preise-leistungen/Lagebericht%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "spk-bordesholm-satzung",
+      "title": "Satzung der Bordesholmer Sparkasse AG",
+      "publisher": "Bordesholmer Sparkasse AG",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/allgemein/Satzung-Bordesholmer-Spk-AG_2023-07-31.pdf",
+      "version": "2023-07-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ibsh-gesetz",
+      "title": "Investitionsbankgesetz (IBG), zuletzt geändert am 25.07.2025",
+      "publisher": "Land Schleswig-Holstein, bereitgestellt von der IB.SH",
+      "url": "https://www.ib-sh.de/fileadmin/user_upload/downloads/allgemeines/gesetz_satzung/ib.sh_investitionsbankgesetz.pdf",
+      "version": "2025-07-25",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-08-08",
+      "to": null
+    },
+    {
+      "id": "ibsh-gb-2025",
+      "title": "Geschäftsbericht 2025 der Investitionsbank Schleswig-Holstein",
+      "publisher": "Investitionsbank Schleswig-Holstein",
+      "url": "https://www.ib-sh.de/fileadmin/user_upload/downloads/allgemeines/geschaeftsberichte/ib.sh_geschaeftsbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "provinzial-konzern",
+      "title": "Überblick Provinzial Konzern",
+      "publisher": "Provinzial Holding AG",
+      "url": "https://www.provinzial-konzern.de/ueber-uns/konzern.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "provinzial-gb-2025",
+      "title": "Konzerngeschäftsbericht 2025",
+      "publisher": "Provinzial Holding AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:87dd973a-175d-49a9-9b82-fdfb874d22fa/GB%20Konzern%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bbsh-gb-2025",
+      "title": "Geschäftsbericht 2025 der Bürgschaftsbank Schleswig-Holstein",
+      "publisher": "Bürgschaftsbank Schleswig-Holstein GmbH",
+      "url": "https://sh.ermoeglicher.de/media/documents/Gesch%C3%A4ftsbericht_2025_BB-SH.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bordesholm-mitglieder",
+      "title": "Struktur und Mitgliedschaft",
+      "publisher": "Bordesholmer Sparkasse AG",
+      "url": "https://www.bordesholmer-sparkasse.de/de/home/ihre-sparkasse/mitglieder.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bbhh-ja-2025",
+      "title": "Geschäftsbericht und Jahresabschluss 2025",
+      "publisher": "Bürgschaftsbank Hamburg GmbH",
+      "url": "https://hh.ermoeglicher.de/media/documents/bb_jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "mbg-hamburg-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "url": "https://www.mbg-hh.de/wp-content/uploads/2026/06/GB_MBG_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "sparkasse-holstein",
+      "short": "Sparkasse Holstein",
+      "name": "Sparkasse Holstein",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-holstein-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 6",
+          "extract": "Die Sparkasse Holstein mit dem Sitz in Bad Oldesloe und Eutin"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 33 · Spalte Verband · PDF-S. 1",
+          "extract": "33 Sparkasse Holstein Eutin SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Oldesloe und Eutin",
+        "evidence": [
+          {
+            "source": "spk-holstein-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 6",
+            "extract": "Die Sparkasse Holstein mit dem Sitz in Bad Oldesloe und Eutin"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-holstein-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 6",
+            "extract": "dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "foerde-sparkasse",
+      "short": "Förde Sparkasse",
+      "name": "Förde Sparkasse",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-foerde-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Förde Sparkasse mit dem Sitz in Kiel"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 35 · Spalte Verband · PDF-S. 1",
+          "extract": "35 Förde Sparkasse Kiel SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "spk-foerde-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Förde Sparkasse mit dem Sitz in Kiel"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-foerde-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Förde Sparkasse mit dem Sitz in Kiel ist eine mündelsichere, dem gemeinen Nutzen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nord-ostsee-sparkasse",
+      "short": "Nord-Ostsee Sparkasse",
+      "name": "Nord-Ostsee Sparkasse",
+      "kind": "Bank",
+      "aliases": ["Nospa", "NOSPA"],
+      "identity": [
+        {
+          "source": "spk-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 4",
+          "extract": "Die Nord-Ostsee Sparkasse mit dem Sitz in Schleswig, Husum und Flensburg"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 42 · Spalte Verband · PDF-S. 1",
+          "extract": "42 Nord-Ostsee Sparkasse Schleswig SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Schleswig, Husum und Flensburg",
+        "evidence": [
+          {
+            "source": "spk-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 4",
+            "extract": "mit dem Sitz in Schleswig, Husum und Flensburg"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 4",
+            "extract": "dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-suedholstein",
+      "short": "Sparkasse Südholstein",
+      "name": "Sparkasse Südholstein",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-suedholstein-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Sparkasse Südholstein mit dem Sitz in Neumünster"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 57 · Spalte Verband · PDF-S. 2",
+          "extract": "57 Sparkasse Südholstein Neumünster SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Neumünster",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Sparkasse Südholstein mit dem Sitz in Neumünster"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "nen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2490000000",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1a · PDF-S. 3",
+            "extract": "Das Stammkapital beträgt 24.900.000,00 Euro."
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1a · PDF-S. 3",
+            "extract": "Das Stammkapital beträgt 24.900.000,00 Euro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-westholstein",
+      "short": "Sparkasse Westholstein",
+      "name": "Sparkasse Westholstein",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-westholstein-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "Die Sparkasse Westholstein ist eine rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 112 · Spalte Verband · PDF-S. 3",
+          "extract": "112 Sparkasse Westholstein Itzehoe SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Itzehoe und Heide",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "mit Sitz in Itzehoe und Heide"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Die Sparkasse Westholstein ist eine rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-herzogtum-lauenburg",
+      "short": "Kreissparkasse Herzogtum Lauenburg",
+      "name": "Kreissparkasse Herzogtum Lauenburg",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-lauenburg-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 4",
+          "extract": "Die Kreissparkasse Herzogtum Lauenburg mit dem Sitz in Mölln"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 133 · Spalte Verband · PDF-S. 4",
+          "extract": "133 Kreissparkasse Herzogtum Lauenburg Ratzeburg SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mölln",
+        "evidence": [
+          {
+            "source": "spk-lauenburg-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 4",
+            "extract": "mit dem Sitz in Mölln"
+          },
+          {
+            "source": "spk-lauenburg-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "23879 Mölln"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-lauenburg-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 4",
+            "extract": "mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelholstein",
+      "short": "Sparkasse Mittelholstein",
+      "name": "Sparkasse Mittelholstein AG",
+      "kind": "Bank",
+      "aliases": ["Sparkasse Mittelholstein AG"],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "in der Rechtsform der Aktiengesellschaft"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 147 · Spalte Verband · PDF-S. 4",
+          "extract": "147 Sparkasse Mittelholstein AG Rendsburg SGVSH"
+        },
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "öffentliche Sparkasse des privaten Rechts in der Rechtsform der Aktiengesellschaft",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "Die HASPA Finanzholding hält zum Bilanzstichtag 49,9 % der Aktien der Sparkasse.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Anhang · PDF-S. 35",
+            "extract": "Sitz Rendsburg"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "in der Rechtsform der Aktiengesellschaft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-zu-luebeck",
+      "short": "Sparkasse zu Lübeck",
+      "name": "Sparkasse zu Lübeck AG",
+      "kind": "Bank",
+      "aliases": ["Sparkasse zu Lübeck AG"],
+      "identity": [
+        {
+          "source": "spk-luebeck-jahresabschluss-2025",
+          "location": "Deckblatt · PDF-S. 1",
+          "extract": "der Sparkasse zu Lübeck AG"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 160 · Spalte Verband · PDF-S. 4",
+          "extract": "160 Sparkasse zu Lübeck AG Lübeck SGVSH"
+        },
+        {
+          "source": "luebeck-offenlegung-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Lübeck",
+        "evidence": [
+          {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Deckblatt · PDF-S. 1",
+            "extract": "Sitz Lübeck"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Deckblatt · PDF-S. 1",
+            "extract": "der Sparkasse zu Lübeck AG"
+          }
+        ]
+      },
+      "capital": {
+        "value": "5715000000",
+        "evidence": [
+          {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Anhang · Gezeichnetes Kapital · PDF-S. 19",
+            "extract": "Das Grundkapital ist eingeteilt in 57.150 Aktien ohne Nennbetrag (Stückaktien) im anteiligen Betrag des Grundkapitals von jeweils 1.000,00 EUR."
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Anhang · Gezeichnetes Kapital · PDF-S. 19",
+            "extract": "Das Grundkapital ist eingeteilt in 57.150 Aktien ohne Nennbetrag (Stückaktien)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-elmshorn",
+      "short": "Sparkasse Elmshorn",
+      "name": "Sparkasse Elmshorn",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-elmshorn-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist die Stadt Elmshorn."
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 307 · Spalte Verband · PDF-S. 7",
+          "extract": "307 Sparkasse Elmshorn Elmshorn SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Elmshorn",
+        "evidence": [
+          {
+            "source": "spk-elmshorn-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "25335 Elmshorn"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-elmshorn-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 1",
+            "extract": "Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bordesholmer-sparkasse",
+      "short": "Bordesholmer Sparkasse",
+      "name": "Bordesholmer Sparkasse AG",
+      "kind": "Bank",
+      "aliases": ["Bordesholmer Sparkasse AG"],
+      "identity": [
+        {
+          "source": "bordesholm-lagebericht-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 2",
+          "extract": "Die Sparkasse ist ein wirtschaftlich selbstständiges Unternehmen in der Rechtsform einer Aktiengesell"
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 316 · Spalte Verband · PDF-S. 8",
+          "extract": "316 Bordesholmer Sparkasse Bordesholm SGVSH"
+        },
+        {
+          "source": "bordesholm-lagebericht-2025",
+          "location": "PDF-S. 2",
+          "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Bordesholm",
+        "evidence": [
+          {
+            "source": "bordesholm-lagebericht-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 2",
+            "extract": "Sie ist beim Amtsgericht Kiel un-"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "bordesholm-lagebericht-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 2",
+            "extract": "Unternehmen in der Rechtsform einer Aktiengesell"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000000",
+        "evidence": [
+          {
+            "source": "spk-bordesholm-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 4",
+            "extract": "Das Grundkapital der Sparkasse beträgt € 25.000.000,00."
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "spk-bordesholm-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 4",
+            "extract": "Das Grundkapital der Sparkasse beträgt € 25.000.000,00."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadtsparkasse-wedel",
+      "short": "Stadtsparkasse Wedel",
+      "name": "Stadtsparkasse Wedel",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-wedel-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "Die Stadtsparkasse Wedel (im Folgenden „Sparkasse“) ist gemäß § 1 SpkG eine Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "dsgv-rangliste-2025-sh",
+          "location": "Rang 325 · Spalte Verband · PDF-S. 8",
+          "extract": "325 Stadtsparkasse Wedel Wedel SGVSH"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Wedel",
+        "evidence": [
+          {
+            "source": "spk-wedel-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "22880 Wedel"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-wedel-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "ist gemäß § 1 SpkG eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-holstein",
+      "short": "Zweckverband Sparkasse Holstein",
+      "name": "Zweckverband Sparkasse Holstein",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-holstein-satzung-2009",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Ostholstein und Stormarn bilden einen Zweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 1 Abs. 2 · PDF-S. 3",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts ohne"
+          }
+        ]
+      },
+      "function": {
+        "value": "Träger der Sparkasse Holstein",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "Der Zweckverband ist ab dem 01.01.2006 der Träger der Sparkasse Holstein"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Verbandssatzung in der Fassung der Änderung vom 24.02.2009, gültig bis 22.12.2026",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 18 · PDF-S. 14",
+            "extract": "Diese Satzung tritt am Tage nach ihrer Bekanntmachung in Kraft."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-ostholstein",
+      "short": "Kreis Ostholstein",
+      "name": "Kreis Ostholstein",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-holstein-satzung-2009",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Ostholstein und Stormarn"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreis-stormarn",
+      "short": "Kreis Stormarn",
+      "name": "Kreis Stormarn",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-holstein-satzung-2009",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Ostholstein und Stormarn"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-suedholstein",
+      "short": "Zweckverband Sparkasse Südholstein",
+      "name": "Zweckverband Sparkasse Südholstein",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-suedholstein-satzung",
+          "location": "§ 1 Abs. 2 · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Südholstein."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Südholstein",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Der Zweckverband ist Träger der Sparkasse Südholstein."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neumünster",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 1 · PDF-S. 3",
+            "extract": "Er hat seinen Sitz in Neumünster"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-pinneberg",
+      "short": "Kreis Pinneberg",
+      "name": "Kreis Pinneberg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-suedholstein-satzung",
+          "location": "§ 3 Abs. 2 · PDF-S. 3",
+          "extract": "Kreis Pinneberg in Höhe von 31,1 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-uetersen",
+      "short": "Stadt Uetersen",
+      "name": "Stadt Uetersen",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-suedholstein-satzung",
+          "location": "§ 3 Abs. 2 · PDF-S. 3",
+          "extract": "Stadt Uetersen in Höhe von 8,9 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreis-segeberg",
+      "short": "Kreis Segeberg",
+      "name": "Kreis Segeberg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-suedholstein-satzung",
+          "location": "§ 3 Abs. 2 · PDF-S. 3",
+          "extract": "Kreis Segeberg in Höhe von 40,0 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-neumuenster",
+      "short": "Stadt Neumünster",
+      "name": "Stadt Neumünster",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-suedholstein-satzung",
+          "location": "§ 3 Abs. 2 · PDF-S. 3",
+          "extract": "Stadt Neumünster in Höhe von 20,0 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-nord-ostsee-sparkasse",
+      "short": "Zweckverband Nord-Ostsee Sparkasse",
+      "name": "Zweckverband Nord-Ostsee Sparkasse",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-nospa-satzung",
+          "location": "§ 1 Abs. 2 · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Zweckverband Nord-Ostsee Sparkasse."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Nord-Ostsee Sparkasse",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Der Zweckverband ist der Träger der Nord-Ostsee Sparkasse"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Schleswig, Husum und Flensburg",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 · PDF-S. 3",
+            "extract": "Er hat seinen Sitz in Schleswig, Husum und Flensburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-nordfriesland",
+      "short": "Kreis Nordfriesland",
+      "name": "Kreis Nordfriesland",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreis-schleswig-flensburg",
+      "short": "Kreis Schleswig-Flensburg",
+      "name": "Kreis Schleswig-Flensburg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-friedrichstadt",
+      "short": "Stadt Friedrichstadt",
+      "name": "Stadt Friedrichstadt",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-husum",
+      "short": "Stadt Husum",
+      "name": "Stadt Husum",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-schleswig",
+      "short": "Stadt Schleswig",
+      "name": "Stadt Schleswig",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-toenning",
+      "short": "Stadt Tönning",
+      "name": "Stadt Tönning",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-sylt",
+      "short": "Gemeinde Sylt",
+      "name": "Gemeinde Sylt",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-garding-st-peter-ording",
+      "short": "Zweckverband Garding/St. Peter-Ording",
+      "name": "Zweckverband Sparkasse Garding/St. Peter-Ording",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 3 Abs. 2 · PDF-S. 4",
+          "extract": "der Zweckverband Sparkasse Garding/St. Peter-Ording zu 2,56 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-flensburg",
+      "short": "Stadt Flensburg",
+      "name": "Stadt Flensburg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nospa-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-foerde-sparkasse",
+      "short": "Zweckverband Förde Sparkasse",
+      "name": "Zweckverband Förde Sparkasse",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-foerde-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Förde Sparkasse",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse"
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Der Zweckverband Förde Sparkasse ist eine Körperschaft des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "mit Sitz in Kiel ohne Gebietshoheit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kiel",
+      "short": "Landeshauptstadt Kiel",
+      "name": "Landeshauptstadt Kiel",
+      "kind": "Kommune",
+      "aliases": ["Kiel", "Stadt Kiel"],
+      "identity": [
+        {
+          "source": "spk-foerde-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 5",
+          "extract": "der von der Landeshauptstadt Kiel"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-kreis-ploen",
+      "short": "Zweckverband Sparkasse Kreis Plön",
+      "name": "Zweckverband Sparkasse Kreis Plön",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-foerde-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 5",
+          "extract": "Sparkasse Kreis Plön, dem Zweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-sparkasse-rendsburg-eckernfoerde",
+      "short": "Zweckverband Rendsburg-Eckernförde",
+      "name": "Zweckverband Sparkasse Rendsburg-Eckernförde",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-foerde-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 5",
+          "extract": "dem Zweckverband Sparkasse Rendsburg-Eckernförde"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-sparkasse-hohenwestedt",
+      "short": "Zweckverband Sparkasse Hohenwestedt",
+      "name": "Zweckverband Sparkasse Hohenwestedt",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-foerde-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 5",
+          "extract": "dem Zweckverband Sparkasse Ho"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "kreis-ploen",
+      "short": "Kreis Plön",
+      "name": "Kreis Plön",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "kreis-ploen-beteiligungsbericht-2024",
+          "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+          "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-preetz",
+      "short": "Stadt Preetz",
+      "name": "Stadt Preetz",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "kreis-ploen-beteiligungsbericht-2024",
+          "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+          "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreis-rendsburg-eckernfoerde",
+      "short": "Kreis Rendsburg-Eckernförde",
+      "name": "Kreis Rendsburg-Eckernförde",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "kreis-rdeck-haushalt-2024",
+          "location": "Übersicht Zweckverbände · PDF-S. 37",
+          "extract": "Der Haftungsanteil des Kreises"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-westholstein",
+      "short": "Zweckverband Sparkasse Westholstein",
+      "name": "Zweckverband Sparkasse Westholstein",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-westholstein-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Westholstein",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-verbandssparkasse-meldorf",
+      "short": "Zweckverband Verbandssparkasse Meldorf",
+      "name": "Zweckverband Verbandssparkasse Meldorf",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-westholstein-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "der Zweckverband Verbandssparkasse Meldorf (44 Kommunen)"
+        }
+      ],
+      "context": [
+        {
+          "source": "buesum-beteiligungsbericht-2026",
+          "location": "Verbandsmitglieder (Satzung Stand 15.02.2017): 43 verschiedene Namen, eine Gemeinde doppelt gedruckt; der Geschäftsbericht der Sparkasse nennt 44 Kommunen; nicht einzeln erfasst · PDF-S. 64",
+          "extract": "Gemeinde Albersdorf"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-landsparkasse-schenefeld",
+      "short": "Zweckverband Landsparkasse Schenefeld",
+      "name": "Sparkassenzweckverband Landsparkasse Schenefeld",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-westholstein-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "Sparkassenzweckverband Landsparkasse Schenefeld (9 Kommunen)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stiftung-sparkasse-glueckstadt",
+      "short": "Stiftung ehemalige Sparkasse in Glückstadt",
+      "name": "Stiftung ehemalige Sparkasse in Glückstadt",
+      "kind": "Stiftung",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-westholstein-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "ehemalige Sparkasse in Glückstadt als Mitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-elmshorn",
+      "short": "Stadt Elmshorn",
+      "name": "Stadt Elmshorn",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-elmshorn-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist die Stadt Elmshorn."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-wedel",
+      "short": "Stadt Wedel",
+      "name": "Stadt Wedel",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-wedel-jahresabschluss-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist die Stadt Wedel."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreis-herzogtum-lauenburg",
+      "short": "Kreis Herzogtum Lauenburg",
+      "name": "Kreis Herzogtum Lauenburg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-lauenburg-satzung",
+          "location": "§ 1 Abs. 2 · PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Kreis Herzogtum Lauenburg."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinnuetzige-sparkassenstiftung-luebeck",
+      "short": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "name": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "kind": "Stiftung",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-luebeck-jahresabschluss-2025",
+          "location": "Anhang · PDF-S. 19",
+          "extract": "Die Gemeinnützige Sparkassenstiftung zu Lübeck hält an der Sparkasse 74,0 %"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-hennstedt-wesselburen",
+      "short": "Zweckverband Sparkasse Hennstedt-Wesselburen",
+      "name": "Zweckverband Sparkasse Hennstedt-Wesselburen",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "Zweckverband Sparkasse Hennstedt-"
+        }
+      ],
+      "context": [
+        {
+          "source": "wesselburener-deichhausen-beteiligungsbericht-2024",
+          "location": "Verbandsmitglieder (Satzung Stand 12.07.2017): 53 Gemeinden und Städte, nicht einzeln erfasst · PDF-S. 45",
+          "extract": "Gemeinde Barkenholm"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stiftung-spar-und-leih-kasse-rendsburg",
+      "short": "Stiftung Spar- und Leih-Kasse Rendsburg",
+      "name": "Stiftung Spar- und Leih-Kasse in Rendsburg",
+      "kind": "Stiftung",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "die Stiftung Spar- und Leih-Kasse in Rendsburg (14,9 %)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-buedelsdorf",
+      "short": "Stadt Büdelsdorf",
+      "name": "Stadt Büdelsdorf",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "die Stadt Büdelsdorf (5,1%)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-mittelholstein",
+      "short": "Zweckverband Sparkasse Mittelholstein",
+      "name": "Zweckverband Sparkasse Mittelholstein",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "der Zweckverband Sparkasse Mittelholstein (1,7 %)"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-rendsburg",
+      "short": "Stadt Rendsburg",
+      "name": "Stadt Rendsburg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "die Stadt Rends"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadtwerke-rendsburg",
+      "short": "Stadtwerke Rendsburg",
+      "name": "Stadtwerke Rendsburg",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mittelholstein-gb-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 6",
+          "extract": "sowie die Stadtwerke Rendsburg (0,1 %)."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "wirtschaftsverein-bordesholmer-sparkasse",
+      "short": "Wirtschaftsverein Bordesholmer Sparkasse",
+      "name": "Wirtschaftsverein Bordesholmer Sparkasse Finanzholding",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "bordesholm-lagebericht-2025",
+          "location": "Lagebericht · Grundlagen · PDF-S. 2",
+          "extract": "Wirtschaftsvereins Bordesholmer Sparkasse Finanzhol"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "ibsh",
+      "short": "IB.SH",
+      "name": "Investitionsbank Schleswig-Holstein",
+      "kind": "Bank",
+      "aliases": ["Investitionsbank Schleswig-Holstein"],
+      "identity": [
+        {
+          "source": "ibsh-gesetz",
+          "location": "§ 4 Abs. 1 · PDF-S. 3",
+          "extract": "Träger der Investitionsbank Schleswig-Holstein ist das Land Schleswig-Holstein."
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "Titel · PDF-S. 1",
+            "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Lagebericht · PDF-S. 9",
+            "extract": "hat ihren Hauptsitz in Kiel."
+          }
+        ]
+      },
+      "capital": {
+        "value": "10000000000",
+        "evidence": [
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Jahresbilanz · Eigenkapital · PDF-S. 32",
+            "extract": "gezeichnetes Kapital 100.000.000,00"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "§ 2 Abs. 1 · PDF-S. 3",
+            "extract": "Die Investitionsbank Schleswig-Holstein wird mit einem Stammkapital von 100 Millionen Euro aus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-nord-brandkasse",
+      "short": "Provinzial Nord Brandkasse",
+      "name": "Provinzial Nord Brandkasse AG",
+      "kind": "Versicherer",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "provinzial-konzern",
+          "location": "Konzernunternehmen",
+          "extract": "Die Provinzial Nord Brandkasse AG ist in Schleswig-Holstein, Hamburg und Mecklenburg-Vorpommern zu Hause."
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "provinzial-konzern",
+            "location": "Konzernunternehmen",
+            "extract": "seit 2020 Konzern-Tochter mit Sitz in Kiel"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "provinzial-konzern",
+            "location": "Konzernunternehmen",
+            "extract": "Die Provinzial Nord Brandkasse AG ist in Schleswig-Holstein, Hamburg und Mecklenburg-Vorpommern zu Hause."
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-lebensversicherung",
+      "short": "Provinzial Lebensversicherung",
+      "name": "Provinzial Lebensversicherung AG",
+      "kind": "Versicherer",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "provinzial-konzern",
+          "location": "Konzernunternehmen",
+          "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "provinzial-konzern",
+            "location": "Konzernunternehmen",
+            "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "provinzial-konzern",
+            "location": "Konzernunternehmen",
+            "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-schleswig-holstein",
+      "short": "Bürgschaftsbank Schleswig-Holstein",
+      "name": "Bürgschaftsbank Schleswig-Holstein GmbH",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "bbsh-gb-2025",
+          "location": "Anhang · Vorbemerkung · PDF-S. 30",
+          "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH mit Sitz in Kiel wird"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Vorbemerkung · PDF-S. 30",
+            "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Vorbemerkung · PDF-S. 30",
+            "extract": "mit Sitz in Kiel"
+          }
+        ]
+      },
+      "capital": {
+        "value": "399500000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-schleswig-holstein",
+      "short": "MBG Schleswig-Holstein",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "mbg-sh-impressum",
+          "location": "Impressum · PDF-S. 1",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "mbg-sh-impressum",
+            "location": "Impressum · PDF-S. 1",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "mbg-sh-impressum",
+            "location": "Impressum · PDF-S. 1",
+            "extract": "24103 Kiel"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "zv-sparkasse-holstein-sparkasse-holstein",
+      "source": "zv-sparkasse-holstein",
+      "target": "sparkasse-holstein",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "Der Zweckverband ist ab dem 01.01.2006 der Träger der Sparkasse Holstein"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreis-ostholstein-zv-sparkasse-holstein",
+      "source": "kreis-ostholstein",
+      "target": "zv-sparkasse-holstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Ostholstein und Stormarn bilden einen Zweckverband"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt für die Haftung der Mitglieder untereinander, den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16). Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "Kreis Ostholstein zu 50 % und"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-stormarn-zv-sparkasse-holstein",
+      "source": "kreis-stormarn",
+      "target": "zv-sparkasse-holstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Ostholstein und Stormarn bilden einen Zweckverband"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt für die Haftung der Mitglieder untereinander, den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16). Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "Kreis Stormarn zu 50 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-suedholstein-sparkasse-suedholstein",
+      "source": "zv-sparkasse-suedholstein",
+      "target": "sparkasse-suedholstein",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Der Zweckverband ist Träger der Sparkasse Südholstein."
+          }
+        ]
+      },
+      "capital": {
+        "value": "2000000000",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1a · PDF-S. 3",
+            "extract": "Von dem Stammkapital hält der Träger 20.000.000,00 Euro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-sparkasse-suedholstein",
+      "source": "sgvsh",
+      "target": "sparkasse-suedholstein",
+      "context": [],
+      "capital": {
+        "value": "490000000",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1a · PDF-S. 3",
+            "extract": "der Sparkassen- und Giroverband für Schleswig-Holstein hält 4.900.000,00 Euro."
+          }
+        ]
+      },
+      "note": {
+        "value": "Stammkapitaleinlage des SGVSH an der Sparkasse; der SGVSH ist nicht Träger.",
+        "evidence": [
+          {
+            "source": "spk-suedholstein-satzung",
+            "location": "§ 1a · PDF-S. 3",
+            "extract": "der Sparkassen- und Giroverband für Schleswig-Holstein hält 4.900.000,00 Euro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-pinneberg-zv-sparkasse-suedholstein",
+      "source": "kreis-pinneberg",
+      "target": "zv-sparkasse-suedholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Kreis Pinneberg in Höhe von 31,1 %"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
+      "associationShare": {
+        "value": 3110,
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Kreis Pinneberg in Höhe von 31,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-uetersen-zv-sparkasse-suedholstein",
+      "source": "stadt-uetersen",
+      "target": "zv-sparkasse-suedholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Stadt Uetersen in Höhe von 8,9 %"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
+      "associationShare": {
+        "value": 890,
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Stadt Uetersen in Höhe von 8,9 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-segeberg-zv-sparkasse-suedholstein",
+      "source": "kreis-segeberg",
+      "target": "zv-sparkasse-suedholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Kreis Segeberg in Höhe von 40,0 %"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
+      "associationShare": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Kreis Segeberg in Höhe von 40,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neumuenster-zv-sparkasse-suedholstein",
+      "source": "stadt-neumuenster",
+      "target": "zv-sparkasse-suedholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Stadt Neumünster in Höhe von 20,0 %"
+          }
+        ]
+      },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "zv-suedholstein-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 3",
+            "extract": "Stadt Neumünster in Höhe von 20,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-nord-ostsee-sparkasse-nord-ostsee-sparkasse",
+      "source": "zv-nord-ostsee-sparkasse",
+      "target": "nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Der Zweckverband ist der Träger der Nord-Ostsee Sparkasse"
+          },
+          {
+            "source": "spk-nospa-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Zweckverband Nord-Ostsee Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreis-nordfriesland-zv-nord-ostsee-sparkasse",
+      "source": "kreis-nordfriesland",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 2083,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "20,83 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-schleswig-flensburg-zv-nord-ostsee-sparkasse",
+      "source": "kreis-schleswig-flensburg",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 3487,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "der Kreis Schleswig-Flensburg zu 34,87 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-friedrichstadt-zv-nord-ostsee-sparkasse",
+      "source": "stadt-friedrichstadt",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 208,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "die Stadt Friedrichstadt zu 2,08 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-husum-zv-nord-ostsee-sparkasse",
+      "source": "stadt-husum",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 884,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "8,84 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schleswig-zv-nord-ostsee-sparkasse",
+      "source": "stadt-schleswig",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 765,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "7,65 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-toenning-zv-nord-ostsee-sparkasse",
+      "source": "stadt-toenning",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 200,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "die Stadt Tönning zu 2,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sylt-zv-nord-ostsee-sparkasse",
+      "source": "gemeinde-sylt",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 621,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "die Gemeinde Sylt zu 6,21 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-garding-st-peter-ording-zv-nord-ostsee-sparkasse",
+      "source": "zv-sparkasse-garding-st-peter-ording",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 256,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "der Zweckverband Sparkasse Garding/St. Peter-Ording zu 2,56 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-flensburg-zv-nord-ostsee-sparkasse",
+      "source": "stadt-flensburg",
+      "target": "zv-nord-ostsee-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Kreise Nordfriesland und Schleswig-Flensburg, die Städte Flensburg, Fried"
+          }
+        ]
+      },
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
+      "associationShare": {
+        "value": 1496,
+        "evidence": [
+          {
+            "source": "zv-nospa-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 4",
+            "extract": "die Stadt Flensburg zu 14,96 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-foerde-sparkasse-foerde-sparkasse",
+      "source": "zv-foerde-sparkasse",
+      "target": "foerde-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-kiel-zv-foerde-sparkasse",
+      "source": "stadt-kiel",
+      "target": "zv-foerde-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse, der von der Landeshauptstadt Kiel, dem Zweckverband"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "gebildet wird."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-kreis-ploen-zv-foerde-sparkasse",
+      "source": "zv-sparkasse-kreis-ploen",
+      "target": "zv-foerde-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse, der von der Landeshauptstadt Kiel, dem Zweckverband"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "gebildet wird."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rendsburg-eckernfoerde-zv-foerde-sparkasse",
+      "source": "zv-sparkasse-rendsburg-eckernfoerde",
+      "target": "zv-foerde-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse, der von der Landeshauptstadt Kiel, dem Zweckverband"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "gebildet wird."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-hohenwestedt-zv-foerde-sparkasse",
+      "source": "zv-sparkasse-hohenwestedt",
+      "target": "zv-foerde-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Zweckverband Förde Sparkasse, der von der Landeshauptstadt Kiel, dem Zweckverband"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-foerde-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 5",
+            "extract": "gebildet wird."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-ploen-zv-sparkasse-kreis-ploen",
+      "source": "kreis-ploen",
+      "target": "zv-sparkasse-kreis-ploen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "kreis-ploen-beteiligungsbericht-2024",
+            "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+            "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
+          }
+        ]
+      },
+      "open": "Für die Verbindlichkeiten haften der Kreis zu 80 % und die Stadt Preetz zu 20 %. Belegt ist nur die Haftung, deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "stadt-preetz-zv-sparkasse-kreis-ploen",
+      "source": "stadt-preetz",
+      "target": "zv-sparkasse-kreis-ploen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "kreis-ploen-beteiligungsbericht-2024",
+            "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+            "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
+          }
+        ]
+      },
+      "open": "Für die Verbindlichkeiten haften der Kreis zu 80 % und die Stadt Preetz zu 20 %. Belegt ist nur die Haftung, deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "kreis-rendsburg-eckernfoerde-zv-sparkasse-rendsburg-eckernfoerde",
+      "source": "kreis-rendsburg-eckernfoerde",
+      "target": "zv-sparkasse-rendsburg-eckernfoerde",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "kreis-rdeck-haushalt-2024",
+            "location": "Übersicht Zweckverbände · PDF-S. 37",
+            "extract": "Der Haftungsanteil des Kreises"
+          }
+        ]
+      },
+      "open": "Der Haushaltsplan 2024 nennt einen Haftungsanteil von 48,6 %. Die übrigen Mitglieder und die Verbandssatzung wurden nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-westholstein-sparkasse-westholstein",
+      "source": "zv-sparkasse-westholstein",
+      "target": "sparkasse-westholstein",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-verbandssparkasse-meldorf-zv-sparkasse-westholstein",
+      "source": "zv-verbandssparkasse-meldorf",
+      "target": "zv-sparkasse-westholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein, dem 106 Kommunen,"
+          },
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "der Zweckverband Verbandssparkasse Meldorf (44 Kommunen)"
+          },
+          {
+            "source": "buesum-beteiligungsbericht-2026",
+            "location": "II. Erfüllung des öffentlichen Zwecks · PDF-S. 65",
+            "extract": "14,47 %."
+          }
+        ]
+      },
+      "open": "Neben diesen Mitgliedern gehören dem Zweckverband 106 Kommunen an, die hier nicht einzeln erfasst sind. Die Verbandssatzung wurde nicht gefunden. Der Zweckverband Verbandssparkasse Meldorf haftet mit 14,47 % (Beteiligungsbericht 2026 der Gemeinde Büsum, PDF-S. 65); das ist nur Haftung und deshalb kein Verbandsanteil."
+    },
+    {
+      "id": "zv-landsparkasse-schenefeld-zv-sparkasse-westholstein",
+      "source": "zv-landsparkasse-schenefeld",
+      "target": "zv-sparkasse-westholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein, dem 106 Kommunen,"
+          },
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Sparkassenzweckverband Landsparkasse Schenefeld (9 Kommunen)"
+          }
+        ]
+      },
+      "open": "Neben diesen Mitgliedern gehören dem Zweckverband 106 Kommunen an, die hier nicht einzeln erfasst sind. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "stiftung-sparkasse-glueckstadt-zv-sparkasse-westholstein",
+      "source": "stiftung-sparkasse-glueckstadt",
+      "target": "zv-sparkasse-westholstein",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein, dem 106 Kommunen,"
+          },
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "ehemalige Sparkasse in Glückstadt als Mitglieder angehören."
+          }
+        ]
+      },
+      "open": "Neben diesen Mitgliedern gehören dem Zweckverband 106 Kommunen an, die hier nicht einzeln erfasst sind. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "stadt-elmshorn-sparkasse-elmshorn",
+      "source": "stadt-elmshorn",
+      "target": "sparkasse-elmshorn",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-elmshorn-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist die Stadt Elmshorn."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-wedel-stadtsparkasse-wedel",
+      "source": "stadt-wedel",
+      "target": "stadtsparkasse-wedel",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-wedel-jahresabschluss-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist die Stadt Wedel."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreis-herzogtum-lauenburg-kreissparkasse-herzogtum-lauenburg",
+      "source": "kreis-herzogtum-lauenburg",
+      "target": "kreissparkasse-herzogtum-lauenburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-lauenburg-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Kreis Herzogtum Lauenburg."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "gemeinnuetzige-sparkassenstiftung-luebeck-sparkasse-zu-luebeck",
+      "source": "gemeinnuetzige-sparkassenstiftung-luebeck",
+      "target": "sparkasse-zu-luebeck",
+      "context": [],
+      "quote": {
+        "value": 7400,
+        "evidence": [
+          {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Anhang · PDF-S. 19",
+            "extract": "Die Gemeinnützige Sparkassenstiftung zu Lübeck hält an der Sparkasse 74,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "zv-sparkasse-hennstedt-wesselburen-sparkasse-mittelholstein",
+      "source": "zv-sparkasse-hennstedt-wesselburen",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 2030,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "Wesselburen (20,3 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "stiftung-spar-und-leih-kasse-rendsburg-sparkasse-mittelholstein",
+      "source": "stiftung-spar-und-leih-kasse-rendsburg",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 1490,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "die Stiftung Spar- und Leih-Kasse in Rendsburg (14,9 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "stadt-buedelsdorf-sparkasse-mittelholstein",
+      "source": "stadt-buedelsdorf",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 510,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "die Stadt Büdelsdorf (5,1%)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "zv-sparkasse-mittelholstein-sparkasse-mittelholstein",
+      "source": "zv-sparkasse-mittelholstein",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 170,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "der Zweckverband Sparkasse Mittelholstein (1,7 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "stadt-rendsburg-sparkasse-mittelholstein",
+      "source": "stadt-rendsburg",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 120,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "burg (1,2 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "stadtwerke-rendsburg-sparkasse-mittelholstein",
+      "source": "stadtwerke-rendsburg",
+      "target": "sparkasse-mittelholstein",
+      "context": [],
+      "quote": {
+        "value": 10,
+        "evidence": [
+          {
+            "source": "spk-mittelholstein-gb-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 6",
+            "extract": "sowie die Stadtwerke Rendsburg (0,1 %).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "wirtschaftsverein-bordesholmer-sparkasse-bordesholmer-sparkasse",
+      "source": "wirtschaftsverein-bordesholmer-sparkasse",
+      "target": "bordesholmer-sparkasse",
+      "context": [
+        {
+          "source": "bordesholm-mitglieder",
+          "location": "Seite „Struktur und Mitgliedschaft“ · PDF-S. 1",
+          "extract": "zwei Wirtschaftsvereine mit mehr als 2.400 Mitgliedern und einem Anteilswert von 85%."
+        }
+      ],
+      "quote": {
+        "value": 8500,
+        "evidence": [
+          {
+            "source": "bordesholm-lagebericht-2025",
+            "location": "Lagebericht · Grundlagen · PDF-S. 2",
+            "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100,
+      "open": "Die Website der Sparkasse nennt „zwei Wirtschaftsvereine“ mit zusammen 85 %, der Lagebericht 2025 nur den Wirtschaftsverein Bordesholmer Sparkasse Finanzholding."
+    },
+    {
+      "id": "sparkasse-holstein-sgvsh",
+      "source": "sparkasse-holstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1613,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Sparkasse Holstein 16,132964 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "bordesholmer-sparkasse-sgvsh",
+      "source": "bordesholmer-sparkasse",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 93,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Bordesholmer Sparkasse AG 0,925532 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-elmshorn-sgvsh",
+      "source": "sparkasse-elmshorn",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 206,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Sparkasse Elmshorn 2,061406 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "nord-ostsee-sparkasse-sgvsh",
+      "source": "nord-ostsee-sparkasse",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1742,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Nord-Ostsee Sparkasse 17,419454 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-westholstein-sgvsh",
+      "source": "sparkasse-westholstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 944,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Sparkasse Westholstein 9,435805 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "foerde-sparkasse-sgvsh",
+      "source": "foerde-sparkasse",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1694,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 5",
+            "extract": "Förde Sparkasse 16,939665 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-zu-luebeck-sgvsh",
+      "source": "sparkasse-zu-luebeck",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 635,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 6",
+            "extract": "Sparkasse zu Lübeck AG 6,353460 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-suedholstein-sgvsh",
+      "source": "sparkasse-suedholstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1669,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 6",
+            "extract": "Sparkasse Südholstein 16,687082 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "kreissparkasse-herzogtum-lauenburg-sgvsh",
+      "source": "kreissparkasse-herzogtum-lauenburg",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 764,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 6",
+            "extract": "Kreissparkasse Herzogtum Lauenburg 7,642381 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-mittelholstein-sgvsh",
+      "source": "sparkasse-mittelholstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 505,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 6",
+            "extract": "Sparkasse Mittelholstein AG 5,048073 %,"
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "stadtsparkasse-wedel-sgvsh",
+      "source": "stadtsparkasse-wedel",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "quote": {
+        "value": 135,
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 8 Abs. 5 · PDF-S. 6",
+            "extract": "Stadtsparkasse Wedel 1,354178 %."
+          }
+        ]
+      },
+      "open": "Einzelanteil am Stammkapital seit 01.07.2021; die Satzung nennt daneben Einlagen nach § 8 Abs. 2, die davon abweichen und hier nicht als Betrag geführt sind. Eine Änderung nach dem 28.05.2021 wurde nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-holstein-sgvsh",
+      "source": "zv-sparkasse-holstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "zv-sparkasse-suedholstein-sgvsh",
+      "source": "zv-sparkasse-suedholstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "zv-nord-ostsee-sparkasse-sgvsh",
+      "source": "zv-nord-ostsee-sparkasse",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "zv-foerde-sparkasse-sgvsh",
+      "source": "zv-foerde-sparkasse",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "zv-sparkasse-westholstein-sgvsh",
+      "source": "zv-sparkasse-westholstein",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "kreis-herzogtum-lauenburg-sgvsh",
+      "source": "kreis-herzogtum-lauenburg",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "stadt-elmshorn-sgvsh",
+      "source": "stadt-elmshorn",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "stadt-wedel-sgvsh",
+      "source": "stadt-wedel",
+      "target": "sgvsh",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sgvsh-satzung-anteile",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und die Träger von öffentlich-rechtlichen Sparkassen sind Mitglieder des Verbandes."
+          }
+        ]
+      },
+      "open": "Mitgliedschaft folgt aus der Trägerschaft; einen Anteil am Verband hat der Träger nicht."
+    },
+    {
+      "id": "sh-ibsh",
+      "source": "sh",
+      "target": "ibsh",
+      "context": [],
+      "soleHolder": true,
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "§ 4 Abs. 1 · PDF-S. 3",
+            "extract": "Träger der Investitionsbank Schleswig-Holstein ist das Land Schleswig-Holstein."
+          }
+        ]
+      },
+      "capital": {
+        "value": "10000000000",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "§ 2 Abs. 1 · PDF-S. 3",
+            "extract": "das im Eigentum des Landes Schleswig-Holstein steht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-provinzial-holding",
+      "source": "sgvsh",
+      "target": "provinzial-holding",
+      "context": [],
+      "quote": {
+        "value": 1028,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Eigentümer der Provinzial Holding AG · PDF-S. 14",
+            "extract": "dem Sparkassen- und Giroverband für Schleswig-Holstein (ca. 10,28 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "open": "Die weiteren Aktionäre liegen außerhalb dieses Pakets."
+    },
+    {
+      "id": "provinzial-holding-provinzial-nord-brandkasse",
+      "source": "provinzial-holding",
+      "target": "provinzial-nord-brandkasse",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
+            "extract": "Provinzial Nord Brandkasse AG, Kiel 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · Liste ohne Stern · PDF-S. 14",
+            "extract": "Provinzial Nord Brandkasse AG, Kiel,",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · Fußnote · PDF-S. 14",
+            "extract": "* Mittelbare Beteiligungen der Provinzial Holding AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "provinzial-holding-provinzial-lebensversicherung",
+      "source": "provinzial-holding",
+      "target": "provinzial-lebensversicherung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
+            "extract": "Provinzial Lebensversicherung AG, Kiel 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · PDF-S. 14",
+            "extract": "von der Provinzial Lebensversicherung AG mit Sitz in",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100,
+      "open": "Seite 14 des Konzernberichts markiert mittelbare Beteiligungen mit einem Stern; die Lebensversicherung steht dort außerhalb der Liste und ohne Markierung."
+    },
+    {
+      "id": "sh-buergschaftsbank-schleswig-holstein",
+      "source": "sh",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2876,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Land Schleswig-Holstein 1.149 28,76 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "114900000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Land Schleswig-Holstein 1.149 28,76 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-buergschaftsbank-schleswig-holstein",
+      "source": "sgvsh",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2058,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein 822 20,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "82200000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein 822 20,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ibsh-mbg-schleswig-holstein",
+      "source": "ibsh",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2501,
+        "evidence": [
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 47",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft"
+          },
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 47",
+            "extract": "25,01",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "buergschaftsbank-schleswig-holstein-mbg-schleswig-holstein",
+      "source": "buergschaftsbank-schleswig-holstein",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 1010,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Lagebericht · Aktiva · PDF-S. 21",
+            "extract": "Sie hält damit einen Anteil von 10,1 % am Stammkapital der MBG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sgvsh-mbg-schleswig-holstein",
+      "source": "sgvsh",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "Unsere Gesellschafter · Logo-Beschriftungen",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
+          }
+        ]
+      },
+      "open": "Die Website nennt den SGVSH als Gesellschafter. Die Höhe des Anteils ist nicht belegt; die Seite trägt kein Datum."
+    },
+    {
+      "id": "haspa-buergschaftsbank-schleswig-holstein",
+      "source": "haspa",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 718,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Hamburger Sparkasse AG, Hamburg 287 7,18",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "28700000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Hamburger Sparkasse AG, Hamburg 287 7,18",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-holstein-buergschaftsbank-hamburg",
+      "source": "sparkasse-holstein",
+      "target": "buergschaftsbank-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "Gesellschafter · Sparkassen · PDF-S. 18",
+            "extract": "Sparkasse Holstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-suedholstein-buergschaftsbank-hamburg",
+      "source": "sparkasse-suedholstein",
+      "target": "buergschaftsbank-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "Gesellschafter · Sparkassen · PDF-S. 18",
+            "extract": "Sparkasse Südholstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-holstein-mbg-hamburg",
+      "source": "sparkasse-holstein",
+      "target": "mbg-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "Gesellschafter · PDF-S. 19",
+            "extract": "Sparkasse Holstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Bürgschaftsbank Schleswig-Holstein",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die Anteile des Landes, des SGVSH und der Haspa sind erfasst; die übrigen Banken und Gesellschafter fehlen.",
+      "evidence": [
+        {
+          "source": "bbsh-gb-2025",
+          "location": "Anhang · Vorbemerkung · PDF-S. 30",
+          "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH mit Sitz in Kiel wird"
+        }
+      ]
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "MBG Schleswig-Holstein",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die IB.SH, die Bürgschaftsbank und der SGVSH sind erfasst; die Banken, Kammern und weiteren Gesellschafter fehlen.",
+      "evidence": [
+        {
+          "source": "mbg-sh-impressum",
+          "location": "Impressum · PDF-S. 1",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
+        }
+      ]
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "11 von 11 Sparkassen sind mit Trägern oder Aktionären erfasst (Holstein, Förde, Nord-Ostsee, Südholstein, Westholstein, Herzogtum Lauenburg, Mittelholstein, Lübeck, Elmshorn, Bordesholm, Wedel). Offen sind die 106 Kommunen im Zweckverband Westholstein, die Mitglieder nachgeordneter Zweckverbände, die Anteile am Zweckverband Förde Sparkasse und die Privataktionäre der Sparkasse Mittelholstein.",
+      "evidence": [
+        {
+          "source": "sgvsh-sparkassen",
+          "location": "Seite",
+          "extract": "die elf schleswig-holsteinischen Sparkassen"
+        }
+      ],
+      "universe": "Sparkassen im Verbandsgebiet des SGVSH zum 31.12.2025: elf Sparkassen der DSGV-Rangliste 2025 mit Kürzel SGVSH, dieselben elf nennt der SGVSH."
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Investitionsbank Schleswig-Holstein",
+      "relationship": "Trägerschaft und Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "reason": "Das Land ist alleiniger Träger; Stammkapital 100 Mio. Euro.",
+      "evidence": [
+        {
+          "source": "ibsh-gesetz",
+          "location": "§ 4 Abs. 1 · PDF-S. 3",
+          "extract": "Träger der Investitionsbank Schleswig-Holstein ist das Land Schleswig-Holstein."
+        }
+      ],
+      "universe": "IBG §§ 2 und 4 sowie Jahresabschluss 2025"
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Öffentliche Versicherer",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die beiden Konzerntöchter der Provinzial Holding mit Sitz in Kiel sind erfasst, ebenso die Beteiligung des SGVSH an der Holding. Deren übrige Aktionäre fehlen.",
+      "evidence": [
+        {
+          "source": "provinzial-konzern",
+          "location": "Konzernunternehmen",
+          "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+        }
+      ]
+    }
+  ]
+}

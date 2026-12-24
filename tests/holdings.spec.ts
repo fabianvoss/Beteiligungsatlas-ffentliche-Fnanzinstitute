@@ -196,11 +196,41 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, node, panel } = parts(page);
+  const { choose, toggle, figure, network, panel } = parts(page);
   await choose("Sparkasse Hannover");
   await toggle.click();
   await expect(figure("Sparkasse Hannover", "NORD/LB")).toHaveText("1,48 %");
-  await expect(node("VöV Rück")).toHaveCount(0);
+  // The faded background may show anybody, VöV Rück included, so the net itself
+  // is compared as a whole: exactly these stand in it, and no line leads to VöV Rück.
+  await expect
+    .poll(async () =>
+      (
+        await network
+          .locator(".planet:not(.fade)")
+          .evaluateAll((nodes) =>
+            nodes.map((n) => n.getAttribute("aria-label") ?? n.textContent),
+          )
+      ).sort(),
+    )
+    .toEqual(
+      [
+        "Sparkasse Hannover",
+        "Region Hannover",
+        "SVN",
+        "NORD/LB",
+        "Provinzial Leben Hannover",
+        "Landesbrandkasse Oldenburg",
+        "Ostfriesische Brandkasse",
+        "LBS NordWest",
+        "Öffentliche Sach Braunschweig",
+        "Öffentliche Leben Braunschweig",
+      ].sort(),
+    );
+  await expect(
+    network.locator(".edge:not(.fade)").filter({
+      has: page.locator("title", { hasText: "VöV Rück" }),
+    }),
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(
     panel.getByRole("button", { name: "VöV Rück" }).first(),
