@@ -1,7 +1,21 @@
-/* The way between two institutions, in the place of the net. */
-.way {
+/* The way between two institutions, in the place of the net. The net keeps its
+   size beneath, unseen, and with it where it was zoomed and moved to. */
+.net-area {
+  display: contents;
+}
+.net-area:has(> .way) {
   flex: 1;
-  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.net-area:has(> .way) > :not(.way) {
+  visibility: hidden;
+}
+.way {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -774,12 +774,14 @@ export function capitalShares(
   const core = {
     profile,
     holdings,
+    relationship: (id: string) => connections.find((r) => r.id === id)!,
     below,
     isRegional,
     isLink,
     trustees,
     calculate,
     capitalNet,
+    calculated,
     wholeShare: calculated(whole),
     sponsorships: connections.filter((r) =>
       r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),

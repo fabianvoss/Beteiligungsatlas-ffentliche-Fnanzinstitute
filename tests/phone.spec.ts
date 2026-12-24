@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { toggleFilters, wholeNet, zoom } from "./controls.ts";
+import { show, toggleFilters, wholeNet, zoom } from "./controls.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 
@@ -159,21 +159,19 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
   const search = page.getByRole("searchbox");
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  const toggle = page.getByRole("button", {
-    name: "Mittelbare Beteiligungen anzeigen",
-  });
   for (const width of [761, 900, 1050]) {
     await page.setViewportSize({ width, height: 600 });
     await search.fill("SV Saar");
     await search.press("Enter");
-    if ((await toggle.getAttribute("aria-pressed")) === "true")
-      await toggle.click();
+    await show(page, "Unmittelbar");
     const before = (await net.boundingBox())!;
-    await toggle.click();
+    await show(page, "Vermögen");
     const name = chosen.getByRole("heading");
     // One line, not broken into letters or words.
     expect((await name.boundingBox())!.height, `${width}`).toBeLessThan(30);
-    const note = (await page.getByText(/^Ohne /).boundingBox())!;
+    // Who is left out and what the figures mean.
+    await expect(page.locator(".holdings p")).toContainText(/^Ohne /);
+    const note = (await page.locator(".holdings p").boundingBox())!;
     const picture = (await net.boundingBox())!;
     expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height);
     // Dense nets need the height, and switching must not move the net.

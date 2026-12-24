@@ -326,21 +326,25 @@ function App() {
               focus={navigation.focus}
               select={select}
             />
-          ) : calculated && wayStake ? (
-            <Way
-              stake={wayStake}
-              calculation={() =>
-                select({ kind: "way", sight: calculated, stake: wayStake })
-              }
-            />
           ) : (
-            <Network
-              graph={filters.graph}
-              navigation={navigation}
-              holdings={shown?.net}
-              joining={joining}
-              select={(id) => select({ kind: "relationship", id })}
-            />
+            // The net stays beneath the way, so zoom and focus are kept.
+            <div className="net-area">
+              <Network
+                graph={filters.graph}
+                navigation={navigation}
+                holdings={shown?.net}
+                joining={joining}
+                select={(id) => select({ kind: "relationship", id })}
+              />
+              {calculated && wayStake && (
+                <Way
+                  stake={wayStake}
+                  calculation={() =>
+                    select({ kind: "way", sight: calculated, stake: wayStake })
+                  }
+                />
+              )}
+            </div>
           )}
         </main>
       </div>

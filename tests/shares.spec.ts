@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { toggleFilters } from "./controls.ts";
+import { calculation, show, sightButton, toggleFilters } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import {
   combinedStake,
@@ -47,15 +47,13 @@ async function fromProfile(page: Page, profile: string, row: string) {
 /** The calculation behind a figure in the net, which alone leads to a direct share. */
 async function fromNet(page: Page, source: string, target: string) {
   await choose(page, source);
-  const toggle = page.getByRole("button", {
-    name: "Mittelbare Beteiligungen anzeigen",
-  });
-  if ((await toggle.getAttribute("aria-pressed")) === "false")
-    await toggle.click();
-  await page
-    .getByRole("region", { name: "Beteiligungsnetz" })
-    .getByRole("button", { name: `${source} → ${target} · ` })
-    .click();
+  await show(page, "Vermögen");
+  await calculation(
+    page,
+    page
+      .getByRole("region", { name: "Beteiligungsnetz" })
+      .getByRole("button", { name: `${source} → ${target} · ` }),
+  );
 }
 
 test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehbar", async ({
@@ -548,19 +546,18 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await expect(result).not.toContainText("Gewinn");
   await panel.getByRole("button", { name: "Schließen" }).click();
 
-  const toggle = page.getByRole("button", {
-    name: "Mittelbare Beteiligungen anzeigen",
-  });
+  const toggle = sightButton(page);
+  const hint = "Rechnerischer Anteil, kein Anspruch auf Auszahlung.";
   await choose(page, "Stadt");
-  await toggle.click();
-  await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
+  await show(page, "Vermögen");
+  await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
   await toggleFilters(page);
   await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
-    "Ohne Firma. Ohne Mitgliedschaften gerechnet.",
+    `Ohne Firma. Ohne Mitgliedschaften gerechnet. ${hint}`,
   );
   // These totals rest on capital alone, so the filter changes nothing here.
   await choose(page, "Fonds");
-  await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
+  await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
 });

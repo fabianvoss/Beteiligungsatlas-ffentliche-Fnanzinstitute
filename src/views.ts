@@ -28,7 +28,7 @@ export type Reasons = {
   /** The shares in the target that count. */
   counted: { holder: string; share: Share }[];
   /** Where a chain ends for want of a majority. */
-  blocked: { at: string; share: Share }[];
+  blocked: { at: string; share: Share; outvoted: boolean }[];
   /** Direct holders of the target reached over an unproven step. */
   openOver: string[];
 };
@@ -105,6 +105,11 @@ export function netViews(core: ShareCore) {
 
   /* Einfluss */
 
+  const majority = (shares: Share[]) => {
+    const { value } = proven(shares);
+    return !!value && greater(value, half);
+  };
+
   const distinct = (steps: WayStep[]) => [
     ...new Map(steps.map((s) => [s.from + " " + s.to, s])).values(),
   ];
@@ -118,7 +123,13 @@ export function netViews(core: ShareCore) {
     combined: boolean;
     kind: RelationshipKind;
     trustee?: string;
+    /** Set where the votes are proven to be spread unlike the shares. */
+    votes?: Share;
   };
+  function votesOf(id: string): Share | undefined {
+    const value = core.relationship(id).associationVotes?.value;
+    return value ? core.calculated(value) : undefined;
+  }
   function holdersOf(id: string): Holder[] {
     const principal = principalOf(id);
     // Several behind a collective node never make a majority.
@@ -143,6 +154,7 @@ export function netViews(core: ShareCore) {
         proven: reason !== "Beteiligung nicht belegt",
         combined: combined === "zugerechnete Anteile",
         kind: basisKinds[basis],
+        votes: votesOf(r.id),
       };
     });
   }
@@ -163,12 +175,12 @@ export function netViews(core: ShareCore) {
         grown = false;
         for (const at of among) {
           if (held.has(at)) continue;
-          const { value } = proven(
-            above(at)
-              .filter((h) => held.has(h.source))
-              .map((h) => h.share),
-          );
-          if (value && greater(value, half)) {
+          const own = above(at).filter((h) => held.has(h.source));
+          if (
+            majority(own.map((h) => h.share)) &&
+            // Where the votes are spread otherwise, they have to agree.
+            majority(own.map((h) => h.votes ?? h.share))
+          ) {
             held.add(at);
             grown = true;
           }
@@ -294,6 +306,7 @@ export function netViews(core: ShareCore) {
             .map((at) => ({
               at,
               share: proven(from(at).map((h) => h.share)),
+              outvoted: majority(from(at).map((h) => h.share)),
             }))
             .filter((b) => b.share.state === "berechnet"),
           openOver: unique(

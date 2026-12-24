@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { atlas, date, percent, sightNames, sightNotes } from "./model.ts";
 import { category } from "./symbols.ts";
@@ -45,6 +46,18 @@ export function Way({
   calculation: () => void;
 }) {
   const ids = stations(stake.steps);
+  const onward = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    // Whoever came by keyboard stays with it, here and back in the net.
+    const before = document.activeElement as HTMLElement | SVGElement | null;
+    onward.current!.focus({ preventScroll: true });
+    return () => {
+      // Also from the arrow that led back, but not from the search.
+      const now = document.activeElement;
+      if (now === document.body || now?.matches(".preview .back"))
+        before?.focus({ preventScroll: true });
+    };
+  }, []);
   return (
     <section
       className="way"
@@ -90,7 +103,7 @@ export function Way({
           );
         })}
       </ol>
-      <button className="outline" onClick={calculation}>
+      <button className="outline" ref={onward} onClick={calculation}>
         Rechenweg
       </button>
     </section>
@@ -141,12 +154,14 @@ function reasons({ source, target, via, total, known, reasons }: ViewStake) {
     if (total.state === "offen")
       sentences.push("Das ist mindestens belegt, der Rest ist offen.");
   }
-  for (const { at, share } of blocked)
+  for (const { at, share, outvoted } of blocked)
     if (share.state === "berechnet")
       sentences.push(
-        equal(share.value, half)
-          ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
-          : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
+        outvoted
+          ? `Über ${short(at)} kommt nichts dazu: ${figure(share)} der Anteile, aber keine Stimmenmehrheit.`
+          : equal(share.value, half)
+            ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
+            : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
       );
   for (const id of openOver)
     sentences.push(
