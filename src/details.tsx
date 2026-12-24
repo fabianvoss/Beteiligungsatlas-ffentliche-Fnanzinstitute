@@ -387,6 +387,12 @@ function Help() {
         Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt wieder her.
         „Gesamtansicht“ zeigt alle Institutionen.
       </p>
+      <p>
+        Bei vielen Verbindungen stehen die Institutionen in Spalten neben der
+        gewählten, die Prozentzahl unter dem Namen. Sind es zu viele für alle
+        Namen, stehen sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil
+        alle Verbindungen.
+      </p>
       <h3>Verbindungen lesen</h3>
       <p>
         Pfeile führen vom Träger bzw. Kapitalgeber zur betreffenden Institution,

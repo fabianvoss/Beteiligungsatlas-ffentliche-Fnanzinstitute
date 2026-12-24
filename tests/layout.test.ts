@@ -6,8 +6,6 @@ import {
   neighborhood,
   placeNames,
   spacing,
-  spread,
-  clutter,
   type Point,
 } from "../src/layout.ts";
 import type { Graph, Institution } from "../src/atlas.ts";
@@ -285,60 +283,4 @@ test("Namen weichen Prozentwerten, fremden Symbolen und einander aus und bleiben
     for (const other of others) assert.ok(!meet(name, other), nodes[i].id);
     assert.ok(name.x >= 50 && name.x <= view.width - 50, nodes[i].id);
   });
-});
-
-const shared = (a: Point, b: Point) =>
-  Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 24;
-
-const figure = (id: string, to: Point) => ({
-  id,
-  share: 0.5,
-  at: (share: number) => ({ x: to.x * share, y: to.y * share }),
-  width: 60,
-  height: 24,
-});
-
-test("Freie Zahlen bleiben an ihrem Platz", () => {
-  const places = spread(
-    [figure("a", { x: 300, y: 0 }), figure("b", { x: -300, y: 0 })],
-    [],
-  );
-  assert.deepEqual(places.get("a"), { x: 150, y: 0 });
-  assert.deepEqual(places.get("b"), { x: -150, y: 0 });
-});
-
-test("Sich deckende Zahlen weichen entlang ihrer Linie aus", () => {
-  const places = spread(
-    [figure("a", { x: 300, y: 20 }), figure("b", { x: 300, y: -20 })],
-    [],
-  );
-  const [a, b] = [places.get("a")!, places.get("b")!];
-  assert.ok(!shared(a, b));
-  assert.deepEqual(a, { x: 150, y: 10 });
-  assert.ok(Math.abs(b.y / b.x + 20 / 300) < 1e-9, "auf der eigenen Linie");
-});
-
-test("Zahlen halten die Symbole frei", () => {
-  const symbol = { x: 150, y: 0, width: 40, height: 40 };
-  const place = spread([figure("a", { x: 300, y: 0 })], [symbol]).get("a")!;
-  assert.ok(Math.abs(place.x - symbol.x) >= 50);
-});
-
-test("Eine Zahl deckt eher eine andere Zahl als einen Namen", () => {
-  // Der Name lässt auf der Linie nur die Stelle der ersten Zahl frei.
-  const name = { x: 200, y: 0, width: 140, height: 24 };
-  const places = spread(
-    [figure("a", { x: 200, y: 0 }), figure("b", { x: 200, y: 0 })],
-    [],
-    [name],
-  );
-  assert.ok(places.get("b")!.x <= name.x - (name.width + 60) / 2);
-});
-
-test("Namen auf Zahlen oder über dem Rand wiegen schwerer als alles andere", () => {
-  const box = (x: number) => ({ x, y: 50, width: 60, height: 20 });
-  assert.equal(clutter([box(100)], [box(200)], [], 400), 0);
-  assert.equal(clutter([box(100)], [box(120)], [], 400), 100);
-  assert.equal(clutter([box(10)], [], [], 400), 100);
-  assert.equal(clutter([], [box(100)], [box(100)], 400), 10);
 });

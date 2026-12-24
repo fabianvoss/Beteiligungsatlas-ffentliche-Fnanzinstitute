@@ -23,12 +23,19 @@ import {
   layout,
   neighborhood,
   placeNames,
-  spread,
-  clutter,
   type Box,
   type Label,
   type Point,
 } from "./layout.ts";
+import {
+  columnCount,
+  columns,
+  covered,
+  isDense,
+  placeFigure,
+  rings,
+  type Card,
+} from "./dense.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
 
@@ -120,27 +127,8 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
     path: `M ${from.x} ${from.y} L ${from.x + x * end} ${from.y + y * end}`,
     control: from,
     label,
-    /** A figure may move along a straight line if its place is taken. */
-    slide: {
-      share: 0.46,
-      at: (share: number) => ({
-        x: from.x + x * end * share,
-        y: from.y + y * end * share,
-      }),
-    },
   };
 }
-
-type Variant = { own?: Label["side"]; weight: number; rounds: number };
-const variants: Variant[] = [undefined, "south", "north"].flatMap((own) =>
-  [0, 1, 5].flatMap((weight) =>
-    [1, 2, 3].map((rounds) => ({
-      own: own as Label["side"] | undefined,
-      weight,
-      rounds,
-    })),
-  ),
-);
 
 export function Network({
   graph,
@@ -187,16 +175,103 @@ export function Network({
   const center = active ? positions.get(active)! : { x: 0, y: 0 };
 
   const scale = view.zoom / fit;
+  // The browser knows how large the names and figures are, so measure them
+  // once and again with every new font or text.
+  const [sizes, setSizes] = useState(new Map<string, Size>());
+  const sizeOf = (key: string) => sizes.get(key) ?? { width: 0, height: 0 };
   const narrow = width <= 880;
   const rx = narrow
     ? Math.min(width / 2 - 42, 280)
     : Math.min(width / 2 - 196, 510);
   const ry = Math.min(height * (narrow ? 0.36 : 0.385), 390);
+  // Too many neighbors for one ring stand in columns beside the focused
+  // institution, and if their names don't fit there either, on several rings.
+  // Both are measured in pixels.
+  const dense = !!neighbors && width > 0 && isDense(neighbors.size, width);
+  const arranged = dense ? arrange() : undefined;
+  function arrange() {
+    const members = [...neighbors!];
+    const symbol =
+      members.map((id) => sizeOf("symbol " + id).width).find(Boolean) ?? 40;
+    // Legend and zoom lie on top of the net where the screen is wide.
+    const top = 6,
+      bottom = window.innerWidth > 760 ? 90 : 6;
+    const area = { width, height: height - top - bottom };
+    const layout = columnCount(members.length, area, symbol);
+    /** The captions of the lines between the focus and each neighbor. */
+    const captions = new Map<string, string[]>(members.map((id) => [id, []]));
+    const holders = new Set<string>();
+    for (const line of total
+      ? total.lines.map((t) => ({
+          ...t,
+          id: "total " + t.source + " " + t.target,
+          caption: t.value,
+        }))
+      : graph.relationships.map((e) => ({
+          ...e,
+          caption: e.bp ?? e.associationBp ?? undefined,
+        }))) {
+      const { source, target, id, caption } = line;
+      if (source !== active && target !== active) continue;
+      if (target === active) holders.add(source);
+      if (caption !== undefined)
+        captions.get(source === active ? target : source)?.push(id);
+    }
+    // Owners on top, then those of a kind together and by name.
+    const byId = new Map(graph.institutions.map((n) => [n.id, n]));
+    members.sort((a, b) => {
+      const x = byId.get(a)!,
+        y = byId.get(b)!;
+      return (
+        Number(holders.has(b)) - Number(holders.has(a)) ||
+        x.kind.localeCompare(y.kind, "de") ||
+        x.short.localeCompare(y.short, "de")
+      );
+    });
+    const cards: Card[] = members.map((id) => ({
+      id,
+      name: sizeOf("name " + id),
+      figures: captions
+        .get(id)!
+        .map((figure) => ({ id: figure, ...sizeOf("figure " + figure) })),
+    }));
+    const column = layout && columns(cards, area, symbol, layout);
+    // Without columns, the symbols alone keep the net in order.
+    // There the hint takes a line at the bottom.
+    const points = column
+      ? undefined
+      : rings(members.length, { width, height: area.height - 22 }, symbol);
+    const offset = top + (area.height - (column ? 0 : 22)) / 2 - height / 2;
+    const places = new Map(
+      members.map((id, i) => [
+        id,
+        column ? column.places.get(id)!.symbol : points![i],
+      ]),
+    ).set(active!, { x: 0, y: 0 });
+    return {
+      symbol,
+      cards,
+      column,
+      // Names on the rings end above the hint, legend and zoom.
+      floor: top + area.height - 22,
+      room: layout?.room ?? (narrow ? 100 : 160),
+      places: new Map(
+        [...places].map(([id, { x, y }]) => [id, { x, y: y + offset }]),
+      ),
+    };
+  }
   const nodes = new Map(
     graph.institutions.map((node) => {
       const point = positions.get(node.id)!;
-      const x = width / 2 + (point.x - center.x) * rx * scale + view.x;
-      const y = height / 2 + (point.y - center.y) * ry * scale + view.y;
+      const own = arranged?.places.get(node.id);
+      const x =
+        width / 2 +
+        (own ? own.x * view.zoom : (point.x - center.x) * rx * scale) +
+        view.x;
+      const y =
+        height / 2 +
+        (own ? own.y * view.zoom : (point.y - center.y) * ry * scale) +
+        view.y;
       return [node.id, { ...node, x, y }];
     }),
   );
@@ -213,7 +288,6 @@ export function Network({
   // The detailed view mounts after a canvas overview, so it has no prior
   // DOM positions for the usual focus transition.
   const space = useRef<HTMLDivElement>(null);
-  const chosen = useRef<{ net: string; variant: Variant }>(null);
   const overview = useRef<Map<string, Point> | null>(null);
   useLayoutEffect(() => {
     const start = active && overview.current?.get(active);
@@ -270,12 +344,18 @@ export function Network({
     const from = nodes.get(source)!,
       to = nodes.get(target)!;
     const direct = !active || source === active || target === active;
-    const drawn = connection(
-      from,
-      to,
-      clearance,
-      direct ? undefined : nodes.get(active!),
-    );
+    const drawn =
+      arranged?.column && direct && !distant
+        ? branch(source, target)
+        : connection(
+            from,
+            to,
+            // Neighbors are smaller in a dense net than the focused symbol.
+            arranged && target !== active && !distant
+              ? arranged.symbol / 2 + 6
+              : clearance,
+            direct ? undefined : nodes.get(active!),
+          );
     const { control } = drawn;
     return Math.max(from.x, to.x, control.x) < 0 ||
       Math.min(from.x, to.x, control.x) > width ||
@@ -289,6 +369,43 @@ export function Network({
           ...drawn,
         };
   };
+  /**
+   * A line between the focus and a neighbor in a column. It leaves the middle
+   * toward the neighbor's height and runs level from there, so that it
+   * crosses no card.
+   */
+  function branch(source: string, target: string) {
+    const out = source === active;
+    const other = nodes.get(out ? target : source)!,
+      hub = nodes.get(active!)!;
+    const side = other.x < hub.x ? -1 : 1;
+    const { corridor } = arranged!.column!;
+    const end = {
+      x: other.x - side * (arranged!.symbol / 2 + 5),
+      y: other.y,
+    };
+    const elbow = {
+      x: hub.x + side * Math.max(14, corridor - 14) * view.zoom,
+      y: other.y,
+    };
+    const control = { x: hub.x + side * 4, y: other.y };
+    const toControl = Math.hypot(control.x - hub.x, control.y - hub.y) || 1;
+    // Stop at the rim of the focused symbol.
+    const rim = Math.min(
+      1,
+      (sizeOf("symbol " + active).width / 2 + 6) / toControl,
+    );
+    const start = between(hub, control, rim);
+    const point = ({ x, y }: Point) => x + " " + y;
+    return {
+      path: out
+        ? `M ${point(start)} Q ${point(control)} ${point(elbow)} L ${point(end)}`
+        : `M ${point(end)} L ${point(elbow)} Q ${point(control)} ${point(start)}`,
+      control,
+      // Where a line without a figure is tapped, right before the neighbor.
+      label: { left: end.x - side * 8, top: other.y },
+    };
+  }
   /** Places on the ring in circular order, to set neighboring figures apart. */
   const places = new Map(
     total && neighbors
@@ -316,10 +433,8 @@ export function Network({
           ? 0.64
           : 0.44
         : 0.5;
-    const at = (share: number) =>
-      between(nodes.get(active!)!, nodes.get(other)!, share);
-    const { x, y } = at(share);
-    return { label: { left: x, top: y }, slide: { share, at } };
+    const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
+    return { left: x, top: y };
   };
   const recordedLinks = () =>
     graph.relationships.map((edge) => {
@@ -335,6 +450,7 @@ export function Network({
       const title = `${nodes.get(edge.source)!.short} → ${nodes.get(edge.target)!.short} · ${edge.kind}`;
       return {
         id: edge.id,
+        ends: [edge.source, edge.target],
         kind,
         style: "recorded" as TotalNet["lines"][number]["style"],
         drawn: line(edge),
@@ -349,9 +465,10 @@ export function Network({
       const drawn = line(t);
       return {
         id: "total " + t.source + " " + t.target,
+        ends: [t.source, t.target],
         kind: t.kind,
         style: t.style,
-        drawn: drawn && { ...drawn, ...totalLabel(t) },
+        drawn: drawn && { ...drawn, label: totalLabel(t) },
         caption: (t.value && (
           <span>
             {t.before && <small>{t.before}</small>}
@@ -369,6 +486,8 @@ export function Network({
     ? []
     : (total ? totalLinks(total) : recordedLinks())
         .flatMap(({ drawn, ...link }) => (drawn ? [{ ...link, ...drawn }] : []))
+        // Between the columns, lines among the neighbors would cross them.
+        .filter((link) => !dense || link.direct)
         .sort((a, b) => a.layer - b.layer);
   // A line without a figure has a place to tap instead, names keep clear of both.
   const figures = distant ? [] : links.filter((link) => link.direct);
@@ -404,133 +523,261 @@ export function Network({
         ? "north"
         : "south";
   }
-  // The browser knows how large the names and figures are, so measure them
-  // once and again with every new font or text.
-  const [sizes, setSizes] = useState(new Map<string, Size>());
   const [, remeasure] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
     document.fonts.addEventListener("loadingdone", remeasure);
     return () => document.fonts.removeEventListener("loadingdone", remeasure);
   }, []);
   useLayoutEffect(() => {
-    const measured = new Map(
-      [
-        ...(space.current?.querySelectorAll<HTMLElement>("[data-size]") ?? []),
-      ].map((el) => [
-        el.dataset.size!,
-        // A name left out keeps the size it had, or it would come back.
-        el.hidden && sizes.has(el.dataset.size!)
-          ? sizes.get(el.dataset.size!)!
-          : { width: el.offsetWidth, height: el.offsetHeight },
-      ]),
-    );
-    const same =
-      measured.size === sizes.size &&
-      [...measured].every(([key, { width, height }]) => {
-        const known = sizes.get(key);
-        return known?.width === width && known.height === height;
-      });
-    if (!same) setSizes(measured);
-  });
-  const sizeOf = (key: string) => sizes.get(key) ?? { width: 0, height: 0 };
-  const beside = narrow ? 13 : 21;
-  const symbolOf = (node: (typeof named)[number]) => ({
-    x: node.x,
-    y: node.y,
-    ...sizeOf("symbol " + node.id),
-  });
-  const namesBeside = (occupied: Box[], own?: Label["side"]) =>
-    placeNames(
-      named.map((node) => ({
-        id: node.id,
-        symbol: { ...symbolOf(node), x: node.x - view.x, y: node.y - view.y },
-        ...sizeOf("name " + node.id),
-        side: (node.id === active && own) || sideOf(node),
-      })),
-      occupied,
-      { width, height },
-      { beside, above: 10 },
-    );
-  // Figures give way along their lines to each other and to symbols, names
-  // avoid the figures, and either may give way first. In a dense net no single
-  // order suits every picture, so the least cluttered of a few is taken.
-  const onScreen = (names: ReturnType<typeof placeNames>) =>
-    named.map(({ id }) => {
-      const { x, y } = names.get(id)!;
-      return { x: x + view.x, y: y + view.y, ...sizeOf("name " + id) };
+    const changed = [
+      ...(space.current?.querySelectorAll<HTMLElement>("[data-size]") ?? []),
+    ].flatMap((el) => {
+      const key = el.dataset.size!,
+        known = sizes.get(key);
+      const size = { width: el.offsetWidth, height: el.offsetHeight };
+      return known?.width === size.width && known.height === size.height
+        ? []
+        : [[key, size] as const];
     });
-  const figureBoxes = (moved: Map<string, Point>) =>
-    figures.map(({ id, label }) => ({
-      ...(moved.get(id) ?? { x: label.left, y: label.top }),
-      ...sizeOf("figure " + id),
-    }));
-  // One variant: who gives way first, for how long, and on which side the
-  // chosen institution carries its name.
-  function arrange({ own, weight, rounds }: Variant) {
-    let labels = namesBeside([], own);
-    let moved: ReturnType<typeof spread>;
-    let boxes: Box[];
-    let round = 0;
-    do {
-      moved = spread(
-        figures.flatMap((l) =>
-          "slide" in l && l.slide
-            ? [{ id: l.id, ...l.slide, ...sizeOf("figure " + l.id) }]
-            : [],
-        ),
-        named.map(symbolOf),
-        onScreen(labels),
-        weight,
+    // What is out of the picture or hidden for now keeps its last size.
+    if (changed.length) setSizes(new Map([...sizes, ...changed]));
+  });
+  /** Whether a line carries its figure, or only a place to tap. */
+  const shown = (link: (typeof links)[number]) =>
+    detailed &&
+    !!link.caption &&
+    !link.ends.some((id) => labels?.get(id)?.hidden);
+  const boxOf = (link: (typeof links)[number]) =>
+    shown(link) ? sizeOf("figure " + link.id) : { width: 24, height: 24 };
+  /** Slides figures and targets along their lines where they would be covered. */
+  function settle(lines: typeof links, taken: Box[]) {
+    for (const link of lines) {
+      const size = boxOf(link);
+      const [from, to] = link.ends.map((id) => nodes.get(id)!);
+      const { x, y } = placeFigure(
+        { x: link.label.left, y: link.label.top },
+        size,
+        from,
+        to,
+        taken,
       );
-      boxes = figureBoxes(moved);
-      labels = namesBeside(
-        boxes.map((b) => ({ ...b, x: b.x - view.x, y: b.y - view.y })),
-        own,
-      );
-    } while (++round < rounds);
-    const cost = clutter(onScreen(labels), boxes, named.map(symbolOf), width);
-    return { moved, labels, cost };
-  }
-  // Searching is only worth it when the net changes. While it is panned or
-  // zoomed, the chosen variant stays.
-  const measured =
-    named.every(({ id }) => sizes.has("name " + id)) &&
-    figures.every(({ id }) => sizes.has("figure " + id));
-  // Texts of the figures change their size, so they are part of the net too.
-  const texts = figures.reduce(
-    (sum, { id }) => sum + sizeOf("figure " + id).width,
-    0,
-  );
-  const net = [active, !!total, width, height, measured, texts].join(" ");
-  const kept = chosen.current;
-  let variant = kept?.net === net ? kept.variant : variants[0];
-  let picture = arrange(variant);
-  if (picture.cost && kept?.net !== net)
-    for (const next of variants.slice(1)) {
-      const candidate = arrange(next);
-      if (candidate.cost < picture.cost) [picture, variant] = [candidate, next];
-      if (!picture.cost) break;
+      link.label = { left: x, top: y };
+      taken.push({ x, y, ...size });
     }
-  chosen.current = { net, variant };
-  const { moved, labels } = picture;
-  // The heading already names the chosen institution. Where its name in the
-  // net finds no place beside the figures, the figure stays readable instead.
-  const focused = named.find((node) => node.id === active);
-  const unnamed =
-    narrow &&
-    focused &&
-    clutter(
-      [onScreen(labels)[named.indexOf(focused)]],
-      figureBoxes(moved),
+  }
+  const beside = narrow ? 13 : 21;
+  const symbolOf = (node: (typeof visible)[number]) => ({
+    x: node.x - view.x,
+    y: node.y - view.y,
+    ...(arranged
+      ? { width: arranged.symbol, height: arranged.symbol }
+      : sizeOf("symbol " + node.id)),
+  });
+  /** Where names stand, without the panning. Hidden ones are only measured. */
+  let labels: Map<string, Point & { hidden?: boolean }> | undefined;
+  // Where one ring holds all, figures first make way for the symbols and each
+  // other, then names for both.
+  if (active && !dense && !distant)
+    settle(
+      figures,
+      named.map(({ id, x, y }) => ({ x, y, ...sizeOf("symbol " + id) })),
+    );
+  labels = arranged
+    ? listedNames()
+    : placeNames(
+        named.map((node) => ({
+          id: node.id,
+          symbol: symbolOf(node),
+          ...sizeOf("name " + node.id),
+          side: sideOf(node),
+        })),
+        figures.map((link) => ({
+          x: link.label.left - view.x,
+          y: link.label.top - view.y,
+          ...boxOf(link),
+        })),
+        { width, height },
+        { beside, above: 10 },
+      );
+  // Where no place for a name was free of figures, the figure moves once more.
+  if (active && !dense && !distant)
+    settle(
+      figures,
+      named.flatMap(({ id, x, y }) => {
+        const label = labels!.get(id);
+        return [
+          { x, y, ...sizeOf("symbol " + id) },
+          ...(label
+            ? [
+                {
+                  x: label.x + view.x,
+                  y: label.y + view.y,
+                  ...sizeOf("name " + id),
+                },
+              ]
+            : []),
+        ];
+      }),
+    );
+  function listedNames() {
+    const { column, cards, places, floor } = arranged!;
+    const result = new Map<string, Point & { hidden?: boolean }>();
+    const hub = named.find(({ id }) => id === active);
+    const taken = named.map(symbolOf);
+    if (hub) {
+      const size = sizeOf("name " + hub.id);
+      const at = {
+        x: hub.x - view.x,
+        y:
+          hub.y -
+          view.y +
+          sizeOf("symbol " + hub.id).height / 2 +
+          8 +
+          size.height / 2,
+      };
+      result.set(hub.id, at);
+      taken.push({ ...at, ...size });
+    }
+    /** The figures of a card follow its name. */
+    const put = (id: string, at: Point[]) =>
+      links
+        .filter((link) => link.ends.includes(id) && link.caption)
+        .forEach((link, i) => {
+          if (at[i]) link.label = { left: at[i].x, top: at[i].y };
+        });
+    if (distant) return result;
+    if (column) {
+      for (const node of named) {
+        const at = column.places.get(node.id);
+        if (!at) continue;
+        // A card keeps its form, however far the columns are zoomed.
+        const own = places.get(node.id)!;
+        const offset = places.get(active!)!.y;
+        const beside = ({ x, y }: Point): Point => ({
+          x: node.x + x - own.x,
+          y: node.y + y + offset - own.y,
+        });
+        const name = beside(at.name);
+        result.set(node.id, { x: name.x - view.x, y: name.y - view.y });
+        put(node.id, at.figures.map(beside));
+      }
+      return result;
+    }
+    // On the rings, a name appears where it has room. Zooming makes more.
+    const whole = cards.map((card) => ({
+      ...card,
+      width: Math.max(card.name.width, ...card.figures.map((f) => f.width)),
+      height: card.figures.reduce((h, f) => h + f.height + 1, card.name.height),
+    }));
+    const listed = whole.flatMap((card) => {
+      const node = named.find(({ id }) => id === card.id);
+      return node ? [{ card, node, symbol: symbolOf(node) }] : [];
+    });
+    const spots = placeNames(
+      listed.map(({ card, symbol }) => ({
+        id: card.id,
+        symbol,
+        width: card.width,
+        height: card.height,
+        side: symbol.y < height / 2 ? "north" : "south",
+      })),
       [],
+      { width, height },
+      { beside: 6, above: 2 },
+    );
+    for (const { card, symbol } of listed) {
+      const at = spots.get(card.id)!;
+      const box = { ...at, width: card.width, height: card.height };
+      const inside = (p: Box) =>
+        Math.abs(p.x - width / 2) + p.width / 2 <= width / 2 &&
+        p.y - p.height / 2 >= 0 &&
+        p.y + p.height / 2 <= floor;
+      const free =
+        !taken.some((other) => covered(box, other)) &&
+        (inside(box) || !inside(symbol));
+      let y = at.y - card.height / 2;
+      const next = (size: Size) => {
+        const point = { x: at.x, y: y + size.height / 2 };
+        y += size.height + 1;
+        return point;
+      };
+      const name = next(card.name);
+      result.set(card.id, { ...name, hidden: !free });
+      if (!free) continue;
+      taken.push(box);
+      put(
+        card.id,
+        card.figures.map(next).map((p) => ({
+          x: p.x + view.x,
+          y: p.y + view.y,
+        })),
+      );
+    }
+    // Every other line keeps a free place to tap beside what stands already.
+    labels = result;
+    const onScreen = ({ x, y, width, height }: Box) => ({
+      x: x + view.x,
+      y: y + view.y,
       width,
-    ) > 0
-      ? focused.id
-      : undefined;
-  const placeOf = ({ id, label }: (typeof links)[number]) => {
-    const place = moved.get(id);
-    return place ? { left: place.x, top: place.y } : label;
-  };
+      height,
+    });
+    const placed = figures.filter(shown);
+    // Short lines have the fewest free places, so they choose first.
+    const length = ({ ends }: (typeof links)[number]) => {
+      const [from, to] = ends.map((id) => nodes.get(id)!);
+      return Math.hypot(from.x - to.x, from.y - to.y);
+    };
+    settle(
+      figures
+        .filter((link) => !shown(link))
+        .sort((a, b) => length(a) - length(b)),
+      [
+        ...taken.map(onScreen),
+        ...placed.map((link) => ({
+          x: link.label.left,
+          y: link.label.top,
+          ...boxOf(link),
+        })),
+      ],
+    );
+    return result;
+  }
+  const unnamed = !!arranged && named.some(({ id }) => labels!.get(id)?.hidden);
+  /** Background symbols make way for the neighbors, their names and figures. */
+  const inTheWay = new Set<string>();
+  if (active && !distant) {
+    const boxes = [
+      ...named.flatMap((node) => {
+        const label = labels!.get(node.id);
+        return [
+          { ...symbolOf(node), x: node.x - view.x, y: node.y - view.y },
+          ...(label && !label.hidden
+            ? [{ ...label, ...sizeOf("name " + node.id) }]
+            : []),
+        ];
+      }),
+      ...figures.map((link) => ({
+        x: link.label.left - view.x,
+        y: link.label.top - view.y,
+        ...boxOf(link),
+      })),
+    ];
+    const size = named.length ? symbolOf(named[0]) : { width: 0, height: 0 };
+    for (const { id, x, y } of visible)
+      if (
+        isDim(id) &&
+        (dense ||
+          boxes.some((box) =>
+            covered(box, {
+              x: x - view.x,
+              y: y - view.y,
+              width: size.width,
+              height: size.height,
+            }),
+          ))
+      )
+        inTheWay.add(id);
+  }
   return (
     <>
       <div
@@ -636,25 +883,26 @@ export function Network({
               </svg>
               {links.map((link) => {
                 if (!link.direct || distant) return null;
-                const displayed = detailed && link.caption;
+                const displayed = shown(link) && link.caption;
                 return (
                   <button
                     key={link.id}
                     className={
                       "quote" +
                       (displayed ? "" : " unlabeled") +
-                      (link.style === "computed" ? " calculated" : "")
+                      (link.style === "computed" ? " calculated" : "") +
+                      (dense ? " listed" : "")
                     }
                     style={
                       {
-                        ...placeOf(link),
+                        ...link.label,
                         "--tint": relationshipColors[link.kind],
                       } as CSSProperties
                     }
                     title={link.title}
                     aria-label={link.name}
                     onClick={link.open}
-                    data-size={"figure " + link.id}
+                    data-size={displayed ? "figure " + link.id : undefined}
                   >
                     {displayed}
                   </button>
@@ -662,7 +910,7 @@ export function Network({
               })}
               {visible.map(({ id, short, kind, x, y }) => {
                 const name = names.get(id);
-                const label = labels.get(id);
+                const label = labels!.get(id);
                 const { Icon, color } = categories[kind];
                 const dim = isDim(id);
                 const tooltip = (distant || dim) && !name;
@@ -676,7 +924,9 @@ export function Network({
                       "planet" +
                       (dim ? " fade" : "") +
                       (id === previous && !total ? " previous" : "") +
-                      (distant ? " distant-node" : "")
+                      (distant ? " distant-node" : "") +
+                      (dense && !distant && !dim ? " listed" : "") +
+                      (inTheWay.has(id) ? " aside" : "")
                     }
                     style={
                       {
@@ -686,17 +936,23 @@ export function Network({
                         "--emphasis": emphasis(base.neighbors.get(id)!.size),
                         // Long names at the edges break into lines.
                         "--room":
-                          Math.max(
-                            110,
-                            Math.min(x - view.x, width - x + view.x) -
-                              35 -
-                              beside,
-                          ) + "px",
+                          (arranged && !dim
+                            ? id === active
+                              ? arranged.column
+                                ? 2 * arranged.column.corridor - 4
+                                : 100
+                              : arranged.room
+                            : Math.max(
+                                110,
+                                Math.min(x - view.x, width - x + view.x) -
+                                  35 -
+                                  beside,
+                              )) + "px",
                       } as CSSProperties
                     }
                     aria-label={short}
                     aria-pressed={id === active}
-                    data-size={label && "symbol " + id}
+                    data-size={label && !distant ? "symbol " + id : undefined}
                     onClick={() => focus(id)}
                   >
                     {distant ? (
@@ -720,12 +976,13 @@ export function Network({
                         {label && (
                           <span
                             data-size={"name " + id}
-                            hidden={id === unnamed}
                             style={{
+                              visibility: label.hidden ? "hidden" : undefined,
                               left: `calc(50% + ${label.x + view.x - x}px)`,
                               top: `calc(50% + ${label.y + view.y - y}px)`,
                               textAlign:
-                                Math.abs(label.x + view.x - x) < 40
+                                Math.abs(label.x + view.x - x) <
+                                (dense ? 2 : 40)
                                   ? "center"
                                   : label.x + view.x < x
                                     ? "right"
@@ -756,6 +1013,11 @@ export function Network({
               })}
             </div>
           ))}
+        {unnamed && (
+          <p className="dense-hint">
+            Vergrößern zeigt mehr Namen, das Profil alle Verbindungen.
+          </p>
+        )}
       </div>
       <div className="legend">
         {Object.entries(categories)

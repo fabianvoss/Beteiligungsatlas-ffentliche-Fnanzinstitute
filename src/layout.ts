@@ -411,12 +411,6 @@ export type Label = {
 };
 
 /** The area that both cover, with a little air between them. */
-function holds(box: Box, { x, y }: Point) {
-  return (
-    Math.abs(box.x - x) < box.width / 2 && Math.abs(box.y - y) < box.height / 2
-  );
-}
-
 function overlap(a: Box, b: Box) {
   const x = (a.width + b.width) / 2 + 2 - Math.abs(a.x - b.x);
   const y = (a.height + b.height) / 2 + 2 - Math.abs(a.y - b.y);
@@ -458,30 +452,27 @@ export function placeNames(
     ];
     const half = width / 2;
     const slide = Math.max(0, half - symbol.width / 2);
-    // Where the near places are all taken, a name may stand a line further out.
-    return [0, 1].flatMap((out) =>
-      [0, -1, 1].flatMap((shift) =>
-        sides.map((place): Box => {
-          if (place === "left" || place === "right")
-            return {
-              x: symbol.x + (place === "left" ? -1 : 1) * (dx + out * height),
-              y: symbol.y + (shift * (symbol.height + height)) / 3,
-              width,
-              height,
-            };
-          const x = symbol.x + shift * slide;
-          // Slide along the edge of the picture, but stay beside the symbol.
-          const kept = Math.min(view.width - half, Math.max(half, x));
+    return [0, -1, 1].flatMap((shift) =>
+      sides.map((place): Box => {
+        if (place === "left" || place === "right")
           return {
-            x: inside
-              ? Math.min(symbol.x + slide, Math.max(symbol.x - slide, kept))
-              : x,
-            y: symbol.y + (place === "north" ? -1 : 1) * (dy + out * height),
+            x: symbol.x + (place === "left" ? -dx : dx),
+            y: symbol.y + (shift * (symbol.height + height)) / 3,
             width,
             height,
           };
-        }),
-      ),
+        const x = symbol.x + shift * slide;
+        // Slide along the edge of the picture, but stay beside the symbol.
+        const kept = Math.min(view.width - half, Math.max(half, x));
+        return {
+          x: inside
+            ? Math.min(symbol.x + slide, Math.max(symbol.x - slide, kept))
+            : x,
+          y: symbol.y + (place === "north" ? -dy : dy),
+          width,
+          height,
+        };
+      }),
     );
   }
   const options = labels.map((label) => {
@@ -495,8 +486,6 @@ export function placeNames(
         (inside ? 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
-        // A name over the middle of a symbol would take its click.
-        1e3 * labels.filter(({ symbol }) => holds(box, symbol)).length +
         labels.reduce(
           (sum, { id, symbol }) =>
             id === label.id ? sum : sum + 4 * overlap(box, symbol),
@@ -520,80 +509,3 @@ export function placeNames(
     });
   return new Map([...placed].map(([id, { x, y }]) => [id, { x, y }]));
 }
-
-/** The area that two boxes share. */
-const covered = (a: Box, b: Box) =>
-  Math.max(0, (a.width + b.width) / 2 - Math.abs(a.x - b.x)) *
-  Math.max(0, (a.height + b.height) / 2 - Math.abs(a.y - b.y));
-
-/**
- * Places for figures that each may move along their own line. A figure keeps
- * its preferred share of the line unless it would cover an earlier figure or a
- * symbol or name there; then it takes the nearest free share, or else the
- * least covered. It rather covers another figure than a name.
- */
-export function spread(
-  figures: {
-    id: string;
-    share: number;
-    at: (share: number) => Point;
-    width: number;
-    height: number;
-  }[],
-  symbols: Box[],
-  names: Box[] = [],
-  weight = 5,
-) {
-  const taken = [
-    ...symbols,
-    ...Array.from({ length: weight }, () => names).flat(),
-  ];
-  return new Map(
-    figures.map(({ id, share, at, width, height }) => {
-      let best: Box | undefined,
-        least = Infinity;
-      for (let i = 0; i <= 24; i++) {
-        // 0, 1, -1, 2, -2 and so on, in steps of 3 % of the line.
-        const step = i % 2 ? (i + 1) / 2 : -i / 2;
-        const next = share + step * 0.03;
-        if (step && (next < 0.22 || next > 0.84)) continue;
-        const box = { ...at(next), width, height };
-        const sum = taken.reduce((sum, other) => sum + covered(box, other), 0);
-        if (sum < least) [best, least] = [box, sum];
-        if (!sum) break;
-      }
-      taken.push(best!);
-      return [id, { x: best!.x, y: best!.y }];
-    }),
-  );
-}
-
-/**
- * How much of a picture is in the way: names on figures or beyond the sides
- * weigh most, then places to tap that a name or another figure takes.
- */
-export function clutter(
-  names: Box[],
-  figures: Box[],
-  symbols: Box[],
-  width: number,
-) {
-  let sum = 0;
-  for (const name of names) {
-    sum += 100 * figures.filter((figure) => shared(name, figure)).length;
-    sum += 10 * symbols.filter((symbol) => holds(name, symbol)).length;
-    if (Math.abs(name.x - width / 2) + name.width / 2 > width / 2 + 0.5)
-      sum += 100;
-  }
-  figures.forEach((figure, i) => {
-    sum += 10 * figures.slice(i + 1).filter((f) => holds(f, figure)).length;
-    sum += 10 * symbols.filter((symbol) => holds(figure, symbol)).length;
-  });
-  return sum;
-}
-
-const shared = (a: Box, b: Box) =>
-  Math.min(a.x + a.width / 2, b.x + b.width / 2) >
-    Math.max(a.x - a.width / 2, b.x - b.width / 2) &&
-  Math.min(a.y + a.height / 2, b.y + b.height / 2) >
-    Math.max(a.y - a.height / 2, b.y - b.height / 2);

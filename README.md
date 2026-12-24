@@ -22,7 +22,7 @@ Der [Länderabgleich](data/universe/laender-2025-12-31.json) umfasst alle 16 Lä
 
 ## Das Netzwerk erkunden
 
-Der Atlas startet in der Gesamtansicht. Ein Klick, ein Tipp oder ein Suchtreffer fokussiert eine Institution und öffnet die Kurzvorschau. Ziehe das Netz zum Verschieben. Zoome mit Mausrad, zwei Fingern oder Plus und Minus. Beim Herauszoomen werden die Symbole zu Lichtpunkten. Überfahre unbeschriftete Lichtpunkte und Piktogramme mit der Maus, um ihre Kurzbezeichnung zu sehen. Bei einzeln dargestellten Institutionen zeigt auch der Tastaturfokus den Namen. „Zurück“ stellt den vorigen Fokus samt Ausschnitt wieder her. „Gesamtansicht“ zeigt wieder das ganze Netz. Mit `/` gelangst du zur Suche.
+Der Atlas startet in der Gesamtansicht. Ein Klick, ein Tipp oder ein Suchtreffer fokussiert eine Institution und öffnet die Kurzvorschau. Bei vielen Verbindungen stehen die Nachbarn in Spalten neben der Auswahl, bei sehr vielen auf Ringen, deren Namen sich beim Vergrößern zeigen. Ziehe das Netz zum Verschieben. Zoome mit Mausrad, zwei Fingern oder Plus und Minus. Beim Herauszoomen werden die Symbole zu Lichtpunkten. Überfahre unbeschriftete Lichtpunkte und Piktogramme mit der Maus, um ihre Kurzbezeichnung zu sehen. Bei einzeln dargestellten Institutionen zeigt auch der Tastaturfokus den Namen. „Zurück“ stellt den vorigen Fokus samt Ausschnitt wieder her. „Gesamtansicht“ zeigt wieder das ganze Netz. Mit `/` gelangst du zur Suche.
 
 „Länderübersicht“ gruppiert alle 16 Länder. Die Ländergruppen verwenden die Identitäten des Netzes. Beim Wechsel zu „Netz“ bleiben Fokus, Kartenausschnitt und Beziehungsfilter erhalten. Klappe je Land den Abdeckungsstatus oder die Fundstellen der Zuordnungen auf.
 
