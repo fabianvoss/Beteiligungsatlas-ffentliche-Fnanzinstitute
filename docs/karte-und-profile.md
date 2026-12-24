@@ -14,7 +14,17 @@ Das Netz ordnet sich allein nach den erfassten und eingeblendeten Verbindungen: 
 
 Aus der Ferne erscheinen Institutionen als Lichtpunkte. Ab drei Verbindungen leuchten sie größer und tragen, soweit Platz ist, ihren Namen. Aus der Nähe sind alle Symbole gleich groß. Symbole und Namen aller Institutionen erscheinen erst, wenn sie auch zwischen die engsten Nachbarn passen, in kleinen Netzen also schon in der Gesamtansicht.
 
-Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl. Bei drei oder mehr Nachbarn rücken alle anderen Institutionen aus diesem Ring hinaus, sonst nur jene, die ein Symbol oder einen Namen verdecken würden.
+Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl, bei sehr vielen anders (siehe unten). Bei drei oder mehr Nachbarn rücken alle anderen Institutionen aus diesem Ring hinaus, sonst nur jene, die ein Symbol oder einen Namen verdecken würden.
+
+### Viele Nachbarn
+
+Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 10 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht.
+
+- **Spalten.** Die Nachbarn stehen links und rechts der Auswahl, Träger und Kapitalgeber oben, darunter die übrigen, jeweils nach Art und Name. Jedes Symbol weist zur Mitte, Name und Prozentzahl stehen außen daneben. Die Prozentzahl gehört damit zur Institution und nicht auf die Linie. Am Rechner sind es bis zu drei Spalten je Seite, am Handy eine. Die Linien verlaufen waagerecht zum Nachbarn, ohne eine andere Karte zu kreuzen.
+- **Ringe.** Passen die Namen auch in Spalten nicht, stehen die Symbole allein auf mehreren Ringen. Namen und Zahlen erscheinen, wo Platz ist, beim Vergrößern also mehr. Ein Hinweis unter dem Netz nennt das und das Profil.
+- In dichten Netzen gibt es nur Linien zur Auswahl. Alle anderen Institutionen und die Linien der Nachbarn untereinander sind ausgeblendet.
+
+In allen fokussierten Netzen weicht ein Hintergrundsymbol, das auf einem Nachbarn, Namen oder Wert läge. Zahlen und die Antippstellen von Linien ohne Zahl rücken auf ihrer Linie, wenn sie sonst verdeckt wären.
 
 Namen stehen neben, über oder unter ihrem Symbol. Läge dort eine Prozentzahl, ein anderes Symbol, ein anderer Name oder der Bildrand, weicht der Name auf einen freien Platz aus. Prozentzahlen haben dabei Vorrang.
 
