@@ -340,7 +340,19 @@ test("Paket 1 bis 4: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitglie
       profile.holders.map((r) => r.source),
       [...holders],
     );
-    proven(bank, "svn", "Mitgliedschaft");
+    // Die Anteile am Stammkapital des SVN prüft svn-stammkapital.test.ts.
+    const membership = link(bank, "svn");
+    assert.deepEqual(
+      membership.kinds.filter((kind) => kind !== "Kapitalbeteiligung"),
+      ["Mitgliedschaft"],
+    );
+    assert.ok(membership.open, "Offene Punkte: " + membership.id);
+    assert.ok(membership.roles[0].evidence.length, membership.id);
+    for (const proof of membership.roles[0].evidence) {
+      assert.ok(proof.location && proof.extract, membership.id);
+      const item = atlas.sources.find((s) => s.id === proof.source);
+      assert.ok(item?.url && item.retrieved, proof.source);
+    }
     for (const holder of holders) proven(holder, bank, "Trägerschaft");
     for (const member of members) proven(member, holders[0], "Mitgliedschaft");
     assert.ok(

@@ -420,9 +420,11 @@ function Help() {
         Zweckverband oder eine Bank. Dann erscheint über der Karte „
         {indirectLabel}“. Um die gewählte Institution stehen danach die
         Eigentümer am Ende der Kette und alle Beteiligungen, die sie erreicht,
-        jeweils mit dem durchgerechneten Anteil. Holdings und Zweckverbände
-        dazwischen sind ausgeblendet und neben dem Button genannt. Tippe erneut
-        darauf, um wieder das normale Netz zu sehen.
+        jeweils mit dem durchgerechneten Anteil. Hinter einem Regionalverband
+        zeigt das Netz nur dessen eigene Beteiligungen, das Profil nennt alle
+        weiteren. Holdings und Zweckverbände dazwischen sind ausgeblendet und
+        neben dem Button genannt. Tippe erneut darauf, um wieder das normale
+        Netz zu sehen.
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte

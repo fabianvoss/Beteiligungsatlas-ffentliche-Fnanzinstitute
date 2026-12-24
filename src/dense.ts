@@ -14,7 +14,7 @@ const narrow = (width: number) => width <= 880;
 
 /** More neighbors than one ring holds with their names and figures. */
 export function isDense(count: number, width: number) {
-  return count >= (narrow(width) ? 10 : 15);
+  return count >= (narrow(width) ? 9 : 15);
 }
 
 /**
@@ -176,9 +176,10 @@ export function placeFigure(
 ) {
   // Where nothing is free, rather overlap at the rim than hide the middle,
   // which is where it is tapped.
+  // A pixel to spare: at the very edge, rounding decides which one is tapped.
   const hides = (p: Point, box: Box) =>
-    Math.abs(p.x - box.x) <= box.width / 2 &&
-    Math.abs(p.y - box.y) <= box.height / 2;
+    Math.abs(p.x - box.x) <= box.width / 2 + 1 &&
+    Math.abs(p.y - box.y) <= box.height / 2 + 1;
   const cost = (p: Point) =>
     taken.reduce(
       (sum, box) =>
