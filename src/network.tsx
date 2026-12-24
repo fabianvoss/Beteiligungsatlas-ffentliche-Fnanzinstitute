@@ -468,7 +468,10 @@ export function Network({
         ends: [t.source, t.target],
         kind: t.kind,
         style: t.style,
-        drawn: drawn && { ...drawn, label: totalLabel(t) },
+        // In columns the line itself knows where it is tapped.
+        drawn:
+          drawn &&
+          (arranged?.column ? drawn : { ...drawn, label: totalLabel(t) }),
         caption: (t.value && (
           <span>
             {t.before && <small>{t.before}</small>}

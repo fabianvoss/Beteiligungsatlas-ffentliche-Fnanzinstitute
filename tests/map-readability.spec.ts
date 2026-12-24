@@ -151,11 +151,14 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
       names: ["HanBG", "NORD/LB"],
       quota: "48,99 %",
     },
+    // The NORD/LB has so many neighbors that they stand in columns, without
+    // the lines among them.
     {
-      focus: "NORD/LB",
-      title: "Land Niedersachsen → HanBG · Kapitalbeteiligung",
-      names: ["Land Niedersachsen", "HanBG"],
-      quota: "100,00 %",
+      focus: "Öffentliche Sach Braunschweig",
+      title:
+        "Land Niedersachsen → NORD/LB · Trägerschaft und Kapitalbeteiligung",
+      names: ["Land Niedersachsen", "NORD/LB"],
+      quota: "9,12 %",
     },
   ];
   for (const { focus, title, names, quota } of cases) {
