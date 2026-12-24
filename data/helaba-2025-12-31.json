@@ -5,7 +5,7 @@
   "sources": [
     {
       "id": "helaba-satzung-2024-en",
-      "title": "Satzung der Helaba – englische konsolidierte Fassung nach der Änderung vom 12.07.2024",
+      "title": "Satzung der Helaba – englische konsolidierte Fassung nach der Änderung vom 12.07.2024 (Adresse am 24.12.2026 nicht mehr abrufbar, HTTP 404)",
       "publisher": "Helaba",
       "url": "https://www.helaba.com/media/docs/int/about-us/profil/charter-english.pdf",
       "version": "2024-07-12",
@@ -114,6 +114,28 @@
       "retrieved": "2026-12-23",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bundesanzeiger-fides",
+      "title": "Bundesanzeiger, Trefferliste zu den Jahresabschlüssen der FIDES-Gesellschaften (Abschlüsse 2011 und 2012)",
+      "publisher": "Bundesanzeiger",
+      "url": "https://www.bundesanzeiger.de/pub/de/start",
+      "version": "2013-09-18",
+      "published": "2013-09-18",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -398,6 +420,11 @@
           "source": "dsgv-ja-2025",
           "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.4",
           "extract": "1.4 FIDES Alpha 27.500,00"
+        },
+        {
+          "source": "bundesanzeiger-fides",
+          "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+          "extract": "FIDES Alpha GmbH (vormals: Salvo Garantiegesellschaft mbH)"
         }
       ],
       "structure": "nicht erfasst",
@@ -435,7 +462,18 @@
             "extract": "1.4 FIDES Alpha 27.500,00"
           }
         ]
-      }
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bundesanzeiger-fides",
+            "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+            "extract": "FIDES Alpha GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
+          }
+        ]
+      },
+      "aliases": ["Salvo Garantiegesellschaft mbH"]
     },
     {
       "id": "beta",
@@ -494,6 +532,21 @@
             "source": "dsgv-ja-2025",
             "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.5",
             "extract": "1.5 FIDES Beta 27.500,00"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bundesanzeiger-fides",
+            "location": "Suchergebnis „FIDES Beta“, Rechnungslegung/Finanzberichte",
+            "extract": "FIDES Beta GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
+          },
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "Gremien, Verwaltungsrat, PDF-S. 365",
+            "extract": "FIDES Beta GmbH Berlin"
           }
         ]
       }

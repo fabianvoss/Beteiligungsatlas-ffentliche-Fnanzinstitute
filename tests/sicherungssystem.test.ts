@@ -41,7 +41,7 @@ test("Vom Sicherungssystem führt der Weg über die Fonds und die FIDES-Gesellsc
     ];
     assert.deepEqual(
       steps.map((r) => r.kinds[0]),
-      ["Organisatorische Zuordnung", "Treuhand", steps[2].kinds[0]],
+      ["Organisatorische Zuordnung", "Treuhand", "Trägerschaft"],
     );
     assert.equal(steps[2].bp, share);
     for (const r of steps.slice(0, 2)) {
@@ -69,7 +69,7 @@ test("Jeder der elf Regionalverbände führt seinen eigenen Fonds, die Treuhand 
     const { note } = atlas.relationship(
       relationship(a, "sparkassenstuetzungsfonds").id,
     );
-    assert.match(note!.value!, /eigenen Sparkassenstützungsfonds/);
+    assert.match(note!.value!, /eigenen Sparkassen-Teilfonds mit zwei/);
   }
   assert.match(
     atlas.profile("sparkassenstuetzungsfonds").function!.value!,
