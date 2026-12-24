@@ -602,15 +602,15 @@ export function Network({
       named.map(({ id, x, y }) => ({ x, y, ...sizeOf("symbol " + id) })),
     );
   /**
-   * The middle of each short line between two neighbors. A name there would
-   * leave nowhere to tap the line.
+   * The middle of each line between two neighbors that their names can reach.
+   * A name there would leave nowhere to tap the line.
    */
   const shortLines = () =>
     links.flatMap(({ ends }) => {
       if (ends.includes(active!) || !ends.every((id) => neighbors!.has(id)))
         return [];
       const [from, to] = ends.map((id) => nodes.get(id)!);
-      if (Math.hypot(from.x - to.x, from.y - to.y) > 160) return [];
+      if (Math.hypot(from.x - to.x, from.y - to.y) > 320) return [];
       return {
         x: (from.x + to.x) / 2 - view.x,
         y: (from.y + to.y) / 2 - view.y,
