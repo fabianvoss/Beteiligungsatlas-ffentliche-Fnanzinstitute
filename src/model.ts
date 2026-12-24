@@ -25,6 +25,8 @@ import mecklenburgVorpommern from "../data/mecklenburg-vorpommern-2025-12-31.jso
 import mecklenburgVorpommernUniverse from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
+import thueringen from "../data/thueringen-2025-12-31.json" with { type: "json" };
+import thueringenUniverse from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import sachsenUniverse from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
 import berlinerSparkasse from "../data/berliner-sparkasse-2025-12-31.json" with { type: "json" };
@@ -66,7 +68,17 @@ const versions = loadAtlasVersions([
       },
       hanbg,
       lbbw,
-      helaba,
+      {
+        ...helaba,
+        // Thüringen records the first shares in the SGVHT. The browser test
+        // fixture replaces every data file with {}, so institutions may be
+        // missing from either of them.
+        institutions: helaba.institutions?.map(
+          (institution) =>
+            thueringen.institutions?.find((i) => i.id === institution.id) ??
+            institution,
+        ),
+      },
       bayernlb,
       saarlb,
       regionalverbande,
@@ -80,6 +92,7 @@ const versions = loadAtlasVersions([
       schleswigHolstein,
       mecklenburgVorpommern,
       sachsenAnhalt,
+      thueringen,
       sachsen,
       brandenburgBerlin,
       berlinerSparkasse,
@@ -145,6 +158,11 @@ if (brandenburgUniverse !== null)
       sachsenAnhaltUniverse,
       sachsenUniverse,
     ].flatMap((u) => u?.entries.flatMap((e) => e.id ?? []) ?? []),
+  });
+if (thueringenUniverse !== null)
+  loadSparkassenUniverse(versions.current, thueringenUniverse, {
+    association: "sgvht",
+    region: "Thüringen",
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
