@@ -23,6 +23,8 @@ import schleswigHolstein from "../data/schleswig-holstein-2025-12-31.json" with 
 import schleswigHolsteinUniverse from "../data/universe/sparkassen-schleswig-holstein-2025-12-31.json" with { type: "json" };
 import mecklenburgVorpommern from "../data/mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import mecklenburgVorpommernUniverse from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
+import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
+import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -52,6 +54,7 @@ const versions = loadAtlasVersions([
             [
               ...(hanbg.institutions ?? []),
               ...(nordlbBeteiligungen.institutions ?? []),
+              ...(sachsenAnhalt.institutions ?? []),
             ].find((i) => i.id === institution.id) ?? institution,
         ),
         gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen nur teilweise, Stimmrechte und Organrechte noch nicht untersucht.",
@@ -71,6 +74,7 @@ const versions = loadAtlasVersions([
       bremenHamburg,
       schleswigHolstein,
       mecklenburgVorpommern,
+      sachsenAnhalt,
     ),
   },
 ]);
@@ -102,6 +106,15 @@ if (mecklenburgVorpommernUniverse !== null)
   loadSparkassenUniverse(versions.current, mecklenburgVorpommernUniverse, {
     association: "szv",
     region: "Mecklenburg-Vorpommern",
+  });
+if (sachsenAnhaltUniverse !== null)
+  loadSparkassenUniverse(versions.current, sachsenAnhaltUniverse, {
+    association: "osv",
+    region: "Sachsen-Anhalt",
+    // The OSV spans several Länder. The fixture has no universe files.
+    elsewhere: mecklenburgVorpommernUniverse?.entries.flatMap(
+      (e) => e.id ?? [],
+    ),
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";

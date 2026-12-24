@@ -29,3 +29,7 @@ Neue Institutionen ändern das Gesamtlayout und damit die Lage der Nachbarn in f
 ## 24.12.2026: Hohe Karten in vollen Spalten (#88)
 
 Mit 21 Nachbarn fiel das Netz der NORD/LB am Rechner auf Ringe zurück, weil eine zweizeilige Karte höher als der Zeilenabstand war. Spalten werden jetzt nur verworfen, wenn sich übereinanderstehende Karten derselben Spalte berühren oder eine Karte aus dem Bild ragt.
+
+## 24.12.2026: Längere Linien zwischen Nachbarn (#89)
+
+Nach neuen Daten lag im Netz der HanBG am Handy die Linie Land Niedersachsen → NORD/LB waagerecht zwischen zwei Namen. Lokal blieb ein schmaler Rest zum Antippen, mit den Schriften der CI keiner. Die Regel aus #51 gilt deshalb bis 320 statt 160 Pixel Linienlänge. Die CI nutzt einen neueren Chromium-Stand und andere Schriften als die Sitzungsumgebung; knappe Stellen fallen dort zuerst auf.
