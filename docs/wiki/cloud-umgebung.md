@@ -34,3 +34,5 @@
 - **2026-12-24**: WebKit-Tests nebeneinander liefen lokal in das Zeitlimit (dichte Netze). Das Projekt „iPhone“ läuft deshalb wie in der CI mit einem Worker. Die ganze Folge dauerte so knapp 8 Minuten.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-24**: Unter einer unveränderten Adresse kann eine neue Fassung liegen: Der Beteiligungsbericht des Regionalverbands Saarbrücken war inzwischen der Jahrgang 2023, die DSGV-Verbandsübersicht hatte den Satz zum SVB umformuliert. Beim Berichtigen eines Auszugs deshalb auch Titel, Fassung und Stichtag der Quelle prüfen. gesetze-im-internet.de war nicht abrufbar; der Wortlaut der Präambel wurde an der [Textausgabe der bpb](https://www.bpb.de/system/files/dokument_pdf/bpb_Grundgesetz_DE_2025.pdf) geprüft.

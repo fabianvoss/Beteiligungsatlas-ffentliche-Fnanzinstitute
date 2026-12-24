@@ -231,7 +231,7 @@
         {
           "source": "lbbw-bericht2025",
           "location": "S. 15 · Eigentümerstruktur",
-          "extract": "der Sparkassenverband Baden-Württemberg (SVBW) mit einer Beteiligung am Stammkapital in Höhe von 40,534118 %; das Land Baden-Württemberg (Land) mit einer Beteiligung am Stammkapital in Höhe von 24,988379 %; die Landeshauptstadt Stuttgart (Stadt) mit einer Beteiligung am Stammkapital in Höhe von 18,931764 % und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW) mit einer Beteiligung am Stammkapital in Höhe von 15,545739 %."
+          "extract": "der Sparkassenverband Baden-Württemberg (SVBW) mit einer Beteiligung am Stammkapital in Höhe von 40,534118 %, das Land Baden-Württemberg (Land) mit einer Beteiligung am Stammkapital in Höhe von 24,988379 %, die Landeshauptstadt Stuttgart (Stadt) mit einer Beteiligung am Stammkapital in Höhe von 18,931764 % und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW) mit einer Beteiligung am Stammkapital in Höhe von 15,545739 %."
         }
       ]
     },
@@ -306,7 +306,7 @@
         {
           "source": "lbbw-landesbericht2025",
           "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
-          "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Schlossplatz 10 · 76113 Karlsruhe"
         },
         {
           "source": "lbbw-lbank-bericht2025",
@@ -321,7 +321,7 @@
           {
             "source": "lbbw-landesbericht2025",
             "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
-            "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+            "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Schlossplatz 10 · 76113 Karlsruhe"
           }
         ]
       },
@@ -769,7 +769,7 @@
           },
           {
             "source": "lbbw-svbw-satzung",
-            "location": "§ 23 Abs. 8 · Seite 17",
+            "location": "§ 23 Abs. 8 · PDF-S. 18",
             "extract": "Stammkapital wird in dem von der Verbandsversammlung bestimmten Umfang von den Mitgliedssparkassen unmittelbar aufgebracht"
           }
         ]
@@ -899,7 +899,7 @@
           }
         ]
       },
-      "open": "Der amtliche Bericht zum Berichtsjahr 2024 nennt beim Land 87,86 % (S. 347) und in der Übersicht 87,6 % (S. 373). Eine gesonderte stichtagsbezogene Bestätigung und der exakte Betrag fehlen. L-Bank ist mit 12,14 % zum 31.12.2025 belegt.",
+      "open": "Der amtliche Bericht zum Berichtsjahr 2024 nennt beim Land 87,86 % (S. 347 und 373). Eine gesonderte stichtagsbezogene Bestätigung und der exakte Betrag fehlen. L-Bank ist mit 12,14 % zum 31.12.2025 belegt.",
       "context": [
         {
           "source": "lbbw-landesbericht2025",
@@ -909,7 +909,7 @@
         {
           "source": "lbbw-landesbericht2025",
           "location": "S. 373 · Unternehmensbeteiligungen des Landes",
-          "extract": "Landesbeteiligungen Baden-Württemberg GmbH, Stuttgart (87,6 %)"
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH, Stuttgart (87,86%)"
         },
         {
           "source": "lbbw-ergebnis2025",
@@ -1086,8 +1086,20 @@
           }
         ]
       },
-      "combined": {
-        "value": "ungeklärt"
+      "note": {
+        "value": "Unmittelbar gehalten: Der HGB-Jahresabschluss 2025 kennzeichnet mittelbare Anteile mit den Fußnoten 1 und 2, bei der BWK (Nr. 90) fehlen beide.",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 50 · Fußnote 1",
+            "extract": "Mittelbar gehalten."
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 50 · Fußnote 2",
+            "extract": "Einschließlich mittelbar gehaltener Anteile."
+          }
+        ]
       },
       "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     },
@@ -1151,7 +1163,7 @@
         {
           "source": "lbbw-landesbericht2025",
           "location": "S. 347 · Landesbeteiligungen Baden-Württemberg GmbH",
-          "extract": "Landesbeteiligungen Baden-Württemberg GmbH; Schlossplatz 10; 76113 Karlsruhe"
+          "extract": "Landesbeteiligungen Baden-Württemberg GmbH · Schlossplatz 10 · 76113 Karlsruhe"
         }
       ],
       "institutions": ["lbbw", "landesbeteiligungen-bw"],
@@ -1220,7 +1232,7 @@
         {
           "source": "lbbw-hgb2025",
           "location": "S. 44 · Nr. 40",
-          "extract": "Aufstellung des Anteilsbesitzes zum Jahresabschluss per 31. Dezember 2025"
+          "extract": "erfolgt zum Jahresabschluss per 31. Dezember 2025 der Landesbank Baden-Württemberg die Aufstellung des Anteilsbesitzes"
         },
         {
           "source": "lbbw-lbank-bericht2025",
