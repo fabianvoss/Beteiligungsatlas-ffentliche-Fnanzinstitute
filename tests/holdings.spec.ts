@@ -130,8 +130,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await page.getByRole("button", { name: /^Zurück/ }).click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await share.click();
-  await expect(panel.getByLabel("Wer hält Anteile?")).toHaveValue("ni");
-  await expect(panel.getByLabel("An wem?")).toHaveValue("nordlb");
+  await expect(panel).toContainText("Land Niedersachsen an NORD/LB");
   await expect(panel).toContainText("9,12 % + 48,99 % ≈ 58,11 %");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await toggle.click();
@@ -231,7 +230,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   expect(await dashes(owner)).toBe("none");
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
   await expect(panel).toContainText("Trägerschaft");
-  await expect(panel).not.toContainText("Beteiligung berechnen");
+  await expect(panel).not.toContainText("Berechnete Beteiligung");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await choose("Öffentliche Leben Oldenburg");
   await expect(toggle).toHaveAccessibleDescription(
@@ -624,15 +623,10 @@ test("Treuhand steht im Netz, im Profil und neben dem eigenen Kapital in der Rec
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(panel).toContainText("Treuhand");
   await expect(panel).toContainText("DSGV e.V.");
-  await panel.getByRole("button", { name: "Beteiligung berechnen" }).click();
-  await panel.getByLabel("An wem?").selectOption("helaba");
-  await panel.getByLabel("Wer hält Anteile?").selectOption("dsgv-ev");
-  await expect(panel).toContainText("Kein Anteil erfasst");
-  const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });
-  await expect(entrusted).toContainText("nicht als eigenes Kapital");
-  await entrusted
-    .getByRole("button", { name: "FIDES Beta an Helaba 4,11 %" })
-    .click();
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await choose("FIDES Beta");
+  await toggle.click();
+  await figure("FIDES Beta", "Helaba").click();
   await expect(panel).toContainText("31.778.700,69 €");
 });
 
@@ -649,7 +643,7 @@ test("Der Button und die Zahlen lassen sich mit der Tastatur bedienen", async ({
   const share = figure("Freistaat Bayern", "BayernLB");
   await share.focus();
   await page.keyboard.press("Enter");
-  await expect(panel).toContainText("Beteiligung berechnen");
+  await expect(panel).toContainText("Berechnete Beteiligung");
   await page.keyboard.press("Escape");
   await expect(share).toBeFocused();
 });

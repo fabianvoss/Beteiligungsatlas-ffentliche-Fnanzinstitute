@@ -18,7 +18,7 @@ Die Kette endet außerdem, wo Halter nur teilweise erfasst oder wechselseitig be
 
 Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %. Hält ein Eigentümer auch über einen anderen Endpunkt, steht im Netz weniger als im Rechenweg, der alle Pfade enthält. Das Netz sagt dann „mindestens“, der Rechenweg nennt den Endpunkt.
 
-Treuhänder sind Endpunkte. Der Anteil steht im Netz nicht mehr zusätzlich beim Treugeber, sondern nur in der Berechnung unter „Über Treuhänder“.
+Treuhänder sind Endpunkte. Der Anteil steht im Netz nicht mehr zusätzlich beim Treugeber, sondern nur in der Berechnung unter „Über Treuhänder“. Seit die freie Wahl zweier Institutionen entfallen ist ([#84](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/84)), öffnet sich diese nur, wenn der Treugeber auch eigenes Kapital am Ziel hält. Sonst zeigt die Treuhand sich allein als Linie zum Treuhänder.
 
 Versicherer haben eine eigene Institutionsart. Als `Gesellschaft` wären sie mit jeder eigenen Beteiligung als Zwischenstufe verschwunden. Sie folgen denselben Regeln wie Banken: Unter den Beteiligungen bleiben sie stehen, zwischen Eigentümern und Ziel treten sie zurück.
 
