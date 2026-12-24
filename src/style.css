@@ -773,88 +773,92 @@ details {
   :root {
     --pad: 18px;
   }
+  .on-wide,
+  .brand span,
+  kbd {
+    display: none;
+  }
   header .wrap {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 13px var(--pad);
-    gap: 12px;
+    height: 56px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .brand,
+  .resources button {
+    width: 40px;
+    height: 40px;
+    flex: none;
   }
   .brand svg {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
   }
   .resources {
-    gap: 18px;
-    font-size: 13px;
+    gap: 0;
   }
+  /* The results take the whole width, so they hang from the header. */
   .search {
-    position: relative;
-    left: 0;
+    position: static;
     transform: none;
-    width: 100%;
-    order: 3;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    backdrop-filter: none;
   }
   .search input {
-    padding: 8px 0;
+    padding: 7px 0;
+    /* Below 16 px an iPhone zooms the page into the field. */
+    font-size: 16px;
   }
-  .heading {
-    gap: 12px;
-    padding-top: 18px;
-    flex-wrap: wrap;
-  }
-  .heading p {
+  .search input::placeholder {
     font-size: 14px;
-    margin: 3px 0 7px;
+  }
+  .results {
+    left: 10px;
+    right: 10px;
+    top: calc(100% + 6px);
   }
   .date {
     font-size: 12px;
+    white-space: nowrap;
   }
+  .date svg {
+    display: none;
+  }
+  /* Fingers zoom, and the help explains the colors. Only the way back to the
+     whole net stays, once it has been moved. */
   .legend,
+  .zoom:not(.moved),
+  .zoom.moved button:not(:last-child),
+  .zoom button:last-child:before {
+    display: none;
+  }
   .zoom {
-    position: static;
+    right: 14px;
+    bottom: 14px;
     height: auto;
+    padding: 0;
   }
-  .legend {
-    margin: 8px auto;
-    gap: 17px;
-  }
-  .zoom {
-    margin: 0 auto 18px;
-    order: 5;
-  }
-  .zoom button {
-    padding: 7px 12px;
+  .zoom button:last-child {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
   }
   .panel {
     padding: 0 20px 36px;
+  }
+  .panelBar {
+    padding: 12px 0;
+    margin-bottom: 18px;
   }
   .panel h2 {
     font-size: 22px;
   }
 }
 @media (max-width: 540px) {
-  .heading p {
-    display: none;
-  }
-  .heading > div:first-child {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
   .date {
-    font-size: 11px;
     gap: 5px;
-  }
-  .date svg {
-    display: none;
-  }
-  .glass button {
-    font-size: 12px;
-    padding: 7px 13px;
-  }
-  .zoom button {
-    padding: 6px 12px;
   }
   .planet {
     height: 39px;
@@ -874,14 +878,7 @@ details {
     padding: 3px 5px;
   }
   .viewport {
-    min-height: 470px;
-  }
-  .legend {
-    margin: 0 auto 6px;
-  }
-  .legend i {
-    width: 6px;
-    height: 6px;
+    min-height: 460px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -954,17 +951,8 @@ details {
 }
 @media (max-width: 360px) {
   .date {
-    font-size: 10px;
+    font-size: 11px;
     gap: 3px;
-  }
-  .search {
-    font-size: 13px;
-  }
-  .resources {
-    gap: 10px;
-  }
-  .brand {
-    font-size: 15px;
   }
 }
 .map h1 {
@@ -983,21 +971,36 @@ details {
 }
 .preview {
   position: relative;
-  padding-right: 155px;
+  padding-right: 215px;
+}
+.title p span {
+  display: block;
 }
 .preview .back,
 .preview .profile {
   font-size: 14px;
   color: var(--blue);
 }
-.preview .profile {
+.preview .actions {
   position: absolute;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
+  display: flex;
+  gap: 8px;
+}
+.preview .actions button {
   border: 1px solid var(--line);
-  padding: 8px 13px;
   border-radius: 30px;
+  height: 40px;
+}
+.preview .profile {
+  padding: 0 14px;
+  white-space: pre;
+}
+.preview .release {
+  width: 40px;
+  color: #d5d6e2;
 }
 .preview p {
   margin: 0;
@@ -1023,34 +1026,68 @@ details {
   }
 }
 @media (max-width: 760px) {
+  /* One line for the title, the switches beside it or, with a selection and
+     its own button, below. */
+  .controls {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 0 var(--pad);
+  }
+  .controls.focused {
+    display: block;
+    padding: 8px 10px 0;
+  }
   .map .heading {
-    display: block;
-    padding-top: 10px;
-  }
-
-  .preview {
-    padding-right: 104px;
-  }
-  .preview .profile {
-    padding: 7px 9px;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .preview .back {
-    font-size: 12px;
-  }
-  .map h1 {
-    font-size: clamp(19px, 5.6vw, 26px);
-  }
-  .map .preview p {
-    display: block;
-    font-size: 11px;
-    margin: 0;
-    line-height: 1.25;
+    padding: 0;
   }
   .map .heading > div:first-child {
-    gap: 4px;
-    min-height: 78px;
+    gap: 2px;
+    min-height: 48px;
+  }
+  .map h1 {
+    font-size: 19px;
+  }
+  .focused .heading {
+    display: block;
+  }
+  .map .focused .heading > .preview {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 0;
+  }
+  .preview .back {
+    width: 40px;
+    height: 44px;
+    flex: none;
+  }
+  .preview .title {
+    flex: 1;
+    min-width: 0;
+  }
+  .map .preview p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .title p span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preview .actions {
+    position: static;
+    transform: none;
+    gap: 6px;
+    margin-left: 6px;
+  }
+  .preview .profile {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 3px;
   }
 }
 .fade span {
@@ -1196,55 +1233,16 @@ h2 .name {
   letter-spacing: inherit;
 }
 @media (max-width: 930px) {
-  .coverage span {
+  .coverage span span {
     display: none;
-  }
-}
-@media (max-width: 760px) {
-  .map main {
-    padding-bottom: 62px;
-  }
-  .map .legend {
-    margin-bottom: 0;
-  }
-  .panelBar {
-    padding: 12px 0;
-    margin-bottom: 18px;
-  }
-  .map .heading > div:first-child {
-    min-height: 98px;
-  }
-  .resources {
-    gap: 11px;
-  }
-  .coverage {
-    font-size: 12px;
-    gap: 4px;
   }
 }
 @media (max-width: 400px) {
-  .coverage svg {
-    display: none;
-  }
-  .legend {
-    gap: 10px;
-    font-size: 11px;
-  }
   .panel {
     padding-inline: 16px;
   }
 }
 @media (max-width: 350px) {
-  .coverage svg {
-    display: block;
-  }
-  .coverage {
-    font-size: 0;
-  }
-  .legend {
-    gap: 7px;
-    font-size: 10px;
-  }
   .panelBar span {
     font-size: 11px;
   }
@@ -1286,12 +1284,6 @@ h2 .name {
   max-width: calc(100% - var(--pad) - 155px);
   gap: 5px 16px;
 }
-@media (max-width: 760px) {
-  .map .legend {
-    max-width: calc(100% - 24px);
-    gap: 3px 10px;
-  }
-}
 
 .view-toolbar {
   display: flex;
@@ -1310,6 +1302,30 @@ h2 .name {
 .view-toolbar .relationship-filters {
   margin: 0;
   align-self: center;
+}
+.view-switch button {
+  gap: 7px;
+}
+.relationship-filters summary {
+  list-style: none;
+}
+.relationship-filters summary::-webkit-details-marker {
+  display: none;
+}
+.key {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 7px 14px;
+  font-size: 14px;
+  color: #d5d6e2;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 .region-stage main {
   padding-bottom: 32px;
@@ -1449,21 +1465,38 @@ h2 .name {
 }
 @media (max-width: 760px) {
   .view-toolbar {
-    gap: 8px;
-    position: relative;
-    z-index: 3;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0;
+  }
+  .focused .view-toolbar {
+    padding: 4px 0 22px;
+  }
+  .view-switch {
+    padding: 2px;
   }
   .view-switch button {
-    font-size: 12px;
-    padding: 6px 9px;
+    width: 38px;
+    height: 34px;
+    padding: 0;
   }
   .view-toolbar .relationship-filters {
-    font-size: 12px;
     position: static;
+  }
+  .relationship-filters summary {
+    min-width: 40px;
+    height: 40px;
+    justify-content: center;
+    gap: 4px;
   }
   .view-toolbar .relationship-filters > div {
     top: 100%;
-    right: 0;
+    right: 10px;
+    left: 10px;
+    font-size: 14px;
+  }
+  .focused .relationship-filters > div {
+    margin-top: -18px;
   }
   .region-card {
     padding: 14px;
@@ -1515,4 +1548,14 @@ h2 .name {
 }
 .light-tooltip[data-below="true"] {
   transform: translate(-50%, 9px);
+}
+@media (max-width: 760px) {
+  /* No legend and zoom below the map. */
+  .map main {
+    padding-bottom: 0;
+  }
+  /* Without its text, the color warns of an old record. */
+  .coverage.historical {
+    color: #f0ca80;
+  }
 }

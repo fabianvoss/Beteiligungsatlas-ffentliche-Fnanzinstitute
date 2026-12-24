@@ -85,19 +85,24 @@
   }
 }
 @media (max-width: 760px) {
-  /* The note stands below. Its line stays free, so that the net keeps its place. */
+  /* The note stands in the free line below, so that the net keeps its place. */
   .holdings {
-    width: 100%;
-    min-height: 56px;
-    flex-direction: column;
-    align-items: flex-start;
+    min-width: 0;
   }
   .holdings button {
     font-size: 13px;
-    padding: 6px 13px 6px 9px;
+    height: 40px;
+    padding: 0 13px 0 10px;
   }
   .holdings p {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 3px;
     font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 .panel h4 {

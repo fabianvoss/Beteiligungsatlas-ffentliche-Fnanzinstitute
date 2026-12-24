@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { toggleFilters, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen erkennbar", async ({
@@ -9,7 +10,6 @@ test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen e
   );
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
   const search = page.getByRole("searchbox");
-  const zoomOut = page.getByRole("button", { name: "Verkleinern" });
   const focus = async (term: string) => {
     await search.fill(term);
     await search.press("Enter");
@@ -21,9 +21,9 @@ test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen e
     );
     for (let i = 0; i < 3; i++) {
       for (const node of nodes) await expect(node.locator("svg")).toBeVisible();
-      await zoomOut.click();
+      await zoom(page, "out");
     }
-    await zoomOut.click();
+    await zoom(page, "out");
     // Bei mehr als 100 Institutionen ersetzt ganz aus der Ferne die Zeichnung
     // aus Lichtpunkten die einzelnen Symbole.
     await expect(network.locator("canvas")).toBeVisible();
@@ -97,8 +97,7 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
   await page.goto(url.href);
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = network.getByRole("button", { name: "HanBG", exact: true });
-  const zoom = page.getByRole("button", { name: "Verkleinern" });
-  for (let i = 0; i < 4; i++) await zoom.click();
+  for (let i = 0; i < 4; i++) await zoom(page, "out");
   await expect(node.locator(".core")).toBeVisible();
   const label = node.locator(".map-tooltip");
   await expect(label).not.toBeVisible();
@@ -107,7 +106,7 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
     await node.hover();
     await expect(label).toHaveText("HanBG");
     await expect(label).toBeVisible();
-    await zoom.hover();
+    await page.getByRole("button", { name: "Verkleinern" }).hover();
     await expect(label).not.toBeVisible();
     await page.keyboard.press("Tab");
     await node.focus();
@@ -118,7 +117,7 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
   await expect(
     page.getByRole("region", { name: "Kurzvorschau" }),
   ).toContainText("HanBG");
-  for (let i = 0; i < 4; i++) await zoom.click();
+  for (let i = 0; i < 4; i++) await zoom(page, "out");
   await expect(node.locator(".core")).toBeVisible();
   if (!info.project.use.hasTouch) {
     await node.hover();
@@ -238,7 +237,7 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
     await dialog.getByRole("button", { name: "Schließen" }).click();
     await expect(active).toHaveAttribute("aria-pressed", "true");
   }
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   const capital = page.getByRole("checkbox", {
     name: "Kapitalbeteiligung",
     exact: true,

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { phone, toggleFilters, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -60,9 +61,16 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   // Only lines to the chosen institution remain.
   await expect(network.locator(".edge")).toHaveCount(5);
   expect(await dashes(line("SVB", "BayernLB"))).not.toBe("none");
-  await expect(
-    page.getByText("Gestrichelt: ganz oder teilweise mittelbar"),
-  ).toBeVisible();
+  // A phone has no room for the key below the net and explains it in the help.
+  const key = page.getByText("Gestrichelt: ganz oder teilweise mittelbar");
+  if (phone(page)) {
+    await expect(key).toBeHidden();
+    await page.getByRole("button", { name: "Hilfe" }).click();
+    await expect(panel).toContainText(
+      "gestrichelte laufen ganz oder teilweise",
+    );
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  } else await expect(key).toBeVisible();
 
   await figure("Freistaat Bayern", "BayernLB").click();
   const path = panel.getByRole("listitem", {
@@ -74,7 +82,7 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   await panel.getByRole("button", { name: "Schließen" }).click();
   await toggle.click();
   await expect(figures).toHaveCount(4);
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(toggle).toHaveCount(0);
 });
 
@@ -344,7 +352,7 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
     "aria-pressed",
     "true",
   );
-  await page.getByRole("button", { name: "Vergrößern" }).click();
+  await zoom(page, "in");
   const before = await places();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
@@ -353,7 +361,7 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect.poll(places).toEqual(before);
   await toggle.click();
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(network.locator("canvas")).toBeVisible();
   await expect.poll(picture).toEqual(overview);
 });
@@ -484,7 +492,11 @@ test("Der Button passt auf dem Handy in eine Zeile, der Hinweis steht darunter",
     const network = (await page
       .getByRole("region", { name: "Beteiligungsnetz" })
       .boundingBox())!;
-    expect(button.height).toBeLessThan(40);
+    // High enough for a finger, its text still on one line.
+    expect(button.height).toBe(40);
+    expect((await toggle.locator("> span").boundingBox())!.height).toBeLessThan(
+      25,
+    );
     expect(button.x + button.width).toBeLessThanOrEqual(width);
     expect(note.x + note.width).toBeLessThanOrEqual(width);
     expect(note.y).toBeGreaterThanOrEqual(button.y + button.height);
@@ -557,7 +569,11 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
   await expect(line("Land Saarland", "SRV Beteiligungs-GmbH")).toHaveClass(
     /unproven/,
   );
-  await expect(page.getByText("Gepunktet: nicht belegt")).toBeVisible();
+  const key = page.getByText("Gepunktet: nicht belegt");
+  if (phone(page)) {
+    await page.getByRole("button", { name: "Hilfe" }).click();
+    await expect(panel).toContainText("Gepunktete Beteiligungen sind");
+  } else await expect(key).toBeVisible();
 });
 
 test("Ein nur teilweise erfasster Halter steht selbst da, der Rechenweg nennt den Teil dahinter", async ({
@@ -711,7 +727,7 @@ test("Ausgefilterte Beziehungsarten zählen für mittelbare Beteiligungen nicht 
   await toggle.click();
   const share = figure("Landkreis Lüneburg", "Sparkasse Lüneburg");
   await expect(share).toBeVisible();
-  await page.getByText("Beziehungen filtern").click();
+  await toggleFilters(page);
   const kind = (name: string) =>
     page.getByRole("checkbox", { name, exact: true });
   await kind("Kapitalbeteiligung").uncheck();

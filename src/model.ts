@@ -112,7 +112,9 @@ export function connectionLabel({
 }
 
 /** The one name of the view that reduces the net to owners and holdings. */
-export const indirectLabel = "Mittelbare Beteiligungen anzeigen";
+/** A phone shows it without the verb, the pressed state says the rest. */
+export const shortIndirectLabel = "Mittelbare Beteiligungen";
+export const indirectLabel = shortIndirectLabel + " anzeigen";
 
 const isZweckverband = (id: string) => {
   const { name, short } = atlas.profile(id);

@@ -8,6 +8,7 @@ import {
   Network,
   HandHeart,
 } from "lucide-react";
+import type { RelationshipKind } from "./atlas.ts";
 import { atlas } from "./model.ts";
 
 export const categories = {
@@ -27,3 +28,14 @@ export const categories = {
 export function category(id: string) {
   return categories[atlas.profile(id).kind];
 }
+
+/** The color of an arrow by what it stands for. */
+export const relationshipColors: Record<RelationshipKind, string> = {
+  Kapitalbeteiligung: "#76b8ff",
+  Trägerschaft: "#ffc46d",
+  Mitgliedschaft: "#6de6bc",
+  Zentralbankfunktion: "#de9bfd",
+  "Organisatorische Zuordnung": "#aeb8d2",
+  Treuhand: "#ff8da0",
+  Komplementärstellung: "#d6e87a",
+};
