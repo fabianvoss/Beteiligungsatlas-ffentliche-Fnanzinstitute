@@ -4,17 +4,23 @@ Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#viele
 
 ## 2026-12-24: Spalten statt vollem Ring (#74)
 
+Stand `09adbf6`, Code in `src/dense.ts`.
+
 - Am Handy war ein Ring ab etwa 16 Nachbarn unlesbar, auch mit versetzten Zahlen ist dort kein Platz für Namen und Werte nebeneinander. Deshalb stehen die Nachbarn in Spalten und die Zahl unter dem Namen.
 - Reichen die Spalten nicht, etwa beim SVN am Handy, stehen nur die Symbole geordnet auf Ringen. Die Ansicht weist auf Vergrößern und Profil hin.
 - Netze mit wenigen Nachbarn behalten den Ring.
 
 ## 2026-12-24: Spalten schon bei weniger Nachbarn (#48, #65)
 
+Stand `8e9bb36`; die Grenzen stehen in `src/dense.ts`.
+
 - Seit diesem Tag beginnen Spalten am Handy ab 9 statt 10 Nachbarn. Mit mittelbaren Beteiligungen beginnen sie am Handy ab 7 und am Rechner ab 11. Auf dem Ring waren bei 9 Nachbarn Namen abgeschnitten, beim SVBW (7) passten die Zahlen nur knapp: lokal grün, in der CI rot.
 - Für die unmittelbare Ansicht wurde die Grenze 7 verworfen: In Spalten fehlen die Linien zwischen Nachbarn, beim Land Niedersachsen etwa HanBG → NORD/LB.
 - Eine aufwendigere Platzsuche für volle Ringe wurde verworfen. Wo der Platz nur knapp reicht, entscheidet die Schriftbreite des Geräts.
 
 ## Erfahrungen
+
+Alle vom 2026-12-24.
 
 - Neue Institutionen ändern die Zahl der Nachbarn. Tests dürfen keine feste Zahl für dichte Netze voraussetzen.
 - Lesbarkeit mit den gerenderten Rechtecken über **alle** Institutionen messen, in beiden Zuständen des Buttons: Name, Zahl, Symbol, Bildrand, Legende und die Mitte jeder Antippstelle. Einzelbeispiele übersehen kleine Netze mit langen Namen. `tests/dense-network.spec.ts` prüft eine Auswahl.
@@ -24,12 +30,14 @@ Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#viele
 
 ## 24.12.2026: Neue Daten verschieben Positionen (#51)
 
-Neue Institutionen ändern das Gesamtlayout und damit die Lage der Nachbarn in fokussierten Netzen. Zwei Regeln kamen dazu: In dichten Netzen rechnet die Namensplatzierung für das fokussierte Symbol mit dessen eigener Größe, und Namen lassen die Mitte kurzer Linien zwischen zwei Nachbarn frei, damit sie anwählbar bleiben. Die Zählwerte in `tests/holdings.spec.ts` wachsen mit jeder belegten Beteiligung.
+Stand `4665675`. Neue Institutionen ändern das Gesamtlayout und damit die Lage der Nachbarn in fokussierten Netzen. Zwei Regeln kamen dazu: In dichten Netzen rechnet die Namensplatzierung für das fokussierte Symbol mit dessen eigener Größe, und Namen lassen die Mitte kurzer Linien zwischen zwei Nachbarn frei, damit sie anwählbar bleiben. Die Zählwerte in `tests/holdings.spec.ts` wachsen mit jeder belegten Beteiligung.
 
 ## 24.12.2026: Hohe Karten in vollen Spalten (#88)
 
-Mit 21 Nachbarn fiel das Netz der NORD/LB am Rechner auf Ringe zurück, weil eine zweizeilige Karte höher als der Zeilenabstand war. Spalten werden jetzt nur verworfen, wenn sich übereinanderstehende Karten derselben Spalte berühren oder eine Karte aus dem Bild ragt.
+Stand `e44de38`, `src/dense.ts`. Mit 21 Nachbarn fiel das Netz der NORD/LB am Rechner auf Ringe zurück, weil eine zweizeilige Karte höher als der Zeilenabstand war. Spalten werden jetzt nur verworfen, wenn sich übereinanderstehende Karten derselben Spalte berühren oder eine Karte aus dem Bild ragt.
 
 ## 24.12.2026: Längere Linien zwischen Nachbarn (#89)
 
-Nach neuen Daten lag im Netz der HanBG am Handy die Linie Land Niedersachsen → NORD/LB waagerecht zwischen zwei Namen. Lokal blieb ein schmaler Rest zum Antippen, mit den Schriften der CI keiner. Die Regel aus #51 gilt deshalb bis 320 statt 160 Pixel Linienlänge. Die CI nutzt einen neueren Chromium-Stand und andere Schriften als die Sitzungsumgebung; knappe Stellen fallen dort zuerst auf.
+Stand `8e5d402`, `src/network.tsx`. Nach neuen Daten lag im Netz der HanBG am Handy die Linie Land Niedersachsen → NORD/LB waagerecht zwischen zwei Namen. Lokal blieb ein schmaler Rest zum Antippen, mit den Schriften der CI keiner. Die Regel aus #51 gilt deshalb bis 320 statt 160 Pixel Linienlänge. Die CI nutzt einen neueren Chromium-Stand und andere Schriften als die Sitzungsumgebung; knappe Stellen fallen dort zuerst auf.
+
+Zurückgestellt sind eine Darstellung dichter Nachbarschaften, die Teil des Netzes bleibt ([#86](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/86)), und der Übergang beim Verkleinern ([#102](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/102), siehe [Bedienung am Rechner](bedienung-am-rechner.md)).
