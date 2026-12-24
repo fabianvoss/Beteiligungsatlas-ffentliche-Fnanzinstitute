@@ -19,6 +19,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Dichte Netze](dichte-netze.md): wann das fokussierte Netz Spalten oder Ringe statt eines Rings zeigt und wie das geprüft wird (#74)
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
+- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und ruhigerer Hintergrund um die Auswahl
 
 ## Fachlogik
 

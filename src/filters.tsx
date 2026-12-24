@@ -46,7 +46,7 @@ export function RelationshipFilters({
     <details className="relationship-filters">
       <summary title="Beziehungen filtern">
         <SlidersHorizontal size={18} />
-        <span className="on-wide">Beziehungen filtern</span>
+        <span className="on-wide">Filter</span>
         {hiddenKinds.length > 0 && (
           <span className="count">
             {availableKinds.length - hiddenKinds.length}/{availableKinds.length}

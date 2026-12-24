@@ -22,8 +22,10 @@ Alle vom 2026-12-23.
 - **2026-12-23**: Große Recherche-Sitzungen füllen ihren Kontext nach etwa zwei Paketen. Seit Paket 3 bekommt jedes Paket eine frische Sitzung, die auf dem vorherigen Branch aufsetzt.
 - **2026-12-23**: Ein Nutzungslimit unterbrach alle Sitzungen für rund drei Stunden. Ein geplanter Termin kurz nach dem Zurücksetzen stößt sie wieder an; Recherchen pushen Zwischenstände früh.
 
-Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
-
 - **2026-12-24**: Rückblick auf #48 (PR #79). Zwei Muster traten nicht zum ersten Mal auf:
   - „Nicht gefunden“ und „nicht abrufbar“ sind die unsichersten Aussagen einer Recherche. Die unabhängige Prüfung fand alle acht Oldenburger Anteile in einem Bericht, den die Notiz als nicht abrufbar führte. Prüfaufträge nennen deshalb die offenen Punkte ausdrücklich und lassen selbst danach suchen, auch in anderen Jahrgängen.
   - Drei Läufe der CI waren rot, weil Beschriftungen lokal nur um Bruchteile eines Pixels passten. Knappe Fälle vor dem Push mit breiterer Schrift messen, siehe [Dichte Netze](dichte-netze.md).
+- **2026-12-24**: Entscheidung des Projektinhabers: Die Leitung delegiert jede Umsetzung, auch kleine Änderungen an der Oberfläche. Selbst übernimmt sie nur Absprachen, Aufträge, Durchsicht, Merge und Wiki. Überholt ist die frühere Praxis, kleine Änderungen im direkten Wechsel selbst zu bauen.
+- **2026-12-24**: Eine Belegprüfung stand nach einem Nutzungslimit rund drei Stunden still, ohne dass es auffiel, denn eine unterbrochene Sitzung meldet sich nicht. Zu jedem Auftrag gehört seitdem ein geplanter Blick auf den Stand der Sitzung.
+
+Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).

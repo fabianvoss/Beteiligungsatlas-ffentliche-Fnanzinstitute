@@ -126,6 +126,51 @@ test("Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm", async (
   }
 });
 
+test("Auch auf einem Laptop passt das Netz samt Bedienung auf einen Bildschirm", async ({
+  page,
+}) => {
+  // Full HD at 150 percent, with the bars of the browser and of Windows.
+  await page.setViewportSize({ width: 1264, height: 585 });
+  await page.goto(atlas);
+  const search = page.getByRole("searchbox");
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  for (const term of ["", "WFB Bremen", "NORD/LB", "BayernLB"]) {
+    if (term) {
+      await search.fill(term);
+      await search.press("Enter");
+    }
+    await expect(net).toBeInViewport({ ratio: 1 });
+    const { y, height } = (await net.boundingBox())!;
+    expect(y, term).toBeLessThan(130);
+    expect(height, term).toBeGreaterThan(400);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollHeight - innerHeight,
+      ),
+      term,
+    ).toBe(0);
+  }
+});
+
+test("Um die Auswahl stehen nur ihre Nachbarn, Verkleinern zeigt die übrigen blass", async ({
+  page,
+}) => {
+  await page.goto(atlas);
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const search = page.getByRole("searchbox");
+  await search.fill("WFB Bremen");
+  await search.press("Enter");
+  await expect(net.locator(".planet:not(.fade)")).toHaveCount(6);
+  const others = net.locator(".planet.fade").filter({ visible: true });
+  // Of the faded lines, only the one between two neighbors remains.
+  const lines = net.locator(".edge.fade title");
+  await expect(others).toHaveCount(0);
+  await expect(lines).toHaveText([/^BAB → Bürgschaftsbank Bremen/]);
+  await zoom(page, "out");
+  await expect(others).not.toHaveCount(0);
+  await expect(lines).not.toHaveCount(1);
+});
+
 test("Auf dem Handy erscheint die Gesamtansicht erst, wenn das Netz verschoben ist", async ({
   page,
 }) => {
@@ -150,6 +195,7 @@ test("Lichtpunkte wandern nur auf den Linien der gewählten Institution", async 
   await search.fill("FIDES Gamma");
   await search.press("Enter");
   // They repaint the net all the time, so the rest of it has to go without.
+  await zoom(page, "out");
   await expect(net.locator(".edge.fade").first()).toBeAttached();
   await expect(net.locator(".edge:not(.fade) .glint")).toHaveCount(2);
   await expect(lights).toHaveCount(2);

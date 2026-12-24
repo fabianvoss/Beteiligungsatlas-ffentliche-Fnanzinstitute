@@ -549,10 +549,16 @@ test("Auf dem Handy ist der Button ein Zeichen, der Hinweis steht unter dem Netz
 test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(url);
-  const { choose, toggle, node } = parts(page);
+  const { choose, toggle, network } = parts(page);
   await choose("SV Saar");
   await expect(toggle).toBeEnabled();
-  const company = node("SRV Komplementär-GmbH");
+  // It is no neighbor yet, so it starts out of sight.
+  const company = network.getByRole("button", {
+    name: "SRV Komplementär-GmbH",
+    exact: true,
+    includeHidden: true,
+  });
+  await expect(company).not.toBeVisible();
   await expect(company).toBeAttached();
   // Without a graphics card a frame can take longer than the whole movement.
   // So stretch it, once it is certain that the app itself asks for it.

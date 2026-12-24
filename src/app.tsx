@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
 import {
   CalendarDays,
-  ArrowUpRight,
   ArrowLeft,
   CircleHelp,
   Search,
@@ -34,7 +33,7 @@ function Header({
   openResult: (id: string) => void;
   /** Leaves any selection for the whole net. */
   home: () => void;
-  /** What stands beside the search on a phone. */
+  /** What stands beside the search. */
   tools: ReactNode;
 }) {
   const phone = usePhone();
@@ -132,7 +131,6 @@ function Header({
         </div>
         <div className="resources">
           {tools}
-          {!phone && <CoverageButton select={select} />}
           <button
             aria-label="Hilfe"
             title="Hilfe"
@@ -182,26 +180,6 @@ function App() {
     [focus, hiddenKinds],
   );
   const other = view === "network" ? "regions" : "network";
-  const viewSwitch = regionalOverview && (
-    <div className="view-switch glass" role="group" aria-label="Ansicht">
-      <button
-        aria-pressed={view === "network"}
-        title="Netz"
-        onClick={() => setView("network")}
-      >
-        <Waypoints size={18} />
-        <span className="on-wide">Netz</span>
-      </button>
-      <button
-        aria-pressed={view === "regions"}
-        title="Länderübersicht"
-        onClick={() => setView("regions")}
-      >
-        <ListTree size={18} />
-        <span className="on-wide">Länderübersicht</span>
-      </button>
-    </div>
-  );
   /** One button that leads to the other view. */
   const viewButton = regionalOverview && (
     <button
@@ -210,6 +188,9 @@ function App() {
       onClick={() => setView(other)}
     >
       {other === "regions" ? <ListTree size={20} /> : <Waypoints size={20} />}
+      <span className="on-wide">
+        {other === "regions" ? "Länderübersicht" : "Netz"}
+      </span>
     </button>
   );
   const indirect = view === "network" && holdings && (
@@ -230,12 +211,10 @@ function App() {
             navigation.reset();
           }}
           tools={
-            phone && (
-              <>
-                {viewButton}
-                <RelationshipFilters filters={filters} />
-              </>
-            )
+            <>
+              {viewButton}
+              <RelationshipFilters filters={filters} />
+            </>
           }
         />
         <main>
@@ -251,12 +230,12 @@ function App() {
                     className="back"
                     onClick={navigation.back}
                     aria-label="Zurück"
+                    title={
+                      "Zurück" +
+                      (previous ? " zu " + atlas.profile(previous).short : "")
+                    }
                   >
                     <ArrowLeft size={18} />
-                    <span className="on-wide">
-                      Zurück
-                      {previous && " · " + atlas.profile(previous).short}
-                    </span>
                   </button>
                   <div className="title">
                     <h1>{current.short}</h1>
@@ -279,7 +258,7 @@ function App() {
                     </p>
                   </div>
                   <div className="actions">
-                    {phone && indirect}
+                    {indirect}
                     <button
                       className="profile"
                       aria-label="Profil öffnen"
@@ -288,13 +267,8 @@ function App() {
                         select({ kind: "profile", id: current.id })
                       }
                     >
-                      {phone ? (
-                        <Info size={20} />
-                      ) : (
-                        <>
-                          Profil öffnen <ArrowUpRight size={16} />
-                        </>
-                      )}
+                      <Info size={phone ? 20 : 17} />
+                      <span className="on-wide">Profil</span>
                     </button>
                     <button
                       className="release"
@@ -318,14 +292,7 @@ function App() {
                 </div>
               )}
             </div>
-            {phone && !current && <CoverageButton select={select} />}
-            {!phone && (
-              <div className="view-toolbar">
-                {viewSwitch}
-                <RelationshipFilters filters={filters} />
-                {indirect}
-              </div>
-            )}
+            {!current && <CoverageButton select={select} />}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions
