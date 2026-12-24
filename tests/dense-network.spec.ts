@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { zoom } from "./controls.ts";
+import { show, sightButton, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -87,9 +87,7 @@ for (const [index, window] of ["großen", "kleinen"].entries())
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     const search = page.getByRole("searchbox");
-    const toggle = page.getByRole("button", {
-      name: "Mittelbare Beteiligungen anzeigen",
-    });
+    const toggle = sightButton(page);
     const [width, height] = sizes(info.project.use.hasTouch)[index];
     await page.setViewportSize({ width, height });
     for (const name of [
@@ -110,15 +108,12 @@ for (const [index, window] of ["großen", "kleinen"].entries())
       await search.fill(name);
       await search.press("Enter");
       const switchable = (await toggle.count()) > 0;
-      for (const pressed of switchable ? ["false", "true"] : ["false"]) {
-        if (switchable) {
-          if ((await toggle.getAttribute("aria-pressed")) !== pressed)
-            await toggle.click();
-          await expect(toggle).toHaveAttribute("aria-pressed", pressed);
-        }
+      const sights = ["Unmittelbar", "Einfluss", "Vermögen"] as const;
+      for (const sight of switchable ? sights : sights.slice(0, 1)) {
+        if (switchable) await show(page, sight);
         await expect
           .poll(() => collisions(page), {
-            message: `${name} ${width}×${height} ${pressed}`,
+            message: `${name} ${width}×${height} ${sight}`,
           })
           .toEqual([]);
       }
@@ -187,13 +182,13 @@ test("Ein Zahlenfeld in der Spalte führt zum Rechenweg und bleibt mit der Tasta
   await page.setViewportSize({ width: 393, height: 852 });
   await page.getByRole("searchbox").fill("Brandkasse Hannover");
   await page.getByRole("searchbox").press("Enter");
-  await page
-    .getByRole("button", { name: "Mittelbare Beteiligungen anzeigen" })
-    .click();
+  await show(page, "Vermögen");
   const figure = page.getByRole("button", {
     name: "Brandkasse Hannover → Provinzial Leben Hannover · ",
   });
   await figure.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Rechenweg" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toContainText(
     "Berechnete Beteiligung",

@@ -75,7 +75,8 @@ export function columns(
     if (each === 1) {
       const used = own.reduce((sum, card) => sum + height(card), 0);
       const between = Math.min(36, (view.height - used) / own.length);
-      if (between < 1) return;
+      // Cards may touch: each has its own room around the text.
+      if (between < 0) return;
       let y = -(used + between * (own.length - 1)) / 2;
       tops = own.map((card) => {
         const top = y;

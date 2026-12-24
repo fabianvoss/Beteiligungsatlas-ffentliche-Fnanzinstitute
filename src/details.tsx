@@ -3,12 +3,14 @@ import {
   ArrowLeft,
   ArrowRight,
   CircleHelp,
+  Coins,
   Database,
   Info,
   ListTree,
   MapPin,
   MoveRight,
   SlidersHorizontal,
+  Vote,
   X,
   ChevronRight,
 } from "lucide-react";
@@ -32,7 +34,8 @@ import {
   euro,
   percent,
   connectionLabel,
-  indirectLabel,
+  sightNames,
+  sightNotes,
 } from "./model.ts";
 import { usePhone } from "./phone.ts";
 import { Skip } from "./skip.tsx";
@@ -42,6 +45,7 @@ import { Association } from "./association.tsx";
 import { Capital } from "./capital.tsx";
 import { IndirectShares, ShareCalculation } from "./share-view.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
+import { WayCalculation } from "./way.tsx";
 
 function Connections({
   title,
@@ -416,7 +420,13 @@ function Help() {
       {phone && (
         <ul className="key">
           <li>
-            <Skip size={18} /> {indirectLabel}
+            <Skip size={18} /> Ansicht: {sightNames.direct}
+          </li>
+          <li>
+            <Vote size={18} /> Ansicht: {sightNames.influence}
+          </li>
+          <li>
+            <Coins size={18} /> Ansicht: {sightNames.assets}
           </li>
           <li>
             <Info size={18} /> Profil öffnen
@@ -477,40 +487,50 @@ function Help() {
           </p>
         </>
       )}
-      <h3>Mittelbare Beteiligungen</h3>
+      <h3>Einfluss und Vermögen</h3>
       <p>
         Manche Anteile laufen über andere, etwa über eine Holding, einen
-        Zweckverband oder eine Bank. Dann erscheint über der Karte „
-        {indirectLabel}“. Um die gewählte Institution stehen danach die
-        Eigentümer am Ende der Kette und alle Beteiligungen, die sie erreicht,
-        jeweils mit dem durchgerechneten Anteil. Hinter einem Regionalverband
-        zeigt das Netz nur dessen eigene Beteiligungen, das Profil nennt alle
-        weiteren. Holdings und Zweckverbände dazwischen sind ausgeblendet und
-        beim Button genannt. Tippe erneut darauf, um wieder das normale Netz zu
-        sehen.
+        Zweckverband oder eine Bank, oder ein Treuhänder hält sie. Dann steht
+        neben dem Namen ein Knopf, der die Ansichten der Reihe nach
+        durchschaltet: {sightNames.direct}, {sightNames.influence},{" "}
+        {sightNames.assets}. Beide zeigen um die gewählte Institution die
+        Eigentümer und die Beteiligungen in Prozent. Holdings und Zweckverbände
+        dazwischen sind ausgeblendet und beim Knopf genannt.
+      </p>
+      <p>
+        <strong>{sightNames.influence}</strong> fragt, wer über die Anteile
+        verfügt. {sightNotes.influence} Sie zählen dort zusammen mit den
+        eigenen. Ohne Mehrheit bleibt die Gesellschaft selbst mit ihrem Anteil
+        stehen, genau 50 % sind keine Mehrheit. Jeder Anteil zählt genau einmal.
+        Ein Anteil am Zweckverband zählt dabei wie eine Kapitalquote, auch wenn
+        die Stimmen davon abweichen können.
+      </p>
+      <p>
+        <strong>{sightNames.assets}</strong> fragt, wem welcher Teil rechnerisch
+        zuzurechnen ist. Entlang einer Kette werden die Anteile multipliziert.
+        Wer nachweislich alleiniger Träger ist, zählt mit 100 %.{" "}
+        {sightNotes.assets} Besonderheiten stehen im Profil, wo sie belegt sind.
+      </p>
+      <p>
+        In beiden Ansichten zählt eine belegte Treuhand beim Treugeber, mit dem
+        Vermerk „über …“. Bei mehreren Treugebern ohne Mehrheit bleibt ein
+        Anteil nach Einfluss beim Treuhänder. Fehlt in einer Kette ein belegter
+        Anteil, steht dort „mindestens“, ohne jeden belegten Anteil „offen“.
+        Auch Träger ohne festgelegten Anteil stehen mit „offen“ da.
+        Mitgliedschaften ohne Anteil fehlen. Hinter einem Regionalverband wird
+        nicht weiter nach oben gerechnet.
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte
         laufen ganz oder teilweise über andere. Gepunktete Beteiligungen sind
-        zum Stichtag nicht belegt. Hinter einem Regionalverband wird nicht
-        weitergerechnet. Sind bei einem Eigentümer nicht alle Beteiligten
-        erfasst, bleibt er selbst stehen. Träger ohne festgelegten Anteil haben
-        keine Prozentzahl. Banken und Versicherer bleiben unter den
-        Beteiligungen immer sichtbar. Eine Stiftung, die eine Sparkasse
-        mitträgt, steht unter den Eigentümern.
+        zum Stichtag nicht belegt.
       </p>
       <p>
-        Entlang einer Kette werden die Anteile multipliziert. Neben dem Kapital
-        zählen Anteile, die ein Verband für seine Mitglieder festlegt, etwa ein
-        Sparkassenzweckverband. Wer nachweislich alleiniger Träger ist, zählt
-        mit 100 %. Beides sind keine Kapitalquoten, und Stimmen können davon
-        abweichen. Mitgliedschaften ohne festgelegten Anteil haben keine
-        Prozentzahl und fehlen, solange mittelbare Beteiligungen angezeigt
-        werden.
-      </p>
-      <p>
-        Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. Er lässt
-        sich auch im Profil unter „Mittelbare Beteiligungen“ öffnen.
+        Tippe auf eine Linie, eine Prozentzahl oder die Institution an ihrem
+        Ende: Statt des Netzes steht dort der Weg von oben nach unten. „Zurück“
+        führt ins Netz, „Rechenweg“ zeigt die Rechnung mit den Nachweisen. Die
+        Rechnung nach Vermögen lässt sich auch im Profil unter „Mittelbare
+        Beteiligungen“ öffnen.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>
@@ -736,6 +756,8 @@ export function Panel({
             <Coverage select={select} />
           ) : selection.kind === "historical" ? (
             <HistoricalReference />
+          ) : selection.kind === "way" ? (
+            <WayCalculation {...selection} select={select} />
           ) : selection.kind === "share" ? (
             <ShareCalculation {...selection} select={select} />
           ) : selection.kind === "relationship" ? (

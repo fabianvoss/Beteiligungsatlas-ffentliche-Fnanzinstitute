@@ -15,16 +15,16 @@ Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
 - Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 1050 px Breite stehen die Schalter dort ohne Beschriftung.
-- Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, mittelbare Beteiligungen, Profil und Kreuz, sonst Stichtag und Datenstand.
+- Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Unter dem Netz stehen Legende und Zoom in einer Leiste. Mit Auswahl nennt die Legende nur die Arten, die im Bild vorkommen.
 
 ### Auf dem Handy
 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, mittelbare Beteiligungen, Profil und Kreuz, sonst Stichtag und Datenstand.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
-- Das Zeichen für mittelbare Beteiligungen ist ein Pfeil, der an der Zwischenstufe vorbeiführt. Ist es aktiv, steht unter dem Namen „Mit mittelbaren Beteiligungen“ und unter dem Netz, wer ausgeblendet ist.
+- Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
 - Die Legende steht in der Hilfe unter „Farben und Zeichen“.
 - Das Suchfeld hat 16 px Schrift, weil ein iPhone sonst beim Antippen in die Seite zoomt.
@@ -39,7 +39,7 @@ Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl, bei sehr vi
 
 ### Viele Nachbarn
 
-Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 9 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht, mit mittelbaren Beteiligungen schon ab 7 und 11. Dort hat jeder Nachbar eine Zahl, und Linien zwischen Nachbarn gibt es nicht.
+Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 9 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht, in „Einfluss“ und „Vermögen“ schon ab 7 und 11. Dort hat jeder Nachbar eine Zahl, und Linien zwischen Nachbarn gibt es nicht.
 
 - **Spalten.** Die Nachbarn stehen links und rechts der Auswahl, Träger und Kapitalgeber oben, darunter die übrigen, jeweils nach Art und Name. Jedes Symbol weist zur Mitte, Name und Prozentzahl stehen außen daneben. Die Prozentzahl gehört damit zur Institution und nicht auf die Linie. Am Rechner sind es bis zu drei Spalten je Seite, am Handy eine. Die Linien verlaufen waagerecht zum Nachbarn, ohne eine andere Karte zu kreuzen.
 - **Ringe.** Passen die Namen auch in Spalten nicht, stehen die Symbole allein auf mehreren Ringen. Namen und Zahlen erscheinen, wo Platz ist, beim Vergrößern also mehr. Ein Hinweis unter dem Netz nennt das und das Profil.
@@ -51,23 +51,28 @@ Namen stehen neben, über oder unter ihrem Symbol. Läge dort eine Prozentzahl, 
 
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
-## Mittelbare Beteiligungen anzeigen
+## Einfluss und Vermögen
 
-Mit einer Institution im Fokus steht über der Karte der Button „Mittelbare Beteiligungen anzeigen“, sobald es dort eine mittelbare Beteiligung gibt. Meist wird dabei eine Zwischenstufe ausgeblendet, etwa die BayernLB Holding AG zwischen Freistaat Bayern und BayernLB. Bei der Stadt Stuttgart kommen dagegen nur die Beteiligungen ihrer Banken hinzu. Sind alle Anteile unmittelbar, fehlt der Button, weil sich am Bild nichts Mittelbares zeigen ließe. Er heißt in beiden Zuständen gleich und ist aktiv farbig gefüllt. Am Handy ist er ein Zeichen neben dem Namen. Links daneben, in Fenstern bis 1050 px Breite unter dem Netz, steht dann, wer ausgeblendet ist: „Ohne BayernLB Holding AG.“ Ist niemand ausgeblendet, fehlt der Hinweis. Ab drei Namen heißt es „Ohne … und 2 weitere.“, bei zwei langen Namen „Ohne … und eine weitere.“ Der Text des Buttons steht nur in `src/model.ts`. Begründet ist die Ansicht in [ADR-0007](adr/0007-zwischenstufen-ausblenden.md).
+Mit einer Institution im Fokus steht in der Zeile über der Karte ein Knopf, der der Reihe nach zwischen „Unmittelbar“, „Einfluss“ und „Vermögen“ durchschaltet. Er steht nur, wo sich eine der beiden berechneten Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; entfallende Mitgliedschaften allein zählen nicht. Auch eine alleinige Trägerschaft allein zählt nicht: Sie steht unmittelbar als „Trägerschaft“ und in den Ansichten mit 100 %. Er nennt die Ansicht am Rechner als Beschriftung, für Vorleseprogramme immer als „Ansicht: …“, am Handy unter dem Namen der Institution. Die Regeln und ihre Gründe stehen in [ADR-0009](adr/0009-einfluss-und-vermoegen.md).
 
-- **Eigentümer.** Es bleiben die Endpunkte der Kette mit ihrem durchgerechneten Anteil. Unmittelbare und mittelbare Anteile zählen zusammen, das Land Niedersachsen hält so 58,11 % an der NORD/LB. Endpunkt ist, wer selbst keinen erfassten Halter mit Anteil hat, jeder Verband außer den Sparkassenzweckverbänden und jede Institution, deren Halter nur teilweise erfasst oder wechselseitig beteiligt sind. Die Halter hinter einem Endpunkt erscheinen dort nicht zusätzlich. Sind alle Anteile bekannt, ergeben sie deshalb zusammen 100 %. Sind alle Halter bekannt, aber nicht ihre Anteile, stehen sie mit „offen“ da. Ist ein Regionalverband gewählt, bleiben seine unmittelbaren Halter stehen: beim SVN die Sparkassen, nicht deren Kommunen.
-- **Beteiligungen.** Führt der Weg nach unten über einen Regionalverband, stehen hinter ihm nur die Institutionen, an denen er selbst beteiligt ist. Alle weiteren nennen Profil und Berechnung. Ein Anteil im Netz zählt immer alle Pfade.
-- **Beteiligungen.** Ausgeblendet werden nur Gesellschaften und Sparkassenzweckverbände, die eine erfasste weitere Beteiligung vermitteln. Banken, Versicherer und Regionalverbände bleiben stehen, ebenso Gesellschaften ohne weitere Beteiligung. Jede trägt ihren durchgerechneten Anteil, die Anteile sind nicht zum Addieren gedacht.
-- **Träger ohne Anteil.** Wer Träger der gewählten Institution ist, ohne dass ein Anteil festgelegt ist, bleibt ohne Prozentzahl stehen, etwa die Landschaften bei der Landschaftlichen Brandkasse Hannover. Dasselbe gilt für Institutionen, deren Träger sie selbst ist. Die Linie öffnet die Beziehung, weil es nichts zu rechnen gibt.
-- **Teil hinter einem anderen Endpunkt.** Hält ein Eigentümer auch über einen anderen Endpunkt, steht bei ihm „mindestens“ und nur der übrige Anteil. Ein Beispiel ist das Land Baden-Württemberg an der Austria Beteiligung neben den Landesbeteiligungen BW. Der Rechenweg enthält alle Pfade und nennt bei dem Teil, zu wessen Anteil er im Netz gehört.
-- **Linien.** Es gibt nur Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe. Die Linie trägt die Farbe der Mitgliedschaft oder Trägerschaft, sobald ihre Kette nicht nur auf Kapital beruht. Übrige Institutionen sind zunächst ausgeblendet. Beim Verkleinern erscheinen sie wie oben unter „Viele Nachbarn“ beschrieben: blass außerhalb des Rings, in dichten Netzen erst als Lichtpunkte.
-- **Zahlen.** Als Anteil zählen Kapitalquoten, Verbandsanteile und alleinige Trägerschaften ([ADR-0006](adr/0006-verbandsanteile-in-beteiligungsketten.md)). Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“. Linie und Zahl öffnen den Rechenweg für dieses Paar mit allen ausgeblendeten Stufen.
-- **Treuhand.** Ein Treuhänder wie FIDES Beta ist selbst Endpunkt. Für wen er handelt, zeigen seine Linie im Netz, sein Profil und die Berechnung.
-- **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht neben dem Button zusätzlich „Ohne Mitgliedschaften gerechnet.“ Bleibt dadurch nichts Mittelbares übrig, fehlt der Button. Mitgliedschaften ohne erfassten Anteil erscheinen in dieser Ansicht nicht, beim SVN also nur die Sparkassen mit belegter Beteiligung am Stammkapital.
+Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den berechneten Ansichten, wer ausgeblendet ist („Ohne BayernLB Holding AG.“) und was die Zahlen bedeuten. Ab drei Namen heißt es „Ohne … und 2 weitere.“, bei zwei langen Namen „Ohne … und eine weitere.“
 
-Die gewählte Einstellung bleibt bei Fokuswechsel und „Zurück“ erhalten.
+- **Einfluss.** Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll. Das Land Niedersachsen steht so mit 58,11 % an der NORD/LB, die Brandkasse Hannover mit 90 % an der Öffentlichen Leben Oldenburg. Das gilt auch für Anteile an Regionalverbänden: Der Landkreis Osnabrück steht mit den 2,44 % seiner beiden Kreissparkassen am SVN.
+- **Vermögen.** Die Anteile werden durchgerechnet, bei der Öffentlichen Leben Oldenburg 72 % für die Brandkasse Hannover.
+- **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Ist ein Regionalverband gewählt, bleiben seine unmittelbaren Halter stehen.
+- **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
+- **Treuhand.** Der Anteil steht beim Treugeber mit „über …“. Bei „Einfluss“ bleibt er beim Treuhänder, wenn der Treugeber ein Sammelknoten ohne Mehrheit ist oder es mehrere Treugeber gibt. Ist der Treugeber selbst gewählt, nennt ein Hinweis die Treuhänder („Anteile bleiben bei Treuhändern: FIDES Alpha und FIDES Gamma.“).
+- **Linien.** Es gibt nur Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
+- **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
+- **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht beim Hinweis „Ohne Mitgliedschaften gerechnet.“
 
-Die Gesamtansicht bleibt davon unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
+Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
+
+### Weg
+
+In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: die Ketten von oben nach unten mit allen Zwischenstufen und ihren Anteilen. Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+
+Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter den Weg aus dem Netz, schließt er sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
 ## Länderübersicht
 
@@ -87,7 +92,7 @@ Legt ein Verband feste Anteile seiner Mitglieder fest, steht an der Stelle der K
 
 ## Berechnete Beteiligung
 
-Die Berechnung öffnet sich über eine Zahl oder Linie bei angezeigten mittelbaren Beteiligungen oder aus der Liste „Mittelbare Beteiligungen“ im Profil. Ausgangs- und Zielinstitution stehen damit fest, frei wählen lassen sie sich nicht. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Anteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Bei jedem Schritt steht, ob er eine Kapitalquote, ein Anteil am Zweckverband oder eine alleinige Trägerschaft ist. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
+Die Berechnung öffnet sich über den Rechenweg in „Vermögen“ oder aus der Liste „Mittelbare Beteiligungen“ im Profil. Ausgangs- und Zielinstitution stehen damit fest, frei wählen lassen sie sich nicht. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Anteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Bei jedem Schritt steht, ob er eine Kapitalquote, ein Anteil am Zweckverband oder eine alleinige Trägerschaft ist. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
 
 - **Verbandsanteil und alleinige Trägerschaft.** Beide sind genau, auch wenn ein Verband Brüche wie 7/18 festlegt. Profil und Rechenweg nennen dann den Bruch und den gerundeten Prozentwert, die Linie nur Prozent. Eine Trägerschaft zählt nur mit 100 %, wenn die Belege einen einzigen Träger nennen und am Ziel keine Kapitalbeteiligung erfasst ist. Mehrere Träger ohne Quoten ergeben keinen Prozentwert. Ist an einem Ziel Kapital erfasst, zählt allein das Kapital. Das steht dann auch bei der Trägerschaft und im Ergebnis. Fehlt ein Verbandsanteil, bleibt das Ergebnis offen und nennt die Lücke.
 - **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis. Widerspricht er den belegten Einzelanteilen, ersetzt er sie nicht. Das Ergebnis und das Profil nennen den Widerspruch.
@@ -97,7 +102,7 @@ Die Berechnung öffnet sich über eine Zahl oder Linie bei angezeigten mittelbar
 - **Gerundete Quoten.** Liegt für eine Beteiligung nur eine veröffentlichte Prozentzahl vor, ist das Ergebnis nur so genau wie diese Angabe. In einer Formel steht „≈“ statt „=“, sobald gerundet wird. Beträgt die Unschärfe mehr als 0,05 Prozentpunkte, nennt das Ergebnis die Spanne. Hält ein Beteiligter allein das gesamte, vollständig erfasste Kapital, steht dort genau „100 %“. Eine Summe über 100 % aus gerundeten Quoten wird erklärt.
 - **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft ohne festgelegten Anteil oder über Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
 - **Grenzen.** Sind die Beteiligten auf dem Weg zum Ziel noch nicht vollständig erfasst, heißt das Ergebnis „Gesamt, soweit erfasst“. Die betroffenen Institutionen lassen sich darunter aufklappen. Über sie können weitere mittelbare Anteile bestehen. Eine alleinige Trägerschaft gilt nicht als Lücke. Ob daneben jemand Kapital hält und das nicht erfasst ist, steht in einem eigenen aufklappbaren Satz.
-- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. Der Anteil wird dem Treugeber nicht angerechnet. Rechnet man den Anteil des Treugebers an demselben Ziel, steht er dort unter „Über Treuhänder“ und führt zur Rechnung des Treuhänders. Das setzt eine eigene Kapitalkette des Treugebers zum Ziel voraus.
+- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. Im Profil und in der Liste wird der Anteil dem Treugeber nicht angerechnet, nur die Ansichten „Einfluss“ und „Vermögen“ zählen ihn dort. Rechnet man den Anteil des Treugebers an demselben Ziel, steht er dort unter „Über Treuhänder“ und führt zur Rechnung des Treuhänders. Das setzt eine eigene Kapitalkette des Treugebers zum Ziel voraus.
 
 ## Zwischen Profilen und Karte wechseln
 

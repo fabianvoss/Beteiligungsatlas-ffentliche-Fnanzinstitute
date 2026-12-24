@@ -1,9 +1,12 @@
 import { atlas } from "./model.ts";
+import type { Calculated } from "./holdings.tsx";
+import type { ViewStake } from "./views.ts";
 
 export type Selection =
   | { kind: "profile"; id: string }
   | { kind: "relationship"; id: string }
   | { kind: "share"; source: string; target: string }
+  | { kind: "way"; sight: Calculated; stake: ViewStake }
   | { kind: "help" }
   | { kind: "coverage" }
   | { kind: "historical" };

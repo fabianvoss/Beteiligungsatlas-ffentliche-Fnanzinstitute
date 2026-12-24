@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Up to this width the atlas shows its controls for a phone. */
 export const phone = (page: Page) => page.viewportSize()!.width <= 760;
@@ -72,3 +72,56 @@ export async function wholeNet(page: Page) {
 
 export const toggleFilters = (page: Page) =>
   page.getByTitle("Beziehungen filtern").click();
+
+/**
+ * Waits until the net has come to rest. The class "moving" stays on the net
+ * afterwards, so only the movements themselves tell.
+ */
+export const settled = (page: Page) =>
+  page.locator(".space").evaluate(async (space) => {
+    const frame = () => new Promise(requestAnimationFrame);
+    // What moves without end, such as the dots on a line, does not count.
+    const moving = () =>
+      space
+        .getAnimations({ subtree: true })
+        .some(
+          (a) =>
+            a.playState === "running" &&
+            a.effect!.getComputedTiming().endTime !== Infinity,
+        );
+    // A movement may start only with the frame after the click.
+    for (let still = 0; still < 2; still = moving() ? 0 : still + 1)
+      await frame();
+  });
+
+/** The one button that steps through the views of the net. */
+export const sightButton = (page: Page) =>
+  page.getByRole("button", { name: /^Ansicht: / });
+
+export async function show(
+  page: Page,
+  sight: "Unmittelbar" | "Einfluss" | "Vermögen",
+) {
+  const button = sightButton(page);
+  const wanted = `Ansicht: ${sight}`;
+  for (let step = 0; step < 2; step++) {
+    if ((await button.getAttribute("aria-label")) === wanted) break;
+    await button.click();
+  }
+  await expect(button).toHaveAccessibleName(wanted);
+}
+
+/** From a figure in a calculated view over the way to its calculation. */
+export async function calculation(page: Page, figure: Locator) {
+  await figure.click();
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+}
+
+/** Closes the calculation and leaves the way, back to the net. */
+export async function backToNet(page: Page) {
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Schließen" })
+    .click();
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+}

@@ -9,15 +9,23 @@
   padding: 0 15px 0 11px;
   white-space: nowrap;
 }
-.preview .holdings button[aria-pressed="true"] {
+.preview .holdings button.on {
   color: #0b1020;
   background: var(--blue);
   border-color: var(--blue);
 }
-.holdings p {
-  font-size: 13px;
+/* Also .preview, whose paragraphs are otherwise one line. */
+.preview .holdings p {
+  display: block;
+  max-width: 400px;
+  font-size: 12px;
   line-height: 1.35;
+  text-align: right;
+  white-space: normal;
   color: var(--muted);
+}
+.holdings p span {
+  display: block;
 }
 .edge.computed .stroke {
   stroke-dasharray: 9 6;
@@ -79,22 +87,27 @@
   }
   .quote.listed small {
     font-size: 9px;
+    line-height: 10px;
   }
 }
 @media (max-width: 760px) {
   .holdings button {
     padding: 0;
   }
-  /* The note stands in a free line below the net, which keeps its place. */
+  /* The note stands below the net, which keeps its place. The room stays the
+     same in all views: more would turn columns of dense nets into rings. */
   .map main:has(.holdings) {
     padding-bottom: 26px;
   }
-  .holdings p {
+  /* .map as well, to win over the lines of the name row. */
+  .map .preview .holdings p {
     position: absolute;
+    max-width: none;
     left: 10px;
     right: 10px;
-    bottom: 5px;
-    font-size: 12px;
+    bottom: 2px;
+    font-size: 11px;
+    line-height: 12px;
     text-align: center;
   }
 }
@@ -108,8 +121,14 @@
     left: var(--pad);
     right: calc(var(--pad) + 130px);
     bottom: 32px;
+    max-width: none;
+    text-align: left;
     font-size: 12px;
     line-height: 16px;
+  }
+  /* Side by side, the legend below keeps its line. */
+  .preview .holdings p span {
+    display: inline;
   }
   .map main:has(.holdings p) .legend {
     bottom: 2px;

@@ -7,6 +7,7 @@ import {
   type MouseEvent,
 } from "react";
 import type { Point } from "./layout.ts";
+import { sights, type Sight } from "./model.ts";
 
 export type View = Point & {
   focus?: string;
@@ -15,6 +16,9 @@ export type View = Point & {
   zoom: number;
 };
 const overview: View = { x: 0, y: 0, zoom: 1 };
+
+/** A way opened in one of the calculated views. */
+export type Way = { source: string; target: string };
 
 export function useNavigation() {
   const [view, change] = useState(overview);
@@ -28,30 +32,37 @@ export function useNavigation() {
     change(next);
   }
   const [history, setHistory] = useState<View[]>([]);
+  /** Stands above the focus, so "Zurück" leaves it first. */
+  const [way, setWay] = useState<Way>();
   function focus(id: string) {
+    setWay(undefined);
     if (view.focus !== id || view.zoom !== 1 || view.x !== 0 || view.y !== 0)
       setHistory([...history, view]);
     visit({ ...overview, focus: id });
   }
   function back() {
+    if (way) return setWay(undefined);
     visit(history.at(-1) ?? overview);
     setHistory(history.slice(0, -1));
   }
   /** Gives up the focus, but stays at its place in the net. */
   function release() {
+    setWay(undefined);
     const { focus: near, x, y, zoom } = view;
     visit({ near, x, y, zoom });
     setHistory([]);
   }
   function reset() {
+    setWay(undefined);
     visit(overview);
     setHistory([]);
   }
-  /** Whether the focus shows indirect holdings without those between. Independent of the history. */
-  const [indirect, setIndirect] = useState(false);
-  function showIndirect(next: boolean) {
+  /** What the net around the focus shows. Independent of the history. */
+  const [sight, setSight] = useState<Sight>("direct");
+  function nextSight() {
     setAnimate(true);
-    setIndirect(next);
+    setWay(undefined);
+    setSight(sights[(sights.indexOf(sight) + 1) % sights.length]);
   }
   return {
     view,
@@ -62,8 +73,10 @@ export function useNavigation() {
     back,
     release,
     reset,
-    indirect,
-    showIndirect,
+    sight,
+    nextSight,
+    way,
+    openWay: setWay,
   };
 }
 export type Navigation = ReturnType<typeof useNavigation>;
