@@ -116,8 +116,8 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await expect(figures).toHaveCount(21);
   expect((await figures.allInnerTexts()).sort()).toEqual(
     [
-      "11,89 %\nüber FIDES Delta",
-      "11,89 %\nüber FIDES Gamma",
+      "11,89 %",
+      "11,89 %",
       "58,11 %",
       "8,88 %",
       "6,22 %",

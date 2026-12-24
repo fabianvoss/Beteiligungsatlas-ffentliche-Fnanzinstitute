@@ -512,13 +512,12 @@ function Help() {
         {sightNotes.assets} Besonderheiten stehen im Profil, wo sie belegt sind.
       </p>
       <p>
-        In beiden Ansichten zählt eine belegte Treuhand beim Treugeber, mit dem
-        Vermerk „über …“. Bei mehreren Treugebern ohne Mehrheit bleibt ein
-        Anteil nach Einfluss beim Treuhänder. Fehlt in einer Kette ein belegter
-        Anteil, steht dort „mindestens“, ohne jeden belegten Anteil „offen“.
-        Auch Träger ohne festgelegten Anteil stehen mit „offen“ da.
-        Mitgliedschaften ohne Anteil fehlen. Hinter einem Regionalverband wird
-        nicht weiter nach oben gerechnet.
+        In beiden Ansichten zählt eine belegte Treuhand beim Treugeber. Den
+        Treuhänder nennt der Weg. Fehlt in einer Kette ein belegter Anteil,
+        steht dort „mindestens“, ohne jeden belegten Anteil „offen“. Auch Träger
+        ohne festgelegten Anteil stehen mit „offen“ da. Mitgliedschaften ohne
+        Anteil fehlen. Hinter einem Regionalverband wird nicht weiter nach oben
+        gerechnet.
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte

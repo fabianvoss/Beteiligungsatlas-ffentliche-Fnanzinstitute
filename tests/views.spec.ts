@@ -150,7 +150,7 @@ test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zähl
     [
       "FIDES Alpha",
       "Helaba",
-      "FIDES Alpha hält für mehrere ohne Mehrheit. Der Anteil bleibt beim Treuhänder.",
+      "FIDES Alpha hält für Sparkassenstützungsfonds. Der Anteil zählt beim Treugeber.",
     ],
   ]) {
     await open(page, trustee);
@@ -196,23 +196,35 @@ test("Ein langer Kurzname bricht am Handy um und läuft nicht unter den Knopf", 
   }
 });
 
-test("Bleiben alle Anteile bei den Treuhändern, sagt das ein Hinweis", async ({
+test("Die Treuhand steht nicht am Wert, aber im Namen der Linie, im Weg und im Rechenweg", async ({
   page,
 }) => {
-  const hint = page.locator(".holdings p");
-  const sentence =
-    "Anteile bleiben bei Treuhändern: FIDES Alpha und FIDES Gamma.";
-  await open(page, "Sparkassenstützungsfonds");
-  await show(page, "Einfluss");
-  await expect(hint).toContainText(sentence);
-  // Two notes, each on one line.
-  const height = (await hint.boundingBox())!.height;
-  expect(height).toBeLessThan(phone(page) ? 25 : 34);
-  await show(page, "Vermögen");
-  await expect(hint).not.toContainText(sentence);
-  await open(page, "Sicherungsreserve der Landesbanken");
-  await show(page, "Einfluss");
-  await expect(hint).not.toContainText("Treuhändern");
+  const panel = page.getByRole("dialog");
+  const fund = "Sparkassenstützungsfonds";
+  await open(page, fund);
+  for (const sight of ["Einfluss", "Vermögen"] as const) {
+    await show(page, sight);
+    const share = link(page, fund, "NORD/LB");
+    await expect(share).toHaveText("11,89 %");
+    await expect(share).toHaveAccessibleName(/, über FIDES Gamma$/);
+    const hint = page.locator(".holdings p");
+    await expect(hint).not.toContainText("Treuhänder");
+    // On one line.
+    const height = (await hint.boundingBox())!.height;
+    expect(height).toBeLessThan(phone(page) ? 25 : 34);
+    await share.click();
+    await expect(anyWay(page).getByRole("listitem")).toContainText([
+      fund,
+      "FIDES Gamma",
+      "NORD/LB",
+    ]);
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText(
+      `Der Anteil zählt beim Treugeber ${fund}, über FIDES Gamma. Hinter ${fund} stehen mehrere Fonds gemeinsam, nach den Belegen hat keiner allein die Mehrheit.`,
+    );
+    await panel.getByRole("button", { name: "Schließen" }).click();
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+  }
 });
 
 test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", async ({
