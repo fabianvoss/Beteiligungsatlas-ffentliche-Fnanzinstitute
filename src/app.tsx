@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
 import {
   CalendarDays,
   ArrowUpRight,
@@ -6,6 +6,7 @@ import {
   CircleHelp,
   Search,
   Database,
+  Info,
   ListTree,
   Waypoints,
   X,
@@ -14,6 +15,7 @@ import { createRoot } from "react-dom/client";
 import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
+import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
 import { atlas, date, historical, regionalOverview } from "./model.ts";
@@ -26,12 +28,16 @@ function Header({
   select,
   openResult,
   home,
+  tools,
 }: {
   select: Select;
   openResult: (id: string) => void;
   /** Leaves any selection for the whole net. */
   home: () => void;
+  /** What stands beside the search on a phone. */
+  tools: ReactNode;
 }) {
+  const phone = usePhone();
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const search = useRef<HTMLDivElement>(null);
@@ -97,7 +103,7 @@ function Header({
           <input
             type="search"
             ref={input}
-            placeholder="Name oder Kürzel"
+            placeholder={phone ? "Suchen" : "Name oder Kürzel suchen"}
             aria-label="Institution oder Kürzel suchen"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -125,20 +131,8 @@ function Header({
           )}
         </div>
         <div className="resources">
-          <button
-            className={"coverage" + (historical ? " historical" : "")}
-            title={
-              (historical ? "Historischer Datenstand" : "Datenstand") +
-              " und Abdeckung"
-            }
-            onClick={() => select({ kind: "coverage" })}
-          >
-            <Database size={18} />
-            <span className="on-wide">
-              {historical ? "Historischer Datenstand" : "Datenstand"}{" "}
-              <span>{date(atlas.updated)}</span>
-            </span>
-          </button>
+          {tools}
+          {!phone && <CoverageButton select={select} />}
           <button
             aria-label="Hilfe"
             title="Hilfe"
@@ -152,7 +146,27 @@ function Header({
   );
 }
 
+function CoverageButton({ select }: { select: Select }) {
+  return (
+    <button
+      className={"coverage" + (historical ? " historical" : "")}
+      title={
+        (historical ? "Historischer Datenstand" : "Datenstand") +
+        " und Abdeckung"
+      }
+      onClick={() => select({ kind: "coverage" })}
+    >
+      <Database size={18} />
+      <span className="on-wide">
+        {historical ? "Historischer Datenstand" : "Datenstand"}{" "}
+        <span>{date(atlas.updated)}</span>
+      </span>
+    </button>
+  );
+}
+
 function App() {
+  const phone = usePhone();
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
   const [view, setView] = useState<"network" | "regions">("network");
@@ -167,6 +181,44 @@ function App() {
     () => (focus ? totalNet(focus, hiddenKinds) : undefined),
     [focus, hiddenKinds],
   );
+  const other = view === "network" ? "regions" : "network";
+  const viewSwitch = regionalOverview && (
+    <div className="view-switch glass" role="group" aria-label="Ansicht">
+      <button
+        aria-pressed={view === "network"}
+        title="Netz"
+        onClick={() => setView("network")}
+      >
+        <Waypoints size={18} />
+        <span className="on-wide">Netz</span>
+      </button>
+      <button
+        aria-pressed={view === "regions"}
+        title="Länderübersicht"
+        onClick={() => setView("regions")}
+      >
+        <ListTree size={18} />
+        <span className="on-wide">Länderübersicht</span>
+      </button>
+    </div>
+  );
+  /** One button that leads to the other view. */
+  const viewButton = regionalOverview && (
+    <button
+      aria-label={other === "regions" ? "Länderübersicht" : "Netz"}
+      title={other === "regions" ? "Länderübersicht" : "Netz"}
+      onClick={() => setView(other)}
+    >
+      {other === "regions" ? <ListTree size={20} /> : <Waypoints size={20} />}
+    </button>
+  );
+  const indirect = view === "network" && holdings && (
+    <IndirectToggle
+      active={navigation.indirect}
+      note={holdings.note}
+      change={navigation.showIndirect}
+    />
+  );
   return (
     <>
       <div className={`stage map ${view === "regions" ? "region-stage" : ""}`}>
@@ -177,6 +229,14 @@ function App() {
             setView("network");
             navigation.reset();
           }}
+          tools={
+            phone && (
+              <>
+                {viewButton}
+                <RelationshipFilters filters={filters} />
+              </>
+            )
+          }
         />
         <main>
           <div className={"controls" + (current ? " focused" : "")}>
@@ -204,26 +264,37 @@ function App() {
                       {current.name && current.name !== current.short && (
                         <span>{current.name}</span>
                       )}
-                      <span>
-                        {current.kind} · {current.connections}{" "}
-                        {current.connections === 1
-                          ? "erfasste Verbindung"
-                          : "erfasste Verbindungen"}
-                      </span>
+                      {phone && indirect && navigation.indirect ? (
+                        <span className="shown">
+                          Mit mittelbaren Beteiligungen
+                        </span>
+                      ) : (
+                        <span>
+                          {current.kind} · {current.connections}{" "}
+                          {current.connections === 1
+                            ? "erfasste Verbindung"
+                            : "erfasste Verbindungen"}
+                        </span>
+                      )}
                     </p>
                   </div>
                   <div className="actions">
+                    {phone && indirect}
                     <button
                       className="profile"
                       aria-label="Profil öffnen"
+                      title="Profil öffnen"
                       onClick={() =>
                         select({ kind: "profile", id: current.id })
                       }
                     >
-                      <span>
-                        Profil<span className="on-wide"> öffnen</span>
-                      </span>
-                      <ArrowUpRight size={16} />
+                      {phone ? (
+                        <Info size={20} />
+                      ) : (
+                        <>
+                          Profil öffnen <ArrowUpRight size={16} />
+                        </>
+                      )}
                     </button>
                     <button
                       className="release"
@@ -247,40 +318,14 @@ function App() {
                 </div>
               )}
             </div>
-            <div className="view-toolbar">
-              {regionalOverview && (
-                <div
-                  className="view-switch glass"
-                  role="group"
-                  aria-label="Ansicht"
-                >
-                  <button
-                    aria-pressed={view === "network"}
-                    title="Netz"
-                    onClick={() => setView("network")}
-                  >
-                    <Waypoints size={18} />
-                    <span className="on-wide">Netz</span>
-                  </button>
-                  <button
-                    aria-pressed={view === "regions"}
-                    title="Länderübersicht"
-                    onClick={() => setView("regions")}
-                  >
-                    <ListTree size={18} />
-                    <span className="on-wide">Länderübersicht</span>
-                  </button>
-                </div>
-              )}
-              <RelationshipFilters filters={filters} />
-              {view === "network" && holdings && (
-                <IndirectToggle
-                  active={navigation.indirect}
-                  note={holdings.note}
-                  change={navigation.showIndirect}
-                />
-              )}
-            </div>
+            {phone && !current && <CoverageButton select={select} />}
+            {!phone && (
+              <div className="view-toolbar">
+                {viewSwitch}
+                <RelationshipFilters filters={filters} />
+                {indirect}
+              </div>
+            )}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions

@@ -1,6 +1,8 @@
 import { useId } from "react";
 import { Circle as Off, CircleCheck as On } from "lucide-react";
-import { atlas, indirectLabel, shortIndirectLabel } from "./model.ts";
+import { atlas, indirectLabel } from "./model.ts";
+import { usePhone } from "./phone.ts";
+import { Skip } from "./skip.tsx";
 import { brief } from "./share-view.tsx";
 import type { Circle } from "./layout.ts";
 import type { RelationshipKind } from "./atlas.ts";
@@ -142,6 +144,7 @@ export function IndirectToggle({
   change: (active: boolean) => void;
 }) {
   const hint = useId();
+  const phone = usePhone();
   const Icon = active ? On : Off;
   return (
     <div className="holdings">
@@ -151,11 +154,13 @@ export function IndirectToggle({
         aria-describedby={active && note ? hint : undefined}
         onClick={() => change(!active)}
       >
-        <Icon size={16} />
-        <span>
-          {shortIndirectLabel}
-          <span className="on-wide"> anzeigen</span>
-        </span>
+        {phone ? (
+          <Skip />
+        ) : (
+          <>
+            <Icon size={16} /> {indirectLabel}
+          </>
+        )}
       </button>
       {active && note && <p id={hint}>{note}</p>}
     </div>

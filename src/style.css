@@ -1026,11 +1026,8 @@ details {
   }
 }
 @media (max-width: 760px) {
-  /* One line for the title, the switches beside it or, with a selection and
-     its own button, below. */
+  /* One line for the title and what belongs to it. */
   .controls {
-    position: relative;
-    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1038,7 +1035,7 @@ details {
   }
   .controls.focused {
     display: block;
-    padding: 8px 10px 0;
+    padding: 8px 6px 0;
   }
   .map .heading {
     padding: 0;
@@ -1059,6 +1056,7 @@ details {
     justify-content: flex-start;
     gap: 2px;
     padding: 0;
+    position: static;
   }
   .preview .back {
     width: 40px;
@@ -1081,13 +1079,15 @@ details {
   .preview .actions {
     position: static;
     transform: none;
-    gap: 6px;
-    margin-left: 6px;
+    gap: 4px;
+    margin-left: 4px;
   }
-  .preview .profile {
-    font-size: 13px;
-    padding: 0 11px;
-    gap: 3px;
+  .map .preview .actions button {
+    width: 40px;
+    padding: 0;
+  }
+  .preview .shown {
+    color: var(--blue);
   }
 }
 .fade span {
@@ -1464,39 +1464,26 @@ h2 .name {
   padding-left: 18px;
 }
 @media (max-width: 760px) {
-  .view-toolbar {
-    flex-wrap: nowrap;
-    gap: 6px;
-    padding: 0;
-  }
-  .focused .view-toolbar {
-    padding: 4px 0 22px;
-  }
-  .view-switch {
-    padding: 2px;
-  }
-  .view-switch button {
-    width: 38px;
-    height: 34px;
-    padding: 0;
-  }
-  .view-toolbar .relationship-filters {
+  .relationship-filters {
     position: static;
+    margin: 0;
+    align-self: center;
+    color: inherit;
   }
   .relationship-filters summary {
     min-width: 40px;
     height: 40px;
+    padding: 0;
     justify-content: center;
     gap: 4px;
   }
-  .view-toolbar .relationship-filters > div {
-    top: 100%;
+  .relationship-filters > div {
+    top: calc(100% + 6px);
     right: 10px;
     left: 10px;
-    font-size: 14px;
-  }
-  .focused .relationship-filters > div {
-    margin-top: -18px;
+    font-size: 15px;
+    gap: 14px;
+    padding: 16px;
   }
   .region-card {
     padding: 14px;
@@ -1553,6 +1540,10 @@ h2 .name {
   /* No legend and zoom below the map. */
   .map main {
     padding-bottom: 0;
+  }
+  .coverage {
+    width: 44px;
+    height: 44px;
   }
   /* Without its text, the color warns of an old record. */
   .coverage.historical {

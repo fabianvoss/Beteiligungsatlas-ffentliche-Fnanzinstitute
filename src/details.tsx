@@ -4,8 +4,11 @@ import {
   ArrowRight,
   CircleHelp,
   Database,
+  Info,
+  ListTree,
   MapPin,
   MoveRight,
+  SlidersHorizontal,
   X,
   ChevronRight,
 } from "lucide-react";
@@ -31,6 +34,8 @@ import {
   connectionLabel,
   indirectLabel,
 } from "./model.ts";
+import { usePhone } from "./phone.ts";
+import { Skip } from "./skip.tsx";
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
 import { Association } from "./association.tsx";
@@ -376,6 +381,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
 }
 
 function Help() {
+  const phone = usePhone();
   return (
     <>
       <CircleHelp className="badge" size={50} />
@@ -390,7 +396,7 @@ function Help() {
       <p>
         Verschiebe die Karte durch Ziehen. Zoome mit Mausrad, zwei Fingern oder
         am Rechner mit Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt
-        wieder her. Das Kreuz neben „Profil“ hebt die Auswahl auf und zeigt
+        wieder her. Das Kreuz neben dem Profil hebt die Auswahl auf und zeigt
         wieder alle Institutionen, ebenso das Zeichen des Atlas ganz oben.
       </p>
       <p>
@@ -400,6 +406,27 @@ function Help() {
         alle Verbindungen.
       </p>
       <h3>Farben und Zeichen</h3>
+      {phone && (
+        <ul className="key">
+          <li>
+            <Skip size={18} /> {indirectLabel}
+          </li>
+          <li>
+            <Info size={18} /> Profil öffnen
+          </li>
+          {!historical && (
+            <li>
+              <ListTree size={18} /> Länderübersicht
+            </li>
+          )}
+          <li>
+            <SlidersHorizontal size={18} /> Beziehungen filtern
+          </li>
+          <li>
+            <Database size={18} /> Datenstand, in der Gesamtansicht
+          </li>
+        </ul>
+      )}
       <ul className="key">
         {Object.entries(categories)
           .filter(([kind]) =>

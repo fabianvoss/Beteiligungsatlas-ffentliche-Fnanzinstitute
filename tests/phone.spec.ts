@@ -46,16 +46,17 @@ test("Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm", async (
       await search.fill(term);
       await search.press("Enter");
     }
-    await expect(net).toBeInViewport({ ratio: 0.99 });
-    // A name on two lines may cost one line of height.
+    await expect(net).toBeInViewport({ ratio: 1 });
+    // The controls leave the net most of the screen, with a name on two lines too.
+    expect((await net.boundingBox())!.y, term).toBeLessThan(130);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollHeight - innerHeight,
       ),
       term,
-    ).toBeLessThanOrEqual(20);
+    ).toBe(0);
     for (const button of await page
-      .locator(".controls button, header button")
+      .locator(".controls button, header button, summary")
       .all()) {
       const { width, height } = (await button.boundingBox())!;
       expect(width).toBeGreaterThanOrEqual(34);
