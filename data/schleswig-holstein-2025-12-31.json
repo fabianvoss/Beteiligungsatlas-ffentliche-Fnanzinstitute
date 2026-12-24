@@ -367,6 +367,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bordesholm-mitglieder",
+      "title": "Struktur und Mitgliedschaft",
+      "publisher": "Bordesholmer Sparkasse AG",
+      "url": "https://www.bordesholmer-sparkasse.de/de/home/ihre-sparkasse/mitglieder.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2928,7 +2939,13 @@
       "id": "wirtschaftsverein-bordesholmer-sparkasse-bordesholmer-sparkasse",
       "source": "wirtschaftsverein-bordesholmer-sparkasse",
       "target": "bordesholmer-sparkasse",
-      "context": [],
+      "context": [
+        {
+          "source": "bordesholm-mitglieder",
+          "location": "Seite „Struktur und Mitgliedschaft“ · PDF-S. 1",
+          "extract": "zwei Wirtschaftsvereine mit mehr als 2.400 Mitgliedern und einem Anteilswert von 85%."
+        }
+      ],
       "quote": {
         "value": 8500,
         "evidence": [
@@ -3453,6 +3470,18 @@
             "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
             "extract": "Provinzial Nord Brandkasse AG, Kiel 100,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · Liste ohne Stern · PDF-S. 14",
+            "extract": "Provinzial Nord Brandkasse AG, Kiel,",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · Fußnote · PDF-S. 14",
+            "extract": "* Mittelbare Beteiligungen der Provinzial Holding AG",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3471,10 +3500,17 @@
             "location": "Angaben zum Anteilsbesitz · PDF-S. 189",
             "extract": "Provinzial Lebensversicherung AG, Kiel 100,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Struktur des Provinzial Konzerns · PDF-S. 14",
+            "extract": "von der Provinzial Lebensversicherung AG mit Sitz in",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 100
+      "quotePrecision": 100,
+      "open": "Seite 14 des Konzernberichts markiert mittelbare Beteiligungen mit einem Stern; die Lebensversicherung steht dort außerhalb der Liste und ohne Markierung."
     },
     {
       "id": "sh-buergschaftsbank-schleswig-holstein",
