@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { phone, show, sightButton } from "./controls.ts";
+import { phone, show, sightButton, toggleFilters } from "./controls.ts";
 
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
@@ -15,6 +15,9 @@ const net = (page: Page) =>
   page.getByRole("region", { name: "Beteiligungsnetz" });
 const figure = (page: Page, from: string) =>
   net(page).getByRole("button", { name: `${from} → ${oldenburg} · ` });
+const link = (page: Page, from: string, to: string) =>
+  net(page).getByRole("button", { name: `${from} → ${to} · ` });
+const anyWay = (page: Page) => page.getByRole("region", { name: /^Weg von / });
 const way = (page: Page) =>
   page.getByRole("region", { name: `Weg von Brandkasse Hannover zu ` });
 
@@ -127,4 +130,179 @@ test("Auf einem niedrigen Handy behalten dichte Netze in den berechneten Ansicht
     await show(page, sight);
     await expect.poll(() => figures.count(), sight).toBeGreaterThan(18);
   }
+});
+
+test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zählt", async ({
+  page,
+}) => {
+  const panel = page.getByRole("dialog");
+  for (const [trustee, bank, sentence] of [
+    [
+      "FIDES Beta",
+      "Helaba",
+      "FIDES Beta hält für Sicherungsreserve der Landesbanken. Der Anteil zählt beim Treugeber.",
+    ],
+    [
+      "FIDES Delta",
+      "NORD/LB",
+      "FIDES Delta hält für Sicherungsreserve der Landesbanken. Der Anteil zählt beim Treugeber.",
+    ],
+    [
+      "FIDES Alpha",
+      "Helaba",
+      "FIDES Alpha hält für mehrere ohne Mehrheit. Der Anteil bleibt beim Treuhänder.",
+    ],
+  ]) {
+    await open(page, trustee);
+    await show(page, "Einfluss");
+    await link(page, trustee, bank).click();
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel.locator(".sentences")).toContainText(sentence);
+    await expect(panel.getByText("Treuhand: ")).toHaveCount(1);
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  }
+});
+
+test("Ein langer Kurzname bricht am Handy um und läuft nicht unter den Knopf", async ({
+  page,
+}) => {
+  for (const width of [393, 360]) {
+    await page.setViewportSize({ width, height: 663 });
+    for (const name of [
+      "Sparkassenstützungsfonds",
+      "Sicherungsreserve der Landesbanken",
+      "Sparkassenbeteiligung Sachsen",
+      "VÖB-ImmobilienAnalyse",
+    ]) {
+      await open(page, name);
+      const heading = page.getByRole("heading", { level: 1 });
+      await expect(heading).toHaveText(name);
+      const [text, actions] = await heading.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [
+          range.getBoundingClientRect().right,
+          document.querySelector(".preview .actions")!.getBoundingClientRect()
+            .left,
+        ];
+      });
+      expect(text, `${name} ${width}`).toBeLessThanOrEqual(actions);
+    }
+  }
+});
+
+test("Bleiben alle Anteile bei den Treuhändern, sagt das ein Hinweis", async ({
+  page,
+}) => {
+  const hint = page.locator(".holdings p");
+  const sentence =
+    "Anteile bleiben hier bei den Treuhändern FIDES Alpha und FIDES Gamma.";
+  await open(page, "Sparkassenstützungsfonds");
+  await show(page, "Einfluss");
+  await expect(hint).toContainText(sentence);
+  await show(page, "Vermögen");
+  await expect(hint).not.toContainText(sentence);
+  await open(page, "Sicherungsreserve der Landesbanken");
+  await show(page, "Einfluss");
+  await expect(hint).not.toContainText("Treuhändern");
+});
+
+test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", async ({
+  page,
+}) => {
+  await open(page, "LBBW");
+  await show(page, "Vermögen");
+  await link(page, "Land Baden-Württemberg", "LBBW").click();
+  await expect(anyWay(page)).toContainText(
+    "Die Zahl im Netz gilt ohne den Teil über Landesbeteiligungen BW, der dort eigens steht.",
+  );
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+  await link(page, "SVBW", "LBBW").click();
+  await expect(anyWay(page)).toBeVisible();
+  await expect(anyWay(page)).not.toContainText("ohne den Teil");
+});
+
+test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den Stimmen", async ({
+  page,
+}) => {
+  await open(page, "Landkreis Leer");
+  await show(page, "Einfluss");
+  await link(page, "Landkreis Leer", "Zweckverband LeerWittmund").click();
+  await expect(anyWay(page)).toContainText("7/18 (38,89 %)");
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+  const panel = page.getByRole("dialog");
+  await expect(panel).toContainText(
+    "An Zweckverband LeerWittmund zählt der Anteil am Zweckverband. Die Stimmen können davon abweichen.",
+  );
+  await expect(
+    panel.getByRole("button", {
+      name: "Beziehung Landkreis Leer zu Zweckverband LeerWittmund",
+    }),
+  ).toHaveText("7/18 (38,89 %)");
+});
+
+test("Auch ein Träger mit offenem Anteil öffnet den Weg, der zur Beziehung führt", async ({
+  page,
+}) => {
+  const owner = "Lüneburgische Landschaft";
+  await open(page, "Brandkasse Hannover");
+  for (const sight of ["Einfluss", "Vermögen"] as const) {
+    await show(page, sight);
+    await net(page).getByRole("button", { name: owner, exact: true }).click();
+    await expect(anyWay(page).getByRole("listitem")).toContainText([
+      owner,
+      "Brandkasse Hannover",
+    ]);
+    await expect(anyWay(page)).toContainText("↓ offen");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Brandkasse Hannover",
+    );
+    await anyWay(page).getByRole("button", { name: "Beziehung" }).click();
+    const panel = page.getByRole("dialog");
+    await expect(panel).toContainText("Trägerschaft");
+    await panel.getByRole("button", { name: "Schließen" }).click();
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    await expect(anyWay(page)).toHaveCount(0);
+  }
+});
+
+test("Escape schließt erst das Blatt, dann den Weg", async ({ page }) => {
+  await open(page, oldenburg);
+  await show(page, "Einfluss");
+  const share = figure(page, "Brandkasse Hannover");
+  await share.focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(way(page)).toBeVisible();
+  // In the search it only clears what was typed.
+  await page.getByRole("searchbox").fill("Helaba");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("searchbox")).toHaveValue("");
+  await expect(way(page)).toBeVisible();
+  await page.getByRole("button", { name: "Rechenweg" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(way(page)).toHaveCount(0);
+  await expect(share).toBeFocused();
+  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
+});
+
+test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", async ({
+  page,
+}) => {
+  await open(page, "Helaba");
+  await open(page, "NORD/LB");
+  await show(page, "Vermögen");
+  await link(page, "Land Niedersachsen", "NORD/LB").click();
+  await expect(anyWay(page)).toBeVisible();
+  await toggleFilters(page);
+  await page
+    .getByRole("checkbox", { name: "Kapitalbeteiligung", exact: true })
+    .uncheck();
+  await expect(anyWay(page)).toHaveCount(0);
+  await toggleFilters(page);
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helaba");
 });

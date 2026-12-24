@@ -5,8 +5,8 @@ import { Skip } from "./skip.tsx";
 import { brief } from "./share-view.tsx";
 import type { Circle } from "./layout.ts";
 import type { RelationshipKind } from "./atlas.ts";
-import { basisKinds } from "./shares.ts";
-import type { NetView, ViewStake } from "./views.ts";
+import { basisKinds, unsettled } from "./shares.ts";
+import type { NetView, ViewStake, WayStep } from "./views.ts";
 
 /** The two views beside the direct net. */
 export type Calculated = Exclude<Sight, "direct">;
@@ -22,8 +22,10 @@ export type TotalLine = {
   before?: string;
   after?: string[];
   title: string;
-  /** The recorded relationship, if there is no way to show. */
+  /** The recorded relationship, if there is nothing to calculate. */
   recorded?: string;
+  /** The way from the source down to the target, unless no share is possible. */
+  steps?: WayStep[];
   /** The calculation behind the figure. */
   stake?: ViewStake;
   /** What the share rests on. */
@@ -33,19 +35,13 @@ export type TotalLine = {
 };
 export type TotalNet = { circle: Circle; lines: TotalLine[] };
 
-/** A Treuhänder that the share stays with, as the view by influence names it. */
-const isTrustee = (id: string) =>
-  atlas.graph.relationships.some(
-    (r) => r.target === id && r.kinds.includes("Treuhand"),
-  );
-
 function lineOf(sight: Calculated, id: string, stake: ViewStake): TotalLine {
   const { source, target, indirect, elsewhere, via } = stake;
   const { least, value, attributed } = brief(stake);
   const direct = stake.holders.includes(source);
   const after = [
     ...(via.length ? [`über ${listing.format(via.map(short))}`] : []),
-    ...(sight === "influence" && target === id && isTrustee(source)
+    ...(sight === "influence" && target === id && atlas.trustOf(source)
       ? ["Treuhänder"]
       : []),
     ...(attributed ? ["inkl. zugerechneter"] : []),
@@ -54,6 +50,7 @@ function lineOf(sight: Calculated, id: string, stake: ViewStake): TotalLine {
     source,
     target,
     stake,
+    steps: stake.steps,
     value,
     before: least ? "mindestens" : undefined,
     after,
@@ -90,6 +87,9 @@ function supportOf({
     value: open ? "offen" : undefined,
     title: `${short(source)} → ${short(target)} · ${kind}`,
     recorded: id,
+    steps: open
+      ? [{ from: source, to: target, share: unsettled, id }]
+      : undefined,
     kind,
     style: "recorded",
   };
@@ -146,7 +146,13 @@ function sightNet(
     ...supported.map(supportOf),
   ];
   const above = lines.filter((l) => l.target === id).map((l) => l.source);
+  const keepers = sight === "influence" ? atlas.keepers(id, hidden) : [];
   const left = [
+    ...(keepers.length
+      ? [
+          `Anteile bleiben hier bei ${keepers.length > 1 ? "den Treuhändern" : "dem Treuhänder"} ${listing.format(keepers.map(short))}.`,
+        ]
+      : []),
     ...(between.length ? [without(between.map(short))] : []),
     ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
   ].join(" ");

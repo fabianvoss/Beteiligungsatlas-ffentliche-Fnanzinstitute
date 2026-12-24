@@ -1,24 +1,33 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { atlas, date, percent, sightNames, sightNotes } from "./model.ts";
+import {
+  associationFigure,
+  atlas,
+  date,
+  percent,
+  sightNames,
+  sightNotes,
+} from "./model.ts";
 import { category } from "./symbols.ts";
 import { Name, type Select } from "./links.tsx";
 import { ShareCalculation, brief } from "./share-view.tsx";
-import type { Calculated } from "./holdings.tsx";
+import type { Calculated, TotalLine } from "./holdings.tsx";
 import { equal, half, type Share } from "./shares.ts";
 import type { ViewStake, WayStep } from "./views.ts";
 
 const short = (id: string) => atlas.profile(id).short;
 const listing = new Intl.ListFormat("de");
 
-/** A share as published or laid down, "offen" if not proven. */
+/** A share in percent, "offen" if not proven. */
 const figure = (share: Share) =>
   share.state === "berechnet" ? percent(share.bp) : "offen";
+/** The same after the fraction that a Verband lays down. */
 function stepFigure({ id, share }: WayStep) {
   if (!share) return "Treuhand";
-  const { associationShare } = atlas.relationship(id);
-  return share.state === "berechnet" && associationShare?.value?.fraction
-    ? associationShare.value.fraction
+  const relationship = atlas.relationship(id);
+  return share.state === "berechnet" &&
+    relationship.associationShare?.value?.fraction
+    ? associationFigure(relationship)
     : figure(share);
 }
 
@@ -39,13 +48,17 @@ function stations(steps: WayStep[]) {
 
 /** The way from one institution down to another, instead of the net. */
 export function Way({
-  stake,
-  calculation,
+  line: { source, target, stake, steps = [] },
+  open,
+  close,
 }: {
-  stake: ViewStake;
-  calculation: () => void;
+  line: TotalLine;
+  /** The calculation, or the relationship if there is nothing to calculate. */
+  open: () => void;
+  close: () => void;
 }) {
-  const ids = stations(stake.steps);
+  const ids = stations(steps);
+  const elsewhere = stake?.elsewhere ?? [];
   const onward = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     // Whoever came by keyboard stays with it, here and back in the net.
@@ -58,18 +71,33 @@ export function Way({
         before?.focus({ preventScroll: true });
     };
   }, []);
+  useEffect(() => {
+    function escape(e: KeyboardEvent) {
+      // A sheet above closes itself, and the search clears what was typed.
+      if (
+        e.key === "Escape" &&
+        !document.querySelector("dialog") &&
+        !(e.target as Element).closest(".search")
+      )
+        close();
+    }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [close]);
   return (
     <section
       className="way"
-      aria-label={`Weg von ${short(stake.source)} zu ${short(stake.target)}`}
+      aria-label={`Weg von ${short(source)} zu ${short(target)}`}
     >
       <ol>
         {ids.map((id, i) => {
           const above = ids[i - 1];
           // The step from the station right above comes first.
-          const into = stake.steps
-            .filter((s) => s.to === id)
-            .sort((a) => (a.from === above ? -1 : 1));
+          const all = steps.filter((s) => s.to === id);
+          const into = [
+            ...all.filter((s) => s.from === above),
+            ...all.filter((s) => s.from !== above),
+          ];
           const { Icon, color } = category(id);
           return (
             <li key={id}>
@@ -103,36 +131,47 @@ export function Way({
           );
         })}
       </ol>
-      <button className="outline" ref={onward} onClick={calculation}>
-        Rechenweg
+      {elsewhere.length > 0 && (
+        <p>
+          Die Zahl im Netz gilt ohne den Teil über{" "}
+          {listing.format(elsewhere.map(short))}, der dort eigens steht.
+        </p>
+      )}
+      <button className="outline" ref={onward} onClick={open}>
+        {stake ? "Rechenweg" : "Beziehung"}
       </button>
     </section>
   );
 }
 
+/** Where the share counts if a trustee holds it. */
+function trustSentence({ source, via }: ViewStake) {
+  if (via.length)
+    return `Treuhand belegt: Der Anteil zählt beim Treugeber ${short(source)}, über ${listing.format(via.map(short))}.`;
+  const trust = atlas.trustOf(source);
+  if (!trust) return undefined;
+  return (
+    `Treuhand: ${short(source)} hält für ` +
+    (trust.several
+      ? "mehrere ohne Mehrheit. Der Anteil bleibt beim Treuhänder."
+      : `${short(trust.principals[0])}. Der Anteil zählt beim Treugeber.`)
+  );
+}
+
 /** Why something counts by influence, one sentence each. */
-function reasons({ source, target, via, total, known, reasons }: ViewStake) {
+function reasons(stake: ViewStake) {
+  const { source, target, total, known, reasons } = stake;
   const { held, counted, blocked, openOver } = reasons!;
   const sentences = [
     "Wer mehr als 50 % an einer Gesellschaft hat, dem zählen deren Anteile voll, zusammen mit den eigenen.",
   ];
-  if (via.length)
-    sentences.push(
-      `Treuhand belegt: Der Anteil zählt beim Treugeber, über ${listing.format(via.map(short))}.`,
-    );
-  else if (
-    atlas.graph.relationships.some(
-      (r) => r.target === source && r.kinds.includes("Treuhand"),
-    )
-  )
-    sentences.push(
-      `Treuhand: ${short(source)} hält für mehrere ohne Mehrheit. Der Anteil bleibt beim Treuhänder.`,
-    );
+  const trust = trustSentence(stake);
+  if (trust) sentences.push(trust);
   for (const { at, share } of held)
     sentences.push(
       `${figure(share)} an ${short(at)}: mehr als 50 %, deren Anteile zählen voll.`,
     );
-  for (const { at } of [...held, ...blocked]) {
+  for (const at of [...[...held, ...blocked].map((o) => o.at), target]) {
     const { stakes, type } = atlas.profile(at);
     if (stakes.basis === "Verbandsanteil")
       sentences.push(
@@ -233,12 +272,7 @@ export function WayCalculation({
       <p className="note">
         {sightNames.assets}: {sightNotes.assets}
       </p>
-      {via.length > 0 && (
-        <p>
-          Treuhand belegt: Der Anteil zählt beim Treugeber {short(source)}, über{" "}
-          {listing.format(via.map(short))}.
-        </p>
-      )}
+      {via.length > 0 && <p>{trustSentence(stake)}</p>}
       {from.map((holder) => (
         <ShareCalculation
           key={holder}

@@ -824,6 +824,9 @@ export function loadAtlas(input: unknown) {
     capitalShare,
     capitalChains,
     entrusted,
+    trustOf: views.trustOf,
+    keepers: (id: string, hidden: string[] = []) =>
+      viewsWithout(hidden).keepers(id),
     influenceNet: (id: string, hidden: string[] = []) =>
       viewsWithout(hidden).influenceNet(id),
     assetsNet: (id: string, hidden: string[] = []) =>

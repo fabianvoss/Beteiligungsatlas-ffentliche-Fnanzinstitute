@@ -447,8 +447,7 @@ export function Network({
   /** A neighbor in a calculated view opens its way instead of taking the focus. */
   const choose = (id: string) => {
     const way = total?.lines.find(
-      (l) =>
-        !l.recorded && id !== active && (l.source === id || l.target === id),
+      (l) => l.steps && id !== active && (l.source === id || l.target === id),
     );
     if (way) openWay(way);
     else focus(id);

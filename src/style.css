@@ -1037,6 +1037,8 @@ details {
   .map h1 {
     font-size: 19px;
     line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
   .map .focused .heading > .preview {
     flex-direction: row;

@@ -1,4 +1,11 @@
-import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
+import {
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  type ReactNode,
+} from "react";
 import {
   CalendarDays,
   ArrowLeft,
@@ -190,11 +197,19 @@ function App() {
   /** The calculated view shown, if the focus has one and it is chosen. */
   const calculated = sight === "direct" || !nets ? undefined : sight;
   const shown = calculated && nets![calculated];
-  const wayStake =
+  const wayLine =
     way &&
     shown?.net.lines.find(
       (l) => l.source === way.source && l.target === way.target,
-    )?.stake;
+    );
+  const { openWay } = navigation;
+  const closeWay = useCallback(() => openWay(undefined), [openWay]);
+  // A filter can take the way out of the net. Then "Zurück" must not lead back
+  // from it.
+  const lost = !!way && !wayLine;
+  useEffect(() => {
+    if (lost) closeWay();
+  }, [lost, closeWay]);
   const joining = useMemo(
     () =>
       nets
@@ -336,12 +351,16 @@ function App() {
                 joining={joining}
                 select={(id) => select({ kind: "relationship", id })}
               />
-              {calculated && wayStake && (
+              {calculated && wayLine && (
                 <Way
-                  stake={wayStake}
-                  calculation={() =>
-                    select({ kind: "way", sight: calculated, stake: wayStake })
-                  }
+                  line={wayLine}
+                  close={closeWay}
+                  open={() => {
+                    const { stake, recorded } = wayLine;
+                    if (stake)
+                      select({ kind: "way", sight: calculated, stake });
+                    else select({ kind: "relationship", id: recorded! });
+                  }}
                 />
               )}
             </div>
