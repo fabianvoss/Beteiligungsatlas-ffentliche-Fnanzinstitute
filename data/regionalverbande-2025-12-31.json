@@ -419,13 +419,13 @@
       "context": [
         {
           "source": "bsk-jahresabschluss-2025",
-          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "location": "Lagebericht · S. 4 · Konzernverbund",
           "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
           "asOf": "2025-12-31"
         },
         {
           "source": "bsk-jahresabschluss-2025",
-          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "location": "Lagebericht · S. 4 · Konzernverbund",
           "extract": "Mit Ablauf des 31. Mai 2024 ist die Beteiligungsgesellschaft der S-Finanzgruppe mbH Co. KG ohne Liquidation erloschen",
           "asOf": "2025-12-31"
         }
@@ -534,7 +534,7 @@
       "identity": [
         {
           "source": "bsk-jahresabschluss-2025",
-          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "location": "Lagebericht · S. 4 · Konzernverbund",
           "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
           "asOf": "2025-12-31"
         }
@@ -554,7 +554,7 @@
         "evidence": [
           {
             "source": "bsk-jahresabschluss-2025",
-            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "location": "Lagebericht · S. 4 · Konzernverbund",
             "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
             "asOf": "2025-12-31"
           }
@@ -565,7 +565,7 @@
         "evidence": [
           {
             "source": "bsk-jahresabschluss-2025",
-            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "location": "Lagebericht · S. 4 · Konzernverbund",
             "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
             "asOf": "2025-12-31"
           }
@@ -576,7 +576,7 @@
         "evidence": [
           {
             "source": "bsk-jahresabschluss-2025",
-            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "location": "Lagebericht · S. 4 · Konzernverbund",
             "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
             "asOf": "2025-12-31"
           },
@@ -1075,7 +1075,7 @@
           {
             "source": "dsgv-regionalverbaende-liste",
             "location": "Sparkassenverband Bayern",
-            "extract": "bayerischen Sparkassen"
+            "extract": "Interessenvertreter für die Sparkassen im Freistaat und ihre kommunalen Träger"
           }
         ]
       }
@@ -1246,7 +1246,7 @@
         "evidence": [
           {
             "source": "bsk-jahresabschluss-2025",
-            "location": "Lagebericht · S. 5 · Konzernverbund",
+            "location": "Lagebericht · S. 4 · Konzernverbund",
             "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
             "asOf": "2025-12-31"
           }
@@ -1376,7 +1376,7 @@
         },
         {
           "source": "bsk-jahresabschluss-2025",
-          "location": "Lagebericht · S. 5 · Konzernverbund",
+          "location": "Lagebericht · S. 4 · Konzernverbund",
           "extract": "Komplementärin, der Regionalverbandsgesellschaft der S-Finanzgruppe mbH",
           "asOf": "2025-12-31"
         }
