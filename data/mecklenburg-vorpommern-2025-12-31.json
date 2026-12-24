@@ -3,7 +3,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-24",
   "scope": "Sparkassen in Mecklenburg-Vorpommern mit unmittelbaren Trägern · Anteile an OSV und SZV, soweit veröffentlicht · LFI M-V · Bürgschaftsbank und MBG",
-  "gaps": "In Mecklenburg-Vorpommern sind die Anteile an drei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
+  "gaps": "In Mecklenburg-Vorpommern sind die Anteile an zwei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
   "sources": [
     {
       "id": "dsgv-rangliste-2025-mv",
@@ -161,7 +161,7 @@
     },
     {
       "id": "zv-nbd-satzung",
-      "title": "Satzung des Sparkassenzweckverbandes für die Sparkasse Neubrandenburg-Demmin (2012)",
+      "title": "Satzung des Sparkassenzweckverbandes für die Sparkasse Neubrandenburg-Demmin vom 27.02.2013 (ausgefertigt am 02.10.2012)",
       "publisher": "Landkreis Mecklenburgische Seenplatte",
       "url": "https://www.lk-mecklenburgische-seenplatte.de/media/custom/2037_1331_1.PDF",
       "version": null,
@@ -169,6 +169,39 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-nbd-aenderung-2024",
+      "title": "Erste Satzung zur Änderung der Satzung des Sparkassenzweckverbandes für die Sparkasse Neubrandenburg-Demmin (beschlossen 15.10.2024, nur § 18 Abs. 1)",
+      "publisher": "Landkreis Mecklenburgische Seenplatte",
+      "url": "https://www.lk-mecklenburgische-seenplatte.de/index.php?La=1&kuo=2&object=tx%2C2761.37322.1&sub=0",
+      "version": null,
+      "published": "2024-12-20",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-vp-satzung-2013",
+      "title": "Satzung des Zweckverbandes für die Sparkasse Vorpommern (Anlage 2 zur Vorlage BV/1/0248/1, beschlossen 17.06.2013)",
+      "publisher": "Kreistag Vorpommern-Rügen",
+      "url": "https://ris.kreis-vr.de/sessionnet/bi_vr/getfile.php?id=32004&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "pnb-gb-2025",
+      "title": "Geschäftsbericht 2025 der Provinzial Nord Brandkasse AG",
+      "publisher": "Provinzial Konzern",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:74f2802c-865a-420e-9e69-c76d05250bee/GB%20PNB%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     },
     {
       "id": "zv-mnw-vorlage-2019",
@@ -655,7 +688,13 @@
           "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "zv-nbd-aenderung-2024",
+          "location": "Einleitung und Art. 1",
+          "extract": "§ 18 Abs. 1 der Satzung des Sparkassenzweckverbands für die Sparkasse Neubrandenburg-Demmin vom 27. Februar 2013 wird aufgehoben und wie folgt neu gefasst"
+        }
+      ],
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "function": {
@@ -1055,6 +1094,42 @@
           }
         ]
       }
+    },
+    {
+      "id": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "short": "PNB Beteiligung",
+      "name": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "pnb-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+          "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1172,6 +1247,11 @@
             "source": "spk-mst-satzung",
             "location": "§ 2 Abs. 1 · S. 1",
             "extract": "Träger der Sparkasse ist der Landkreis Mecklenburgische Seenplatte."
+          },
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Träger […] Landkreis Mecklenburgische Seenplatte"
           }
         ]
       },
@@ -1216,6 +1296,16 @@
             "source": "zv-msn-satzung",
             "location": "§ 4 Abs. 1 · PDF-S. 2",
             "extract": "der Landkreis Ludwigslust-Parchim mit 60 %"
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 6",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 6",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       }
@@ -1242,6 +1332,16 @@
             "source": "zv-msn-satzung",
             "location": "§ 4 Abs. 1 · PDF-S. 2",
             "extract": "die Landeshauptstadt Schwerin mit 40 %."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 6",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 6",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       }
@@ -1268,6 +1368,26 @@
             "source": "zv-nbd-satzung",
             "location": "§ 4 Abs. 1 · PDF-S. 3",
             "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Stadt Neubrandenburg […] mit […] 60 %"
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 9",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 10",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "note": {
+        "value": "An den ersten fünf Ausschüttungen nehmen abweichend die Stadt Neubrandenburg mit 70 % und der Landkreis Mecklenburgische Seenplatte mit 30 % teil.",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 2 · PDF-S. 9",
+            "extract": "nehmen die Verbandsmitglieder an den ersten fünf Ausschüttungen nach folgendem Verhältnis teil: Stadt Neubrandenburg: 70 % Landkreis Mecklenburgische Seenplatte: 30 %"
           }
         ]
       }
@@ -1294,6 +1414,26 @@
             "source": "zv-nbd-satzung",
             "location": "§ 4 Abs. 1 · PDF-S. 3",
             "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Mecklenburgische Seenplatte […] mit […] 40 %"
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 9",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 10",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "note": {
+        "value": "An den ersten fünf Ausschüttungen nehmen abweichend die Stadt Neubrandenburg mit 70 % und der Landkreis Mecklenburgische Seenplatte mit 30 % teil.",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 2 · PDF-S. 9",
+            "extract": "nehmen die Verbandsmitglieder an den ersten fünf Ausschüttungen nach folgendem Verhältnis teil: Stadt Neubrandenburg: 70 % Landkreis Mecklenburgische Seenplatte: 30 %"
           }
         ]
       }
@@ -1368,16 +1508,26 @@
         ]
       },
       "associationShare": {
-        "value": null,
+        "value": 4760,
         "evidence": [
           {
-            "source": "spk-vp-ja-2025",
-            "location": "Lagebericht 1.1 · PDF-S. 40",
-            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Vorpommern-Rügen mit 47,6 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
     },
     {
       "id": "landkreis-vorpommern-greifswald-zv-sparkasse-vorpommern",
@@ -1395,16 +1545,26 @@
         ]
       },
       "associationShare": {
-        "value": null,
+        "value": 2620,
         "evidence": [
           {
-            "source": "spk-vp-ja-2025",
-            "location": "Lagebericht 1.1 · PDF-S. 40",
-            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Vorpommern-Greifswald mit 26,2 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
     },
     {
       "id": "stadt-greifswald-zv-sparkasse-vorpommern",
@@ -1422,16 +1582,26 @@
         ]
       },
       "associationShare": {
-        "value": null,
+        "value": 1750,
         "evidence": [
           {
-            "source": "spk-vp-ja-2025",
-            "location": "Lagebericht 1.1 · PDF-S. 40",
-            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Universitäts- und Hansestadt Greifswald mit 17,5 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
     },
     {
       "id": "stadt-stralsund-zv-sparkasse-vorpommern",
@@ -1449,16 +1619,26 @@
         ]
       },
       "associationShare": {
-        "value": null,
+        "value": 870,
         "evidence": [
           {
-            "source": "spk-vp-ja-2025",
-            "location": "Lagebericht 1.1 · PDF-S. 40",
-            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Hansestadt Stralsund mit 8,7 %."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
     },
     {
       "id": "landkreis-nordwestmecklenburg-zv-sparkasse-mecklenburg-nordwest",
@@ -1943,6 +2123,16 @@
         "value": "Treuhand",
         "evidence": [
           {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 1 · PDF-S. 1",
+            "extract": "Nach dem Treuhandvertrag stellt das LFI einen eigenen Jahresabschluss auf"
+          },
+          {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 2 · PDF-S. 2",
+            "extract": "um für das Land Mecklenburg-Vorpommern verwaltetes Treuhandvermögen"
+          },
+          {
             "source": "lfi-ueber-uns",
             "location": "Über uns",
             "extract": "Als Treuhänder sind wir vom Land Mecklenburg-Vorpommern mit hoheitlichen Aufgaben betraut worden"
@@ -2002,6 +2192,42 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "provinzial-nord-brandkasse-provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "source": "provinzial-nord-brandkasse",
+      "target": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "context": [],
+      "quotePrecision": 1,
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-nord-brandkasse-beteiligungsgesellschaft-mbg-mv",
+      "source": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "target": "mbg-mv",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel […] 5,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -2011,7 +2237,7 @@
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "8 von 8 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder von OSV und SZV erfasst. Offen bleiben die Anteile an den Zweckverbänden in Rostock, Vorpommern und Nordwestmecklenburg sowie die Einzelanteile von drei Sparkassen an OSV und SZV.",
+      "reason": "8 von 8 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder von OSV und SZV erfasst. Offen bleiben die Anteile an den Zweckverbänden in Rostock und Nordwestmecklenburg sowie die Einzelanteile von drei Sparkassen an OSV und SZV.",
       "evidence": [
         {
           "source": "spkg-mv",
@@ -2062,7 +2288,7 @@
       "relationship": "Beteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "NORD/LB und OstseeSparkasse Rostock sind erfasst; die Banken, Kammern und die Beteiligungsgesellschaft der Provinzial Nord Brandkasse fehlen.",
+      "reason": "NORD/LB, OstseeSparkasse Rostock und die Beteiligungsgesellschaft der Provinzial Nord Brandkasse sind erfasst; die Banken und Kammern fehlen.",
       "evidence": [
         {
           "source": "mbg-mv-gb-2025",

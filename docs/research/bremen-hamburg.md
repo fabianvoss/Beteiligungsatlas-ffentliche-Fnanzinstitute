@@ -8,7 +8,7 @@ Die DSGV-Rangliste 2025 führt vier Sparkassen mit Sitz in Hamburg oder im Land 
 
 ## Freie Sparkassen
 
-- **Hamburg:** Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts ohne Eigentümer, hält die Hamburger Sparkasse AG ganz. Sie hält außerdem 49,9 % der Sparkasse Mittelholstein, 26 % der Sparkasse zu Lübeck und 15 % der Bordesholmer Sparkasse. Diese drei Sparkassen sind nur mit Name und Beziehung erfasst; ihre übrigen Eigentümer gehören zu Schleswig-Holstein.
+- **Hamburg:** Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts ohne Eigentümer, hält die Hamburger Sparkasse AG ganz. Sie hält außerdem 49,9 % der Sparkasse Mittelholstein, 26 % der Sparkasse zu Lübeck und 15 % der Bordesholmer Sparkasse. Diese drei Sparkassen und ihre übrigen Eigentümer stehen bei [Schleswig-Holstein](schleswig-holstein.md).
 - **Bremen:** Die Finanzholding der Sparkasse in Bremen, ein wirtschaftlicher Verein, hält Die Sparkasse Bremen AG ganz. Von den Mitgliedern ist nur die Stadtgemeinde Bremen erfasst; die übrigen sind Personen.
 
 ## HSGV
@@ -38,9 +38,7 @@ Die Anteile am Stammkapital stammen aus den Abschlüssen der Mitglieder: Haspa 7
 
 ## Offen
 
-- Eigentümer der Provinzial Holding (Konzerngeschäftsbericht 2025, S. 14) für [#26](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/26).
-- Die Haspa hält 7,18 % der Bürgschaftsbank Schleswig-Holstein (Geschäftsbericht 2025, S. 45). Die Gesellschaft gehört zur Erfassung Schleswig-Holsteins ([#87](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/87)).
-- Sparkasse Holstein und Sparkasse Südholstein sind Gesellschafter der Bürgschaftsbank Hamburg (Geschäftsbericht 2025, S. 18); ebenfalls #87.
+- Übrige Eigentümer der Provinzial Holding (Konzerngeschäftsbericht 2025, S. 14; der SGVSH ist mit 10,28 % erfasst) für [#26](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/26).
 - Die Anteile der Sparkassen Harburg-Buxtehude und Stade-Altes Land an der Bürgschaftsbank Hamburg sind ohne Höhe erfasst.
 - Die Beteiligung der IFB an der Servicegesellschaft ist der FöServ zugeordnet, ohne dass der Bericht sie beim Namen nennt.
 - Träger der Sparkasse Harburg-Buxtehude: Verteilung im Zweckverband offen wie bisher.

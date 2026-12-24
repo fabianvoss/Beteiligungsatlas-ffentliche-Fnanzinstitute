@@ -388,7 +388,8 @@
             "extract": "Dammtorstraße 1 20354 Hamburg"
           }
         ]
-      }
+      },
+      "aliases": ["Haspa Finanzholding", "Hamburger Sparkasse Finanzholding"]
     },
     {
       "id": "sparkasse-bremen",
@@ -526,60 +527,6 @@
       ],
       "context": [],
       "structure": "entfällt"
-    },
-    {
-      "id": "sparkasse-mittelholstein",
-      "short": "Sparkasse Mittelholstein",
-      "name": "Sparkasse Mittelholstein AG",
-      "kind": "Bank",
-      "identity": [
-        {
-          "source": "mittelholstein-gb-2025",
-          "location": "PDF-S. 6 · Grundlagen",
-          "extract": "öffentliche Sparkasse des privaten Rechts in der Rechtsform der Aktiengesellschaft",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "mittelholstein-gb-2025",
-          "location": "PDF-S. 6 · Grundlagen",
-          "extract": "Die HASPA Finanzholding hält zum Bilanzstichtag 49,9 % der Aktien der Sparkasse.",
-          "asOf": "2025-12-31"
-        }
-      ],
-      "context": [],
-      "structure": "teilweise"
-    },
-    {
-      "id": "sparkasse-zu-luebeck",
-      "short": "Sparkasse zu Lübeck",
-      "name": "Sparkasse zu Lübeck AG",
-      "kind": "Bank",
-      "identity": [
-        {
-          "source": "luebeck-offenlegung-2025",
-          "location": "PDF-S. 6",
-          "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
-          "asOf": "2025-12-31"
-        }
-      ],
-      "context": [],
-      "structure": "teilweise"
-    },
-    {
-      "id": "bordesholmer-sparkasse",
-      "short": "Bordesholmer Sparkasse",
-      "name": "Bordesholmer Sparkasse AG",
-      "kind": "Bank",
-      "identity": [
-        {
-          "source": "bordesholm-lagebericht-2025",
-          "location": "PDF-S. 2",
-          "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
-          "asOf": "2025-12-31"
-        }
-      ],
-      "context": [],
-      "structure": "teilweise"
     },
     {
       "id": "wfb-bremen",
@@ -1168,9 +1115,20 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "seats": {
         "value": "Münster",
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "PDF-S. 14 · Struktur des Provinzial Konzerns",
+            "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
         "evidence": [
           {
             "source": "provinzial-gb-2025",
@@ -1355,6 +1313,12 @@
         "value": 2600,
         "evidence": [
           {
+            "source": "spk-luebeck-jahresabschluss-2025",
+            "location": "Anhang · PDF-S. 19",
+            "extract": "die HASPA Finanzholding 26,0 % der Aktien.",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "luebeck-offenlegung-2025",
             "location": "PDF-S. 6",
             "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
@@ -1362,7 +1326,7 @@
           }
         ]
       },
-      "quotePrecision": 100
+      "quotePrecision": 10
     },
     {
       "id": "haspa-finanzholding-bordesholmer-sparkasse",
@@ -1919,7 +1883,7 @@
       "status": "geprüft",
       "checked": "2026-12-24",
       "universe": "Geschäftsbericht 2025 der Hamburger Feuerkasse und Konzerngeschäftsbericht 2025 der Provinzial Holding",
-      "reason": "Die Feuerkasse gehört der Provinzial Versicherung AG, diese der Provinzial Holding AG. Deren Eigentümer sind noch nicht im Netz.",
+      "reason": "Die Feuerkasse gehört der Provinzial Versicherung AG, diese der Provinzial Holding AG. Von deren Eigentümern ist nur der SGVSH erfasst.",
       "evidence": [
         {
           "source": "hfk-gb-2025",

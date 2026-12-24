@@ -67,9 +67,26 @@ test("Festgelegte Verbandsanteile sind erfasst, die übrigen bleiben offen", () 
     ],
   ] as const)
     assert.deepEqual(share(source, target), { ...expected, fraction: null });
+  for (const [source, expected] of [
+    ["landkreis-vorpommern-ruegen", 4760],
+    ["landkreis-vorpommern-greifswald", 2620],
+    ["stadt-greifswald", 1750],
+    ["stadt-stralsund", 870],
+  ] as const) {
+    const value = share(source, "zv-sparkasse-vorpommern");
+    assert.ok(value, source);
+    assert.equal(
+      value.numerator * 10000n,
+      value.denominator * BigInt(expected),
+      source,
+    );
+    assert.match(
+      link(source, "zv-sparkasse-vorpommern").open ?? "",
+      /Entwurfsfassung/,
+    );
+  }
   for (const [source, target] of [
     ["stadt-rostock", "zv-ostseesparkasse-rostock"],
-    ["stadt-stralsund", "zv-sparkasse-vorpommern"],
     ["stadt-wismar", "zv-sparkasse-mecklenburg-nordwest"],
   ]) {
     assert.equal(share(source, target), null);
@@ -117,6 +134,9 @@ test("Das LFI ist eine Einheit der NORD/LB ohne eigene Kapitalquote", () => {
 test("Gesellschafter von Bürgschaftsbank und MBG aus dem Bestand sind angebunden", () => {
   assert.equal(link("nordlb", "mbg-mv").bp, 2600);
   assert.equal(link("ostseesparkasse-rostock", "mbg-mv").bp, 500);
+  const holding = "provinzial-nord-brandkasse-beteiligungsgesellschaft";
+  assert.equal(link("provinzial-nord-brandkasse", holding).bp, 10000);
+  assert.equal(link(holding, "mbg-mv").bp, 500);
   assert.ok(
     link("osv", "buergschaftsbank-mv").kinds.includes("Kapitalbeteiligung"),
   );

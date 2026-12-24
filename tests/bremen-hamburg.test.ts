@@ -43,14 +43,24 @@ test("Hamburg: Die Eigentümerkette der Haspa endet bei der Finanzholding", () =
 });
 
 test("Die Finanzholding der Haspa hält Anteile an drei Sparkassen in Schleswig-Holstein", () => {
-  for (const [id, bp] of [
-    ["sparkasse-mittelholstein", 4990],
-    ["sparkasse-zu-luebeck", 2600],
-    ["bordesholmer-sparkasse", 1500],
-  ] as const) {
-    assert.deepEqual(holders(id), [["haspa-finanzholding", bp]], id);
-    assert.equal(atlas.profile(id).structure.status, "teilweise", id);
-  }
+  // Schleswig-Holstein records the other owners beside the HASPA Finanzholding.
+  assert.deepEqual(holders("sparkasse-mittelholstein"), [
+    ["haspa-finanzholding", 4990],
+    ["stadt-buedelsdorf", 510],
+    ["stadt-rendsburg", 120],
+    ["stadtwerke-rendsburg", 10],
+    ["stiftung-spar-und-leih-kasse-rendsburg", 1490],
+    ["zv-sparkasse-hennstedt-wesselburen", 2030],
+    ["zv-sparkasse-mittelholstein", 170],
+  ]);
+  assert.deepEqual(holders("sparkasse-zu-luebeck"), [
+    ["gemeinnuetzige-sparkassenstiftung-luebeck", 7400],
+    ["haspa-finanzholding", 2600],
+  ]);
+  assert.deepEqual(holders("bordesholmer-sparkasse"), [
+    ["haspa-finanzholding", 1500],
+    ["wirtschaftsverein-bordesholmer-sparkasse", 8500],
+  ]);
 });
 
 test("Bremen: Vom Träger führt ein Weg zur Sparkasse und zur Fundstelle", () => {
@@ -114,5 +124,6 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
   assert.deepEqual(holders("mbg-hamburg"), [
     ["haspa", null],
     ["sparkasse-harburg-buxtehude", null],
+    ["sparkasse-holstein", null],
   ]);
 });
