@@ -24,6 +24,7 @@ import {
   neighborhood,
   placeNames,
   spread,
+  clutter,
   type Box,
   type Label,
   type Point,
@@ -130,6 +131,17 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
   };
 }
 
+type Variant = { own?: Label["side"]; weight: number; rounds: number };
+const variants: Variant[] = [undefined, "south", "north"].flatMap((own) =>
+  [0, 1, 5].flatMap((weight) =>
+    [1, 2, 3].map((rounds) => ({
+      own: own as Label["side"] | undefined,
+      weight,
+      rounds,
+    })),
+  ),
+);
+
 export function Network({
   graph,
   navigation,
@@ -201,6 +213,7 @@ export function Network({
   // The detailed view mounts after a canvas overview, so it has no prior
   // DOM positions for the usual focus transition.
   const space = useRef<HTMLDivElement>(null);
+  const chosen = useRef<{ net: string; variant: Variant }>(null);
   const overview = useRef<Map<string, Point> | null>(null);
   useLayoutEffect(() => {
     const start = active && overview.current?.get(active);
@@ -405,7 +418,10 @@ export function Network({
         ...(space.current?.querySelectorAll<HTMLElement>("[data-size]") ?? []),
       ].map((el) => [
         el.dataset.size!,
-        { width: el.offsetWidth, height: el.offsetHeight },
+        // A name left out keeps the size it had, or it would come back.
+        el.hidden && sizes.has(el.dataset.size!)
+          ? sizes.get(el.dataset.size!)!
+          : { width: el.offsetWidth, height: el.offsetHeight },
       ]),
     );
     const same =
@@ -423,61 +439,98 @@ export function Network({
     y: node.y,
     ...sizeOf("symbol " + node.id),
   });
-  const namesBeside = (occupied: Box[], targets: Box[] = []) =>
+  const namesBeside = (occupied: Box[], own?: Label["side"]) =>
     placeNames(
       named.map((node) => ({
         id: node.id,
         symbol: { ...symbolOf(node), x: node.x - view.x, y: node.y - view.y },
         ...sizeOf("name " + node.id),
-        side: sideOf(node),
+        side: (node.id === active && own) || sideOf(node),
       })),
       occupied,
       { width, height },
       { beside, above: 10 },
-      targets,
     );
-  // Figures give way along their lines to each other, to symbols and to
-  // names; names then avoid the figures. A second round settles what the first
-  // one left covered.
-  let labels = namesBeside([]);
-  let moved = new Map<string, Point>();
-  // The click areas of lines without a figure.
-  const bare = links
-    .filter((l) => l.direct && !(detailed && l.caption))
-    .map(({ label }) => ({
-      x: label.left - view.x,
-      y: label.top - view.y,
-      width: 24,
-      height: 24,
+  // Figures give way along their lines to each other and to symbols, names
+  // avoid the figures, and either may give way first. In a dense net no single
+  // order suits every picture, so the least cluttered of a few is taken.
+  const onScreen = (names: ReturnType<typeof placeNames>) =>
+    named.map(({ id }) => {
+      const { x, y } = names.get(id)!;
+      return { x: x + view.x, y: y + view.y, ...sizeOf("name " + id) };
+    });
+  const figureBoxes = (moved: Map<string, Point>) =>
+    figures.map(({ id, label }) => ({
+      ...(moved.get(id) ?? { x: label.left, y: label.top }),
+      ...sizeOf("figure " + id),
     }));
+  // One variant: who gives way first, for how long, and on which side the
+  // chosen institution carries its name.
+  function arrange({ own, weight, rounds }: Variant) {
+    let labels = namesBeside([], own);
+    let moved: ReturnType<typeof spread>;
+    let boxes: Box[];
+    let round = 0;
+    do {
+      moved = spread(
+        figures.flatMap((l) =>
+          "slide" in l && l.slide
+            ? [{ id: l.id, ...l.slide, ...sizeOf("figure " + l.id) }]
+            : [],
+        ),
+        named.map(symbolOf),
+        onScreen(labels),
+        weight,
+      );
+      boxes = figureBoxes(moved);
+      labels = namesBeside(
+        boxes.map((b) => ({ ...b, x: b.x - view.x, y: b.y - view.y })),
+        own,
+      );
+    } while (++round < rounds);
+    const cost = clutter(onScreen(labels), boxes, named.map(symbolOf), width);
+    return { moved, labels, cost };
+  }
+  // Searching is only worth it when the net changes. While it is panned or
+  // zoomed, the chosen variant stays.
+  const measured =
+    named.every(({ id }) => sizes.has("name " + id)) &&
+    figures.every(({ id }) => sizes.has("figure " + id));
+  // Texts of the figures change their size, so they are part of the net too.
+  const texts = figures.reduce(
+    (sum, { id }) => sum + sizeOf("figure " + id).width,
+    0,
+  );
+  const net = [active, !!total, width, height, measured, texts].join(" ");
+  const kept = chosen.current;
+  let variant = kept?.net === net ? kept.variant : variants[0];
+  let picture = arrange(variant);
+  if (picture.cost && kept?.net !== net)
+    for (const next of variants.slice(1)) {
+      const candidate = arrange(next);
+      if (candidate.cost < picture.cost) [picture, variant] = [candidate, next];
+      if (!picture.cost) break;
+    }
+  chosen.current = { net, variant };
+  const { moved, labels } = picture;
+  // The heading already names the chosen institution. Where its name in the
+  // net finds no place beside the figures, the figure stays readable instead.
+  const focused = named.find((node) => node.id === active);
+  const unnamed =
+    narrow &&
+    focused &&
+    clutter(
+      [onScreen(labels)[named.indexOf(focused)]],
+      figureBoxes(moved),
+      [],
+      width,
+    ) > 0
+      ? focused.id
+      : undefined;
   const placeOf = ({ id, label }: (typeof links)[number]) => {
     const place = moved.get(id);
     return place ? { left: place.x, top: place.y } : label;
   };
-  for (let round = 0; round < 2; round++) {
-    moved = spread(
-      figures.flatMap((l) =>
-        "slide" in l && l.slide
-          ? [{ id: l.id, ...l.slide, ...sizeOf("figure " + l.id) }]
-          : [],
-      ),
-      named.flatMap((node) => {
-        const { x, y } = labels.get(node.id)!;
-        return [
-          symbolOf(node),
-          { x: x + view.x, y: y + view.y, ...sizeOf("name " + node.id) },
-        ];
-      }),
-    );
-    labels = namesBeside(
-      figures.map((link) => ({
-        x: placeOf(link).left - view.x,
-        y: placeOf(link).top - view.y,
-        ...sizeOf("figure " + link.id),
-      })),
-      bare,
-    );
-  }
   return (
     <>
       <div
@@ -667,6 +720,7 @@ export function Network({
                         {label && (
                           <span
                             data-size={"name " + id}
+                            hidden={id === unnamed}
                             style={{
                               left: `calc(50% + ${label.x + view.x - x}px)`,
                               top: `calc(50% + ${label.y + view.y - y}px)`,

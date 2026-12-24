@@ -7,6 +7,7 @@ import {
   placeNames,
   spacing,
   spread,
+  clutter,
   type Point,
 } from "../src/layout.ts";
 import type { Graph, Institution } from "../src/atlas.ts";
@@ -323,20 +324,21 @@ test("Zahlen halten die Symbole frei", () => {
   assert.ok(Math.abs(place.x - symbol.x) >= 50);
 });
 
-test("Ein Name lässt eine unbeschriftete Klickfläche frei", () => {
-  const label = {
-    id: "a",
-    symbol: { x: 100, y: 100, width: 40, height: 40 },
-    width: 80,
-    height: 16,
-    side: "south" as const,
-  };
-  const view = { width: 400, height: 400 };
-  const gap = { beside: 13, above: 10 };
-  const free = placeNames([label], [], view, gap).get("a")!;
-  const target = { ...free, width: 24, height: 24 };
-  const moved = placeNames([label], [], view, gap, [target]).get("a")!;
-  assert.ok(
-    Math.abs(moved.x - target.x) >= 52 || Math.abs(moved.y - target.y) >= 20,
+test("Eine Zahl deckt eher eine andere Zahl als einen Namen", () => {
+  // Der Name lässt auf der Linie nur die Stelle der ersten Zahl frei.
+  const name = { x: 200, y: 0, width: 140, height: 24 };
+  const places = spread(
+    [figure("a", { x: 200, y: 0 }), figure("b", { x: 200, y: 0 })],
+    [],
+    [name],
   );
+  assert.ok(places.get("b")!.x <= name.x - (name.width + 60) / 2);
+});
+
+test("Namen auf Zahlen oder über dem Rand wiegen schwerer als alles andere", () => {
+  const box = (x: number) => ({ x, y: 50, width: 60, height: 20 });
+  assert.equal(clutter([box(100)], [box(200)], [], 400), 0);
+  assert.equal(clutter([box(100)], [box(120)], [], 400), 100);
+  assert.equal(clutter([box(10)], [], [], 400), 100);
+  assert.equal(clutter([], [box(100)], [box(100)], 400), 10);
 });

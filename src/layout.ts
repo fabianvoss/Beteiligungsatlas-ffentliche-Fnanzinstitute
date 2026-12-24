@@ -432,8 +432,6 @@ export function placeNames(
   figures: Box[],
   view: { width: number; height: number },
   gap: { beside: number; above: number },
-  /** Click areas without a figure. A name rather leaves them free. */
-  targets: Box[] = [],
 ) {
   const placed = new Map<string, Box>();
   const outside = ({ x, y, width, height }: Box) => {
@@ -497,7 +495,6 @@ export function placeNames(
         (inside ? 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
-        1e3 * targets.filter((target) => overlap(box, target)).length +
         // A name over the middle of a symbol would take its click.
         1e3 * labels.filter(({ symbol }) => holds(box, symbol)).length +
         labels.reduce(
@@ -532,7 +529,8 @@ const covered = (a: Box, b: Box) =>
 /**
  * Places for figures that each may move along their own line. A figure keeps
  * its preferred share of the line unless it would cover an earlier figure or a
- * symbol there; then it takes the nearest free share, or else the least covered.
+ * symbol or name there; then it takes the nearest free share, or else the
+ * least covered. It rather covers another figure than a name.
  */
 export function spread(
   figures: {
@@ -543,8 +541,13 @@ export function spread(
     height: number;
   }[],
   symbols: Box[],
+  names: Box[] = [],
+  weight = 5,
 ) {
-  const taken = [...symbols];
+  const taken = [
+    ...symbols,
+    ...Array.from({ length: weight }, () => names).flat(),
+  ];
   return new Map(
     figures.map(({ id, share, at, width, height }) => {
       let best: Box | undefined,
@@ -564,3 +567,33 @@ export function spread(
     }),
   );
 }
+
+/**
+ * How much of a picture is in the way: names on figures or beyond the sides
+ * weigh most, then places to tap that a name or another figure takes.
+ */
+export function clutter(
+  names: Box[],
+  figures: Box[],
+  symbols: Box[],
+  width: number,
+) {
+  let sum = 0;
+  for (const name of names) {
+    sum += 100 * figures.filter((figure) => shared(name, figure)).length;
+    sum += 10 * symbols.filter((symbol) => holds(name, symbol)).length;
+    if (Math.abs(name.x - width / 2) + name.width / 2 > width / 2 + 0.5)
+      sum += 100;
+  }
+  figures.forEach((figure, i) => {
+    sum += 10 * figures.slice(i + 1).filter((f) => holds(f, figure)).length;
+    sum += 10 * symbols.filter((symbol) => holds(figure, symbol)).length;
+  });
+  return sum;
+}
+
+const shared = (a: Box, b: Box) =>
+  Math.min(a.x + a.width / 2, b.x + b.width / 2) >
+    Math.max(a.x - a.width / 2, b.x - b.width / 2) &&
+  Math.min(a.y + a.height / 2, b.y + b.height / 2) >
+    Math.max(a.y - a.height / 2, b.y - b.height / 2);
