@@ -9,15 +9,23 @@
   padding: 0 15px 0 11px;
   white-space: nowrap;
 }
-.preview .holdings button[aria-pressed="true"] {
+.preview .holdings button.on {
   color: #0b1020;
   background: var(--blue);
   border-color: var(--blue);
 }
-.holdings p {
-  font-size: 13px;
+/* Also .preview, whose paragraphs are otherwise one line. */
+.preview .holdings p {
+  display: block;
+  max-width: 400px;
+  font-size: 12px;
   line-height: 1.35;
+  text-align: right;
+  white-space: normal;
   color: var(--muted);
+}
+.holdings p span {
+  display: block;
 }
 .edge.computed .stroke {
   stroke-dasharray: 9 6;
@@ -86,15 +94,18 @@
     padding: 0;
   }
   /* The note stands in a free line below the net, which keeps its place. */
+  /* Room for who is left out and what the figures mean. */
   .map main:has(.holdings) {
-    padding-bottom: 26px;
+    padding-bottom: 40px;
   }
-  .holdings p {
+  .preview .holdings p {
     position: absolute;
+    max-width: none;
     left: 10px;
     right: 10px;
     bottom: 5px;
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 16px;
     text-align: center;
   }
 }
@@ -108,8 +119,14 @@
     left: var(--pad);
     right: calc(var(--pad) + 130px);
     bottom: 32px;
+    max-width: none;
+    text-align: left;
     font-size: 12px;
     line-height: 16px;
+  }
+  /* Side by side, the legend below keeps its line. */
+  .preview .holdings p span {
+    display: inline;
   }
   .map main:has(.holdings p) .legend {
     bottom: 2px;

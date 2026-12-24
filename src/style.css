@@ -1,5 +1,6 @@
 @import "./capital.css";
 @import "./share.css";
+@import "./way.css";
 @font-face {
   font-family: Plex;
   src: url("../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")

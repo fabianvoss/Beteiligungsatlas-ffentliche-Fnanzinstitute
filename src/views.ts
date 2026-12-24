@@ -12,6 +12,26 @@ import {
   type ShareCore,
 } from "./shares.ts";
 
+/** One step of the way from the source down to the target. */
+export type WayStep = {
+  from: string;
+  to: string;
+  /** Null for a Treuhand, which has no share. */
+  share: Share | null;
+  /** The relationship behind it. */
+  id: string;
+};
+/** Why a share counts, or does not, by influence. */
+export type Reasons = {
+  /** Who is controlled on the way, and with how much. */
+  held: { at: string; share: Share }[];
+  /** The shares in the target that count. */
+  counted: { holder: string; share: Share }[];
+  /** Where a chain ends for want of a majority. */
+  blocked: { at: string; share: Share }[];
+  /** Direct holders of the target reached over an unproven step. */
+  openOver: string[];
+};
 export type ViewStake = {
   source: string;
   target: string;
@@ -32,6 +52,10 @@ export type ViewStake = {
   via: string[];
   /** Ends that stand for the rest of the holder's share. */
   elsewhere: string[];
+  /** The way down from the source to the target. */
+  steps: WayStep[];
+  /** Only by influence. */
+  reasons?: Reasons;
 };
 export type NetView = {
   stakes: ViewStake[];
@@ -81,8 +105,13 @@ export function netViews(core: ShareCore) {
 
   /* Einfluss */
 
+  const distinct = (steps: WayStep[]) => [
+    ...new Map(steps.map((s) => [s.from + " " + s.to, s])).values(),
+  ];
+
   /** A holder of a stake. A Treuhand counts like the whole of the trustee. */
   type Holder = {
+    id: string;
     source: string;
     share: Share;
     proven: boolean;
@@ -96,6 +125,7 @@ export function netViews(core: ShareCore) {
     if (principal && !profile(principal).collective)
       return [
         {
+          id: trustees.find((r) => r.target === id)!.id,
           source: principal,
           share: core.wholeShare,
           proven: true,
@@ -107,6 +137,7 @@ export function netViews(core: ShareCore) {
     return core.holdings(id).map((r) => {
       const { share, reason, basis, combined } = core.step(r);
       return {
+        id: r.id,
         source: r.source,
         share: reason ? unsettled : share,
         proven: reason !== "Beteiligung nicht belegt",
@@ -161,19 +192,27 @@ export function netViews(core: ShareCore) {
       );
       return tops.toSorted()[0] ?? holder;
     }
-    /** Whether a chain with an unknown share may add to what `from` has at `at`. */
-    function openWay(
+    /** The chains from `from` to `at` whose unknown share may add to what `from` has. */
+    function openWays(
       from: string,
       at: string,
       open = false,
       seen = new Set<string>(),
-    ): boolean {
-      return above(at).some((h) => {
+    ): WayStep[] {
+      return above(at).flatMap((h) => {
         const unknown =
           open || (h.share.state !== "berechnet" && !taken(at, from));
-        if (h.source === from) return unknown;
-        if (seen.has(h.source)) return false;
-        return openWay(from, h.source, unknown, new Set([...seen, at]));
+        const share = h.trustee ? null : h.share;
+        const step = { from: h.source, to: at, share, id: h.id };
+        if (h.source === from) return unknown ? [step] : [];
+        if (seen.has(h.source)) return [];
+        const before = openWays(
+          from,
+          h.source,
+          unknown,
+          new Set([...seen, at]),
+        );
+        return before.length ? [...before, step] : [];
       });
     }
     /** Whether somebody else controls this institution, so that nothing unknown moves it. */
@@ -194,26 +233,34 @@ export function netViews(core: ShareCore) {
       source: string,
       target: string,
       parts: { holder: string; row: Holder; through: string[] }[],
-      open: boolean,
     ): ViewStake {
       const shares = parts.map((p) => p.row.share);
       const known = proven(shares);
-      const links = parts.flatMap((p) =>
-        p.through.flatMap((at) =>
-          above(at).filter(
-            (h) => h.source === source || p.through.includes(h.source),
-          ),
-        ),
+      const through = unique(parts.flatMap((p) => p.through));
+      const links = through.flatMap((at) =>
+        above(at)
+          .filter((h) => h.source === source || through.includes(h.source))
+          .map((h) => ({ ...h, at })),
       );
       const via = unique(
         [...links, ...parts.map((p) => p.row)].flatMap((h) =>
           h.trustee ? [h.trustee] : [],
         ),
       );
+      const open = openWays(source, target);
+      const held = controlled(source, ancestors(target));
+      const stepOf = (h: Holder, to: string): WayStep => ({
+        from: h.source,
+        to,
+        share: h.trustee ? null : h.share,
+        id: h.id,
+      });
+      const from = (at: string) => above(at).filter((h) => held.has(h.source));
       return {
         source,
         target,
-        total: open && known.state === "berechnet" ? unsettled : sum(shares),
+        total:
+          open.length && known.state === "berechnet" ? unsettled : sum(shares),
         known,
         attributed: parts.some(
           (p) => p.row.combined && p.row.share.state === "berechnet",
@@ -226,6 +273,35 @@ export function netViews(core: ShareCore) {
           : colorOf([...parts.map((p) => p.row), ...links].map((h) => h.kind)),
         via,
         elsewhere: [],
+        steps: distinct([
+          ...links.map((h) => stepOf(h, h.at)),
+          ...parts.map((p) => stepOf(p.row, target)),
+          ...open,
+        ]),
+        reasons: {
+          held: through
+            .filter((at) => !via.includes(at))
+            .map((at) => ({
+              at,
+              share: proven(from(at).map((h) => h.share)),
+            })),
+          counted: parts.map((p) => ({
+            holder: p.holder,
+            share: p.row.share,
+          })),
+          blocked: [...ancestors(target)]
+            .filter((at) => at !== target && !held.has(at))
+            .map((at) => ({
+              at,
+              share: proven(from(at).map((h) => h.share)),
+            }))
+            .filter((b) => b.share.state === "berechnet"),
+          openOver: unique(
+            open
+              .filter((s) => s.to === target && s.from !== source)
+              .map((s) => s.from),
+          ),
+        },
       };
     }
 
@@ -246,9 +322,7 @@ export function netViews(core: ShareCore) {
         through,
       });
     }
-    const stakes = [...owned].map(([owner, parts]) =>
-      line(owner, id, parts, openWay(owner, id)),
-    );
+    const stakes = [...owned].map(([owner, parts]) => line(owner, id, parts));
 
     // Holdings: what the institution and those it controls hold together.
     const reached = new Set([id]);
@@ -272,7 +346,7 @@ export function netViews(core: ShareCore) {
       parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
       // What a controlled link holds stands for it.
       if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
-      else stakes.push(line(id, target, parts, openWay(id, target)));
+      else stakes.push(line(id, target, parts));
     }
 
     const trustLines = new Set(stakes.flatMap((s) => s.via));
@@ -328,6 +402,22 @@ export function netViews(core: ShareCore) {
       kind: via.length ? "Treuhand" : colorOf(parts.flatMap((p) => p.kinds)),
       via,
       elsewhere: unique(parts.flatMap((p) => p.elsewhere)),
+      steps: distinct([
+        ...via.map((trustee) => ({
+          from: source,
+          to: trustee,
+          share: null,
+          id: trustees.find((r) => r.target === trustee)!.id,
+        })),
+        ...paths.flatMap((p) =>
+          p.steps.map((s) => ({
+            from: s.source,
+            to: s.target,
+            share: s.share,
+            id: s.id,
+          })),
+        ),
+      ]),
     };
   }
   const kindsOf = (share: Calculated) =>
