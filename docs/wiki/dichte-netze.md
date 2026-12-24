@@ -38,6 +38,6 @@ Stand `e44de38`, `src/dense.ts`. Mit 21 Nachbarn fiel das Netz der NORD/LB am Re
 
 ## 24.12.2026: Längere Linien zwischen Nachbarn (#89)
 
-Stand `8e5d402`, `src/network.tsx`. Nach neuen Daten lag im Netz der HanBG am Handy die Linie Land Niedersachsen → NORD/LB waagerecht zwischen zwei Namen. Lokal blieb ein schmaler Rest zum Antippen, mit den Schriften der CI keiner. Die Regel aus #51 gilt deshalb bis 320 statt 160 Pixel Linienlänge. Die CI nutzt einen neueren Chromium-Stand und andere Schriften als die Sitzungsumgebung; knappe Stellen fallen dort zuerst auf.
+Stand `8e5d402`, `src/network.tsx`. Nach neuen Daten lag im Netz der HanBG am Handy die Linie Land Niedersachsen → NORD/LB waagerecht zwischen zwei Namen. Lokal blieb ein schmaler Rest zum Antippen, mit den Schriften der CI keiner. Die Regel aus #51 gilt deshalb bis 320 statt 160 Pixel Linienlänge. Die CI nutzt einen neueren Chromium-Stand und andere Schriften als die Sitzungsumgebung; knappe Stellen fallen dort zuerst auf. (Überholt: [Cloud-Umgebung](cloud-umgebung.md), Einträge zum Setup-Skript und zu `ubuntu-24.04`.)
 
 Zurückgestellt sind eine Darstellung dichter Nachbarschaften, die Teil des Netzes bleibt ([#86](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/86)), und der Übergang beim Verkleinern ([#102](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/102), siehe [Bedienung am Rechner](bedienung-am-rechner.md)).

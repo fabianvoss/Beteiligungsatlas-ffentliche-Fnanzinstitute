@@ -853,12 +853,22 @@ const rawSnapshot = z.strictObject({
   coverage,
 });
 const fragmentSchema = rawSnapshot.partial();
+/** JSON with object keys in a fixed order. The order of lists still counts. */
+function canonical(value: unknown) {
+  return JSON.stringify(value, (_key, inner) =>
+    inner && typeof inner === "object" && !Array.isArray(inner)
+      ? Object.fromEntries(
+          Object.entries(inner).sort(([a], [b]) => (a < b ? -1 : 1)),
+        )
+      : inner,
+  );
+}
 function mergeRecords<T extends { id: string }>(...lists: T[][]) {
   const records = new Map<string, T>();
   for (const list of lists) unique(list.map((item) => item.id));
   for (const item of lists.flat()) {
     const existing = records.get(item.id);
-    if (existing && JSON.stringify(existing) !== JSON.stringify(item))
+    if (existing && canonical(existing) !== canonical(item))
       throw Error("Widersprüchliche Einträge: " + item.id);
     records.set(item.id, item);
   }
