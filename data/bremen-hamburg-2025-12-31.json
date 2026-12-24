@@ -72,12 +72,78 @@
       "from": "2020-03-25"
     },
     {
-      "id": "sb-basisprospekt-2024",
-      "title": "Basisprospekt vom 29.05.2024",
+      "id": "sb-basisprospekt-2025",
+      "title": "Basisprospekt vom 28.05.2025",
       "publisher": "Die Sparkasse Bremen AG",
-      "url": "https://www.sparkasse-bremen.de/content/dam/myif/sk-bremen/work/dokumente/pdf/investor_relations/Basisreporte/Sparkasse_Bremen_Basisprospekt_2024-05-29.pdf",
-      "version": "2024-05-29",
-      "published": "2024-05-29",
+      "url": "https://www.sparkasse-bremen.de/content/dam/myif/sk-bremen/work/dokumente/pdf/investor_relations/Basisreporte/Sparkasse_Bremen_Basisprospekt_2025-05-28.pdf",
+      "version": "2025-05-28",
+      "published": "2025-05-28",
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "ifbg-lexaris",
+      "title": "Gesetz über die Hamburgische Investitions- und Förderbank (IFBG), Stand 14.06.2023",
+      "publisher": "Freie und Hansestadt Hamburg · Lexaris",
+      "url": "https://lexaris.de/book/version/documentflat/head/1333452",
+      "version": "2022-11-22",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": "2013-08-01"
+    },
+    {
+      "id": "neue-leben-sfcr-2025",
+      "title": "Bericht über Solvabilität und Finanzlage 2025",
+      "publisher": "neue leben Lebensversicherung AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/risikoberichte/2025/2025-sfcr-neue-leben-lebensversicherung-de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "talanx-ag-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Talanx AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/ergebnisse/2025/fy/2025_talanx_ag_de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "dfb-mitgliedsverzeichnis",
+      "title": "Mitgliedsverzeichnis: Deutsche Factoring Bank",
+      "publisher": "Deutscher Factoring-Verband",
+      "url": "https://www.factoring.de/mitglieder/mitgliedsverzeichnis/deutsche-factoring-bank",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "mbg-hamburg-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "url": "https://www.mbg-hh.de/wp-content/uploads/2026/06/GB_MBG_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "hb-drucksache-21-354-s",
+      "title": "Drucksache 21/354 S: Rekommunalisierung in der Stadtgemeinde Bremen",
+      "publisher": "Senat der Freien Hansestadt Bremen",
+      "url": "https://static.bremische-buergerschaft.de/dokumente/wp21/stadt/drucksache/D21S0354.pdf",
+      "version": "2024-08-20",
+      "published": "2024-08-20",
       "retrieved": "2026-12-24",
       "to": null,
       "from": null
@@ -319,7 +385,7 @@
           {
             "source": "haspafh-impressum",
             "location": "Impressum",
-            "extract": "Amtsgericht Hamburg HR A 43831"
+            "extract": "Dammtorstraße 1 20354 Hamburg"
           }
         ]
       }
@@ -410,12 +476,12 @@
       "context": [],
       "structure": "teilweise",
       "form": {
-        "value": "Wirtschaftlicher Verein mit Rechtsfähigkeit kraft staatlicher Verleihung",
+        "value": "Wirtschaftlicher Verein gemäß § 22 BGB",
         "evidence": [
           {
-            "source": "sb-basisprospekt-2024",
-            "location": "PDF-S. 31",
-            "extract": "Rechtsfähigkeit kraft staatlicher Verleihung"
+            "source": "sb-satzung",
+            "location": "PDF-S. 2 · Präambel",
+            "extract": "nunmehr gemäß § 22 BGB bestehender wirtschaftlicher Verein"
           }
         ]
       },
@@ -576,9 +642,9 @@
         "value": "Gesellschaft mit beschränkter Haftung",
         "evidence": [
           {
-            "source": "bab-neuausrichtung",
-            "location": "Meldung",
-            "extract": "Die Bremer Aufbau-Bank ist eine 100%ige Tochtergesellschaft"
+            "source": "bab-impressum",
+            "location": "Impressum",
+            "extract": "Bremer Aufbau-Bank GmbH"
           }
         ]
       },
@@ -589,6 +655,11 @@
             "source": "bab-impressum",
             "location": "Impressum",
             "extract": "Domshof 14/15"
+          },
+          {
+            "source": "bab-impressum",
+            "location": "Impressum",
+            "extract": "28195 Bremen"
           }
         ]
       },
@@ -652,6 +723,11 @@
       "form": {
         "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
         "evidence": [
+          {
+            "source": "ifbg-lexaris",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Hamburgische Investitions- und Förderbank ist eine rechtsfähige Anstalt des öffentlichen Rechts."
+          },
           {
             "source": "ifbhh-bericht-2025",
             "location": "PDF-S. 74 · Anhang",
@@ -852,6 +928,128 @@
             "source": "sb-gb-2025",
             "location": "PDF-S. 56 · Anteilsbesitz",
             "extract": "neue leben Holding AG, Hamburg 7,8",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-leben-pensionskasse",
+      "short": "neue leben Pensionskasse",
+      "name": "neue leben Pensionskasse AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "talanx-ag-gb-2025",
+          "location": "PDF-S. 26 · Anteilsbesitz",
+          "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "talanx-ag-gb-2025",
+            "location": "PDF-S. 26 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-factoring-bank",
+      "short": "Deutsche Factoring Bank",
+      "name": "Deutsche Factoring Bank GmbH & Co. KG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dfb-mitgliedsverzeichnis",
+          "location": "Geschäftlicher Schwerpunkt",
+          "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Geschäftlicher Schwerpunkt",
+            "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Geschäftlicher Schwerpunkt",
+            "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-hamburg",
+      "short": "MBG Hamburg",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "mbg-hamburg-gb-2025",
+          "location": "PDF-S. 12 · Anhang",
+          "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 12 · Anhang",
+            "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 12 · Anhang",
+            "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "409800000",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 10 · Bilanz · Gezeichnetes Kapital",
+            "extract": "4.098.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 10 · Bilanz · Gezeichnetes Kapital",
+            "extract": "Gezeichnetes Kapital",
             "asOf": "2025-12-31"
           }
         ]
@@ -1124,13 +1322,13 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "sb-basisprospekt-2024",
-            "location": "PDF-S. 31",
+            "source": "sb-basisprospekt-2025",
+            "location": "PDF-S. 32",
             "extract": "Träger der Finanzholding sind deren Mitglieder. Mitglieder sind die Stadtgemeinde Bremen"
           }
         ]
       },
-      "open": "Weitere Mitglieder sind natürliche Personen und werden nicht erfasst. Die Mitglieder halten keine Anteile am Vermögen. Der Beleg stammt aus dem Basisprospekt 2024."
+      "open": "Weitere Mitglieder sind natürliche Personen und werden nicht erfasst."
     },
     {
       "id": "haspa-finanzholding-sparkasse-mittelholstein",
@@ -1207,13 +1405,17 @@
         "value": 695,
         "evidence": [
           {
+            "source": "hb-drucksache-21-354-s",
+            "location": "PDF-S. 2",
+            "extract": "WFB Wirtschaftsförderung Bremen GmbH 102.250.000,00 6,95"
+          },
+          {
             "source": "wfb-anteilsbesitz-2026",
             "location": "PDF-S. 1 · Schaubild",
             "extract": "6,95 %"
           }
         ]
-      },
-      "open": "Stand 28.02.2026, nach dem Stichtag."
+      }
     },
     {
       "id": "stadt-bremerhaven-wfb-bremen",
@@ -1299,6 +1501,7 @@
           }
         ]
       },
+      "open": "Die Weser-Elbe Sparkasse nennt der Geschäftsbericht 2019 der Bürgschaftsbank (PDF-S. 9) als Gesellschafterin. Für 2025 ist das nicht belegt und nicht erfasst.",
       "quotePrecision": 10
     },
     {
@@ -1386,6 +1589,11 @@
         "value": "Trägerschaft",
         "evidence": [
           {
+            "source": "ifbg-lexaris",
+            "location": "§ 1 Abs. 2",
+            "extract": "Trägerin der Hamburgischen Investitions- und Förderbank ist die Freie und Hansestadt Hamburg."
+          },
+          {
             "source": "ifbhh-bericht-2025",
             "location": "PDF-S. 74 · Anhang",
             "extract": "Sie ist das zentrale Förderinstitut der Freien und Hansestadt Hamburg (alleinige Anteilseignerin und Anstaltsträgerin).",
@@ -1397,6 +1605,11 @@
       "capital": {
         "value": "10000000000",
         "evidence": [
+          {
+            "source": "ifbg-lexaris",
+            "location": "§ 2 Abs. 1",
+            "extract": "Das Grundkapital der Hamburgischen Investitions- und Förderbank beträgt einhundert Millionen Euro."
+          },
           {
             "source": "ifbhh-bericht-2025",
             "location": "PDF-S. 89 · Grundkapital",
@@ -1487,7 +1700,7 @@
           }
         ]
       },
-      "open": "Aus dem aufsichtsrechtlichen Konsolidierungskreis der Gruppe. Unmittelbarer Inhaber und Quote sind nicht genannt."
+      "open": "Die HASPA Finanzholding konsolidiert die Gesellschaft aufsichtsrechtlich voll (Offenlegungsbericht, PDF-S. 6). Unmittelbarer Inhaber und Quote sind nicht genannt; aus der Konsolidierung wird keine Quote abgeleitet."
     },
     {
       "id": "sparkasse-bremen-neue-leben-holding",
@@ -1501,6 +1714,12 @@
             "location": "PDF-S. 56 · Anteilsbesitz",
             "extract": "neue leben Holding AG, Hamburg 7,8",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1510,18 +1729,104 @@
       "id": "haspa-finanzholding-neue-leben-holding",
       "source": "haspa-finanzholding",
       "target": "neue-leben-holding",
-      "capitalParticipation": {
-        "value": true,
+      "quote": {
+        "value": 2320,
         "evidence": [
           {
-            "source": "haspafh-offenlegung-2025",
-            "location": "PDF-S. 6 · Konsolidierungskreis",
-            "extract": "neue Leben Holding Aktiengesellschaft Equity-Methode",
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die restlichen Anteile werden von der HASPA Finanzholding zu 23,2 %",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Die Höhe nennt der Bericht nicht; unmittelbarer Inhaber nicht benannt."
+      "quotePrecision": 10
+    },
+    {
+      "id": "neue-leben-holding-neue-leben-pensionskasse",
+      "source": "neue-leben-holding",
+      "target": "neue-leben-pensionskasse",
+      "quote": {
+        "value": 4900,
+        "evidence": [
+          {
+            "source": "talanx-ag-gb-2025",
+            "location": "PDF-S. 26 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland 12 49,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Liste nennt den Inhaber der 49 % nicht. Die Zuordnung zur neue leben Holding folgt dem Aufbau 2011 (49 % an der damaligen neue leben Pensionsverwaltung, Geschäftsbericht 2011, PDF-S. 6).",
+      "quotePrecision": 100
+    },
+    {
+      "id": "sparkasse-bremen-neue-leben-pensionskasse",
+      "source": "sparkasse-bremen",
+      "target": "neue-leben-pensionskasse",
+      "quote": {
+        "value": 800,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg 8,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "freie-sparkassen-beteiligungsgesellschaft-deutsche-factoring-bank",
+      "source": "freie-sparkassen-beteiligungsgesellschaft",
+      "target": "deutsche-factoring-bank",
+      "quote": {
+        "value": 3500,
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Beteiligungsverhältnisse",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH (35 %)"
+          }
+        ]
+      },
+      "open": "Das Mitgliedsverzeichnis nennt keinen Stand.",
+      "quotePrecision": 100
+    },
+    {
+      "id": "haspa-mbg-hamburg",
+      "source": "haspa",
+      "target": "mbg-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 19 · Gesellschafter",
+            "extract": "Hamburger Sparkasse AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-harburg-buxtehude-mbg-hamburg",
+      "source": "sparkasse-harburg-buxtehude",
+      "target": "mbg-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 19 · Gesellschafter",
+            "extract": "Sparkasse Harburg-Buxtehude",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
     }
   ],
   "coverage": [
