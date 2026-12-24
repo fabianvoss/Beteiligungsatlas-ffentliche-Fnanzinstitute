@@ -607,6 +607,61 @@ test("Unselbstständige Einheiten können keine eigene Kapitalstruktur oder Kapi
   assert.throws(() => loadAtlas(outgoing), /Unselbstständige Einheit/);
 });
 
+test("Eine zugeordnete unselbstständige Einheit hält Kapital nur mit Vermerk zum rechtlichen Inhaber", () => {
+  const evidence = example.relationships[0].capital.evidence;
+  const unit = {
+    id: "Vermögen",
+    short: "Vermögen",
+    name: "Vermögen",
+    kind: "Unselbstständige Einheit",
+    identity: evidence,
+    structure: "entfällt",
+  };
+  const assignment = {
+    id: "zuordnung",
+    source: "Land",
+    target: "Vermögen",
+    role: { value: "Organisatorische Zuordnung", evidence },
+  };
+  const stake = {
+    id: "anteil",
+    source: "Vermögen",
+    target: "Bank A",
+    capitalParticipation: { value: true, evidence },
+    note: { value: "Rechtlich beim Land", evidence },
+  };
+  const build = (relationships: object[]) => {
+    const data = structuredClone(example) as any;
+    data.institutions.find((i: any) => i.id === "Bank A").structure =
+      "teilweise";
+    data.institutions.push(unit);
+    data.relationships.push(...relationships);
+    return () => loadAtlas(data);
+  };
+  const atlas = build([assignment, stake])();
+  assert.deepEqual(
+    atlas.profile("Vermögen").investments.map((r) => r.id),
+    ["anteil"],
+  );
+  // The assignment passes nothing on: the Land has no share through the unit.
+  assert.ok(
+    atlas
+      .capitalShare("Land", "Bank A")
+      .paths.every((p) => p.steps.every((s) => s.id !== "anteil")),
+  );
+  const rejected = /Unselbstständige Einheit/;
+  assert.throws(build([stake]), rejected);
+  assert.throws(build([assignment, { ...stake, note: undefined }]), rejected);
+  assert.throws(
+    build([assignment, { ...stake, note: { value: "x", evidence: [] } }]),
+    rejected,
+  );
+  assert.throws(
+    build([assignment, { ...stake, source: "Holding", target: "Vermögen" }]),
+    rejected,
+  );
+});
+
 test("Historische Fundstellen bleiben als Kontext mit tatsächlichem Datum verfügbar", () => {
   const data = structuredClone(snapshot);
   const historic = {

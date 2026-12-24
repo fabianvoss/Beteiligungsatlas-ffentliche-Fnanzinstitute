@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-24",
-  "scope": "Eigentümer hinter der Berliner Sparkasse: DSGV ö. K. als Kommanditist der Erwerbsgesellschaft der S-Finanzgruppe",
-  "gaps": "Bei der Erwerbsgesellschaft der S-Finanzgruppe sind die Kommanditquote und die Unterbeteiligungen nicht als Beziehungen erfasst.",
+  "scope": "Eigentümer hinter der Berliner Sparkasse: Sondervermögen Berlin und DSGV ö. K.",
+  "gaps": "Bei der Erwerbsgesellschaft der S-Finanzgruppe sind die Kommanditquote und die Unterbeteiligungen am Sondervermögen Berlin offen.",
   "sources": [
     {
       "id": "ffm-gb-2025",
@@ -36,6 +36,50 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": "2012-03-05"
+    },
+    {
+      "id": "svb-jahresabschluss-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://www.lobbyregister.bundestag.de/media/dc/1e/868821/Jahresabschluss-2025-SVB.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "dekabank-jahresabschluss-2025",
+      "title": "DekaBank Jahresabschluss 2025",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/dekade_deka-gruppe_site/get/params_E-1963519639/10215520/DekaBank_Jahresabschluss_2025_DE.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "deka-anteilseigner-2026",
+      "title": "Anteilseigner, Töchter und Beteiligungen",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/deka-gruppe/wer-wir-sind/unsere-struktur/anteilseigner-toechter-und-beteiligungen",
+      "version": "2026-10-01",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2026-10-01",
+      "to": "2026-10-01"
+    },
+    {
+      "id": "dekabank-satzung-2026",
+      "title": "Satzung der DekaBank in der Fassung vom 24.04.2026",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/dekade_deka-gruppe_site/get/documents_E365938092/dekade/medienpool_dekade/deka_gruppe/Dokumente/Satzung%20der%20DekaBank%20i.%20d.%20F.%20vom%2024-04-2026.pdf",
+      "version": "2026-04-24",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2026-04-24",
+      "to": "2026-04-24"
     }
   ],
   "institutions": [
@@ -48,7 +92,7 @@
       "identity": [
         {
           "source": "hsgv-jahresbericht-2025",
-          "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+          "location": "Mitgliedschaften und Beteiligungen · PDF-S. 8",
           "extract": "Deutschen Sparkassen- und Giroverbandes – Körperschaft des öffentlichen Rechts (DSGV öK), Berlin",
           "asOf": "2025-12-31"
         }
@@ -67,10 +111,16 @@
           "asOf": "2012-03-05"
         },
         {
-          "source": "bsk-jahresabschluss-2025",
-          "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
-          "extract": "Deutscher Sparkassen- und Giroverband öK, Berlin […] 3,79",
-          "asOf": "2025-12-31"
+          "source": "deka-anteilseigner-2026",
+          "location": "Stand: 1. Oktober 2026 · Stimmrechtsanteil an der DekaBank",
+          "extract": "Deutscher Sparkassen- und Giroverband ö.K. · 50% · Sparkassenverband Baden-Württemberg · 7,70% · Rheinischer Sparkassen- und Giroverband · 6,56% · Sparkassenverband Niedersachsen · 6,46% · Sparkassenverband Bayern · 6,31% · Sparkassenverband Westfalen-Lippe · 6,17% · Sparkassen- und Giroverband Hessen-Thüringen · 5,81% · Sparkassenverband Rheinland-Pfalz · 3,21% · Sparkassenverband Berlin / BSK 1818 AG · 1,90% · Ostdeutscher Sparkassenverband · 1,83% · Sparkassen- und Giroverband für Schleswig-Holstein · 1,78% · Sparkassenverband Saar · 1,37% · Hanseatischer Sparkassen- und Giroverband · 0,90%",
+          "asOf": "2026-10-01"
+        },
+        {
+          "source": "dekabank-satzung-2026",
+          "location": "§ 2 Abs. 1 · PDF-S. 3",
+          "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
+          "asOf": "2026-04-24"
         }
       ],
       "form": {
@@ -78,7 +128,7 @@
         "evidence": [
           {
             "source": "hsgv-jahresbericht-2025",
-            "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+            "location": "Mitgliedschaften und Beteiligungen · PDF-S. 8",
             "extract": "Deutschen Sparkassen- und Giroverbandes – Körperschaft des öffentlichen Rechts (DSGV öK), Berlin",
             "asOf": "2025-12-31"
           }
@@ -89,34 +139,27 @@
         "evidence": [
           {
             "source": "hsgv-jahresbericht-2025",
-            "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+            "location": "Mitgliedschaften und Beteiligungen · PDF-S. 8",
             "extract": "Deutschen Sparkassen- und Giroverbandes – Körperschaft des öffentlichen Rechts (DSGV öK), Berlin",
             "asOf": "2025-12-31"
           }
         ]
       },
       "function": {
-        "value": "Hält den Kommanditanteil an der Erwerbsgesellschaft der S-Finanzgruppe im Sondervermögen Berlin",
+        "value": "Hält als rechtlicher Kommanditist über das Sondervermögen Berlin den Anteil an der Erwerbsgesellschaft der S-Finanzgruppe und hält 50 % der Anteile an der DekaBank",
         "evidence": [
           {
             "source": "ffm-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 105",
             "extract": "Das Sondervermögen Berlin im DSGV öK wurde 2007 anlässlich des Erwerbs der Landesbank Berlin Holding AG durch die S-Finanzgruppe gebildet.",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "structure": "teilweise"
-    }
-  ],
-  "relationships": [
-    {
-      "id": "dsgv-oek-seg",
-      "source": "dsgv-oek",
-      "target": "seg",
-      "capitalParticipation": {
-        "value": true,
-        "evidence": [
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "vkb-aoer-gb-2025",
             "location": "Anhang · PDF-S. 60",
@@ -124,31 +167,30 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "spk-goettingen-geschaeftsbericht-2025",
-            "location": "Lagebericht · 2.4.2.5 · PDF-S. 8",
-            "extract": "Unterbeteiligung am Kommanditkapital des DSGV öK an der Erwerbsgesellschaft",
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "Lagebericht · Rechtliche Struktur · PDF-S. 3",
+            "extract": "Die andere Hälfte der Anteile wird vom Deutschen Sparkassen- und Giroverband (DSGV ö.K.) gehalten.",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "note": {
-        "value": "Der Kommanditanteil liegt im Sondervermögen Berlin des DSGV ö. K. Daran sind Sparkassen und weitere unterbeteiligt. Unterbeteiligungen sind keine unmittelbare Beteiligung und deshalb nicht als Beziehungen erfasst; veröffentlichte Angaben stehen unter Kontext. Die Quote des DSGV ö. K. ist zum 31.12.2025 nicht veröffentlicht.",
-        "evidence": [
-          {
-            "source": "ffm-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
-            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "context": [
+      "structure": "teilweise"
+    },
+    {
+      "id": "sondervermoegen-berlin",
+      "short": "Sondervermögen Berlin",
+      "name": "Sondervermögen Berlin im DSGV ö. K.",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Sondervermögen Berlin im DSGV öK"],
+      "identity": [
         {
-          "source": "lbbh-uebertragungsbericht-2012",
-          "location": "Ziff. [93] · PDF-S. 31",
-          "extract": "Einziger Kommanditist ist der DSGV öK",
-          "asOf": "2012-03-05"
-        },
+          "source": "ffm-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+          "extract": "Das Sondervermögen Berlin im DSGV öK wurde 2007 anlässlich des Erwerbs der Landesbank Berlin Holding AG durch die S-Finanzgruppe gebildet.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
         {
           "source": "lbbh-uebertragungsbericht-2012",
           "location": "Ziff. [103] · PDF-S. 32",
@@ -220,9 +262,192 @@
           "location": "Anhang · Anteilsbesitz · PDF-S. 15",
           "extract": "Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG, Neuhardenberg · 0,17",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+          "extract": "Unterbeteiligung am KG-Anteil des DSGV e. V. […] S-Finanzgruppe · Berlin · 2,62",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lzo-nachhaltigkeitsbericht-2023",
+          "location": "Beteiligungen · PDF-S. 7",
+          "extract": "Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG · 0,65",
+          "asOf": "2023-12-31"
+        },
+        {
+          "source": "regionalverband-saarbruecken-bericht-2023",
+          "location": "Sparkasse Saarbrücken · Beteiligungen · PDF-S. 68",
+          "extract": "Die Sparkasse Saarbrücken ist an den nachstehend aufgeführten Gesellschaften […] Erwerbsgesellschaft der S-Finanzgruppe mbH & Co.KG, Neuhardenberg · 0,52",
+          "asOf": "2023-12-31"
         }
       ],
-      "open": "Kommanditquote und Unterbeteiligungen: siehe Notiz docs/research/berliner-sparkasse.md."
+      "function": {
+        "value": "Hält den Kommanditanteil an der Erwerbsgesellschaft der S-Finanzgruppe; daran sind Sparkassen und weitere unterbeteiligt",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · PDF-S. 60",
+            "extract": "Kommanditanteil des Deutschen Sparkassen- und Giroverbands ö. K. an der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · PDF-S. 60",
+            "extract": "die der UBB Vermögensverwaltungsgesellschaft mbH durch ihre Beteiligung an einer Unterbeteiligung in Höhe von 2,62 Prozent am Kommanditanteil des Deutschen Sparkassen- und Giroverbands ö. K. an der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "entfällt"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sondervermoegen-berlin-seg",
+      "source": "sondervermoegen-berlin",
+      "target": "seg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · PDF-S. 60",
+            "extract": "Kommanditanteil des Deutschen Sparkassen- und Giroverbands ö. K. an der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "spk-goettingen-geschaeftsbericht-2025",
+            "location": "Lagebericht · 2.4.2.5 · PDF-S. 8",
+            "extract": "Unterbeteiligung am Kommanditkapital des DSGV öK an der Erwerbsgesellschaft",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtlicher Kommanditist ist der DSGV ö. K. Er hält den Anteil im Sondervermögen Berlin. Daran besteht eine Unterbeteiligung von Sparkassen und weiteren; sie begründet keine unmittelbare Beteiligung an der Erwerbsgesellschaft. Die Kommanditquote ist zum 31.12.2025 nicht veröffentlicht.",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · PDF-S. 60",
+            "extract": "Kommanditanteil des Deutschen Sparkassen- und Giroverbands ö. K. an der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · PDF-S. 60",
+            "extract": "die der UBB Vermögensverwaltungsgesellschaft mbH durch ihre Beteiligung an einer Unterbeteiligung in Höhe von 2,62 Prozent am Kommanditanteil des Deutschen Sparkassen- und Giroverbands ö. K. an der Erwerbsgesellschaft der S-Finanzgruppe mbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "lbbh-uebertragungsbericht-2012",
+          "location": "Ziff. [93] · PDF-S. 31",
+          "extract": "Einziger Kommanditist ist der DSGV öK",
+          "asOf": "2012-03-05"
+        }
+      ],
+      "open": "Kommanditquote: siehe Notiz docs/research/berliner-sparkasse.md."
+    },
+    {
+      "id": "dsgv-oek-sondervermoegen-berlin",
+      "source": "dsgv-oek",
+      "target": "sondervermoegen-berlin",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Das Sondervermögen Berlin im DSGV öK wurde 2007 anlässlich des Erwerbs der Landesbank Berlin Holding AG durch die S-Finanzgruppe gebildet.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-dsgv-oek",
+      "source": "svb",
+      "target": "dsgv-oek",
+      "quote": {
+        "value": 1263,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "Anlage 5 · Entwicklung der Beteiligungen und Stiftungen · PDF-S. 91",
+            "extract": "Deutscher Sparkassen- und Giroverband Körperschaft des öffentlichen Rechts, Berlin · 164.601.152,88 · 12,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-dsgv-oek",
+      "source": "bsk1818",
+      "target": "dsgv-oek",
+      "quote": {
+        "value": 379,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "Deutscher Sparkassen- und Giroverband öK, Berlin 4) · 3,79",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die BSK 1818 AG gilt als eigener Sparkassenverband. Der Anteil besteht am Kapital des DSGV ö. K., nicht am Sondervermögen Berlin. Die Liste hat den Stand 31.12.2025; Eigenkapital und Ergebnis dieser Zeile stammen aus den Daten zum 31.12.2024.",
+        "evidence": [
+          {
+            "source": "bsk-satzung",
+            "location": "§ 2 Abs. 6 · S. 2",
+            "extract": "Aufgabe einer Sparkassenzentralbank (Girozentrale) und gilt als eigener Sparkassenverband"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · Fußnote 4 · PDF-S. 102",
+            "extract": "Es liegen Daten zum 31. Dezember 2024 vor.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-dsgv-oek",
+      "source": "sgvsh",
+      "target": "dsgv-oek",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-holstein-gb-2025",
+            "location": "Lagebericht · 2.4.2.5 · PDF-S. 13",
+            "extract": "Beteiligung am Sparkassen- und Giroverband für Schleswig-Holstein (SGVSH), der wiederum diverse Beteiligungen an Unternehmen der Sparkassen-Finanzgruppe hält.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "spk-holstein-gb-2025",
+            "location": "Lagebericht · 2.4.2.5 · PDF-S. 14",
+            "extract": "an der LBS NordOst AG, dem DSGV ö. K. und der Deutschen Sparkassen Leasing AG & Co. KG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "hsgv-mitglied-dsgv-oek",
@@ -233,7 +458,7 @@
         "evidence": [
           {
             "source": "hsgv-jahresbericht-2025",
-            "location": "S. 8 · Mitgliedschaften und Beteiligungen",
+            "location": "Mitgliedschaften und Beteiligungen · PDF-S. 8",
             "extract": "Der Verband ist ordentliches Mitglied des Deutschen Sparkassen- und Giroverbandes e.V. (DSGV), Berlin, und des Deutschen Sparkassen- und Giroverbandes – Körperschaft des öffentlichen Rechts (DSGV öK), Berlin.",
             "asOf": "2025-12-31"
           }
@@ -271,11 +496,11 @@
       "relationship": "Kapital- und Unterbeteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "Erfasst ist der DSGV ö. K. als Kommanditist. Seine Quote ist nicht veröffentlicht; Unterbeteiligungen stehen nur als Kontext an seiner Beziehung.",
+      "reason": "Erfasst sind das Sondervermögen Berlin als Kommanditanteil des DSGV ö. K. und drei Anteile am DSGV ö. K. Die Kommanditquote ist nicht veröffentlicht; Unterbeteiligungen stehen nur im Profil des Sondervermögens.",
       "evidence": [
         {
           "source": "bsk-jahresabschluss-2025",
-          "location": "Lagebericht · S. 29 · C.1 Rahmenbedingungen",
+          "location": "Lagebericht · C.1 Rahmenbedingungen · PDF-S. 29",
           "extract": "Die S-Erwerbsgesellschaft hält per 31.12.2025 100 % der Anteile an der BSK 1818 Holding AG",
           "asOf": "2025-12-31"
         }
