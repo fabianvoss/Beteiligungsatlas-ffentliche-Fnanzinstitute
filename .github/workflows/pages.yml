@@ -49,7 +49,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps webkit
       - run: pnpm build
-      - run: pnpm exec playwright test --project=iPhone --shard=${{ matrix.shard }}/2 --reporter=list
+      - run: pnpm exec playwright test --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --reporter=list
         env:
           WEBKIT: "1"
       - uses: actions/upload-artifact@v6

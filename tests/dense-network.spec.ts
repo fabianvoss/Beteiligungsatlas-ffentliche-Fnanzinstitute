@@ -76,16 +76,18 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
-  page,
-}, info) => {
-  await page.goto(url);
-  await page.evaluate(() => document.fonts.ready);
-  const search = page.getByRole("searchbox");
-  const toggle = page.getByRole("button", {
-    name: "Mittelbare Beteiligungen anzeigen",
-  });
-  for (const [width, height] of sizes(info.project.use.hasTouch)) {
+// One test per window, so that each stays within the time of a single test.
+for (const [index, window] of ["großen", "kleinen"].entries())
+  test(`Auch dichte Nachbarschaften sind im ${window} Fenster auf einen Blick lesbar`, async ({
+    page,
+  }, info) => {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const search = page.getByRole("searchbox");
+    const toggle = page.getByRole("button", {
+      name: "Mittelbare Beteiligungen anzeigen",
+    });
+    const [width, height] = sizes(info.project.use.hasTouch)[index];
     await page.setViewportSize({ width, height });
     for (const name of [
       "Brandkasse Hannover",
@@ -117,8 +119,7 @@ test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
           .toEqual([]);
       }
     }
-  }
-});
+  });
 
 test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu den Namen", async ({
   page,
