@@ -113,3 +113,16 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
     await page.getByRole("button", { name: "Zurück", exact: true }).click();
   }
 });
+
+test("Auf einem niedrigen Handy behalten dichte Netze in jeder Ansicht ihre Spalten", async ({
+  page,
+}) => {
+  // An iPhone with the bars of its browser. In rings only a few figures show.
+  await page.setViewportSize({ width: 393, height: 659 });
+  await open(page, "NORD/LB");
+  const figures = net(page).locator(".quote:not(.unlabeled)");
+  for (const sight of ["Unmittelbar", "Einfluss", "Vermögen"] as const) {
+    await show(page, sight);
+    await expect.poll(() => figures.count(), sight).toBeGreaterThan(18);
+  }
+});

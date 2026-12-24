@@ -28,7 +28,7 @@ export type Reasons = {
   /** The shares in the target that count. */
   counted: { holder: string; share: Share }[];
   /** Where a chain ends for want of a majority. */
-  blocked: { at: string; share: Share; outvoted: boolean }[];
+  blocked: { at: string; share: Share }[];
   /** Direct holders of the target reached over an unproven step. */
   openOver: string[];
 };
@@ -123,13 +123,7 @@ export function netViews(core: ShareCore) {
     combined: boolean;
     kind: RelationshipKind;
     trustee?: string;
-    /** Set where the votes are proven to be spread unlike the shares. */
-    votes?: Share;
   };
-  function votesOf(id: string): Share | undefined {
-    const value = core.relationship(id).associationVotes?.value;
-    return value ? core.calculated(value) : undefined;
-  }
   function holdersOf(id: string): Holder[] {
     const principal = principalOf(id);
     // Several behind a collective node never make a majority.
@@ -154,7 +148,6 @@ export function netViews(core: ShareCore) {
         proven: reason !== "Beteiligung nicht belegt",
         combined: combined === "zugerechnete Anteile",
         kind: basisKinds[basis],
-        votes: votesOf(r.id),
       };
     });
   }
@@ -176,11 +169,7 @@ export function netViews(core: ShareCore) {
         for (const at of among) {
           if (held.has(at)) continue;
           const own = above(at).filter((h) => held.has(h.source));
-          if (
-            majority(own.map((h) => h.share)) &&
-            // Where the votes are spread otherwise, they have to agree.
-            majority(own.map((h) => h.votes ?? h.share))
-          ) {
+          if (majority(own.map((h) => h.share))) {
             held.add(at);
             grown = true;
           }
@@ -306,7 +295,6 @@ export function netViews(core: ShareCore) {
             .map((at) => ({
               at,
               share: proven(from(at).map((h) => h.share)),
-              outvoted: majority(from(at).map((h) => h.share)),
             }))
             .filter((b) => b.share.state === "berechnet"),
           openOver: unique(

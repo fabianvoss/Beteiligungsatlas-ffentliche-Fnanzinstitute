@@ -93,19 +93,20 @@
   .holdings button {
     padding: 0;
   }
-  /* The note stands in a free line below the net, which keeps its place. */
-  /* Room for who is left out and what the figures mean. */
+  /* The note stands below the net, which keeps its place. The room stays the
+     same in all views: more would turn columns of dense nets into rings. */
   .map main:has(.holdings) {
-    padding-bottom: 40px;
+    padding-bottom: 26px;
   }
-  .preview .holdings p {
+  /* .map as well, to win over the lines of the name row. */
+  .map .preview .holdings p {
     position: absolute;
     max-width: none;
     left: 10px;
     right: 10px;
-    bottom: 5px;
-    font-size: 11.5px;
-    line-height: 16px;
+    bottom: 2px;
+    font-size: 11px;
+    line-height: 12px;
     text-align: center;
   }
 }

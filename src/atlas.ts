@@ -153,9 +153,6 @@ const relationship = z
       .optional(),
     /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
     associationShare: fact(associationShare.nullable()).optional(),
-    /** The member's share of the votes, where the statutes give the votes another
-        distribution than the shares. It decides whether a majority controls. */
-    associationVotes: fact(associationShare).optional(),
     /** The source prints the Verbandsanteil rounded to two decimals of a percent. */
     roundedShare: z.literal(true).optional(),
     /** The evidence of the Trägerschaft names this holder as the only one. */
@@ -285,8 +282,6 @@ function validate(data: Snapshot) {
       )
     )
       throw Error("Verbandsanteil ohne Mitgliedschaft: " + r.id);
-    if (r.associationVotes && !r.associationShare)
-      throw Error("Stimmanteil ohne Verbandsanteil: " + r.id);
     if (r.soleHolder) {
       if (units.has(r.target))
         throw Error("Unselbstständige Einheit mit alleinigem Träger: " + r.id);
@@ -354,7 +349,6 @@ function validate(data: Snapshot) {
       r.quote,
       r.combined,
       r.associationShare,
-      r.associationVotes,
     ])
       checkFact(value);
     check(r.note?.evidence, true);

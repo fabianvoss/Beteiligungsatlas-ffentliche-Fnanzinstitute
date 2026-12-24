@@ -373,35 +373,3 @@ test("Nach Einfluss zählt jeder unmittelbare Anteil genau einmal", () => {
     );
   }
 });
-
-test("Ohne Stimmenmehrheit bleibt der Verband trotz Anteilsmehrheit stehen", () => {
-  const member = (source: string, share: number, votes: number) => ({
-    id: source + "-zv",
-    source,
-    target: "ZV",
-    role: { value: "Mitgliedschaft", evidence },
-    associationShare: { value: share, evidence },
-    associationVotes: { value: votes, evidence },
-  });
-  const net = load([], {
-    relationships: [
-      member("Kreis", 6000, 5000),
-      member("Stadt", 4000, 5000),
-      {
-        id: "zv-sparkasse",
-        source: "ZV",
-        target: "Sparkasse",
-        role: { value: "Trägerschaft", evidence },
-        soleHolder: true,
-      },
-    ],
-    structure: { ZV: "nicht erfasst", Sparkasse: "nicht erfasst" },
-    institution: {
-      ZV: { kind: "Verband", type: "Sparkassenzweckverband" },
-      Sparkasse: { kind: "Bank" },
-    },
-  });
-  assert.deepEqual(owners(net.influenceNet("Sparkasse"), "Sparkasse"), {
-    ZV: 10000,
-  });
-});

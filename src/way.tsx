@@ -134,6 +134,13 @@ function reasons({ source, target, via, total, known, reasons }: ViewStake) {
     sentences.push(
       `${figure(share)} an ${short(at)}: mehr als 50 %, deren Anteile zählen voll.`,
     );
+  for (const { at } of [...held, ...blocked]) {
+    const { stakes, type } = atlas.profile(at);
+    if (stakes.basis === "Verbandsanteil")
+      sentences.push(
+        `An ${short(at)} zählt der Anteil am ${type === "Sparkassenzweckverband" ? "Zweckverband" : "Verband"}. Die Stimmen können davon abweichen.`,
+      );
+  }
   const proven = counted.filter((c) => c.share.state === "berechnet");
   if (!proven.length)
     sentences.push(
@@ -154,14 +161,12 @@ function reasons({ source, target, via, total, known, reasons }: ViewStake) {
     if (total.state === "offen")
       sentences.push("Das ist mindestens belegt, der Rest ist offen.");
   }
-  for (const { at, share, outvoted } of blocked)
+  for (const { at, share } of blocked)
     if (share.state === "berechnet")
       sentences.push(
-        outvoted
-          ? `Über ${short(at)} kommt nichts dazu: ${figure(share)} der Anteile, aber keine Stimmenmehrheit.`
-          : equal(share.value, half)
-            ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
-            : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
+        equal(share.value, half)
+          ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
+          : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
       );
   for (const id of openOver)
     sentences.push(

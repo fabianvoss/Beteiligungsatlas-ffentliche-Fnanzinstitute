@@ -6,7 +6,7 @@
 
 Wer mehr als 50 % an einer Gesellschaft hat, dem zählen deren Anteile voll, zusammen mit den eigenen. Genau 50 % sind keine Mehrheit. Ohne Mehrheit bleibt die Gesellschaft selbst stehen. Das ist eine Rechenregel und kein Beleg für Stimm- oder Organrechte, die der Bestand nicht erhebt. Die drei Stufen „bestimmt“, „kann blockieren“ und „redet mit“ sind verworfen, weil sie genau solche Belege gebraucht hätten.
 
-Festgelegte Anteile an Sparkassenzweckverbänden zählen wie Kapitalquoten. Ist eine abweichende Stimmverteilung belegt (`associationVotes`) und hat die Anteilsmehrheit dort keine Stimmenmehrheit, bleibt der Verband stehen.
+Festgelegte Anteile an Sparkassenzweckverbänden zählen wie Kapitalquoten, der Rechenweg nennt sie als Anteil am Verband und sagt, dass die Stimmen davon abweichen können. Ist eine Stimmverteilung belegt, nach der die Anteilsmehrheit keine Stimmenmehrheit hat, soll der Verband stehen bleiben. Im Bestand gibt es keinen solchen Fall, deshalb ist dafür nichts gebaut; kommt einer hinzu, braucht er eine Angabe im Datenbestand.
 
 Jeder unmittelbare Anteil an einer Institution zählt genau einmal, auch bei gegenseitiger Beteiligung: Er gehört dem, der den Halter beherrscht und selbst von niemandem beherrscht wird, im Kreis bleibt er beim Halter. Sind alle Anteile bekannt, ergeben sie deshalb zusammen 100 %. Die Regeln zu Regionalverbänden aus ADR-0007 gelten weiter.
 
