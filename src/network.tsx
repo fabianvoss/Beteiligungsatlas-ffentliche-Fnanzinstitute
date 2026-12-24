@@ -485,9 +485,7 @@ export function Network({
           <span>
             {t.before && <small>{t.before}</small>}
             {t.value}
-            {t.after?.map((word) => (
-              <small key={word}>{word}</small>
-            ))}
+            {t.after && <small>{t.after}</small>}
           </span>
         )) as ReactNode,
         title: t.title,

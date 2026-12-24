@@ -22,7 +22,11 @@ Die bisherige Rechnung durch Multiplikation mit den Endpunkten aus ADR-0007, neu
 
 ## Treuhand
 
-Bei „Einfluss“ zählt der Anteil beim Treugeber mit dem Vermerk „über …“. Steht der Treugeber als Sammelknoten für mehrere, von denen keiner die Mehrheit hat (`collective`), bleibt der Anteil beim Treuhänder. Dasselbe gilt bei mehreren Treugebern.
+Bei „Einfluss“ zählt der Anteil beim Treugeber, auch wenn dieser als Sammelknoten für mehrere steht, von denen nach den Belegen keiner allein die Mehrheit hat (`collective`). Der Rechenweg sagt das dort. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil in beiden Ansichten beim Treuhänder, weil sich nicht aufteilen lässt, wem er zählt. Im Bestand gibt es den Fall nicht.
+
+Auf der Karte steht bei der Zahl kein Vermerk zur Treuhand, Farbe und Strichart der Linie zeigen sie. Den Treuhänder nennen der zugängliche Name der Linie, der Weg und der Rechenweg.
+
+Bis zum 2026-12-24 blieb der Anteil bei einem Sammelknoten nach „Einfluss“ beim Treuhänder, und an der Zahl stand „über …“. Der Projektinhaber hat beides geändert ([#115](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/115)).
 
 Bei „Vermögen“ zählt die Treuhand am oberen Ende der Kette. Steht ein Treuhänder hinter einem anderen Endpunkt, wird sein Teil nicht durchgerechnet: Beim Treugeber heißt es dann „mindestens“, und der Weg nennt den Endpunkt. Nicht unterstützt sind Halter über einem Treuhänder oder über einem Treugeber und eine Treuhand hinter einer Treuhand. Ein Test prüft, dass der Bestand keinen solchen Fall hat.
 

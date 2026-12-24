@@ -191,35 +191,36 @@ test("Hält der Treuhänder auch über einen Endpunkt, heißt es beim Treugeber 
   assert.equal(holdings(net.assetsNet("Geber"), "Geber").Bank, 3700);
 });
 
-test("Bei mehreren Treugebern ohne Mehrheit bleibt der Anteil nach Einfluss beim Treuhänder", () => {
-  for (const extra of [
-    // A collective node stands for several.
+test("Auch bei einem Sammelknoten zählt die Treuhand beim Treugeber", () => {
+  const net = load(
+    [
+      ["Treuhaender", "Bank", "60/100"],
+      ["Bank", "Tochter", "100/100"],
+    ],
     {
       relationships: [trust("Fonds", "Treuhaender")],
-      institution: { Fonds: { collective: true } },
+      institution: { Fonds: { collective: true }, Bank: { kind: "Bank" } },
     },
-    {
-      relationships: [
-        trust("Fonds", "Treuhaender"),
-        trust("Zweiter", "Treuhaender"),
-      ],
-    },
-  ]) {
-    const net = load([["Treuhaender", "Bank", "100/100"]], {
-      ...extra,
-      structure: { Bank: full },
-    });
-    assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
-      Treuhaender: 10000,
-    });
-  }
-  // By wealth it is the Treugeber's, if there is exactly one node to name.
+  );
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), { Fonds: 6000 });
+  assert.deepEqual(owners(net.assetsNet("Bank"), "Bank"), { Fonds: 6000 });
+  // Also seen from the node itself, with what its majority brings along.
+  assert.deepEqual(holdings(net.influenceNet("Fonds"), "Fonds"), {
+    Bank: 6000,
+    Tochter: 10000,
+  });
+});
+
+test("Bei mehreren einzeln erfassten Treugebern bleibt der Anteil beim Treuhänder", () => {
   const net = load([["Treuhaender", "Bank", "100/100"]], {
-    relationships: [trust("Fonds", "Treuhaender")],
-    institution: { Fonds: { collective: true } },
+    relationships: [
+      trust("Fonds", "Treuhaender"),
+      trust("Zweiter", "Treuhaender"),
+    ],
     structure: { Bank: full },
   });
-  assert.deepEqual(owners(net.assetsNet("Bank"), "Bank"), { Fonds: 10000 });
+  for (const view of [net.influenceNet("Bank"), net.assetsNet("Bank")])
+    assert.deepEqual(owners(view, "Bank"), { Treuhaender: 10000 });
 });
 
 test("Fehlt in der Kette ein belegter Anteil, heißt es mindestens, ohne jeden Anteil nur offen", () => {
@@ -438,13 +439,23 @@ test("Die vier Fälle des Entwurfs", () => {
   }
 });
 
-test("Treuhand an der NORD/LB: Sicherungsreserve über Delta, die Fonds bleiben bei Gamma", () => {
-  const influence = owners(atlas.influenceNet("nordlb"), "nordlb");
-  assert.equal(influence.sicherungsreserve, 1189);
-  assert.equal(influence.gamma, 1189);
-  const assets = owners(atlas.assetsNet("nordlb"), "nordlb");
-  assert.equal(assets.sicherungsreserve, 1189);
-  assert.equal(assets.sparkassenstuetzungsfonds, 1189);
+test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellschaften", () => {
+  const funds = ["sicherungsreserve", "sparkassenstuetzungsfonds"];
+  for (const [bank, share] of [
+    ["nordlb", 1189],
+    ["helaba", 411],
+  ] as const)
+    for (const view of [atlas.influenceNet(bank), atlas.assetsNet(bank)]) {
+      const shares = owners(view, bank);
+      for (const fund of funds) assert.equal(shares[fund], share);
+      for (const trustee of ["alpha", "beta", "gamma", "delta"])
+        assert.ok(!(trustee in shares), trustee);
+    }
+  for (const fund of funds)
+    assert.deepEqual(holdings(atlas.influenceNet(fund), fund), {
+      nordlb: 1189,
+      helaba: 411,
+    });
 });
 
 test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 100 %", () => {

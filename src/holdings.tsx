@@ -20,7 +20,7 @@ export type TotalLine = {
   /** Missing where a Trägerschaft can have no share. */
   value?: string;
   before?: string;
-  after?: string[];
+  after?: string;
   title: string;
   /** The recorded relationship, if there is nothing to calculate. */
   recorded?: string;
@@ -35,17 +35,10 @@ export type TotalLine = {
 };
 export type TotalNet = { circle: Circle; lines: TotalLine[] };
 
-function lineOf(sight: Calculated, id: string, stake: ViewStake): TotalLine {
+function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
   const { source, target, indirect, elsewhere, via } = stake;
   const { least, value, attributed } = brief(stake);
   const direct = stake.holders.includes(source);
-  const after = [
-    ...(via.length ? [`über ${listing.format(via.map(short))}`] : []),
-    ...(sight === "influence" && target === id && atlas.trustOf(source)
-      ? ["Treuhänder"]
-      : []),
-    ...(attributed ? ["inkl. zugerechneter"] : []),
-  ];
   return {
     source,
     target,
@@ -53,7 +46,7 @@ function lineOf(sight: Calculated, id: string, stake: ViewStake): TotalLine {
     steps: stake.steps,
     value,
     before: least ? "mindestens" : undefined,
-    after,
+    after: attributed ? "inkl. zugerechneter" : undefined,
     title:
       `${short(source)} → ${short(target)} · ` +
       (sight === "influence" ? "Einfluss " : "Gesamtanteil ") +
@@ -142,17 +135,11 @@ function sightNet(
         .map((kind) => plural[kind])
     : [];
   const lines = [
-    ...stakes.map((s) => lineOf(sight, id, s)),
+    ...stakes.map((s) => lineOf(sight, s)),
     ...supported.map(supportOf),
   ];
   const above = lines.filter((l) => l.target === id).map((l) => l.source);
-  const keepers = sight === "influence" ? atlas.keepers(id, hidden) : [];
   const left = [
-    ...(keepers.length
-      ? [
-          `Anteile bleiben ${keepers.length > 1 ? "bei Treuhändern" : "beim Treuhänder"}: ${listing.format(keepers.map(short))}.`,
-        ]
-      : []),
     ...(between.length ? [without(between.map(short))] : []),
     ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
   ].join(" ");

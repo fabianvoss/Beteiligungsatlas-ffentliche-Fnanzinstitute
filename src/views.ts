@@ -78,22 +78,13 @@ const colorOf = (kinds: RelationshipKind[]) =>
 export function netViews(core: ShareCore) {
   const { capitalNet, calculate, profile, trustees } = core;
 
-  /** For whom an institution holds as a trustee, if it is one. */
-  function trustOf(id: string) {
-    const principals = trustees
-      .filter((r) => r.target === id)
-      .map((r) => r.source);
-    if (!principals.length) return undefined;
-    return {
-      principals,
-      /** Several behind a trustee or a collective node never make a majority. */
-      several: principals.length > 1 || !!profile(principals[0]).collective,
-    };
-  }
-  /** The one Treugeber of a trustee, if there is exactly one node to name. */
+  /** For whom an institution holds as a trustee. */
+  const principalsOf = (id: string) =>
+    trustees.filter((r) => r.target === id).map((r) => r.source);
+  /** The one Treugeber of a trustee. Among several, nothing can be divided. */
   function principalOf(id: string) {
-    const principals = trustOf(id)?.principals;
-    return principals?.length === 1 ? principals[0] : undefined;
+    const principals = principalsOf(id);
+    return principals.length === 1 ? principals[0] : undefined;
   }
   const isUnit = (id: string) =>
     profile(id).kind === "Unselbstständige Einheit";
@@ -136,12 +127,12 @@ export function netViews(core: ShareCore) {
     trustee?: string;
   };
   function holdersOf(id: string): Holder[] {
-    const trust = trustOf(id);
-    if (trust && !trust.several)
+    const principal = principalOf(id);
+    if (principal)
       return [
         {
           id: trustees.find((r) => r.target === id)!.id,
-          source: trust.principals[0],
+          source: principal,
           share: core.wholeShare,
           proven: true,
           combined: false,
@@ -535,12 +526,5 @@ export function netViews(core: ShareCore) {
     };
   }
 
-  /** The trustees that shares stay with by influence instead of this Treugeber. */
-  const keepers = (id: string) =>
-    trustees
-      .filter((r) => r.source === id && trustOf(r.target)!.several)
-      .map((r) => r.target)
-      .filter((trustee) => core.below(trustee).length > 0);
-
-  return { influenceNet, assetsNet, trustOf, keepers };
+  return { influenceNet, assetsNet, principalsOf };
 }
