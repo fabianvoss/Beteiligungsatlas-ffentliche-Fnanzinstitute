@@ -98,3 +98,21 @@ test("Die Hamburger Feuerkasse führt zum Provinzial Konzern", () => {
     ["provinzial-holding", 10000],
   ]);
 });
+
+test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
+  assert.deepEqual(holders("neue-leben-holding"), [
+    ["haspa-finanzholding", 2320],
+    ["sparkasse-bremen", 780],
+  ]);
+  assert.deepEqual(holders("neue-leben-pensionskasse"), [
+    ["neue-leben-holding", 4900],
+    ["sparkasse-bremen", 800],
+  ]);
+  assert.deepEqual(holders("deutsche-factoring-bank"), [
+    ["freie-sparkassen-beteiligungsgesellschaft", 3500],
+  ]);
+  assert.deepEqual(holders("mbg-hamburg"), [
+    ["haspa", null],
+    ["sparkasse-harburg-buxtehude", null],
+  ]);
+});
