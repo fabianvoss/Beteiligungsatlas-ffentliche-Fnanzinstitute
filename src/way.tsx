@@ -175,6 +175,29 @@ function WayMap({
               />
             ))}
           </svg>
+          {drawn!.map((line) => {
+            const at = line.figure ?? line.target;
+            return (
+              at && (
+                <button
+                  key={line.key}
+                  className={"quote listed" + (line.figure ? "" : " unlabeled")}
+                  style={
+                    {
+                      left: at.x,
+                      top: at.y,
+                      "--tint": relationshipColors[line.kind],
+                    } as CSSProperties
+                  }
+                  title={line.title}
+                  aria-label={line.name}
+                  onClick={line.open}
+                >
+                  {line.figure && line.caption}
+                </button>
+              )
+            );
+          })}
           {order.map(([id, at]) => {
             const { Icon, color } = category(id);
             const name = layout.names.get(id)!;
@@ -210,29 +233,6 @@ function WayMap({
                   ))}
                 </span>
               </button>
-            );
-          })}
-          {drawn!.map((line) => {
-            const at = line.figure ?? line.target;
-            return (
-              at && (
-                <button
-                  key={line.key}
-                  className={"quote listed" + (line.figure ? "" : " unlabeled")}
-                  style={
-                    {
-                      left: at.x,
-                      top: at.y,
-                      "--tint": relationshipColors[line.kind],
-                    } as CSSProperties
-                  }
-                  title={line.title}
-                  aria-label={line.name}
-                  onClick={line.open}
-                >
-                  {line.figure && line.caption}
-                </button>
-              )
             );
           })}
         </div>
@@ -317,7 +317,6 @@ export function Way({
       className="way"
       aria-label={`Weg von ${short(source)} zu ${short(target)}`}
     >
-      <WayMap steps={steps} focused={focused} select={select} focus={focus} />
       <div className="way-foot">
         {elsewhere.length > 0 && (
           <p>
@@ -345,6 +344,8 @@ export function Way({
           </button>
         </div>
       </div>
+      {/* After the result, so that Tab leads on from the button into the way. */}
+      <WayMap steps={steps} focused={focused} select={select} focus={focus} />
     </section>
   );
 }

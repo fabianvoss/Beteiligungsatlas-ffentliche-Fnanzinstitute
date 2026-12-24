@@ -237,7 +237,6 @@ export function associationFigure({
     : percent(associationBp);
 }
 
-/** What this relationship counts for at its target, or null if something else counts there. */
 /**
  * What stands on a step of a way: its share, "offen" if not proven, after the
  * fraction that a Verband lays down if there is one. A Treuhand has no share.
@@ -250,6 +249,8 @@ export function stepFigure({ id, share }: WayStep) {
     ? associationFigure(relationship)
     : percent(share.bp);
 }
+
+/** What this relationship counts for at its target, or null if something else counts there. */
 export function stakeOf(r: Connection) {
   const { basis, rows } = atlas.profile(r.target).stakes;
   if (!rows.includes(r)) return null;

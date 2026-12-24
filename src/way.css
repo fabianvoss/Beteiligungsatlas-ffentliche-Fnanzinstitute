@@ -46,6 +46,7 @@
   background: none;
 }
 .way-foot {
+  order: 1;
   flex: none;
   padding: 4px 12px 8px;
   text-align: center;

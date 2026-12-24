@@ -143,3 +143,22 @@ test("Ein Schritt öffnet seine Beziehung, eine Institution wählt sie wie auf d
   await expect(way(page)).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("HanBG");
 });
+
+test("Mit der Tastatur führt Tab vom Knopf erst zu den Zahlen, dann zu den Institutionen", async ({
+  page,
+}) => {
+  await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
+  await expect(
+    way(page).getByRole("button", { name: "Rechenweg" }),
+  ).toBeFocused();
+  // All figures before all institutions, as on the map.
+  for (const next of [
+    step(page, "Land Niedersachsen", "NORD/LB"),
+    step(page, "Land Niedersachsen", "HanBG"),
+    step(page, "HanBG", "NORD/LB"),
+    way(page).getByRole("button", { name: "Land Niedersachsen", exact: true }),
+  ]) {
+    await page.keyboard.press("Tab");
+    await expect(next).toBeFocused();
+  }
+});
