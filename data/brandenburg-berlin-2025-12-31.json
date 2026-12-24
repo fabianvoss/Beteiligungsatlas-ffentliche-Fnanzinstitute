@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-24",
   "scope": "Sparkassen in Brandenburg mit Trägern, ILB, IBB, Feuersozietät, Bürgschaftsbanken und MBG Berlin-Brandenburg",
-  "gaps": "In Brandenburg sind die Anteile an den Zweckverbänden nicht, die Anteile am OSV nur für eine Sparkasse belegt.",
+  "gaps": "In Brandenburg sind die Anteile an den Zweckverbänden nicht, die Anteile am OSV zum Stichtag nur für zwei Sparkassen belegt.",
   "sources": [
     {
       "id": "bb-dsgv-rangliste-2025",
@@ -108,7 +108,7 @@
       "title": "Satzung des Zweckverbandes für die Sparkasse Oder-Spree (Anlage zur Drucksache 037/2019)",
       "publisher": "Landkreis Oder-Spree",
       "url": "https://web.landkreis-oder-spree.de/somacos/sessionnet/bi/getfile.php?id=26137&type=do",
-      "version": null,
+      "version": "2003-05-09",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -264,6 +264,28 @@
       "url": "https://be.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
       "version": null,
       "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-spn-ja-2025",
+      "title": "Jahresabschluss der Sparkasse Spree-Neiße zum 31. Dezember 2025 (Amtsblatt für den Landkreis Spree-Neiße Nr. 31/2026)",
+      "publisher": "Landkreis Spree-Neiße",
+      "url": "https://www.lkspn.de/media/file/amtsblatt/2026/31-Amtsblatt_Sparkasse.pdf",
+      "version": null,
+      "published": "2026-08-17",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-spn-aenderung-2007",
+      "title": "Erste Satzung zur Änderung der Verbandssatzung des Zweckverbandes für die Sparkasse Spree-Neiße (Amtsblatt für Brandenburg Nr. 2/2008)",
+      "publisher": "Ministerium des Innern des Landes Brandenburg",
+      "url": "https://bravors.brandenburg.de/fm/76/Amtsblatt%202_08.pdf",
+      "version": null,
+      "published": "2008-01-16",
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
@@ -751,7 +773,7 @@
         {
           "source": "bb-osv-jahresbericht-2025",
           "location": "Sparkassen in Brandenburg · PDF-S. 42",
-          "extract": "Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
+          "extract": "Träger […] Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
           "asOf": "2025-12-31"
         }
       ],
@@ -764,7 +786,7 @@
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 42",
-            "extract": "Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
+            "extract": "Träger […] Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -929,12 +951,12 @@
         {
           "source": "zv-los-satzung",
           "location": "§ 2 Abs. 1 · PDF-S. 1",
-          "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer"
+          "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer Zweckverbandssparkasse, die den Namen „Sparkasse Oder-Spree\""
         },
         {
           "source": "bb-osv-jahresbericht-2025",
           "location": "Sparkassen in Brandenburg · PDF-S. 43",
-          "extract": "Zweckverband für die Sparkasse",
+          "extract": "Träger […] Zweckverband für die Sparkasse […] Oder-Spree, bestehend aus:",
           "asOf": "2025-12-31"
         }
       ],
@@ -947,7 +969,7 @@
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 43",
-            "extract": "Zweckverband für die Sparkasse",
+            "extract": "Träger […] Zweckverband für die Sparkasse […] Oder-Spree, bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -1035,7 +1057,7 @@
         {
           "source": "bb-osv-jahresbericht-2025",
           "location": "Sparkassen in Brandenburg · PDF-S. 44",
-          "extract": "für die Sparkasse Spree-Neiße,",
+          "extract": "Träger […] Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus:",
           "asOf": "2025-12-31"
         }
       ],
@@ -1047,8 +1069,8 @@
         "evidence": [
           {
             "source": "bb-osv-jahresbericht-2025",
-            "location": "Sparkassen in Brandenburg · PDF-S. 42",
-            "extract": "Zweckverband",
+            "location": "Sparkassen in Brandenburg · PDF-S. 44",
+            "extract": "Träger […] Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -1131,7 +1153,7 @@
       "context": [
         {
           "source": "bb-ilb-gesetz",
-          "location": "§ 3 Abs. 1",
+          "location": "§ 2 Abs. 1",
           "extract": "Das Land Brandenburg ist an dem Stammkapital der Bank mit mindestens 25 vom Hundert beteiligt"
         }
       ],
@@ -1161,7 +1183,7 @@
         "evidence": [
           {
             "source": "bb-ilb-gesetz",
-            "location": "§ 2 Abs. 1",
+            "location": "§ 4 Abs. 1",
             "extract": "Die Bank ist das zentrale Förderinstitut des Landes Brandenburg."
           }
         ]
@@ -1256,7 +1278,7 @@
           {
             "source": "ibb-ja-2025",
             "location": "PDF-S. 12",
-            "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+            "extract": "Die IBB hat ihren Sitz in Berlin",
             "asOf": "2025-12-31"
           }
         ]
@@ -1679,7 +1701,7 @@
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 42",
-            "extract": "Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
+            "extract": "Träger […] Zweckverband für die Mittelbrandenburgische […] Sparkasse in Potsdam, bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -1900,12 +1922,12 @@
           {
             "source": "zv-los-satzung",
             "location": "§ 2 Abs. 1 · PDF-S. 1",
-            "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer"
+            "extract": "Zu diesem Zweck übernimmt er die Trägerschaft einer Zweckverbandssparkasse, die den Namen „Sparkasse Oder-Spree\""
           },
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 43",
-            "extract": "Zweckverband für die Sparkasse",
+            "extract": "Träger […] Zweckverband für die Sparkasse […] Oder-Spree, bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -1985,14 +2007,9 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "zv-spn-aenderung-2024",
-            "location": "S. 1239 · PDF-S. 1",
-            "extract": "des Zweckverbandes für die Sparkasse Spree-Neiße"
-          },
-          {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 44",
-            "extract": "für die Sparkasse Spree-Neiße,",
+            "extract": "Träger […] Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus:",
             "asOf": "2025-12-31"
           }
         ]
@@ -2003,14 +2020,20 @@
       "id": "landkreis-spree-neisse-zv-sparkasse-spree-neisse",
       "source": "landkreis-spree-neisse",
       "target": "zv-sparkasse-spree-neisse",
-      "context": [],
+      "context": [
+        {
+          "source": "zv-spn-aenderung-2007",
+          "location": "S. 70 · PDF-S. 14",
+          "extract": "§ 15 Abs. 1 wird wie folgt geändert:"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 44",
-            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
+            "extract": "Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
             "asOf": "2025-12-31"
           }
         ]
@@ -2021,25 +2044,31 @@
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 44",
-            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
+            "extract": "Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus: […] Landkreis Spree-Neiße",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzung von 2024 regelt nur die Verbandsversammlung; Ausgangssatzung von 2003 und Änderung von 2007 liegen nicht vor."
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzungen regeln nur die Bekanntmachung (2007) und die Verbandsversammlung (2024); die Ausgangssatzung von 2003 liegt nicht vor."
     },
     {
       "id": "stadt-cottbus-zv-sparkasse-spree-neisse",
       "source": "stadt-cottbus",
       "target": "zv-sparkasse-spree-neisse",
-      "context": [],
+      "context": [
+        {
+          "source": "zv-spn-aenderung-2007",
+          "location": "S. 70 · PDF-S. 14",
+          "extract": "§ 15 Abs. 1 wird wie folgt geändert:"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 44",
-            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
+            "extract": "Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
             "asOf": "2025-12-31"
           }
         ]
@@ -2050,12 +2079,12 @@
           {
             "source": "bb-osv-jahresbericht-2025",
             "location": "Sparkassen in Brandenburg · PDF-S. 44",
-            "extract": "für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
+            "extract": "Zweckverband […] für die Sparkasse Spree-Neiße, […] bestehend aus: […] Stadt Cottbus",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzung von 2024 regelt nur die Verbandsversammlung; Ausgangssatzung von 2003 und Änderung von 2007 liegen nicht vor."
+      "open": "Ein Anteil am Zweckverband ist nicht belegt: Die Änderungssatzungen regeln nur die Bekanntmachung (2007) und die Verbandsversammlung (2024); die Ausgangssatzung von 2003 liegt nicht vor."
     },
     {
       "id": "sparkasse-ostprignitz-ruppin-osv",
@@ -2188,6 +2217,17 @@
             "source": "spk-uckermark-ja-2025",
             "location": "Anhang · Posten 7 · PDF-S. 14",
             "extract": "Ostdeutscher […] Sparkassenverband, Berlin · 180.177 · 0,87",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Quote steht im Anhang zum 31.12.2025; Eigenkapital und Ergebnis derselben Zeile stammen aus dem Abschluss 2024.",
+        "evidence": [
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 14",
+            "extract": "Ergebnis 2024",
             "asOf": "2025-12-31"
           }
         ]
@@ -2340,7 +2380,40 @@
           }
         ]
       },
-      "open": "Der Anteil am OSV zum 31.12.2025 ist nicht belegt."
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-spn-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 8",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin · 180.177 · 3,2 · -44 (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 320,
+        "evidence": [
+          {
+            "source": "spk-spn-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 8",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin · 180.177 · 3,2 · -44 (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Die Quote steht im Anhang zum 31.12.2025; Eigenkapital und Ergebnis derselben Zeile stammen aus dem Abschluss 2024.",
+        "evidence": [
+          {
+            "source": "spk-spn-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 8",
+            "extract": "Ergebnis 2024 (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-uckermark-bg-sparkassen-brandenburg",
@@ -2623,7 +2696,17 @@
           }
         ]
       },
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+      "quote": {
+        "value": 76,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "BÜRGSCHAFTSBANK BRANDENBURG GmbH, Potsdam […] 0,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "bg-sparkassen-brandenburg-buergschaftsbank-brandenburg",
@@ -2658,7 +2741,17 @@
           }
         ]
       },
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+      "quote": {
+        "value": 2403,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "BBB Bürgschaftsbank zu Berlin-Brandenburg GmbH, Berlin […] 24,03",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "bsk1818-mbg-berlin-brandenburg",
@@ -2676,7 +2769,17 @@
           }
         ]
       },
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+      "quote": {
+        "value": 1556,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH, […] 15,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "bg-sparkassen-brandenburg-mbg-berlin-brandenburg",
@@ -2712,7 +2815,141 @@
           }
         ]
       },
-      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+      "quote": {
+        "value": 89,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 54",
+            "extract": "Mittelständische Beteiligungsgesellschaft […] Berlin-Brandenburg GmbH […] Düsseldorf · 0,89",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-spree-neisse-bg-sparkassen-brandenburg",
+      "source": "sparkasse-spree-neisse",
+      "target": "bg-sparkassen-brandenburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-spn-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft des Landes Brandenburg mbH & Co.KG, Potsdam · 10.200 · 10,3 · 550 (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1030,
+        "evidence": [
+          {
+            "source": "spk-spn-ja-2025",
+            "location": "Anhang · Posten 7 · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft des Landes Brandenburg mbH & Co.KG, Potsdam · 10.200 · 10,3 · 550 (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bsk1818-deutsche-factoring-bank",
+      "source": "bsk1818",
+      "target": "deutsche-factoring-bank",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "Deutsche Factoring Bank GmbH & Co. KG, Bremen […] 12,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1200,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
+            "extract": "Deutsche Factoring Bank GmbH & Co. KG, Bremen […] 12,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feuersozietaet-bb-voev-rueck",
+      "source": "feuersozietaet-bb",
+      "target": "voev-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 54",
+            "extract": "VöV Rückversicherung KöR · Berlin und Düsseldorf · 1,92",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 192,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 54",
+            "extract": "VöV Rückversicherung KöR · Berlin und Düsseldorf · 1,92",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-voev-rueck",
+      "source": "vkb",
+      "target": "voev-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "VöV Rückversicherung KöR […] Düsseldorf · 17,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1782,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "VöV Rückversicherung KöR […] Düsseldorf · 17,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -2723,7 +2960,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Sparkassen mit Sitz in Brandenburg zum 31.12.2025: 11 Institute der DSGV-Rangliste 2025 mit Verbandskürzel OSV.",
-      "reason": "11 von 11 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile an den Zweckverbänden der MBS, der Sparkasse Oder-Spree und der Sparkasse Spree-Neiße und die Anteile am OSV zum 31.12.2025 (belegt nur Sparkasse Uckermark). Die Anteile an der Beteiligungsgesellschaft der Sparkassen sind nur für die Sparkassen Uckermark und Niederlausitz erfasst. Stimm- und Organrechte sind nicht erfasst.",
+      "reason": "11 von 11 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile an den Zweckverbänden der MBS, der Sparkasse Oder-Spree und der Sparkasse Spree-Neiße und die Anteile am OSV zum 31.12.2025 (belegt nur Sparkassen Uckermark und Spree-Neiße). Die Anteile an der Beteiligungsgesellschaft der Sparkassen sind nur für die Sparkassen Uckermark, Niederlausitz und Spree-Neiße erfasst. Stimm- und Organrechte sind nicht erfasst.",
       "evidence": [
         {
           "source": "bb-dsgv-rangliste-2025",
@@ -2768,7 +3005,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Geschäftsberichte 2025 der Feuersozietät, der Bürgschaftsbank Brandenburg und der MBG Berlin-Brandenburg",
-      "reason": "Die Alleinaktionärin der Feuersozietät und die Gesellschafter von Bürgschaftsbank und MBG aus dem erfassten Bestand sind abgeglichen. Kammern, Wirtschaftsverbände, private Banken und private Versicherer sind nicht erfasst; Quoten an Bürgschaftsbank und MBG sind nicht belegt.",
+      "reason": "Die Alleinaktionärin der Feuersozietät und die Gesellschafter von Bürgschaftsbank und MBG aus dem erfassten Bestand sind abgeglichen. Kammern, Wirtschaftsverbände, private Banken und private Versicherer sind nicht erfasst; Quoten an Bürgschaftsbank und MBG sind nur für die BSK 1818 AG und, an der MBG, für die Feuersozietät belegt.",
       "evidence": [
         {
           "source": "bb-bbbrb-gb-2025",
@@ -2814,7 +3051,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Geschäftsbericht 2025 der Feuersozietät und Gesellschafterliste der BBB Bürgschaftsbank",
-      "reason": "Die Feuersozietät mit Sitz in Berlin und der Gesellschafter BSK 1818 AG der BBB Bürgschaftsbank sind erfasst. Die Gesellschafterliste ist nicht datiert und nennt keine Quoten.",
+      "reason": "Die Feuersozietät mit Sitz in Berlin und der Gesellschafter BSK 1818 AG der BBB Bürgschaftsbank sind erfasst. Die Gesellschafterliste ist nicht datiert und nennt keine Quoten; die Quote der BSK 1818 AG stammt aus deren Anteilsbesitzliste.",
       "evidence": [
         {
           "source": "bbb-berlin-gremien",

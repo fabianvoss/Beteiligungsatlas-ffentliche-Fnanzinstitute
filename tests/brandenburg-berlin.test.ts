@@ -88,6 +88,11 @@ test("Anteile am OSV stehen nur mit Werten zum Stichtag im Netz", () => {
     link("sparkasse-uckermark", "bg-sparkassen-brandenburg").bp,
     400,
   );
+  assert.equal(link("sparkasse-spree-neisse", "osv").bp, 320);
+  assert.equal(
+    link("sparkasse-spree-neisse", "bg-sparkassen-brandenburg").bp,
+    1030,
+  );
 });
 
 test("Die Förderbanken führen zu ihren Ländern", () => {
@@ -101,18 +106,25 @@ test("Die Förderbanken führen zu ihren Ländern", () => {
 test("Feuersozietät, neue leben und die Gesellschafterlisten sind verknüpft", () => {
   assert.equal(link("vkb", "feuersozietaet-bb").bp, 10000);
   assert.equal(link("mbs", "neue-leben-holding").bp, 150);
-  for (const [source, target] of [
-    ["bsk1818", "buergschaftsbank-brandenburg"],
-    ["bg-sparkassen-brandenburg", "buergschaftsbank-brandenburg"],
-    ["bsk1818", "buergschaftsbank-berlin"],
-    ["bsk1818", "mbg-berlin-brandenburg"],
-    ["bg-sparkassen-brandenburg", "mbg-berlin-brandenburg"],
-    ["feuersozietaet-bb", "mbg-berlin-brandenburg"],
-  ]) {
+  for (const [source, target, bp] of [
+    ["bsk1818", "buergschaftsbank-brandenburg", 76],
+    ["bg-sparkassen-brandenburg", "buergschaftsbank-brandenburg", null],
+    ["bsk1818", "buergschaftsbank-berlin", 2403],
+    ["bsk1818", "mbg-berlin-brandenburg", 1556],
+    ["bsk1818", "deutsche-factoring-bank", 1200],
+    ["bg-sparkassen-brandenburg", "mbg-berlin-brandenburg", null],
+    ["feuersozietaet-bb", "mbg-berlin-brandenburg", 89],
+    ["feuersozietaet-bb", "voev-rueck", 192],
+    ["vkb", "voev-rueck", 1782],
+  ] as const) {
     const r = link(source, target);
-    assert.equal(r.bp, null, r.id);
+    assert.equal(r.bp, bp, r.id);
     assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
   }
+  assert.equal(
+    link("vkb", "voev-rueck").combined?.value,
+    "zugerechnete Anteile",
+  );
 });
 
 test("Brandenburg ist nur im aktuellen Stand und als teilweise erfasst geführt", () => {

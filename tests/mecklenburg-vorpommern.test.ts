@@ -97,9 +97,9 @@ test("Festgelegte Verbandsanteile sind erfasst, die übrigen bleiben offen", () 
 test("Die Anteile an OSV und SZV stehen nur dort, wo sie veröffentlicht sind", () => {
   for (const [target, total, count] of [
     ["szv", 8445, 5],
-    // Five from Mecklenburg-Vorpommern, 2,62 % of the Sparkasse MagdeBurg
-    // and 0,87 % of the Sparkasse Uckermark.
-    ["osv", 1541, 7],
+    // Five from Mecklenburg-Vorpommern, 2,62 % of the Sparkasse MagdeBurg,
+    // 0,87 % of the Sparkasse Uckermark and 3,2 % of the Sparkasse Spree-Neiße.
+    ["osv", 1861, 8],
   ] as const) {
     const quotes = atlas.graph.relationships.filter(
       (r) => r.target === target && r.bp !== null,
