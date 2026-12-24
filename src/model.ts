@@ -17,6 +17,8 @@ import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
 import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
+import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -46,6 +48,7 @@ const versions = loadAtlasVersions([
             [
               ...(hanbg.institutions ?? []),
               ...(nordlbBeteiligungen.institutions ?? []),
+              ...sachsenAnhalt.institutions,
             ].find((i) => i.id === institution.id) ?? institution,
         ),
         gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen nur teilweise, Stimmrechte und Organrechte noch nicht untersucht.",
@@ -61,6 +64,7 @@ const versions = loadAtlasVersions([
       nbank,
       vgh,
       nordlbBeteiligungen,
+      sachsenAnhalt,
     ),
   },
 ]);
@@ -83,6 +87,11 @@ export const regionalOverview = historical ? undefined : currentOverview;
 // The synthetic browser fixture replaces universe files with null.
 if (sparkassenUniverse !== null)
   loadSparkassenUniverse(versions.current, sparkassenUniverse);
+if (sachsenAnhaltUniverse !== null)
+  loadSparkassenUniverse(versions.current, sachsenAnhaltUniverse, {
+    association: "osv",
+    region: "Sachsen-Anhalt",
+  });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

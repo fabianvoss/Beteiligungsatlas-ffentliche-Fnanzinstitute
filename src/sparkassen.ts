@@ -33,6 +33,8 @@ const normalize = (name: string) =>
 export function loadSparkassenUniverse(
   atlas: ReturnType<typeof loadAtlas>,
   input: unknown,
+  /** The Verbandsgebiet; free Sparkassen have shareholders instead of a Träger. */
+  area = { association: "svn", region: "Niedersachsen" },
 ) {
   const universe = schema.parse(input);
   unique(universe.entries.map((e) => normalize(e.name)));
@@ -65,9 +67,10 @@ export function loadSparkassenUniverse(
     .map((i) => atlas.profile(i.id))
     .filter(
       (p) =>
-        p.holders.length &&
+        (p.holders.length || p.structure.rows.length) &&
         p.institutionalConnections.some(
-          (r) => r.target === "svn" && r.kinds.includes("Mitgliedschaft"),
+          (r) =>
+            r.target === area.association && r.kinds.includes("Mitgliedschaft"),
         ),
     );
   const labels = (p: (typeof covered)[number]) =>
@@ -90,8 +93,7 @@ export function loadSparkassenUniverse(
     );
   const row = atlas.coverage.find(
     (c) =>
-      c.region === "Niedersachsen" &&
-      c.group === "Sparkassen und kommunale Träger",
+      c.region === area.region && c.group === "Sparkassen und kommunale Träger",
   );
   if (
     !row?.reason.startsWith(

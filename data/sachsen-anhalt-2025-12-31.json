@@ -1,0 +1,2077 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen in Sachsen-Anhalt mit Trägern, Investitionsbank Sachsen-Anhalt, Bürgschaftsbank und MBG",
+  "gaps": "In Sachsen-Anhalt sind die Anteile an den Verbänden (OSV, SBV, Zweckverband Magdeburg) nur teilweise belegt.",
+  "sources": [
+    {
+      "id": "st-dsgv-rangliste-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "st-osv-jahresbericht-2025",
+      "title": "Jahresbericht 2025 des Ostdeutschen Sparkassenverbandes",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/OSV_Jahresbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "st-osv-satzung-2024",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/2024-12-17-Satzung-des-OSV.pdf",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-harz-satzung",
+      "title": "Satzung der Harzsparkasse vom 7. November 2007",
+      "publisher": "Landkreis Harz",
+      "url": "https://www.kreis-hz.de/datei/anzeigen/id/8408,1000/satzung_der_harzsparkasse.pdf",
+      "version": "2007-11-07",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-boerde-satzung",
+      "title": "Satzung der Kreissparkasse Börde (Lesefassung 2008)",
+      "publisher": "Landkreis Börde",
+      "url": "https://www.landkreis-boerde.de/fileadmin/Dateiverwaltung_Downloads/Kreisrecht/Kreissparkasse_Boerde-_Satzung.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-burgenland-satzung",
+      "title": "Satzung der Sparkasse Burgenlandkreis vom 23. April 2008",
+      "publisher": "Burgenlandkreis",
+      "url": "https://www.burgenlandkreis.de/de/datei/download/id/21204,1069/satzung_sparkasse_burgenlandkreis_ab_01_01_2009.pdf",
+      "version": "2008-04-23",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-dessau-satzung",
+      "title": "Satzung der Sparkasse der Stadt Dessau vom 12. November 2007",
+      "publisher": "Stadt Dessau-Roßlau",
+      "url": "https://verwaltung.dessau-rosslau.de/fileadmin/Verwaltungsportal_Dessau-Rosslau/Stadt_Buerger/Buergerservice/Stadtrecht/Stadtsparkasse_Dessau/25.03.2022_sparkassensatzung_2007.pdf",
+      "version": "2007-11-12",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-msh-satzung",
+      "title": "Satzung der Sparkasse Mansfeld-Südharz in der Fassung der 1. Änderung",
+      "publisher": "Landkreis Mansfeld-Südharz",
+      "url": "https://www.mansfeldsuedharz.de/fileadmin/mediamanager/SampleFiles/Dokumente/Kreistag/Kreisrecht__Satzungen_und_Verordnungen/Finanzen_satzung_der_sparkasse_mansfeld_suedharz_juni_2014.pdf",
+      "version": "2008-05-21",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-abi-satzung",
+      "title": "Satzung der Kreissparkasse Anhalt-Bitterfeld",
+      "publisher": "Kreissparkasse Anhalt-Bitterfeld",
+      "url": "https://www.ksk-anhalt-bitterfeld.de/content/dam/myif/ksk-anhalt-bitterfeld/work/dokumente/pdf/allgemein/Satzung.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "halle-beteiligungsbericht-2023",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Stadt Halle (Saale)",
+      "url": "https://halle.de/fileadmin/Binaries/Publikationen/BMA/Beteiligungsbericht_2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-magdeburg-ja-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse MagdeBurg",
+      "url": "https://www.sparkasse-magdeburg.de/content/dam/myif/spk-magdeburg/work/dokumente/pdf/allgemein/jahresabschluss_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lvwa-zv-magdeburg-2021",
+      "title": "Pressemitteilung: Landesverwaltungsamt genehmigt die Verbandssatzung für den Sparkassenzweckverband für die Sparkasse MagdeBurg",
+      "publisher": "Landesverwaltungsamt Sachsen-Anhalt",
+      "url": "https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/landesverwaltungsamt_31_03_2021_Pressemitteilung_landesverwaltungsamt-genehmigt-die-verbandssatzung-fuer-den-sparkassenzweckverband-fuer-die-sparkasse-magdeburg.pdf",
+      "version": null,
+      "published": "2021-03-31",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-wittenberg-lagebericht-2017",
+      "title": "Lagebericht 2017",
+      "publisher": "Sparkasse Wittenberg",
+      "url": "https://www.sparkasse-wittenberg.de/content/dam/myif/sk-wittenberg/work/dokumente/pdf/allgemein/lagebericht.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-harz-lagebericht-2018",
+      "title": "Lagebericht 2018",
+      "publisher": "Harzsparkasse",
+      "url": "https://www.harzsparkasse.de/content/dam/myif/harzsparkasse/work/dokumente/pdf/allgemein/lagebericht.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-altmark-west-gb-2015",
+      "title": "Geschäftsbericht 2015",
+      "publisher": "Sparkasse Altmark West",
+      "url": "https://www.spaw.de/content/dam/myif/sk-altmark-west/work/dokumente/pdf/allgemein/Gescheaftsbericht.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-stendal-offenlegung-2015",
+      "title": "Offenlegungsbericht zum 31.12.2015",
+      "publisher": "Kreissparkasse Stendal",
+      "url": "https://www.ksk-stendal.de/content/dam/myif/ksk-stendal/work/dokumente/pdf/allgemein/offenlegungsbericht.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-salzland-impressum",
+      "title": "Impressum",
+      "publisher": "Salzlandsparkasse",
+      "url": "https://www.salzlandsparkasse.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-altmark-west-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Altmark West",
+      "url": "https://www.spaw.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-wittenberg-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Wittenberg",
+      "url": "https://www.sparkasse-wittenberg.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-saale-impressum",
+      "title": "Impressum",
+      "publisher": "Saalesparkasse",
+      "url": "https://www.saalesparkasse.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-stendal-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Stendal",
+      "url": "https://www.ksk-stendal.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ib-errg-lexaris",
+      "title": "Gesetz zur Errichtung der Investitionsbank Sachsen-Anhalt vom 15. Dezember 2021 (private Wiedergabe)",
+      "publisher": "Lexaris",
+      "url": "https://www.lexaris.de/book/version/documentflat/head/1313824",
+      "version": "2021-12-15",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nordlb-aoer-2023",
+      "title": "Geschäftsbericht 2023 der NORD/LB AöR",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2023/NORDLB_AoeR_Geschaeftsbericht_2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "st-beteiligungsbericht-2021",
+      "title": "Beteiligungsbericht des Landes Sachsen-Anhalt 2021",
+      "publisher": "Ministerium der Finanzen Sachsen-Anhalt",
+      "url": "https://mf.sachsen-anhalt.de/api/media/2022_Beteiligungsbericht_A4_WEB_2023-07-26.pdf?collection=document",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bbst-gremien",
+      "title": "Gremien & Organe: Gesellschafter",
+      "publisher": "Bürgschaftsbank Sachsen-Anhalt",
+      "url": "https://st.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-st-gremien",
+      "title": "Gremien & Organe: Gesellschafter der MBG",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt",
+      "url": "https://mbg-st.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "landkreis-harz",
+      "short": "Landkreis Harz",
+      "name": "Landkreis Harz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Harzsparkasse […] Träger Landkreis Harz"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "harzsparkasse",
+      "short": "Harzsparkasse",
+      "name": "Harzsparkasse",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-harz-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Harzsparkasse (im Folgenden Sparkasse genannt) mit dem Sitz in Wernigerode ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 161 · PDF-S. 4",
+          "extract": "Harzsparkasse · Wernigerode · OSV"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-harz-lagebericht-2018",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Herabsetzung des Wertansatzes der Beteiligung am Sparkassenbeteiligungsverband Sachsen-Anhalt",
+          "asOf": "2018-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-harz-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Harzsparkasse (im Folgenden Sparkasse genannt) mit dem Sitz in Wernigerode ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Wernigerode",
+        "evidence": [
+          {
+            "source": "spk-harz-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Harzsparkasse (im Folgenden Sparkasse genannt) mit dem Sitz in Wernigerode ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-boerde",
+      "short": "Landkreis Börde",
+      "name": "Landkreis Börde",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+          "extract": "Kreissparkasse Börde […] Träger Landkreis Börde"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-boerde",
+      "short": "Kreissparkasse Börde",
+      "name": "Kreissparkasse Börde",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-boerde-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Die Kreissparkasse Börde (im Folgenden Sparkasse genannt) mit dem Sitz in der Stadt Oschersleben (Bode) ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 208 · PDF-S. 5",
+          "extract": "Kreissparkasse Börde · Haldensleben · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-boerde-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Kreissparkasse Börde (im Folgenden Sparkasse genannt) mit dem Sitz in der Stadt Oschersleben (Bode) ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Oschersleben (Bode)",
+        "evidence": [
+          {
+            "source": "spk-boerde-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Kreissparkasse Börde (im Folgenden Sparkasse genannt) mit dem Sitz in der Stadt Oschersleben (Bode) ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "burgenlandkreis",
+      "short": "Burgenlandkreis",
+      "name": "Burgenlandkreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Sparkasse Burgenlandkreis […] Träger Burgenlandkreis"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-burgenlandkreis",
+      "short": "Sparkasse Burgenlandkreis",
+      "name": "Sparkasse Burgenlandkreis",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-burgenland-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse Burgenlandkreis (im Folgenden Sparkasse genannt) mit dem Sitz in Zeitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 176 · PDF-S. 4",
+          "extract": "Sparkasse Burgenlandkreis · Zeitz · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-burgenland-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse Burgenlandkreis (im Folgenden Sparkasse genannt) mit dem Sitz in Zeitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Zeitz",
+        "evidence": [
+          {
+            "source": "spk-burgenland-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse Burgenlandkreis (im Folgenden Sparkasse genannt) mit dem Sitz in Zeitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dessau-rosslau",
+      "short": "Dessau-Roßlau",
+      "name": "Stadt Dessau-Roßlau",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Stadtsparkasse Dessau […] Träger Stadt Dessau-Roßlau"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadtsparkasse-dessau",
+      "short": "Stadtsparkasse Dessau",
+      "name": "Stadtsparkasse Dessau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-dessau-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Die Sparkasse der Stadt Dessau (im Folgenden Sparkasse genannt), mit dem Sitz in Dessau-Roßlau, ist eine mündelsichere, dem gemeinen Nutzen dienende, rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 303 · PDF-S. 7",
+          "extract": "Stadtsparkasse Dessau · Dessau · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-dessau-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Sparkasse der Stadt Dessau (im Folgenden Sparkasse genannt), mit dem Sitz in Dessau-Roßlau, ist eine mündelsichere, dem gemeinen Nutzen dienende, rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Dessau-Roßlau",
+        "evidence": [
+          {
+            "source": "spk-dessau-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Die Sparkasse der Stadt Dessau (im Folgenden Sparkasse genannt), mit dem Sitz in Dessau-Roßlau, ist eine mündelsichere, dem gemeinen Nutzen dienende, rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "aliases": ["Sparkasse der Stadt Dessau"]
+    },
+    {
+      "id": "landkreis-mansfeld-suedharz",
+      "short": "Landkreis Mansfeld-Südharz",
+      "name": "Landkreis Mansfeld-Südharz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Sparkasse Mansfeld-Südharz […] Träger Landkreis Mansfeld-Südharz"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-mansfeld-suedharz",
+      "short": "Sparkasse Mansfeld-Südharz",
+      "name": "Sparkasse Mansfeld-Südharz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-msh-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Sparkasse Mansfeld-Südharz (im Folgenden Sparkasse genannt), mit dem Sitz in Lutherstadt Eisleben, ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 244 · PDF-S. 6",
+          "extract": "Sparkasse Mansfeld-Südharz · Lutherstadt Eisleben · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-msh-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse Mansfeld-Südharz (im Folgenden Sparkasse genannt), mit dem Sitz in Lutherstadt Eisleben, ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Lutherstadt Eisleben",
+        "evidence": [
+          {
+            "source": "spk-msh-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse Mansfeld-Südharz (im Folgenden Sparkasse genannt), mit dem Sitz in Lutherstadt Eisleben, ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-anhalt-bitterfeld",
+      "short": "Landkreis Anhalt-Bitterfeld",
+      "name": "Landkreis Anhalt-Bitterfeld",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+          "extract": "Kreissparkasse Anhalt-Bitterfeld […] Träger Landkreis Anhalt-Bitterfeld"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-anhalt-bitterfeld",
+      "short": "Kreissparkasse Anhalt-Bitterfeld",
+      "name": "Kreissparkasse Anhalt-Bitterfeld",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-abi-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Kreissparkasse Anhalt-Bitterfeld (im folgenden Sparkasse genannt) mit Sitz in Bitterfeld-Wolfen ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 210 · PDF-S. 5",
+          "extract": "Kreissparkasse Anhalt-Bitterfeld · Bitterfeld · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-abi-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Kreissparkasse Anhalt-Bitterfeld (im folgenden Sparkasse genannt) mit Sitz in Bitterfeld-Wolfen ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bitterfeld-Wolfen",
+        "evidence": [
+          {
+            "source": "spk-abi-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Kreissparkasse Anhalt-Bitterfeld (im folgenden Sparkasse genannt) mit Sitz in Bitterfeld-Wolfen ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wittenberg",
+      "short": "Landkreis Wittenberg",
+      "name": "Landkreis Wittenberg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Sparkasse Wittenberg […] Träger Landkreis Wittenberg"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-wittenberg",
+      "short": "Sparkasse Wittenberg",
+      "name": "Sparkasse Wittenberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-wittenberg-lagebericht-2017",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Die Sparkasse Wittenberg ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Lutherstadt Wittenberg.",
+          "asOf": "2017-12-31"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 242 · PDF-S. 6",
+          "extract": "Sparkasse Wittenberg · Lutherstadt Wittenberg · OSV"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-wittenberg-lagebericht-2017",
+          "location": "Lagebericht",
+          "extract": "der indirekten Beteiligungspositionen innerhalb des Sparkassenbeteiligungsverbandes Sachsen-Anhalt",
+          "asOf": "2017-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-wittenberg-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Sparkasse Wittenberg Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Lutherstadt Wittenberg",
+        "evidence": [
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 242 · Spalte Sitz · PDF-S. 6",
+            "extract": "Sparkasse Wittenberg · Lutherstadt Wittenberg · OSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "altmarkkreis-salzwedel",
+      "short": "Altmarkkreis Salzwedel",
+      "name": "Altmarkkreis Salzwedel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+          "extract": "Sparkasse Altmark West […] Träger Landkreis Altmarkkreis Salzwedel"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sparkasse-altmark-west",
+      "short": "Sparkasse Altmark West",
+      "name": "Sparkasse Altmark West",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+          "extract": "Sparkasse Altmark West […] Träger Landkreis Altmarkkreis Salzwedel"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 293 · PDF-S. 7",
+          "extract": "Sparkasse Altmark West · Salzwedel · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-altmark-west-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Sparkasse Altmark West Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Salzwedel",
+        "evidence": [
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 293 · Spalte Sitz · PDF-S. 7",
+            "extract": "Sparkasse Altmark West · Salzwedel · OSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-stendal",
+      "short": "Landkreis Stendal",
+      "name": "Landkreis Stendal",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Kreissparkasse Stendal […] Träger Landkreis Stendal"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "kreissparkasse-stendal",
+      "short": "Kreissparkasse Stendal",
+      "name": "Kreissparkasse Stendal",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Kreissparkasse Stendal […] Träger Landkreis Stendal"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 273 · PDF-S. 7",
+          "extract": "Kreissparkasse Stendal · Stendal · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-stendal-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Kreissparkasse Stendal Anstalt des Öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stendal",
+        "evidence": [
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 273 · Spalte Sitz · PDF-S. 7",
+            "extract": "Kreissparkasse Stendal · Stendal · OSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "salzlandkreis",
+      "short": "Salzlandkreis",
+      "name": "Salzlandkreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Salzlandsparkasse […] Träger Salzlandkreis"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "salzlandsparkasse",
+      "short": "Salzlandsparkasse",
+      "name": "Salzlandsparkasse",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Salzlandsparkasse […] Träger Salzlandkreis"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 155 · PDF-S. 4",
+          "extract": "Salzlandsparkasse · Bernburg · OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-salzland-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Salzlandsparkasse Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-halle",
+      "short": "Halle (Saale)",
+      "name": "Stadt Halle (Saale)",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "saalekreis",
+      "short": "Saalekreis",
+      "name": "Landkreis Saalekreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+          "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "saalesparkasse",
+      "short": "Saalesparkasse",
+      "name": "Saalesparkasse",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "halle-beteiligungsbericht-2023",
+          "location": "Saalesparkasse · PDF-S. 667",
+          "extract": "Die Saalesparkasse ist eine Anstalt des öffentlichen Rechts mit Sitz in Halle (Saale).",
+          "asOf": "2023-12-31"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 66 · PDF-S. 2",
+          "extract": "Saalesparkasse · Halle (Saale) · OSV"
+        }
+      ],
+      "context": [
+        {
+          "source": "halle-beteiligungsbericht-2023",
+          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 662",
+          "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt 19,76",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-saale-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Saalesparkasse Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Halle (Saale)",
+        "evidence": [
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 66 · Spalte Sitz · PDF-S. 2",
+            "extract": "Saalesparkasse · Halle (Saale) · OSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-magdeburg",
+      "short": "Sparkasse MagdeBurg",
+      "name": "Sparkasse MagdeBurg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "spk-magdeburg-ja-2025",
+          "location": "Lagebericht · PDF-S. 26",
+          "extract": "Die Sparkasse MagdeBurg (im Folgenden Sparkasse), gegründet im Jahr 1823, ist eine Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 122 · PDF-S. 3",
+          "extract": "Sparkasse MagdeBurg · Magdeburg · OSV"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-magdeburg-ja-2025",
+          "location": "Lagebericht · PDF-S. 26",
+          "extract": "Im Jahr 2021 fusionierten die Stadtsparkasse Magdeburg und die Sparkasse Jerichower Land zur Sparkasse MagdeBurg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Lagebericht · PDF-S. 26",
+            "extract": "Die Sparkasse MagdeBurg (im Folgenden Sparkasse), gegründet im Jahr 1823, ist eine Anstalt des öffentlichen Rechts.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 122 · Spalte Sitz · PDF-S. 3",
+            "extract": "Sparkasse MagdeBurg · Magdeburg · OSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-magdeburg",
+      "short": "Zweckverband Sparkasse MagdeBurg",
+      "name": "Sparkassenzweckverband für die Sparkasse MagdeBurg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "spk-magdeburg-ja-2025",
+          "location": "Lagebericht · PDF-S. 26",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse MagdeBurg, vertreten wird dieser durch Mitglieder der Landeshauptstadt Magdeburg und des Landkreises Jerichower Land.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse MagdeBurg",
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Lagebericht · PDF-S. 26",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse MagdeBurg, vertreten wird dieser durch Mitglieder der Landeshauptstadt Magdeburg und des Landkreises Jerichower Land.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-magdeburg",
+      "short": "Magdeburg",
+      "name": "Landeshauptstadt Magdeburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-jerichower-land",
+      "short": "Landkreis Jerichower Land",
+      "name": "Landkreis Jerichower Land",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+          "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "ib-sachsen-anhalt",
+      "short": "IB Sachsen-Anhalt",
+      "name": "Investitionsbank Sachsen-Anhalt",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ib-errg-lexaris",
+          "location": "§ 1 Abs. 1",
+          "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+        },
+        {
+          "source": "nordlb-aoer-2023",
+          "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+          "extract": "Die Investitionsbank Sachsen-Anhalt (IB), bisher Teil der NORD/LB als teilrechtsfähige Anstalt in der Anstalt, wurde zum 1. März 2023",
+          "asOf": null,
+          "to": "2023-02-28"
+        }
+      ],
+      "context": [
+        {
+          "source": "nordlb-aoer-2023",
+          "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+          "extract": "Die Investitionsbank Sachsen-Anhalt (IB), bisher Teil der NORD/LB als teilrechtsfähige Anstalt in der Anstalt, wurde zum 1. März 2023",
+          "asOf": null,
+          "to": "2023-02-28"
+        },
+        {
+          "source": "nordlb-aoer-2023",
+          "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+          "extract": "Die IB bildet ab diesem Zeitpunkt eine rechtlich eigenständige Förderbank.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "ib-errg-lexaris",
+          "location": "§ 22 Abs. 1",
+          "extract": "wird zum 1. März 2023 auf die nach § 1 Abs. 1 errichtete Investitionsbank Sachsen-Anhalt übergeleitet.",
+          "from": "2023-03-01"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": [
+        "Investitionsbank Sachsen-Anhalt – Anstalt der Norddeutschen Landesbank – Girozentrale"
+      ],
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 1 Abs. 1",
+            "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 1 Abs. 2",
+            "extract": "Die Investitionsbank Sachsen-Anhalt hat ihren Sitz in Magdeburg."
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Landes Sachsen-Anhalt",
+        "evidence": [
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 5 Abs. 1",
+            "extract": "Die Investitionsbank Sachsen-Anhalt ist das zentrale Förderinstitut des Landes Sachsen-Anhalt"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Gesetz zur Errichtung der Investitionsbank Sachsen-Anhalt vom 15.12.2021 (IB ErrG), GVBl. LSA S. 598",
+        "evidence": [
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 1 Abs. 1",
+            "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-sachsen-anhalt",
+      "short": "MBG Sachsen-Anhalt",
+      "name": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "st-beteiligungsbericht-2021",
+          "location": "PDF-S. 171",
+          "extract": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH",
+          "asOf": "2021-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "mbg-st-gremien",
+          "location": "Gesellschafter der MBG",
+          "extract": "Unsere Gesellschafter und Partner sind Kammern, Verbände, Versicherungen und Kreditinstitute."
+        }
+      ],
+      "structure": "teilweise"
+    },
+    {
+      "id": "sbv",
+      "short": "SBV",
+      "name": "Sparkassenbeteiligungsverband Sachsen-Anhalt",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "SBV"
+        },
+        {
+          "source": "spk-magdeburg-ja-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+          "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt, Magdeburg",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt, Magdeburg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "landkreis-harz-harzsparkasse",
+      "source": "landkreis-harz",
+      "target": "harzsparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-harz-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Harz."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Harzsparkasse […] Träger Landkreis Harz"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "harzsparkasse-osv",
+      "source": "harzsparkasse",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 161 · PDF-S. 4",
+            "extract": "Harzsparkasse · Wernigerode · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "landkreis-boerde-kreissparkasse-boerde",
+      "source": "landkreis-boerde",
+      "target": "kreissparkasse-boerde",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-boerde-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Börde."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+            "extract": "Kreissparkasse Börde […] Träger Landkreis Börde"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-boerde-osv",
+      "source": "kreissparkasse-boerde",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 208 · PDF-S. 5",
+            "extract": "Kreissparkasse Börde · Haldensleben · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "burgenlandkreis-sparkasse-burgenlandkreis",
+      "source": "burgenlandkreis",
+      "target": "sparkasse-burgenlandkreis",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-burgenland-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Burgenlandkreis."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse Burgenlandkreis […] Träger Burgenlandkreis"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-burgenlandkreis-osv",
+      "source": "sparkasse-burgenlandkreis",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 176 · PDF-S. 4",
+            "extract": "Sparkasse Burgenlandkreis · Zeitz · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "stadt-dessau-rosslau-stadtsparkasse-dessau",
+      "source": "stadt-dessau-rosslau",
+      "target": "stadtsparkasse-dessau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-dessau-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Träger der Sparkasse ist die Stadt Dessau-Roßlau."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Stadtsparkasse Dessau […] Träger Stadt Dessau-Roßlau"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadtsparkasse-dessau-osv",
+      "source": "stadtsparkasse-dessau",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 303 · PDF-S. 7",
+            "extract": "Stadtsparkasse Dessau · Dessau · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "landkreis-mansfeld-suedharz-sparkasse-mansfeld-suedharz",
+      "source": "landkreis-mansfeld-suedharz",
+      "target": "sparkasse-mansfeld-suedharz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-msh-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Mansfeld-Südharz."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Sparkasse Mansfeld-Südharz […] Träger Landkreis Mansfeld-Südharz"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-mansfeld-suedharz-osv",
+      "source": "sparkasse-mansfeld-suedharz",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 244 · PDF-S. 6",
+            "extract": "Sparkasse Mansfeld-Südharz · Lutherstadt Eisleben · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "landkreis-anhalt-bitterfeld-kreissparkasse-anhalt-bitterfeld",
+      "source": "landkreis-anhalt-bitterfeld",
+      "target": "kreissparkasse-anhalt-bitterfeld",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-abi-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Anhalt-Bitterfeld."
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+            "extract": "Kreissparkasse Anhalt-Bitterfeld […] Träger Landkreis Anhalt-Bitterfeld"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-anhalt-bitterfeld-osv",
+      "source": "kreissparkasse-anhalt-bitterfeld",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 210 · PDF-S. 5",
+            "extract": "Kreissparkasse Anhalt-Bitterfeld · Bitterfeld · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "landkreis-wittenberg-sparkasse-wittenberg",
+      "source": "landkreis-wittenberg",
+      "target": "sparkasse-wittenberg",
+      "context": [
+        {
+          "source": "spk-wittenberg-lagebericht-2017",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Landkreis Wittenberg.",
+          "asOf": "2017-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Sparkasse Wittenberg […] Träger Landkreis Wittenberg"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-wittenberg-osv",
+      "source": "sparkasse-wittenberg",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 242 · PDF-S. 6",
+            "extract": "Sparkasse Wittenberg · Lutherstadt Wittenberg · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "altmarkkreis-salzwedel-sparkasse-altmark-west",
+      "source": "altmarkkreis-salzwedel",
+      "target": "sparkasse-altmark-west",
+      "context": [
+        {
+          "source": "spk-altmark-west-gb-2015",
+          "location": "PDF-S. 2",
+          "extract": "Träger der Sparkasse Altmark West ist der Altmarkkreis Salzwedel.",
+          "asOf": "2015-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+            "extract": "Sparkasse Altmark West […] Träger Landkreis Altmarkkreis Salzwedel"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-altmark-west-osv",
+      "source": "sparkasse-altmark-west",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 293 · PDF-S. 7",
+            "extract": "Sparkasse Altmark West · Salzwedel · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "landkreis-stendal-kreissparkasse-stendal",
+      "source": "landkreis-stendal",
+      "target": "kreissparkasse-stendal",
+      "context": [
+        {
+          "source": "spk-stendal-offenlegung-2015",
+          "location": "PDF-S. 7",
+          "extract": "durch den Kreistag des Landkreises Stendal als Träger der Sparkasse entsandt",
+          "asOf": "2015-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Kreissparkasse Stendal […] Träger Landkreis Stendal"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-stendal-osv",
+      "source": "kreissparkasse-stendal",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 273 · PDF-S. 7",
+            "extract": "Kreissparkasse Stendal · Stendal · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "salzlandkreis-salzlandsparkasse",
+      "source": "salzlandkreis",
+      "target": "salzlandsparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Salzlandsparkasse […] Träger Salzlandkreis"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "salzlandsparkasse-osv",
+      "source": "salzlandsparkasse",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 155 · PDF-S. 4",
+            "extract": "Salzlandsparkasse · Bernburg · OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keine Werte; ein Jahresabschluss 2025 der Sparkasse mit Anteilsbesitz lag nicht vor."
+    },
+    {
+      "id": "stadt-halle-saalesparkasse",
+      "source": "stadt-halle",
+      "target": "saalesparkasse",
+      "context": [
+        {
+          "source": "halle-beteiligungsbericht-2023",
+          "location": "Saalesparkasse · PDF-S. 667",
+          "extract": "Träger der Saalesparkasse sind die Stadt Halle (Saale) und der Landkreis Saalekreis.",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saalekreis-saalesparkasse",
+      "source": "saalekreis",
+      "target": "saalesparkasse",
+      "context": [
+        {
+          "source": "halle-beteiligungsbericht-2023",
+          "location": "Saalesparkasse · PDF-S. 667",
+          "extract": "Träger der Saalesparkasse sind die Stadt Halle (Saale) und der Landkreis Saalekreis.",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 53",
+            "extract": "Saalesparkasse […] Träger Stadt Halle (Saale) Landkreis Saalekreis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saalesparkasse-osv",
+      "source": "saalesparkasse",
+      "target": "osv",
+      "context": [
+        {
+          "source": "halle-beteiligungsbericht-2023",
+          "location": "Saalesparkasse · d) Beteiligungen · PDF-S. 662",
+          "extract": "Ostdeutscher Sparkassenverband 4,07",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 66 · PDF-S. 2",
+            "extract": "Saalesparkasse · Halle (Saale) · OSV"
+          }
+        ]
+      },
+      "open": "Anteil am Stammkapital des OSV: 4,07 % zum 31.12.2023 laut Beteiligungsbericht der Stadt Halle 2023, PDF-S. 662. Ein Wert zum 31.12.2025 liegt nicht vor und ist deshalb nicht erfasst."
+    },
+    {
+      "id": "zv-sparkasse-magdeburg-sparkasse-magdeburg",
+      "source": "zv-sparkasse-magdeburg",
+      "target": "sparkasse-magdeburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Lagebericht · PDF-S. 26",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse MagdeBurg, vertreten wird dieser durch Mitglieder der Landeshauptstadt Magdeburg und des Landkreises Jerichower Land.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-magdeburg-zv-sparkasse-magdeburg",
+      "source": "stadt-magdeburg",
+      "target": "zv-sparkasse-magdeburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+          },
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Lagebericht · PDF-S. 26",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse MagdeBurg, vertreten wird dieser durch Mitglieder der Landeshauptstadt Magdeburg und des Landkreises Jerichower Land.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+          }
+        ]
+      },
+      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung war beim Landkreis Jerichower Land nicht abrufbar; in den Jahresabschlüssen 2021, 2024 und 2025 der Sparkasse steht er nicht."
+    },
+    {
+      "id": "landkreis-jerichower-land-zv-sparkasse-magdeburg",
+      "source": "landkreis-jerichower-land",
+      "target": "zv-sparkasse-magdeburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+          },
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Lagebericht · PDF-S. 26",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse MagdeBurg, vertreten wird dieser durch Mitglieder der Landeshauptstadt Magdeburg und des Landkreises Jerichower Land.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "st-osv-jahresbericht-2025",
+            "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 52",
+            "extract": "Sparkasse MagdeBurg […] Träger Sparkassenzweckverband für die Sparkasse MagdeBurg, bestehend aus: Landeshauptstadt Magdeburg, Landkreis Jerichower Land"
+          }
+        ]
+      },
+      "open": "Der Anteil am Zweckverband ist offen. Die Verbandssatzung war beim Landkreis Jerichower Land nicht abrufbar; in den Jahresabschlüssen 2021, 2024 und 2025 der Sparkasse steht er nicht."
+    },
+    {
+      "id": "sparkasse-magdeburg-osv",
+      "source": "sparkasse-magdeburg",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "st-osv-satzung-2024",
+            "location": "§ 4 Abs. 1 · PDF-S. 5",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "st-dsgv-rangliste-2025",
+            "location": "Rang 122 · PDF-S. 3",
+            "extract": "Sparkasse MagdeBurg · Magdeburg · OSV"
+          }
+        ]
+      },
+      "quote": {
+        "value": 262,
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin […] 2,62",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-magdeburg-sbv",
+      "source": "sparkasse-magdeburg",
+      "target": "sbv",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt, Magdeburg […] 12,68",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1268,
+        "evidence": [
+          {
+            "source": "spk-magdeburg-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt, Magdeburg […] 12,68",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "st-ib-sachsen-anhalt",
+      "source": "st",
+      "target": "ib-sachsen-anhalt",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 2 Abs. 1",
+            "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+          }
+        ]
+      },
+      "soleHolder": true,
+      "note": {
+        "value": "Bis 28.02.2023 war die Investitionsbank eine teilrechtsfähige Anstalt in der Anstalt der NORD/LB; seit 01.03.2023 ist sie eine eigenständige Anstalt des öffentlichen Rechts in Trägerschaft des Landes.",
+        "evidence": [
+          {
+            "source": "nordlb-aoer-2023",
+            "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+            "extract": "Die Investitionsbank Sachsen-Anhalt (IB), bisher Teil der NORD/LB als teilrechtsfähige Anstalt in der Anstalt, wurde zum 1. März 2023",
+            "asOf": null,
+            "to": "2023-02-28"
+          },
+          {
+            "source": "nordlb-aoer-2023",
+            "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+            "extract": "Die IB bildet ab diesem Zeitpunkt eine rechtlich eigenständige Förderbank.",
+            "from": "2023-03-01"
+          },
+          {
+            "source": "ib-errg-lexaris",
+            "location": "§ 22 Abs. 1",
+            "extract": "wird zum 1. März 2023 auf die nach § 1 Abs. 1 errichtete Investitionsbank Sachsen-Anhalt übergeleitet.",
+            "from": "2023-03-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "osv-buergschaftsbank-sachsen-anhalt",
+      "source": "osv",
+      "target": "buergschaftsbank-sachsen-anhalt",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbst-gremien",
+            "location": "Gesellschafter",
+            "extract": "OSV Ostdeutscher Sparkassenverband, Berlin"
+          }
+        ]
+      },
+      "note": {
+        "value": "Zum 31.12.2021 hielt der OSV 9,29 % des gezeichneten Kapitals.",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Bürgschaftsbank Sachsen-Anhalt · Gesellschafter · PDF-S. 173",
+            "extract": "(Ostdeutscher Sparkassenverband) […] 780,00 9,29",
+            "asOf": "2021-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "oesa-feuer-buergschaftsbank-sachsen-anhalt",
+      "source": "oesa-feuer",
+      "target": "buergschaftsbank-sachsen-anhalt",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbst-gremien",
+            "location": "Gesellschafter",
+            "extract": "Öffentliche Feuerversicherung Sachsen-Anhalt, Magdeburg"
+          }
+        ]
+      },
+      "note": {
+        "value": "Zum 31.12.2021 hielt die ÖSA Feuer 6,19 % des gezeichneten Kapitals.",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Bürgschaftsbank Sachsen-Anhalt · Gesellschafter · PDF-S. 173",
+            "extract": "Öffentliche Feuerversicherung Sachsen-Anhalt 520,00 6,19",
+            "asOf": "2021-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "nordlb-mbg-sachsen-anhalt",
+      "source": "nordlb",
+      "target": "mbg-sachsen-anhalt",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-st-gremien",
+            "location": "Gesellschafter der MBG",
+            "extract": "NORD/LB Norddeutsche Landesbank -Girozentrale-, Hannover"
+          }
+        ]
+      },
+      "note": {
+        "value": "Zum 31.12.2021 hielt die NORD/LB 19,84 % des gezeichneten Kapitals.",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Mittelständische Beteiligungsgesellschaft · Träger · PDF-S. 174",
+            "extract": "Norddeutsche Landesbank (NORD/LB) 1.280,00 19,84",
+            "asOf": "2021-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    },
+    {
+      "id": "oesa-feuer-mbg-sachsen-anhalt",
+      "source": "oesa-feuer",
+      "target": "mbg-sachsen-anhalt",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-st-gremien",
+            "location": "Gesellschafter der MBG",
+            "extract": "Öffentliche Feuerversicherung Sachsen-Anhalt, Magdeburg"
+          }
+        ]
+      },
+      "note": {
+        "value": "Zum 31.12.2021 hielt die ÖSA Feuer 3,97 % des gezeichneten Kapitals.",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Mittelständische Beteiligungsgesellschaft · Träger · PDF-S. 174",
+            "extract": "Öffentliche Feuerversicherung Sachsen-Anhalt 256,00 3,97",
+            "asOf": "2021-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Sachsen-Anhalt",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "Sparkassen mit Sitz in Sachsen-Anhalt zum 31.12.2025: 12 Institute der DSGV-Rangliste 2025 mit Verbandskürzel OSV.",
+      "reason": "12 von 12 Sparkassen sind mit Trägern und OSV-Mitgliedschaft erfasst. Offen sind die Anteile am Zweckverband Magdeburg, die Anteile am OSV (belegt nur Sparkasse MagdeBurg) und am SBV zum 31.12.2025 (belegt nur Sparkasse MagdeBurg), die Satzung der Salzlandsparkasse und die Sitzangabe der Salzlandsparkasse. Stimm- und Organrechte sind nicht erfasst.",
+      "evidence": [
+        {
+          "source": "st-dsgv-rangliste-2025",
+          "location": "Rang 66 · PDF-S. 2",
+          "extract": "Saalesparkasse · Halle (Saale) · OSV"
+        },
+        {
+          "source": "st-osv-jahresbericht-2025",
+          "location": "Sparkassen in Sachsen-Anhalt · PDF-S. 51",
+          "extract": "Sparkassen in Sachsen-Anhalt"
+        }
+      ],
+      "institutions": [
+        "osv",
+        "sbv",
+        "sparkasse-magdeburg",
+        "saalesparkasse",
+        "salzlandsparkasse",
+        "harzsparkasse",
+        "sparkasse-burgenlandkreis",
+        "kreissparkasse-boerde",
+        "kreissparkasse-anhalt-bitterfeld",
+        "sparkasse-wittenberg",
+        "sparkasse-mansfeld-suedharz",
+        "kreissparkasse-stendal",
+        "sparkasse-altmark-west",
+        "stadtsparkasse-dessau",
+        "stadt-halle",
+        "saalekreis",
+        "zv-sparkasse-magdeburg",
+        "stadt-magdeburg",
+        "landkreis-jerichower-land",
+        "salzlandkreis",
+        "landkreis-harz",
+        "burgenlandkreis",
+        "landkreis-boerde",
+        "landkreis-anhalt-bitterfeld",
+        "landkreis-wittenberg",
+        "landkreis-mansfeld-suedharz",
+        "landkreis-stendal",
+        "altmarkkreis-salzwedel",
+        "stadt-dessau-rosslau"
+      ]
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "group": "Investitionsbank Sachsen-Anhalt",
+      "relationship": "Trägerschaft",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "IB ErrG §§ 1, 2, 3, 5 und 22 sowie Geschäftsbericht 2023 der NORD/LB",
+      "reason": "Die Investitionsbank ist seit 01.03.2023 eine eigenständige Anstalt; das Trägerkapital hält das Land. Die Wiedergabe des Gesetzes ist privat; die amtliche Fundstelle war nicht abrufbar.",
+      "evidence": [
+        {
+          "source": "ib-errg-lexaris",
+          "location": "§ 2 Abs. 1",
+          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+        },
+        {
+          "source": "nordlb-aoer-2023",
+          "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+          "extract": "Die IB bildet ab diesem Zeitpunkt eine rechtlich eigenständige Förderbank.",
+          "from": "2023-03-01"
+        }
+      ]
+    }
+  ]
+}
