@@ -313,18 +313,17 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
 }) => {
   await page.goto(url);
   const { choose, toggle, figure, figures, line, network } = parts(page);
-  await choose("Stadt Stuttgart");
+  // Behind LBBW stands the Bürgschaftsbank Sachsen on the way to the MBG
+  // Sachsen, so the Land Hessen is the owner with nothing to hide.
+  await choose("Land Hessen");
   await expect(figures).toHaveCount(1);
   await show(page, "Vermögen");
   await expect(page.locator(".holdings p")).toHaveText(hint);
-  await expect(figures).toHaveCount(7);
-  await expect(figure("Stadt Stuttgart", "LBBW")).toHaveText("18,93 %");
-  expect(await dashes(line("Stadt Stuttgart", "LBBW"))).toBe("none");
-  const indirect = figure("Stadt Stuttgart", "Austria Beteiligung");
-  await expect(indirect).toHaveText("12,62 %");
-  expect(await dashes(line("Stadt Stuttgart", "Austria Beteiligung"))).not.toBe(
-    "none",
-  );
+  await expect(figure("Land Hessen", "Helaba")).toHaveText("30,07 %");
+  expect(await dashes(line("Land Hessen", "Helaba"))).toBe("none");
+  const indirect = figure("Land Hessen", "GLB");
+  await expect(indirect).toHaveText("3,37 %");
+  expect(await dashes(line("Land Hessen", "GLB"))).not.toBe("none");
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(hint);
@@ -349,7 +348,7 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await show(page, "Vermögen");
   for (const name of [
     "Kreissparkasse Kusel",
-    "LBBW",
+    "IB.SH",
     "Provinzial Leben Hannover",
     "Sparkasse Emden",
   ]) {
@@ -416,8 +415,9 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   const { choose, toggle, figures, network } = parts(page);
   for (const [name, count] of [
     ["NORD/LB", 21],
-    ["Land Baden-Württemberg", 8],
-    ["L-Bank", 8],
+    // Both reach the MBG Sachsen through LBBW, one figure more than before.
+    ["Land Baden-Württemberg", 9],
+    ["L-Bank", 9],
     ["Austria Beteiligung", 4],
     ["Landessparkasse zu Oldenburg", 16],
   ] as const) {
