@@ -33,3 +33,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [Stimmgewichte in Mitgliedschaften](../research/stimmgewichte-mitgliedschaften.md): was Satzungen zu Stimmen in Verbänden festlegen
 - [VGH Versicherungen](../research/vgh.md): Rechtsträger, Träger, Kapitalanteile und offene Anteile der Landschaften (#25)
 - [NORD/LB und HanBG](../research/nordlb-hanbg.md): erfasste und ausgelassene Beteiligungen und die Auslegung des ersten Aufnahmekriteriums für #50
+- [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51
