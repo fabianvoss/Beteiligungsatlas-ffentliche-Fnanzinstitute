@@ -1,6 +1,6 @@
 # Anteile der Sparkassen am Stammkapital des Sparkassenverbandes Niedersachsen (SVN)
 
-Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.2026. Die Werte sind noch nicht in die Daten übernommen und noch nicht unabhängig geprüft.
+Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.2026. Die Werte sind in die Daten übernommen. Jede Fundstelle wurde dabei am Original nachgesehen; die unabhängige Prüfung steht aus.
 
 **Bezugsgröße** jeder Quote ist das Stammkapital des SVN (Kapitalquote). Laut SVN beträgt es 619,56 Mio. € per 31.12.2025 ([Organe und Gremien](https://svn.sparkasse.de/verband/organe-und-gremien.html)).
 
@@ -8,9 +8,16 @@ Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.20
 
 ## Stand
 
-- 23 mit Quote für 2025, Summe dieser Quoten: 65,29 %
-- 4 nur mit älterem Wert (Hinweis)
+- 24 mit Quote für 2025, Summe dieser Quoten: 65,84 %
+- 3 nur mit älterem Wert (Hinweis); bei der LzO ist die Beteiligung für 2025 belegt
 - 10 ohne Fund
+
+## Nachträge aus der Erfassung
+
+- **Bad Pyrmont:** Der [Geschäftsbericht 2025](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/Pflicht_Veroeffentlichungen/gesch%C3%A4ftsbericht_2025.pdf?n=true) nennt 0,55 % (PDF-S. 54), gleicher Wortlaut wie 2022.
+- **LzO:** Der [Auszug 2025](https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Geschaeftsjahr_2025.pdf?n=true) (PDF-S. 13) bucht eine Sonderumlage des Verbands als nachträgliche Anschaffungskosten der Beteiligungen. Damit ist die Beteiligung belegt, die Höhe nicht.
+- **Hildesheim Goslar Peine:** Die Anteilsbesitztabelle 2024 steht auf PDF-S. 49, nicht 47. Den vollständigen Jahresabschluss 2025 kündigt die Sparkasse erst „nach formaler Bestätigung“ an.
+- **Zweite Suche** zu den zehn Sparkassen ohne Fund am 23./24.12.2026: Websites (Start- und Berichtsseiten) und Websuche ohne neuen Treffer. Der Jahresbericht 2025 aus Uelzen nennt kein Stammkapital. Der Ratsinformationsserver Wilhelmshaven war erneut nicht erreichbar. Unternehmensregister und Bundesanzeiger wurden nicht erneut versucht.
 
 ## Vollständige Verteilung
 
@@ -55,7 +62,7 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | 33 | Sparkasse Duderstadt | – | 0,61 % (2024) | 53 | [Bericht 2024](https://www.sparkasse-duderstadt.de/content/dam/myif/sk-duderstadt/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 34 | Sparkasse Einbeck | 0,58 % | – | 60 | [Bericht 2025](https://www.sparkasse-einbeck.de/content/dam/myif/sk-einbeck/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 35 | Stadtsparkasse Burgdorf | 0,38 % | – | 62 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/ssg_burgdorf_geschaeftsbericht_2025.pdf?stref=iconbox) |
-| 36 | Stadtsparkasse Bad Pyrmont | – | 0,55 % (2022) | 52 | [Bericht 2022](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true) |
+| 36 | Stadtsparkasse Bad Pyrmont | 0,55 % | 0,55 % (2022) | 52 | [Bericht 2022](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true) |
 | 37 | Stadtsparkasse Barsinghausen | 0,35 % | – | 40 | [Bericht 2025](https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf?stref=iconbox) |
 
 ## Belegauszüge
