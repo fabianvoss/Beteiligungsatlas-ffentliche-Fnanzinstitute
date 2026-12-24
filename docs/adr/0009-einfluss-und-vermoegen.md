@@ -28,7 +28,7 @@ Bei „Vermögen“ zählt die Treuhand am oberen Ende der Kette. Steht ein Treu
 
 ## Weg
 
-Ein Tipp auf Linie, Wert oder Institution am Ende zeigt statt des Netzes die Ketten von oben nach unten mit allen Zwischenstufen. Das Netz bleibt darunter bestehen, damit der Pfeil zurück zum selben Ausschnitt führt. Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten Institution mit belegtem Anteil; auf Träger dahinter weist nichts eigens hin. Steht ein Teil des Anteils im Netz bei einem anderen Endpunkt, sagt der Weg das selbst, denn seine Ketten ergeben dann mehr als die Zahl im Netz.
+Ein Tipp auf Linie, Wert oder Institution am Ende zeigt statt des Netzes die Ketten von oben nach unten mit allen Zwischenstufen. Das Netz bleibt darunter bestehen, damit der Pfeil zurück zum selben Ausschnitt führt. Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten Institution mit belegtem Anteil; auf Träger dahinter weist nichts eigens hin. Steht ein Teil des Anteils im Netz bei einem anderen Endpunkt, sagt der Weg das selbst, denn der Rechenweg enthält bei „Vermögen“ alle Ketten und ergibt dann mehr als die Zahl im Netz.
 
 ## Folgen
 

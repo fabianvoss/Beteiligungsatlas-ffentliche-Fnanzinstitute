@@ -70,7 +70,7 @@ Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Die Ge
 
 ### Weg
 
-In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: die Ketten von oben nach unten mit allen Zwischenstufen und ihren Anteilen. Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ die Zahl im Netz vom Weg ab, weil ein Teil bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: die Ketten von oben nach unten mit allen Zwischenstufen und ihren Anteilen. Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 
 Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter den Weg aus dem Netz, schließt er sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
