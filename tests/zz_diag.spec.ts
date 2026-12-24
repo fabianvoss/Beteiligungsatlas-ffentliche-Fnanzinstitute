@@ -3,75 +3,71 @@ import { pathToFileURL } from "node:url";
 
 const url = pathToFileURL("dist/index.html").href;
 
-test("diag frames", async ({ page }) => {
-  await page.goto(url);
-  for (const name of ["NORD/LB", "SVN"]) {
-    await page.getByRole("searchbox").fill(name);
-    await page.getByRole("searchbox").press("Enter");
-    await page.waitForTimeout(1500);
-    console.log(
-      "FRAME",
-      name,
-      await page.evaluate(async () => {
-        const frame = () => new Promise(requestAnimationFrame);
-        const start = performance.now();
-        let n = 0;
-        while (performance.now() - start < 2500) (await frame(), n++);
-        return Math.round((performance.now() - start) / n);
-      }),
-    );
-  }
-});
+const variants: Record<string, string> = {
+  base: "",
+  "no-glint": ".glint{display:none!important}",
+  "no-shadow": ".planet,.planet:before,.core{box-shadow:none!important}",
+  "no-backdrop":
+    "*,::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+  "no-text-shadow": "*{text-shadow:none!important}",
+  "no-planet-bg": ".planet{background:none!important}",
+  "no-stage-bg": ".stage{background:#05101f!important}",
+  "stage-hidden": "dialog ~ *, .stage{visibility:hidden!important}",
+  "all-plain":
+    "*,*:before,::backdrop{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-image:none!important}",
+};
 
-test("diag fonts", async ({ page }) => {
-  const source = (await import("node:fs")).readFileSync(
-    "node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
-  );
-  for (const delay of [0, 50, 300, 1500, 4000]) {
-    let deliver = () => {};
-    const drawn = new Promise<void>((resolve) => (deliver = resolve));
-    await page.route("https://schrift.test/**", async (route) => {
-      await drawn;
-      await route.fulfill({
-        body: source,
-        contentType: "font/woff2",
-        headers: { "access-control-allow-origin": "*" },
-      });
-    });
-    await page.goto("about:blank");
-    await page.setContent(
-      `<style>@font-face{font-family:Plex;src:url(https://schrift.test/${delay}.woff2);font-display:swap}p{font:500 12px Plex}</style><p>Text</p>`,
-    );
-    await page.waitForTimeout(delay);
-    await page.evaluate(() => {
-      const font = "500 12px Plex, Arial, sans-serif";
-      const log: unknown[] = ((window as any).log = []);
-      const note = (what: string) =>
-        log.push([
-          what,
-          Math.round(performance.now()),
-          document.fonts.check(font),
-          document.fonts.status,
-          [...document.fonts].map((f) => f.status).join(),
-        ]);
-      note("start");
-      document.fonts.addEventListener("loadingdone", () => note("done"));
-      document.fonts.load(font).then(
-        (f) => note("load " + f.length),
-        () => note("failed"),
-      );
-    });
-    await page.waitForTimeout(500);
-    await page.evaluate(() =>
-      (window as any).log.push(["deliver", Math.round(performance.now())]),
-    );
-    deliver();
+for (const motion of ["no-preference", "reduce"] as const)
+  test("diag " + motion, async ({ page }) => {
+    test.setTimeout(150000);
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto(url);
+    const search = page.getByRole("searchbox");
+    const measure = (label: string) =>
+      page
+        .evaluate(async (variants) => {
+          const frame = () => new Promise(requestAnimationFrame);
+          const results: string[] = [];
+          for (const [name, css] of Object.entries(variants)) {
+            const style = document.head.appendChild(
+              document.createElement("style"),
+            );
+            style.textContent = css;
+            for (let i = 0; i < 3; i++) await frame();
+            // Frames at rest.
+            let start = performance.now(),
+              n = 0;
+            while (performance.now() - start < 1000) (await frame(), n++);
+            const rest = (performance.now() - start) / n;
+            // A change that repaints, then the two frames a click waits for.
+            const toggle = document.querySelector<HTMLElement>(
+              "dialog summary, .holdings button",
+            );
+            let change = 0;
+            if (toggle) {
+              start = performance.now();
+              for (let i = 0; i < 4; i++) {
+                toggle.click();
+                await frame();
+                await frame();
+              }
+              change = (performance.now() - start) / 4;
+            }
+            results.push(
+              name + "=" + Math.round(rest) + "/" + Math.round(change),
+            );
+            style.remove();
+          }
+          return results.join(" ");
+        }, variants)
+        .then((r) => console.log("FRAME", motion, label, r));
+    for (const name of ["NORD/LB", "SVN"]) {
+      await search.fill(name);
+      await search.press("Enter");
+      await page.waitForTimeout(1500);
+      await measure(name);
+    }
+    await page.getByRole("button", { name: "Profil öffnen" }).click();
     await page.waitForTimeout(1500);
-    console.log(
-      "FONTS",
-      delay,
-      JSON.stringify(await page.evaluate(() => (window as any).log)),
-    );
-    await page.unroute("https://schrift.test/**");
-  }
-});
+    await measure("dialog");
+  });

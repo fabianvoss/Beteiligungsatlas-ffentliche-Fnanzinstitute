@@ -32,9 +32,12 @@ export async function renderAtlas(page: Page, fixture: object) {
     ],
   });
   await page.setContent('<div id="root"></div>');
-  for (const file of outputFiles) {
+  // Styles first, as in the built page: a canvas must not be drawn before the
+  // browser knows the font it is meant to carry.
+  for (const file of outputFiles)
     if (file.path.endsWith(".css"))
       await page.addStyleTag({ content: file.text });
-    else await page.addScriptTag({ content: file.text });
-  }
+  for (const file of outputFiles)
+    if (!file.path.endsWith(".css"))
+      await page.addScriptTag({ content: file.text });
 }
