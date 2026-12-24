@@ -408,7 +408,9 @@ function Help() {
         Verbindungen stehen die Institutionen in Spalten neben der gewählten,
         die Prozentzahl unter dem Namen. Sind es zu viele für alle Namen, stehen
         sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil alle
-        Verbindungen.
+        Verbindungen. In Spalten und auf Ringen bleiben die übrigen
+        Institutionen ausgeblendet, erst weit verkleinert erscheint das ganze
+        Netz als Lichtpunkte.
       </p>
       <h3>Farben und Zeichen</h3>
       {phone && (

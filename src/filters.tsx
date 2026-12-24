@@ -44,7 +44,16 @@ export function RelationshipFilters({
   if (availableKinds.length <= 1) return null;
   return (
     <details className="relationship-filters">
-      <summary title="Beziehungen filtern">
+      {/* The name, where the button shows nothing but the sign. */}
+      <summary
+        title="Beziehungen filtern"
+        aria-label={
+          "Beziehungen filtern" +
+          (hiddenKinds.length
+            ? `, ${availableKinds.length - hiddenKinds.length} von ${availableKinds.length} Arten`
+            : "")
+        }
+      >
         <SlidersHorizontal size={18} />
         <span className="on-wide">Filter</span>
         {hiddenKinds.length > 0 && (

@@ -587,6 +587,7 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
       (x) => Math.min(from, to) + 5 < x && x < Math.max(from, to) - 5,
     ),
   ).toBe(true);
+  await expect(company).toBeVisible();
   await expect(company).toBeInViewport();
 });
 
