@@ -1,12 +1,5 @@
 import { useId, useMemo, useRef } from "react";
-import {
-  ArrowRight,
-  ArrowUpDown,
-  ChevronRight,
-  CircleAlert,
-  Percent,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, CircleAlert } from "lucide-react";
 import {
   associationFigure,
   associationLabel,
@@ -15,7 +8,6 @@ import {
   combinedQuote,
   euro,
   percent,
-  soleHolderText,
   stakeOf,
 } from "./model.ts";
 import type { CapitalShare, OpenReason, Share } from "./shares.ts";
@@ -121,59 +113,7 @@ export function IndirectShares({ id, select }: { id: string; select: Select }) {
           select={select}
         />
       ))}
-      <button
-        className="outline"
-        onClick={() =>
-          select({ kind: "share", [holders.length ? "target" : "source"]: id })
-        }
-      >
-        <Percent size={15} /> Beteiligung berechnen
-      </button>
     </section>
-  );
-}
-
-function Picker({
-  label,
-  value,
-  linked,
-  exclude,
-  change,
-}: {
-  label: string;
-  value?: string;
-  linked: string[];
-  exclude?: string;
-  change: (id: string) => void;
-}) {
-  const others = atlas.graph.institutions
-    .map((i) => i.id)
-    .filter((id) => id !== exclude && !linked.includes(id));
-  const options = (ids: string[]) =>
-    ids.toSorted(alphabetical).map((id) => (
-      <option key={id} value={id}>
-        {short(id)}
-      </option>
-    ));
-  return (
-    <label>
-      {label}
-      <select value={value ?? ""} onChange={(e) => change(e.target.value)}>
-        <option value="" disabled>
-          Institution wählen
-        </option>
-        {linked.length > 0 ? (
-          <>
-            <optgroup label="Über Anteile verbunden">
-              {options(linked)}
-            </optgroup>
-            <optgroup label="Weitere Institutionen">{options(others)}</optgroup>
-          </>
-        ) : (
-          options(others)
-        )}
-      </select>
-    </label>
   );
 }
 
@@ -293,7 +233,7 @@ function Limits({ share }: { share: CapitalShare }) {
           <p key={s.id}>{combinedQuote(atlas.relationship(s.id))}</p>
         ))}
       {share.trusts.map((r) => (
-        <p key={r.id}>{steps.size ? trustee(r) : trustText(r)}</p>
+        <p key={r.id}>{trustee(r)}</p>
       ))}
       {noted && !share.open.length && (
         <p>Der Rechenweg enthält eine Einordnung dazu.</p>
@@ -407,24 +347,6 @@ function Result({
   show: (reason: number) => void;
 }) {
   const { total, direct, indirect, known } = share;
-  /** Sole holders on the way whose target is measured by the capital of others. */
-  const superseded = new Set(
-    share.institutional.paths.flat().filter((r) => r.soleHolder && !stakeOf(r)),
-  );
-  if (total.state === "nicht erfasst")
-    return (
-      <section className="balance share-result" aria-label="Ergebnis">
-        <b>Kein Anteil erfasst</b>
-        <p>
-          Im Bestand führt keine Kette von Anteilen von {short(share.source)} zu{" "}
-          {short(share.target)}. Das schließt eine Beteiligung nicht aus.
-        </p>
-        {[...superseded].map((r) => (
-          <p key={r.id}>{soleHolderText(r)}</p>
-        ))}
-        <Limits share={share} />
-      </section>
-    );
   const partly = total.state === "offen" && known.state === "berechnet";
   const steps = share.paths.flatMap((p) => p.steps);
   const associations = steps
@@ -879,152 +801,23 @@ function Calculation({
   );
 }
 
-/** Without a selection every indirect holding, otherwise every pair matching the chosen side. */
-function Overview({
-  source,
-  target,
-  select,
-}: {
-  source?: string;
-  target?: string;
-  select: Select;
-}) {
-  const heading = useId();
-  const { calculated, open } = useMemo(() => {
-    const pairs = target
-      ? atlas
-          .capitalChains(target)
-          .holders.map(({ id }) => ({ source: id, target }))
-      : source
-        ? atlas
-            .capitalChains(source)
-            .investments.map(({ id }) => ({ source, target: id }))
-        : atlas.graph.institutions.flatMap(({ id }) =>
-            atlas
-              .capitalChains(id)
-              .holders.filter((holder) => holder.indirect)
-              .map((holder) => ({ source: holder.id, target: id })),
-          );
-    pairs.sort(
-      (a, b) =>
-        alphabetical(a.source, b.source) || alphabetical(a.target, b.target),
-    );
-    const isOpen = (pair: (typeof pairs)[number]) =>
-      atlas.capitalShare(pair.source, pair.target).total.state === "offen";
-    return {
-      calculated: pairs.filter((pair) => !isOpen(pair)),
-      open: pairs.filter(isOpen),
-    };
-  }, [source, target]);
-  const chosen = target ?? source;
-  if (!calculated.length && !open.length)
-    return chosen ? (
-      <p>
-        {target
-          ? `Im Bestand ist kein Anteil an ${short(target)} erfasst.`
-          : `Im Bestand ist kein Anteil von ${short(chosen)} erfasst.`}
-      </p>
-    ) : null;
-  const rows = (pairs: typeof calculated) =>
-    pairs.map((pair) => (
-      <ShareRow
-        key={pair.source + " " + pair.target}
-        {...pair}
-        label={`${short(pair.source)} an ${short(pair.target)}`}
-        select={select}
-      />
-    ));
-  return (
-    <section aria-labelledby={heading}>
-      <h3 id={heading}>Gesamtanteile</h3>
-      <p>
-        {target
-          ? `Alle erfassten Beteiligten an ${short(target)}.`
-          : source
-            ? `Alle erfassten Beteiligungen von ${short(source)}.`
-            : "Alle Institutionen, die über Zwischengesellschaften oder Zweckverbände beteiligt sind."}{" "}
-        Angegeben ist der Gesamtanteil, unmittelbar und mittelbar, soweit
-        erfasst.
-      </p>
-      {rows(calculated)}
-      {open.length > 0 && (
-        <details className="share-open">
-          <summary>
-            {open.length === 1
-              ? "1 offener Gesamtanteil"
-              : `${open.length} offene Gesamtanteile`}
-          </summary>
-          {rows(open)}
-        </details>
-      )}
-    </section>
-  );
-}
-
 export function ShareCalculation({
   source,
   target,
-  change,
   select,
 }: {
-  source?: string;
-  target?: string;
-  change: Select;
+  source: string;
+  target: string;
   select: Select;
 }) {
-  const pickers = useRef<HTMLDivElement>(null);
-  const ids = (list: { id: string }[]) => list.map((i) => i.id);
   return (
     <>
-      <h2>Beteiligung berechnen</h2>
+      <h2>Berechnete Beteiligung</h2>
       <p>
         Welchen Anteil hat eine Institution an einer anderen, unmittelbar und
         über Zwischengesellschaften oder Zweckverbände?
       </p>
-      <div className="share-pickers" ref={pickers}>
-        <Picker
-          label="Wer hält Anteile?"
-          value={source}
-          exclude={target}
-          linked={target ? ids(atlas.capitalChains(target).holders) : []}
-          change={(id) => change({ kind: "share", source: id, target })}
-        />
-        <button
-          aria-label="Richtung tauschen"
-          title="Richtung tauschen"
-          onClick={() =>
-            change({ kind: "share", source: target, target: source })
-          }
-        >
-          <ArrowUpDown size={17} />
-        </button>
-        <Picker
-          label="An wem?"
-          value={target}
-          exclude={source}
-          linked={source ? ids(atlas.capitalChains(source).investments) : []}
-          change={(id) => change({ kind: "share", source, target: id })}
-        />
-      </div>
-      {(source || target) && (
-        <button
-          className="outline share-reset"
-          onClick={() => {
-            change({ kind: "share" });
-            pickers.current?.querySelector("select")?.focus();
-          }}
-        >
-          <RotateCcw size={14} /> Auswahl zurücksetzen
-        </button>
-      )}
-      {source && target ? (
-        <Calculation
-          share={atlas.capitalShare(source, target)}
-          select={select}
-        />
-      ) : (
-        <Overview source={source} target={target} select={select} />
-      )}
+      <Calculation share={atlas.capitalShare(source, target)} select={select} />
     </>
   );
 }
