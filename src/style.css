@@ -209,11 +209,7 @@ main {
   gap: 1px;
 }
 .glass button {
-  padding: 9px 17px;
   border-radius: 32px;
-  font-size: 14px;
-  font-weight: 450;
-  color: #b8bac8;
   transition:
     background 0.22s,
     color 0.22s;
@@ -705,11 +701,6 @@ details {
 @media (min-width: 881px) and (max-width: 1050px) {
   .legend {
     gap: 12px;
-    font-size: 12px;
-  }
-  .glass button {
-    font-size: 13px;
-    padding: 9px 13px;
   }
   .zoom button {
     padding: 8px;
@@ -721,14 +712,9 @@ details {
 @media (max-width: 880px) {
   .legend {
     gap: 11px;
-    font-size: 12px;
   }
   .legend span {
     gap: 5px;
-  }
-  .glass button {
-    padding: 8px 12px;
-    font-size: 13px;
   }
   .zoom button {
     padding: 7px;
@@ -1053,8 +1039,8 @@ details {
   }
   .map .focused .heading > .preview {
     flex-direction: row;
-    align-items: center;
     justify-content: flex-start;
+    gap: 2px;
   }
   .preview .back {
     width: 40px;

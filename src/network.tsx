@@ -506,6 +506,8 @@ export function Network({
         .sort((a, b) => a.layer - b.layer);
   // A line without a figure has a place to tap instead, names keep clear of both.
   const figures = distant ? [] : links.filter((link) => link.direct);
+  /** Whether the rest of the net is in the picture, which dense nets leave out. */
+  const restShown = distant || (beyond && !dense);
   const isDim = (id: string) => !!active && !isMember(id);
   const named = distant ? [] : visible.filter(({ id }) => !isDim(id));
   /** Where a name stands if nothing is in the way. Independent of the panning. */
@@ -1111,7 +1113,7 @@ export function Network({
         {Object.entries(categories)
           .filter(([kind]) =>
             graph.institutions.some(
-              (node) => node.kind === kind && (beyond || isMember(node.id)),
+              (node) => node.kind === kind && (restShown || isMember(node.id)),
             ),
           )
           .map(([, c]) => (
