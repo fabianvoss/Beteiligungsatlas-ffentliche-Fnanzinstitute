@@ -651,3 +651,27 @@ test("HanBG: Alleingesellschafter und Stammkapital im aktuellen Datenstand; hist
   assert.equal(reference.profile("hanbg").structure.status, "nicht erfasst");
   assert.ok(!reference.graph.relationships.some((r) => r.id === "ni-hanbg"));
 });
+
+test("Gemeinsame Einträge gelten unabhängig von der Reihenfolge ihrer Felder als gleich", () => {
+  const reversed = (value: unknown): unknown =>
+    Array.isArray(value)
+      ? value.map(reversed)
+      : value && typeof value === "object"
+        ? Object.fromEntries(
+            Object.entries(value)
+              .reverse()
+              .map(([key, inner]) => [key, reversed(inner)]),
+          )
+        : value;
+  const relationship = snapshot.relationships[0];
+  const merged = composeSnapshot(snapshot, {
+    relationships: [reversed(relationship)],
+  });
+  assert.equal(merged.relationships.length, snapshot.relationships.length);
+  const deviating = structuredClone(relationship);
+  deviating.capital.evidence[0].source += "-anders";
+  assert.throws(
+    () => composeSnapshot(snapshot, { relationships: [reversed(deviating)] }),
+    /Widersprüchliche Einträge/,
+  );
+});
