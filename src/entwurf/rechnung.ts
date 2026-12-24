@@ -152,6 +152,10 @@ export function einflussAn(netz: Netz, wer: string, ziel: string) {
     : undefined;
 }
 
+/** Der ganze Anteil, auch wenn das Netz des Atlas einen Teil an anderer Stelle zeigt. */
+const ganz = (s: { source: string; target: string }) =>
+  atlas.capitalShare(s.source, s.target);
+
 /** Eigentümer nach Vermögen: durchgerechnet wie heute, Treuhand beim Treugeber. */
 export function vermoegenEigentuemer(ziel: string): Posten[] {
   const teile = atlas
@@ -159,12 +163,13 @@ export function vermoegenEigentuemer(ziel: string): Posten[] {
     .stakes.filter((s) => s.target === ziel)
     .map((s) => {
       const geber = treuhand.get(s.source);
-      const bekannt = s.share.total.bp ?? s.share.known.bp;
+      const share = ganz(s);
+      const bekannt = share.total.bp ?? share.known.bp;
       return {
         id: geber ?? s.source,
         bp: bekannt,
         ueber: geber ? s.source : undefined,
-        mindestens: s.share.total.bp === null && bekannt !== null,
+        mindestens: share.total.bp === null && bekannt !== null,
       };
     });
   return sammeln(teile).map((p) => ({
@@ -183,12 +188,13 @@ export function beteiligungen(
     .stakes.filter((s) => s.source === id)
     .flatMap((s) => {
       if (sicht === "vermoegen") {
-        const bp = s.share.total.bp ?? s.share.known.bp;
+        const share = ganz(s);
+        const bp = share.total.bp ?? share.known.bp;
         return [
           {
             id: s.target,
             bp,
-            mindestens: s.share.total.bp === null && bp !== null,
+            mindestens: share.total.bp === null && bp !== null,
           },
         ];
       }

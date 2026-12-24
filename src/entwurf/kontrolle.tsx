@@ -17,7 +17,6 @@ import {
   ansichtFuer,
   faelle,
   name,
-  netzFuer,
   prozent,
   rechenweg,
   vermerke,
@@ -26,6 +25,7 @@ import {
   type Eintrag,
   type Schritt,
 } from "./daten.ts";
+import { bestand } from "./rechnung.ts";
 
 function Ring({ id }: { id: string }) {
   const { Icon, color } = category(id);
@@ -340,7 +340,6 @@ const start = () => {
     wegart: q.get("wegart") === "B" ? "B" : "A",
     auf: q.get("auf") ?? "",
     rechnung: q.get("rechnung") ? "1" : "",
-    ticket: q.get("ticket") ? "1" : "",
   };
 };
 
@@ -357,18 +356,16 @@ function App() {
     history.replaceState(null, "", "?" + q);
   }, [s]);
   const ziel = faelle.find((f) => f.id === s.fall)!.ziel;
-  const ticket = !!s.ticket && ziel === "saarlb";
   const { oben, unten } = useMemo(
-    () => ansichtFuer(s.ansicht, ziel, ticket),
-    [s.ansicht, ziel, ticket],
+    () => ansichtFuer(s.ansicht, ziel),
+    [s.ansicht, ziel],
   );
-  const netz = netzFuer(ticket);
   const hoch = oben.some((e) => e.id === s.auf && e.weg);
   const auf = hoch || unten.some((e) => e.id === s.auf && e.weg) ? s.auf : "";
   const [von, zu] = hoch ? [auf, ziel] : [ziel, auf];
-  const list = auf ? wege(netz, s.ansicht, von, zu) : [];
+  const list = auf ? wege(bestand, s.ansicht, von, zu) : [];
   const saetze = auf
-    ? rechenweg(netz, s.ansicht, von, zu, ticket)
+    ? rechenweg(bestand, s.ansicht, von, zu)
     : ([] as string[]);
   const knopf = (ansicht: Ansicht) =>
     setze({
@@ -528,15 +525,6 @@ function App() {
           ]}
           setze={(wegart) => setze({ wegart })}
         />
-        {ziel === "saarlb" && (
-          <button
-            className="beispiel"
-            aria-pressed={ticket}
-            onClick={() => setze({ ticket: ticket ? "" : "1", auf: "" })}
-          >
-            Stand 2022
-          </button>
-        )}
       </nav>
     </div>
   );

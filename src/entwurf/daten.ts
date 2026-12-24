@@ -29,26 +29,18 @@ export const name = (id: string) =>
 export const prozent = (bp: number | null) =>
   bp === null ? "offen" : percent(bp).replace(/,00 %$/, " %");
 
-/** Das Beispiel aus dem Ticket: Quoten an der SaarLB aus anderen Ständen. */
-const andererStand = new Map(
-  saarlb.relationships
-    .filter((r) => r.target === "saarlb")
-    .map((r) => [r.source, r.quote!.value]),
-);
-export const netzFuer = (ticket: boolean): Netz =>
-  ticket
-    ? (id) =>
-        bestand(id).map((h) =>
-          id === "saarlb"
-            ? { source: h.source, bp: andererStand.get(h.source) ?? h.bp }
-            : h,
-        )
-    : bestand;
+/** Quoten an der SaarLB aus anderen Ständen; sie stehen nur im Profil. */
 const stand: Record<string, string> = {
-  sl: "Stand 31.12.2022",
-  svsaar: "Stand 31.12.2022",
-  "srv-kg": "Stand 30.09.2025/26",
+  sl: "31.12.2022",
+  svsaar: "31.12.2022",
+  "srv-kg": "30.09.2025/26",
 };
+const aeltere = saarlb.relationships
+  .filter((r) => r.target === "saarlb" && stand[r.source] && r.quote)
+  .map(
+    (r) =>
+      `${name(r.source)}: ${prozent(r.quote!.value)}, Stand ${stand[r.source]}, zum 31.12.2025 nicht belegt.`,
+  );
 
 export type Eintrag = {
   id: string;
@@ -64,7 +56,7 @@ export type Eintrag = {
 
 const blau = relationshipColors.Kapitalbeteiligung;
 
-export function ansichtFuer(ansicht: Ansicht, ziel: string, ticket: boolean) {
+export function ansichtFuer(ansicht: Ansicht, ziel: string) {
   if (ansicht === "standard") {
     const eintrag = (
       r: (typeof atlas.graph.relationships)[number],
@@ -89,22 +81,17 @@ export function ansichtFuer(ansicht: Ansicht, ziel: string, ticket: boolean) {
         .map((r) => eintrag(r, r.target)),
     };
   }
-  const netz = netzFuer(ticket);
-  const beispiel = ticket && ziel === "saarlb";
+  const netz = bestand;
   const posten =
-    ansicht === "einfluss" || beispiel
+    ansicht === "einfluss"
       ? einflussEigentuemer(netz, ziel)
       : vermoegenEigentuemer(ziel);
   const oben = posten.map((p): Eintrag => {
-    const dahinter =
-      p.bp !== null && netz(p.id).some((h) => h.bp === null) && beispiel;
     const vermerk = [
       p.ueber && `über ${p.ueber.map(name).join(", ")}`,
       p.ueber?.some((t) => mehrereTreugeber.has(treuhand.get(t)!)) &&
         "mehrere Fonds",
       !p.ueber && treuhand.has(p.id) && "Treuhänder",
-      beispiel && stand[p.id],
-      dahinter && "dahinter offen",
     ];
     return {
       id: p.id,
@@ -208,7 +195,6 @@ export function rechenweg(
   ansicht: Ansicht,
   von: string,
   zu: string,
-  beispiel: boolean,
 ): string[] {
   const list = wege(netz, ansicht, von, zu);
   const saetze: string[] = [];
@@ -291,17 +277,17 @@ export function rechenweg(
           `Der Weg über ${name(r.at(-1)!.von)} ist nicht belegt und bleibt offen.`,
         );
   }
-  if (beispiel && stand[von]) saetze.push(`${stand[von]}, nicht 31.12.2025.`);
   return [...new Set(saetze)];
 }
 
 /** Was das Profil im Entwurf nennt: die Vermerke an den Anteilen. */
 export function vermerke(ziel: string) {
   return [
-    ...new Set(
-      atlas.graph.relationships
+    ...new Set([
+      ...(ziel === "saarlb" ? aeltere : []),
+      ...atlas.graph.relationships
         .filter((r) => r.target === ziel)
         .flatMap((r) => atlas.relationship(r.id).note?.value ?? []),
-    ),
+    ]),
   ];
 }

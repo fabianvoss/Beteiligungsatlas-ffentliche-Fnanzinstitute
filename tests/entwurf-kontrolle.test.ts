@@ -95,3 +95,8 @@ test("Auch bei gegenseitiger Beteiligung zählt jeder Anteil einmal", () => {
 test("Eine Mehrheit zählt voll, zusammen mit den eigenen Anteilen", () => {
   assert.equal(einflussAn(bestand, "ni", "nordlb"), 5811);
 });
+
+test("Fehlt ein Teil der Kette, bleibt der belegte Anteil als Mindestwert", () => {
+  const land = vermoegenEigentuemer("lbbw").find((p) => p.id === "bw");
+  assert.deepEqual([land?.bp, land?.mindestens], [2688, true]);
+});
