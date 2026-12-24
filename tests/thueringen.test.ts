@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { atlas, reference, regionalOverview } from "../src/model.ts";
+import { loadSparkassenUniverse } from "../src/sparkassen.ts";
+import data from "../data/thueringen-2025-12-31.json" with { type: "json" };
+import universe from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+
+const area = { association: "sgvht", region: "Thüringen" };
+const link = (source: string, target: string) => {
+  const found = atlas.graph.relationships.find(
+    (r) => r.source === source && r.target === target,
+  );
+  assert.ok(found, source + " → " + target);
+  return atlas.relationship(found.id);
+};
+const holdersOf = (id: string) =>
+  atlas
+    .profile(id)
+    .holders.map((r) => r.source)
+    .sort();
+
+test("Die Grundgesamtheit der 16 Sparkassen ist vollständig abgeglichen", () => {
+  const result = loadSparkassenUniverse(atlas, universe, area);
+  assert.equal(result.expected, 16);
+  assert.equal(result.found, 16);
+  assert.deepEqual(result.missing, []);
+  assert.throws(
+    () =>
+      loadSparkassenUniverse(
+        atlas,
+        { ...universe, entries: universe.entries.slice(1) },
+        area,
+      ),
+    /fehlen in der Grundgesamtheit/,
+  );
+});
+
+test("Jede Sparkasse hat einen belegten Weg vom Träger bis zur Fundstelle", () => {
+  for (const { id } of universe.entries) {
+    const holders = atlas.profile(id!).holders;
+    assert.ok(holders.length, id);
+    for (const holder of holders) {
+      const r = atlas.relationship(holder.id);
+      const proofs = r.roles[0].evidence;
+      assert.ok(proofs.length, r.id);
+      for (const proof of proofs) {
+        assert.ok(proof.location && proof.extract, r.id);
+        const item = atlas.sources.find((s) => s.id === proof.source);
+        assert.ok(item?.url && item.retrieved, proof.source);
+      }
+    }
+    assert.ok(link(id!, "sgvht").kinds.includes("Mitgliedschaft"), id);
+  }
+});
+
+test("Zweckverbände und zwei unmittelbare Träger sind unterschieden", () => {
+  assert.deepEqual(holdersOf("sparkasse-mittelthueringen"), [
+    "zv-sparkasse-mittelthueringen",
+  ]);
+  assert.deepEqual(holdersOf("sparkasse-gera-greiz"), [
+    "landkreis-greiz",
+    "stadt-gera",
+  ]);
+  // The Satzung of the Zweckverband is missing, liability alone is no share.
+  for (const member of ["landkreis-schmalkalden-meiningen", "stadt-suhl"]) {
+    const r = link(member, "zv-sparkasse-rhoen-rennsteig");
+    assert.ok(r.kinds.includes("Mitgliedschaft"), r.id);
+    assert.equal(r.associationShare, undefined, r.id);
+    assert.match(r.open ?? "", /nicht belegt/);
+  }
+});
+
+test("Anteile am SGVHT stehen nur, wo sie zum Stichtag belegt sind", () => {
+  assert.equal(link("sparkasse-mittelthueringen", "sgvht").bp, 259);
+  assert.equal(link("kreissparkasse-gotha", "sgvht").bp, 71);
+  assert.equal(link("sparkasse-gera-greiz", "sgvht").bp, null);
+});
+
+test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", () => {
+  assert.deepEqual(holdersOf("thueringer-aufbaubank"), ["th"]);
+  assert.ok(link("th", "thueringer-aufbaubank").cents);
+  for (const source of ["helaba", "thueringer-aufbaubank"]) {
+    link(source, "buergschaftsbank-thueringen");
+    link(source, "mbg-thueringen");
+  }
+  link("buergschaftsbank-thueringen", "mbg-thueringen");
+  link("sv-leben", "mbg-thueringen");
+  assert.equal(link("sgvht", "sv-holding").bp, 3303);
+  assert.equal(link("sv-holding", "sv-gebaeude").bp, 9999);
+});
+
+test("Thüringen ist nur im aktuellen Stand und als teilweise erfasst geführt", () => {
+  const region = regionalOverview?.regions.find((r) => r.id === "th");
+  assert.ok(
+    region?.coverage.some((c) => /16 von 16 Sparkassen/.test(c.reason)),
+  );
+  assert.equal(
+    reference.graph.institutions.some(
+      (i) => i.id === "sparkasse-mittelthueringen",
+    ),
+    false,
+  );
+  assert.ok(data.sources.every((s) => s.retrieved <= data.updated));
+});

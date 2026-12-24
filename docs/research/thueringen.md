@@ -1,24 +1,46 @@
 # Thüringen zum 31.12.2025
 
-Stand der Recherche: 24.12.2026. Ticket #99. **Zwischenstand, noch keine Daten.**
+Stand der Recherche: 24.12.2026. Ticket #99. Die Belege mit Seite und Auszug stehen in `data/thueringen-2025-12-31.json`.
 
 ## Grundgesamtheit
 
-16 Sparkassen, alle im SGVHT (DSGV-Rangliste 2025, Jahresbericht 2025 der SGVHT-Finanzgruppe).
+16 Sparkassen, alle im SGVHT: DSGV-Rangliste 2025 und die Mitgliedssparkassen im Jahresbericht 2025 des SGVHT. Abgleich in `data/universe/sparkassen-thueringen-2025-12-31.json`. Die hessischen Sparkassen desselben Verbandes kommen mit #33.
 
-## Bisher gefundene Fundstellen
+Fusionen: Um den Stichtag wurde keine gefunden (beide Listen, Websuche).
 
-| Sparkasse | Träger laut Fundstelle |
-| --- | --- |
-| Mittelthüringen | Zweckverband (Erfurt, Weimar, Sömmerda, Weimarer Land), Jahresabschluss 2025 |
-| Gera-Greiz | Stadt Gera, Landkreis Greiz, Lagebericht 2025 |
-| Jena-Saale-Holzland | Jena, Saale-Holzland-Kreis (50:50 Haftung), Amtsblatt Jena 48/02 |
-| Wartburg | Wartburgkreis, Eisenach (73:27), Satzung und Kreisseite |
-| Rhön-Rennsteig | Zweckverband (Schmalkalden-Meiningen 2/3, Suhl 1/3 Haftung), Beteiligungsbericht Suhl 2024 |
-| Gotha | Landkreis Gotha, Jahresabschluss |
-| Kyffhäuser | Kyffhäuserkreis, Geschäftsbericht 2025 |
-| Unstrut-Hainich | Unstrut-Hainich-Kreis, Jahresabschluss 2025 |
-| Eichsfeld | Landkreis Eichsfeld, Amtsblatt 32/2002 |
-| Saale-Orla | Saale-Orla-Kreis, Amtsblatt 1/2026 (Entlastung nach § 20 Abs. 5 ThürSpkG) |
-| Sonneberg | Landkreis, Jahresabschluss |
-| Altenburger Land, Arnstadt-Ilmenau, Hildburghausen, Nordhausen, Saalfeld-Rudolstadt | noch zu belegen |
+## Aufnahme
+
+| Fall                                                              | Entscheidung                        | Grund                                                                                                                                           |
+| ----------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thüringer Aufbaubank                                              | aufgenommen                         | Förderinstitut; der Freistaat ist alleiniger Anteilseigner, ohne Stiftung oder Gesellschaft dazwischen                                          |
+| bm-t beteiligungsmanagement thüringen GmbH                        | nicht aufgenommen                   | Tochter der Aufbaubank, weder Bank noch Versicherer; verbindet keine zwei erfassten Institute                                                   |
+| Bürgschaftsbank Thüringen: Helaba, Aufbaubank                     | aufgenommen                         | stehen in der Gesellschafterliste und im Bestand                                                                                                |
+| MBG Thüringen: Bürgschaftsbank, Helaba, Aufbaubank, SV Leben      | aufgenommen                         | verbindet erfasste Institute                                                                                                                    |
+| Weitere Gesellschafter beider Gesellschaften                      | nicht aufgenommen                   | DZ Bank, Deutsche Bank, Commerzbank, UniCredit, Bankhaus Flessa, Erfurter Bank, SIGNAL IDUNA, Kammern und Verbände haben keine eigene Erfassung |
+| SV SparkassenVersicherung (Holding, Gebäude-, Lebensversicherung) | aufgenommen, **Zweifelsfall**       | Sitz Stuttgart, nicht in Thüringen; der SGVHT hält 33,03 % der Holding, SV Leben ist an der MBG beteiligt                                       |
+| Sparkassen-Beteiligungen Baden-Württemberg GmbH                   | als Aktionärin aufgenommen          | ihre eigenen Eigentümer sind nicht erfasst (Baden-Württemberg)                                                                                  |
+| Hessisch-Thüringische Sparkassen-Beteiligungsgesellschaft mbH     | nicht aufgenommen, **Zweifelsfall** | mehrere Sparkassen nennen Anteile; sie gehört zum ganzen Verbandsgebiet und damit auch zu #33                                                   |
+| Sparkassenstiftungen, DSL, Handwerksbau AG, Visa                  | nicht aufgenommen                   | kein Träger und kein Finanzinstitut im Sinn der Aufnahmekriterien                                                                               |
+| Träger als Mitglieder des SGVHT (Staatsvertrag, Art. 1 Abs. 2)    | nicht erfasst                       | der Auftrag nennt die Mitgliedschaft der Sparkassen, wie in Sachsen-Anhalt                                                                      |
+
+## Modellentscheidungen
+
+- **Träger aus Unterlagen des Kreises erschlossen (Zweifelsfall):** Für Arnstadt-Ilmenau, Nordhausen, Saalfeld-Rudolstadt und Saale-Orla belegt ein Kreistagsbeschluss die Entlastung des Verwaltungsrates; nach § 20 Abs. 5 ThürSpkG beschließt darüber die Vertretung des Trägers (Wortlaut nach dem Beteiligungsbericht 2018 des Ilm-Kreises). Für Saalfeld-Rudolstadt nennt der Geschäftsbericht 2022 den Träger, für den Ilm-Kreis der Beteiligungsbericht 2018. Altenburger Land ist „eine Einrichtung des Landkreises“ laut Kreisseite.
+- Zweckverbände Mittelthüringen und Rhön-Rennsteig: Mitgliedschaft ohne Anteil. Für Rhön-Rennsteig ist nur die Haftung (2/3 und 1/3) belegt, sie steht in der Anmerkung (ADR-0006).
+- Jena-Saale-Holzland (50:50) und Wartburg (73:27): zwei unmittelbare Träger ohne Verband, der Schlüssel steht in der Anmerkung.
+- SGVHT: Die Struktur steht jetzt auf „teilweise“; `src/model.ts` ersetzt dafür den Eintrag aus dem Helaba-Datensatz. Der Anteil des SGVHT an der Helaba ist unverändert.
+- Anteile am SGVHT aus dem Anteilsbesitz 2025: Mittelthüringen 2,59 %, Gotha 0,71 %, Unstrut-Hainich 0,707 % (gerundet auf 0,71 %), Sonneberg 0,57 %.
+- SV Holding: Die Anteile stammen aus der Tabelle im Anhang (63,30 / 33,03 / 3,67 %); der Lagebericht rundet auf 63,3 / 33,0 / 3,7 %.
+- Die Gesellschafterlisten von Bürgschaftsbank und MBG sind undatiert und nennen keine Quoten.
+- Test `tests/capital-net.test.ts`: Helaba hält die MBG auch mittelbar über die Bürgschaftsbank, deshalb zeigt ihr Netz mehr als die direkten Anteile. Holdings mit „Versicherung“ im Namen gelten nicht als Versicherer.
+
+## Offene Punkte und wo gesucht wurde
+
+| Offen                                                                                                                                                    | Gesucht                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Anteile am SGVHT für zwölf Sparkassen                                                                                                                    | Gera-Greiz und Hildburghausen veröffentlichen als Jahresabschluss nur die Bilanz; Kyffhäuser nur die Kurzfassung ohne Anhang (Geschäftsbericht 2025); Saale-Orla nennt im Lagebericht keinen Anteil; Offenlegungsberichte nennen keine; für die übrigen fand die Suche auf den Seiten der Sparkassen keinen Jahresabschluss 2025. Bundesanzeiger und Unternehmensregister wurden nicht genutzt |
+| Anteile am Zweckverband Mittelthüringen                                                                                                                  | Verbandssatzung (Websuche), Jahresabschluss 2025, Zweckverbandsverzeichnis 2019                                                                                                                                                                                                                                                                                                                |
+| Anteile am Zweckverband Rhön-Rennsteig                                                                                                                   | Verbandssatzung (Websuche), Beteiligungsbericht Suhl 2024, Seiten der Sparkasse                                                                                                                                                                                                                                                                                                                |
+| Satzungen Altenburger Land, Arnstadt-Ilmenau, Nordhausen, Saalfeld-Rudolstadt, Saale-Orla, Gotha, Kyffhäuser, Unstrut-Hainich, Sonneberg, Hildburghausen | Seiten der Sparkassen und Kreise, Websuche. kreis-slf.de: abgelaufenes Zertifikat; kreis-sonneberg.de: 403; landesrecht.thueringen.de: Verbindungsabbruch                                                                                                                                                                                                                                      |
+| Quoten an Bürgschaftsbank und MBG                                                                                                                        | Gesellschafterseiten, Geschäftsbericht 2025 der Bürgschaftsbank (keine Liste gefunden)                                                                                                                                                                                                                                                                                                         |
+| Stimm- und Organrechte, Haftungsumfang                                                                                                                   | nicht untersucht                                                                                                                                                                                                                                                                                                                                                                               |
