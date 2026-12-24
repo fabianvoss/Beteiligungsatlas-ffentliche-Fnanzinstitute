@@ -618,7 +618,9 @@ test("Treuhand steht im Netz, im Profil und neben dem eigenen Kapital in der Rec
   await choose("Helaba");
   await expect(figure("FIDES Beta", "Helaba")).toHaveText("4,11 %");
   await choose("FIDES Beta");
-  await expect(line("DSGV e.V.", "FIDES Beta")).toHaveCount(1);
+  await expect(
+    line("Sicherungsreserve der Landesbanken", "FIDES Beta"),
+  ).toHaveCount(1);
   // Über die Helaba ist der DSGV e.V. mittelbar an der GLB beteiligt.
   await expect(toggle).toHaveCount(1);
   await page.getByRole("button", { name: "Profil öffnen" }).click();

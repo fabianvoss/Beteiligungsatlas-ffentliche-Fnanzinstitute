@@ -44,8 +44,8 @@ test("Die LBS NordWest hat fünf Träger, zusammen 100 %", () => {
   ]);
 });
 
-test("FIDES Delta ist Treuhänderin des DSGV e.V., die Quote bleibt offen", () => {
-  const delta = holding("delta", "dsgv-ev");
+test("FIDES Delta ist Treuhänderin für die Sicherungsreserve beim DSGV e.V., die Quote bleibt offen", () => {
+  const delta = atlas.relationship("sicherungsreserve-delta-treuhand");
   assert.ok(delta.kinds.includes("Treuhand"));
   assert.equal(delta.bp, null);
   // Der Anteilsbesitz steht im Profil, eine Kapitalkette entsteht daraus nicht.

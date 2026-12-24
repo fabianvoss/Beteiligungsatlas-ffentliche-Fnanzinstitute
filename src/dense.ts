@@ -194,7 +194,8 @@ export function placeFigure(
   let best = usual,
     least = cost(usual);
   // Ever farther from the middle of the line, to both sides in turn.
-  for (let step = 0; least && step < 28; step++) {
+  // Nearer to the ends only where the middle would be hidden otherwise.
+  for (let step = 0; least && step < (least < 1e6 ? 28 : 36); step++) {
     const share = 0.5 + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.025;
     const p = {
       x: from.x + (to.x - from.x) * share,

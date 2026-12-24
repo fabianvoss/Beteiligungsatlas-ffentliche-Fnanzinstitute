@@ -123,6 +123,13 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
   };
 }
 
+/** Where a long name may break, instead of wherever the browser would. */
+const hyphenated = (name: string) =>
+  name.replace(
+    "Sparkassenstützungsfonds",
+    "Sparkassen\u00adstützungs\u00adfonds",
+  );
+
 export function Network({
   graph,
   navigation,
@@ -1062,7 +1069,7 @@ export function Network({
                                     : "left",
                             }}
                           >
-                            {short}
+                            {hyphenated(short)}
                           </span>
                         )}
                       </>
