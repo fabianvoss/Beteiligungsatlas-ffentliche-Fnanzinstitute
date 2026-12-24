@@ -1,0 +1,76 @@
+import type { Locator, Page } from "@playwright/test";
+
+/** Up to this width the atlas shows its controls for a phone. */
+export const phone = (page: Page) => page.viewportSize()!.width <= 760;
+
+type Touch = "touchStart" | "touchMove" | "touchEnd";
+
+/**
+ * Fingers on a horizontal line through the net. Chromium takes real touches.
+ * WebKit offers Playwright only single taps, so there the pointer events that a
+ * finger would cause are sent to the net itself.
+ */
+export async function fingers(page: Page, net: Locator, y: number) {
+  if (page.context().browser()!.browserType().name() === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    return async (type: Touch, ...xs: number[]) => {
+      await session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: xs.map((x, id) => ({ x, y, id })),
+      });
+    };
+  }
+  // Such a pointer is not active, so the net cannot capture it.
+  await net.evaluate((el) => (el.setPointerCapture = () => {}));
+  let down: number[] = [];
+  return async (type: Touch, ...xs: number[]) => {
+    const [event, at] = (
+      {
+        touchStart: ["pointerdown", xs],
+        touchMove: ["pointermove", xs],
+        touchEnd: ["pointerup", down],
+      } as const
+    )[type];
+    down = [...at];
+    for (const [id, x] of at.entries())
+      await net.dispatchEvent(event, {
+        pointerId: id + 1,
+        pointerType: "touch",
+        isPrimary: !id,
+        button: event === "pointermove" ? -1 : 0,
+        clientX: x,
+        clientY: y,
+      });
+  };
+}
+
+const steps = { in: 1.25, out: 0.8 };
+
+/** One step of the zoom: a button on a wide screen, two fingers on a phone. */
+export async function zoom(page: Page, direction: keyof typeof steps) {
+  if (!phone(page)) {
+    const name = direction === "in" ? "Vergrößern" : "Verkleinern";
+    return page.getByRole("button", { name }).click();
+  }
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const box = (await net.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const touch = await fingers(page, net, box.y + box.height / 2);
+  const apart = 100 * steps[direction];
+  await touch("touchStart", x - 100, x + 100);
+  await touch("touchMove", x - apart, x + apart);
+  await touch("touchEnd");
+}
+
+/** Back to all institutions: a phone offers it beside the chosen one. */
+export async function wholeNet(page: Page) {
+  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+  const name =
+    phone(page) && (await chosen.count())
+      ? "Auswahl aufheben"
+      : "Gesamtansicht";
+  await page.getByRole("button", { name }).click();
+}
+
+export const toggleFilters = (page: Page) =>
+  page.getByTitle("Beziehungen filtern").click();

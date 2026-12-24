@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { toggleFilters } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 test("Netz und Länderübersicht bewahren die länderübergreifende Identität, Auswahl und Filter", async ({
@@ -32,13 +33,13 @@ test("Netz und Länderübersicht bewahren die länderübergreifende Identität, 
   ).toHaveAttribute("href", /#page=129$/);
   await panel.getByRole("button", { name: "Schließen" }).click();
 
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   const membership = page.getByRole("checkbox", {
     name: "Mitgliedschaft",
     exact: true,
   });
   await membership.uncheck();
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   await page
     .getByRole("button", { name: "Länderübersicht", exact: true })
     .click();
@@ -50,9 +51,9 @@ test("Netz und Länderübersicht bewahren die länderübergreifende Identität, 
       region.getByRole("button", { name: "Helaba", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
   }
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   await expect(membership).not.toBeChecked();
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   await regions
     .getByRole("region", { name: "Thüringen", exact: true })
     .getByRole("button", { name: "Profil Helaba öffnen" })
@@ -68,7 +69,7 @@ test("Netz und Länderübersicht bewahren die länderübergreifende Identität, 
   await expect(
     network.getByRole("button", { name: "Helaba", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   await expect(membership).not.toBeChecked();
 });
 
@@ -90,7 +91,7 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
   await expect(arrow.locator("title")).toHaveText(
     "Land Hessen → Helaba · Trägerschaft und Kapitalbeteiligung",
   );
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   const capital = page.getByRole("checkbox", {
     name: "Kapitalbeteiligung",
     exact: true,
@@ -100,7 +101,7 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
     exact: true,
   });
   await capital.uncheck();
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   const edge = network.getByRole("button", {
     name: "Land Hessen → Helaba · Trägerschaft",
     exact: true,
@@ -123,10 +124,10 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
         exact: true,
       }),
   ).toBeVisible();
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   await capital.check();
   await holder.uncheck();
-  await page.getByText("Beziehungen filtern", { exact: false }).click();
+  await toggleFilters(page);
   const listed = page
     .getByRole("region", { name: "Gefilterte Beziehungen der Auswahl" })
     .getByRole("button", { name: /Land Hessen → Helaba/ });

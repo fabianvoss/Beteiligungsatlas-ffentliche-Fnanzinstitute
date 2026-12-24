@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { toggleFilters } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import {
   combinedStake,
@@ -597,7 +598,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await focus("Stadt");
   await toggle.click();
   await expect(toggle).toHaveAccessibleDescription("Ohne Firma.");
-  await page.getByText("Beziehungen filtern").click();
+  await toggleFilters(page);
   await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription(

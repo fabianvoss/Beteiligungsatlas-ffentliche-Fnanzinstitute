@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -64,6 +65,8 @@ function collisions(page: Page) {
 const sizes = (phone: boolean | undefined) =>
   phone
     ? [
+        // An iPhone with the bars of its browser, then without.
+        [393, 663],
         [393, 852],
         [360, 740],
       ]
@@ -173,8 +176,7 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
     .locator(".planet:not(.fade) > span:not(.map-tooltip)")
     .filter({ visible: true });
   const before = await names.count();
-  for (let i = 0; i < 4; i++)
-    await page.getByRole("button", { name: "Vergrößern" }).click();
+  for (let i = 0; i < 4; i++) await zoom(page, "in");
   await expect.poll(() => names.count()).toBeGreaterThan(before + 5);
 });
 

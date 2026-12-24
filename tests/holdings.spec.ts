@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { phone, toggleFilters, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -60,9 +61,16 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   // Only lines to the chosen institution remain.
   await expect(network.locator(".edge")).toHaveCount(5);
   expect(await dashes(line("SVB", "BayernLB"))).not.toBe("none");
-  await expect(
-    page.getByText("Gestrichelt: ganz oder teilweise mittelbar"),
-  ).toBeVisible();
+  // A phone has no room for the key below the net and explains it in the help.
+  const key = page.getByText("Gestrichelt: ganz oder teilweise mittelbar");
+  if (phone(page)) {
+    await expect(key).toBeHidden();
+    await page.getByRole("button", { name: "Hilfe" }).click();
+    await expect(panel).toContainText(
+      "gestrichelte laufen ganz oder teilweise",
+    );
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  } else await expect(key).toBeVisible();
 
   await figure("Freistaat Bayern", "BayernLB").click();
   const path = panel.getByRole("listitem", {
@@ -74,7 +82,7 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   await panel.getByRole("button", { name: "Schließen" }).click();
   await toggle.click();
   await expect(figures).toHaveCount(4);
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(toggle).toHaveCount(0);
 });
 
@@ -264,9 +272,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await expect(figures).toHaveCount(1);
   await toggle.click();
   await expect(toggle).toHaveAccessibleDescription("");
-  await expect(page.locator(".holdings")).toHaveText(
-    "Mittelbare Beteiligungen anzeigen",
-  );
+  await expect(page.locator(".holdings p")).toHaveCount(0);
   await expect(figures).toHaveCount(7);
   await expect(figure("Stadt Stuttgart", "LBBW")).toHaveText("18,93 %");
   expect(await dashes(line("Stadt Stuttgart", "LBBW"))).toBe("none");
@@ -344,7 +350,7 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
     "aria-pressed",
     "true",
   );
-  await page.getByRole("button", { name: "Vergrößern" }).click();
+  await zoom(page, "in");
   const before = await places();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
@@ -353,7 +359,7 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect.poll(places).toEqual(before);
   await toggle.click();
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(network.locator("canvas")).toBeVisible();
   await expect.poll(picture).toEqual(overview);
 });
@@ -395,78 +401,80 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   }
 });
 
-test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliedern im Bild", async ({
-  page,
-}, info) => {
-  await page.goto(url);
-  await page.evaluate(() => document.fonts.ready);
-  const { choose, toggle, node } = parts(page);
-  for (const [width, height] of info.project.use.hasTouch
-    ? [
-        [393, 852],
-        [393, 660],
-        [360, 740],
-      ]
-    : [
-        [1400, 900],
-        [1000, 700],
-      ]) {
-    await page.setViewportSize({ width, height });
-    for (const name of [
-      "BayernLB",
-      "NORD/LB",
-      "Landkreis Osnabrück",
-      "Austria Beteiligung",
-      "Sparkasse Hildesheim Goslar Peine",
-      "Zweckverband LeerWittmund",
-      "LBBW",
-      "Helaba",
-      "SVN",
-      "Deutsche Rück",
-    ]) {
-      await choose(name);
-      const switchable = (await toggle.count()) > 0;
-      for (const pressed of switchable ? ["false", "true"] : ["false"]) {
-        if (switchable) {
-          if ((await toggle.getAttribute("aria-pressed")) !== pressed)
-            await toggle.click();
-          await expect(toggle).toHaveAttribute("aria-pressed", pressed);
+// Two tests, so that a slow machine stays within the time for one.
+for (const names of [
+  [
+    "BayernLB",
+    "NORD/LB",
+    "Landkreis Osnabrück",
+    "Austria Beteiligung",
+    "Sparkasse Hildesheim Goslar Peine",
+  ],
+  ["Zweckverband LeerWittmund", "LBBW", "Helaba", "SVN", "Deutsche Rück"],
+])
+  test(`Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliedern im Bild, ab ${names[0]}`, async ({
+    page,
+  }, info) => {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const { choose, toggle, node } = parts(page);
+    for (const [width, height] of info.project.use.hasTouch
+      ? [
+          [393, 852],
+          [393, 660],
+          [360, 740],
+        ]
+      : [
+          [1400, 900],
+          [1000, 700],
+        ]) {
+      await page.setViewportSize({ width, height });
+      for (const name of names) {
+        await choose(name);
+        const switchable = (await toggle.count()) > 0;
+        for (const pressed of switchable ? ["false", "true"] : ["false"]) {
+          if (switchable) {
+            if ((await toggle.getAttribute("aria-pressed")) !== pressed)
+              await toggle.click();
+            await expect(toggle).toHaveAttribute("aria-pressed", pressed);
+          }
+          await expect(node(name)).toHaveAttribute("aria-pressed", "true");
+          const covered = await page.evaluate((inside) => {
+            const boxes = (selector: string) =>
+              [...document.querySelectorAll(selector)]
+                // Dense nets keep names without room hidden; they cover nothing.
+                .filter((el) =>
+                  el.checkVisibility({ visibilityProperty: true }),
+                )
+                .map((el) => ({
+                  text: el.textContent,
+                  box: el.getBoundingClientRect(),
+                }));
+            const meet = (a: DOMRect, b: DOMRect) =>
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
+            const names = boxes(".planet:not(.fade) > span:not(.map-tooltip)");
+            return [
+              ...names.flatMap((name) =>
+                boxes(".quote:not(.unlabeled)")
+                  .filter((figure) => meet(name.box, figure.box))
+                  .map((figure) => `${name.text} auf ${figure.text}`),
+              ),
+              ...names
+                .filter(
+                  ({ box }) =>
+                    inside && (box.left < -0.5 || box.right > innerWidth + 0.5),
+                )
+                .map((name) => `${name.text} ragt hinaus`),
+            ];
+          }, pressed === "true");
+          expect(covered, `${name} ${width}×${height} ${pressed}`).toEqual([]);
         }
-        await expect(node(name)).toHaveAttribute("aria-pressed", "true");
-        const covered = await page.evaluate((inside) => {
-          const boxes = (selector: string) =>
-            [...document.querySelectorAll(selector)]
-              // Dense nets keep names without room hidden; they cover nothing.
-              .filter((el) => el.checkVisibility({ visibilityProperty: true }))
-              .map((el) => ({
-                text: el.textContent,
-                box: el.getBoundingClientRect(),
-              }));
-          const meet = (a: DOMRect, b: DOMRect) =>
-            Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 &&
-            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
-          const names = boxes(".planet:not(.fade) > span:not(.map-tooltip)");
-          return [
-            ...names.flatMap((name) =>
-              boxes(".quote:not(.unlabeled)")
-                .filter((figure) => meet(name.box, figure.box))
-                .map((figure) => `${name.text} auf ${figure.text}`),
-            ),
-            ...names
-              .filter(
-                ({ box }) =>
-                  inside && (box.left < -0.5 || box.right > innerWidth + 0.5),
-              )
-              .map((name) => `${name.text} ragt hinaus`),
-          ];
-        }, pressed === "true");
-        expect(covered, `${name} ${width}×${height} ${pressed}`).toEqual([]);
       }
     }
-  }
-});
+  });
 
-test("Der Button passt auf dem Handy in eine Zeile, der Hinweis steht darunter", async ({
+test("Auf dem Handy ist der Button ein Zeichen, der Hinweis steht unter dem Netz", async ({
   page,
 }) => {
   await page.goto(url);
@@ -484,11 +492,17 @@ test("Der Button passt auf dem Handy in eine Zeile, der Hinweis steht darunter",
     const network = (await page
       .getByRole("region", { name: "Beteiligungsnetz" })
       .boundingBox())!;
-    expect(button.height).toBeLessThan(40);
+    // A round sign, so the title says what it shows.
+    expect([button.width, button.height]).toEqual([40, 40]);
     expect(button.x + button.width).toBeLessThanOrEqual(width);
+    await expect(
+      page.getByRole("region", { name: "Kurzvorschau" }),
+    ).toContainText("Mit mittelbaren Beteiligungen");
+    // The note stands on one line below the net and inside the window.
+    expect(note.height).toBeLessThan(20);
     expect(note.x + note.width).toBeLessThanOrEqual(width);
-    expect(note.y).toBeGreaterThanOrEqual(button.y + button.height);
-    expect(network.y).toBeGreaterThanOrEqual(note.y + note.height);
+    expect(note.y).toBeGreaterThanOrEqual(network.y + network.height);
+    expect(note.y + note.height).toBeLessThanOrEqual(852);
     // Switching back must not move the net.
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
@@ -557,7 +571,11 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
   await expect(line("Land Saarland", "SRV Beteiligungs-GmbH")).toHaveClass(
     /unproven/,
   );
-  await expect(page.getByText("Gepunktet: nicht belegt")).toBeVisible();
+  const key = page.getByText("Gepunktet: nicht belegt");
+  if (phone(page)) {
+    await page.getByRole("button", { name: "Hilfe" }).click();
+    await expect(panel).toContainText("Gepunktete Beteiligungen sind");
+  } else await expect(key).toBeVisible();
 });
 
 test("Ein nur teilweise erfasster Halter steht selbst da, der Rechenweg nennt den Teil dahinter", async ({
@@ -711,7 +729,7 @@ test("Ausgefilterte Beziehungsarten zählen für mittelbare Beteiligungen nicht 
   await toggle.click();
   const share = figure("Landkreis Lüneburg", "Sparkasse Lüneburg");
   await expect(share).toBeVisible();
-  await page.getByText("Beziehungen filtern").click();
+  await toggleFilters(page);
   const kind = (name: string) =>
     page.getByRole("checkbox", { name, exact: true });
   await kind("Kapitalbeteiligung").uncheck();

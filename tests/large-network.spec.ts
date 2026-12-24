@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { wholeNet, zoom } from "./controls.ts";
 import { build } from "esbuild";
 import { mount } from "./render.ts";
 import type { Graph } from "../src/atlas.ts";
@@ -100,7 +101,7 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
       );
     }
   }
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(graph.getByText("000-0")).not.toBeVisible();
   console.log(
     browser.version(),
@@ -164,17 +165,15 @@ test("Die Gesamtansicht aus Lichtpunkten übernimmt die Schrift des Atlas, sobal
     graph
       .locator("canvas")
       .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
-  const zoomIn = page.getByRole("button", { name: "Vergrößern" });
-  const home = page.getByRole("button", { name: "Gesamtansicht" });
   await expect(graph.locator("canvas")).toBeVisible();
   const fallback = await picture();
   deliver();
   await expect.poll(picture).not.toEqual(fallback);
   // Ein späteres Neuzeichnen ändert dann nichts mehr.
   const first = await picture();
-  await zoomIn.click();
+  await zoom(page, "in");
   await expect.poll(picture).not.toEqual(first);
-  await home.click();
+  await wholeNet(page);
   await expect.poll(picture).toEqual(first);
 });
 
@@ -200,7 +199,7 @@ test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen get
   await node("X").click();
   await node("B").click();
   // E is two steps from X and may lie outside the focused picture.
-  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await zoom(page, "out");
   await node("B").hover();
   const previous = (await node("X").boundingBox())!;
   const other = (await node("E").boundingBox())!;
@@ -292,8 +291,8 @@ test("Verblasste Piktogramme zeigen beim Überfahren und Tastaturfokus ihren Nam
   const node = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await node("A").click();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await zoom(page, "out");
+  await zoom(page, "out");
   const dim = node("B");
   await expect(dim).toHaveClass(/fade/);
   await expect(dim.locator("svg")).toBeVisible();

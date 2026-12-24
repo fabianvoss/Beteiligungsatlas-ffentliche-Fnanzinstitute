@@ -46,7 +46,7 @@ test("Die Trefferliste schließt beim Klick daneben und beim Weitergehen mit der
 }) => {
   await page.goto(atlas);
   await field(page).fill("BayernLB");
-  await page.locator(".brand").click();
+  await page.getByRole("main").click({ position: { x: 5, y: 5 } });
   await expect(results(page)).toHaveCount(0);
 
   await field(page).fill("BayernLB");

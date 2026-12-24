@@ -16,7 +16,7 @@ import {
   type RelationshipKind,
 } from "./atlas.ts";
 import { hubFont, Lights } from "./lights.tsx";
-import { categories } from "./symbols.ts";
+import { categories, relationshipColors } from "./symbols.ts";
 import {
   emphasis,
   hubLabels,
@@ -38,16 +38,6 @@ import {
 } from "./dense.ts";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
-
-const relationshipColors: Record<RelationshipKind, string> = {
-  Kapitalbeteiligung: "#76b8ff",
-  Trägerschaft: "#ffc46d",
-  Mitgliedschaft: "#6de6bc",
-  Zentralbankfunktion: "#de9bfd",
-  "Organisatorische Zuordnung": "#aeb8d2",
-  Treuhand: "#ff8da0",
-  Komplementärstellung: "#d6e87a",
-};
 
 type Size = { width: number; height: number };
 
@@ -1059,7 +1049,12 @@ export function Network({
           </span>
         )}
       </div>
-      <div className="zoom glass">
+      <div
+        className={
+          "zoom glass" +
+          (!active && (view.zoom !== 1 || view.x || view.y) ? " moved" : "")
+        }
+      >
         <button
           aria-label="Verkleinern"
           title="Verkleinern"

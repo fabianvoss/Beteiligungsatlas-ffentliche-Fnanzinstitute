@@ -4,12 +4,20 @@ import {
   ArrowRight,
   CircleHelp,
   Database,
+  Info,
+  ListTree,
   MapPin,
+  MoveRight,
+  SlidersHorizontal,
   X,
   ChevronRight,
 } from "lucide-react";
-import type { ProfileData, Connection } from "./atlas.ts";
-import { category } from "./symbols.ts";
+import {
+  relationshipKinds,
+  type ProfileData,
+  type Connection,
+} from "./atlas.ts";
+import { categories, category, relationshipColors } from "./symbols.ts";
 import {
   associationFigure,
   associationLabel,
@@ -26,6 +34,8 @@ import {
   connectionLabel,
   indirectLabel,
 } from "./model.ts";
+import { usePhone } from "./phone.ts";
+import { Skip } from "./skip.tsx";
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
 import { Association } from "./association.tsx";
@@ -371,6 +381,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
 }
 
 function Help() {
+  const phone = usePhone();
   return (
     <>
       <CircleHelp className="badge" size={50} />
@@ -384,8 +395,9 @@ function Help() {
       </p>
       <p>
         Verschiebe die Karte durch Ziehen. Zoome mit Mausrad, zwei Fingern oder
-        Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt wieder her.
-        „Gesamtansicht“ zeigt alle Institutionen.
+        am Rechner mit Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt
+        wieder her. Das Kreuz neben dem Profil hebt die Auswahl auf und zeigt
+        wieder alle Institutionen, ebenso das Zeichen des Atlas ganz oben.
       </p>
       <p>
         Bei vielen Verbindungen stehen die Institutionen in Spalten neben der
@@ -393,6 +405,50 @@ function Help() {
         Namen, stehen sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil
         alle Verbindungen.
       </p>
+      <h3>Farben und Zeichen</h3>
+      {phone && (
+        <ul className="key">
+          <li>
+            <Skip size={18} /> {indirectLabel}
+          </li>
+          <li>
+            <Info size={18} /> Profil öffnen
+          </li>
+          {!historical && (
+            <li>
+              <ListTree size={18} /> Länderübersicht
+            </li>
+          )}
+          <li>
+            <SlidersHorizontal size={18} /> Beziehungen filtern
+          </li>
+          <li>
+            <Database size={18} /> Datenstand, in der Gesamtansicht
+          </li>
+        </ul>
+      )}
+      <ul className="key">
+        {Object.entries(categories)
+          .filter(([kind]) =>
+            atlas.graph.institutions.some((n) => n.kind === kind),
+          )
+          .map(([kind, { Icon, color, label }]) => (
+            <li key={kind}>
+              <Icon size={18} color={color} /> {label}
+            </li>
+          ))}
+      </ul>
+      <ul className="key">
+        {relationshipKinds
+          .filter((kind) =>
+            atlas.graph.relationships.some((r) => r.kinds.includes(kind)),
+          )
+          .map((kind) => (
+            <li key={kind}>
+              <MoveRight size={18} color={relationshipColors[kind]} /> {kind}
+            </li>
+          ))}
+      </ul>
       <h3>Verbindungen lesen</h3>
       <p>
         Pfeile führen vom Träger bzw. Kapitalgeber zur betreffenden Institution,
@@ -423,8 +479,8 @@ function Help() {
         jeweils mit dem durchgerechneten Anteil. Hinter einem Regionalverband
         zeigt das Netz nur dessen eigene Beteiligungen, das Profil nennt alle
         weiteren. Holdings und Zweckverbände dazwischen sind ausgeblendet und
-        neben dem Button genannt. Tippe erneut darauf, um wieder das normale
-        Netz zu sehen.
+        beim Button genannt. Tippe erneut darauf, um wieder das normale Netz zu
+        sehen.
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte

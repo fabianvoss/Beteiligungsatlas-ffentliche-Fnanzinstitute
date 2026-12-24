@@ -44,10 +44,14 @@ export function RelationshipFilters({
   if (availableKinds.length <= 1) return null;
   return (
     <details className="relationship-filters">
-      <summary>
-        <SlidersHorizontal size={16} /> Beziehungen filtern
-        {hiddenKinds.length > 0 &&
-          ` · ${availableKinds.length - hiddenKinds.length}/${availableKinds.length}`}
+      <summary title="Beziehungen filtern">
+        <SlidersHorizontal size={18} />
+        <span className="on-wide">Beziehungen filtern</span>
+        {hiddenKinds.length > 0 && (
+          <span className="count">
+            {availableKinds.length - hiddenKinds.length}/{availableKinds.length}
+          </span>
+        )}
       </summary>
       <div role="group" aria-label="Beziehungsarten">
         {availableKinds.map((kind) => (

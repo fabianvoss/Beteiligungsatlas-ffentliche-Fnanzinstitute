@@ -1,51 +1,11 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
+import { fingers, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const historicalUrl = new URL(
   process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
 );
 historicalUrl.searchParams.set("datenstand", "nordlb-2025-12-31");
-
-type Touch = "touchStart" | "touchMove" | "touchEnd";
-
-/**
- * Fingers on a horizontal line through the net. Chromium takes real touches.
- * WebKit offers Playwright only single taps, so there the pointer events that a
- * finger would cause are sent to the net itself.
- */
-async function fingers(page: Page, net: Locator, y: number) {
-  if (page.context().browser()!.browserType().name() === "chromium") {
-    const session = await page.context().newCDPSession(page);
-    return async (type: Touch, ...xs: number[]) => {
-      await session.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: xs.map((x, id) => ({ x, y, id })),
-      });
-    };
-  }
-  // Such a pointer is not active, so the net cannot capture it.
-  await net.evaluate((el) => (el.setPointerCapture = () => {}));
-  let down: number[] = [];
-  return async (type: Touch, ...xs: number[]) => {
-    const [event, at] = (
-      {
-        touchStart: ["pointerdown", xs],
-        touchMove: ["pointermove", xs],
-        touchEnd: ["pointerup", down],
-      } as const
-    )[type];
-    down = [...at];
-    for (const [id, x] of at.entries())
-      await net.dispatchEvent(event, {
-        pointerId: id + 1,
-        pointerType: "touch",
-        isPrimary: !id,
-        button: event === "pointermove" ? -1 : 0,
-        clientX: x,
-        clientY: y,
-      });
-  };
-}
 
 test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   page,
@@ -174,8 +134,8 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(dialog).toContainText("Magdeburg");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Vergrößern" }).click();
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await zoom(page, "in");
+  await wholeNet(page);
   for (const name of [
     "HanBG",
     "Land Niedersachsen",
@@ -203,11 +163,11 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
     await node.click();
     await expect(node).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText(/Niedersachsen gesamt/)).toHaveCount(0);
-    await page.getByRole("button", { name: "Gesamtansicht" }).click();
+    await wholeNet(page);
     await page.getByRole("searchbox").fill(name);
     await page.getByRole("searchbox").press("Enter");
     await expect(node).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "Gesamtansicht" }).click();
+    await wholeNet(page);
   }
 });
 
@@ -240,7 +200,7 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   await expect(
     graph.getByRole("button", { name: /Land Niedersachsen → NORD\/LB/ }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await zoom(page, "out");
   const hanbg = node("HanBG");
   await hanbg.hover();
   const previous = await position(hanbg);
@@ -266,7 +226,7 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(preview).toContainText("NORD/LB");
   await expect.poll(() => position(hanbg)).toEqual(previous);
-  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await wholeNet(page);
   await expect(preview).toHaveCount(0);
   await expect.poll(() => position(land)).toEqual(start);
 });
@@ -337,11 +297,11 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     );
   const detail = await sizes();
   for (const size of detail) expect(size).toEqual(detail[0]);
-  await page.getByRole("button", { name: "Verkleinern" }).click();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await zoom(page, "out");
+  await zoom(page, "out");
   await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
-  await page.getByRole("button", { name: "Verkleinern" }).click();
+  await zoom(page, "out");
+  await zoom(page, "out");
   await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
   await expect(graph.getByText("HanBG", { exact: true })).not.toBeVisible();
   const lights = await sizes();
@@ -429,7 +389,7 @@ test("Zurück erhält den aufgeklappten Rechenweg und den gezoomten Kartenaussch
   const search = page.getByRole("searchbox");
   await search.fill("NORD/LB");
   await search.press("Enter");
-  await page.getByRole("button", { name: "Vergrößern" }).click();
+  await zoom(page, "in");
   const panel = page.getByRole("dialog");
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const neighbor = graph.getByRole("button", { name: "HanBG", exact: true });
