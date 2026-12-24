@@ -1,0 +1,3350 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen in Sachsen mit Trägern, Sachsen-Finanzgruppe, Sparkassen-Versicherung Sachsen, Sächsische Aufbaubank, Bürgschaftsbank und MBG",
+  "gaps": "In Sachsen sind die Anteile an Zweckverbänden, Sachsen-Finanzgruppe, OSV und Beteiligungsgesellschaft der Sparkassen nur teilweise belegt.",
+  "sources": [
+    {
+      "id": "sn-osv-jb-2025",
+      "title": "OSV Jahresbericht 2025",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/OSV_Jahresbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-osv-satzung",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/2024-12-17-Satzung-des-OSV.pdf",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-dsgv-rangliste-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sfg-ja-2025",
+      "title": "Sachsen-Finanzgruppe: Jahresabschluss 2025",
+      "publisher": "Sachsen-Finanzgruppe",
+      "url": "https://www.sachsen-finanzgruppe.de/files/2026/07/Jahresabschluss-Sachsen-Finanzgruppe_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sfg-nfb-2025",
+      "title": "Sachsen-Finanzgruppe: Nichtfinanzieller Bericht 2025",
+      "publisher": "Sachsen-Finanzgruppe",
+      "url": "https://www.sachsen-finanzgruppe.de/files/2026/07/Nichtfinanzieller-Bericht-Sachsen-Finanzgruppe_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sfg-anteilseigner",
+      "title": "Anteilseigner der Sachsen-Finanzgruppe",
+      "publisher": "Sachsen-Finanzgruppe",
+      "url": "https://www.sachsen-finanzgruppe.de/struktur/anteilseigner/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-dresden-bb-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landeshauptstadt Dresden",
+      "url": "https://www.dresden.de/media/pdf/berichte/Beteiligungsbericht-2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bautzen-bb-2023",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Landkreis Bautzen",
+      "url": "https://www.landkreis-bautzen.de/download/Kreisfinanzverwaltung/Beteiligungsbericht_2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-pirna-bb-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landkreis Sächsische Schweiz-Osterzgebirge",
+      "url": "https://www.landratsamt-pirna.de/download/Beteiligungsbericht-2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-vogtland-zv-ja-2025",
+      "title": "Jahresabschluss 2025 des Zweckverbandes für die Sparkasse Vogtland",
+      "publisher": "Zweckverband für die Sparkasse Vogtland",
+      "url": "https://www.sparkasse-vogtland.de/content/dam/myif/spk-vogtland/work/dokumente/pdf/allgemein/Jahresabschluss-ZV-2025.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-chemnitz-bb-2025",
+      "title": "32. Beteiligungsbericht der Stadt Chemnitz auf Basis der Ergebnisse 2025",
+      "publisher": "Stadt Chemnitz",
+      "url": "https://d2vw8mc5mcb3gm.cloudfront.net/fileadmin/chemnitz/media/aktuell/publikationen/downloads/2025_Beteiligungsbericht.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-goerlitz-bb-2022",
+      "title": "Beteiligungsbericht 2022",
+      "publisher": "Stadt Görlitz",
+      "url": "https://www.goerlitz.de/uploads/02-Buerger-Dokumente/Beteiligungsbericht_der_Stadt_Goerlitz_2022.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sfcr-sas-2025",
+      "title": "Bericht über Solvabilität und Finanzlage 2025",
+      "publisher": "Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+      "url": "https://www.sv-sachsen.de/dam/jcr:d65525df-8e1e-4af9-b822-16ef1d2ea764/SFCR_SAS_2025_K.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sas-gb-2025",
+      "title": "Geschäftsbericht 2025 SAS",
+      "publisher": "Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+      "url": "https://www.sv-sachsen.de/dam/jcr:a73f58a7-7b9c-492c-bef6-523363db0f44/GB_SAS_Final_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sls-gb-2025",
+      "title": "Geschäftsbericht 2025 SLS",
+      "publisher": "Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "url": "https://www.sv-sachsen.de/dam/jcr:c811eee9-b84a-4726-a367-a5cf179c0924/GB_SLS_Final_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-svh-stuttgart-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "SV SparkassenVersicherung Holding AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:e42c82ff-6d80-495c-b557-2f6bb6704a79/SV_Holding_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bl-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Bayern-Versicherung Lebensversicherung AG",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr:2af0ee5c-936b-48e2-86e6-81d5c8a93de8/VKB_GB25_BL.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-foerdbankg",
+      "title": "Gesetz zur Errichtung der Sächsischen Aufbaubank – Förderbank –",
+      "publisher": "Freistaat Sachsen",
+      "url": "https://www.revosax.sachsen.de/vorschrift_gesamt/3479/42299.pdf",
+      "version": "2018-05-25",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sab-gb-2023",
+      "title": "Geschäftsbericht 2023",
+      "publisher": "Sächsische Aufbaubank – Förderbank –",
+      "url": "https://www.sab.sachsen.de/documents/d/guest/geschaeftsbericht_2023?download=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sachsen-bb-2025",
+      "title": "Beteiligungsbericht 2025",
+      "publisher": "Freistaat Sachsen",
+      "url": "https://publikationen.sachsen.de/bdb/artikel/49533/documents/76449",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bbs-gremien",
+      "title": "Gesellschafter der Bürgschaftsbank Sachsen",
+      "publisher": "Bürgschaftsbank Sachsen",
+      "url": "https://sn.ermoeglicher.de/de/ueber-uns/profil/gremien-organe-bbs/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-mbg-gremien",
+      "title": "Gesellschafter der MBG Sachsen",
+      "publisher": "MBG Sachsen",
+      "url": "https://mbg-sn.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-meissen-satzung",
+      "title": "Satzung der Sparkasse Meißen",
+      "publisher": "Landkreis Meißen",
+      "url": "https://www.kreis-meissen.de/loadDocument.phtml?FID=3697.553.1&Ext=PDF",
+      "version": "2008-08-28",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-sfg-ka-2025",
+      "title": "Sachsen-Finanzgruppe: Konzernabschluss 2025",
+      "publisher": "Sachsen-Finanzgruppe",
+      "url": "https://www.sachsen-finanzgruppe.de/files/2026/07/Konzernabschluss-Sachsen-Finanzgruppe_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ostsaechsische-sparkasse-dresden",
+      "short": "Ostsächsische Sparkasse Dresden",
+      "name": "Ostsächsische Sparkasse Dresden",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Ostsächsische Sparkasse Dresden […] 01307 Dresden"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 10 · PDF-S. 1",
+          "extract": "10 Ostsächsische Sparkasse Dresden Dresden OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Ostsächsische Sparkasse Dresden […] 01307 Dresden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erzgebirgssparkasse",
+      "short": "Erzgebirgssparkasse",
+      "name": "Erzgebirgssparkasse",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Erzgebirgssparkasse […] 09456 Annaberg-Buchholz"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 71 · PDF-S. 2",
+          "extract": "71 Erzgebirgssparkasse Annaberg-Buchholz OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Annaberg-Buchholz",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Erzgebirgssparkasse […] 09456 Annaberg-Buchholz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-chemnitz",
+      "short": "Sparkasse Chemnitz",
+      "name": "Sparkasse Chemnitz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Sparkasse Chemnitz […] 09111 Chemnitz"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 90 · PDF-S. 3",
+          "extract": "90 Sparkasse Chemnitz Chemnitz OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Sparkasse Chemnitz […] 09111 Chemnitz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberlausitz-niederschlesien",
+      "short": "Sparkasse Oberlausitz-Niederschlesien",
+      "name": "Sparkasse Oberlausitz-Niederschlesien",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Oberlausitz Niederschlesien […] 02763 Zittau"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 111 · PDF-S. 3",
+          "extract": "111 Sparkasse Oberlausitz-Niederschlesien Zittau OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Zittau",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Oberlausitz Niederschlesien […] 02763 Zittau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vogtland",
+      "short": "Sparkasse Vogtland",
+      "name": "Sparkasse Vogtland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Vogtland […] 08527 Plauen"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 127 · PDF-S. 3",
+          "extract": "127 Sparkasse Vogtland Plauen OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Vogtland […] 08527 Plauen"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "Rechenschaftsbericht · PDF-S. 42",
+            "extract": "Die Sparkasse Vogtland ist eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelsachsen",
+      "short": "Sparkasse Mittelsachsen",
+      "name": "Sparkasse Mittelsachsen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Sparkasse Mittelsachsen […] 09599 Freiberg"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 135 · PDF-S. 4",
+          "extract": "135 Sparkasse Mittelsachsen Freiberg OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Freiberg",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Mittelsachsen […] 09599 Freiberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-meissen",
+      "short": "Sparkasse Meißen",
+      "name": "Sparkasse Meißen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Sparkasse Meißen […] 01587 Riesa"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 150 · PDF-S. 4",
+          "extract": "150 Sparkasse Meißen Riesa OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Riesa",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Meißen […] 01587 Riesa"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "sn-meissen-satzung",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Sparkasse Meißen […] mit dem Sitz in Riesa ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-zwickau",
+      "short": "Sparkasse Zwickau",
+      "name": "Sparkasse Zwickau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+          "extract": "Sparkasse Zwickau […] 08056 Zwickau"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 153 · PDF-S. 4",
+          "extract": "153 Sparkasse Zwickau Zwickau OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Zwickau",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+            "extract": "Sparkasse Zwickau […] 08056 Zwickau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-bautzen",
+      "short": "Kreissparkasse Bautzen",
+      "name": "Kreissparkasse Bautzen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Kreissparkasse Bautzen […] 02625 Bautzen"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 227 · PDF-S. 6",
+          "extract": "227 Kreissparkasse Bautzen Bautzen OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Bautzen",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Kreissparkasse Bautzen […] 02625 Bautzen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-muldental",
+      "short": "Sparkasse Muldental",
+      "name": "Sparkasse Muldental",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Sparkasse Muldental […] 04668 Grimma"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 282 · PDF-S. 7",
+          "extract": "282 Sparkasse Muldental Grimma OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Grimma",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Muldental […] 04668 Grimma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-doebeln",
+      "short": "Kreissparkasse Döbeln",
+      "name": "Kreissparkasse Döbeln",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Kreissparkasse Döbeln […] 04720 Döbeln"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 298 · PDF-S. 7",
+          "extract": "298 Kreissparkasse Döbeln Döbeln OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "aliases": [],
+      "seats": {
+        "value": "Döbeln",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Kreissparkasse Döbeln […] 04720 Döbeln"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bautzen",
+      "short": "Landkreis Bautzen",
+      "name": "Landkreis Bautzen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Kreissparkasse Bautzen […] Träger Landkreis Bautzen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "erzgebirgskreis",
+      "short": "Erzgebirgskreis",
+      "name": "Erzgebirgskreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Erzgebirgssparkasse […] Träger Erzgebirgskreis"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-mittelsachsen",
+      "short": "Landkreis Mittelsachsen",
+      "name": "Landkreis Mittelsachsen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Kreissparkasse Döbeln […] Träger Landkreis Mittelsachsen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-meissen",
+      "short": "Landkreis Meißen",
+      "name": "Landkreis Meißen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Sparkasse Meißen […] Träger Landkreis Meißen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-leipzig",
+      "short": "Landkreis Leipzig",
+      "name": "Landkreis Leipzig",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Sparkasse Muldental […] Träger Landkreis Leipzig"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-leipzig",
+      "short": "Stadt Leipzig",
+      "name": "Stadt Leipzig",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Stadt- und Kreissparkasse Leipzig […] Träger Trägerversammlung für die Stadt- und Kreissparkasse Leipzig, bestehend aus: Stadt Leipzig Landkreis Leipzig Landkreis Nordsachsen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-nordsachsen",
+      "short": "Landkreis Nordsachsen",
+      "name": "Landkreis Nordsachsen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+          "extract": "Stadt- und Kreissparkasse Leipzig […] Träger Trägerversammlung für die Stadt- und Kreissparkasse Leipzig, bestehend aus: Stadt Leipzig Landkreis Leipzig Landkreis Nordsachsen"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-chemnitz",
+      "short": "Stadt Chemnitz",
+      "name": "Stadt Chemnitz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Sparkasse Chemnitz […] Träger Sparkassenzweckverband Chemnitz, bestehend aus: Landkreis Zwickau Stadt Chemnitz"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-zwickau",
+      "short": "Landkreis Zwickau",
+      "name": "Landkreis Zwickau",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+          "extract": "Sparkasse Zwickau […] Träger Landkreis Zwickau Stadt Zwickau"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-zwickau",
+      "short": "Stadt Zwickau",
+      "name": "Stadt Zwickau",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+          "extract": "Sparkasse Zwickau […] Träger Landkreis Zwickau Stadt Zwickau"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-goerlitz",
+      "short": "Landkreis Görlitz",
+      "name": "Landkreis Görlitz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-goerlitz",
+      "short": "Stadt Görlitz",
+      "name": "Stadt Görlitz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "vogtlandkreis",
+      "short": "Vogtlandkreis",
+      "name": "Vogtlandkreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-vogtland-zv-ja-2025",
+          "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+          "extract": "Der Vogtlandkreis und die Stadt Plauen bilden einen Sparkassenzweckverband.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-plauen",
+      "short": "Stadt Plauen",
+      "name": "Stadt Plauen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-vogtland-zv-ja-2025",
+          "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+          "extract": "Der Vogtlandkreis und die Stadt Plauen bilden einen Sparkassenzweckverband.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "zv-sparkasse-chemnitz",
+      "short": "Zweckverband Sparkasse Chemnitz",
+      "name": "Sparkassenzweckverband Chemnitz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Sparkasse Chemnitz […] Träger Sparkassenzweckverband Chemnitz, bestehend aus: Landkreis Zwickau Stadt Chemnitz"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-chemnitz-bb-2025",
+          "location": "Sparkassenzweckverband Chemnitz · PDF-S. 181",
+          "extract": "In der Verbandsversammlung besitzt die Stadt Chemnitz 12 von 20 Stimmen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-sparkasse-oberlausitz-niederschlesien",
+      "short": "Zweckverband Oberlausitz-Niederschlesien",
+      "name": "Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-goerlitz-bb-2022",
+          "location": "Sparkassenzweckverband · PDF-S. 229",
+          "extract": "Landkreis Görlitz 8 Stimme(n) Stadt Görlitz 2 Stimme(n)",
+          "asOf": "2022-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-sparkasse-vogtland",
+      "short": "Zweckverband Sparkasse Vogtland",
+      "name": "Zweckverband für die Sparkasse Vogtland",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+          "extract": "Sparkasse Vogtland […] Träger Zweckverband für die Sparkasse Vogtland, bestehend aus: Stadt Plauen Landkreis Vogtlandkreis"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-vogtland-zv-ja-2025",
+          "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+          "extract": "In der Verbandsversammlung hat der Vogtlandkreis einen Stimmanteil von 60 Prozent und die Stadt Plauen von 40 Prozent.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "zv-elbtal-westlausitz",
+      "short": "Zweckverband Elbtal-Westlausitz",
+      "name": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sn-sfg-nfb-2025",
+          "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+          "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-pirna-bb-2024",
+          "location": "6.5 · PDF-S. 36",
+          "extract": "Die Beteiligung an der Sachsen-Finanzgruppe wird weiter unmittelbar vom Zweckverband EWL gehalten.",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "type": "Sparkassenzweckverband",
+      "aliases": ["Sparkassenzweckverband Elbtal-Westlausitz"]
+    },
+    {
+      "id": "landkreis-saechsische-schweiz-osterzgebirge",
+      "short": "Landkreis Sächsische Schweiz-Osterzgebirge",
+      "name": "Landkreis Sächsische Schweiz-Osterzgebirge",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-sfg-ja-2025",
+          "location": "Organe · Anteilseignerversammlung · PDF-S. 60",
+          "extract": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden […] Landrat des Landkreises Sächsische Schweiz-Osterzgebirge",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-hoyerswerda",
+      "short": "Stadt Hoyerswerda",
+      "name": "Stadt Hoyerswerda",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-sfg-ja-2025",
+          "location": "Organe · Anteilseignerversammlung · PDF-S. 60",
+          "extract": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden […] Oberbürgermeister der Stadt Hoyerswerda",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-dresden",
+      "short": "Landeshauptstadt Dresden",
+      "name": "Landeshauptstadt Dresden",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sn-sfg-nfb-2025",
+          "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+          "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "sachsen-finanzgruppe",
+      "short": "Sachsen-Finanzgruppe",
+      "name": "Sachsen-Finanzgruppe",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sfg-ja-2025",
+          "location": "Anhang (1) · PDF-S. 27",
+          "extract": "Die Sachsen-Finanzgruppe (SFG) ist eine rechtsfähige Körperschaft",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-sfg-ja-2025",
+          "location": "Anhang · PDF-S. 40",
+          "extract": "Es wurden eigene Anteile in Höhe von 201,3 Mio. € (entspricht 39,86 %) vom gezeichneten Kapital in Höhe von 505,2 Mio. € abgesetzt",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "aliases": ["SFG"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Anhang (1) · PDF-S. 27",
+            "extract": "Rechts mit Sitz in Dresden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Rechtsform · PDF-S. 7",
+            "extract": "Körperschaft des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "short": "Sparkassenbeteiligung Sachsen",
+      "name": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH, Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-dresden",
+      "short": "S.V. Holding Dresden",
+      "name": "S.V. Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Die SVH ist an der SLS und der SAS mit jeweils 100 % beteiligt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "Anhang · PDF-S. 43",
+            "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-allgemeine",
+      "short": "Sparkassen-Versicherung Sachsen Allgemeine",
+      "name": "Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "sn-sas-gb-2025",
+          "location": "Anhang · PDF-S. 43",
+          "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["SAS"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "Deckblatt Angaben zum Unternehmen · PDF-S. 6",
+            "extract": "Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG An der Flutrinne 12 01139 Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-leben",
+      "short": "Sparkassen-Versicherung Sachsen Leben",
+      "name": "Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "sn-sls-gb-2025",
+          "location": "Anhang · PDF-S. 50",
+          "extract": "Das Eigenkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["SLS"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "Lagebericht · PDF-S. 7",
+            "extract": "Die Sparkassen-Versicherung Sachsen Lebensversicherung AG mit Sitz in Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-pojistovna",
+      "short": "SV pojišťovna",
+      "name": "SV pojišťovna, a.s.",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Prag",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsoe",
+      "short": "BSÖ Beteiligungsgesellschaft",
+      "name": "BSÖ Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["BSÖ"],
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "sn-bl-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 59",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-stuttgart",
+      "short": "SV Holding Stuttgart",
+      "name": "SV Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayern-versicherung-leben",
+      "short": "Bayern-Versicherung Leben",
+      "name": "Bayern-Versicherung Lebensversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sab",
+      "short": "SAB",
+      "name": "Sächsische Aufbaubank – Förderbank –",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sn-foerdbankg",
+          "location": "§ 5 Abs. 1 · PDF-S. 3",
+          "extract": "Gewährträger der Bank ist der Freistaat."
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-sab-gb-2023",
+          "location": "Anhang",
+          "extract": "Das gezeichnete Kapital (Stammkapital) von 500.000 TEUR ist voll eingezahlt.",
+          "asOf": "2023-12-31"
+        },
+        {
+          "source": "sn-sachsen-bb-2025",
+          "location": "PDF-S. 171",
+          "extract": "Freistaat Sachsen 500.000.000,00 100,00",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "aliases": ["Sächsische Aufbaubank"],
+      "seats": {
+        "value": "Leipzig",
+        "evidence": [
+          {
+            "source": "sn-foerdbankg",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Sitz der Bank ist Leipzig."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "sn-foerdbankg",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-sachsen",
+      "short": "Bürgschaftsbank Sachsen",
+      "name": "Bürgschaftsbank Sachsen GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sachsen-bb-2025",
+          "location": "PDF-S. 171",
+          "extract": "Bürgschaftsbank Sachsen GmbH Sitz Dresden",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "aliases": ["BBS"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-sachsen",
+      "short": "MBG Sachsen",
+      "name": "Mittelständische Beteiligungsgesellschaft Sachsen mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-sachsen-bb-2025",
+          "location": "PDF-S. 172",
+          "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH Sitz Dresden",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sc-kapitalbeteiligungsgesellschaft",
+      "short": "SC-Kapitalbeteiligung",
+      "name": "SC-Kapitalbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-chemnitz-bb-2025",
+          "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+          "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Erwirbt, hält und veräußert Unternehmensbeteiligungen.",
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Gegenstand des Unternehmens ist der Erwerb, das Halten, die Verwaltung und die Veräußerung von Unternehmensbeteiligungen im Sinne von § 1a Abs. 3 UBGG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "stadt-dresden-sachsen-finanzgruppe",
+      "source": "stadt-dresden",
+      "target": "sachsen-finanzgruppe",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfg-anteilseigner",
+            "location": "Anteilseigner",
+            "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote am Stammkapital zum 31.12.2025 ist nicht belegt.",
+      "note": {
+        "value": "Laut Beteiligungsbericht 2024 der Stadt 25,67 % am Stammkapital (Stand 31.12.2024).",
+        "evidence": [
+          {
+            "source": "sn-dresden-bb-2024",
+            "location": "PDF-S. 11",
+            "extract": "Die Landeshauptstadt Dresden ist zudem mit 25,67 % am Stammkapital der Sachsen-Finanzgruppe beteiligt",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mittelsachsen-sachsen-finanzgruppe",
+      "source": "landkreis-mittelsachsen",
+      "target": "sachsen-finanzgruppe",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfg-anteilseigner",
+            "location": "Anteilseigner",
+            "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote am Stammkapital zum 31.12.2025 ist offen; die Sachsen-Finanzgruppe hält selbst 39,86 % eigene Anteile."
+    },
+    {
+      "id": "zv-elbtal-westlausitz-sachsen-finanzgruppe",
+      "source": "zv-elbtal-westlausitz",
+      "target": "sachsen-finanzgruppe",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Träger Sachsen-Finanzgruppe · PDF-S. 7",
+            "extract": "Träger Sachsen-Finanzgruppe Landeshauptstadt Dresden Landkreis Mittelsachsen Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfg-anteilseigner",
+            "location": "Anteilseigner",
+            "extract": "Anteilseigner der Sachsen-Finanzgruppe seit 01.01.2015 sind: […] Landkreis Mittelsachsen […] Landeshauptstadt Dresden […] Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden"
+          },
+          {
+            "source": "sn-sfg-ka-2025",
+            "location": "Konzernlagebericht · 1.2 Geschäftstätigkeit · S. 3 (PDF-S. 5)",
+            "extract": "Eigentümer der SFG-Holding sind die früheren kommunalen Träger der Sparkassen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote am Stammkapital zum 31.12.2025 ist offen; die Sachsen-Finanzgruppe hält selbst 39,86 % eigene Anteile."
+    },
+    {
+      "id": "sachsen-finanzgruppe-ostsaechsische-sparkasse-dresden",
+      "source": "sachsen-finanzgruppe",
+      "target": "ostsaechsische-sparkasse-dresden",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Ostsächsische Sparkasse Dresden […] Träger Sachsen-Finanzgruppe"
+          },
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Anhang (7.2) Anteilsbesitz · PDF-S. 40",
+            "extract": "Die Gesellschaft hält jeweils sämtliche Anteile an folgenden Gesellschaften",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sachsen-finanzgruppe-sparkasse-mittelsachsen",
+      "source": "sachsen-finanzgruppe",
+      "target": "sparkasse-mittelsachsen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Mittelsachsen […] Träger Sachsen-Finanzgruppe"
+          },
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Anhang (7.2) Anteilsbesitz · PDF-S. 40",
+            "extract": "Die Gesellschaft hält jeweils sämtliche Anteile an folgenden Gesellschaften",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-saechsische-schweiz-osterzgebirge-zv-elbtal-westlausitz",
+      "source": "landkreis-saechsische-schweiz-osterzgebirge",
+      "target": "zv-elbtal-westlausitz",
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Landkreis Sächsische Schweiz - Osterzgebirge · 2 · Stimmen",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Organe · Anteilseignerversammlung · PDF-S. 60",
+            "extract": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden […] Landrat des Landkreises Sächsische Schweiz-Osterzgebirge",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor."
+    },
+    {
+      "id": "landkreis-bautzen-zv-elbtal-westlausitz",
+      "source": "landkreis-bautzen",
+      "target": "zv-elbtal-westlausitz",
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Landkreis Bautzen · 1 · Stimme",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Organe · Anteilseignerversammlung · PDF-S. 60",
+            "extract": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden […] Landrat des Landkreises Bautzen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor.",
+      "note": {
+        "value": "Laut Beteiligungsbericht 2023 des Landkreises hat er 1 von 4 Stimmen; die Verbandssatzung liegt nicht vor.",
+        "evidence": [
+          {
+            "source": "sn-bautzen-bb-2023",
+            "location": "Sparkassenzweckverband Elbtal-Westlausitz · PDF-S. 88",
+            "extract": "Stimmrechtsanteil Landkreis Bautzen: 25,00 %",
+            "asOf": "2023-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hoyerswerda-zv-elbtal-westlausitz",
+      "source": "stadt-hoyerswerda",
+      "target": "zv-elbtal-westlausitz",
+      "context": [
+        {
+          "source": "sn-bautzen-bb-2023",
+          "location": "Sparkassenzweckverband Elbtal-Westlausitz · Verbandsmitglieder · PDF-S. 88",
+          "extract": "Verbandsmitglieder […] Stadt Hoyerswerda · 1 · Stimme",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-sfg-ja-2025",
+            "location": "Organe · Anteilseignerversammlung · PDF-S. 60",
+            "extract": "Zweckverband Elbtal-Westlausitz für die Verbundsparkasse Ostsächsische Sparkasse Dresden […] Oberbürgermeister der Stadt Hoyerswerda",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor."
+    },
+    {
+      "id": "landkreis-bautzen-kreissparkasse-bautzen",
+      "source": "landkreis-bautzen",
+      "target": "kreissparkasse-bautzen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Kreissparkasse Bautzen […] Träger Landkreis Bautzen"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-mittelsachsen-kreissparkasse-doebeln",
+      "source": "landkreis-mittelsachsen",
+      "target": "kreissparkasse-doebeln",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Kreissparkasse Döbeln […] Träger Landkreis Mittelsachsen"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "erzgebirgskreis-erzgebirgssparkasse",
+      "source": "erzgebirgskreis",
+      "target": "erzgebirgssparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Erzgebirgssparkasse […] Träger Erzgebirgskreis"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-meissen-sparkasse-meissen",
+      "source": "landkreis-meissen",
+      "target": "sparkasse-meissen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Meißen […] Träger Landkreis Meißen"
+          },
+          {
+            "source": "sn-meissen-satzung",
+            "location": "§ 2 Abs. 1",
+            "extract": "Der Träger der Sparkasse ist der Landkreis Meißen."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-leipzig-sparkasse-muldental",
+      "source": "landkreis-leipzig",
+      "target": "sparkasse-muldental",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Sparkasse Muldental […] Träger Landkreis Leipzig"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-leipzig-sparkasse-leipzig",
+      "source": "stadt-leipzig",
+      "target": "sparkasse-leipzig",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Stadt- und Kreissparkasse Leipzig […] Träger Trägerversammlung für die Stadt- und Kreissparkasse Leipzig, bestehend aus: Stadt Leipzig Landkreis Leipzig Landkreis Nordsachsen"
+          }
+        ]
+      },
+      "open": "Das Verhältnis der drei Träger zueinander ist offen: Eine Trägervereinbarung liegt nicht vor."
+    },
+    {
+      "id": "landkreis-leipzig-sparkasse-leipzig",
+      "source": "landkreis-leipzig",
+      "target": "sparkasse-leipzig",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Stadt- und Kreissparkasse Leipzig […] Träger Trägerversammlung für die Stadt- und Kreissparkasse Leipzig, bestehend aus: Stadt Leipzig Landkreis Leipzig Landkreis Nordsachsen"
+          }
+        ]
+      },
+      "open": "Das Verhältnis der drei Träger zueinander ist offen: Eine Trägervereinbarung liegt nicht vor."
+    },
+    {
+      "id": "landkreis-nordsachsen-sparkasse-leipzig",
+      "source": "landkreis-nordsachsen",
+      "target": "sparkasse-leipzig",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 49",
+            "extract": "Stadt- und Kreissparkasse Leipzig […] Träger Trägerversammlung für die Stadt- und Kreissparkasse Leipzig, bestehend aus: Stadt Leipzig Landkreis Leipzig Landkreis Nordsachsen"
+          }
+        ]
+      },
+      "open": "Das Verhältnis der drei Träger zueinander ist offen: Eine Trägervereinbarung liegt nicht vor."
+    },
+    {
+      "id": "landkreis-zwickau-sparkasse-zwickau",
+      "source": "landkreis-zwickau",
+      "target": "sparkasse-zwickau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+            "extract": "Sparkasse Zwickau […] Träger Landkreis Zwickau Stadt Zwickau"
+          }
+        ]
+      },
+      "open": "Das Verhältnis der beiden Träger zueinander ist offen: Eine Vereinbarung liegt nicht vor."
+    },
+    {
+      "id": "stadt-zwickau-sparkasse-zwickau",
+      "source": "stadt-zwickau",
+      "target": "sparkasse-zwickau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 51",
+            "extract": "Sparkasse Zwickau […] Träger Landkreis Zwickau Stadt Zwickau"
+          }
+        ]
+      },
+      "open": "Das Verhältnis der beiden Träger zueinander ist offen: Eine Vereinbarung liegt nicht vor."
+    },
+    {
+      "id": "zv-sparkasse-chemnitz-sparkasse-chemnitz",
+      "source": "zv-sparkasse-chemnitz",
+      "target": "sparkasse-chemnitz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Sparkasse Chemnitz […] Träger Sparkassenzweckverband Chemnitz, bestehend aus: Landkreis Zwickau Stadt Chemnitz"
+          },
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkassenzweckverband Chemnitz · PDF-S. 181",
+            "extract": "Der Zweckverband fördert das Sparkassenwesen im Gebiet seiner Mitglieder und fungiert als Träger der Sparkasse Chemnitz.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-oberlausitz-niederschlesien-sparkasse-oberlausitz-niederschlesien",
+      "source": "zv-sparkasse-oberlausitz-niederschlesien",
+      "target": "sparkasse-oberlausitz-niederschlesien",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-vogtland-sparkasse-vogtland",
+      "source": "zv-sparkasse-vogtland",
+      "target": "sparkasse-vogtland",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Vogtland […] Träger Zweckverband für die Sparkasse Vogtland, bestehend aus: Stadt Plauen Landkreis Vogtlandkreis"
+          },
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+            "extract": "Seit 01.01.2015 ist der Zweckverband für die Sparkasse Vogtland der Träger der Sparkasse Vogtland.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-chemnitz-zv-sparkasse-chemnitz",
+      "source": "stadt-chemnitz",
+      "target": "zv-sparkasse-chemnitz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Sparkasse Chemnitz […] Träger Sparkassenzweckverband Chemnitz, bestehend aus: Landkreis Zwickau Stadt Chemnitz"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor. Die Stimmen (12 und 8 von 20) sind kein Anteil."
+    },
+    {
+      "id": "landkreis-zwickau-zv-sparkasse-chemnitz",
+      "source": "landkreis-zwickau",
+      "target": "zv-sparkasse-chemnitz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+            "extract": "Sparkasse Chemnitz […] Träger Sparkassenzweckverband Chemnitz, bestehend aus: Landkreis Zwickau Stadt Chemnitz"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor. Die Stimmen (12 und 8 von 20) sind kein Anteil."
+    },
+    {
+      "id": "landkreis-goerlitz-zv-sparkasse-oberlausitz-niederschlesien",
+      "source": "landkreis-goerlitz",
+      "target": "zv-sparkasse-oberlausitz-niederschlesien",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor.",
+      "note": {
+        "value": "2020 ging die Ausschüttung von 1.000 T€ zu 840 T€ an den Landkreis und zu 160 T€ an die Stadt.",
+        "evidence": [
+          {
+            "source": "sn-goerlitz-bb-2022",
+            "location": "Sparkassenzweckverband · PDF-S. 230",
+            "extract": "dar.: Stadt Görlitz 160 […] dar.: Landkreis Görlitz 840",
+            "asOf": "2020-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-goerlitz-zv-sparkasse-oberlausitz-niederschlesien",
+      "source": "stadt-goerlitz",
+      "target": "zv-sparkasse-oberlausitz-niederschlesien",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Oberlausitz Niederschlesien […] Träger Sparkassenzweckverband Sparkasse Oberlausitz-Niederschlesien bestehend aus: Landkreis Görlitz Stadt Görlitz"
+          }
+        ]
+      },
+      "open": "Der Verbandsanteil ist offen: Die Verbandssatzung liegt nicht vor."
+    },
+    {
+      "id": "vogtlandkreis-zv-sparkasse-vogtland",
+      "source": "vogtlandkreis",
+      "target": "zv-sparkasse-vogtland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Vogtland […] Träger Zweckverband für die Sparkasse Vogtland, bestehend aus: Stadt Plauen Landkreis Vogtlandkreis"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 8000,
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+            "extract": "An der Ausschüttung nehmen der Vogtlandkreis mit 80 Prozent und die Stadt Plauen mit 20 Prozent teil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Quelle ist der Jahresabschluss des Verbandes, nicht die Satzung.",
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+            "extract": "An der Ausschüttung nehmen der Vogtlandkreis mit 80 Prozent und die Stadt Plauen mit 20 Prozent teil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-plauen-zv-sparkasse-vogtland",
+      "source": "stadt-plauen",
+      "target": "zv-sparkasse-vogtland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-jb-2025",
+            "location": "Sparkassen im Freistaat Sachsen · PDF-S. 50",
+            "extract": "Sparkasse Vogtland […] Träger Zweckverband für die Sparkasse Vogtland, bestehend aus: Stadt Plauen Landkreis Vogtlandkreis"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+            "extract": "An der Ausschüttung nehmen der Vogtlandkreis mit 80 Prozent und die Stadt Plauen mit 20 Prozent teil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Anteil ist der Schlüssel der Ausschüttung. Die Stimmen verteilen sich 60 zu 40. Quelle ist der Jahresabschluss des Verbandes, nicht die Satzung.",
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.7 Sparkassenträgerschaft · PDF-S. 33",
+            "extract": "An der Ausschüttung nehmen der Vogtlandkreis mit 80 Prozent und die Stadt Plauen mit 20 Prozent teil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostsaechsische-sparkasse-dresden-osv",
+      "source": "ostsaechsische-sparkasse-dresden",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 10 · PDF-S. 1",
+            "extract": "10 Ostsächsische Sparkasse Dresden Dresden OSV"
+          }
+        ]
+      },
+      "quote": {
+        "value": 983,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Ostdeutscher Sparkassenverband 12,26 OSD (9,83 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erzgebirgssparkasse-osv",
+      "source": "erzgebirgssparkasse",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 71 · PDF-S. 2",
+            "extract": "71 Erzgebirgssparkasse Annaberg-Buchholz OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "sparkasse-chemnitz-osv",
+      "source": "sparkasse-chemnitz",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 90 · PDF-S. 3",
+            "extract": "90 Sparkasse Chemnitz Chemnitz OSV"
+          }
+        ]
+      },
+      "quote": {
+        "value": 331,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin […] 164.894.855 […] 3,31 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberlausitz-niederschlesien-osv",
+      "source": "sparkasse-oberlausitz-niederschlesien",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 111 · PDF-S. 3",
+            "extract": "111 Sparkasse Oberlausitz-Niederschlesien Zittau OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "sparkasse-vogtland-osv",
+      "source": "sparkasse-vogtland",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 127 · PDF-S. 3",
+            "extract": "127 Sparkasse Vogtland Plauen OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "Beteiligungen beim Ostdeutschen Sparkassenverband (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelsachsen-osv",
+      "source": "sparkasse-mittelsachsen",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 135 · PDF-S. 4",
+            "extract": "135 Sparkasse Mittelsachsen Freiberg OSV"
+          }
+        ]
+      },
+      "quote": {
+        "value": 243,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Ostdeutscher Sparkassenverband 12,26 […] Sparkasse Mittelsachsen (2,43 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-meissen-osv",
+      "source": "sparkasse-meissen",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 150 · PDF-S. 4",
+            "extract": "150 Sparkasse Meißen Riesa OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "sparkasse-zwickau-osv",
+      "source": "sparkasse-zwickau",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 153 · PDF-S. 4",
+            "extract": "153 Sparkasse Zwickau Zwickau OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "kreissparkasse-bautzen-osv",
+      "source": "kreissparkasse-bautzen",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 227 · PDF-S. 6",
+            "extract": "227 Kreissparkasse Bautzen Bautzen OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "sparkasse-muldental-osv",
+      "source": "sparkasse-muldental",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 282 · PDF-S. 7",
+            "extract": "282 Sparkasse Muldental Grimma OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "kreissparkasse-doebeln-osv",
+      "source": "kreissparkasse-doebeln",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 4",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlich-rechtlichen Sparkassen und die kommunalen Mitglieder entsprechend § 1 Abs. 2 der Satzung sind ordentliche Mitglieder des Verbandes."
+          },
+          {
+            "source": "sn-dsgv-rangliste-2025",
+            "location": "Rang 298 · PDF-S. 7",
+            "extract": "298 Kreissparkasse Döbeln Döbeln OSV"
+          }
+        ]
+      },
+      "open": "Der Anteil am Stammkapital des OSV zum 31.12.2025 ist offen: Die Satzung bemisst die Einzelanteile nach der Durchschnittsbilanzsumme (§ 5 Abs. 2) und nennt keinen Wert."
+    },
+    {
+      "id": "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+      "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "target": "sv-holding-dresden",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates mbH · 51 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5100,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates mbH · 51 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsoe-sv-holding-dresden",
+      "source": "bsoe",
+      "target": "sv-holding-dresden",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH · 49 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 4900,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH · 49 % · S.V. Holding AG (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-dresden-sv-sachsen-allgemeine",
+      "source": "sv-holding-dresden",
+      "target": "sv-sachsen-allgemeine",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "Anhang · PDF-S. 43",
+            "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die SVH ist an der SLS und der SAS mit jeweils 100 % beteiligt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "Anhang · PDF-S. 43",
+            "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-dresden-sv-sachsen-leben",
+      "source": "sv-holding-dresden",
+      "target": "sv-sachsen-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "Anhang · PDF-S. 50",
+            "extract": "Das Eigenkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Die SVH ist an der SLS und der SAS mit jeweils 100 % beteiligt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Lebensversicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "Anhang · PDF-S. 50",
+            "extract": "Das Eigenkapital hält mit 100 % die S.V. Holding AG, Dresden.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · Sparkassen-Versicherung Sachsen Lebensversicherung AG, Dresden (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-dresden-sv-pojistovna",
+      "source": "sv-holding-dresden",
+      "target": "sv-pojistovna",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · SV pojišťovna a.s., Prag (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "S.V. Holding AG · 100 % · SV pojišťovna a.s., Prag (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-stuttgart-bsoe",
+      "source": "sv-holding-stuttgart",
+      "target": "bsoe",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 57",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH, München 55,00 SVH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "SV Holding AG · 55 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5500,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 57",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH, München 55,00 SVH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "SV Holding AG · 55 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayern-versicherung-leben-bsoe",
+      "source": "bayern-versicherung-leben",
+      "target": "bsoe",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-bl-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 59",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 45 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 4500,
+        "evidence": [
+          {
+            "source": "sn-bl-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 59",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 45 % · BSÖ Beteiligungsgesellschaft mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostsaechsische-sparkasse-dresden-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "ostsaechsische-sparkasse-dresden",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH 27,40 OSD (21,66 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2166,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH 27,40 OSD (21,66 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-leipzig-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-leipzig",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "erzgebirgssparkasse-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "erzgebirgssparkasse",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-chemnitz-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-chemnitz",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH, Dresden 32.106.502 11,30 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1130,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH, Dresden 32.106.502 11,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberlausitz-niederschlesien-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-oberlausitz-niederschlesien",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vogtland-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-vogtland",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH (Transkription)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelsachsen-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-mittelsachsen",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH 27,40 […] Sparkasse Mittelsachsen (5,74 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 574,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH 27,40 […] Sparkasse Mittelsachsen (5,74 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-meissen-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-meissen",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-zwickau-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-zwickau",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-bautzen-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "kreissparkasse-bautzen",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-muldental-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "sparkasse-muldental",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-doebeln-beteiligungsgesellschaft-sparkassen-sachsen",
+      "source": "kreissparkasse-doebeln",
+      "target": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist offen.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "1 · Aktionäre · PDF-S. 6",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "A.1 · Schaubild · PDF-S. 7",
+            "extract": "Die zwölf Sparkassen des Freistaates Sachsen · 100 % · Beteiligungsgesellschaft der Sparkassen des Freistaates mbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sn-sab",
+      "source": "sn",
+      "target": "sab",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sn-foerdbankg",
+            "location": "§ 5 Abs. 1 · PDF-S. 3",
+            "extract": "Gewährträger der Bank ist der Freistaat."
+          }
+        ]
+      },
+      "soleHolder": true,
+      "note": {
+        "value": "Das Stammkapital betrug Ende 2023 und Ende 2024 500 Mio. Euro (das Gesetz nennt 260 Mio. Euro, änderbar durch Satzung). Ein Wert zum 31.12.2025 ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "sn-sachsen-bb-2025",
+            "location": "PDF-S. 171",
+            "extract": "Freistaat Sachsen 500.000.000,00 100,00",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-buergschaftsbank-sachsen",
+      "source": "lbbw",
+      "target": "buergschaftsbank-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-bbs-gremien",
+            "location": "Gesellschafter",
+            "extract": "Landesbank Baden-Württemberg"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2796,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Stimmrechte weichen mit 18,44 % vom Kapitalanteil ab.",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)",
+            "extract": "Bürgschaftsbank Sachsen GmbH29 · Dresden · 27,96 · 18,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "osv-buergschaftsbank-sachsen",
+      "source": "osv",
+      "target": "buergschaftsbank-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-bbs-gremien",
+            "location": "Gesellschafter",
+            "extract": "Ostdeutscher Sparkassenverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Sparkasse Vogtland führt eine Unterbeteiligung über den OSV an der Bürgschaftsbank Sachsen.",
+        "evidence": [
+          {
+            "source": "sn-vogtland-zv-ja-2025",
+            "location": "5.1 Beteiligungsübersicht (Stand 31.12.2025) · strategische Beteiligungen · S. 28 (PDF-S. 67)",
+            "extract": "OSV Unterbeteiligung Bürgschaftsbank Sachsen GmbH (Transkription)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sab-buergschaftsbank-sachsen",
+      "source": "sab",
+      "target": "buergschaftsbank-sachsen",
+      "context": [],
+      "note": {
+        "value": "Zum 31.12.2024 hielt die SAB 8,41 % des Kapitals.",
+        "evidence": [
+          {
+            "source": "sn-sachsen-bb-2025",
+            "location": "PDF-S. 171",
+            "extract": "8,41",
+            "asOf": "2024-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-bbs-gremien",
+            "location": "Gesellschafter",
+            "extract": "Sächsische Aufbaubank - Förderbank -"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-mbg-sachsen",
+      "source": "lbbw",
+      "target": "mbg-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-mbg-gremien",
+            "location": "Gesellschafter",
+            "extract": "Landesbank Baden-Württemberg"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2527,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sab-mbg-sachsen",
+      "source": "sab",
+      "target": "mbg-sachsen",
+      "context": [],
+      "note": {
+        "value": "Zum 31.12.2024 hielt die SAB 13,65 % des Kapitals.",
+        "evidence": [
+          {
+            "source": "sn-sachsen-bb-2025",
+            "location": "PDF-S. 172",
+            "extract": "13,65",
+            "asOf": "2024-12-31"
+          }
+        ]
+      },
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-mbg-gremien",
+            "location": "Gesellschafter",
+            "extract": "Sächsische Aufbaubank - Förderbank -"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-leben-mbg-sachsen",
+      "source": "sv-sachsen-leben",
+      "target": "mbg-sachsen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "Beteiligungen · PDF-S. 45",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH 4,93",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-mbg-gremien",
+            "location": "Gesellschafter",
+            "extract": "Sparkassen-Versicherung Sachsen Lebensversicherung AG"
+          }
+        ]
+      },
+      "quote": {
+        "value": 493,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "Beteiligungen · PDF-S. 45",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH 4,93",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-sachsen-mbg-sachsen",
+      "source": "buergschaftsbank-sachsen",
+      "target": "mbg-sachsen",
+      "context": [],
+      "open": "Die Quote zum 31.12.2025 ist nicht belegt.",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-mbg-gremien",
+            "location": "Gesellschafter",
+            "extract": "Bürgschaftsbank Sachsen GmbH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-chemnitz-sc-kapitalbeteiligungsgesellschaft",
+      "source": "sparkasse-chemnitz",
+      "target": "sc-kapitalbeteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz […] 7.222.750 · 80,24 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 8024,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "Sparkasse Chemnitz · Beteiligungen · PDF-S. 183",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH, Chemnitz […] 7.222.750 · 80,24 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelsachsen-sc-kapitalbeteiligungsgesellschaft",
+      "source": "sparkasse-mittelsachsen",
+      "target": "sc-kapitalbeteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH · 19,76 · Sparkasse Mittelsachsen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1976,
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 8",
+            "extract": "SC-Kapitalbeteiligungsgesellschaft mbH · 19,76 · Sparkasse Mittelsachsen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Sachsen",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "12 von 12 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder des OSV erfasst, zwei davon über die Sachsen-Finanzgruppe. Offen sind die meisten Anteile an den Zweckverbänden, der Sachsen-Finanzgruppe, dem OSV und der Beteiligungsgesellschaft.",
+      "evidence": [
+        {
+          "source": "sn-osv-jb-2025",
+          "location": "Sparkassen im Freistaat Sachsen · PDF-S. 48",
+          "extract": "Sparkassen im Freistaat Sachsen"
+        },
+        {
+          "source": "sn-dsgv-rangliste-2025",
+          "location": "Rang 10 · PDF-S. 1",
+          "extract": "10 Ostsächsische Sparkasse Dresden Dresden OSV"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "Öffentliche Versicherer",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die Kette von den Sparkassen und den süddeutschen Versicherern bis zu SAS, SLS und SV pojišťovna ist erfasst. Die Eigentümer der SV Holding Stuttgart und der Bayern-Versicherung Leben sind nicht erfasst, die Quoten von neun Sparkassen offen.",
+      "evidence": [
+        {
+          "source": "sn-sfcr-sas-2025",
+          "location": "1 · Aktionäre · PDF-S. 6",
+          "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "Sächsische Aufbaubank",
+      "relationship": "Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Der Freistaat ist als Gewährträger erfasst. Das Stammkapital zum 31.12.2025 ist nicht belegt.",
+      "evidence": [
+        {
+          "source": "sn-foerdbankg",
+          "location": "§ 5 Abs. 1 · PDF-S. 3",
+          "extract": "Gewährträger der Bank ist der Freistaat."
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "Bürgschaftsbank Sachsen",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "LBBW, OSV und SAB sind erfasst, mit Quote zum Stichtag nur die LBBW; die privaten und genossenschaftlichen Banken, Kammern, Verbände und Versicherer fehlen.",
+      "evidence": [
+        {
+          "source": "sn-bbs-gremien",
+          "location": "Gesellschafter",
+          "extract": "Ostdeutscher Sparkassenverband"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "MBG Sachsen",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "LBBW, SAB, SLS und die Bürgschaftsbank sind erfasst, mit Quote zum Stichtag nur LBBW und SLS; die privaten und genossenschaftlichen Banken, Kammern, der Verband und ein Versicherer fehlen.",
+      "evidence": [
+        {
+          "source": "sn-mbg-gremien",
+          "location": "Gesellschafter",
+          "extract": "Sparkassen-Versicherung Sachsen Lebensversicherung AG"
+        }
+      ]
+    }
+  ]
+}

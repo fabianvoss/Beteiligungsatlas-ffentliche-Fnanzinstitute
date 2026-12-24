@@ -1,0 +1,93 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "DSGV-Sparkassenrangliste 2025 und OSV-Jahresbericht 2025 (Sparkassen im Freistaat Sachsen)",
+  "sources": ["sn-dsgv-rangliste-2025", "sn-osv-jb-2025"],
+  "entries": [
+    {
+      "id": "ostsaechsische-sparkasse-dresden",
+      "rank": 10,
+      "name": "Ostsächsische Sparkasse Dresden",
+      "seat": "Dresden",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-leipzig",
+      "rank": 24,
+      "name": "Stadt- und Kreissparkasse Leipzig",
+      "seat": "Leipzig",
+      "status": "erfasst"
+    },
+    {
+      "id": "erzgebirgssparkasse",
+      "rank": 71,
+      "name": "Erzgebirgssparkasse",
+      "seat": "Annaberg-Buchholz",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-chemnitz",
+      "rank": 90,
+      "name": "Sparkasse Chemnitz",
+      "seat": "Chemnitz",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-oberlausitz-niederschlesien",
+      "rank": 111,
+      "name": "Sparkasse Oberlausitz-Niederschlesien",
+      "seat": "Zittau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-vogtland",
+      "rank": 127,
+      "name": "Sparkasse Vogtland",
+      "seat": "Plauen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mittelsachsen",
+      "rank": 135,
+      "name": "Sparkasse Mittelsachsen",
+      "seat": "Freiberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-meissen",
+      "rank": 150,
+      "name": "Sparkasse Meißen",
+      "seat": "Riesa",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-zwickau",
+      "rank": 153,
+      "name": "Sparkasse Zwickau",
+      "seat": "Zwickau",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-bautzen",
+      "rank": 227,
+      "name": "Kreissparkasse Bautzen",
+      "seat": "Bautzen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-muldental",
+      "rank": 282,
+      "name": "Sparkasse Muldental",
+      "seat": "Grimma",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-doebeln",
+      "rank": 298,
+      "name": "Kreissparkasse Döbeln",
+      "seat": "Döbeln",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}
