@@ -6,6 +6,7 @@ import {
 } from "./atlas.ts";
 import { loadRegionalOverview } from "./regions.ts";
 import { loadSparkassenUniverse } from "./sparkassen.ts";
+import type { WayStep } from "./views.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 import hanbg from "../data/hanbg-2025-12-31.json" with { type: "json" };
 import lbbw from "../data/lbbw-2025-12-31.json" with { type: "json" };
@@ -237,6 +238,18 @@ export function associationFigure({
 }
 
 /** What this relationship counts for at its target, or null if something else counts there. */
+/**
+ * What stands on a step of a way: its share, "offen" if not proven, after the
+ * fraction that a Verband lays down if there is one. A Treuhand has no share.
+ */
+export function stepFigure({ id, share }: WayStep) {
+  if (!share) return "Treuhand";
+  if (share.state !== "berechnet") return "offen";
+  const relationship = atlas.relationship(id);
+  return relationship.associationShare?.value?.fraction
+    ? associationFigure(relationship)
+    : percent(share.bp);
+}
 export function stakeOf(r: Connection) {
   const { basis, rows } = atlas.profile(r.target).stakes;
   if (!rows.includes(r)) return null;
