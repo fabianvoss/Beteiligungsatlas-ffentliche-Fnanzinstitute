@@ -1,5 +1,5 @@
 // Die Anordnung eines Wegs wie auf der Karte (#116), ohne Browser: Die
-// Schriftbreite wird hier großzügig geschätzt, tests/way.spec.ts misst nach.
+// Schriftbreite wird hier großzügig geschätzt, tests/way.spec.ts misst die schwierigsten nach.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, hyphenated, stepFigure } from "../src/model.ts";
