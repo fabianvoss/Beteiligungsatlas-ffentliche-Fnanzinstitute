@@ -665,13 +665,37 @@ export function capitalShares(
     return { last, between };
   }
   /**
+   * What the net shows below an institution. Behind a Regionalverband only what it holds
+   * itself: everything further on would crowd the net with tiny shares.
+   */
+  function holdingsInNet(id: string) {
+    const reached = new Set<string>();
+    const open = new Set([id]);
+    for (const at of open)
+      for (const held of below(at)) {
+        reached.add(held);
+        if (!isRegional(held)) {
+          open.add(held);
+          continue;
+        }
+        // A company in between only passes on what the Verband holds.
+        const direct = new Set(below(held));
+        for (const other of direct) {
+          reached.add(other);
+          if (isLink(other)) below(other).forEach((next) => direct.add(next));
+        }
+      }
+    reached.delete(id);
+    return [...reached];
+  }
+  /**
    * An institution between the owners at the end of the chain and all that it holds.
    * Links between them are skipped, their part remains in the shares.
    */
   function capitalNet(id: string) {
     const { last, between } = owners(id);
     const upwards = capitalShares(connections, profile, hidden, last);
-    const reached = [...reach(id, below)].filter((other) => other !== id);
+    const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>

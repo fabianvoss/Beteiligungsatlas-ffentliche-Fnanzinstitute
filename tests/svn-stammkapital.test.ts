@@ -137,12 +137,40 @@ test("Beim SVN stehen seine Sparkassen, nicht deren Kommunen", () => {
   assert.equal(totals("svn")["svn > nordlb"], 888);
 });
 
-test("Eine Sparkasse erreicht über den SVN die NORD/LB und die Versicherer", () => {
+/** Where the SVN itself holds capital, the only places the net shows behind it. */
+const holdings = [
+  "lbs-nordwest",
+  "nordlb",
+  "oevb-leben",
+  "oevb-sach",
+  "oldenburgische-landesbrandkasse",
+  "ostfriesische-brandkasse",
+  "provinzial-leben-hannover",
+];
+const targets = (id: string) =>
+  atlas
+    .capitalNet(id)
+    .stakes.filter((s) => s.source === id)
+    .map((s) => s.target)
+    .sort();
+
+test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", () => {
   const net = totals("sparkasse-hannover");
   assert.equal(net["region-hannover > sparkasse-hannover"], 10000);
   assert.equal(net["sparkasse-hannover > svn"], 1666);
   assert.equal(net["sparkasse-hannover > nordlb"], 148);
   assert.equal(net["sparkasse-hannover > provinzial-leben-hannover"], 167);
+  assert.equal(
+    net["sparkasse-hannover > oldenburgische-landesbrandkasse"],
+    167,
+  );
+  assert.equal(net["sparkasse-hannover > ostfriesische-brandkasse"], 417);
+  assert.deepEqual(targets("sparkasse-hannover"), [...holdings, "svn"].sort());
+  // The value counts every way behind the SVN, also over the NORD/LB.
+  assert.equal(
+    net["sparkasse-hannover > lbs-nordwest"],
+    atlas.capitalShare("sparkasse-hannover", "lbs-nordwest").total.bp,
+  );
 });
 
 test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
@@ -150,6 +178,28 @@ test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
   // 1,22 % + 1,22 % + die Hälfte von 6,56 %
   assert.equal(net["landkreis-osnabrueck > svn"], 572);
   assert.equal(net["landkreis-osnabrueck > nordlb"], 51);
+  assert.deepEqual(
+    targets("landkreis-osnabrueck"),
+    [
+      ...holdings,
+      "svn",
+      "kreissparkasse-bersenbrueck",
+      "kreissparkasse-melle",
+      "sparkasse-osnabrueck",
+    ].sort(),
+  );
+});
+
+test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () => {
+  const listed = atlas
+    .capitalChains("sparkasse-hannover")
+    .investments.map((p) => p.id);
+  for (const id of ["voev-rueck", "deutsche-rueck", "nordlb-luxembourg"]) {
+    assert.ok(!targets("sparkasse-hannover").includes(id), id);
+    assert.ok(listed.includes(id), id);
+  }
+  // The SVN's own net is unchanged.
+  assert.ok(targets("svn").includes("voev-rueck"));
 });
 
 test("Von der Kommune über Zweckverband, Sparkasse und SVN bis zur NORD/LB", () => {

@@ -442,3 +442,46 @@ test("Jeder Sparkassenzweckverband ist als solcher gekennzeichnet, kein anderer 
     /Sparkassenzweckverband ohne Verband: A/,
   );
 });
+
+test("Hinter einem Regionalverband zeigt das Netz nur, woran er selbst beteiligt ist", () => {
+  const atlas = loadAtlas(
+    snapshotOf(
+      [
+        ["Sparkasse", "Verband", "50/100"],
+        ["Verband", "Bank", "40/100"],
+        ["Verband", "Versicherer", "20/100"],
+        ["Bank", "Tochter", "50/100"],
+        ["Bank", "Gemeinsam", "10/100"],
+        // Ways around the association.
+        ["Sparkasse", "Direkt", "30/100"],
+        ["Direkt", "Enkel", "50/100"],
+        ["Sparkasse", "Gemeinsam", "10/100"],
+        ["Gemeinsam", "Urenkel", "50/100"],
+      ],
+      {
+        institution: {
+          Verband: { kind: "Verband" },
+          Bank: { kind: "Bank" },
+          Direkt: { kind: "Bank" },
+          Gemeinsam: { kind: "Bank" },
+        },
+      },
+    ),
+  );
+  const net = totals(atlas.capitalNet("Sparkasse"));
+  assert.deepEqual(Object.keys(net).sort(), [
+    "Sparkasse > Bank",
+    "Sparkasse > Direkt",
+    "Sparkasse > Enkel",
+    "Sparkasse > Gemeinsam",
+    "Sparkasse > Urenkel",
+    "Sparkasse > Verband",
+    "Sparkasse > Versicherer",
+  ]);
+  // The value counts every way, also the one through the association.
+  assert.equal(net["Sparkasse > Gemeinsam"], 1200);
+  // The calculation keeps what the net leaves out.
+  assert.equal(atlas.capitalShare("Sparkasse", "Tochter").total.bp, 1000);
+  // The association's own net shows everything behind it.
+  assert.ok("Verband > Tochter" in totals(atlas.capitalNet("Verband")));
+});

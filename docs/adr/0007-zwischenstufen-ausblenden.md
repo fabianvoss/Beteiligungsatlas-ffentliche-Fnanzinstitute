@@ -10,6 +10,8 @@ Die Kette endet bei jedem Verband außer den Sparkassenzweckverbänden, sonst st
 
 Ist ein Regionalverband selbst gewählt, bleiben seine unmittelbaren Halter stehen ([#65](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/65)). Beim SVN sind das die Sparkassen. Ihre Kommunen an ihrer Stelle ergäben Dutzende Kleinstanteile. Umgekehrt führt der Weg von einer Sparkasse oder Kommune durch den SVN hindurch zu dessen Beteiligungen, mit durchgerechnetem Anteil.
 
+Nach unten endet das Bild dort eine Stufe hinter dem Regionalverband: Es erscheinen die Institutionen, an denen er selbst beteiligt ist, Gesellschaften dazwischen zählen nicht als Stufe. Was erst über diese weiter erreicht wird, etwa über die NORD/LB oder die Versicherer, ergab auf dem Handy rund zwanzig Symbole, meist ohne Namen und mit Anteilen unter 1 %. Die Regel betrifft nur das Netz. Profil und Berechnung nennen alle Beteiligungen mit allen Pfaden. Wer auch auf einem Weg ohne den Verband erreicht wird, steht mit seinem ganzen Anteil im Netz. Das Netz um den Verband selbst bleibt vollständig.
+
 Die Kette endet außerdem, wo Halter nur teilweise erfasst oder wechselseitig beteiligt sind. Ihre bekannten Halter daneben zu zeigen, hätte denselben Anteil doppelt gezählt oder eine Lücke verschwiegen.
 
 ## Folgen
