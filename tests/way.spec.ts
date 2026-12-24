@@ -146,7 +146,10 @@ test("Ein Schritt öffnet seine Beziehung, eine Institution wählt sie wie auf d
 
 test("Mit der Tastatur führt Tab vom Knopf erst zu den Zahlen, dann zu den Institutionen", async ({
   page,
+  browserName,
 }) => {
+  // Safari reaches buttons only with Option, on the map as on the way.
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
   await expect(
     way(page).getByRole("button", { name: "Rechenweg" }),
@@ -158,7 +161,7 @@ test("Mit der Tastatur führt Tab vom Knopf erst zu den Zahlen, dann zu den Inst
     step(page, "HanBG", "NORD/LB"),
     way(page).getByRole("button", { name: "Land Niedersachsen", exact: true }),
   ]) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tab);
     await expect(next).toBeFocused();
   }
 });
