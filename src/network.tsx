@@ -945,7 +945,8 @@ export function Network({
                         opacity={distant ? 0.4 : 0.72}
                         markerEnd={`url(#${markerId(kind)})`}
                       />
-                      {style === "recorded" && (
+                      {/* Only around the focus: every moving light costs power. */}
+                      {active && direct && style === "recorded" && (
                         <path
                           className="glint"
                           style={{ animationDelay: -i * 1.37 + "s" }}
