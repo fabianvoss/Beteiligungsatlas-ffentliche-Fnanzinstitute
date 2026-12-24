@@ -181,3 +181,29 @@ Was geholfen hat:
 - **Bremische Portale** (`amtsblatt.bremen.de`, `gesetzblatt.bremen.de`, `transparenz.bremen.de`) antworteten mit 403. Verbandsordnung und Satzung stehen frei auf der [Seite des Zweckverbands](https://szv-wespa.netactive.de/); das hat erst die Belegprüfung gefunden.
 
 Nebenwirkung: Mit dem größeren Netz bewegt sich die SRV im Browsertest „Entfernte Zwischengesellschaften rücken fließend heran“ fast senkrecht. Der Test maß nur waagerecht und misst jetzt den Weg in beiden Richtungen.
+
+## Mitgliedskommunen der Zweckverbände (#48), Recherche am 24.12.2026
+
+| Zweckverband            | Mitglieder | Belegt durch                                  | Anteile am Verband                                 |
+| ----------------------- | ---------- | --------------------------------------------- | -------------------------------------------------- |
+| Scheeßel                | 11         | Verbandsordnung 2021, § 1 Abs. 1              | offen: nach Einwohnerzahlen, Festsetzung unbekannt |
+| Celle-Gifhorn-Wolfsburg | 4          | Geschäftsbericht 2025 der Sparkasse, PDF-S. 3 | 30 / 25 / 25 / 20 %, ebenda                        |
+| Nienburg                | 13         | Geschäftsbericht 2025 der Sparkasse, PDF-S. 3 | offen                                              |
+| Oldenburg               | 8          | schon erfasst                                 | nur Wesermarsch 8,31 % (Haushaltsplan 2025)        |
+| Göttingen               | 2          | schon erfasst                                 | offen, siehe unten                                 |
+| Hameln-Weserbergland    | 4          | schon erfasst                                 | offen                                              |
+| Stade-Altes Land        | 8          | schon erfasst                                 | offen                                              |
+
+Hinweise unterhalb der Belegschwelle:
+
+- **Göttingen:** Der [Beteiligungsbericht 2025 der Stadt](https://www.goettingen.de/downloads/datei/ODc3YzYyMjIwMzRiOTYyMVNuek1ycG1kOWdKYU10cUF1M2RRZDg4S3U2SVcrT2tRdE91L1o3KzRPbGpIQURudklNbzRkaEJrYy9HZjNaSnFzZUEvU1R4Sy9TdjdoSmZJZDZBVm5DakZ6VlcrNmloVzk2QkNEQnMvU2xjSFdVTTZqaytLVThGUTQ1dmR3am5xZkJmaGR1TVdWcGxkdFA0U3M2QU1oQT09) nennt 50 % (PDF-S. 6 und 8), Angaben zum 31.12.2024 mit Redaktionsschluss 31.12.2025. Die Verbandsordnung vom 29.10.2026 nennt je 50 %. Die Fassung vom 19.08.2024 ist nicht mehr abrufbar. Beides steht als Hinweis an den Beziehungen.
+- **Oldenburg:** Delmenhorst 6,48 % (Stand 31.12.2023 und 31.12.2024), Friesland 10,22 % (Webseite ohne Datum). Die Beteiligungsberichte im Haushalt des Landkreises Ammerland nennen nach Suchtreffern alle Anteile; die Seite ließ sich nicht automatisiert abrufen.
+- **Hameln-Weserbergland:** Prozentwerte nur auf Wikipedia.
+
+Ohne Treffer gesucht:
+
+- Verbandsordnung Celle-Gifhorn-Wolfsburg vom 30.04.2019: Amtsblatt Gifhorn 2019 Nr. 4 bis 9, Amtsblatt Wolfsburg 2019. Das Ratsinformationssystem Celle hat nur einen Entwurf (BV/0098/19).
+- Verbandsordnung Nienburg: Gefunden ist nur die [4. Änderung von 2025](https://www.weser-aue.de/downloads/datei/ODJlNzUxYjBkNzU2MzE3NnBXRkFNa1VCSjdlQllDSW9uWFNIYzljZ0JqMEZ4M3pVd0ZyQ0VUZVI5V21RS1RjOXd3RjJLaHVBRTQ1V1NKWkliem9hNG5DSzhSMDY4VFUwOVBrRTZldGZSc1NOQWlSODFJOW5IT0lXeThOSHRLeU9YV0N2ZGo1L2R3dHVVVk40RWZXSitlZU11cEJSR3VtWlVLY1RCRDhEcWdLVjRpd0J6cTRpeEVIcFE3dmlLeDNPd1h6NGFMWjF4dC9IZ1dpTA) aus „Die Harke“. Das Ratsinformationssystem des Landkreises antwortete mit 403.
+- Stade-Altes Land: Das Online-Amtsblatt des Landkreises Stade beginnt 2020; die Jahresregister 2018 und 2019 des Landkreises Harburg nennen den Verband nicht.
+- Hameln: Haushaltspläne 2025 und 2026 und Beteiligungsbericht 2021 der Stadt, Gesamtabschluss 2024 des Landkreises, Geschäftsbericht 2015 der Sparkasse.
+- Oldenburg: Haushaltspläne Vechta 2025/2026 (nennen die acht Mitglieder, keine Anteile) und Cloppenburg 2025, Beteiligungsbericht 2024 der Stadt Oldenburg.

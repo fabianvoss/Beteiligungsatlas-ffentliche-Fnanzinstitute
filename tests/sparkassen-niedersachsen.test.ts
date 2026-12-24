@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, reference, regionalOverview } from "../src/model.ts";
+import data from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 
 const chain = [
@@ -198,8 +199,23 @@ const paket1 = [
     ["zv-sparkasse-leerwittmund"],
     ["landkreis-leer", "landkreis-wittmund", "stadt-leer", "stadt-weener"],
   ],
-  // Elf Mitgliedsgemeinden folgen mit #48.
-  ["sparkasse-scheessel", ["zv-sparkasse-scheessel"], []],
+  [
+    "sparkasse-scheessel",
+    ["zv-sparkasse-scheessel"],
+    [
+      "gemeinde-bothel",
+      "gemeinde-brockel",
+      "gemeinde-fintel",
+      "gemeinde-helvesiek",
+      "gemeinde-hemslingen",
+      "gemeinde-lauenbrueck",
+      "gemeinde-scheessel",
+      "gemeinde-stemmen",
+      "gemeinde-vahlde",
+      "gemeinde-elsdorf",
+      "gemeinde-gyhum",
+    ],
+  ],
 ] as const;
 
 const paket2 = [
@@ -215,13 +231,30 @@ const paket2 = [
     ["zv-sparkasse-rotenburg-osterholz"],
     ["landkreis-rotenburg", "landkreis-osterholz"],
   ],
-  // Verbandsordnung nicht gefunden bzw. Mitglieder folgen mit #48.
   [
     "sparkasse-celle-gifhorn-wolfsburg",
     ["zv-sparkasse-celle-gifhorn-wolfsburg"],
-    [],
+    ["landkreis-gifhorn", "landkreis-celle", "stadt-celle", "stadt-wolfsburg"],
   ],
-  ["sparkasse-nienburg", ["zv-sparkasse-nienburg"], []],
+  [
+    "sparkasse-nienburg",
+    ["zv-sparkasse-nienburg"],
+    [
+      "landkreis-nienburg",
+      "stadt-nienburg",
+      "gemeinde-landesbergen",
+      "gemeinde-leese",
+      "gemeinde-pennigsehl",
+      "gemeinde-raddestorf",
+      "stadt-rehburg-loccum",
+      "flecken-steyerberg",
+      "gemeinde-stolzenau",
+      "flecken-wiedensahl",
+      "flecken-diepenau",
+      "flecken-uchte",
+      "gemeinde-warmsen",
+    ],
+  ],
 ] as const;
 
 const paket3 = [
@@ -362,10 +395,50 @@ test("Paket 1 bis 4: Sparkassen mit Sitz, unmittelbaren Trägern und SVN-Mitglie
       bank,
     );
   }
-  assert.match(
-    link("zv-sparkasse-scheessel", "sparkasse-scheessel").open!,
-    /Mitgliedsgemeinden.*offen/,
+});
+
+// Die belegte Gesamtzahl der Mitglieder je Zweckverband, aus der Verbandsordnung,
+// Satzung oder amtlichen Veröffentlichung.
+const memberTotals: Record<string, number> = {
+  "zv-sparkasse-aurich-norden": 2,
+  "zv-sparkasse-emsland": 2,
+  "zv-sparkasse-leerwittmund": 4,
+  "zv-sparkasse-scheessel": 11,
+  "zv-sparkasse-lueneburg": 2,
+  "zv-sparkasse-rotenburg-osterholz": 2,
+  "zv-sparkasse-celle-gifhorn-wolfsburg": 4,
+  "zv-sparkasse-nienburg": 13,
+  "zv-sparkasse-goettingen": 2,
+  "zv-sparkasse-duderstadt": 2,
+  "zv-sparkasse-osterode": 4,
+  "zv-sparkasse-hildesheim-goslar-peine": 5,
+  "zv-sparkasse-schaumburg": 5,
+  "zv-sparkasse-oldenburg": 8,
+  "zv-sparkasse-osnabrueck": 2,
+  "zv-sparkasse-uelzen-luechow-dannenberg": 3,
+  "zv-sparkasse-hameln-weserbergland": 4,
+  "zv-sparkasse-einbeck": 2,
+  "zv-sparkasse-stade-altes-land": 8,
+  "zv-sparkasse-harburg-buxtehude": 2,
+  "zv-weser-elbe-sparkasse": 2,
+};
+
+test("Alle 21 Sparkassenzweckverbände führen so viele Mitglieder wie belegt", () => {
+  const associations = data.institutions.filter(
+    (i) => i.type === "Sparkassenzweckverband",
   );
+  assert.deepEqual(
+    associations.map((i) => i.id).sort(),
+    Object.keys(memberTotals).sort(),
+  );
+  for (const [id, total] of Object.entries(memberTotals))
+    assert.equal(
+      data.relationships.filter(
+        (r) => r.target === id && r.role.value === "Mitgliedschaft",
+      ).length,
+      total,
+      id,
+    );
 });
 
 test("Paket 1: Fassungen gelten am Stichtag, spätere Neufassungen werden nicht rückwirkend verwendet", () => {
