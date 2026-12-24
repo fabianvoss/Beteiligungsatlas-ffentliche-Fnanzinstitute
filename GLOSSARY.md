@@ -21,6 +21,9 @@ Der Verbund aus Sparkassen, Landesbanken, Landesbausparkassen, DekaBank, öffent
 **Versicherer**:
 Eine Institution, die selbst Versicherungsgeschäft betreibt: Erstversicherer, Rückversicherer oder Pensionskasse. Eine Gesellschaft, die nur Anteile an Versicherern hält, zählt nicht dazu.
 
+**Stiftung**:
+Eine Institution in der Rechtsform einer Stiftung, etwa eine Sparkassenstiftung als Mitglied eines **Sparkassenzweckverbands**.
+
 **Regionalverband**:
 Der Sparkassen- und Giroverband eines oder mehrerer Länder, etwa SVN oder SVB.
 
