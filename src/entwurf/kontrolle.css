@@ -162,7 +162,12 @@
     gap: 2px;
   }
   .dicht .gruppe {
-    row-gap: 1px;
+    row-gap: 0;
+    column-gap: 28px;
+  }
+  .dicht .ziel .ring {
+    width: 32px;
+    height: 32px;
   }
   .dicht .ring {
     width: 26px;
@@ -179,11 +184,15 @@
   .dicht .wert {
     display: inline-block;
     font-size: 11px;
+    line-height: 1.1;
     padding: 0 5px;
   }
   .dicht .vermerk {
     display: block;
     font-size: 10px;
+  }
+  .netz.dicht .gruppe {
+    column-gap: 24px;
   }
   .dicht .ziel {
     margin: 0;
