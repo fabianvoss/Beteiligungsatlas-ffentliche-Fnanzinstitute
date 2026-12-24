@@ -16,5 +16,7 @@
   - Eine Testseite ohne `viewport`-Meta wird 980 px breit ausgelegt; `tests/render.ts` setzt es.
   - Ohne Grafikkarte zeichnet WebKit um ein Vielfaches langsamer als Chromium. Eine Aufzeichnung (`--trace`) bremst zusätzlich und verfälscht Zeitmessungen.
 - **2026-12-24**: Der wandernde Lichtpunkt ließ WebKit in jedem Bild alle Symbole neu zeichnen (in der CI 240 ms je Bild, hinter dem geöffneten Profil 390 ms). Seither liegen die Linien auf einer eigenen Ebene (29 ms), und der Punkt ruht, solange das Profil den ganzen Bildschirm deckt. Folgerung: Dauerhaft laufende Animationen auf eine eigene Ebene legen.
+- **2026-12-24** (gefunden in #80): WebKit animiert den CSS-Übergang auf `d` nicht. Beim Umschalten auf mittelbare Beteiligungen springen die Linien ans Ziel, während die Symbole gleiten; kein Test deckt das ab. Offen in [#81](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/81).
+- **2026-12-24**: Belegabgleich (`pnpm belege`) über den ganzen Bestand: 2.686 Belege aus 353 Quellen. Mehrere Server brachen Abrufe aus der Cloud-Sitzung ab (unter anderem gesetze-im-internet.de, dokumente.landtag.rlp.de, helaba.com) oder antworteten mit 403 oder 404. Solche Quellen bleiben „nicht lesbar“; das Ergebnis hängt deshalb vom Ort und Zeitpunkt des Laufs ab. Node nutzt den Proxy der Sitzung nur mit `--use-env-proxy`, das pnpm-Skript setzt es.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).

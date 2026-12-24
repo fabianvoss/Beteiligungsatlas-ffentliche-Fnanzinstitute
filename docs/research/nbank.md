@@ -32,6 +32,8 @@ Erfasst: **Servicegesellschaft für Förderbanken mbH** (FöServ), Mainz, 20 %. 
 - [IFB-Hamburg-Jahresbericht 2025](https://www.ifbhh.de/resource/blob/13272/da7eef133b3d31d77283481fd506d831/jahresbericht-2025-data.pdf), S. 82: 5 T€ an einer Servicegesellschaft von fünf Förderbanken. Der Name steht dort nicht, die Zuordnung ist geschlossen.
 - ISB und IFB Hamburg werden erst mit [#43](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/43) angelegt; dort knüpft die Gesellschaft an.
 
+Nachtrag 2026-12-24: Für die IFB Hamburg überholt: Sie ist mit #91 (`4665675`) angelegt und mit der Servicegesellschaft verbunden. Die ISB fehlt zum Stand `8e5d402` weiterhin.
+
 Begründete Auslassungen:
 
 - NBank Capital Beteiligungsgesellschaft mbH (100 %, S. 50) und NBank Capital Verwaltungsgesellschaft mbH (100 %, S. 50): Sie dienen dem Beteiligungsgeschäft mit geförderten Unternehmen und erfüllen kein Aufnahmekriterium. Operative Töchter ohne Verbundfunktion bleiben draußen. Keine ist Bank, Versicherer, Bausparkasse oder Förderinstitut; die Kreditinstitutsgruppe nach § 10a KWG (S. 20) ändert daran nichts. Mittelbare Töchter wurden nur anhand des Geschäftsberichts 2025 geprüft.
