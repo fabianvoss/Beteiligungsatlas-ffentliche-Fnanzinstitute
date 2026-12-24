@@ -14,7 +14,7 @@ const narrow = (width: number) => width <= 880;
 
 /** More neighbors than one ring holds with their names and figures. */
 export function isDense(count: number, width: number) {
-  return count >= (narrow(width) ? 10 : 15);
+  return count >= (narrow(width) ? 9 : 15);
 }
 
 /**
