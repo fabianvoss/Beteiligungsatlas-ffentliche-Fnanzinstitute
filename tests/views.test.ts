@@ -279,6 +279,71 @@ test("Hinter einem Regionalverband wird nicht weiter nach oben gezählt", () => 
   });
 });
 
+test("Am Regionalverband stehen von unten auch unmittelbare Anteile, für den Träger einer Mehrheit voll", () => {
+  const net = load(
+    [
+      ["Kreis", "Sparkasse", "60/100"],
+      ["Stadt", "Sparkasse", "40/100"],
+      ["Sparkasse", "Verband", "70/100"],
+      ["Andere", "Verband", "30/100"],
+      ["Verband", "Bank", "100/100"],
+    ],
+    {
+      institution: {
+        Verband: { kind: "Verband" },
+        Sparkasse: { kind: "Bank" },
+        Bank: { kind: "Bank" },
+      },
+      structure: { Sparkasse: full, Verband: full, Bank: full },
+    },
+  );
+  const from = (id: string) => holdings(net.influenceNet(id), id);
+  assert.deepEqual(from("Sparkasse"), { Verband: 7000 });
+  assert.deepEqual(from("Kreis"), { Sparkasse: 6000, Verband: 7000 });
+  // No majority, so nothing beyond the Sparkasse.
+  assert.deepEqual(from("Stadt"), { Sparkasse: 4000 });
+  // The Verband keeps its own holders, and nobody stands in for it.
+  assert.deepEqual(owners(net.influenceNet("Verband"), "Verband"), {
+    Sparkasse: 7000,
+    Andere: 3000,
+  });
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+    Verband: 10000,
+  });
+});
+
+test("Unmittelbare Anteile am Regionalverband im Bestand", () => {
+  const at = (id: string, verband: string) =>
+    holdings(atlas.influenceNet(id), id)[verband];
+  assert.equal(at("haspa", "hsgv"), 7487);
+  assert.equal(at("sparkasse-hannover", "svn"), 1666);
+  assert.equal(at("sparkasse-magdeburg", "osv"), 262);
+  // 1,22 % of each Kreissparkasse. It has exactly 50 % of the Sparkasse
+  // Osnabrück, which is no majority: only by wealth half of its 6,56 % counts.
+  const district = "landkreis-osnabrueck";
+  assert.equal(at(district, "svn"), 244);
+  assert.equal(holdings(atlas.assetsNet(district), district).svn, 572);
+});
+
+test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen genannt", () => {
+  let checked = 0;
+  for (const { id, short } of atlas.graph.institutions) {
+    const view = atlas.influenceNet(id);
+    const shown = new Set([
+      ...view.stakes
+        .filter((s) => s.source === id)
+        .flatMap((s) => [s.target, ...s.via]),
+      ...view.skipped.below,
+    ]);
+    for (const other of atlas.graph.institutions)
+      if (atlas.profile(other.id).stakes.rows.some((r) => r.source === id)) {
+        checked++;
+        assert.ok(shown.has(other.id), `${short} → ${other.short}`);
+      }
+  }
+  assert.ok(checked > 300, String(checked));
+});
+
 test("Die vier Fälle des Entwurfs", () => {
   const ol = "oeffentliche-leben-oldenburg";
   assert.deepEqual(owners(atlas.influenceNet(ol), ol), {

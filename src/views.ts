@@ -152,10 +152,14 @@ export function netViews(core: ShareCore) {
     });
   }
 
-  function influenceNet(id: string): NetView {
-    /** Behind a Regionalverband nothing is attributed further up. */
+  /** How the shares in one institution are attributed to those above it. */
+  function attribution(end: string, seenFromEnd: boolean) {
+    /**
+     * Behind a Regionalverband nothing is attributed further up. Only the
+     * shares in the Verband itself are, if it stands at the end.
+     */
     const above = (at: string) =>
-      core.isRegional(at) && at !== id ? [] : holdersOf(at);
+      core.isRegional(at) && at !== end ? [] : holdersOf(at);
     const ancestors = (at: string) => {
       const ids = new Set([at]);
       for (const one of ids) for (const h of above(one)) ids.add(h.source);
@@ -193,7 +197,10 @@ export function netViews(core: ShareCore) {
       );
       return tops.toSorted()[0] ?? holder;
     }
-    /** The chains from `from` to `at` whose unknown share may add to what `from` has. */
+    /**
+     * The chains from `from` to `at` whose unknown share may add to what `from`
+     * has. Seen from its owners, an open share in the end itself always may.
+     */
     function openWays(
       from: string,
       at: string,
@@ -218,7 +225,7 @@ export function netViews(core: ShareCore) {
     }
     /** Whether somebody else controls this institution, so that nothing unknown moves it. */
     const taken = (at: string, from: string) => {
-      if (at === id) return false;
+      if (at === end && seenFromEnd) return false;
       const all = ancestors(at);
       return [...all].some(
         (other) =>
@@ -232,7 +239,6 @@ export function netViews(core: ShareCore) {
     }
     function line(
       source: string,
-      target: string,
       parts: { holder: string; row: Holder; through: string[] }[],
     ): ViewStake {
       const shares = parts.map((p) => p.row.share);
@@ -248,8 +254,8 @@ export function netViews(core: ShareCore) {
           h.trustee ? [h.trustee] : [],
         ),
       );
-      const open = openWays(source, target);
-      const held = controlled(source, ancestors(target));
+      const open = openWays(source, end);
+      const held = controlled(source, ancestors(end));
       const stepOf = (h: Holder, to: string): WayStep => ({
         from: h.source,
         to,
@@ -259,7 +265,7 @@ export function netViews(core: ShareCore) {
       const from = (at: string) => above(at).filter((h) => held.has(h.source));
       return {
         source,
-        target,
+        target: end,
         total:
           open.length && known.state === "berechnet" ? unsettled : sum(shares),
         known,
@@ -276,7 +282,7 @@ export function netViews(core: ShareCore) {
         elsewhere: [],
         steps: distinct([
           ...links.map((h) => stepOf(h, h.at)),
-          ...parts.map((p) => stepOf(p.row, target)),
+          ...parts.map((p) => stepOf(p.row, end)),
           ...open,
         ]),
         reasons: {
@@ -290,8 +296,8 @@ export function netViews(core: ShareCore) {
             holder: p.holder,
             share: p.row.share,
           })),
-          blocked: [...ancestors(target)]
-            .filter((at) => at !== target && !held.has(at))
+          blocked: [...ancestors(end)]
+            .filter((at) => at !== end && !held.has(at))
             .map((at) => ({
               at,
               share: proven(from(at).map((h) => h.share)),
@@ -299,19 +305,23 @@ export function netViews(core: ShareCore) {
             .filter((b) => b.share.state === "berechnet"),
           openOver: unique(
             open
-              .filter((s) => s.to === target && s.from !== source)
+              .filter((s) => s.to === end && s.from !== source)
               .map((s) => s.from),
           ),
         },
       };
     }
+    return { above, ancestors, controlled, top, chain, line };
+  }
 
+  function influenceNet(id: string): NetView {
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<
       string,
       { holder: string; row: Holder; through: string[] }[]
     >();
     const between = new Set<string>();
+    const { top, chain, line } = attribution(id, true);
     for (const row of holdersOf(id)) {
       if (row.trustee) continue;
       const owner = core.isRegional(id) ? row.source : top(row.source);
@@ -323,7 +333,7 @@ export function netViews(core: ShareCore) {
         through,
       });
     }
-    const stakes = [...owned].map(([owner, parts]) => line(owner, id, parts));
+    const stakes = [...owned].map(([owner, parts]) => line(owner, parts));
 
     // Holdings: what the institution and those it controls hold together.
     const reached = new Set([id]);
@@ -335,6 +345,10 @@ export function netViews(core: ShareCore) {
     const skippedBelow: string[] = [];
     for (const target of reached) {
       if (target === id) continue;
+      const { above, ancestors, controlled, chain, line } = attribution(
+        target,
+        false,
+      );
       const held = controlled(id, ancestors(target));
       const parts = above(target)
         .filter((row) => !row.trustee && held.has(row.source))
@@ -347,7 +361,7 @@ export function netViews(core: ShareCore) {
       parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
       // What a controlled link holds stands for it.
       if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
-      else stakes.push(line(id, target, parts));
+      else stakes.push(line(id, parts));
     }
 
     const trustLines = new Set(stakes.flatMap((s) => s.via));
