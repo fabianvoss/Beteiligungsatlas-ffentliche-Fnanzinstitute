@@ -31,6 +31,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
 - [Sachsen-Anhalt](../research/sachsen-anhalt.md): zwölf Sparkassen, Investitionsbank, Aufnahmefälle und offene Anteile (#89, #42)
+- [Thüringen](../research/thueringen.md): 16 Sparkassen, Thüringer Aufbaubank, SV SparkassenVersicherung und offene Anteile (#99)
 - [Sachsen](../research/sachsen.md): zwölf Sparkassen, Sachsen-Finanzgruppe, Sparkassen-Versicherung, SAB und offene Anteile (#98)
 - [Brandenburg und Berlin](../research/brandenburg-berlin.md): elf Sparkassen, ILB, IBB, Feuersozietät, Aufnahmefälle und offene Anteile (#31)
 - [Anteile am Stammkapital des SVN](../research/svn-stammkapital-anteile.md): Quoten der Sparkassen zum 31.12.2025 und offene Fälle (#65)

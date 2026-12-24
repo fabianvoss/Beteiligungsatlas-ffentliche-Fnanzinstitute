@@ -45,11 +45,12 @@ Deutsche Rück: Der Konzern weist 20,92 % aus, der SFCR der Deutschen Rück 20,0
 
 ## Begründete Auslassungen
 
-- Consal, TLN: Die Ostfriesische Brandkasse hält 0,26 % und 0,25 % (Geschäftsbericht S. 38). Ein zweiter erfasster Halter mit belegter Quote wurde in den gelesenen Aufstellungen nicht gefunden.
+- Consal ist seit dem Thüringen-Datensatz aufgenommen (Ostfriesische Brandkasse 0,26 %, Geschäftsbericht S. 38).
+- TLN: Die Ostfriesische Brandkasse hält 0,25 % (Geschäftsbericht S. 38). Ein zweiter erfasster Halter mit belegter Quote wurde in den gelesenen Aufstellungen nicht gefunden.
 - NORD Holding (15 %), S-VM (15 %), HMG Beteiligungs-GbR (33,33 %): Weitere untersuchte Gesellschafter wurden nicht recherchiert.
 - Immobilien-, IT-, Beteiligungs- und Dienstleistungstöchter (etwa ivv, LH PE, VGH Beteiligungs GmbH, VPP Service, NT Treuhand): kein Aufnahmekriterium.
 - Abwicklungsanstalt bestehender Pensionsansprüche der ÖVB (100 %): kein Versicherer.
-- Provinzial Holding, SV Gebäudeversicherung und Bayerischer Versicherungsverband als weitere Halter der Deutschen Rück: nicht Teil dieses Pakets; bei der Deutschen Rück als Kontext vermerkt ist nur der Bayerische Versicherungsverband.
+- Provinzial Holding und Bayerischer Versicherungsverband als weitere Halter der Deutschen Rück: nicht Teil dieses Pakets; bei der Deutschen Rück als Kontext vermerkt ist nur der Bayerische Versicherungsverband. Die SV Gebäudeversicherung steht seit dem Thüringen-Datensatz als Halterin im Bestand (20,00 %).
 
 ## Offen
 

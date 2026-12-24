@@ -1,0 +1,121 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel SGVHT und Sitz in Thüringen; Gegenprobe über die Mitgliedssparkassen im Jahresbericht 2025 des SGVHT.",
+  "sources": ["st-dsgv-rangliste-2025", "th-spk-liste"],
+  "entries": [
+    {
+      "id": "sparkasse-mittelthueringen",
+      "rank": 87,
+      "name": "Sparkasse Mittelthüringen",
+      "seat": "Erfurt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-jena-saale-holzland",
+      "rank": 178,
+      "name": "Sparkasse Jena-Saale-Holzland",
+      "seat": "Jena",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-gera-greiz",
+      "rank": 187,
+      "name": "Sparkasse Gera-Greiz",
+      "seat": "Gera",
+      "status": "erfasst"
+    },
+    {
+      "id": "rhoen-rennsteig-sparkasse",
+      "rank": 226,
+      "name": "Rhön-Rennsteig-Sparkasse",
+      "seat": "Meiningen",
+      "status": "erfasst"
+    },
+    {
+      "id": "wartburg-sparkasse",
+      "rank": 233,
+      "name": "Wartburg-Sparkasse",
+      "seat": "Eisenach",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-eichsfeld",
+      "rank": 259,
+      "name": "Kreissparkasse Eichsfeld",
+      "seat": "Leinefelde-Worbis",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-unstrut-hainich",
+      "rank": 265,
+      "name": "Sparkasse Unstrut-Hainich",
+      "seat": "Mühlhausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-saalfeld-rudolstadt",
+      "rank": 270,
+      "name": "Kreissparkasse Saalfeld-Rudolstadt",
+      "seat": "Saalfeld",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-gotha",
+      "rank": 274,
+      "name": "Kreissparkasse Gotha",
+      "seat": "Gotha",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-arnstadt-ilmenau",
+      "rank": 275,
+      "name": "Sparkasse Arnstadt-Ilmenau",
+      "seat": "Ilmenau",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-nordhausen",
+      "rank": 281,
+      "name": "Kreissparkasse Nordhausen",
+      "seat": "Nordhausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kyffhaeusersparkasse",
+      "rank": 294,
+      "name": "Kyffhäusersparkasse Artern-Sondershausen",
+      "seat": "Sondershausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-saale-orla",
+      "rank": 296,
+      "name": "Kreissparkasse Saale-Orla",
+      "seat": "Schleiz",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-altenburger-land",
+      "rank": 297,
+      "name": "Sparkasse Altenburger Land",
+      "seat": "Altenburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-hildburghausen",
+      "rank": 321,
+      "name": "Kreissparkasse Hildburghausen",
+      "seat": "Hildburghausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-sonneberg",
+      "rank": 323,
+      "name": "Sparkasse Sonneberg",
+      "seat": "Sonneberg",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

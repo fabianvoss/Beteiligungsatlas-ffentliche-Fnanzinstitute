@@ -171,10 +171,10 @@
     },
     {
       "id": "sn-svh-stuttgart-gb-2025",
-      "title": "Geschäftsbericht 2025",
+      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Holding AG",
       "publisher": "SV SparkassenVersicherung Holding AG",
       "url": "https://www.sparkassenversicherung.de/dam/jcr:e42c82ff-6d80-495c-b557-2f6bb6704a79/SV_Holding_2025.pdf",
-      "version": null,
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -1200,7 +1200,7 @@
     {
       "id": "sv-holding-stuttgart",
       "short": "SV Holding Stuttgart",
-      "name": "SV Holding AG",
+      "name": "SV SparkassenVersicherung Holding AG",
       "kind": "Gesellschaft",
       "identity": [
         {
@@ -1208,10 +1208,16 @@
           "location": "1 · Aktionäre · PDF-S. 6",
           "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "Lagebericht · PDF-S. 11",
+          "extract": "Der Unternehmenssitz der Gesellschaft ist Stuttgart.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "nicht erfasst",
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -1222,7 +1228,8 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "aliases": ["SVH", "SV Holding AG"]
     },
     {
       "id": "bayern-versicherung-leben",
@@ -2584,6 +2591,17 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anteilsbesitz · PDF-S. 57",
+            "extract": "BSÖ Beteiligungsgesellschaft mbH, München 55,00 SVH",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -3291,7 +3309,7 @@
       "relationship": "Beteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "Die Kette von den Sparkassen und den süddeutschen Versicherern bis zu SAS, SLS und SV pojišťovna ist erfasst. Die Eigentümer der SV Holding Stuttgart und der Bayern-Versicherung Leben sind nicht erfasst, die Quoten von neun Sparkassen offen.",
+      "reason": "Die Kette von den Sparkassen und den süddeutschen Versicherern bis zu SAS, SLS und SV pojišťovna ist erfasst. Nicht erfasst sind nur noch die Eigentümer der Bayern-Versicherung Leben, die Quoten von neun Sparkassen offen.",
       "evidence": [
         {
           "source": "sn-sfcr-sas-2025",

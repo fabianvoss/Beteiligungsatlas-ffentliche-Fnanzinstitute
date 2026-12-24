@@ -96,8 +96,10 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
   for (const id of ["svn", "stuttgart", "bayernlb", "nordlb"])
     assert.equal(differing(id), true, id);
   // Its owners stand there with their direct shares alone. The LBBW is no such
-  // case since it reaches the MBG Sachsen also through the Bürgschaftsbank.
-  for (const id of ["helaba", "saarlb", "provinzial-leben-hannover"])
+  // case since it reaches the MBG Sachsen also through the Bürgschaftsbank,
+  // and so does the Helaba the MBG Thüringen.
+  assert.equal(differing("helaba"), true);
+  for (const id of ["saarlb", "provinzial-leben-hannover"])
     assert.equal(differing(id), false, id);
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, differs } = atlas.capitalNet(id);
@@ -107,7 +109,9 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
       );
       return (
         !recorded ||
-        (recorded.bp ?? recorded.associationBp) !== s.share.total.bp
+        (recorded.bp ?? recorded.associationBp) !== s.share.total.bp ||
+        // Without any quote the line still shows that it is indirect as well.
+        (s.indirect && s.share.total.bp === null)
       );
     });
     // The button never appears where the picture would stay the same.
@@ -418,6 +422,7 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
   assert.deepEqual(owners("deutsche-rueck"), {
     [brandkasse]: 2029,
     "ostfriesische-landschaft": 58,
+    "sv-gebaeude": 2000,
     svn: 29,
   });
   assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
@@ -429,7 +434,7 @@ test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
     assert.equal(
       kind === "Versicherer",
       /versicherung|brandkasse|pensionskasse|pojišťovna/i.test(name ?? "") &&
-        !/gesellschaft/i.test(name ?? ""),
+        !/gesellschaft|holding/i.test(name ?? ""),
       id,
     );
   }
