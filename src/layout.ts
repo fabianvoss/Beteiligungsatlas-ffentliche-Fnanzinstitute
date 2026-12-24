@@ -426,6 +426,8 @@ export function placeNames(
   figures: Box[],
   view: { width: number; height: number },
   gap: { beside: number; above: number },
+  /** Places a name should leave free where it can, such as a short line. */
+  clear: Box[] = [],
 ) {
   const placed = new Map<string, Box>();
   const outside = ({ x, y, width, height }: Box) => {
@@ -486,6 +488,7 @@ export function placeNames(
         (inside ? 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
+        clear.reduce((sum, place) => sum + 4 * overlap(box, place), 0) +
         labels.reduce(
           (sum, { id, symbol }) =>
             id === label.id ? sum : sum + 4 * overlap(box, symbol),

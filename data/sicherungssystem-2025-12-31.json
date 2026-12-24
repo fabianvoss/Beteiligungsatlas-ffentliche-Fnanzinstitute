@@ -1,0 +1,1137 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "FIDES-Gesellschaften und Sicherungssystem der Sparkassen-Finanzgruppe",
+  "gaps": "Beim Sicherungssystem sind Stützungsfälle, Überlaufregeln, Entscheidungsrechte, Fondsvolumina und Zielausstattungen nicht erfasst.",
+  "sources": [
+    {
+      "id": "sisy-rahmensatzung",
+      "title": "Rahmensatzung für das institutsbezogene Sicherungssystem der Sparkassen-Finanzgruppe (Fassung vom 26.06.2023)",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/uploads/Rahmensatzung_des_Sicherungssystems_der_Sparkassen_Finanzgruppe_8fbfbb68c9.pdf",
+      "version": "2023-06-26",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-dsgv-seite",
+      "title": "Sicherungssystem der Sparkassen-Finanzgruppe",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-dsgv-satzung",
+      "title": "Satzung des Deutschen Sparkassen- und Giroverbandes e. V. (i. d. F. vom 7. Dezember 2022)",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/uploads/Satzung_DSGV_e_V_1_1419250d4c.pdf",
+      "version": "2022-12-07",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-eu-sa49094",
+      "title": "State Aid SA.49094 (2019/N), Beschluss vom 5.12.2019, öffentliche Fassung",
+      "publisher": "Europäische Kommission",
+      "url": "https://ec.europa.eu/competition/state_aid/cases1/20203/283125_2123117_150_5.pdf",
+      "version": "2019-12-05",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2019-12-05",
+      "to": null
+    },
+    {
+      "id": "sisy-nordlb-konzern-2025",
+      "title": "Konzerngeschäftsbericht 2025",
+      "publisher": "Norddeutsche Landesbank Girozentrale",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-nds-18-5173",
+      "title": "Drucksache 18/5173, Gesetzentwurf zum NORD/LB-Gesetz vom 20.11.2019",
+      "publisher": "Niedersächsischer Landtag",
+      "url": "https://www.landtag-niedersachsen.de/drucksachen/drucksachen_18_07500/05001-05500/18-05173.pdf",
+      "version": "2019-11-20",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-nds-18-9549",
+      "title": "Drucksache 18/9549, Antwort der Landesregierung vom 22.06.2021",
+      "publisher": "Niedersächsischer Landtag",
+      "url": "https://www.landtag-niedersachsen.de/drucksachen/drucksachen_18_10000/09501-10000/18-09549.pdf",
+      "version": "2021-06-22",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-ir-2026-11",
+      "title": "Investorenpräsentation November 2026 (Stand nach dem Stichtag)",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/ir_2026_de.pdf",
+      "version": "2026-11-06",
+      "published": "2026-11-06",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "sicherungssystem",
+      "short": "Sicherungssystem",
+      "name": "Sicherungssystem der Sparkassen-Finanzgruppe",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Institutssicherung", "Haftungsverbund", "IPS"],
+      "identity": [
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "§ 1 Abs. 1, S. 10",
+          "extract": "nach § 43 EinSiG als Einlagensicherungssystem anerkannten institutsbezogenen Sicherungssystems der Sparkassen-Finanzgruppe"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Als Einlagensicherungssystem anerkanntes institutsbezogenes Sicherungssystem; Rechtsträger ist der DSGV e.V.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 1, S. 10",
+            "extract": "Der Deutsche Sparkassen- und Giroverband e.V. ist Rechtsträger des nach § 43 EinSiG als Einlagensicherungssystem anerkannten institutsbezogenen Sicherungssystems der Sparkassen-Finanzgruppe."
+          }
+        ]
+      },
+      "function": {
+        "value": "Institutssicherung und Einlagensicherung. Die Mittel liegen in 13 Teilfonds mit je zwei Vermögen (Einheitlicher Stützungsfonds und Zusatzfonds): elf Sparkassen-Teilfonds („Sparkassenstützungsfonds“), Teilfonds der Landesbanken und Girozentralen (Sicherungsreserve), Teilfonds der Landesbausparkassen",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 1, S. 10",
+            "extract": "Das Sicherungssystem dient den Aufgaben der Institutssicherung nach Art. 113 Abs. 7 CRR und der Entschädigung der Einleger"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\"), dem Teilfonds der Landesbanken und Girozentralen sowie dem Teilfonds der Landesbausparkassen"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 135 Abs. 2, S. 90",
+            "extract": "Der Zusatzfonds und die diesen bildenden ZF-Teilvermögen sind nicht Teil des Einheitlichen Stützungsfonds."
+          }
+        ]
+      },
+      "basis": {
+        "value": "Rahmensatzung des Sicherungssystems, Bestandteil der Satzung des DSGV e.V.",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-satzung",
+            "location": "§ 2a, S. 3",
+            "extract": "Die Rahmensatzung für dieses als Einlagensicherungssystem anerkannte institutsbezogene Sicherungssystem ist in ihrer jeweils geltenden Fassung Bestandteil dieser Satzung."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+          "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+        },
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+          "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+        },
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "Präambel, S. 9",
+          "extract": "Die Mittel des Sicherungssystems sind keine öffentlichen Mittel."
+        }
+      ]
+    },
+    {
+      "id": "sparkassenstuetzungsfonds",
+      "short": "Sparkassenstützungsfonds",
+      "name": "Sparkassenstützungsfonds der Regionalverbände",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Sparkassen-Teilfonds"],
+      "identity": [
+        {
+          "source": "sisy-dsgv-seite",
+          "location": "Abschnitt Aufbau",
+          "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+        }
+      ],
+      "structure": "entfällt",
+      "function": {
+        "value": "Sammelbezeichnung für die elf Sparkassen-Teilfonds, je einer bei jedem Regionalverband, jeder mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Es ist kein gemeinsamer Fonds",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "§ 1 Abs. 2, S. 10",
+          "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+        }
+      ]
+    },
+    {
+      "id": "sicherungsreserve",
+      "short": "Sicherungsreserve der Landesbanken",
+      "name": "Sicherungsreserve der Landesbanken und Girozentralen",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Teilfonds der Landesbanken und Girozentralen"],
+      "identity": [
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 4 Abs. 1, S. 7",
+          "extract": "als Träger der Sicherungsreserve der Landesbanken und Girozentralen"
+        },
+        {
+          "source": "sisy-eu-sa49094",
+          "location": "Rn. 40, S. 8",
+          "extract": "the support fund of the Landesbanken and Girozentralen (\"Sicherungsreserve\", financing FIDES Delta)"
+        }
+      ],
+      "structure": "entfällt",
+      "function": {
+        "value": "Teilfonds der Landesbanken und Girozentralen mit zwei rechtlich unselbstständigen Sondervermögen beim DSGV e.V. (Einheitlicher Stützungsfonds und Zusatzfonds)",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Bilanz zum 31.12.2025, Verwaltungsvermögen (PDF-S. 3)",
+            "extract": "ZF-Teilvermögen der Landesbanken/Girozentralen 261.530.005,85"
+          }
+        ]
+      },
+      "context": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "dsgv-ev-sicherungssystem",
+      "source": "dsgv-ev",
+      "target": "sicherungssystem",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 1, S. 10",
+            "extract": "Der Deutsche Sparkassen- und Giroverband e.V. ist Rechtsträger des nach § 43 EinSiG als Einlagensicherungssystem anerkannten institutsbezogenen Sicherungssystems"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der DSGV e.V. ist Rechtsträger des Sicherungssystems. Die Vermögen der Sparkassen-Teilfonds (Einheitlicher Stützungsfonds und Zusatzfonds) sind Sondervermögen der Regionalverbände, die der Landesbanken und der Landesbausparkassen Sondervermögen beim DSGV.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken"
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Bilanz zum 31.12.2025, Verwaltungsvermögen (PDF-S. 3)",
+            "extract": "ZF-Teilvermögen der Landesbanken/Girozentralen 261.530.005,85"
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Bilanz zum 31.12.2025, Verwaltungsvermögen (PDF-S. 3)",
+            "extract": "ZF-Teilvermögen der Landesbausparkassen 7.342.499,10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sicherungssystem-sparkassenstuetzungsfonds",
+      "source": "sicherungssystem",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die elf Sparkassen-Teilfonds gehören zum Sicherungssystem. Ihre ESF-Teilvermögen bilden mit den anderen den Einheitlichen Stützungsfonds, ihre ZF-Teilvermögen den Zusatzfonds.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 2, S. 90",
+            "extract": "Der Zusatzfonds besteht aus den 13 funktional miteinander verknüpften ZF-Teilvermögen"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 135 Abs. 2, S. 90",
+            "extract": "Der Zusatzfonds und die diesen bildenden ZF-Teilvermögen sind nicht Teil des Einheitlichen Stützungsfonds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sicherungssystem-sicherungsreserve",
+      "source": "sicherungssystem",
+      "target": "sicherungsreserve",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Landesbanken-Teilfonds gehört zum Sicherungssystem. Sein ESF-Teilvermögen ist Teil des Einheitlichen Stützungsfonds, sein ZF-Teilvermögen Teil des Zusatzfonds.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 2, S. 90",
+            "extract": "Der Zusatzfonds besteht aus den 13 funktional miteinander verknüpften ZF-Teilvermögen"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 135 Abs. 2, S. 90",
+            "extract": "Der Zusatzfonds und die diesen bildenden ZF-Teilvermögen sind nicht Teil des Einheitlichen Stützungsfonds."
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Bilanz zum 31.12.2025, Verwaltungsvermögen (PDF-S. 3)",
+            "extract": "ZF-Teilvermögen der Landesbanken/Girozentralen 261.530.005,85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-sparkassenstuetzungsfonds",
+      "source": "hsgv",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Hanseatischer Sparkassen- und Giroverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "HSGV hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Hanseatischer Sparkassen- und Giroverband"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "osv-sparkassenstuetzungsfonds",
+      "source": "osv",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Ostdeutscher Sparkassenverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "OSV hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Ostdeutscher Sparkassenverband"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsgv-sparkassenstuetzungsfonds",
+      "source": "rsgv",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Rheinischer Sparkassen- und Giroverband"
+          }
+        ]
+      },
+      "note": {
+        "value": "RSGV hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Rheinischer Sparkassen- und Giroverband"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvht-sparkassenstuetzungsfonds",
+      "source": "sgvht",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
+          }
+        ]
+      },
+      "note": {
+        "value": "SGVHT hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvsh-sparkassenstuetzungsfonds",
+      "source": "sgvsh",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
+          }
+        ]
+      },
+      "note": {
+        "value": "SGVSH hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-sparkassenstuetzungsfonds",
+      "source": "svb",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Bayern"
+          }
+        ]
+      },
+      "note": {
+        "value": "SVB hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Bayern"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svbw-sparkassenstuetzungsfonds",
+      "source": "svbw",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Baden-Württemberg"
+          }
+        ]
+      },
+      "note": {
+        "value": "SVBW hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Baden-Württemberg"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svn-sparkassenstuetzungsfonds",
+      "source": "svn",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Niedersachsen"
+          }
+        ]
+      },
+      "note": {
+        "value": "SVN hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Niedersachsen"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-sparkassenstuetzungsfonds",
+      "source": "svrp",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Rheinland-Pfalz"
+          }
+        ]
+      },
+      "note": {
+        "value": "SVRP hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Rheinland-Pfalz"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svsaar-sparkassenstuetzungsfonds",
+      "source": "svsaar",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Saar"
+          }
+        ]
+      },
+      "note": {
+        "value": "SV Saar hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Saar"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "svwl-sparkassenstuetzungsfonds",
+      "source": "svwl",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Westfalen-Lippe"
+          }
+        ]
+      },
+      "note": {
+        "value": "SVWL hat einen eigenen Sparkassen-Teilfonds mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Die Linie meint nur diese, die elf Teilfonds bilden kein gemeinsames Vermögen.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
+            "extract": "Sparkassenverband Westfalen-Lippe"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Präambel, S. 8",
+            "extract": "Diesen Teilfonds sind jeweils zwei separate Vermögensmassen („Teilvermögen“) zugeordnet"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 2 § 134 Abs. 1, S. 90",
+            "extract": "Der Zusatzfonds wird ab dem 1. Januar 2025 gebildet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkassenstuetzungsfonds-alpha-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "alpha",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH as trustee of the regional Sparkasse associations"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtliche Treugeber sind nach der Satzung der Helaba die Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH as trustee of the regional Sparkasse associations"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden. Welcher Anteil auf welchen Verband oder Fonds entfällt und ob alle elf beteiligt sind, ist offen.",
+      "context": [
+        {
+          "source": "helaba-ir-2026-11",
+          "location": "Trägerstruktur der Helaba, Folie 7, Fußnote",
+          "extract": "FIDES Alpha GmbH, Treuhänder der regionalen Sparkassenstützungsfonds, vertreten durch den DSGV",
+          "asOf": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "sparkassenstuetzungsfonds-gamma-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "gamma",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Staatsvertrag nennt den DSGV und die Regionalverbände als Träger zur Wahl. Dass FIDES Gamma für die Sparkassenstützungsfonds handelt, nennen die Europäische Kommission und die Landesregierung Niedersachsen. Rechtliche Treugeber sind danach die Sparkassen-Regionalverbände als Träger dieser Fonds.",
+        "evidence": [
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden. Welcher Anteil auf welchen Verband oder Fonds entfällt und ob alle elf beteiligt sind, ist offen."
+    },
+    {
+      "id": "sicherungsreserve-beta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "beta",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtlicher Treugeber ist nach der Satzung der Helaba der DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden.",
+      "context": [
+        {
+          "source": "helaba-ir-2026-11",
+          "location": "Trägerstruktur der Helaba, Folie 7, Fußnote",
+          "extract": "FIDES Beta GmbH, Treuhänder der Sicherungsreserve der Landesbanken, vertreten durch den DSGV",
+          "asOf": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "sicherungsreserve-delta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "delta",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the Landesbanken and Girozentralen (\"Sicherungsreserve\", financing FIDES Delta)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Staatsvertrag nennt den DSGV und die Regionalverbände als Träger zur Wahl. Dass FIDES Delta für die Sicherungsreserve handelt, nennen die Europäische Kommission und die Landesregierung Niedersachsen. Rechtlicher Treugeber ist danach der DSGV e.V. als Träger der Sicherungsreserve.",
+        "evidence": [
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the Landesbanken and Girozentralen (\"Sicherungsreserve\", financing FIDES Delta)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bundesweit",
+      "group": "FIDES-Gesellschaften",
+      "relationship": "Treuhand",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "institutions": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "sicherungssystem",
+        "sparkassenstuetzungsfonds",
+        "sicherungsreserve"
+      ],
+      "universe": "Anteile an verbundenen Unternehmen im Jahresabschluss 2025 des DSGV e.V.",
+      "reason": "Der Jahresabschluss 2025 des DSGV e.V. führt vier FIDES-Gesellschaften, alle sind erfasst. Ob Regionalverbände weitere halten, ist nicht abschließend geprüft. Jahresabschlüsse der vier Gesellschaften nach 2012, Treuhandverträge, Gesellschafterquoten und Einzelzuordnungen fehlen.",
+      "evidence": [
+        {
+          "source": "dsgv-ja-2025",
+          "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen",
+          "extract": "1.4 FIDES Alpha 27.500,00"
+        },
+        {
+          "source": "dsgv-ja-2025",
+          "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen",
+          "extract": "1.7 FIDES Delta 29.316,20"
+        }
+      ]
+    }
+  ]
+}

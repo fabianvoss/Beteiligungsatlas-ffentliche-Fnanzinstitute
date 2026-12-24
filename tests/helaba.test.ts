@@ -59,9 +59,11 @@ test("Die FIDES Alpha und Beta bleiben unmittelbare Träger, die belegte Treuhan
   assert.match(beta?.note?.value ?? "", /DSGV e.V./);
   assert.match(alpha?.open ?? "", /einzelne wirtschaftliche Zuordnungen/);
   assert.ok(!holders.some((r) => r.source === "dsgv-ev"));
-  const treuhand = atlas.relationship("beta-dsgv-ev-treuhand");
+  const treuhand = atlas.relationship("sicherungsreserve-beta-treuhand");
   assert.equal(treuhand.kind, "Treuhand");
-  assert.equal(treuhand.source, "dsgv-ev");
+  // The DSGV is the legal settlor as carrier of the fund that the line starts at.
+  assert.equal(treuhand.source, "sicherungsreserve");
+  assert.match(treuhand.note?.value ?? "", /DSGV e\.V\./);
   assert.equal(treuhand.target, "beta");
   assert.ok(treuhand.role?.evidence.length);
   assert.match(treuhand.open ?? "", /Weisungsrechte/);
