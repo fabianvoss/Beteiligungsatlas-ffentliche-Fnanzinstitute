@@ -38,40 +38,40 @@ Für die Stimmen gilt der Anteil nicht unmittelbar, sondern über die Sitzvertei
 
 Stimmen = Hauptverwaltungsbeamte (§ 4 Abs. 1 a) plus weitere Vertreter (§ 4 Abs. 1 b), bei Lüneburg die 5 Vertreter; **berechnet**, alle Sitze besetzt vorausgesetzt. ⚠ = Stimmenanteil weicht vom Verbandsanteil ab. „Sperre“ = kann allein eine Änderung der Verbandsordnung verhindern (berechnet). Hinter dem Namen die nötige Mehrheit (§ 13 Abs. 1, Osterode auch § 7 Abs. 5).
 
-| Zweckverband | Mitglied | Beteiligung | Stimmen | Stimmenanteil | Sperre |
-| --- | --- | --- | --- | --- | --- |
-| **Aurich-Norden** · ¾ | LK Aurich | 86,78 % | 29 von 33 | 87,9 % ⚠ | ja, erreicht ¾ auch allein |
-| | Stadt Norden | 13,22 % | 4 | 12,1 % ⚠ | nein |
-| **Emsland** · ¾ | LK Emsland | 88 % | 32 von 37 | 86,5 % ⚠ | ja, erreicht ¾ auch allein |
-| | Stadt Papenburg | 12 % | 5 | 13,5 % ⚠ | nein |
-| **LeerWittmund** · ¾ | LK Leer | 7/18 | 14 von 36 | 7/18 | ja |
-| | LK Wittmund | 6/18 | 12 | 6/18 | ja |
-| | Stadt Leer | 4/18 | 8 | 4/18 | nein |
-| | Stadt Weener | 1/18 | 2 | 1/18 | nein |
-| **Scheeßel** · ¾ | Gemeinde Scheeßel | nach Einwohnern, keine Zahl in der VO ⚠ | 13 von 30 | 43,3 % | ja |
-| | Fintel, Lauenbrück | ebenso | je 3 | je 10 % | nein |
-| | Bothel, Elsdorf, Gyhum | ebenso | je 2 | je 6,7 % | nein |
-| | Brockel, Helvesiek, Hemslingen, Stemmen, Vahlde | ebenso | je 1 | je 3,3 % | nein |
-| **Lüneburg** · ¾ | LK Lüneburg | 60 % | 3 von 5 | 60 % | ja |
-| | Hansestadt Lüneburg | 40 % | 2 | 40 % | ja |
-| **Rotenburg Osterholz** · ¾ | LK Rotenburg | 59 % | 7 von 12 | 58,3 % ⚠ | ja |
-| | LK Osterholz | 41 % | 5 | 41,7 % ⚠ | ja |
-| **Duderstadt** · ¾ | LK Göttingen | „zur Hälfte“ | 10 von 20 | 50 % | ja |
-| | Stadt Duderstadt | „zur Hälfte“ | 10 | 50 % | ja |
-| **Osterode** · **mehr als 75 % der Ja/Nein-Stimmen**, auch für Auflösung der Sparkasse und Nachkapitalisierungs-Umlage (§ 7 Abs. 5) | LK Göttingen | 4/10 | 4 von 10 | 40 % | ja |
-| | Stadt Osterode | 3/10 | 3 | 30 % | ja |
-| | Stadt Bad Lauterberg | 2/10 | 2 | 20 % | nein |
-| | Stadt Bad Sachsa | 1/10 | 1 | 10 % | nein |
-| **Hildesheim Goslar Peine** · **mehr als ⅘** | LK Hildesheim | 29,5 % | 3 von 10 | 30 % ⚠ | ja |
-| | Stadt Hildesheim | 29,5 % | 3 | 30 % ⚠ | ja |
-| | LK Peine | 21,0 % | 2 | 20 % ⚠ | ja |
-| | LK Goslar | 11,3 % | 1 | 10 % ⚠ | nein |
-| | Stadt Goslar | 8,7 % | 1 | 10 % ⚠ | nein |
-| **Schaumburg** · ¾ | LK Schaumburg | 54 % | 21 von 40 | 52,5 % ⚠ | ja |
-| | Stadt Rinteln | 16 % | 7 | 17,5 % ⚠ | nein |
-| | Stadt Bückeburg | 12 % | 5 | 12,5 % ⚠ | nein |
-| | Stadt Stadthagen | 12 % | 5 | 12,5 % ⚠ | nein |
-| | Stadt Obernkirchen | 6 % | 2 | 5 % ⚠ | nein |
+| Zweckverband                                                                                                                        | Mitglied                                        | Beteiligung                             | Stimmen   | Stimmenanteil | Sperre                     |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------- | --------- | ------------- | -------------------------- |
+| **Aurich-Norden** · ¾                                                                                                               | LK Aurich                                       | 86,78 %                                 | 29 von 33 | 87,9 % ⚠      | ja, erreicht ¾ auch allein |
+|                                                                                                                                     | Stadt Norden                                    | 13,22 %                                 | 4         | 12,1 % ⚠      | nein                       |
+| **Emsland** · ¾                                                                                                                     | LK Emsland                                      | 88 %                                    | 32 von 37 | 86,5 % ⚠      | ja, erreicht ¾ auch allein |
+|                                                                                                                                     | Stadt Papenburg                                 | 12 %                                    | 5         | 13,5 % ⚠      | nein                       |
+| **LeerWittmund** · ¾                                                                                                                | LK Leer                                         | 7/18                                    | 14 von 36 | 7/18          | ja                         |
+|                                                                                                                                     | LK Wittmund                                     | 6/18                                    | 12        | 6/18          | ja                         |
+|                                                                                                                                     | Stadt Leer                                      | 4/18                                    | 8         | 4/18          | nein                       |
+|                                                                                                                                     | Stadt Weener                                    | 1/18                                    | 2         | 1/18          | nein                       |
+| **Scheeßel** · ¾                                                                                                                    | Gemeinde Scheeßel                               | nach Einwohnern, keine Zahl in der VO ⚠ | 13 von 30 | 43,3 %        | ja                         |
+|                                                                                                                                     | Fintel, Lauenbrück                              | ebenso                                  | je 3      | je 10 %       | nein                       |
+|                                                                                                                                     | Bothel, Elsdorf, Gyhum                          | ebenso                                  | je 2      | je 6,7 %      | nein                       |
+|                                                                                                                                     | Brockel, Helvesiek, Hemslingen, Stemmen, Vahlde | ebenso                                  | je 1      | je 3,3 %      | nein                       |
+| **Lüneburg** · ¾                                                                                                                    | LK Lüneburg                                     | 60 %                                    | 3 von 5   | 60 %          | ja                         |
+|                                                                                                                                     | Hansestadt Lüneburg                             | 40 %                                    | 2         | 40 %          | ja                         |
+| **Rotenburg Osterholz** · ¾                                                                                                         | LK Rotenburg                                    | 59 %                                    | 7 von 12  | 58,3 % ⚠      | ja                         |
+|                                                                                                                                     | LK Osterholz                                    | 41 %                                    | 5         | 41,7 % ⚠      | ja                         |
+| **Duderstadt** · ¾                                                                                                                  | LK Göttingen                                    | „zur Hälfte“                            | 10 von 20 | 50 %          | ja                         |
+|                                                                                                                                     | Stadt Duderstadt                                | „zur Hälfte“                            | 10        | 50 %          | ja                         |
+| **Osterode** · **mehr als 75 % der Ja/Nein-Stimmen**, auch für Auflösung der Sparkasse und Nachkapitalisierungs-Umlage (§ 7 Abs. 5) | LK Göttingen                                    | 4/10                                    | 4 von 10  | 40 %          | ja                         |
+|                                                                                                                                     | Stadt Osterode                                  | 3/10                                    | 3         | 30 %          | ja                         |
+|                                                                                                                                     | Stadt Bad Lauterberg                            | 2/10                                    | 2         | 20 %          | nein                       |
+|                                                                                                                                     | Stadt Bad Sachsa                                | 1/10                                    | 1         | 10 %          | nein                       |
+| **Hildesheim Goslar Peine** · **mehr als ⅘**                                                                                        | LK Hildesheim                                   | 29,5 %                                  | 3 von 10  | 30 % ⚠        | ja                         |
+|                                                                                                                                     | Stadt Hildesheim                                | 29,5 %                                  | 3         | 30 % ⚠        | ja                         |
+|                                                                                                                                     | LK Peine                                        | 21,0 %                                  | 2         | 20 % ⚠        | ja                         |
+|                                                                                                                                     | LK Goslar                                       | 11,3 %                                  | 1         | 10 % ⚠        | nein                       |
+|                                                                                                                                     | Stadt Goslar                                    | 8,7 %                                   | 1         | 10 % ⚠        | nein                       |
+| **Schaumburg** · ¾                                                                                                                  | LK Schaumburg                                   | 54 %                                    | 21 von 40 | 52,5 % ⚠      | ja                         |
+|                                                                                                                                     | Stadt Rinteln                                   | 16 %                                    | 7         | 17,5 % ⚠      | nein                       |
+|                                                                                                                                     | Stadt Bückeburg                                 | 12 %                                    | 5         | 12,5 % ⚠      | nein                       |
+|                                                                                                                                     | Stadt Stadthagen                                | 12 %                                    | 5         | 12,5 % ⚠      | nein                       |
+|                                                                                                                                     | Stadt Obernkirchen                              | 6 %                                     | 2         | 5 % ⚠         | nein                       |
 
 Die Osteroder Schwelle „mehr als 75 v. H. der auf Ja oder Nein lautenden Stimmen“ gilt auch für die Auflösung der Sparkasse und die Nachkapitalisierungs-Umlage. Hildesheim Goslar Peine verlangt mehr als vier Fünftel.
 
