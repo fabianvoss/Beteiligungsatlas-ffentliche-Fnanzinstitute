@@ -138,3 +138,22 @@ test("Auf dem Handy erscheint die Gesamtansicht erst, wenn das Netz verschoben i
   await wholeNet(page);
   await expect(whole).toHaveCount(0);
 });
+
+test("Lichtpunkte wandern nur auf den Linien der gewählten Institution", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(atlas);
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const lights = net.locator(".glint");
+  const search = page.getByRole("searchbox");
+  await search.fill("FIDES Gamma");
+  await search.press("Enter");
+  // They repaint the net all the time, so the rest of it has to go without.
+  await expect(net.locator(".edge.fade").first()).toBeAttached();
+  await expect(net.locator(".edge:not(.fade) .glint")).toHaveCount(2);
+  await expect(lights).toHaveCount(2);
+  await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+  await expect(net.locator(".edge").first()).toBeAttached();
+  await expect(lights).toHaveCount(0);
+});

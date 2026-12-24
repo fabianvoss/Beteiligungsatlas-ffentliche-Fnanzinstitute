@@ -19,6 +19,8 @@ import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
 import sicherungssystem from "../data/sicherungssystem-2025-12-31.json" with { type: "json" };
 import bremenHamburg from "../data/bremen-hamburg-2025-12-31.json" with { type: "json" };
+import schleswigHolstein from "../data/schleswig-holstein-2025-12-31.json" with { type: "json" };
+import schleswigHolsteinUniverse from "../data/universe/sparkassen-schleswig-holstein-2025-12-31.json" with { type: "json" };
 import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
@@ -68,6 +70,7 @@ const versions = loadAtlasVersions([
       nordlbBeteiligungen,
       sicherungssystem,
       bremenHamburg,
+      schleswigHolstein,
       sachsenAnhalt,
     ),
   },
@@ -91,6 +94,11 @@ export const regionalOverview = historical ? undefined : currentOverview;
 // The synthetic browser fixture replaces universe files with null.
 if (sparkassenUniverse !== null)
   loadSparkassenUniverse(versions.current, sparkassenUniverse);
+if (schleswigHolsteinUniverse !== null)
+  loadSparkassenUniverse(versions.current, schleswigHolsteinUniverse, {
+    association: "sgvsh",
+    region: "Schleswig-Holstein",
+  });
 if (sachsenAnhaltUniverse !== null)
   loadSparkassenUniverse(versions.current, sachsenAnhaltUniverse, {
     association: "osv",
