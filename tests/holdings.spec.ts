@@ -52,13 +52,13 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription("Ohne BayernLB Holding AG.");
-  await expect(figures).toHaveCount(2);
+  await expect(figures).toHaveCount(5);
   await expect(figure("Freistaat Bayern", "BayernLB")).toHaveText("80,17 %");
   await expect(figure("SVB", "BayernLB")).toHaveText("19,83 %");
   await expect(node("Freistaat Bayern")).toBeInViewport();
-  await expect(network.locator(".planet:not(.fade)")).toHaveCount(3);
+  await expect(network.locator(".planet:not(.fade)")).toHaveCount(6);
   // Only lines to the chosen institution remain.
-  await expect(network.locator(".edge")).toHaveCount(2);
+  await expect(network.locator(".edge")).toHaveCount(5);
   expect(await dashes(line("SVB", "BayernLB"))).not.toBe("none");
   await expect(
     page.getByText("Gestrichelt: ganz oder teilweise mittelbar"),
@@ -73,7 +73,7 @@ test("Der Button blendet die Holding aus und zeigt nur noch die Eigentümer dahi
   await expect(panel).not.toContainText("rund 80,17 %");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await toggle.click();
-  await expect(figures).toHaveCount(1);
+  await expect(figures).toHaveCount(4);
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
   await expect(toggle).toHaveCount(0);
 });
@@ -94,16 +94,27 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   // The view stays when the focus changes and on the way back.
   await choose("NORD/LB");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(figures).toHaveCount(7);
+  await expect(figures).toHaveCount(18);
   expect((await figures.allInnerTexts()).sort()).toEqual(
     [
+      "11,89 %",
+      "11,89 %",
       "58,11 %",
-      "11,89 %",
-      "11,89 %",
       "8,88 %",
       "6,22 %",
       "1,78 %",
       "1,23 %",
+      "14,43 %",
+      "75,00 %",
+      "75,00 %",
+      "100 %",
+      "11,20 %",
+      "21,09 %",
+      "20,36 %",
+      "42,66 %",
+      "58,00 %",
+      "offen",
+      "20,00 %",
     ].sort(),
   );
   expect(await dashes(line("Land Niedersachsen", "NORD/LB"))).not.toBe("none");
@@ -123,33 +134,37 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, figures } = parts(page);
+  const { choose, toggle, line, network } = parts(page);
+  // These nets are dense: which figures find room depends on the picture, the
+  // lines and their titles do not.
+  const share = (from: string, to: string) => line(from, to).locator("title");
+  const edges = network.locator(".edge");
   await choose("Landkreis Osnabrück");
   await toggle.click();
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Osnabrück.",
   );
-  // Three Sparkassen and, through their SVN shares, nine institutions more.
-  await expect(figures).toHaveCount(12);
-  for (const [bank, share] of [
+  // Three Sparkassen and, through their SVN shares, twenty institutions more.
+  await expect(edges).toHaveCount(23);
+  for (const [bank, value] of [
     ["SVN", "5,72 %"],
     ["NORD/LB", "0,51 %"],
     ["Sparkasse Osnabrück", "50,00 %"],
     ["Kreissparkasse Bersenbrück", "100 %"],
     ["Kreissparkasse Melle", "100 %"],
   ])
-    await expect(figure("Landkreis Osnabrück", bank)).toHaveText(share);
+    await expect(share("Landkreis Osnabrück", bank)).toContainText(value);
   await choose("Sparkasse Osnabrück");
-  // Its two owners and, through its SVN share, nine holdings.
-  await expect(figures).toHaveCount(11);
+  // Its two owners and, through its SVN share, twenty holdings.
+  await expect(edges).toHaveCount(22);
   for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
-    await expect(figure(owner, "Sparkasse Osnabrück")).toHaveText("50,00 %");
+    await expect(share(owner, "Sparkasse Osnabrück")).toContainText("50,00 %");
   // All members are known, their shares are not.
   await choose("Sparkasse Göttingen");
-  await expect(figures).toHaveCount(11);
+  await expect(edges).toHaveCount(22);
   for (const owner of ["Stadt Göttingen", "Landkreis Göttingen"])
-    await expect(figure(owner, "Sparkasse Göttingen")).toHaveText("offen");
-  await expect(figure("Sparkasse Göttingen", "SVN")).toHaveText("3,54 %");
+    await expect(share(owner, "Sparkasse Göttingen")).toContainText("offen");
+  await expect(share("Sparkasse Göttingen", "SVN")).toContainText("3,54 %");
   await choose("Landkreis Göttingen");
   await expect(toggle).toHaveAccessibleDescription(
     /^Ohne Zweckverband .+ und 2 weitere\.$/,
@@ -160,17 +175,18 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, figures } = parts(page);
+  const { choose, toggle, line, network } = parts(page);
+  const share = (from: string, to: string) => line(from, to).locator("title");
   await expect(page.locator(".legend")).toContainText("Stiftung");
   await choose("Weser-Elbe Sparkasse");
   await toggle.click();
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Weser-Elbe.",
   );
-  await expect(figures).toHaveCount(11);
-  await expect(figure("Weser-Elbe Sparkasse", "SVN")).toHaveText("1,81 %");
+  await expect(network.locator(".edge")).toHaveCount(22);
+  await expect(share("Weser-Elbe Sparkasse", "SVN")).toContainText("1,81 %");
   for (const owner of ["Landkreis Cuxhaven", "Sparkassenstiftung Bremerhaven"])
-    await expect(figure(owner, "Weser-Elbe Sparkasse")).toHaveText("50,00 %");
+    await expect(share(owner, "Weser-Elbe Sparkasse")).toContainText("50,00 %");
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
@@ -241,7 +257,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await expect(page.locator(".holdings")).toHaveText(
     "Mittelbare Beteiligungen anzeigen",
   );
-  await expect(figures).toHaveCount(4);
+  await expect(figures).toHaveCount(7);
   await expect(figure("Stadt Stuttgart", "LBBW")).toHaveText("18,93 %");
   expect(await dashes(line("Stadt Stuttgart", "LBBW"))).toBe("none");
   const indirect = figure("Stadt Stuttgart", "Austria Beteiligung");
@@ -252,9 +268,9 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await choose("SVN");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription("");
-  // Its 25 Sparkassen stand there themselves, beside eight holdings. The net
+  // Its 25 Sparkassen stand there themselves, beside nineteen holdings. The net
   // is dense, so which figures find room depends on the picture.
-  await expect(network.locator(".edge")).toHaveCount(33);
+  await expect(network.locator(".edge")).toHaveCount(44);
   await expect(
     line("Sparkasse Hannover", "SVN").locator("title"),
   ).toContainText("16,66 %");
@@ -273,10 +289,8 @@ test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await toggle.click();
   for (const name of [
     "Kreissparkasse Kusel",
-    "Land Hessen",
     "Helaba",
     "LBBW",
-    "BayernLB Holding AG",
     "Provinzial Leben Hannover",
     "Sparkasse Emden",
   ]) {
@@ -340,18 +354,20 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   await page.goto(url);
   const { choose, toggle, figures, network } = parts(page);
   for (const [name, count] of [
-    ["NORD/LB", 7],
-    ["Land Baden-Württemberg", 5],
-    ["L-Bank", 5],
+    ["NORD/LB", 18],
+    ["Land Baden-Württemberg", 8],
+    ["L-Bank", 8],
     ["Austria Beteiligung", 4],
-    ["Landessparkasse zu Oldenburg", 17],
+    // So many that names and figures show only where there is room.
+    ["Landessparkasse zu Oldenburg", null],
   ] as const) {
     await choose(name);
     if ((await toggle.getAttribute("aria-pressed")) === "false")
       await toggle.click();
-    await expect(figures).toHaveCount(count);
+    if (count) await expect(figures).toHaveCount(count);
+    else await expect(network.locator(".edge")).toHaveCount(28);
     for (const item of [
-      ...(await figures.all()),
+      ...(await (count ? figures : network.locator(".quote")).all()),
       ...(await network.locator(".planet:not(.fade)").all()),
     ]) {
       const exposed = await item.evaluate((el) => {
@@ -569,7 +585,8 @@ test("Treuhand steht im Netz, im Profil und neben dem eigenen Kapital in der Rec
   await expect(figure("FIDES Beta", "Helaba")).toHaveText("4,11 %");
   await choose("FIDES Beta");
   await expect(line("DSGV e.V.", "FIDES Beta")).toHaveCount(1);
-  await expect(toggle).toHaveCount(0);
+  // Über die Helaba ist der DSGV e.V. mittelbar an der GLB beteiligt.
+  await expect(toggle).toHaveCount(1);
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(panel).toContainText("Treuhand");
   await expect(panel).toContainText("DSGV e.V.");

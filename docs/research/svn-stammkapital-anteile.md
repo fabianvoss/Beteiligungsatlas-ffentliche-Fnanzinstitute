@@ -15,7 +15,7 @@ Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.20
 ## Nachträge aus der Erfassung
 
 - **Bad Pyrmont:** Der [Geschäftsbericht 2025](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/Pflicht_Veroeffentlichungen/gesch%C3%A4ftsbericht_2025.pdf?n=true) nennt 0,55 % (PDF-S. 54), gleicher Wortlaut wie 2022.
-- **LzO:** Der [Auszug 2025](https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Geschaeftsjahr_2025.pdf?n=true) (PDF-S. 13) bucht eine Sonderumlage des Verbands als nachträgliche Anschaffungskosten der Beteiligungen. Damit ist die Beteiligung belegt, die Höhe nicht.
+- **LzO:** Der [Auszug 2025](https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Geschaeftsjahr_2025.pdf?n=true) (PDF-S. 13) bucht eine Sonderumlage des Verbands als nachträgliche Anschaffungskosten der Beteiligungen. Beteiligung am Verband belegt (Sonderumlage als nachträgliche Anschaffungskosten im Beteiligungsbestand), Stammkapital nicht ausdrücklich genannt.
 - **Hildesheim Goslar Peine:** Die Anteilsbesitztabelle 2024 steht auf PDF-S. 49, nicht 47. Den vollständigen Jahresabschluss 2025 kündigt die Sparkasse erst „nach formaler Bestätigung“ an.
 - **Zweite Suche** zu den zehn Sparkassen ohne Fund am 23./24.12.2026: Websites (Start- und Berichtsseiten) und Websuche ohne neuen Treffer. Der Jahresbericht 2025 aus Uelzen nennt kein Stammkapital. Der Ratsinformationsserver Wilhelmshaven war erneut nicht erreichbar. Unternehmensregister und Bundesanzeiger wurden nicht erneut versucht.
 
@@ -29,7 +29,7 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 |--:|---|--:|--:|--:|---|
 | 1 | Sparkasse Hannover | 16,66 % | – | 65 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/sparkasse_hannover_geschaeftsbericht_2025.pdf?stref=iconbox) |
 | 2 | Landessparkasse zu Oldenburg | – | 8,08 % (2023) | 7 | [Bericht 2023](https://www.lzo.com/content/dam/myif/lspk-oldenburg/work/dokumente/pdf/ihre-sparkasse/berichte/Nachhaltigkeitsbericht_2023.pdf?n=true) |
-| 3 | Sparkasse Hildesheim Goslar Peine | – | 8,87 % (2024) | 47 | [Bericht 2024](https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true) |
+| 3 | Sparkasse Hildesheim Goslar Peine | – | 8,87 % (2023) | 49 | [Bericht 2024](https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true) |
 | 4 | Sparkasse Osnabrück | 6,56 % | – | 35 | [Bericht 2025](https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2025.pdf?n=true) |
 | 5 | Sparkasse Celle-Gifhorn-Wolfsburg | 5,59 % | – | 45 | [Bericht 2025](https://www.sparkasse-cgw.de/content/dam/myif/spk-gifhorn-wolfsburg/work/download/de/ihre-sparkasse/Gesch%C3%A4ftsbericht_2025.pdf?n=true) |
 | 6 | Kreissparkasse Diepholz | 3,72 % | – | 30 | [Bericht 2025](https://www.ksk-diepholz.de/content/dam/myif/ksk-syke/work/dokumente/pdf/geschaeftsbericht/2025_Geschaeftsbericht_KSK_Diepholz.pdf?n=true) |
@@ -62,7 +62,7 @@ Keine gefunden. Gesucht wurde auf der Website des SVN (Organe und Gremien, Downl
 | 33 | Sparkasse Duderstadt | – | 0,61 % (2024) | 53 | [Bericht 2024](https://www.sparkasse-duderstadt.de/content/dam/myif/sk-duderstadt/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 34 | Sparkasse Einbeck | 0,58 % | – | 60 | [Bericht 2025](https://www.sparkasse-einbeck.de/content/dam/myif/sk-einbeck/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) |
 | 35 | Stadtsparkasse Burgdorf | 0,38 % | – | 62 | [Bericht 2025](https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/ssg_burgdorf_geschaeftsbericht_2025.pdf?stref=iconbox) |
-| 36 | Stadtsparkasse Bad Pyrmont | 0,55 % | 0,55 % (2022) | 52 | [Bericht 2022](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true) |
+| 36 | Stadtsparkasse Bad Pyrmont | 0,55 % | – | 54 | [Bericht 2025](https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/Pflicht_Veroeffentlichungen/gesch%C3%A4ftsbericht_2025.pdf?n=true) |
 | 37 | Stadtsparkasse Barsinghausen | 0,35 % | – | 40 | [Bericht 2025](https://www.stadtsparkasse-barsinghausen.de/content/dam/myif/ssk-barsinghausen/work/dokumente/pdf/eigene/Gesch%C3%A4ftsbericht_2025_SSKBarsinghausen.pdf?stref=iconbox) |
 
 ## Belegauszüge
@@ -83,13 +83,13 @@ Sofern nichts anderes vermerkt ist, stehen die Sätze im Anhang des Jahresabschl
 
 **Nicht aus dem Anhang**, sondern aus der Beteiligungsliste im Nachhaltigkeitsbericht 2023. „Stammkapital“ wird dort nicht genannt, die Bezugsgröße ist also nicht ausdrücklich belegt. Der Jahresbericht 2025 der LzO ist ein Auszug ohne diese Angabe.
 
-### 3 Sparkasse Hildesheim Goslar Peine (Geschäftsjahr 2024, Seite 47)
+### 3 Sparkasse Hildesheim Goslar Peine (Geschäftsjahr 2024, Seite 49)
 
-> Anteilsbesitz […] I. Beteiligungen | Name | Sitz | Anteil am Kapital in v. H. | … Sparkassenverband Niedersachsen 1) | Hannover | 8,87 | – | – […] 1) Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB
+> Anteilsbesitz […] I. Beteiligungen | Name | Sitz | Anteil am Kapital in v. H. (2023) | … Sparkassenverband Niedersachsen 1) | Hannover | 8,87 | – | – […] 1) Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB
 
 <https://www.sparkasse-hgp.de/content/dam/myif/sk-hgp/work/dokumente/pdf/allgemein/Geschaeftsbericht_HGP.pdf?n=true>
 
-Angabe in der Anteilsbesitztabelle; Fußnote auf der Folgeseite.
+Angabe in der Anteilsbesitztabelle.
 
 ### 4 Sparkasse Osnabrück (Geschäftsjahr 2025, Seite 35)
 
@@ -211,7 +211,7 @@ Adresse ohne Jahreszahl, Inhalt kann wechseln.
 
 <https://www.ksk-melle.de/content/dam/myif/ksk-melle/work/dokumente/pdf/allgemein/2025_Geschaeftsbericht_KSK_Melle.pdf?n=true>
 
-**Die veröffentlichte Datei trägt auf dem Titel „Entwurf“.**
+**Die Textebene der Datei enthält wiederholt den Vermerk „Entwurf“, im Seitenbild ist er nicht zu sehen.**
 
 ### 26 Kreissparkasse Northeim (Geschäftsjahr 2025, Seite 42)
 
@@ -251,11 +251,11 @@ Die Textebene der Datei ist nicht lesbar; der Auszug stammt aus der Texterkennun
 
 Der Bericht der Stadtsparkasse Burgdorf liegt auf der Website der Sparkasse Hannover.
 
-### 36 Stadtsparkasse Bad Pyrmont (Geschäftsjahr 2022, Seite 52)
+### 36 Stadtsparkasse Bad Pyrmont (Geschäftsjahr 2025, Seite 54)
 
 > Die Sparkasse ist am Stammkapital des Sparkassenverbandes Niedersachsen, Hannover, mit einem Anteil von 0,55 % beteiligt. Angaben zum Eigenkapital und zum Jahresergebnis unterbleiben aufgrund von § 286 Abs. 3 Satz 2 HGB.
 
-<https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/allgemein/gesch%C3%A4ftsbericht.pdf?n=true>
+<https://www.ssk-bad-pyrmont.de/content/dam/myif/ssk-bad-pyrmont/work/dokumente/pdf/Pflicht_Veroeffentlichungen/gesch%C3%A4ftsbericht_2025.pdf?n=true>
 
 ### 37 Stadtsparkasse Barsinghausen (Geschäftsjahr 2025, Seite 40)
 
@@ -265,7 +265,7 @@ Der Bericht der Stadtsparkasse Burgdorf liegt auf der Website der Sparkasse Hann
 
 ## Auffälligkeiten
 
-- **Melle:** Die auf der Website veröffentlichte Datei für 2025 trägt auf dem Titel „Entwurf“.
+- **Melle:** Datei für 2025 auf der Website. Die Textebene der Datei enthält wiederholt den Vermerk „Entwurf“, im Seitenbild ist er nicht zu sehen.
 - **Northeim:** Der Bericht 2025 nennt den Verband „Niedersächsischer Sparkassen- und Giroverband“.
 - **Rotenburg Osterholz:** Quote mit Punkt statt Komma gedruckt („2.88 %“).
 - **Zugang:** Aktuelle Jahresabschlüsse liegen oft nur im Unternehmensregister. Für die Sparkassen ohne Fund wäre ein Abruf von Hand der nächste Schritt.
@@ -273,7 +273,7 @@ Der Bericht der Stadtsparkasse Burgdorf liegt auf der Website der Sparkasse Hann
 ## Ohne Fund: wo gesucht wurde
 
 - **13 Sparkasse Lüneburg:** Website (Publikationsseiten): nur Offenlegungsberichte 2021 bis 2025, kein Geschäftsbericht; 2025 ohne Angabe. Beteiligungsbericht der Hansestadt Lüneburg (Stand 2024) ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
-- **14 Sparkasse LeerWittmund:** Website: kein Geschäftsbericht gefunden; der Offenlegungsbericht ohne Jahreszahl hat keine Textebene und wurde nicht gelesen. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
+- **14 Sparkasse LeerWittmund:** Website: kein Geschäftsbericht gefunden; die Seite [Jahresbericht](https://www.sparkasse-leerwittmund.de/de/home/ihre-sparkasse/jahresbericht.html) enthielt beim Abruf keinen Verweis auf eine PDF-Datei; der Offenlegungsbericht ohne Jahreszahl hat keine Textebene und wurde nicht gelesen. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
 - **15 Sparkasse Aurich-Norden in Ostfriesland:** Website: kein aktueller Jahresabschluss gefunden; Offenlegungsbericht 2025 ohne Angabe. Beteiligungsbericht 2026 des Landkreises Aurich ohne Angabe. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
 - **16 Sparkasse Schaumburg:** Website: kein Geschäftsbericht gefunden; der Offenlegungsbericht ohne Jahreszahl hat keine Textebene und wurde nicht gelesen. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.
 - **17 Sparkasse Uelzen Lüchow-Dannenberg:** Website: Jahresberichte 2021–2022 und 2025 sowie „jahresbericht.pdf“ enthalten keinen Anhang mit der Quote. Offenlegungsberichte nicht auf die Quote geprüft. Websuche. Bundesanzeiger: Treffer für Jahresabschlüsse nur bis Geschäftsjahr 2021 gesehen (erste Ergebnisseite); der Volltext verlangt ein Captcha, das nicht gelöst wurde. Unternehmensregister: Die Seite lieferte dem automatischen Abruf nur eine Fehlermeldung.

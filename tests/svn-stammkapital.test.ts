@@ -104,6 +104,10 @@ test("Ohne veröffentlichte Zahl zum Stichtag bleibt der Anteil offen", () => {
     ["sparkasse-duderstadt", "0,61"],
   ])
     assert.ok(link(bank, "svn").note?.value?.includes(value), bank);
+  assert.equal(
+    link("sparkasse-hildesheim-goslar-peine", "svn").note?.evidence[0].asOf,
+    "2023-12-31",
+  );
 });
 
 test("Der SVN zeigt die erfasste Verteilung, der Rest bleibt offen", () => {

@@ -463,7 +463,7 @@
       "version": "2024-12-31",
       "published": null,
       "retrieved": "2026-12-23",
-      "from": "2024-12-31",
+      "from": "2023-12-31",
       "to": "2024-12-31"
     },
     {
@@ -667,7 +667,7 @@
     },
     {
       "id": "ksk-melle-geschaeftsbericht-2025",
-      "title": "Bericht über das Geschäftsjahr 2025 (als „Entwurf“ gekennzeichnet)",
+      "title": "Bericht über das Geschäftsjahr 2025",
       "publisher": "Kreissparkasse Melle",
       "url": "https://www.ksk-melle.de/content/dam/myif/ksk-melle/work/dokumente/pdf/allgemein/2025_Geschaeftsbericht_KSK_Melle.pdf?n=true",
       "version": "2025-12-31",
@@ -6746,13 +6746,13 @@
       ],
       "open": "Die Sparkassensatzung gilt seit 01.01.2017. Eine Änderung von 2022 wurde nur als Entwurf gefunden (Vorlage 2022/012 des Landkreises Peine, https://www.landkreis-peine.de/buergerinformationssystem/wicket/resource/org.apache.wicket.Application/doc1037972.pdf); § 1 bleibt darin unverändert, eine Bekanntmachung wurde nicht gefunden. Der Anteil am Stammkapital des SVN zum 31.12.2025 ist offen.",
       "note": {
-        "value": "Zum 31.12.2024 waren es 8,87 % am Kapital. Der Wert zählt nicht zum 31.12.2025.",
+        "value": "Zum 31.12.2023 waren es 8,87 % am Kapital. Der Wert zählt nicht zum 31.12.2025.",
         "evidence": [
           {
             "source": "spk-hgp-geschaeftsbericht-2024",
             "location": "Anhang · Anteilsbesitz · Spalte „Anteil am Kapital in v. H.“ · PDF-S. 49",
             "extract": "Sparkassenverband Niedersachsen 1) Hannover 8,87",
-            "asOf": "2024-12-31"
+            "asOf": "2023-12-31"
           }
         ]
       }
@@ -7403,7 +7403,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Der Anteil am Stammkapital des SVN zum 31.12.2025 ist offen.",
+      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Beteiligung am Verband belegt (Sonderumlage als nachträgliche Anschaffungskosten im Beteiligungsbestand), Stammkapital nicht ausdrücklich genannt. Der Anteil am Stammkapital des SVN zum 31.12.2025 ist offen.",
       "note": {
         "value": "Für 2023 nennt der Nachhaltigkeitsbericht 8,08 %, ohne die Bezugsgröße zu benennen. Der Wert zählt nicht zum 31.12.2025.",
         "evidence": [
@@ -8112,7 +8112,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet. Die veröffentlichte Datei des Berichts 2025 trägt auf dem Titel „Entwurf“.",
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Textebene der Datei enthält wiederholt den Vermerk „Entwurf“, im Seitenbild ist er nicht zu sehen.",
       "quote": {
         "value": 122,
         "evidence": [
@@ -8139,7 +8139,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Datei ist auf der ersten Seite als „Entwurf“ gekennzeichnet.",
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Belegt durch den Geschäftsbericht 2025. Sparkassensatzung nicht gefunden. In den 27 Ausgaben des Amtsblatts des Landkreises Osnabrück, die seine Seite am 23.12.2026 für 2025 anbot, wurde in der Textebene keine Satzung der Kreissparkasse gefunden; andere Jahrgänge sind nicht geprüft. Die Textebene der Datei enthält wiederholt den Vermerk „Entwurf“, im Seitenbild ist er nicht zu sehen.",
       "soleHolder": true
     },
     {
