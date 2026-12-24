@@ -115,11 +115,12 @@ test("IB.SH und die Kieler Provinzial-Versicherer sind angebunden", () => {
   }
 });
 
-test("An der Bürgschaftsbank sind Land und SGVSH beteiligt", () => {
+test("An der Bürgschaftsbank sind Land, SGVSH und Haspa beteiligt", () => {
   const bank = "buergschaftsbank-schleswig-holstein";
   assert.equal(link("sh", bank).cents, 114900000n);
   assert.equal(link("sgvsh", bank).bp, 2058);
-  assert.equal(atlas.profile(bank).structure.rows.length, 2);
+  assert.equal(link("haspa", bank).bp, 718);
+  assert.equal(atlas.profile(bank).structure.rows.length, 3);
 });
 
 test("Die MBG verbindet IB.SH, Bürgschaftsbank und SGVSH", () => {
@@ -137,6 +138,15 @@ test("Nachgeordnete Zweckverbände nennen Zahl und Fundstelle ihrer Kommunen", (
     const profile = atlas.profile(id);
     assert.match(profile.context[0].location, count);
   }
+});
+
+test("Holstein und Südholstein sind an den Hamburger Förderinstituten beteiligt", () => {
+  for (const [source, target] of [
+    ["sparkasse-holstein", "buergschaftsbank-hamburg"],
+    ["sparkasse-suedholstein", "buergschaftsbank-hamburg"],
+    ["sparkasse-holstein", "mbg-hamburg"],
+  ])
+    assert.equal(link(source, target).bp, null, source + " → " + target);
 });
 
 test("Ungesicherte Angaben bleiben als offene Punkte sichtbar", () => {

@@ -17,6 +17,7 @@ import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
 import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import bremenHamburg from "../data/bremen-hamburg-2025-12-31.json" with { type: "json" };
 import schleswigHolstein from "../data/schleswig-holstein-2025-12-31.json" with { type: "json" };
 import schleswigHolsteinUniverse from "../data/universe/sparkassen-schleswig-holstein-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
@@ -63,6 +64,7 @@ const versions = loadAtlasVersions([
       nbank,
       vgh,
       nordlbBeteiligungen,
+      bremenHamburg,
       schleswigHolstein,
     ),
   },

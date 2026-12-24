@@ -1,0 +1,36 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "Sparkassen mit Sitz in Hamburg oder im Land Bremen laut DSGV-Rangliste 2025 (Spalte Sitz): vier Institute.",
+  "sources": ["dsgv-sparkassenrangliste-2025"],
+  "entries": [
+    {
+      "id": "haspa",
+      "rank": 1,
+      "name": "Hamburger Sparkasse",
+      "seat": "Hamburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bremen",
+      "rank": 13,
+      "name": "Die Sparkasse Bremen AG",
+      "seat": "Bremen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-harburg-buxtehude",
+      "rank": 106,
+      "name": "Sparkasse Harburg-Buxtehude",
+      "seat": "Hamburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "weser-elbe-sparkasse",
+      "rank": 115,
+      "name": "Weser-Elbe Sparkasse",
+      "seat": "Bremerhaven",
+      "status": "erfasst"
+    }
+  ]
+}

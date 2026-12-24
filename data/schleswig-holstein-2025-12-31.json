@@ -299,8 +299,8 @@
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
+      "to": null,
+      "from": null
     },
     {
       "id": "spk-bordesholm-satzung",
@@ -354,8 +354,8 @@
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
+      "to": null,
+      "from": null
     },
     {
       "id": "bbsh-gb-2025",
@@ -378,6 +378,28 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bbhh-ja-2025",
+      "title": "Geschäftsbericht und Jahresabschluss 2025",
+      "publisher": "Bürgschaftsbank Hamburg GmbH",
+      "url": "https://hh.ermoeglicher.de/media/documents/bb_jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "mbg-hamburg-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "url": "https://www.mbg-hh.de/wp-content/uploads/2026/06/GB_MBG_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -668,6 +690,18 @@
           "source": "dsgv-rangliste-2025-sh",
           "location": "Rang 147 · Spalte Verband · PDF-S. 4",
           "extract": "147 Sparkasse Mittelholstein AG Rendsburg SGVSH"
+        },
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "öffentliche Sparkasse des privaten Rechts in der Rechtsform der Aktiengesellschaft",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "Die HASPA Finanzholding hält zum Bilanzstichtag 49,9 % der Aktien der Sparkasse.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -709,6 +743,12 @@
           "source": "dsgv-rangliste-2025-sh",
           "location": "Rang 160 · Spalte Verband · PDF-S. 4",
           "extract": "160 Sparkasse zu Lübeck AG Lübeck SGVSH"
+        },
+        {
+          "source": "luebeck-offenlegung-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -811,6 +851,12 @@
           "source": "dsgv-rangliste-2025-sh",
           "location": "Rang 316 · Spalte Verband · PDF-S. 8",
           "extract": "316 Bordesholmer Sparkasse Bordesholm SGVSH"
+        },
+        {
+          "source": "bordesholm-lagebericht-2025",
+          "location": "PDF-S. 2",
+          "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -1553,22 +1599,6 @@
       "structure": "nicht erfasst"
     },
     {
-      "id": "haspa-finanzholding",
-      "short": "HASPA Finanzholding",
-      "name": "HASPA Finanzholding",
-      "kind": "Gesellschaft",
-      "aliases": ["Haspa Finanzholding", "Hamburger Sparkasse Finanzholding"],
-      "identity": [
-        {
-          "source": "spk-mittelholstein-gb-2025",
-          "location": "Lagebericht · Grundlagen · PDF-S. 6",
-          "extract": "Die HASPA Finanzholding hält zum Bilanzstich-"
-        }
-      ],
-      "context": [],
-      "structure": "nicht erfasst"
-    },
-    {
       "id": "gemeinnuetzige-sparkassenstiftung-luebeck",
       "short": "Gemeinnützige Sparkassenstiftung zu Lübeck",
       "name": "Gemeinnützige Sparkassenstiftung zu Lübeck",
@@ -1756,42 +1786,6 @@
             "source": "ibsh-gesetz",
             "location": "§ 2 Abs. 1 · PDF-S. 3",
             "extract": "Die Investitionsbank Schleswig-Holstein wird mit einem Stammkapital von 100 Millionen Euro aus"
-          }
-        ]
-      }
-    },
-    {
-      "id": "provinzial-holding",
-      "short": "Provinzial Holding",
-      "name": "Provinzial Holding AG",
-      "kind": "Gesellschaft",
-      "aliases": [],
-      "identity": [
-        {
-          "source": "provinzial-konzern",
-          "location": "Die Provinzial Holding AG",
-          "extract": "Die Provinzial Holding AG bündelt am Unternehmensstandort in Münster zentrale Funktionen für den gesamten Konzern."
-        }
-      ],
-      "context": [],
-      "structure": "teilweise",
-      "seats": {
-        "value": "Münster",
-        "evidence": [
-          {
-            "source": "provinzial-konzern",
-            "location": "Die Provinzial Holding AG",
-            "extract": "am Unternehmensstandort in Münster"
-          }
-        ]
-      },
-      "form": {
-        "value": "Aktiengesellschaft",
-        "evidence": [
-          {
-            "source": "provinzial-konzern",
-            "location": "Die Provinzial Holding AG",
-            "extract": "Die Provinzial Holding AG"
           }
         ]
       }
@@ -2792,42 +2786,6 @@
       "quotePrecision": 10
     },
     {
-      "id": "haspa-finanzholding-sparkasse-zu-luebeck",
-      "source": "haspa-finanzholding",
-      "target": "sparkasse-zu-luebeck",
-      "context": [],
-      "quote": {
-        "value": 2600,
-        "evidence": [
-          {
-            "source": "spk-luebeck-jahresabschluss-2025",
-            "location": "Anhang · PDF-S. 19",
-            "extract": "die HASPA Finanzholding 26,0 % der Aktien.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "quotePrecision": 10
-    },
-    {
-      "id": "haspa-finanzholding-sparkasse-mittelholstein",
-      "source": "haspa-finanzholding",
-      "target": "sparkasse-mittelholstein",
-      "context": [],
-      "quote": {
-        "value": 4990,
-        "evidence": [
-          {
-            "source": "spk-mittelholstein-gb-2025",
-            "location": "Lagebericht · Grundlagen · PDF-S. 6",
-            "extract": "tag 49,9 % der Aktien der Sparkasse.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "quotePrecision": 10
-    },
-    {
       "id": "zv-sparkasse-hennstedt-wesselburen-sparkasse-mittelholstein",
       "source": "zv-sparkasse-hennstedt-wesselburen",
       "target": "sparkasse-mittelholstein",
@@ -2959,24 +2917,6 @@
       },
       "quotePrecision": 100,
       "open": "Die Website der Sparkasse nennt „zwei Wirtschaftsvereine“ mit zusammen 85 %, der Lagebericht 2025 nur den Wirtschaftsverein Bordesholmer Sparkasse Finanzholding."
-    },
-    {
-      "id": "haspa-finanzholding-bordesholmer-sparkasse",
-      "source": "haspa-finanzholding",
-      "target": "bordesholmer-sparkasse",
-      "context": [],
-      "quote": {
-        "value": 1500,
-        "evidence": [
-          {
-            "source": "bordesholm-lagebericht-2025",
-            "location": "Lagebericht · Grundlagen · PDF-S. 2",
-            "extract": "beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "quotePrecision": 100
     },
     {
       "id": "sparkasse-holstein-sgvsh",
@@ -3625,6 +3565,88 @@
         ]
       },
       "open": "Die Website nennt den SGVSH als Gesellschafter. Die Höhe des Anteils ist nicht belegt; die Seite trägt kein Datum."
+    },
+    {
+      "id": "haspa-buergschaftsbank-schleswig-holstein",
+      "source": "haspa",
+      "target": "buergschaftsbank-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 718,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Hamburger Sparkasse AG, Hamburg 287 7,18",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "28700000",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Anhang · Posten 8a · Gesellschafter · PDF-S. 33",
+            "extract": "Hamburger Sparkasse AG, Hamburg 287 7,18",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-holstein-buergschaftsbank-hamburg",
+      "source": "sparkasse-holstein",
+      "target": "buergschaftsbank-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "Gesellschafter · Sparkassen · PDF-S. 18",
+            "extract": "Sparkasse Holstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-suedholstein-buergschaftsbank-hamburg",
+      "source": "sparkasse-suedholstein",
+      "target": "buergschaftsbank-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "Gesellschafter · Sparkassen · PDF-S. 18",
+            "extract": "Sparkasse Südholstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-holstein-mbg-hamburg",
+      "source": "sparkasse-holstein",
+      "target": "mbg-hamburg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "Gesellschafter · PDF-S. 19",
+            "extract": "Sparkasse Holstein",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
     }
   ],
   "coverage": [
@@ -3634,7 +3656,7 @@
       "relationship": "Beteiligung",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "reason": "Die Anteile des Landes und des SGVSH sind erfasst; die Banken und die übrigen Gesellschafter fehlen.",
+      "reason": "Die Anteile des Landes, des SGVSH und der Haspa sind erfasst; die übrigen Banken und Gesellschafter fehlen.",
       "evidence": [
         {
           "source": "bbsh-gb-2025",

@@ -10,19 +10,19 @@ Fusionen: Um den Stichtag wurde keine gefunden (DSGV-Rangliste 2025, SGVSH-Websi
 
 ## Aufnahme
 
-| Fall                                                            | Entscheidung                                                          | Grund                                                            |
-| --------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| SGVSH-Anteil an der Sparkasse Südholstein (4,9 von 24,9 Mio. €) | aufgenommen                                                           | Sparkassensatzung § 1a; damit sind beide wechselseitig beteiligt |
-| IB.SH                                                           | aufgenommen                                                           | Förderinstitut, alleiniger Träger ist das Land                   |
-| Provinzial Nord Brandkasse AG, Provinzial Lebensversicherung AG | aufgenommen                                                           | öffentliche Versicherer mit Sitz in Kiel                         |
-| Provinzial Holding AG (Münster)                                 | aufgenommen                                                           | vermittelt die mittelbare Beteiligung des SGVSH                  |
-| HASPA Finanzholding (Hamburg)                                   | nur Identität und Beteiligungen an Lübeck, Mittelholstein, Bordesholm | Hamburg wird gesondert erfasst                                   |
-| Hamburger Feuerkasse                                            | nicht aufgenommen                                                     | gehört zum Paket Hamburg                                         |
-| Weitere Aktionäre der Provinzial Holding                        | nicht aufgenommen                                                     | Sitz in Nordrhein-Westfalen; die Holding steht als „teilweise“   |
-| LBS NordOst, DekaBank und weitere Beteiligungen des SGVSH       | nicht aufgenommen                                                     | kein Sitz in Schleswig-Holstein                                  |
-| Privataktionäre der Sparkasse Mittelholstein (6,9 %)            | nicht aufgenommen                                                     | keine Personen; die Struktur steht als „teilweise“               |
+| Fall                                                            | Entscheidung                                                         | Grund                                                            |
+| --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| SGVSH-Anteil an der Sparkasse Südholstein (4,9 von 24,9 Mio. €) | aufgenommen                                                          | Sparkassensatzung § 1a; damit sind beide wechselseitig beteiligt |
+| IB.SH                                                           | aufgenommen                                                          | Förderinstitut, alleiniger Träger ist das Land                   |
+| Provinzial Nord Brandkasse AG, Provinzial Lebensversicherung AG | aufgenommen                                                          | öffentliche Versicherer mit Sitz in Kiel                         |
+| Provinzial Holding AG (Münster)                                 | aufgenommen                                                          | vermittelt die mittelbare Beteiligung des SGVSH                  |
+| HASPA Finanzholding (Hamburg)                                   | steht mit ihren Anteilen bei [Bremen und Hamburg](bremen-hamburg.md) | dort gesondert erfasst                                           |
+| Hamburger Feuerkasse                                            | nicht aufgenommen                                                    | steht bei Bremen und Hamburg                                     |
+| Weitere Aktionäre der Provinzial Holding                        | nicht aufgenommen                                                    | Sitz in Nordrhein-Westfalen; die Holding steht als „teilweise“   |
+| LBS NordOst, DekaBank und weitere Beteiligungen des SGVSH       | nicht aufgenommen                                                    | kein Sitz in Schleswig-Holstein                                  |
+| Privataktionäre der Sparkasse Mittelholstein (6,9 %)            | nicht aufgenommen                                                    | keine Personen; die Struktur steht als „teilweise“               |
 
-Bürgschaftsbank Schleswig-Holstein GmbH (Kiel): aufgenommen, weil sie Land, SGVSH und Haspa verbindet. Erfasst sind Land (28,76 %) und SGVSH (20,58 %) aus dem Geschäftsbericht 2025. Die Haspa (7,18 %) folgt, sobald ihre Kennung aus dem Hamburg-Paket (PR #91) im `main` ist. Banken ohne eigene Erfassung fehlen.
+Bürgschaftsbank Schleswig-Holstein GmbH (Kiel): aufgenommen, weil sie Land, SGVSH und Haspa verbindet. Erfasst sind Land (28,76 %) und SGVSH (20,58 %) aus dem Geschäftsbericht 2025. Dazu die Haspa (7,18 %). Banken ohne eigene Erfassung fehlen.
 
 MBG Schleswig-Holstein (Kiel): aufgenommen, weil sie IB.SH (25,01 %), Bürgschaftsbank (10,1 %) und SGVSH (Höhe offen) verbindet.
 
@@ -44,4 +44,4 @@ MBG Schleswig-Holstein (Kiel): aufgenommen, weil sie IB.SH (25,01 %), Bürgschaf
 | Mitglieder des Zweckverbands Garding/St. Peter-Ording                                                                               | Websuche; amt-eiderstedt.de und das Amtsblatt auf nordfriesland.de brachen die Verbindung ab                                                                                                                                              |
 | Mitglieder des Zweckverbands Mittelholstein                                                                                         | Geschäftsbericht Mittelholstein 2025                                                                                                                                                                                                      |
 | Höhe des SGVSH-Anteils an der MBG Schleswig-Holstein                                                                                | Website der MBG, IB.SH-Jahresabschluss 2025, SGVSH-Jahresbericht 2025, Landesbeteiligungsbericht 2022                                                                                                                                     |
-| Anteil der Sparkasse Holstein an der MBG Hamburg                                                                                    | folgt nach dem Merge von PR #91                                                                                                                                                                                                           |
+| Höhe der Anteile von Holstein und Südholstein an Bürgschaftsbank und MBG Hamburg                                                    | Jahresabschlüsse 2025 beider Gesellschaften nennen keine Höhe                                                                                                                                                                             |
