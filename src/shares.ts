@@ -623,12 +623,16 @@ export function capitalShares(
 
   const isCircular = (id: string) =>
     above(id).some((holder) => upstream(holder).has(id));
+  const isRegional = (id: string) => {
+    const { kind, type } = profile(id);
+    return kind === "Verband" && type !== "Sparkassenzweckverband";
+  };
   /** Whether the chain of holders ends here, because nobody is recorded behind or not everybody. */
   function isEnd(id: string) {
-    const { kind, type, structure, stakes } = profile(id);
+    const { structure, stakes } = profile(id);
     return (
       !holdings(id).length ||
-      (kind === "Verband" && type !== "Sparkassenzweckverband") ||
+      isRegional(id) ||
       (stakes.basis === "Kapitalquote"
         ? structure.status !== "vollständig"
         : structure.status === "teilweise") ||
@@ -644,8 +648,13 @@ export function capitalShares(
       !isCircular(id)
     );
   }
-  /** The holders at the end of every chain above an institution and those between, nearest first. */
+  /**
+   * The holders at the end of every chain above an institution and those between, nearest first.
+   * A Regionalverband keeps its own holders, behind them would stand dozens of small shares.
+   */
   function owners(id: string) {
+    if (isRegional(id))
+      return { last: new Set(above(id)), between: new Set<string>() };
     const last = new Set<string>();
     // The institution itself comes first, so that the walk starts there.
     const between = new Set([id]);

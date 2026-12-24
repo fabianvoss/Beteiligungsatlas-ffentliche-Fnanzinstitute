@@ -21,7 +21,18 @@ import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
-  { id: "nordlb-2025-12-31", snapshot },
+  {
+    id: "nordlb-2025-12-31",
+    // The historical stand records no shares in the SVN, so none are open there.
+    snapshot: {
+      ...snapshot,
+      institutions: snapshot.institutions.map((institution) =>
+        institution.id === "svn"
+          ? { ...institution, structure: "entfällt" }
+          : institution,
+      ),
+    },
+  },
   {
     id: "aktuell",
     snapshot: composeSnapshot(
