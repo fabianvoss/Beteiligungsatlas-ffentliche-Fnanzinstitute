@@ -794,7 +794,7 @@ export function ShareCalculation({
 }) {
   return (
     <>
-      <h2>Beteiligung berechnen</h2>
+      <h2>Berechnete Beteiligung</h2>
       <p>
         Welchen Anteil hat eine Institution an einer anderen, unmittelbar und
         über Zwischengesellschaften oder Zweckverbände?

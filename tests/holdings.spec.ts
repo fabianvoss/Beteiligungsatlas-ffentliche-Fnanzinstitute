@@ -230,7 +230,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   expect(await dashes(owner)).toBe("none");
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
   await expect(panel).toContainText("Trägerschaft");
-  await expect(panel).not.toContainText("Beteiligung berechnen");
+  await expect(panel).not.toContainText("Berechnete Beteiligung");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await choose("Öffentliche Leben Oldenburg");
   await expect(toggle).toHaveAccessibleDescription(
@@ -643,7 +643,7 @@ test("Der Button und die Zahlen lassen sich mit der Tastatur bedienen", async ({
   const share = figure("Freistaat Bayern", "BayernLB");
   await share.focus();
   await page.keyboard.press("Enter");
-  await expect(panel).toContainText("Beteiligung berechnen");
+  await expect(panel).toContainText("Berechnete Beteiligung");
   await page.keyboard.press("Escape");
   await expect(share).toBeFocused();
 });

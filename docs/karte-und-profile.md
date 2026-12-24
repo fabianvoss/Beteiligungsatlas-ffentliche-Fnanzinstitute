@@ -77,7 +77,7 @@ Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institu
 
 Legt ein Verband feste Anteile seiner Mitglieder fest, steht an der Stelle der Kapitalstruktur der Abschnitt „Anteile am Zweckverband“, bei anderen Verbänden „Anteile am Verband“. Er zeigt Ringdiagramm und Tabelle ohne Beträge. Fehlt ein Anteil, bleibt nur die Tabelle mit „offen“. Ein Hinweis erklärt, wofür der Anteil gilt und dass Stimmen davon abweichen können.
 
-## Beteiligung berechnen
+## Berechnete Beteiligung
 
 Die Berechnung öffnet sich über eine Zahl oder Linie bei angezeigten mittelbaren Beteiligungen oder aus der Liste „Mittelbare Beteiligungen“ im Profil. Ausgangs- und Zielinstitution stehen damit fest, frei wählen lassen sie sich nicht. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Anteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Bei jedem Schritt steht, ob er eine Kapitalquote, ein Anteil am Zweckverband oder eine alleinige Trägerschaft ist. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
 
