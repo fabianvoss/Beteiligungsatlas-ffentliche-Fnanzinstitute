@@ -260,6 +260,13 @@ function validate(data: Snapshot) {
       if (!ids.has(id))
         throw Error("Unbekannte Institution der Abdeckung: " + id);
   }
+  const assigned = new Set(
+    relationships
+      .filter((r) =>
+        r.roles.some((role) => role.value === "Organisatorische Zuordnung"),
+      )
+      .map((r) => r.target),
+  );
   for (const r of relationships) {
     if (!ids.has(r.source) || !ids.has(r.target) || r.source === r.target)
       throw Error("Ungültige Beziehung: " + r.id);
@@ -270,9 +277,14 @@ function validate(data: Snapshot) {
     unique(
       r.roles.flatMap((role) => (role.value === null ? [] : [role.value])),
     );
+    /**
+     * A unit has no capital of its own. It may hold a stake for its Rechtsträger
+     * if its assignment is proven and the note names the legal holder (ADR-0010).
+     */
     if (
       (r.capital || r.quote || r.capitalParticipation) &&
-      (units.has(r.source) || units.has(r.target))
+      (units.has(r.target) ||
+        (units.has(r.source) && !(assigned.has(r.source) && r.note?.value)))
     )
       throw Error("Unselbstständige Einheit mit Kapitalbeteiligung: " + r.id);
     if (

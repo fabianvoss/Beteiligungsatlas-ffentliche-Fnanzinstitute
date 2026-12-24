@@ -261,17 +261,19 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await expect(toggle).toHaveAccessibleDescription(
     `Ohne ALTE OLDENBURGER Beteiligung und eine weitere. ${hint}`,
   );
-  // Fourteen with a share, and seven Landschaften whose share is open.
-  await expect(figures).toHaveCount(21);
+  // Fifteen with a share, and seven Landschaften whose share is open.
+  await expect(figures).toHaveCount(22);
+  // Through the Ostfriesische Brandkasse, which holds 0,26 % of Consal.
+  await expect(figure("Brandkasse Hannover", "Consal")).toHaveText("0,07 %");
   await expect(
     figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
   ).toHaveText("90,00 %");
   await expect(
     figure("Brandkasse Hannover", "Provinzial Kranken Hannover"),
   ).toHaveText("60,00 %");
-  // Among them the seven Landschaften without a recorded share and the
-  // two holdings of ÖSA Feuer in Sachsen-Anhalt.
-  await expect(network.locator(".edge")).toHaveCount(21);
+  // Among them the seven Landschaften without a recorded share, the two
+  // holdings of ÖSA Feuer in Sachsen-Anhalt and Consal.
+  await expect(network.locator(".edge")).toHaveCount(22);
   const owner = line("Lüneburgische Landschaft", "Brandkasse Hannover");
   expect(await dashes(owner)).toBe("none");
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
@@ -304,7 +306,7 @@ test("Kein Name verdeckt die Stelle, an der eine Linie ohne Prozentzahl zu öffn
   await expect(network.locator(".quote.unlabeled")).toHaveCount(7);
   await expect.poll(covered).toEqual([]);
   await show(page, "Vermögen");
-  await expect(network.locator(".edge")).toHaveCount(21);
+  await expect(network.locator(".edge")).toHaveCount(22);
   await expect.poll(covered).toEqual([]);
 });
 
@@ -327,9 +329,9 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(hint);
-  // Its 25 Sparkassen stand there themselves, beside twenty-one holdings. The net
+  // Its 25 Sparkassen stand there themselves, beside twenty-two holdings. The net
   // is dense, so which figures find room depends on the picture.
-  await expect(network.locator(".edge")).toHaveCount(47);
+  await expect(network.locator(".edge")).toHaveCount(48);
   await expect(
     line("Sparkasse Hannover", "SVN").locator("title"),
   ).toContainText("16,66 %");
