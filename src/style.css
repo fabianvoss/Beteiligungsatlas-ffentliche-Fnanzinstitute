@@ -297,6 +297,10 @@ main {
   position: absolute;
   overflow: visible;
   pointer-events: none;
+  /* A layer of its own: otherwise the light travelling along the lines has
+     WebKit repaint every symbol above them in each frame. */
+  will-change: transform;
+  contain: paint;
 }
 .edge {
   cursor: pointer;
