@@ -102,7 +102,8 @@
    the bar below the net, above the legend and beside the zoom. The net keeps
    its height, which dense nets need to stand in columns. */
 @media (min-width: 761px) and (max-width: 1050px) {
-  .holdings p {
+  /* Also .preview, or its own lines of text would set the size. */
+  .preview .holdings p {
     position: absolute;
     left: var(--pad);
     right: calc(var(--pad) + 130px);
