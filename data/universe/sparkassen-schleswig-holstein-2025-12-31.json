@@ -2,10 +2,7 @@
   "asOf": "2025-12-31",
   "checked": "2026-12-24",
   "basis": "Sparkassen im Verbandsgebiet des SGVSH zum 31.12.2025: elf Sparkassen der DSGV-Rangliste 2025 mit Kürzel SGVSH, dieselben elf nennt der SGVSH.",
-  "sources": [
-    "dsgv-rangliste-2025-sh",
-    "sgvsh-sparkassen"
-  ],
+  "sources": ["dsgv-rangliste-2025-sh", "sgvsh-sparkassen"],
   "entries": [
     {
       "id": "sparkasse-holstein",
