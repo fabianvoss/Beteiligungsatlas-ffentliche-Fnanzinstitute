@@ -76,6 +76,13 @@
   .quote small {
     font-size: 9.5px;
   }
+  /* The narrowest column is 90 px wide, see columnCount. */
+  .space .quote.listed:not(.unlabeled):has(small) {
+    padding-inline: 3px;
+  }
+  .quote.listed small {
+    font-size: 9px;
+  }
 }
 @media (max-width: 760px) {
   /* The note stands below. Its line stays free, so that the net keeps its place. */
