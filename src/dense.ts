@@ -87,12 +87,21 @@ export function columns(
       // between the cards of the inner ones.
       const rows = Math.ceil(own.length / each);
       const pitch = Math.min(84, view.height / (rows + (each - 1) / each));
-      if (own.some((card) => height(card) > pitch - 2)) return;
       tops = own.map(
         (_, i) =>
           (Math.floor(i / each) - (rows - 1) / 2) * pitch +
           ((i % each) - (each - 1) / 2) * (pitch / each),
       );
+      // A card may be taller than a row if the ones above and below leave room.
+      const clash = own.some((card, i) => {
+        const half = height(card) / 2;
+        const below = own[i + each];
+        return (
+          Math.abs(tops[i]) + half > view.height / 2 ||
+          (below && half + height(below) / 2 > pitch - 1)
+        );
+      });
+      if (clash) return;
     }
     own.forEach((card, i) => {
       const inner =
@@ -194,7 +203,8 @@ export function placeFigure(
   let best = usual,
     least = cost(usual);
   // Ever farther from the middle of the line, to both sides in turn.
-  for (let step = 0; least && step < 28; step++) {
+  // Nearer to the ends only where the middle would be hidden otherwise.
+  for (let step = 0; least && step < (least < 1e6 ? 28 : 36); step++) {
     const share = 0.5 + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.025;
     const p = {
       x: from.x + (to.x - from.x) * share,

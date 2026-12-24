@@ -1,0 +1,1933 @@
+{
+  "version": 2,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen, Förderbanken und Feuerkasse in Bremen und Hamburg",
+  "gaps": "In Bremen und Hamburg sind Stimm- und Organrechte sowie der HSGV-Anteil der Weser-Elbe Sparkasse nicht erfasst.",
+  "sources": [
+    {
+      "id": "haspa-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Hamburger Sparkasse AG",
+      "url": "https://www.haspa.de/content/dam/myif/haspa/work/pdf/Unternehmen/ueber_uns/geschaeftsberichte/haspa-geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "haspafh-offenlegung-2025",
+      "title": "Offenlegungsbericht zum 31.12.2025",
+      "publisher": "HASPA Finanzholding",
+      "url": "https://haspafinanzholding.de/fileadmin/download/pdf/Offenlegungsbericht-zum-31122025-der-HASPA-Finanzholding-Gruppe.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "haspafh-geschichte",
+      "title": "Geschichte der HASPA Finanzholding",
+      "publisher": "HASPA Finanzholding",
+      "url": "https://haspafinanzholding.de/geschichte-haspa-finanzholding",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "haspafh-impressum",
+      "title": "Impressum",
+      "publisher": "HASPA Finanzholding",
+      "url": "https://haspafinanzholding.de/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "sb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Die Sparkasse Bremen AG",
+      "url": "https://www.sparkasse-bremen.de/content/dam/myif/sk-bremen/work/dokumente/pdf/Ihre-Sparkasse/Compliance/Gesch%C3%A4ftsbericht%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "sb-satzung",
+      "title": "Satzung der Die Sparkasse Bremen AG (Stand 25.03.2020)",
+      "publisher": "Die Sparkasse Bremen AG",
+      "url": "https://www.sparkasse-bremen.de/content/dam/myif/sk-bremen/work/dokumente/pdf/AGB/Satzung%20der%20Sparkasse%20Bremen%20AG.pdf",
+      "version": "2020-03-25",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": "2020-03-25"
+    },
+    {
+      "id": "sb-basisprospekt-2025",
+      "title": "Basisprospekt vom 28.05.2025",
+      "publisher": "Die Sparkasse Bremen AG",
+      "url": "https://www.sparkasse-bremen.de/content/dam/myif/sk-bremen/work/dokumente/pdf/investor_relations/Basisreporte/Sparkasse_Bremen_Basisprospekt_2025-05-28.pdf",
+      "version": "2025-05-28",
+      "published": "2025-05-28",
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "ifbg-lexaris",
+      "title": "Gesetz über die Hamburgische Investitions- und Förderbank (IFBG), Stand 14.06.2023",
+      "publisher": "Freie und Hansestadt Hamburg · Lexaris",
+      "url": "https://lexaris.de/book/version/documentflat/head/1333452",
+      "version": "2022-11-22",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": "2013-08-01"
+    },
+    {
+      "id": "neue-leben-sfcr-2025",
+      "title": "Bericht über Solvabilität und Finanzlage 2025",
+      "publisher": "neue leben Lebensversicherung AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/risikoberichte/2025/2025-sfcr-neue-leben-lebensversicherung-de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "talanx-ag-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Talanx AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/ergebnisse/2025/fy/2025_talanx_ag_de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "dfb-mitgliedsverzeichnis",
+      "title": "Mitgliedsverzeichnis: Deutsche Factoring Bank",
+      "publisher": "Deutscher Factoring-Verband",
+      "url": "https://www.factoring.de/mitglieder/mitgliedsverzeichnis/deutsche-factoring-bank",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "mbg-hamburg-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "url": "https://www.mbg-hh.de/wp-content/uploads/2026/06/GB_MBG_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "hb-drucksache-21-354-s",
+      "title": "Drucksache 21/354 S: Rekommunalisierung in der Stadtgemeinde Bremen",
+      "publisher": "Senat der Freien Hansestadt Bremen",
+      "url": "https://static.bremische-buergerschaft.de/dokumente/wp21/stadt/drucksache/D21S0354.pdf",
+      "version": "2024-08-20",
+      "published": "2024-08-20",
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "mittelholstein-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Mittelholstein AG",
+      "url": "https://www.spk-mittelholstein.de/content/dam/myif/spk-mittelholstein/work/dokumente/regional/pdf/ihre_sparkasse/geschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "luebeck-offenlegung-2025",
+      "title": "Offenlegungsbericht 2025",
+      "publisher": "Sparkasse zu Lübeck AG",
+      "url": "https://www.spk-luebeck.de/content/dam/myif/spk-luebeck/work/dokumente/pdf/berichte/offenlegungsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bordesholm-lagebericht-2025",
+      "title": "Lagebericht 2025",
+      "publisher": "Bordesholmer Sparkasse AG",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/preise-leistungen/Lagebericht%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "wfb-anteilsbesitz-2026",
+      "title": "Anteilsbesitz der WFB, Stand 28.02.2026",
+      "publisher": "WFB Wirtschaftsförderung Bremen GmbH",
+      "url": "https://www.wfb-bremen.de/sixcms/media.php/49/Anteilsbesitz%20WFB%20Stand%2028.02.2026.pdf",
+      "version": "2026-02-28",
+      "published": "2026-02-28",
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bab-neuausrichtung",
+      "title": "Neuausrichtung der Bremer Aufbau-Bank",
+      "publisher": "WFB Wirtschaftsförderung Bremen GmbH",
+      "url": "https://www.wfb-bremen.de/de/page/news/40207",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bab-ueber-uns",
+      "title": "Über die BAB",
+      "publisher": "Bremer Aufbau-Bank GmbH",
+      "url": "https://www.bab-bremen.de/de/page/startseite/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bab-impressum",
+      "title": "Impressum",
+      "publisher": "Bremer Aufbau-Bank GmbH",
+      "url": "https://www.bab-bremen.de/de/page/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "rechnungshof-bremen-2025",
+      "title": "Jahresbericht 2025 des Rechnungshofs (Bürgerschafts-Drucksache 21/1127)",
+      "publisher": "Rechnungshof der Freien Hansestadt Bremen",
+      "url": "https://www.bremische-buergerschaft.de/drs_abo/2025-04-04_Drs-21-1127_8d0e8.pdf",
+      "version": "2025-04-04",
+      "published": "2025-04-04",
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bbhb-ja-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Bürgschaftsbank Bremen GmbH",
+      "url": "https://hb.ermoeglicher.de/media/documents/sign_BBB_JAP_25_TS.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "bbhh-ja-2025",
+      "title": "Geschäftsbericht und Jahresabschluss 2025",
+      "publisher": "Bürgschaftsbank Hamburg GmbH",
+      "url": "https://hh.ermoeglicher.de/media/documents/bb_jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "hfk-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Hamburger Feuerkasse Versicherungs-AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:73ac61e7-83fc-4e08-bafe-483398730a11/GB%20HFK%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "provinzial-gb-2025",
+      "title": "Konzerngeschäftsbericht 2025",
+      "publisher": "Provinzial Holding AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:87dd973a-175d-49a9-9b82-fdfb874d22fa/GB%20Konzern%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "to": null,
+      "from": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "haspa",
+      "short": "Haspa",
+      "name": "Hamburger Sparkasse AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 1 · PDF-S. 1",
+          "extract": "Hamburger Sparkasse Hamburg HSGV"
+        },
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 3 · Kurzporträt",
+          "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["Haspa", "Hamburger Sparkasse"],
+      "form": {
+        "value": "Aktiengesellschaft; freie Sparkasse",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 3 · Kurzporträt",
+            "extract": "Die Haspa ist eine der wenigen freien Sparkassen in Deutschland.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 36 · Anhang",
+            "extract": "Die Haspa hat ihren Sitz in Hamburg und wird beim Amtsgericht Hamburg unter der Handelsregisternummer HRB 80691 geführt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "100000000000",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 49 · Anhang · Grundkapital",
+            "extract": "Das Grundkapital beträgt 1 Milliarde Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital der Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 49 · Anhang · Grundkapital",
+            "extract": "Das Grundkapital beträgt 1 Milliarde Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "haspa-finanzholding",
+      "short": "HASPA Finanzholding",
+      "name": "HASPA Finanzholding",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 3 · Kurzporträt",
+          "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "form": {
+        "value": "Juristische Person alten hamburgischen Rechts ohne Eigentümer",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 3 · Kurzporträt",
+            "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "haspafh-geschichte",
+            "location": "Seite „Geschichte“",
+            "extract": "Als solche hat sie keine Eigentümer"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "haspafh-impressum",
+            "location": "Impressum",
+            "extract": "Dammtorstraße 1 20354 Hamburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bremen",
+      "short": "Sparkasse Bremen",
+      "name": "Die Sparkasse Bremen AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 13 · PDF-S. 1",
+          "extract": "Die Sparkasse Bremen AG Bremen HSGV"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Anhang",
+          "extract": "Die Sparkasse Bremen AG, Bremen, ist zu 100 % ein Tochterunternehmen der Finanzholding der Sparkasse in Bremen, Bremen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["Sparkasse Bremen"],
+      "form": {
+        "value": "Aktiengesellschaft; freie, öffentliche Sparkasse des Privatrechts",
+        "evidence": [
+          {
+            "source": "sb-satzung",
+            "location": "PDF-S. 2 · § 1 Abs. 4",
+            "extract": "Die Gesellschaft ist eine öffentliche Sparkasse des Privatrechts"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 7",
+            "extract": "Als freie Sparkasse hat sie nicht die Gewinnmaximierung zum Ziel",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "sb-satzung",
+            "location": "PDF-S. 2 · § 1 Abs. 2",
+            "extract": "Die Gesellschaft hat ihren Sitz in Bremen."
+          }
+        ]
+      },
+      "capital": {
+        "value": "56000000000",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 47 · Anhang · Grundkapital",
+            "extract": "560,0 Mio. €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital der Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 47 · Anhang · Grundkapital",
+            "extract": "Die Aktien werden vollständig von der Finanzholding der Sparkasse in Bremen gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finanzholding-sparkasse-bremen",
+      "short": "Finanzholding der Sparkasse in Bremen",
+      "name": "Finanzholding der Sparkasse in Bremen",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Anhang",
+          "extract": "Die Sparkasse Bremen AG, Bremen, ist zu 100 % ein Tochterunternehmen der Finanzholding der Sparkasse in Bremen, Bremen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Wirtschaftlicher Verein gemäß § 22 BGB",
+        "evidence": [
+          {
+            "source": "sb-satzung",
+            "location": "PDF-S. 2 · Präambel",
+            "extract": "nunmehr gemäß § 22 BGB bestehender wirtschaftlicher Verein"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 48 · Mitteilung nach § 20 AktG",
+            "extract": "Die Finanzholding der Sparkasse in Bremen, Universitätsallee 14 in 28359 Bremen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadtgemeinde-bremen",
+      "short": "Stadtgemeinde Bremen",
+      "name": "Stadtgemeinde Bremen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "Bremen (Stadtgemeinde)"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "stadt-bremerhaven",
+      "short": "Stadt Bremerhaven",
+      "name": "Stadt Bremerhaven",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "Stadt Bremerhaven"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sparkasse-mittelholstein",
+      "short": "Sparkasse Mittelholstein",
+      "name": "Sparkasse Mittelholstein AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "öffentliche Sparkasse des privaten Rechts in der Rechtsform der Aktiengesellschaft",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "mittelholstein-gb-2025",
+          "location": "PDF-S. 6 · Grundlagen",
+          "extract": "Die HASPA Finanzholding hält zum Bilanzstichtag 49,9 % der Aktien der Sparkasse.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise"
+    },
+    {
+      "id": "sparkasse-zu-luebeck",
+      "short": "Sparkasse zu Lübeck",
+      "name": "Sparkasse zu Lübeck AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "luebeck-offenlegung-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise"
+    },
+    {
+      "id": "bordesholmer-sparkasse",
+      "short": "Bordesholmer Sparkasse",
+      "name": "Bordesholmer Sparkasse AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bordesholm-lagebericht-2025",
+          "location": "PDF-S. 2",
+          "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise"
+    },
+    {
+      "id": "wfb-bremen",
+      "short": "WFB Bremen",
+      "name": "WFB Wirtschaftsförderung Bremen GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "WFB Wirtschaftsförderung Bremen GmbH"
+        }
+      ],
+      "context": [
+        {
+          "source": "bab-neuausrichtung",
+          "location": "Meldung",
+          "extract": "Die Bremer Aufbau-Bank ist eine 100%ige Tochtergesellschaft der WFB Wirtschaftsförderung Bremen GmbH."
+        }
+      ],
+      "structure": "vollständig",
+      "aliases": ["WFB"],
+      "capital": {
+        "value": "10225000000",
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "K: 102.250 T€"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Kapital laut Schaubild zum Anteilsbesitz, Stand 28.02.2026",
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "K: 102.250 T€"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bremer-aufbau-bank",
+      "short": "BAB",
+      "name": "Bremer Aufbau-Bank GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bab-impressum",
+          "location": "Impressum",
+          "extract": "Amtsgericht Bremen HRB 7971"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["BAB", "BAB – Die Förderbank für Bremen und Bremerhaven"],
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bab-impressum",
+            "location": "Impressum",
+            "extract": "Bremer Aufbau-Bank GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "bab-impressum",
+            "location": "Impressum",
+            "extract": "Domshof 14/15"
+          },
+          {
+            "source": "bab-impressum",
+            "location": "Impressum",
+            "extract": "28195 Bremen"
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderbank des Landes Bremen; das Land haftet gesetzlich für ihre Verbindlichkeiten",
+        "evidence": [
+          {
+            "source": "bab-ueber-uns",
+            "location": "Über uns",
+            "extract": "Wir arbeiten im Auftrag der Freien Hansestadt Bremen, die durch Landesgesetz die Haftung für die Verbindlichkeiten der BAB übernommen hat"
+          }
+        ]
+      },
+      "basis": {
+        "value": "§ 5a Gesetz zur Übertragung von Aufgaben staatlicher Förderung auf juristische Personen des privaten Rechts",
+        "evidence": [
+          {
+            "source": "rechnungshof-bremen-2025",
+            "location": "PDF-S. 30 · Tz. 103",
+            "extract": "Nach § 5a des Gesetzes zur Übertragung von Aufgaben staatlicher Förderung auf juristische Personen des privaten Rechts haftet die Freie Hansestadt Bremen"
+          }
+        ]
+      },
+      "capital": {
+        "value": "11000000000",
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "K: 110.000 T€"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Kapital laut Schaubild zum Anteilsbesitz, Stand 28.02.2026",
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "K: 110.000 T€"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ifb-hamburg",
+      "short": "IFB Hamburg",
+      "name": "Hamburgische Investitions- und Förderbank",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "ifbhh-bericht-2025",
+          "location": "PDF-S. 74 · Anhang",
+          "extract": "Die Hamburgische Investitions- und Förderbank (IFB Hamburg) ist eine rechtsfähige Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["IFB", "IFB Hamburg"],
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "ifbg-lexaris",
+            "location": "§ 1 Abs. 1",
+            "extract": "Die Hamburgische Investitions- und Förderbank ist eine rechtsfähige Anstalt des öffentlichen Rechts."
+          },
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 74 · Anhang",
+            "extract": "Die Hamburgische Investitions- und Förderbank (IFB Hamburg) ist eine rechtsfähige Anstalt des öffentlichen Rechts.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 74 · Anhang",
+            "extract": "Die IFB Hamburg mit Sitz in der Freien und Hansestadt Hamburg (FHH)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut der Freien und Hansestadt Hamburg",
+        "evidence": [
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 74 · Anhang",
+            "extract": "Sie ist das zentrale Förderinstitut der Freien und Hansestadt Hamburg (alleinige Anteilseignerin und Anstaltsträgerin).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-hamburg",
+      "short": "Bürgschaftsbank Hamburg",
+      "name": "Bürgschaftsbank Hamburg GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bbhh-ja-2025",
+          "location": "PDF-S. 27 · Anhang",
+          "extract": "Die Bürgschaftsbank Hamburg GmbH mit Sitz in Hamburg",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "PDF-S. 27 · Anhang",
+            "extract": "Die Bürgschaftsbank Hamburg GmbH mit Sitz in Hamburg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "PDF-S. 27 · Anhang",
+            "extract": "Die Bürgschaftsbank Hamburg GmbH mit Sitz in Hamburg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bürgschaften für die Wirtschaft in Hamburg",
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "PDF-S. 4 · Lagebericht",
+            "extract": "um die Gründung und Entwicklung von Unternehmen in Hamburg zur Stärkung der Wirtschaft des Landes zu fördern",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-bremen",
+      "short": "Bürgschaftsbank Bremen",
+      "name": "Bürgschaftsbank Bremen GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bbhb-ja-2025",
+          "location": "PDF-S. 7 · Anhang",
+          "extract": "Die Bürgschaftsbank Bremen GmbH mit Sitz in Bremen",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bbhb-ja-2025",
+            "location": "PDF-S. 7 · Anhang",
+            "extract": "Die Bürgschaftsbank Bremen GmbH mit Sitz in Bremen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "bbhb-ja-2025",
+            "location": "PDF-S. 7 · Anhang",
+            "extract": "Die Bürgschaftsbank Bremen GmbH mit Sitz in Bremen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Selbsthilfeeinrichtung der Bremer Wirtschaft für Bürgschaften",
+        "evidence": [
+          {
+            "source": "bbhb-ja-2025",
+            "location": "PDF-S. 17 · Lagebericht",
+            "extract": "BBB ist eine Selbsthilfeeinrichtung der Bremer Wirtschaft.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "330000000",
+        "evidence": [
+          {
+            "source": "bbhb-ja-2025",
+            "location": "Jahresbilanz · Gezeichnetes Kapital",
+            "extract": "3.300.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "bbhb-ja-2025",
+            "location": "Jahresbilanz · Gezeichnetes Kapital",
+            "extract": "Gezeichnetes Kapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "freie-sparkassen-beteiligungsgesellschaft",
+      "short": "Freie Sparkassen Beteiligungsges.",
+      "name": "Freie Sparkassen Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, Hamburg 14,2",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, Hamburg 14,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-leben-holding",
+      "short": "neue leben Holding AG",
+      "name": "neue leben Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "neue leben Holding AG, Hamburg 7,8",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "neue leben Holding AG, Hamburg 7,8",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-leben-pensionskasse",
+      "short": "neue leben Pensionskasse",
+      "name": "neue leben Pensionskasse AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "talanx-ag-gb-2025",
+          "location": "PDF-S. 26 · Anteilsbesitz",
+          "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "talanx-ag-gb-2025",
+            "location": "PDF-S. 26 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-factoring-bank",
+      "short": "Deutsche Factoring Bank",
+      "name": "Deutsche Factoring Bank GmbH & Co. KG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dfb-mitgliedsverzeichnis",
+          "location": "Geschäftlicher Schwerpunkt",
+          "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Geschäftlicher Schwerpunkt",
+            "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Geschäftlicher Schwerpunkt",
+            "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-hamburg",
+      "short": "MBG Hamburg",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "mbg-hamburg-gb-2025",
+          "location": "PDF-S. 12 · Anhang",
+          "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 12 · Anhang",
+            "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 12 · Anhang",
+            "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH hat ihren Sitz in Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "409800000",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 10 · Bilanz · Gezeichnetes Kapital",
+            "extract": "4.098.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 10 · Bilanz · Gezeichnetes Kapital",
+            "extract": "Gezeichnetes Kapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hamburger-feuerkasse",
+      "short": "Hamburger Feuerkasse",
+      "name": "Hamburger Feuerkasse Versicherungs-AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "hfk-gb-2025",
+          "location": "PDF-S. 4 · Kurzporträt",
+          "extract": "Die Hamburger Feuerkasse Versicherungs-AG mit Sitz in Hamburg ist als Schaden- und Unfallversicherer des Provinzial Konzerns in Hamburg tätig.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "aliases": ["Feuerkasse"],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 4 · Kurzporträt",
+            "extract": "Die Hamburger Feuerkasse Versicherungs-AG mit Sitz in Hamburg ist als Schaden- und Unfallversicherer des Provinzial Konzerns in Hamburg tätig.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 4 · Kurzporträt",
+            "extract": "Die Hamburger Feuerkasse Versicherungs-AG mit Sitz in Hamburg ist als Schaden- und Unfallversicherer des Provinzial Konzerns in Hamburg tätig.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentlicher Versicherer: Schaden- und Unfallversicherung in Hamburg im Provinzial Konzern",
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 4 · Kurzporträt",
+            "extract": "Unter dem Dach des zweitgrößten öffentlichen Versicherungskonzerns in Deutschland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1200000000",
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 59 · Anhang · 9 Gezeichnetes Kapital",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 12.000 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 59 · Anhang · 9 Gezeichnetes Kapital",
+            "extract": "Das gezeichnete Kapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-versicherung",
+      "short": "Provinzial Versicherung AG",
+      "name": "Provinzial Versicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 189 · Anteilsbesitz",
+          "extract": "Provinzial Versicherung AG, Düsseldorf 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "PDF-S. 189 · Anteilsbesitz",
+            "extract": "Provinzial Versicherung AG, Düsseldorf 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-holding",
+      "short": "Provinzial Holding AG",
+      "name": "Provinzial Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 14 · Struktur des Provinzial Konzerns",
+          "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "PDF-S. 14 · Struktur des Provinzial Konzerns",
+            "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "haspa-finanzholding-haspa",
+      "source": "haspa-finanzholding",
+      "target": "haspa",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 3 · Kurzporträt",
+            "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 49 · Anhang · Grundkapital",
+            "extract": "Die Aktien werden vollständig von der HASPA Finanzholding gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finanzholding-sparkasse-bremen-sparkasse-bremen",
+      "source": "finanzholding-sparkasse-bremen",
+      "target": "sparkasse-bremen",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Anhang",
+            "extract": "Die Sparkasse Bremen AG, Bremen, ist zu 100 % ein Tochterunternehmen der Finanzholding der Sparkasse in Bremen, Bremen.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 47 · Anhang · Grundkapital",
+            "extract": "Die Aktien werden vollständig von der Finanzholding der Sparkasse in Bremen gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "haspa-hsgv",
+      "source": "haspa",
+      "target": "hsgv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "PDF-S. 30",
+            "extract": "Ordentliche Mitglieder des HSGV sind die Hamburger Sparkasse AG, die Sparkasse Bremen AG sowie die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7487,
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 45 · Beteiligungen der Hamburger Sparkasse per 31.12.2025 · Kapitalanteil in Prozent",
+            "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg 74,87",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bremen-hsgv",
+      "source": "sparkasse-bremen",
+      "target": "hsgv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "PDF-S. 30",
+            "extract": "Ordentliche Mitglieder des HSGV sind die Hamburger Sparkasse AG, die Sparkasse Bremen AG sowie die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2060,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz · Anteil am Kapital Ende 2025",
+            "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg 20,6",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "haspa-finanzholding-hsgv",
+      "source": "haspa-finanzholding",
+      "target": "hsgv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "PDF-S. 30",
+            "extract": "Ordentliche Mitglieder des Verbandes sind neben den öffentlichen Sparkassen in den Ländern Hamburg und Bremen deren Träger, die HASPA Finanzholding, die Finanzholding der Sparkasse in Bremen sowie der Sparkassenzweckverband Weser-Elbe Sparkasse.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finanzholding-sparkasse-bremen-hsgv",
+      "source": "finanzholding-sparkasse-bremen",
+      "target": "hsgv",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "PDF-S. 30",
+            "extract": "Ordentliche Mitglieder des Verbandes sind neben den öffentlichen Sparkassen in den Ländern Hamburg und Bremen deren Träger, die HASPA Finanzholding, die Finanzholding der Sparkasse in Bremen sowie der Sparkassenzweckverband Weser-Elbe Sparkasse.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadtgemeinde-bremen-finanzholding-sparkasse-bremen",
+      "source": "stadtgemeinde-bremen",
+      "target": "finanzholding-sparkasse-bremen",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sb-basisprospekt-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Finanzholding sind deren Mitglieder. Mitglieder sind die Stadtgemeinde Bremen"
+          }
+        ]
+      },
+      "open": "Weitere Mitglieder sind natürliche Personen und werden nicht erfasst."
+    },
+    {
+      "id": "haspa-finanzholding-sparkasse-mittelholstein",
+      "source": "haspa-finanzholding",
+      "target": "sparkasse-mittelholstein",
+      "quote": {
+        "value": 4990,
+        "evidence": [
+          {
+            "source": "mittelholstein-gb-2025",
+            "location": "PDF-S. 6 · Grundlagen",
+            "extract": "Die HASPA Finanzholding hält zum Bilanzstichtag 49,9 % der Aktien der Sparkasse.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "haspa-finanzholding-sparkasse-zu-luebeck",
+      "source": "haspa-finanzholding",
+      "target": "sparkasse-zu-luebeck",
+      "quote": {
+        "value": 2600,
+        "evidence": [
+          {
+            "source": "luebeck-offenlegung-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die HASPA Finanzholding als Muttergesellschaft der Haspa AG ist mit 26 % am Grundkapital der Sparkasse beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "haspa-finanzholding-bordesholmer-sparkasse",
+      "source": "haspa-finanzholding",
+      "target": "bordesholmer-sparkasse",
+      "quote": {
+        "value": 1500,
+        "evidence": [
+          {
+            "source": "bordesholm-lagebericht-2025",
+            "location": "PDF-S. 2",
+            "extract": "Die Kapital- und Stimmrechtsquote des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding beträgt 85% und die der Hamburger Sparkasse Finanzholding 15%.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "hb-wfb-bremen",
+      "source": "hb",
+      "target": "wfb-bremen",
+      "quote": {
+        "value": 9227,
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "92,27 %"
+          }
+        ]
+      },
+      "open": "Stand 28.02.2026, nach dem Stichtag."
+    },
+    {
+      "id": "stadtgemeinde-bremen-wfb-bremen",
+      "source": "stadtgemeinde-bremen",
+      "target": "wfb-bremen",
+      "quote": {
+        "value": 695,
+        "evidence": [
+          {
+            "source": "hb-drucksache-21-354-s",
+            "location": "PDF-S. 2",
+            "extract": "WFB Wirtschaftsförderung Bremen GmbH 102.250.000,00 6,95"
+          },
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "6,95 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bremerhaven-wfb-bremen",
+      "source": "stadt-bremerhaven",
+      "target": "wfb-bremen",
+      "quote": {
+        "value": 78,
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "0,78 %"
+          }
+        ]
+      },
+      "open": "Stand 28.02.2026, nach dem Stichtag."
+    },
+    {
+      "id": "wfb-bremen-bremer-aufbau-bank",
+      "source": "wfb-bremen",
+      "target": "bremer-aufbau-bank",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "100 %"
+          },
+          {
+            "source": "bab-neuausrichtung",
+            "location": "Meldung",
+            "extract": "Die Bremer Aufbau-Bank ist eine 100%ige Tochtergesellschaft der WFB Wirtschaftsförderung Bremen GmbH."
+          }
+        ]
+      },
+      "open": "Die Belege sind undatiert oder Stand 28.02.2026. Ein Jahresabschluss 2025 der BAB war nicht abrufbar."
+    },
+    {
+      "id": "bremer-aufbau-bank-buergschaftsbank-bremen",
+      "source": "bremer-aufbau-bank",
+      "target": "buergschaftsbank-bremen",
+      "quote": {
+        "value": 3465,
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "34,65 %"
+          }
+        ]
+      },
+      "open": "Stand 28.02.2026, nach dem Stichtag."
+    },
+    {
+      "id": "wfb-bremen-buergschaftsbank-bremen",
+      "source": "wfb-bremen",
+      "target": "buergschaftsbank-bremen",
+      "quote": {
+        "value": 135,
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "1,35 %"
+          }
+        ]
+      },
+      "open": "Stand 28.02.2026, nach dem Stichtag."
+    },
+    {
+      "id": "sparkasse-bremen-buergschaftsbank-bremen",
+      "source": "sparkasse-bremen",
+      "target": "buergschaftsbank-bremen",
+      "quote": {
+        "value": 1070,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "Bürgschaftsbank Bremen GmbH, Bremen 10,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Weser-Elbe Sparkasse nennt der Geschäftsbericht 2019 der Bürgschaftsbank (PDF-S. 9) als Gesellschafterin. Für 2025 ist das nicht belegt und nicht erfasst.",
+      "quotePrecision": 10
+    },
+    {
+      "id": "nordlb-buergschaftsbank-bremen",
+      "source": "nordlb",
+      "target": "buergschaftsbank-bremen",
+      "quote": {
+        "value": 735,
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "PDF-S. 63 · Anteilsbesitz · große Kapitalgesellschaften",
+            "extract": "Bürgschaftsbank Bremen GmbH, Bremen 7,35",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "haspa-buergschaftsbank-hamburg",
+      "source": "haspa",
+      "target": "buergschaftsbank-hamburg",
+      "quote": {
+        "value": 2135,
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 45 · Beteiligungen der Hamburger Sparkasse per 31.12.2025 · Kapitalanteil in Prozent",
+            "extract": "Bürgschaftsbank Hamburg GmbH, Hamburg 21,35",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-harburg-buxtehude-buergschaftsbank-hamburg",
+      "source": "sparkasse-harburg-buxtehude",
+      "target": "buergschaftsbank-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "PDF-S. 18 · Gesellschafter · Sparkassen",
+            "extract": "Harburg-Buxtehude",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-stade-altes-land-buergschaftsbank-hamburg",
+      "source": "sparkasse-stade-altes-land",
+      "target": "buergschaftsbank-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbhh-ja-2025",
+            "location": "PDF-S. 18 · Gesellschafter · Sparkassen",
+            "extract": "Sparkasse Stade-Altes Land",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "hh-ifb-hamburg",
+      "source": "hh",
+      "target": "ifb-hamburg",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 74 · Anhang",
+            "extract": "Sie ist das zentrale Förderinstitut der Freien und Hansestadt Hamburg (alleinige Anteilseignerin und Anstaltsträgerin).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "ifbg-lexaris",
+            "location": "§ 1 Abs. 2",
+            "extract": "Trägerin der Hamburgischen Investitions- und Förderbank ist die Freie und Hansestadt Hamburg."
+          },
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 74 · Anhang",
+            "extract": "Sie ist das zentrale Förderinstitut der Freien und Hansestadt Hamburg (alleinige Anteilseignerin und Anstaltsträgerin).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true,
+      "capital": {
+        "value": "10000000000",
+        "evidence": [
+          {
+            "source": "ifbg-lexaris",
+            "location": "§ 2 Abs. 1",
+            "extract": "Das Grundkapital der Hamburgischen Investitions- und Förderbank beträgt einhundert Millionen Euro."
+          },
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 89 · Grundkapital",
+            "extract": "100.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ifb-hamburg-servicegesellschaft-foerderbanken",
+      "source": "ifb-hamburg",
+      "target": "servicegesellschaft-foerderbanken",
+      "capital": {
+        "value": "500000",
+        "evidence": [
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 82 · Anhang",
+            "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Der Bericht nennt die Gesellschaft nicht beim Namen und keine Quote. Die Zuordnung zur FöServ ist geschlossen."
+    },
+    {
+      "id": "provinzial-versicherung-hamburger-feuerkasse",
+      "source": "provinzial-versicherung",
+      "target": "hamburger-feuerkasse",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "hfk-gb-2025",
+            "location": "PDF-S. 59 · Anhang · 9 Gezeichnetes Kapital",
+            "extract": "Die Aktien werden von der Provinzial Versicherung AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-holding-provinzial-versicherung",
+      "source": "provinzial-holding",
+      "target": "provinzial-versicherung",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "PDF-S. 189 · Anteilsbesitz",
+            "extract": "Provinzial Versicherung AG, Düsseldorf 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bremen-freie-sparkassen-beteiligungsgesellschaft",
+      "source": "sparkasse-bremen",
+      "target": "freie-sparkassen-beteiligungsgesellschaft",
+      "quote": {
+        "value": 1420,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, Hamburg 14,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "haspa-finanzholding-freie-sparkassen-beteiligungsgesellschaft",
+      "source": "haspa-finanzholding",
+      "target": "freie-sparkassen-beteiligungsgesellschaft",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "haspafh-offenlegung-2025",
+            "location": "PDF-S. 6 · Konsolidierungskreis",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die HASPA Finanzholding konsolidiert die Gesellschaft aufsichtsrechtlich voll (Offenlegungsbericht, PDF-S. 6). Unmittelbarer Inhaber und Quote sind nicht genannt; aus der Konsolidierung wird keine Quote abgeleitet."
+    },
+    {
+      "id": "sparkasse-bremen-neue-leben-holding",
+      "source": "sparkasse-bremen",
+      "target": "neue-leben-holding",
+      "quote": {
+        "value": 780,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "neue leben Holding AG, Hamburg 7,8",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "haspa-finanzholding-neue-leben-holding",
+      "source": "haspa-finanzholding",
+      "target": "neue-leben-holding",
+      "quote": {
+        "value": 2320,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die restlichen Anteile werden von der HASPA Finanzholding zu 23,2 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "neue-leben-holding-neue-leben-pensionskasse",
+      "source": "neue-leben-holding",
+      "target": "neue-leben-pensionskasse",
+      "quote": {
+        "value": 4900,
+        "evidence": [
+          {
+            "source": "talanx-ag-gb-2025",
+            "location": "PDF-S. 26 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland 12 49,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Liste nennt den Inhaber der 49 % nicht. Die Zuordnung zur neue leben Holding folgt dem Aufbau 2011 (49 % an der damaligen neue leben Pensionsverwaltung, Geschäftsbericht 2011, PDF-S. 6).",
+      "quotePrecision": 100
+    },
+    {
+      "id": "sparkasse-bremen-neue-leben-pensionskasse",
+      "source": "sparkasse-bremen",
+      "target": "neue-leben-pensionskasse",
+      "quote": {
+        "value": 800,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG, Hamburg 8,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "freie-sparkassen-beteiligungsgesellschaft-deutsche-factoring-bank",
+      "source": "freie-sparkassen-beteiligungsgesellschaft",
+      "target": "deutsche-factoring-bank",
+      "quote": {
+        "value": 3500,
+        "evidence": [
+          {
+            "source": "dfb-mitgliedsverzeichnis",
+            "location": "Beteiligungsverhältnisse",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH (35 %)"
+          }
+        ]
+      },
+      "open": "Das Mitgliedsverzeichnis nennt keinen Stand.",
+      "quotePrecision": 100
+    },
+    {
+      "id": "haspa-mbg-hamburg",
+      "source": "haspa",
+      "target": "mbg-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 19 · Gesellschafter",
+            "extract": "Hamburger Sparkasse AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    },
+    {
+      "id": "sparkasse-harburg-buxtehude-mbg-hamburg",
+      "source": "sparkasse-harburg-buxtehude",
+      "target": "mbg-hamburg",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "PDF-S. 19 · Gesellschafter",
+            "extract": "Sparkasse Harburg-Buxtehude",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils nennt der Bericht nicht."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Hamburg",
+      "group": "Sparkassen und Träger",
+      "institutions": ["haspa", "sparkasse-harburg-buxtehude"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "DSGV-Rangliste 2025: Sparkassen mit Sitz in Hamburg",
+      "reason": "Die Haspa gehört vollständig der HASPA Finanzholding, die keine Eigentümer hat. Die Sparkasse Harburg-Buxtehude ist mit ihrem Träger erfasst, dessen Verteilung nicht.",
+      "evidence": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 1 · PDF-S. 1",
+          "extract": "Hamburger Sparkasse Hamburg HSGV"
+        },
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 3 · Kurzporträt",
+          "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bremen",
+      "group": "Sparkassen und Träger",
+      "institutions": ["sparkasse-bremen", "weser-elbe-sparkasse"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "DSGV-Rangliste 2025: Sparkassen mit Sitz im Land Bremen",
+      "reason": "Die Sparkasse Bremen AG gehört vollständig der Finanzholding, die Weser-Elbe Sparkasse hat einen Zweckverband als Träger. Von den Mitgliedern der Finanzholding ist nur die Stadtgemeinde Bremen erfasst; die übrigen sind Personen.",
+      "evidence": [
+        {
+          "source": "dsgv-sparkassenrangliste-2025",
+          "location": "Rang 13 · PDF-S. 1",
+          "extract": "Die Sparkasse Bremen AG Bremen HSGV"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Anhang",
+          "extract": "Die Sparkasse Bremen AG, Bremen, ist zu 100 % ein Tochterunternehmen der Finanzholding der Sparkasse in Bremen, Bremen.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Hamburg",
+      "group": "Förderbank",
+      "institutions": ["ifb-hamburg"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "Jahresbericht 2025 der IFB Hamburg",
+      "reason": "Die Freie und Hansestadt Hamburg ist alleinige Trägerin und Anteilseignerin.",
+      "evidence": [
+        {
+          "source": "ifbhh-bericht-2025",
+          "location": "PDF-S. 74 · Anhang",
+          "extract": "Sie ist das zentrale Förderinstitut der Freien und Hansestadt Hamburg (alleinige Anteilseignerin und Anstaltsträgerin).",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bremen",
+      "group": "Förderbank",
+      "institutions": ["bremer-aufbau-bank"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "universe": "Anteilsbesitz der WFB, Stand 28.02.2026",
+      "reason": "Die BAB gehört der WFB, diese dem Land und den Stadtgemeinden Bremen und Bremerhaven. Zum Stichtag selbst lag kein datierter Beleg vor.",
+      "evidence": [
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "100 %"
+        }
+      ]
+    },
+    {
+      "region": "Hamburg",
+      "group": "Öffentliche Versicherer",
+      "institutions": ["hamburger-feuerkasse"],
+      "relationship": "Trägerschaft und Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-24",
+      "universe": "Geschäftsbericht 2025 der Hamburger Feuerkasse und Konzerngeschäftsbericht 2025 der Provinzial Holding",
+      "reason": "Die Feuerkasse gehört der Provinzial Versicherung AG, diese der Provinzial Holding AG. Deren Eigentümer sind noch nicht im Netz.",
+      "evidence": [
+        {
+          "source": "hfk-gb-2025",
+          "location": "PDF-S. 59 · Anhang · 9 Gezeichnetes Kapital",
+          "extract": "Die Aktien werden von der Provinzial Versicherung AG gehalten.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

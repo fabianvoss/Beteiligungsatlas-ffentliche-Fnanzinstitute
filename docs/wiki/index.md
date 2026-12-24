@@ -26,6 +26,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Recherche
 
+- [FIDES und Sicherungssystem](../research/sicherungssystem-fides.md): Rechtsnatur, Träger, Fonds, Treugeber und gewählte Darstellung (#11, ADR-0008)
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
 - [Anteile am Stammkapital des SVN](../research/svn-stammkapital-anteile.md): Quoten der Sparkassen zum 31.12.2025 und offene Fälle (#65)
@@ -33,3 +34,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [Stimmgewichte in Mitgliedschaften](../research/stimmgewichte-mitgliedschaften.md): was Satzungen zu Stimmen in Verbänden festlegen
 - [VGH Versicherungen](../research/vgh.md): Rechtsträger, Träger, Kapitalanteile und offene Anteile der Landschaften (#25)
 - [NORD/LB und HanBG](../research/nordlb-hanbg.md): erfasste und ausgelassene Beteiligungen und die Auslegung des ersten Aufnahmekriteriums für #50
+- [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51

@@ -1,11 +1,11 @@
 {
   "scope": "Helaba und ihre sieben unmittelbaren Träger",
-  "gaps": "Geprüft sind die sieben unmittelbaren Trägerschaften und Stammkapitalbeteiligungen der Helaba zum 31.12.2025. Treuhandverhältnisse sind grundsätzlich belegt; Gesellschafterketten, Weisungsrechte und einzelne wirtschaftliche Zuordnungen sowie weitere Beteiligungen und Organe sind noch zu erschließen.",
-  "updated": "2026-12-21",
+  "gaps": "Geprüft sind die sieben unmittelbaren Trägerschaften und Stammkapitalbeteiligungen der Helaba zum 31.12.2025. Treuhandverhältnisse sind grundsätzlich belegt; Gesellschafterquoten der FIDES-Gesellschaften, Weisungsrechte und einzelne wirtschaftliche Zuordnungen sowie weitere Beteiligungen und Organe sind noch zu erschließen.",
+  "updated": "2026-12-24",
   "sources": [
     {
       "id": "helaba-satzung-2024-en",
-      "title": "Satzung der Helaba – englische konsolidierte Fassung nach der Änderung vom 12.07.2024",
+      "title": "Satzung der Helaba – englische konsolidierte Fassung nach der Änderung vom 12.07.2024 (Adresse am 24.12.2026 nicht mehr abrufbar, HTTP 404)",
       "publisher": "Helaba",
       "url": "https://www.helaba.com/media/docs/int/about-us/profil/charter-english.pdf",
       "version": "2024-07-12",
@@ -101,6 +101,39 @@
       "version": "2022-12-07",
       "published": null,
       "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "dsgv-ja-2025",
+      "title": "Jahresabschluss zum 31.12.2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.lobbyregister.bundestag.de/media/2c/df/832590/DSGV_Bilanz_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-23",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bundesanzeiger-fides",
+      "title": "Bundesanzeiger, Trefferliste zu den Jahresabschlüssen der FIDES-Gesellschaften (Abschlüsse 2011 und 2012)",
+      "publisher": "Bundesanzeiger",
+      "url": "https://www.bundesanzeiger.de/pub/de/start",
+      "version": "2013-09-18",
+      "published": "2013-09-18",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
       "from": null,
       "to": null
     }
@@ -382,7 +415,18 @@
           "extract": "FIDES Alpha GmbH"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "dsgv-ja-2025",
+          "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.4",
+          "extract": "1.4 FIDES Alpha 27.500,00"
+        },
+        {
+          "source": "bundesanzeiger-fides",
+          "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+          "extract": "FIDES Alpha GmbH (vormals: Salvo Garantiegesellschaft mbH)"
+        }
+      ],
       "structure": "nicht erfasst",
       "form": {
         "value": "GmbH",
@@ -400,7 +444,7 @@
         ]
       },
       "function": {
-        "value": "Treuhänderin der Sparkassen-Regionalverbände in Bezug auf die Trägerschaft an der Helaba",
+        "value": "Treuhänderin der Sparkassen-Regionalverbände in Bezug auf die Trägerschaft an der Helaba; Anteile hält der DSGV e.V., eine Quote ist nicht belegt",
         "evidence": [
           {
             "source": "helaba-satzung-2026",
@@ -411,9 +455,25 @@
             "source": "helaba-satzung-2024-en",
             "location": "§ 4 Abs. 1, S. 7",
             "extract": "FIDES Alpha GmbH as trustee of the regional Sparkasse associations"
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.4",
+            "extract": "1.4 FIDES Alpha 27.500,00"
           }
         ]
-      }
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bundesanzeiger-fides",
+            "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+            "extract": "FIDES Alpha GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
+          }
+        ]
+      },
+      "aliases": ["Salvo Garantiegesellschaft mbH"]
     },
     {
       "id": "beta",
@@ -432,7 +492,13 @@
           "extract": "FIDES Beta GmbH"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "dsgv-ja-2025",
+          "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.5",
+          "extract": "1.5 FIDES Beta 27.500,00"
+        }
+      ],
       "structure": "nicht erfasst",
       "form": {
         "value": "GmbH",
@@ -450,7 +516,7 @@
         ]
       },
       "function": {
-        "value": "Treuhänderin des DSGV e.V. in Bezug auf die Trägerschaft an der Helaba",
+        "value": "Treuhänderin des DSGV e.V. in Bezug auf die Trägerschaft an der Helaba; Anteile hält der DSGV e.V., eine Quote ist nicht belegt",
         "evidence": [
           {
             "source": "helaba-satzung-2026",
@@ -461,6 +527,26 @@
             "source": "helaba-satzung-2024-en",
             "location": "§ 4 Abs. 1, S. 7",
             "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          },
+          {
+            "source": "dsgv-ja-2025",
+            "location": "Entwicklung des Anlagevermögens, III.1 Anteile an verbundenen Unternehmen, Nr. 1.5",
+            "extract": "1.5 FIDES Beta 27.500,00"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bundesanzeiger-fides",
+            "location": "Suchergebnis „FIDES Beta“, Rechnungslegung/Finanzberichte",
+            "extract": "FIDES Beta GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
+          },
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "Gremien, Verwaltungsrat, PDF-S. 365",
+            "extract": "FIDES Beta GmbH Berlin"
           }
         ]
       }
@@ -755,7 +841,7 @@
         ]
       },
       "context": [],
-      "open": "Gesellschafterkette der FIDES Alpha GmbH, einzelne wirtschaftliche Zuordnungen, konkrete Weisungsbefugnisse und Organrechte sind noch offen.",
+      "open": "Gesellschafterquoten der FIDES Alpha GmbH, einzelne wirtschaftliche Zuordnungen, konkrete Weisungsbefugnisse und Organrechte sind noch offen.",
       "note": {
         "value": "Treuhandschaft für die Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
         "evidence": [
@@ -812,7 +898,7 @@
         ]
       },
       "context": [],
-      "open": "Gesellschafterkette der FIDES Beta GmbH, konkrete Weisungsbefugnisse, wirtschaftliche Einzelzuordnungen und Organrechte sind noch offen.",
+      "open": "Gesellschafterquoten der FIDES Beta GmbH, konkrete Weisungsbefugnisse, wirtschaftliche Einzelzuordnungen und Organrechte sind noch offen.",
       "note": {
         "value": "Treuhandschaft für den DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
         "evidence": [
@@ -870,43 +956,6 @@
       },
       "context": [],
       "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
-    },
-    {
-      "id": "beta-dsgv-ev-treuhand",
-      "source": "dsgv-ev",
-      "target": "beta",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2024-en",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
-          },
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
-          }
-        ]
-      },
-      "note": {
-        "value": "Treuhand bezogen auf die Trägerstellung der FIDES Beta GmbH an der Helaba für den DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2024-en",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
-          },
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
-          }
-        ]
-      },
-      "context": [],
-      "open": "Treuhandvertrag, Weisungsrechte und Gesellschafterverhältnisse bleiben offen."
     }
   ],
   "coverage": [

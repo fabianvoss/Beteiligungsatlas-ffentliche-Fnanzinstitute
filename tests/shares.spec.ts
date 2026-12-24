@@ -167,7 +167,7 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   );
   await fromNet(page, "FIDES Beta", "Helaba");
   await expect(result).toContainText(
-    "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
+    "FIDES Beta handelt für Sicherungsreserve der Landesbanken als Treuhänder.",
   );
   await expect(paths).toContainText(
     "wirtschaftlich zuzurechnen sind, ist ungeklärt",
@@ -180,7 +180,7 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
     name: "Institutionelle Verbindungen",
   });
   await expect(institutional).toContainText(
-    "FIDES Beta handelt für DSGV e.V. als Treuhänder.",
+    "FIDES Beta handelt für Sicherungsreserve der Landesbanken als Treuhänder.",
   );
   await expect(institutional).toContainText("Mitgliedschaft");
   await expect(institutional).toContainText("Treuhand");
