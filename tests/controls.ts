@@ -62,14 +62,12 @@ export async function zoom(page: Page, direction: keyof typeof steps) {
   await touch("touchEnd");
 }
 
-/** Back to all institutions: a phone offers it beside the chosen one. */
+/** Back to all institutions. A phone offers it once nothing is chosen. */
 export async function wholeNet(page: Page) {
   const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  const name =
-    phone(page) && (await chosen.count())
-      ? "Auswahl aufheben"
-      : "Gesamtansicht";
-  await page.getByRole("button", { name }).click();
+  if (phone(page) && (await chosen.count()))
+    await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+  await page.getByRole("button", { name: "Gesamtansicht" }).click();
 }
 
 export const toggleFilters = (page: Page) =>

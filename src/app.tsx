@@ -300,7 +300,7 @@ function App() {
                       className="release"
                       aria-label="Auswahl aufheben"
                       title="Auswahl aufheben"
-                      onClick={navigation.reset}
+                      onClick={navigation.release}
                     >
                       <X size={18} />
                     </button>

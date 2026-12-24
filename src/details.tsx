@@ -396,8 +396,9 @@ function Help() {
       <p>
         Verschiebe die Karte durch Ziehen. Zoome mit Mausrad, zwei Fingern oder
         am Rechner mit Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt
-        wieder her. Das Kreuz neben dem Profil hebt die Auswahl auf und zeigt
-        wieder alle Institutionen, ebenso das Zeichen des Atlas ganz oben.
+        wieder her. Das Kreuz neben dem Profil hebt die Auswahl auf, das Netz
+        bleibt an derselben Stelle. „Gesamtansicht“ und das Zeichen des Atlas
+        zeigen wieder alle Institutionen.
       </p>
       <p>
         Bei vielen Verbindungen stehen die Institutionen in Spalten neben der
