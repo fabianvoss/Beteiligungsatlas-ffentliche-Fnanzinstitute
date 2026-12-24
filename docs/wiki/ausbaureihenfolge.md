@@ -25,3 +25,5 @@
 - **2026-12-24**: Entscheidung des Projektinhabers: Als Nächstes folgt wieder Recherche, und zwar Bremen und Hamburg (#51), Schleswig-Holstein (#87), Mecklenburg-Vorpommern (#88) und Sachsen-Anhalt (#89). Funktionsänderungen ruhen, außer dem Entfernen der freien Beteiligungsrechnung (#84).
 - **2026-12-24**: Entscheidung: Statt einer eigenen Ebene für die Institutssicherung (#39, geschlossen) zeigt das Netz, für welchen Teil des DSGV-Sicherungssystems die FIDES-Gesellschaften treuhänderisch handeln (#11).
 - **2026-12-24**: Jedes Land bekommt eine eigene Datendatei, Testdatei und Recherchenotiz, damit mehrere Sitzungen gleichzeitig arbeiten können.
+- **2026-12-24**: Bremen und Hamburg veröffentlicht (#91, `4665675`). Unabhängig geprüft: Alle 70 Belege stimmten wörtlich. Falsch waren wieder nur Negativaussagen („nicht abrufbar“, „ohne Primärquelle“), und es fehlten Gesellschafter.
+- **2026-12-24**: Entscheidung: Zweckverbände mit Dutzenden Gemeinden als Mitgliedern (in Schleswig-Holstein 43 und 53) nennen Zahl und Fundstelle der Mitgliederliste im Profil. Die Gemeinden werden nicht einzeln aufgenommen, damit das Netz lesbar bleibt.
