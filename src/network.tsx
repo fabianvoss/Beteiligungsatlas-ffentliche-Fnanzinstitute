@@ -206,7 +206,6 @@ export function Network({
     const top = 6,
       bottom = window.innerWidth > 760 ? 90 : 6;
     const area = { width, height: height - top - bottom };
-    const layout = columnCount(members.length, area, symbol);
     /** The captions of the lines between the focus and each neighbor. */
     const captions = new Map<string, string[]>(members.map((id) => [id, []]));
     const holders = new Set<string>();
@@ -244,7 +243,17 @@ export function Network({
         .get(id)!
         .map((figure) => ({ id: figure, ...sizeOf("figure " + figure) })),
     }));
-    const column = layout && columns(cards, area, symbol, layout);
+    // The first number of columns whose cards fit; a tall card may need one
+    // more. The room for names stays that of the last try, so it only narrows
+    // and the measured names cannot make the choice swing back.
+    let layout = columnCount(members.length, area, symbol);
+    let column = layout && columns(cards, area, symbol, layout);
+    while (layout && !column) {
+      const next = columnCount(members.length, area, symbol, layout.each + 1);
+      if (!next) break;
+      layout = next;
+      column = columns(cards, area, symbol, layout);
+    }
     // Without columns, the symbols alone keep the net in order.
     // There the hint takes a line at the bottom.
     const points = column

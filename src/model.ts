@@ -50,7 +50,7 @@ const versions = loadAtlasVersions([
             [
               ...(hanbg.institutions ?? []),
               ...(nordlbBeteiligungen.institutions ?? []),
-              ...sachsenAnhalt.institutions,
+              ...(sachsenAnhalt.institutions ?? []),
             ].find((i) => i.id === institution.id) ?? institution,
         ),
         gaps: "Bei der NORD/LB sind weitere Beteiligungsebenen nur teilweise, Stimmrechte und Organrechte noch nicht untersucht.",

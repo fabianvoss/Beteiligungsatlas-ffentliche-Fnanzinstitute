@@ -27,7 +27,12 @@ export function isDense(count: number, width: number, totals = false) {
  * name may become there and how wide the middle stays for the lines.
  * Undefined if not every neighbor gets a readable place.
  */
-export function columnCount(count: number, view: Size, symbol: number) {
+export function columnCount(
+  count: number,
+  view: Size,
+  symbol: number,
+  from = 1,
+) {
   const phone = narrow(view.width);
   const corridor = phone
     ? Math.max(40, view.width * 0.11)
@@ -36,7 +41,7 @@ export function columnCount(count: number, view: Size, symbol: number) {
   const margin = phone ? 4 : 16;
   const perSide = Math.ceil(count / 2);
   // A phone has room for one column, and narrower cards for more rows.
-  for (let each = 1; each <= (phone ? 1 : 3); each++) {
+  for (let each = from; each <= (phone ? 1 : 3); each++) {
     const rows = Math.ceil(perSide / each);
     if (rows * (phone ? 40 : 50) > view.height) continue;
     const room = Math.floor(
@@ -87,12 +92,19 @@ export function columns(
       // between the cards of the inner ones.
       const rows = Math.ceil(own.length / each);
       const pitch = Math.min(84, view.height / (rows + (each - 1) / each));
-      if (own.some((card) => height(card) > pitch - 2)) return;
       tops = own.map(
         (_, i) =>
           (Math.floor(i / each) - (rows - 1) / 2) * pitch +
           ((i % each) - (each - 1) / 2) * (pitch / each),
       );
+      // Only cards one above the other need each other's room, and the
+      // outermost ones the edge of the picture.
+      const collides = own.some(
+        (card, i) =>
+          Math.abs(tops[i]) + height(card) / 2 > view.height / 2 ||
+          (i >= each && (height(card) + height(own[i - each])) / 2 > pitch - 2),
+      );
+      if (collides) return;
     }
     own.forEach((card, i) => {
       const inner =
