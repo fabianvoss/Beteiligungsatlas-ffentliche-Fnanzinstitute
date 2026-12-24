@@ -24,9 +24,9 @@ const cards = (count: number, figure = true): Card[] =>
     figures: figure && i % 2 ? [{ id: "f" + i, width: 60, height: 18 }] : [],
   }));
 
-test("Ab zehn Verbindungen am Handy und fünfzehn am Rechner gilt ein Netz als dicht", () => {
-  assert.ok(!isDense(9, phone.width));
-  assert.ok(isDense(10, phone.width));
+test("Ab neun Verbindungen am Handy und fünfzehn am Rechner gilt ein Netz als dicht", () => {
+  assert.ok(!isDense(8, phone.width));
+  assert.ok(isDense(9, phone.width));
   assert.ok(!isDense(14, desktop.width));
   assert.ok(isDense(15, desktop.width));
 });

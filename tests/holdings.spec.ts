@@ -140,18 +140,27 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Osnabrück.",
   );
-  await expect(figures).toHaveCount(3);
+  // Three Sparkassen, the SVN and the seven institutions it holds itself.
+  await expect(figures).toHaveCount(11);
   for (const [bank, share] of [
+    ["SVN", "5,72 %"],
+    ["NORD/LB", "0,51 %"],
     ["Sparkasse Osnabrück", "50,00 %"],
     ["Kreissparkasse Bersenbrück", "100 %"],
     ["Kreissparkasse Melle", "100 %"],
   ])
     await expect(figure("Landkreis Osnabrück", bank)).toHaveText(share);
   await choose("Sparkasse Osnabrück");
-  await expect(figures).toHaveText(["50,00 %", "50,00 %"]);
+  // Its two owners, the SVN and the seven institutions it holds.
+  await expect(figures).toHaveCount(10);
+  for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
+    await expect(figure(owner, "Sparkasse Osnabrück")).toHaveText("50,00 %");
   // All members are known, their shares are not.
   await choose("Sparkasse Göttingen");
-  await expect(figures).toHaveText(["offen", "offen"]);
+  await expect(figures).toHaveCount(10);
+  for (const owner of ["Stadt Göttingen", "Landkreis Göttingen"])
+    await expect(figure(owner, "Sparkasse Göttingen")).toHaveText("offen");
+  await expect(figure("Sparkasse Göttingen", "SVN")).toHaveText("3,54 %");
   await choose("Landkreis Göttingen");
   await expect(toggle).toHaveAccessibleDescription(
     /^Ohne Zweckverband .+ und 2 weitere\.$/,
@@ -169,9 +178,25 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
   await expect(toggle).toHaveAccessibleDescription(
     "Ohne Zweckverband Weser-Elbe.",
   );
-  await expect(figures).toHaveCount(2);
+  await expect(figures).toHaveCount(10);
+  await expect(figure("Weser-Elbe Sparkasse", "SVN")).toHaveText("1,81 %");
   for (const owner of ["Landkreis Cuxhaven", "Sparkassenstiftung Bremerhaven"])
     await expect(figure(owner, "Weser-Elbe Sparkasse")).toHaveText("50,00 %");
+});
+
+test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt alle", async ({
+  page,
+}) => {
+  await page.goto(url);
+  const { choose, toggle, figure, node, panel } = parts(page);
+  await choose("Sparkasse Hannover");
+  await toggle.click();
+  await expect(figure("Sparkasse Hannover", "NORD/LB")).toHaveText("1,48 %");
+  await expect(node("VöV Rück")).toHaveCount(0);
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(
+    panel.getByRole("button", { name: "VöV Rück" }).first(),
+  ).toBeVisible();
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
@@ -234,7 +259,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, figures, line } = parts(page);
+  const { choose, toggle, figure, figures, line, network } = parts(page);
   await choose("Stadt Stuttgart");
   await expect(figures).toHaveCount(1);
   await toggle.click();
@@ -253,11 +278,18 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await choose("SVN");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription("");
-  await expect(figures).toHaveCount(19);
-  await expect(figure("SVN", "Provinzial Leben Hannover")).toHaveText(
-    "10,00 %",
+  // Its 25 Sparkassen stand there themselves, beside nineteen holdings. The net
+  // is dense, so which figures find room depends on the picture.
+  await expect(network.locator(".edge")).toHaveCount(44);
+  await expect(
+    line("Sparkasse Hannover", "SVN").locator("title"),
+  ).toContainText("16,66 %");
+  await expect(
+    line("SVN", "Provinzial Leben Hannover").locator("title"),
+  ).toContainText("10,00 %");
+  await expect(line("SVN", "VöV Rück").locator("title")).toContainText(
+    "0,43 %",
   );
-  await expect(figure("SVN", "VöV Rück")).toHaveText("0,43 %");
 });
 
 test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
@@ -270,7 +302,7 @@ test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
     "Helaba",
     "LBBW",
     "Provinzial Leben Hannover",
-    "Sparkasse Hannover",
+    "Sparkasse Emden",
   ]) {
     await choose(name);
     await expect(toggle).toHaveCount(0);
@@ -336,7 +368,7 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
     ["Land Baden-Württemberg", 8],
     ["L-Bank", 8],
     ["Austria Beteiligung", 4],
-    ["Landessparkasse zu Oldenburg", 8],
+    ["Landessparkasse zu Oldenburg", 16],
   ] as const) {
     await choose(name);
     if ((await toggle.getAttribute("aria-pressed")) === "false")
@@ -401,10 +433,13 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
         await expect(node(name)).toHaveAttribute("aria-pressed", "true");
         const covered = await page.evaluate((inside) => {
           const boxes = (selector: string) =>
-            [...document.querySelectorAll(selector)].map((el) => ({
-              text: el.textContent,
-              box: el.getBoundingClientRect(),
-            }));
+            [...document.querySelectorAll(selector)]
+              // Dense nets keep names without room hidden; they cover nothing.
+              .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+              .map((el) => ({
+                text: el.textContent,
+                box: el.getBoundingClientRect(),
+              }));
           const meet = (a: DOMRect, b: DOMRect) =>
             Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 &&
             Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
