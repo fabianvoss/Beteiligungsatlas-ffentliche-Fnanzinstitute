@@ -233,7 +233,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, figures, line } = parts(page);
+  const { choose, toggle, figure, figures, line, network } = parts(page);
   await choose("Stadt Stuttgart");
   await expect(figures).toHaveCount(1);
   await toggle.click();
@@ -252,13 +252,18 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await choose("SVN");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toHaveAccessibleDescription("");
-  // Its 25 Sparkassen stand there themselves, beside eight holdings.
-  await expect(figures).toHaveCount(33);
-  await expect(figure("Sparkasse Hannover", "SVN")).toHaveText("16,66 %");
-  await expect(figure("SVN", "Provinzial Leben Hannover")).toHaveText(
-    "10,00 %",
+  // Its 25 Sparkassen stand there themselves, beside eight holdings. The net
+  // is dense, so which figures find room depends on the picture.
+  await expect(network.locator(".edge")).toHaveCount(33);
+  await expect(
+    line("Sparkasse Hannover", "SVN").locator("title"),
+  ).toContainText("16,66 %");
+  await expect(
+    line("SVN", "Provinzial Leben Hannover").locator("title"),
+  ).toContainText("10,00 %");
+  await expect(line("SVN", "VöV Rück").locator("title")).toContainText(
+    "0,43 %",
   );
-  await expect(figure("SVN", "VöV Rück")).toHaveText("0,43 %");
 });
 
 test("Der Button fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
@@ -404,10 +409,13 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
         await expect(node(name)).toHaveAttribute("aria-pressed", "true");
         const covered = await page.evaluate((inside) => {
           const boxes = (selector: string) =>
-            [...document.querySelectorAll(selector)].map((el) => ({
-              text: el.textContent,
-              box: el.getBoundingClientRect(),
-            }));
+            [...document.querySelectorAll(selector)]
+              // Dense nets keep names without room hidden; they cover nothing.
+              .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+              .map((el) => ({
+                text: el.textContent,
+                box: el.getBoundingClientRect(),
+              }));
           const meet = (a: DOMRect, b: DOMRect) =>
             Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 &&
             Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
