@@ -25,3 +25,7 @@ Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#viele
 ## 24.12.2026: Neue Daten verschieben Positionen (#51)
 
 Neue Institutionen ändern das Gesamtlayout und damit die Lage der Nachbarn in fokussierten Netzen. Zwei Regeln kamen dazu: In dichten Netzen rechnet die Namensplatzierung für das fokussierte Symbol mit dessen eigener Größe, und Namen lassen die Mitte kurzer Linien zwischen zwei Nachbarn frei, damit sie anwählbar bleiben. Die Zählwerte in `tests/holdings.spec.ts` wachsen mit jeder belegten Beteiligung.
+
+## 24.12.2026: Hohe Karten in vollen Spalten (#88)
+
+Mit 21 Nachbarn fiel das Netz der NORD/LB am Rechner auf Ringe zurück, weil eine zweizeilige Karte höher als der Zeilenabstand war. Spalten werden jetzt nur verworfen, wenn sich übereinanderstehende Karten derselben Spalte berühren oder eine Karte aus dem Bild ragt.

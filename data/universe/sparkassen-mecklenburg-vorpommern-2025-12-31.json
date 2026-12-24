@@ -1,0 +1,65 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "Sparkassen mit Sitz in Mecklenburg-Vorpommern zum 31.12.2025 nach der DSGV-Sparkassenrangliste 2025, abgeglichen mit dem OSV-Jahresbericht 2025.",
+  "sources": ["dsgv-rangliste-2025-mv", "osv-jb-2025-mv"],
+  "entries": [
+    {
+      "id": "ostseesparkasse-rostock",
+      "rank": 69,
+      "name": "OstseeSparkasse Rostock",
+      "seat": "Rostock",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-vorpommern",
+      "rank": 80,
+      "name": "Sparkasse Vorpommern",
+      "seat": "Greifswald",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mecklenburg-schwerin",
+      "rank": 136,
+      "name": "Sparkasse Mecklenburg-Schwerin",
+      "seat": "Schwerin",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neubrandenburg-demmin",
+      "rank": 236,
+      "name": "Sparkasse Neubrandenburg-Demmin",
+      "seat": "Neubrandenburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest",
+      "rank": 246,
+      "name": "Sparkasse Mecklenburg-Nordwest",
+      "seat": "Wismar",
+      "status": "erfasst"
+    },
+    {
+      "id": "mueritz-sparkasse",
+      "rank": 306,
+      "name": "Müritz-Sparkasse",
+      "seat": "Waren (Müritz)",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-uecker-randow",
+      "rank": 313,
+      "name": "Sparkasse Uecker-Randow",
+      "seat": "Pasewalk",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mecklenburg-strelitz",
+      "rank": 314,
+      "name": "Sparkasse Mecklenburg-Strelitz",
+      "seat": "Neustrelitz",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

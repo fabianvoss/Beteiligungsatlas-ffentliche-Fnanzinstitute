@@ -1,0 +1,2302 @@
+{
+  "version": 2,
+  "asOf": "2025-12-31",
+  "updated": "2026-12-24",
+  "scope": "Sparkassen in Mecklenburg-Vorpommern mit unmittelbaren Trägern · Anteile an OSV und SZV, soweit veröffentlicht · LFI M-V · Bürgschaftsbank und MBG",
+  "gaps": "In Mecklenburg-Vorpommern sind die Anteile an zwei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
+  "sources": [
+    {
+      "id": "dsgv-rangliste-2025-mv",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spkg-mv",
+      "title": "Sparkassengesetz Mecklenburg-Vorpommern, Fassung mit Änderung vom 30.06.2024",
+      "publisher": "Land Mecklenburg-Vorpommern (Abdruck des OSV)",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/SparkG_MV.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "osv-jb-2025-mv",
+      "title": "OSV Jahresbericht 2025",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/OSV_Jahresbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-ospa-nh-2025",
+      "title": "Nachhaltigkeitsbericht OSPA 2025",
+      "publisher": "OstseeSparkasse Rostock",
+      "url": "https://www.ospa.de/content/dam/myif/ostseespk-rostock/work/dokumente/pdf/Nachhaltigkeit/Nachhaltigkeitsbericht%20OSPA%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-vp-ja-2025",
+      "title": "Jahresabschluss 2025 der Sparkasse Vorpommern",
+      "publisher": "Sparkasse Vorpommern",
+      "url": "https://www.spk-vorpommern.de/content/dam/myif/sk-vorpommern/work/dokumente/pdf/jahresabschluss-offenlegung/Jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-msn-jb-2025",
+      "title": "Jahresbericht 2025 der Sparkasse Mecklenburg-Schwerin",
+      "publisher": "Sparkasse Mecklenburg-Schwerin",
+      "url": "https://www.sparkasse-mecklenburg-schwerin.de/content/dam/myif/sk-mecklenburg-schwerin/work/dokumente/pdf/allgemein/sparkasse-vor-ort/jahresbericht.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-msn-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Mecklenburg-Schwerin",
+      "url": "https://www.sparkasse-mecklenburg-schwerin.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-msn-zeitleiste",
+      "title": "200 Jahre Sparkasse Mecklenburg-Schwerin (Zeitleiste, 2021)",
+      "publisher": "Sparkasse Mecklenburg-Schwerin",
+      "url": "https://www.sparkasse-mecklenburg-schwerin.de/content/dam/myif/sk-mecklenburg-schwerin/work/bilder/aktionen/spkmsn/200jahre-jubilaeum/200-jahre-jubilaeumsflyer.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-nbd-gb-2025",
+      "title": "Jahresabschluss und Lagebericht 2025 der Sparkasse Neubrandenburg-Demmin",
+      "publisher": "Sparkasse Neubrandenburg-Demmin",
+      "url": "https://www.spk-nbdm.de/content/dam/myif/spk-neubrandenburg-demmin/work/dokumente/spk/div/Geschaeftsbericht.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-mnw-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Mecklenburg-Nordwest",
+      "url": "https://www.spk-mecklenburg-nordwest.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-mueritz-impressum",
+      "title": "Impressum",
+      "publisher": "Müritz-Sparkasse",
+      "url": "https://www.mueritz-sparkasse.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-ur-gb-2025",
+      "title": "Geschäftsbericht 2025 der Sparkasse Uecker-Randow",
+      "publisher": "Sparkasse Uecker-Randow",
+      "url": "https://www.sparkasse-uecker-randow.de/content/dam/myif/sk-uecker-randow/work/dokumente/pdf/content/geschftsbericht/Gesch%C3%A4ftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "spk-mst-satzung",
+      "title": "Satzung der Sparkasse Mecklenburg-Strelitz (2014)",
+      "publisher": "Landkreis Mecklenburgische Seenplatte",
+      "url": "https://www.lk-mecklenburgische-seenplatte.de/media/custom/2037_1622_1.PDF",
+      "version": null,
+      "published": "2014-03-05",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-msn-satzung",
+      "title": "Satzung des Sparkassenzweckverbandes für die Sparkasse Mecklenburg-Schwerin (2021)",
+      "publisher": "Landkreis Ludwigslust-Parchim",
+      "url": "https://www.kreis-lup.de/output/download.php?fid=3378.3871.1.PDF",
+      "version": null,
+      "published": "2021-10-26",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-nbd-satzung",
+      "title": "Satzung des Sparkassenzweckverbandes für die Sparkasse Neubrandenburg-Demmin vom 27.02.2013 (ausgefertigt am 02.10.2012)",
+      "publisher": "Landkreis Mecklenburgische Seenplatte",
+      "url": "https://www.lk-mecklenburgische-seenplatte.de/media/custom/2037_1331_1.PDF",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-nbd-aenderung-2024",
+      "title": "Erste Satzung zur Änderung der Satzung des Sparkassenzweckverbandes für die Sparkasse Neubrandenburg-Demmin (beschlossen 15.10.2024, nur § 18 Abs. 1)",
+      "publisher": "Landkreis Mecklenburgische Seenplatte",
+      "url": "https://www.lk-mecklenburgische-seenplatte.de/index.php?La=1&kuo=2&object=tx%2C2761.37322.1&sub=0",
+      "version": null,
+      "published": "2024-12-20",
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-vp-satzung-2013",
+      "title": "Satzung des Zweckverbandes für die Sparkasse Vorpommern (Anlage 2 zur Vorlage BV/1/0248/1, beschlossen 17.06.2013)",
+      "publisher": "Kreistag Vorpommern-Rügen",
+      "url": "https://ris.kreis-vr.de/sessionnet/bi_vr/getfile.php?id=32004&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "pnb-gb-2025",
+      "title": "Geschäftsbericht 2025 der Provinzial Nord Brandkasse AG",
+      "publisher": "Provinzial Konzern",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:74f2802c-865a-420e-9e69-c76d05250bee/GB%20PNB%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "zv-mnw-vorlage-2019",
+      "title": "Beschlussvorlage 012/01/2019 zur Sparkassenzweckverbandsversammlung",
+      "publisher": "Kreistag Nordwestmecklenburg",
+      "url": "https://ris.nordwestmecklenburg.de/sessionnet/buergerinfo/getfile.php?id=40188&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "osv-satzung-anteile-mv",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes (beschlossen 17.10.2024)",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/2024-12-17-Satzung-des-OSV.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2024-12-13",
+      "to": null
+    },
+    {
+      "id": "lfi-anhang-2025",
+      "title": "Anhang zum Jahresabschluss 2025 des LFI M-V",
+      "publisher": "Landesförderinstitut Mecklenburg-Vorpommern",
+      "url": "https://www.lfi-mv.de/export/sites/lfi/.galleries/foerderstatistiken-jahresabschluesse/anhang_m-v_25.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "lfi-ueber-uns",
+      "title": "Über uns",
+      "publisher": "Landesförderinstitut Mecklenburg-Vorpommern",
+      "url": "https://www.lfi-mv.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nordlb-kgb-2025-lfi",
+      "title": "NORD/LB Konzerngeschäftsbericht 2025",
+      "publisher": "NORD/LB",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nordlb-stv-mv",
+      "title": "Staatsvertrag über die Norddeutsche Landesbank vom 06.12.2019",
+      "publisher": "Länder Niedersachsen, Sachsen-Anhalt und Mecklenburg-Vorpommern",
+      "url": "https://www.nordlb.de/fileadmin/redaktion/Rechtliche_Hinweise/pdf/Staatsvertrag.pdf",
+      "version": "2019-12-06",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bbmv-gb-2025-mv",
+      "title": "Geschäftsbericht 2025 der Bürgschaftsbank Mecklenburg-Vorpommern",
+      "publisher": "Bürgschaftsbank Mecklenburg-Vorpommern",
+      "url": "https://mv.ermoeglicher.de/media/documents/BMV_Gesch%C3%A4ftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "mbg-mv-gb-2025",
+      "title": "Geschäftsbericht 2025 der MBG Mecklenburg-Vorpommern",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern",
+      "url": "https://www.mbg-mv.de/sites/default/files/2026-06/MBGMV_Gesch%C3%A4ftsbericht_2025_0.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ostseesparkasse-rostock",
+      "short": "OstseeSparkasse Rostock",
+      "name": "OstseeSparkasse Rostock",
+      "kind": "Bank",
+      "aliases": ["OSPA"],
+      "identity": [
+        {
+          "source": "spk-ospa-nh-2025",
+          "location": "Unternehmensprofil · PDF-S. 7",
+          "extract": "Sparkasse in der Rechtsform einer Anstalt des öffentlichen Rechts mit Sitz in Rostock."
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 69 · PDF-S. 2",
+          "extract": "69 OstseeSparkasse Rostock Rostock OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Unternehmensprofil · PDF-S. 7",
+            "extract": "Sparkasse in der Rechtsform einer Anstalt des öffentlichen Rechts mit Sitz in Rostock."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Rostock",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Unternehmensprofil · PDF-S. 7",
+            "extract": "Sparkasse in der Rechtsform einer Anstalt des öffentlichen Rechts mit Sitz in Rostock."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorpommern",
+      "short": "Sparkasse Vorpommern",
+      "name": "Sparkasse Vorpommern",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-vp-ja-2025",
+          "location": "Lagebericht 1.1 · PDF-S. 40",
+          "extract": "Die Sparkasse Vorpommern ist eine rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 80 · PDF-S. 2",
+          "extract": "80 Sparkasse Vorpommern Hansestadt Greifswald OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Die Sparkasse Vorpommern ist eine rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Greifswald",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Hauptsitz ist die Universitäts- und Hansestadt Greifswald."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-schwerin",
+      "short": "Sparkasse Mecklenburg-Schwerin",
+      "name": "Sparkasse Mecklenburg-Schwerin",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-msn-impressum",
+          "location": "Impressum · Herausgeber",
+          "extract": "Sparkasse Mecklenburg-Schwerin Anstalt des öffentlichen Rechts Marienplatz 9 19053 Schwerin"
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 136 · PDF-S. 4",
+          "extract": "136 Sparkasse Mecklenburg-Schwerin Schwerin OSV"
+        }
+      ],
+      "context": [
+        {
+          "source": "spk-msn-zeitleiste",
+          "location": "Zeitleiste · 1. Januar 2021 · S. 2",
+          "extract": "1. Januar 2021 […] Fusion […] mit der Sparkasse […] Parchim-Lübz",
+          "asOf": "2021-01-01"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-msn-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Sparkasse Mecklenburg-Schwerin Anstalt des öffentlichen Rechts Marienplatz 9 19053 Schwerin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "spk-msn-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Sparkasse Mecklenburg-Schwerin Anstalt des öffentlichen Rechts Marienplatz 9 19053 Schwerin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neubrandenburg-demmin",
+      "short": "Sparkasse Neubrandenburg-Demmin",
+      "name": "Sparkasse Neubrandenburg-Demmin",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-nbd-gb-2025",
+          "location": "Lagebericht · PDF-S. 36",
+          "extract": "rechtsfähigen Anstalt des öffentlichen Rechts mit Sitz in Neubrandenburg."
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 236 · PDF-S. 6",
+          "extract": "236 Sparkasse Neubrandenburg-Demmin Neubrandenburg OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "rechtsfähigen Anstalt des öffentlichen Rechts mit Sitz in Neubrandenburg."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neubrandenburg",
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "rechtsfähigen Anstalt des öffentlichen Rechts mit Sitz in Neubrandenburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest",
+      "short": "Sparkasse Mecklenburg-Nordwest",
+      "name": "Sparkasse Mecklenburg-Nordwest",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mnw-impressum",
+          "location": "Impressum",
+          "extract": "Sparkasse Mecklenburg-Nordwest Anstalt des öffentlichen Rechts Mecklenburger Str. 9 23966 Wismar"
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 246 · PDF-S. 6",
+          "extract": "246 Sparkasse Mecklenburg-Nordwest Wismar OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-mnw-impressum",
+            "location": "Impressum",
+            "extract": "Sparkasse Mecklenburg-Nordwest Anstalt des öffentlichen Rechts Mecklenburger Str. 9 23966 Wismar"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Wismar",
+        "evidence": [
+          {
+            "source": "spk-mnw-impressum",
+            "location": "Impressum",
+            "extract": "Sparkasse Mecklenburg-Nordwest Anstalt des öffentlichen Rechts Mecklenburger Str. 9 23966 Wismar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mueritz-sparkasse",
+      "short": "Müritz-Sparkasse",
+      "name": "Müritz-Sparkasse",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mueritz-impressum",
+          "location": "Impressum",
+          "extract": "Müritz-Sparkasse Anstalt des öffentlichen Rechts Friedensstraße 9-10 17192 Waren (Müritz)"
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 306 · PDF-S. 7",
+          "extract": "306 Müritz-Sparkasse Waren/Müritz OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-mueritz-impressum",
+            "location": "Impressum",
+            "extract": "Müritz-Sparkasse Anstalt des öffentlichen Rechts Friedensstraße 9-10 17192 Waren (Müritz)"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Waren (Müritz)",
+        "evidence": [
+          {
+            "source": "spk-mueritz-impressum",
+            "location": "Impressum",
+            "extract": "Müritz-Sparkasse Anstalt des öffentlichen Rechts Friedensstraße 9-10 17192 Waren (Müritz)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-uecker-randow",
+      "short": "Sparkasse Uecker-Randow",
+      "name": "Sparkasse Uecker-Randow",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-ur-gb-2025",
+          "location": "Lagebericht · PDF-S. 3",
+          "extract": "rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 313 · PDF-S. 8",
+          "extract": "313 Sparkasse Uecker-Randow Pasewalk OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-ur-gb-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Pasewalk",
+        "evidence": [
+          {
+            "source": "spk-ur-gb-2025",
+            "location": "Jahresabschluss · Sitz · PDF-S. 33",
+            "extract": "Sitz Pasewalk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-strelitz",
+      "short": "Sparkasse Mecklenburg-Strelitz",
+      "name": "Sparkasse Mecklenburg-Strelitz",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-mst-satzung",
+          "location": "§ 1 Abs. 1 · S. 1",
+          "extract": "Die Sparkasse Mecklenburg-Strelitz (im Folgenden Sparkasse) genannt mit dem Sitz in Neustrelitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "dsgv-rangliste-2025-mv",
+          "location": "Rang 314 · PDF-S. 8",
+          "extract": "314 Sparkasse Mecklenburg-Strelitz Neustrelitz OSV"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-mst-satzung",
+            "location": "§ 1 Abs. 1 · S. 1",
+            "extract": "Die Sparkasse Mecklenburg-Strelitz (im Folgenden Sparkasse) genannt mit dem Sitz in Neustrelitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neustrelitz",
+        "evidence": [
+          {
+            "source": "spk-mst-satzung",
+            "location": "§ 1 Abs. 1 · S. 1",
+            "extract": "Die Sparkasse Mecklenburg-Strelitz (im Folgenden Sparkasse) genannt mit dem Sitz in Neustrelitz ist eine mündelsichere, dem gemeinen Nutzen dienende rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-schwerin",
+      "short": "Zweckverband Sparkasse Mecklenburg-Schwerin",
+      "name": "Sparkassenzweckverband für die Sparkasse Mecklenburg-Schwerin",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-msn-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Ludwigslust-Parchim und die Landeshauptstadt Schwerin bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Mecklenburg-Schwerin",
+        "evidence": [
+          {
+            "source": "spk-msn-jb-2025",
+            "location": "Lagebericht · PDF-S. 21",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse Mecklenburg-Schwerin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in der Landeshauptstadt Schwerin."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts ohne Gebietshoheit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neubrandenburg-demmin",
+      "short": "Zweckverband Sparkasse Neubrandenburg-Demmin",
+      "name": "Sparkassenzweckverband für die Sparkasse Neubrandenburg-Demmin",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nbd-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [
+        {
+          "source": "zv-nbd-aenderung-2024",
+          "location": "Einleitung und Art. 1",
+          "extract": "§ 18 Abs. 1 der Satzung des Sparkassenzweckverbands für die Sparkasse Neubrandenburg-Demmin vom 27. Februar 2013 wird aufgehoben und wie folgt neu gefasst"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Neubrandenburg-Demmin",
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse Neubrandenburg-Demmin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neubrandenburg",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in der Stadt Neubrandenburg."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 1",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts ohne Gebietshoheit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-ostseesparkasse-rostock",
+      "short": "Zweckverband OstseeSparkasse Rostock",
+      "name": "Sparkassenzweckverband für die OstseeSparkasse Rostock",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-ospa-nh-2025",
+          "location": "Träger · PDF-S. 8",
+          "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der OstseeSparkasse Rostock",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-vorpommern",
+      "short": "Zweckverband Sparkasse Vorpommern",
+      "name": "Zweckverband für die Sparkasse Vorpommern",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-vp-ja-2025",
+          "location": "Lagebericht 1.1 · PDF-S. 40",
+          "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Vorpommern",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-nordwest",
+      "short": "Zweckverband Sparkasse Mecklenburg-Nordwest",
+      "name": "Zweckverband für die Sparkasse Mecklenburg-Nordwest",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "osv-jb-2025-mv",
+          "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+          "extract": "Zweckverband für die Sparkasse"
+        }
+      ],
+      "context": [
+        {
+          "source": "zv-mnw-vorlage-2019",
+          "location": "Begründung · S. 1",
+          "extract": "Der Verband ist eine Körperschaft des öffentlichen Rechts.",
+          "asOf": "2019-01-01"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "function": {
+        "value": "Träger der Sparkasse Mecklenburg-Nordwest",
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Zweckverband für die Sparkasse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ludwigslust-parchim",
+      "short": "Landkreis Ludwigslust-Parchim",
+      "name": "Landkreis Ludwigslust-Parchim",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-msn-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Ludwigslust-Parchim und die Landeshauptstadt Schwerin bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-schwerin",
+      "short": "Landeshauptstadt Schwerin",
+      "name": "Landeshauptstadt Schwerin",
+      "kind": "Kommune",
+      "aliases": ["Schwerin"],
+      "identity": [
+        {
+          "source": "zv-msn-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Ludwigslust-Parchim und die Landeshauptstadt Schwerin bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-mecklenburgische-seenplatte",
+      "short": "Landkreis Mecklenburgische Seenplatte",
+      "name": "Landkreis Mecklenburgische Seenplatte",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "zv-nbd-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-neubrandenburg",
+      "short": "Stadt Neubrandenburg",
+      "name": "Stadt Neubrandenburg",
+      "kind": "Kommune",
+      "aliases": ["Neubrandenburg"],
+      "identity": [
+        {
+          "source": "zv-nbd-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-rostock",
+      "short": "Landkreis Rostock",
+      "name": "Landkreis Rostock",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-ospa-nh-2025",
+          "location": "Träger · PDF-S. 8",
+          "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-rostock",
+      "short": "Hanse- und Universitätsstadt Rostock",
+      "name": "Hanse- und Universitätsstadt Rostock",
+      "kind": "Kommune",
+      "aliases": ["Rostock", "Hansestadt Rostock"],
+      "identity": [
+        {
+          "source": "spk-ospa-nh-2025",
+          "location": "Träger · PDF-S. 8",
+          "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-vorpommern-ruegen",
+      "short": "Landkreis Vorpommern-Rügen",
+      "name": "Landkreis Vorpommern-Rügen",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-vp-ja-2025",
+          "location": "Lagebericht 1.1 · PDF-S. 40",
+          "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-vorpommern-greifswald",
+      "short": "Landkreis Vorpommern-Greifswald",
+      "name": "Landkreis Vorpommern-Greifswald",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "spk-ur-gb-2025",
+          "location": "Lagebericht · PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der Landkreis Vorpommern-Greifswald."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-greifswald",
+      "short": "Universitäts- und Hansestadt Greifswald",
+      "name": "Universitäts- und Hansestadt Greifswald",
+      "kind": "Kommune",
+      "aliases": ["Greifswald", "Hansestadt Greifswald"],
+      "identity": [
+        {
+          "source": "spk-vp-ja-2025",
+          "location": "Lagebericht 1.1 · PDF-S. 40",
+          "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-stralsund",
+      "short": "Hansestadt Stralsund",
+      "name": "Hansestadt Stralsund",
+      "kind": "Kommune",
+      "aliases": ["Stralsund"],
+      "identity": [
+        {
+          "source": "spk-vp-ja-2025",
+          "location": "Lagebericht 1.1 · PDF-S. 40",
+          "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-nordwestmecklenburg",
+      "short": "Landkreis Nordwestmecklenburg",
+      "name": "Landkreis Nordwestmecklenburg",
+      "kind": "Kommune",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "osv-jb-2025-mv",
+          "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+          "extract": "Landkreis Nordwestmecklenburg"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-wismar",
+      "short": "Hansestadt Wismar",
+      "name": "Hansestadt Wismar",
+      "kind": "Kommune",
+      "aliases": ["Wismar"],
+      "identity": [
+        {
+          "source": "osv-jb-2025-mv",
+          "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+          "extract": "Hansestadt Wismar"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "lfi-mv",
+      "short": "LFI M-V",
+      "name": "Landesförderinstitut Mecklenburg-Vorpommern",
+      "kind": "Unselbstständige Einheit",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "lfi-anhang-2025",
+          "location": "Anhang 1 · PDF-S. 1",
+          "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+        },
+        {
+          "source": "nordlb-stv-mv",
+          "location": "§ 4 Abs. 6 · PDF-S. 2",
+          "extract": "Die Bank kann das Landesförderinstitut Mecklenburg-Vorpommern bis zu einer anderweitigen Entscheidung der Trägerversammlung zu marktkonformen Bedingungen fortführen."
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "form": {
+        "value": "Rechtlich unselbstständiger Geschäftsbereich der NORD/LB",
+        "evidence": [
+          {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 1 · PDF-S. 1",
+            "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "nordlb-kgb-2025-lfi",
+            "location": "Lagebericht · PDF-S. 14",
+            "extract": "Ergänzend betreibt die Bank im Auftrag des Landes Mecklenburg-Vorpommern dessen Fördergeschäft über das Landesförderinstitut Mecklenburg-Vorpommern, Schwerin (ein Geschäftsbereich der NORD/LB)."
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördergeschäft im Auftrag des Landes Mecklenburg-Vorpommern",
+        "evidence": [
+          {
+            "source": "nordlb-kgb-2025-lfi",
+            "location": "Lagebericht · PDF-S. 14",
+            "extract": "Ergänzend betreibt die Bank im Auftrag des Landes Mecklenburg-Vorpommern dessen Fördergeschäft über das Landesförderinstitut Mecklenburg-Vorpommern, Schwerin (ein Geschäftsbereich der NORD/LB)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-mv",
+      "short": "MBG MV",
+      "name": "Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "mbg-mv-gb-2025",
+          "location": "Lagebericht · PDF-S. 4",
+          "extract": "Die Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH, Schwerin"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Lagebericht · PDF-S. 4",
+            "extract": "Die Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH, Schwerin"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Lagebericht · PDF-S. 4",
+            "extract": "Die Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH, Schwerin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "short": "PNB Beteiligung",
+      "name": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "pnb-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+          "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "zv-sparkasse-mecklenburg-schwerin-sparkasse-mecklenburg-schwerin",
+      "source": "zv-sparkasse-mecklenburg-schwerin",
+      "target": "sparkasse-mecklenburg-schwerin",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-msn-jb-2025",
+            "location": "Lagebericht · PDF-S. 21",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse Mecklenburg-Schwerin"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-neubrandenburg-demmin-sparkasse-neubrandenburg-demmin",
+      "source": "zv-sparkasse-neubrandenburg-demmin",
+      "target": "sparkasse-neubrandenburg-demmin",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband für die Sparkasse Neubrandenburg-Demmin"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-ostseesparkasse-rostock-ostseesparkasse-rostock",
+      "source": "zv-ostseesparkasse-rostock",
+      "target": "ostseesparkasse-rostock",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-vorpommern-sparkasse-vorpommern",
+      "source": "zv-sparkasse-vorpommern",
+      "target": "sparkasse-vorpommern",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-nordwest-sparkasse-mecklenburg-nordwest",
+      "source": "zv-sparkasse-mecklenburg-nordwest",
+      "target": "sparkasse-mecklenburg-nordwest",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Zweckverband für die Sparkasse"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-vorpommern-greifswald-sparkasse-uecker-randow",
+      "source": "landkreis-vorpommern-greifswald",
+      "target": "sparkasse-uecker-randow",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-ur-gb-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Landkreis Vorpommern-Greifswald."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-mecklenburgische-seenplatte-sparkasse-mecklenburg-strelitz",
+      "source": "landkreis-mecklenburgische-seenplatte",
+      "target": "sparkasse-mecklenburg-strelitz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "spk-mst-satzung",
+            "location": "§ 2 Abs. 1 · S. 1",
+            "extract": "Träger der Sparkasse ist der Landkreis Mecklenburgische Seenplatte."
+          },
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Träger […] Landkreis Mecklenburgische Seenplatte"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-mecklenburgische-seenplatte-mueritz-sparkasse",
+      "source": "landkreis-mecklenburgische-seenplatte",
+      "target": "mueritz-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 46",
+            "extract": "Träger […] Landkreis Mecklenburgische Seenplatte"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-ludwigslust-parchim-zv-sparkasse-mecklenburg-schwerin",
+      "source": "landkreis-ludwigslust-parchim",
+      "target": "zv-sparkasse-mecklenburg-schwerin",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Der Landkreis Ludwigslust-Parchim und die Landeshauptstadt Schwerin bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 6000,
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Ludwigslust-Parchim mit 60 %"
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 6",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 6",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwerin-zv-sparkasse-mecklenburg-schwerin",
+      "source": "stadt-schwerin",
+      "target": "zv-sparkasse-mecklenburg-schwerin",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Der Landkreis Ludwigslust-Parchim und die Landeshauptstadt Schwerin bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 2",
+            "extract": "die Landeshauptstadt Schwerin mit 40 %."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 6",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 6",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neubrandenburg-zv-sparkasse-neubrandenburg-demmin",
+      "source": "stadt-neubrandenburg",
+      "target": "zv-sparkasse-neubrandenburg-demmin",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 6000,
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 3",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Stadt Neubrandenburg […] mit […] 60 %"
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 9",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 10",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "note": {
+        "value": "An den ersten fünf Ausschüttungen nehmen abweichend die Stadt Neubrandenburg mit 70 % und der Landkreis Mecklenburgische Seenplatte mit 30 % teil.",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 2 · PDF-S. 9",
+            "extract": "nehmen die Verbandsmitglieder an den ersten fünf Ausschüttungen nach folgendem Verhältnis teil: Stadt Neubrandenburg: 70 % Landkreis Mecklenburgische Seenplatte: 30 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mecklenburgische-seenplatte-zv-sparkasse-neubrandenburg-demmin",
+      "source": "landkreis-mecklenburgische-seenplatte",
+      "target": "zv-sparkasse-neubrandenburg-demmin",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die Stadt Neubrandenburg und der Landkreis Mecklenburgische Seenplatte bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 4 Abs. 1 · PDF-S. 3",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Mecklenburgische Seenplatte […] mit […] 40 %"
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 1 · PDF-S. 9",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 17 Abs. 2 · PDF-S. 10",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "note": {
+        "value": "An den ersten fünf Ausschüttungen nehmen abweichend die Stadt Neubrandenburg mit 70 % und der Landkreis Mecklenburgische Seenplatte mit 30 % teil.",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 14 Abs. 2 · PDF-S. 9",
+            "extract": "nehmen die Verbandsmitglieder an den ersten fünf Ausschüttungen nach folgendem Verhältnis teil: Stadt Neubrandenburg: 70 % Landkreis Mecklenburgische Seenplatte: 30 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rostock-zv-ostseesparkasse-rostock",
+      "source": "landkreis-rostock",
+      "target": "zv-ostseesparkasse-rostock",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "stadt-rostock-zv-ostseesparkasse-rostock",
+      "source": "stadt-rostock",
+      "target": "zv-ostseesparkasse-rostock",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Träger · PDF-S. 8",
+            "extract": "Sparkassenzweckverband für die OstseeSparkasse Rostock bestehend aus dem Landkreis Rostock und der Hanse- und Universitätsstadt Rostock."
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Die Verbandssatzung wurde nicht gefunden."
+    },
+    {
+      "id": "landkreis-vorpommern-ruegen-zv-sparkasse-vorpommern",
+      "source": "landkreis-vorpommern-ruegen",
+      "target": "zv-sparkasse-vorpommern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4760,
+        "evidence": [
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Vorpommern-Rügen mit 47,6 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
+    },
+    {
+      "id": "landkreis-vorpommern-greifswald-zv-sparkasse-vorpommern",
+      "source": "landkreis-vorpommern-greifswald",
+      "target": "zv-sparkasse-vorpommern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2620,
+        "evidence": [
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] der Landkreis Vorpommern-Greifswald mit 26,2 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
+    },
+    {
+      "id": "stadt-greifswald-zv-sparkasse-vorpommern",
+      "source": "stadt-greifswald",
+      "target": "zv-sparkasse-vorpommern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1750,
+        "evidence": [
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Universitäts- und Hansestadt Greifswald mit 17,5 %"
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
+    },
+    {
+      "id": "stadt-stralsund-zv-sparkasse-vorpommern",
+      "source": "stadt-stralsund",
+      "target": "zv-sparkasse-vorpommern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Lagebericht 1.1 · PDF-S. 40",
+            "extract": "Träger der Sparkasse Vorpommern ist der „Zweckverband für die Sparkasse Vorpommern“, bestehend aus den Landkreisen Vorpommern-Greifswald und Vorpommern-Rügen sowie der Universitäts- und Hansestadt Greifswald und der Hansestadt Stralsund."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 870,
+        "evidence": [
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 4 Abs. 1 · PDF-S. 9",
+            "extract": "An dem Zweckverband sind die Verbandsmitglieder wie folgt beteiligt: […] die Hansestadt Stralsund mit 8,7 %."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 14 Abs. 1 · PDF-S. 13",
+            "extract": "Die Verbandsmitglieder nehmen an den Ausschüttungen des Zweckverbandes aus dem Jahresüberschuss der Zweckverbandssparkasse nach dem in § 4 Absatz 1 genannten Verhältnis teil."
+          },
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 17 Abs. 2 · PDF-S. 14",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 4 Absatz 1 genannten Verhältnis auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      },
+      "open": "Der Anteil stammt aus der am 17.06.2013 beschlossenen Entwurfsfassung der Verbandssatzung. Eine veröffentlichte Endfassung und eine spätere Änderung wurden nicht gefunden."
+    },
+    {
+      "id": "landkreis-nordwestmecklenburg-zv-sparkasse-mecklenburg-nordwest",
+      "source": "landkreis-nordwestmecklenburg",
+      "target": "zv-sparkasse-mecklenburg-nordwest",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Landkreis Nordwestmecklenburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Landkreis Nordwestmecklenburg"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ein Beschluss der Wismarer Bürgerschaft von 2002 nennt Landkreis zwei Drittel und Wismar ein Drittel; er ist wegen seines Alters nicht übernommen."
+    },
+    {
+      "id": "stadt-wismar-zv-sparkasse-mecklenburg-nordwest",
+      "source": "stadt-wismar",
+      "target": "zv-sparkasse-mecklenburg-nordwest",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Hansestadt Wismar"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "osv-jb-2025-mv",
+            "location": "Sparkassen in Mecklenburg-Vorpommern · PDF-S. 45",
+            "extract": "Hansestadt Wismar"
+          }
+        ]
+      },
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ein Beschluss der Wismarer Bürgerschaft von 2002 nennt Landkreis zwei Drittel und Wismar ein Drittel; er ist wegen seines Alters nicht übernommen."
+    },
+    {
+      "id": "ostseesparkasse-rostock-osv",
+      "source": "ostseesparkasse-rostock",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 397,
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 9",
+            "extract": "Ostdeutscher Sparkassenverband 3,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostseesparkasse-rostock-szv",
+      "source": "ostseesparkasse-rostock",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 2571,
+        "evidence": [
+          {
+            "source": "spk-ospa-nh-2025",
+            "location": "Beteiligungen S-Finanzgruppe · PDF-S. 9",
+            "extract": "Sparkassenbeteiligungszweckverband 25,71",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorpommern-osv",
+      "source": "sparkasse-vorpommern",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 360,
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Ostdeutscher Sparkassenverband, 180.177 3,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorpommern-szv",
+      "source": "sparkasse-vorpommern",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 2610,
+        "evidence": [
+          {
+            "source": "spk-vp-ja-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Sparkassenbeteiligungszweckverband 18.113 26,10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-schwerin-osv",
+      "source": "sparkasse-mecklenburg-schwerin",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 245,
+        "evidence": [
+          {
+            "source": "spk-msn-jb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin 180.177 TEUR 2,45 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-schwerin-szv",
+      "source": "sparkasse-mecklenburg-schwerin",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1990,
+        "evidence": [
+          {
+            "source": "spk-msn-jb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern, Schwerin 18.113 TEUR 19,90 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neubrandenburg-demmin-osv",
+      "source": "sparkasse-neubrandenburg-demmin",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 129,
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 19",
+            "extract": "Ostdeutscher Sparkassenverband, 180.177 1,292",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neubrandenburg-demmin-szv",
+      "source": "sparkasse-neubrandenburg-demmin",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 873,
+        "evidence": [
+          {
+            "source": "spk-nbd-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 19",
+            "extract": "Sparkassenbeteiligungszweck- 18.113 8,734",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest-osv",
+      "source": "sparkasse-mecklenburg-nordwest",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest-szv",
+      "source": "sparkasse-mecklenburg-nordwest",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "mueritz-sparkasse-osv",
+      "source": "mueritz-sparkasse",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "mueritz-sparkasse-szv",
+      "source": "mueritz-sparkasse",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-uecker-randow-osv",
+      "source": "sparkasse-uecker-randow",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 61,
+        "evidence": [
+          {
+            "source": "spk-ur-gb-2025",
+            "location": "Beteiligungsspiegel · PDF-S. 45",
+            "extract": "Ostdeutscher Sparkassenverband, […] 180.177 0,606675",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-uecker-randow-szv",
+      "source": "sparkasse-uecker-randow",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "quote": {
+        "value": 401,
+        "evidence": [
+          {
+            "source": "spk-ur-gb-2025",
+            "location": "Beteiligungsspiegel · PDF-S. 45",
+            "extract": "Sparkassenbeteiligungszweckverband […] 18.113 4,010",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mecklenburg-strelitz-osv",
+      "source": "sparkasse-mecklenburg-strelitz",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "sparkasse-mecklenburg-strelitz-szv",
+      "source": "sparkasse-mecklenburg-strelitz",
+      "target": "szv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "§ 2 Abs. 4 · PDF-S. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          }
+        ]
+      },
+      "open": "Ein Einzelanteil zum Stichtag wurde nicht gefunden."
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-schwerin-osv",
+      "source": "zv-sparkasse-mecklenburg-schwerin",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-msn-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 2",
+            "extract": "Der Zweckverband ist Mitglied des Ostdeutschen Sparkassenverbandes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neubrandenburg-demmin-osv",
+      "source": "zv-sparkasse-neubrandenburg-demmin",
+      "target": "osv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-nbd-satzung",
+            "location": "§ 1 Abs. 4 · PDF-S. 1",
+            "extract": "Der Zweckverband ist Mitglied des Ostdeutschen Sparkassen- und Giroverbandes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nordlb-lfi-mv",
+      "source": "nordlb",
+      "target": "lfi-mv",
+      "context": [],
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 1 · PDF-S. 1",
+            "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mv-lfi-mv",
+      "source": "mv",
+      "target": "lfi-mv",
+      "context": [],
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 1 · PDF-S. 1",
+            "extract": "Nach dem Treuhandvertrag stellt das LFI einen eigenen Jahresabschluss auf"
+          },
+          {
+            "source": "lfi-anhang-2025",
+            "location": "Anhang 2 · PDF-S. 2",
+            "extract": "um für das Land Mecklenburg-Vorpommern verwaltetes Treuhandvermögen"
+          },
+          {
+            "source": "lfi-ueber-uns",
+            "location": "Über uns",
+            "extract": "Als Treuhänder sind wir vom Land Mecklenburg-Vorpommern mit hoheitlichen Aufgaben betraut worden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "osv-buergschaftsbank-mv",
+      "source": "osv",
+      "target": "buergschaftsbank-mv",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bbmv-gb-2025-mv",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Ostdeutscher Sparkassenverband, Berlin"
+          }
+        ]
+      },
+      "open": "Die Höhe des Anteils veröffentlicht die Bürgschaftsbank nicht."
+    },
+    {
+      "id": "nordlb-mbg-mv",
+      "source": "nordlb",
+      "target": "mbg-mv",
+      "context": [],
+      "quote": {
+        "value": 2600,
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Norddeutsche Landesbank Girozentrale, Hannover […] 26,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "ostseesparkasse-rostock-mbg-mv",
+      "source": "ostseesparkasse-rostock",
+      "target": "mbg-mv",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "OstseeSparkasse Rostock, Rostock […] 5,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "provinzial-nord-brandkasse-provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "source": "provinzial-nord-brandkasse",
+      "target": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "context": [],
+      "quotePrecision": 1,
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "pnb-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-nord-brandkasse-beteiligungsgesellschaft-mbg-mv",
+      "source": "provinzial-nord-brandkasse-beteiligungsgesellschaft",
+      "target": "mbg-mv",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel […] 5,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "8 von 8 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder von OSV und SZV erfasst. Offen bleiben die Anteile an den Zweckverbänden in Rostock und Nordwestmecklenburg sowie die Einzelanteile von drei Sparkassen an OSV und SZV.",
+      "evidence": [
+        {
+          "source": "spkg-mv",
+          "location": "§ 2 Abs. 4 · PDF-S. 4",
+          "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+        }
+      ],
+      "universe": "Sparkassen mit Sitz in Mecklenburg-Vorpommern zum 31.12.2025: acht Sparkassen der DSGV-Rangliste 2025."
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "group": "Landesförderinstitut Mecklenburg-Vorpommern",
+      "relationship": "Organisatorische Zuordnung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Als unselbstständige Einheit der NORD/LB mit Auftrag des Landes erfasst. Der Treuhandvertrag liegt nicht vor.",
+      "evidence": [
+        {
+          "source": "lfi-anhang-2025",
+          "location": "Anhang 1 · PDF-S. 1",
+          "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+        },
+        {
+          "source": "nordlb-kgb-2025-lfi",
+          "location": "Lagebericht · PDF-S. 14",
+          "extract": "Ergänzend betreibt die Bank im Auftrag des Landes Mecklenburg-Vorpommern dessen Fördergeschäft über das Landesförderinstitut Mecklenburg-Vorpommern, Schwerin (ein Geschäftsbereich der NORD/LB)."
+        }
+      ]
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "group": "Bürgschaftsbank Mecklenburg-Vorpommern",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "NORD/LB und OSV sind erfasst; die Banken, Kammern, Verbände und der Versicherer unter den Gesellschaftern fehlen.",
+      "evidence": [
+        {
+          "source": "bbmv-gb-2025-mv",
+          "location": "Gesellschafter · PDF-S. 3",
+          "extract": "Ostdeutscher Sparkassenverband, Berlin"
+        }
+      ]
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "group": "MBG Mecklenburg-Vorpommern",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "NORD/LB, OstseeSparkasse Rostock und die Beteiligungsgesellschaft der Provinzial Nord Brandkasse sind erfasst; die Banken und Kammern fehlen.",
+      "evidence": [
+        {
+          "source": "mbg-mv-gb-2025",
+          "location": "Gesellschafter · PDF-S. 3",
+          "extract": "OstseeSparkasse Rostock, Rostock […] 5,0 %",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
