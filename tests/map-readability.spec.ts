@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { toggleFilters, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
-test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen erkennbar", async ({
+test("Sicherungsreserve und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen erkennbar", async ({
   page,
 }) => {
   await page.goto(
@@ -14,10 +14,10 @@ test("DSGV und FIDES Beta bleiben bis zur entfernten Ansicht als Institutionen e
     await search.fill(term);
     await search.press("Enter");
   };
-  for (const term of ["DSGV e.V.", "FIDES Beta"]) {
+  for (const term of ["Sicherungsreserve", "FIDES Beta"]) {
     await focus(term);
-    const nodes = ["DSGV e.V.", "FIDES Beta"].map((name) =>
-      network.getByRole("button", { name, exact: true }),
+    const nodes = ["Sicherungsreserve der Landesbanken", "FIDES Beta"].map(
+      (name) => network.getByRole("button", { name, exact: true }),
     );
     for (let i = 0; i < 3; i++) {
       for (const node of nodes) await expect(node.locator("svg")).toBeVisible();
@@ -41,7 +41,8 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
   const search = page.getByRole("searchbox");
   await search.fill("FIDES Beta");
   await search.press("Enter");
-  const trustLabel = "DSGV e.V. → FIDES Beta · Treuhand";
+  const trustLabel =
+    "Sicherungsreserve der Landesbanken → FIDES Beta · Treuhand";
   const trust = network.getByRole("button", { name: trustLabel, exact: true });
   const capital = network.getByRole("button", { name: /FIDES Beta → Helaba/ });
   await expect(trust).toBeEmpty();
@@ -61,7 +62,7 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { level: 2 })).toContainText(
-    "DSGV e.V.",
+    "Sicherungsreserve der Landesbanken",
   );
   await expect(dialog).toContainText("Treuhand");
   await expect(dialog).not.toContainText("Kapitalquote");
