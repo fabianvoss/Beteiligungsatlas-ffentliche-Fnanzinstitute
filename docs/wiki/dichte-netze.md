@@ -13,3 +13,4 @@ Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#viele
 - Neue Institutionen ändern die Zahl der Nachbarn. Tests dürfen keine feste Zahl für dichte Netze voraussetzen.
 - Lesbarkeit mit den gerenderten Rechtecken über **alle** Institutionen messen, in beiden Zuständen des Buttons: Name, Zahl, Symbol, Bildrand, Legende und die Mitte jeder Antippstelle. Einzelbeispiele übersehen kleine Netze mit langen Namen. `tests/dense-network.spec.ts` prüft eine Auswahl.
 - Vom Netz ragt bei niedrigen Fenstern der untere Teil unter den Rand, weil die Karte eine Mindesthöhe hat. Das gilt für Ringe und Spalten.
+- Jede Datenerweiterung verschiebt das Gesamtlayout und damit die Reihenfolge auf den Ringen, auch bei nicht betroffenen Institutionen (#48: Land Niedersachsen). Sitzt eine Zahl zwischen zwei Namen fest, braucht es eine zweite Runde Namen und Zahlen. Browsertests, die auf eine Linie tippen, brauchen Abstand zu Buttons.
