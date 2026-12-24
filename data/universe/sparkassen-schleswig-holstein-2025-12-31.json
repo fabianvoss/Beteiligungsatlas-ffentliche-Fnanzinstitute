@@ -1,0 +1,86 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "Sparkassen im Verbandsgebiet des SGVSH zum 31.12.2025: elf Sparkassen der DSGV-Rangliste 2025 mit Kürzel SGVSH, dieselben elf nennt der SGVSH.",
+  "sources": ["dsgv-rangliste-2025-sh", "sgvsh-sparkassen"],
+  "entries": [
+    {
+      "id": "sparkasse-holstein",
+      "rank": 33,
+      "name": "Sparkasse Holstein",
+      "seat": "Eutin",
+      "status": "erfasst"
+    },
+    {
+      "id": "foerde-sparkasse",
+      "rank": 35,
+      "name": "Förde Sparkasse",
+      "seat": "Kiel",
+      "status": "erfasst"
+    },
+    {
+      "id": "nord-ostsee-sparkasse",
+      "rank": 42,
+      "name": "Nord-Ostsee Sparkasse",
+      "seat": "Schleswig",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-suedholstein",
+      "rank": 57,
+      "name": "Sparkasse Südholstein",
+      "seat": "Neumünster",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-westholstein",
+      "rank": 112,
+      "name": "Sparkasse Westholstein",
+      "seat": "Itzehoe",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-herzogtum-lauenburg",
+      "rank": 133,
+      "name": "Kreissparkasse Herzogtum Lauenburg",
+      "seat": "Ratzeburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mittelholstein",
+      "rank": 147,
+      "name": "Sparkasse Mittelholstein AG",
+      "seat": "Rendsburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-zu-luebeck",
+      "rank": 160,
+      "name": "Sparkasse zu Lübeck AG",
+      "seat": "Lübeck",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-elmshorn",
+      "rank": 307,
+      "name": "Sparkasse Elmshorn",
+      "seat": "Elmshorn",
+      "status": "erfasst"
+    },
+    {
+      "id": "bordesholmer-sparkasse",
+      "rank": 316,
+      "name": "Bordesholmer Sparkasse AG",
+      "seat": "Bordesholm",
+      "status": "erfasst"
+    },
+    {
+      "id": "stadtsparkasse-wedel",
+      "rank": 325,
+      "name": "Stadtsparkasse Wedel",
+      "seat": "Wedel",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}
