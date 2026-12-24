@@ -219,13 +219,13 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt",
-            "extract": "773.957.639,68 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt, Spalte EUR",
+            "extract": "Insgesamt · 773.957.639,68"
           },
           {
             "source": "helaba-bericht-2025",
             "location": "S. 80, Anhang (29) Eigene Mittel (in Mio. €)",
-            "extract": "Stammkapital 774; Einlagen stiller Gesellschafter 18; Gezeichnetes Kapital 792"
+            "extract": "Gezeichnetes Kapital · 792 · Stammkapital · 774 · Einlagen stiller Gesellschafter · 18"
           }
         ]
       }
@@ -423,7 +423,7 @@
         },
         {
           "source": "bundesanzeiger-fides",
-          "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+          "location": "Suchfeld der Startseite, „FIDES Alpha“ · Suchergebnis, Rechnungslegung/Finanzberichte",
           "extract": "FIDES Alpha GmbH (vormals: Salvo Garantiegesellschaft mbH)"
         }
       ],
@@ -468,7 +468,7 @@
         "evidence": [
           {
             "source": "bundesanzeiger-fides",
-            "location": "Suchergebnis „FIDES Alpha“, Rechnungslegung/Finanzberichte",
+            "location": "Suchfeld der Startseite, „FIDES Alpha“ · Suchergebnis, Rechnungslegung/Finanzberichte",
             "extract": "FIDES Alpha GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
           }
         ]
@@ -540,7 +540,7 @@
         "evidence": [
           {
             "source": "bundesanzeiger-fides",
-            "location": "Suchergebnis „FIDES Beta“, Rechnungslegung/Finanzberichte",
+            "location": "Suchfeld der Startseite, „FIDES Beta“ · Suchergebnis, Rechnungslegung/Finanzberichte",
             "extract": "FIDES Beta GmbH Berlin … Jahresabschluss zum Geschäftsjahr vom 01.01.2012 bis zum 31.12.2012"
           },
           {
@@ -612,8 +612,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassen- und Giroverband Hessen-Thüringen",
-            "extract": "386.978.819,84 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassen- und Giroverband Hessen-Thüringen, Spalte EUR",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 386.978.819,84"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -627,8 +627,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "50,000 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 50,000"
           }
         ]
       },
@@ -659,8 +659,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen",
-            "extract": "232.767.760,11 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen, Spalte EUR",
+            "extract": "Land Hessen · 232.767.760,11"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -674,8 +674,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "30,075 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Land Hessen · 30,075"
           }
         ]
       },
@@ -686,8 +686,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen",
-            "extract": "232.767.760,11 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Land Hessen, Spalte EUR",
+            "extract": "Land Hessen · 232.767.760,11"
           },
           {
             "source": "helaba-satzung-2026",
@@ -696,8 +696,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "30,075 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Land Hessen · 30,075"
           }
         ]
       }
@@ -726,8 +726,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Rheinischer Sparkassen- und Giroverband (RSGV)",
-            "extract": "31.778.700,69 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Rheinischer Sparkassen- und Giroverband (RSGV), Spalte EUR",
+            "extract": "Rheinischer Sparkassen- und Giroverband (RSGV) · 31.778.700,69"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -741,8 +741,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "4,106 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Rheinischer Sparkassen- und Giroverband · 4,106"
           }
         ]
       },
@@ -773,8 +773,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassenverband Westfalen-Lippe (SVWL)",
-            "extract": "31.778.700,69 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Sparkassenverband Westfalen-Lippe (SVWL), Spalte EUR",
+            "extract": "Sparkassenverband Westfalen-Lippe (SVWL) · 31.778.700,69"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -788,8 +788,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "4,106 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Sparkassenverband Westfalen-Lippe · 4,106"
           }
         ]
       },
@@ -820,8 +820,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Alpha GmbH",
-            "extract": "31.778.700,69 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Alpha GmbH, Spalte EUR",
+            "extract": "Fides Alpha GmbH · 31.778.700,69"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -835,8 +835,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "4,106 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "FIDES Alpha GmbH · 4,106"
           }
         ]
       },
@@ -877,8 +877,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Beta GmbH",
-            "extract": "31.778.700,69 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: FIDES Beta GmbH, Spalte EUR",
+            "extract": "Fides Beta GmbH · 31.778.700,69"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -892,8 +892,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "4,106 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "FIDES Beta GmbH · 4,106"
           }
         ]
       },
@@ -934,8 +934,8 @@
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 127 (PDF-S. 129), Anteilseigner: Freistaat Thüringen",
-            "extract": "27.096.256,97 EUR"
+            "location": "S. 127 (PDF-S. 129), Anteilseigner: Freistaat Thüringen, Spalte EUR",
+            "extract": "Freistaat Thüringen · 27.096.256,97"
           },
           {
             "source": "helaba-satzung-2024-en",
@@ -949,8 +949,8 @@
           },
           {
             "source": "helaba-bericht-2025",
-            "location": "S. 80, Anhang (29) Trägeranteile seit 2024",
-            "extract": "3,501 %"
+            "location": "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“",
+            "extract": "Freistaat Thüringen · 3,501"
           }
         ]
       },
@@ -970,13 +970,13 @@
       "evidence": [
         {
           "source": "helaba-he-beteiligungsbericht-2025",
-          "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt",
-          "extract": "773.957.639,68 EUR"
+          "location": "S. 127 (PDF-S. 129), Anteilseigner: Insgesamt, Spalte EUR",
+          "extract": "Insgesamt · 773.957.639,68"
         },
         {
           "source": "helaba-bericht-2025",
           "location": "S. 80, Anhang (29) Eigene Mittel (in Mio. €)",
-          "extract": "Stammkapital 774; Einlagen stiller Gesellschafter 18; Gezeichnetes Kapital 792"
+          "extract": "Gezeichnetes Kapital · 792 · Stammkapital · 774 · Einlagen stiller Gesellschafter · 18"
         },
         {
           "source": "helaba-satzung-2024-en",

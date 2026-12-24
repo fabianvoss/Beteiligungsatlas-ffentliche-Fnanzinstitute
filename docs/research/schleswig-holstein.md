@@ -45,3 +45,9 @@ MBG Schleswig-Holstein (Kiel): aufgenommen, weil sie IB.SH (25,01 %), Bürgschaf
 | Mitglieder des Zweckverbands Mittelholstein                                                                                         | Geschäftsbericht Mittelholstein 2025                                                                                                                                                                                                      |
 | Höhe des SGVSH-Anteils an der MBG Schleswig-Holstein                                                                                | Website der MBG, IB.SH-Jahresabschluss 2025, SGVSH-Jahresbericht 2025, Landesbeteiligungsbericht 2022                                                                                                                                     |
 | Höhe der Anteile von Holstein und Südholstein an Bürgschaftsbank und MBG Hamburg                                                    | Jahresabschlüsse 2025 beider Gesellschaften nennen keine Höhe                                                                                                                                                                             |
+
+## Belegabgleich am 2026-12-24
+
+`pnpm belege` meldet den Satz zum Anteil der HASPA Finanzholding (`luebeck-offenlegung-2025`, PDF-S. 6) als nicht gefunden. Er steht im Seitenbild wörtlich; die Textebene liest „fi“ als „fl“.
+
+Die beiden Beteiligungsberichte aus dem Amt Büsum-Wesselburen sind als PDF verlinkt (Download-Adresse der Übersichtsseite der jeweiligen Gemeinde unter „Beteiligungsbericht“).

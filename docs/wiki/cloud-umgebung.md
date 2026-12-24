@@ -32,5 +32,8 @@
 
 - **2026-12-24**: Die Browser-Jobs der CI laufen seither auf `ubuntu-24.04` wie die Sitzungen (vorher `ubuntu-latest`, damals 26.04). Damit sollen Browser-Builds, FreeType und Systemschriften übereinstimmen. Beides nur zusammen anheben. In den geprüften Ansichten (Start, NORD/LB, Land Niedersachsen, SVN, mit Chromium) stammte jedes Zeichen aus der mitgelieferten IBM Plex Sans; zusätzliche Schriften waren dafür nicht nötig.
 - **2026-12-24**: WebKit-Tests nebeneinander liefen lokal in das Zeitlimit (dichte Netze). Das Projekt „iPhone“ läuft deshalb wie in der CI mit einem Worker. Die ganze Folge dauerte so knapp 8 Minuten.
+- **2026-12-24**: Sechs gleichzeitige Sitzungen haben das 5-Stunden-Limit nach etwa einer Stunde ausgeschöpft; vier Aufträge standen von 14:30 bis 18:10 UTC still, der geplante Blick um 15:30 UTC lief ebenfalls ins Limit. Folgerung: höchstens drei Recherchen zugleich, und den geplanten Blick kurz nach das Zurücksetzen legen (`rate_limit_info` in `get_session` nennt Limit und Zeitpunkt, `list_events` mit `rate_limit_event` die Auslastung).
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-24**: Unter einer unveränderten Adresse kann eine neue Fassung liegen: Der Beteiligungsbericht des Regionalverbands Saarbrücken war inzwischen der Jahrgang 2023, die DSGV-Verbandsübersicht hatte den Satz zum SVB umformuliert. Beim Berichtigen eines Auszugs deshalb auch Titel, Fassung und Stichtag der Quelle prüfen. gesetze-im-internet.de war nicht abrufbar; der Wortlaut der Präambel wurde an der [Textausgabe der bpb](https://www.bpb.de/system/files/dokument_pdf/bpb_Grundgesetz_DE_2025.pdf) geprüft.

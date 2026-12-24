@@ -58,3 +58,7 @@ Fusionen: Um den Stichtag wurde keine gefunden (beide Listen, Websuche). Ältere
 | Stimm- und Organrechte, Haftungsumfang                                                                                                                      | nicht untersucht                                                                                                                                                                                                                                                                                                  |
 
 Web-Archive sind in dieser Umgebung gesperrt und wurden nicht als Quelle genutzt.
+
+## Belegabgleich am 2026-12-24
+
+`pnpm belege` meldet zwei Auszüge aus der Vereinbarung zur Saalesparkasse (`halle-oerv-2007`, PDF-S. 1 und 2) als nicht gefunden. Beide stehen im Seitenbild wörtlich; die Textebene des Scans liest einzelne Zeichen falsch.

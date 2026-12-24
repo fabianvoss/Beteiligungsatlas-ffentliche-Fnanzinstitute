@@ -248,13 +248,11 @@ test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ung
   await expect(paths.nth(1)).toContainText(
     "Möglicherweise bereits enthalten in der Quote L-Bank an BWK. Zählt nicht zusätzlich.",
   );
-  // Without another path the quote stands, its open question remains visible.
-  await expect(paths.nth(1)).toContainText(
-    "Ungeklärt ist, ob die veröffentlichte Quote LBBW an BWK auch mittelbar gehaltene Anteile enthält.",
-  );
+  // The LBBW quote is a direct holding.
+  await expect(panel).not.toContainText("Quote LBBW an BWK auch mittelbar");
   await paths.getByRole("button", { name: "Beziehung LBBW zu BWK" }).click();
-  await expect(panel).toContainText("Umfang der Quote");
-  await expect(panel).not.toContainText("Nachweis fehlt");
+  await expect(panel).toContainText("Unmittelbar gehalten");
+  await expect(panel).not.toContainText("Umfang der Quote");
 });
 
 test("Alleinige Beteiligungen lauten auf 100 %, mehrere offene Beteiligungen stehen in einem Satz", async ({
