@@ -87,6 +87,7 @@
   }
   .quote.listed small {
     font-size: 9px;
+    line-height: 10px;
   }
 }
 @media (max-width: 760px) {
