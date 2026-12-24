@@ -371,15 +371,22 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
   // Behind another institution they would add nothing to its share.
   assert.deepEqual(capitalNet("Ziel").supported, []);
   // Whoever has a share stands there with it, and nobody stands there twice.
+  const mutual = ["sgvsh sparkasse-suedholstein"];
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, supported } = atlas.capitalNet(id);
-    // Two that hold each other stand there once as owner and once as holding.
     const above = stakes.filter((s) => s.target === id).map((s) => s.source);
+    const below = stakes.filter((s) => s.source === id).map((s) => s.target);
+    assert.equal(new Set(above).size, above.length, id + " Eigentümer");
+    assert.equal(new Set(below).size, below.length, id + " Beteiligungen");
+    // Only these hold each other and stand there once as owner and once as holding.
+    for (const other of above.filter((other) => below.includes(other)))
+      assert.ok(
+        mutual.includes([id, other].sort().join(" ")),
+        "Unerwartet wechselseitig: " + id + " " + other,
+      );
     const others = [
       ...above,
-      ...stakes
-        .filter((s) => s.source === id && !above.includes(s.target))
-        .map((s) => s.target),
+      ...below.filter((other) => !above.includes(other)),
       ...skipped.above,
       ...skipped.below,
       ...supported

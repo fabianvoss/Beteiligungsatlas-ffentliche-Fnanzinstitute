@@ -8,6 +8,8 @@ Eine Zurechnung nach Beherrschung, bei der eine Mehrheit voll zählt, haben wir 
 
 ## Folgen
 
+Ein Schlüssel der Verbandssatzung gilt als Verbandsanteil, wenn er auch den Überschuss oder das Vermögen bei Auflösung verteilt, denn dann regelt er Bezugsrechte; ist nur die Haftung belegt, bleibt er im Vermerk (#87).
+
 Ein fehlender Verbandsanteil neben anderen lässt das Ergebnis offen. Mitgliedschaften in Verbänden, für die kein Anteil erfasst ist, bleiben außerhalb der Kette. Erhalten Regionalverbände Anteile, rechnet die Kette dort bis zu deren Kapitalbeteiligungen weiter. Im Netz endet sie von unten gesehen beim Regionalverband ([ADR-0007](0007-zwischenstufen-ausblenden.md)).
 
 Die Anteile der Sparkassen am Stammkapital des SVN ([#65](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/65)) sind normale Kapitalquoten (`quote` mit `quotePrecision`), keine Verbandsanteile. Solange nur ein Teil erfasst ist, steht der SVN auf `structure: "teilweise"`. Der historische Stand führt ihn weiter mit „entfällt“ (Ausnahme in `src/model.ts`).

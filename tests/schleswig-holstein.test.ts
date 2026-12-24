@@ -122,16 +122,34 @@ test("An der Bürgschaftsbank sind Land und SGVSH beteiligt", () => {
   assert.equal(atlas.profile(bank).structure.rows.length, 2);
 });
 
+test("Die MBG verbindet IB.SH, Bürgschaftsbank und SGVSH", () => {
+  const mbg = "mbg-schleswig-holstein";
+  assert.equal(link("ibsh", mbg).bp, 2501);
+  assert.equal(link("buergschaftsbank-schleswig-holstein", mbg).bp, 1010);
+  assert.equal(link("sgvsh", mbg).bp, null);
+});
+
+test("Nachgeordnete Zweckverbände nennen Zahl und Fundstelle ihrer Kommunen", () => {
+  for (const [id, count] of [
+    ["zv-sparkasse-hennstedt-wesselburen", /53 Gemeinden/],
+    ["zv-verbandssparkasse-meldorf", /43 verschiedene Namen/],
+  ] as const) {
+    const profile = atlas.profile(id);
+    assert.match(profile.context[0].location, count);
+  }
+});
+
 test("Ungesicherte Angaben bleiben als offene Punkte sichtbar", () => {
   assert.equal(
     link("stadt-kiel", "zv-foerde-sparkasse").associationShare?.value,
     null,
   );
   assert.match(link("stadt-kiel", "zv-foerde-sparkasse").open ?? "", /offen/);
-  assert.match(
-    link("kreis-nordfriesland", "zv-nord-ostsee-sparkasse").open ?? "",
-    /sieben weitere/,
-  );
+  for (const id of ["kreis-ploen", "stadt-preetz"]) {
+    const r = link(id, "zv-sparkasse-kreis-ploen");
+    assert.equal(r.associationShare, undefined);
+    assert.match(r.open ?? "", /nur die Haftung/);
+  }
 });
 
 test("Schleswig-Holstein ist im Länderabgleich und nur im aktuellen Stand erfasst", () => {

@@ -6,10 +6,87 @@
   "gaps": "In Schleswig-Holstein sind nachgeordnete Zweckverbände nur teilweise und mehrere Verbandssatzungen nicht gefunden.",
   "sources": [
     {
-      "id": "spk-nospa-gb-2025",
-      "title": "Geschäftsbericht 2025 der Nord-Ostsee Sparkasse",
-      "publisher": "Nord-Ostsee Sparkasse",
-      "url": "https://www.nospa.de/content/dam/myif/nord-ostsee-spk/work/dokumente/pdf/ihre-sparkasse/wir-ueber-uns/geschaeftsbericht2025.pdf",
+      "id": "kreis-ploen-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024 des Kreises Plön",
+      "publisher": "Kreis Plön",
+      "url": "https://www.kreis-ploen.de/loadDocument.phtml?FID=3932.548.1&Ext=PDF",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "wesselburener-deichhausen-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024 der Gemeinde Wesselburener Deichhausen",
+      "publisher": "Gemeinde Wesselburener Deichhausen",
+      "url": "https://www.amt-buesum-wesselburen.de/angehoerige-gemeinden/wesselburener-deichhausen/beteiligungsbericht/",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "buesum-beteiligungsbericht-2026",
+      "title": "Beteiligungsbericht 2026 der Gemeinde Büsum",
+      "publisher": "Gemeinde Büsum",
+      "url": "https://www.amt-buesum-wesselburen.de/angehoerige-gemeinden/buesum/beteiligungsbericht/",
+      "version": "2026-12-02",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-lauenburg-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Herzogtum Lauenburg",
+      "url": "https://www.ksk-ratzeburg.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-elmshorn-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Elmshorn",
+      "url": "https://www.sparkasse-elmshorn.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-wedel-impressum",
+      "title": "Impressum",
+      "publisher": "Stadtsparkasse Wedel",
+      "url": "https://www.sparkasse-wedel.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-sh-gesellschafter",
+      "title": "Die MBG · Unsere Gesellschafter",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "url": "https://www.mbg-sh.de/mbg/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "mbg-sh-impressum",
+      "title": "Impressum",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "url": "https://www.mbg-sh.de/impressum",
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
@@ -116,17 +193,6 @@
       "to": null
     },
     {
-      "id": "slfl-beteiligungsbericht-2024",
-      "title": "Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg",
-      "publisher": "Kreis Schleswig-Flensburg",
-      "url": "https://www.schleswig-flensburg.de/output/download.php?fid=3333.6439.1.PDF",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
       "id": "spk-foerde-satzung",
       "title": "Satzung der Förde Sparkasse",
       "publisher": "Förde Sparkasse",
@@ -142,17 +208,6 @@
       "title": "Geschäftsbericht 2025 der Förde Sparkasse",
       "publisher": "Förde Sparkasse",
       "url": "https://www.foerde-sparkasse.de/content/dam/myif/foerde-spk/work/dokumente/pdf/allgemein/1%20Gesch%C3%A4ftsbericht%202025.pdf",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "kreis-ploen-beteiligungsbericht-2017",
-      "title": "Beteiligungsbericht 2017 des Kreises Plön",
-      "publisher": "Kreis Plön",
-      "url": "https://kreis-ploen.de/media/custom/2158_2844_1.PDF",
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
@@ -567,6 +622,11 @@
             "source": "spk-lauenburg-satzung",
             "location": "§ 1 Abs. 1 · PDF-S. 4",
             "extract": "mit dem Sitz in Mölln"
+          },
+          {
+            "source": "spk-lauenburg-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "23879 Mölln"
           }
         ]
       },
@@ -707,9 +767,9 @@
         "value": "Elmshorn",
         "evidence": [
           {
-            "source": "spk-elmshorn-gb-2025",
-            "location": "Lagebericht · Grundlagen · PDF-S. 4",
-            "extract": "Träger der Sparkasse ist die Stadt Elmshorn."
+            "source": "spk-elmshorn-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "25335 Elmshorn"
           }
         ]
       },
@@ -809,9 +869,9 @@
         "value": "Wedel",
         "evidence": [
           {
-            "source": "spk-wedel-jahresabschluss-2025",
-            "location": "Lagebericht · Grundlagen · PDF-S. 3",
-            "extract": "Träger der Sparkasse ist die Stadt Wedel."
+            "source": "spk-wedel-impressum",
+            "location": "Impressum · Herausgeber · PDF-S. 1",
+            "extract": "22880 Wedel"
           }
         ]
       },
@@ -1310,9 +1370,9 @@
       "aliases": [],
       "identity": [
         {
-          "source": "kreis-ploen-beteiligungsbericht-2017",
-          "location": "Zweckverband Sparkasse Kreis Plön · Mitglieder · PDF-S. 46",
-          "extract": "Mitglieder sind der Kreis Plön und die Stadt Preetz."
+          "source": "kreis-ploen-beteiligungsbericht-2024",
+          "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+          "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
         }
       ],
       "context": [],
@@ -1326,9 +1386,9 @@
       "aliases": [],
       "identity": [
         {
-          "source": "kreis-ploen-beteiligungsbericht-2017",
-          "location": "Zweckverband Sparkasse Kreis Plön · Mitglieder · PDF-S. 46",
-          "extract": "Mitglieder sind der Kreis Plön und die Stadt Preetz."
+          "source": "kreis-ploen-beteiligungsbericht-2024",
+          "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+          "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
         }
       ],
       "context": [],
@@ -1390,8 +1450,14 @@
           "extract": "der Zweckverband Verbandssparkasse Meldorf (44 Kommunen)"
         }
       ],
-      "context": [],
-      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "buesum-beteiligungsbericht-2026",
+          "location": "Verbandsmitglieder (Satzung Stand 15.02.2017): 43 verschiedene Namen, eine Gemeinde doppelt gedruckt; der Geschäftsbericht der Sparkasse nennt 44 Kommunen; nicht einzeln erfasst · PDF-S. 64",
+          "extract": "Gemeinde Albersdorf"
+        }
+      ],
+      "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
     {
@@ -1520,8 +1586,14 @@
           "extract": "Zweckverband Sparkasse Hennstedt-"
         }
       ],
-      "context": [],
-      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "wesselburener-deichhausen-beteiligungsbericht-2024",
+          "location": "Verbandsmitglieder (Satzung Stand 12.07.2017): 53 Gemeinden und Städte, nicht einzeln erfasst · PDF-S. 45",
+          "extract": "Gemeinde Barkenholm"
+        }
+      ],
+      "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
     {
@@ -1840,6 +1912,42 @@
           }
         ]
       }
+    },
+    {
+      "id": "mbg-schleswig-holstein",
+      "short": "MBG Schleswig-Holstein",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "mbg-sh-impressum",
+          "location": "Impressum · PDF-S. 1",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "mbg-sh-impressum",
+            "location": "Impressum · PDF-S. 1",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "mbg-sh-impressum",
+            "location": "Impressum · PDF-S. 1",
+            "extract": "24103 Kiel"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1875,7 +1983,7 @@
           }
         ]
       },
-      "open": "Der Schlüssel gilt nach § 3 Abs. 2 für die Haftung der Mitglieder untereinander und nach § 13 für den Jahresüberschuss. Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt für die Haftung der Mitglieder untereinander, den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16). Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
       "associationShare": {
         "value": 5000,
         "evidence": [
@@ -1902,7 +2010,7 @@
           }
         ]
       },
-      "open": "Der Schlüssel gilt nach § 3 Abs. 2 für die Haftung der Mitglieder untereinander und nach § 13 für den Jahresüberschuss. Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt für die Haftung der Mitglieder untereinander, den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16). Eine Stimm- oder Kapitalquote nennt die Satzung nicht.",
       "associationShare": {
         "value": 5000,
         "evidence": [
@@ -1981,6 +2089,7 @@
           }
         ]
       },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
       "associationShare": {
         "value": 3110,
         "evidence": [
@@ -2007,6 +2116,7 @@
           }
         ]
       },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
       "associationShare": {
         "value": 890,
         "evidence": [
@@ -2033,6 +2143,7 @@
           }
         ]
       },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
       "associationShare": {
         "value": 4000,
         "evidence": [
@@ -2059,6 +2170,7 @@
           }
         ]
       },
+      "open": "Der Schlüssel des § 3 Abs. 2 gilt auch für den Jahresüberschuss (§ 13) und die Aufhebung (§ 16). Die Stimmen in der Verbandsversammlung verteilen sich abweichend: Pinneberg 30 %, Uetersen 10 %, Segeberg 40 %, Neumünster 20 % (§ 5).",
       "associationShare": {
         "value": 2000,
         "evidence": [
@@ -2096,14 +2208,7 @@
       "id": "kreis-nordfriesland-zv-nord-ostsee-sparkasse",
       "source": "kreis-nordfriesland",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2114,7 +2219,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 2083,
         "evidence": [
@@ -2130,14 +2235,7 @@
       "id": "kreis-schleswig-flensburg-zv-nord-ostsee-sparkasse",
       "source": "kreis-schleswig-flensburg",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2148,7 +2246,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 3487,
         "evidence": [
@@ -2164,14 +2262,7 @@
       "id": "stadt-friedrichstadt-zv-nord-ostsee-sparkasse",
       "source": "stadt-friedrichstadt",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2182,7 +2273,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 208,
         "evidence": [
@@ -2198,14 +2289,7 @@
       "id": "stadt-husum-zv-nord-ostsee-sparkasse",
       "source": "stadt-husum",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2216,7 +2300,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 884,
         "evidence": [
@@ -2232,14 +2316,7 @@
       "id": "stadt-schleswig-zv-nord-ostsee-sparkasse",
       "source": "stadt-schleswig",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2250,7 +2327,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 765,
         "evidence": [
@@ -2266,14 +2343,7 @@
       "id": "stadt-toenning-zv-nord-ostsee-sparkasse",
       "source": "stadt-toenning",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2284,7 +2354,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 200,
         "evidence": [
@@ -2300,14 +2370,7 @@
       "id": "gemeinde-sylt-zv-nord-ostsee-sparkasse",
       "source": "gemeinde-sylt",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2318,7 +2381,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 621,
         "evidence": [
@@ -2334,14 +2397,7 @@
       "id": "zv-sparkasse-garding-st-peter-ording-zv-nord-ostsee-sparkasse",
       "source": "zv-sparkasse-garding-st-peter-ording",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2352,7 +2408,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 256,
         "evidence": [
@@ -2368,14 +2424,7 @@
       "id": "stadt-flensburg-zv-nord-ostsee-sparkasse",
       "source": "stadt-flensburg",
       "target": "zv-nord-ostsee-sparkasse",
-      "context": [
-        {
-          "source": "spk-nospa-gb-2025",
-          "location": "Lagebericht · PDF-S. 3",
-          "extract": "und sieben weiteren Kommunen gebildet wird.",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2386,7 +2435,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht 2025 der Sparkasse nennt neben beiden Kreisen und Flensburg „sieben weitere“ Kommunen; die Satzung zählt sechs weitere Mitglieder. Der Beteiligungsbericht 2024 des Kreises Schleswig-Flensburg nennt als Satzungsstand den 01.01.2014. Eine spätere Änderung wurde nicht gefunden.",
+      "open": "Jedes Mitglied der Verbandsversammlung hat eine Stimme (§ 5); die Sitze verteilen die Stimmen abweichend vom Schlüssel des § 3 Abs. 2, der auch den Jahresüberschuss (§ 13) und die Auseinandersetzung bei Aufhebung (§ 16) bestimmt.",
       "associationShare": {
         "value": 1496,
         "evidence": [
@@ -2430,7 +2479,7 @@
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ältere Angaben (Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %) stammen aus der Zeit vor dem Beitritt Hohenwestedts und sind nicht übernommen. Die Verbandssatzung wurde nicht gefunden.",
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
       "associationShare": {
         "value": null,
         "evidence": [
@@ -2457,7 +2506,7 @@
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ältere Angaben (Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %) stammen aus der Zeit vor dem Beitritt Hohenwestedts und sind nicht übernommen. Die Verbandssatzung wurde nicht gefunden.",
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
       "associationShare": {
         "value": null,
         "evidence": [
@@ -2484,7 +2533,7 @@
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ältere Angaben (Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %) stammen aus der Zeit vor dem Beitritt Hohenwestedts und sind nicht übernommen. Die Verbandssatzung wurde nicht gefunden.",
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
       "associationShare": {
         "value": null,
         "evidence": [
@@ -2511,7 +2560,7 @@
           }
         ]
       },
-      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Ältere Angaben (Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %) stammen aus der Zeit vor dem Beitritt Hohenwestedts und sind nicht übernommen. Die Verbandssatzung wurde nicht gefunden.",
+      "open": "Die Anteile am Zweckverband sind zum Stichtag offen. Der Beteiligungsbericht 2024 des Kreises Plön druckt (PDF-S. 47) für die Haftung untereinander Kiel 52,1 %, Plön 27,3 %, Rendsburg-Eckernförde 20,6 %, ohne den Zweckverband Hohenwestedt, und nennt (PDF-S. 49) für den Zweckverband Kreis Plön 26,6 %. Beides ist nur Haftung und deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden.",
       "associationShare": {
         "value": null,
         "evidence": [
@@ -2532,13 +2581,13 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "kreis-ploen-beteiligungsbericht-2017",
-            "location": "Zweckverband Sparkasse Kreis Plön · Mitglieder · PDF-S. 46",
-            "extract": "Mitglieder sind der Kreis Plön und die Stadt Preetz."
+            "source": "kreis-ploen-beteiligungsbericht-2024",
+            "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+            "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
           }
         ]
       },
-      "open": "Beleg ist der Beteiligungsbericht 2017; eine neuere Verbandssatzung wurde nicht gefunden. Er nennt für die Haftung untereinander 80 % Kreis und 20 % Stadt, kein Satzungstext."
+      "open": "Für die Verbindlichkeiten haften der Kreis zu 80 % und die Stadt Preetz zu 20 %. Belegt ist nur die Haftung, deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden."
     },
     {
       "id": "stadt-preetz-zv-sparkasse-kreis-ploen",
@@ -2549,13 +2598,13 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "kreis-ploen-beteiligungsbericht-2017",
-            "location": "Zweckverband Sparkasse Kreis Plön · Mitglieder · PDF-S. 46",
-            "extract": "Mitglieder sind der Kreis Plön und die Stadt Preetz."
+            "source": "kreis-ploen-beteiligungsbericht-2024",
+            "location": "Zweckverband Sparkasse Kreis Plön · 2. Gegenstand · PDF-S. 49",
+            "extract": "Verbindlichkeiten des Zweckverbandes haften der Kreis zu 80% und die Stadt Preetz zu"
           }
         ]
       },
-      "open": "Beleg ist der Beteiligungsbericht 2017; eine neuere Verbandssatzung wurde nicht gefunden. Er nennt für die Haftung untereinander 80 % Kreis und 20 % Stadt, kein Satzungstext."
+      "open": "Für die Verbindlichkeiten haften der Kreis zu 80 % und die Stadt Preetz zu 20 %. Belegt ist nur die Haftung, deshalb kein Verbandsanteil. Die Verbandssatzung wurde nicht gefunden."
     },
     {
       "id": "kreis-rendsburg-eckernfoerde-zv-sparkasse-rendsburg-eckernfoerde",
@@ -2608,10 +2657,15 @@
             "source": "spk-westholstein-jahresabschluss-2025",
             "location": "Lagebericht · Grundlagen · PDF-S. 3",
             "extract": "der Zweckverband Verbandssparkasse Meldorf (44 Kommunen)"
+          },
+          {
+            "source": "buesum-beteiligungsbericht-2026",
+            "location": "II. Erfüllung des öffentlichen Zwecks · PDF-S. 65",
+            "extract": "14,47 %."
           }
         ]
       },
-      "open": "Neben diesen Mitgliedern gehören dem Zweckverband 106 Kommunen an, die hier nicht einzeln erfasst sind. Die Verbandssatzung wurde nicht gefunden."
+      "open": "Neben diesen Mitgliedern gehören dem Zweckverband 106 Kommunen an, die hier nicht einzeln erfasst sind. Die Verbandssatzung wurde nicht gefunden. Der Zweckverband Verbandssparkasse Meldorf haftet mit 14,47 % (Beteiligungsbericht 2026 der Gemeinde Büsum, PDF-S. 65); das ist nur Haftung und deshalb kein Verbandsanteil."
     },
     {
       "id": "zv-landsparkasse-schenefeld-zv-sparkasse-westholstein",
@@ -3477,6 +3531,64 @@
           }
         ]
       }
+    },
+    {
+      "id": "ibsh-mbg-schleswig-holstein",
+      "source": "ibsh",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 2501,
+        "evidence": [
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 47",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft"
+          },
+          {
+            "source": "ibsh-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 47",
+            "extract": "25,01",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "buergschaftsbank-schleswig-holstein-mbg-schleswig-holstein",
+      "source": "buergschaftsbank-schleswig-holstein",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "quote": {
+        "value": 1010,
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "Lagebericht · Aktiva · PDF-S. 21",
+            "extract": "Sie hält damit einen Anteil von 10,1 % am Stammkapital der MBG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sgvsh-mbg-schleswig-holstein",
+      "source": "sgvsh",
+      "target": "mbg-schleswig-holstein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "Unsere Gesellschafter · Logo-Beschriftungen",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
+          }
+        ]
+      },
+      "open": "Die Website nennt den SGVSH als Gesellschafter. Die Höhe des Anteils ist nicht belegt; die Seite trägt kein Datum."
     }
   ],
   "coverage": [
@@ -3492,6 +3604,21 @@
           "source": "bbsh-gb-2025",
           "location": "Anhang · Vorbemerkung · PDF-S. 30",
           "extract": "Die Bürgschaftsbank Schleswig-Holstein GmbH mit Sitz in Kiel wird"
+        }
+      ]
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "MBG Schleswig-Holstein",
+      "relationship": "Beteiligung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-24",
+      "reason": "Die IB.SH, die Bürgschaftsbank und der SGVSH sind erfasst; die Banken, Kammern und weiteren Gesellschafter fehlen.",
+      "evidence": [
+        {
+          "source": "mbg-sh-impressum",
+          "location": "Impressum · PDF-S. 1",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Schleswig-Holstein mbH"
         }
       ]
     },
