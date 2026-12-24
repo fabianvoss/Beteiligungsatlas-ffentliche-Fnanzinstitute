@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testMatch: "**/*.spec.ts",
   use: {
@@ -13,5 +13,19 @@ export default defineConfig({
       name: "Mobil",
       use: { hasTouch: true, viewport: { width: 375, height: 812 } },
     },
+    // Every browser on an iPhone runs on WebKit. It is not installed everywhere,
+    // so this project only exists where it is asked for, as in the CI.
+    ...(process.env.WEBKIT
+      ? [
+          {
+            name: "iPhone",
+            use: {
+              ...devices["iPhone 15"],
+              channel: undefined,
+              launchOptions: {},
+            },
+          },
+        ]
+      : []),
   ],
 });

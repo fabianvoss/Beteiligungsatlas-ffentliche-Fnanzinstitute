@@ -374,6 +374,8 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
     if ((await toggle.getAttribute("aria-pressed")) === "false")
       await toggle.click();
     await expect(figures).toHaveCount(count);
+    // On a low screen part of the net lies below the window.
+    await network.scrollIntoViewIfNeeded();
     for (const item of [
       ...(await figures.all()),
       ...(await network.locator(".planet:not(.fade)").all()),
@@ -399,7 +401,7 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
   const { choose, toggle, node } = parts(page);
-  for (const [width, height] of info.project.name === "Mobil"
+  for (const [width, height] of info.project.use.hasTouch
     ? [
         [393, 852],
         [393, 660],
@@ -505,6 +507,12 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
   await expect(toggle).toBeEnabled();
   const company = node("SRV Komplementär-GmbH");
   await expect(company).toBeAttached();
+  // Without a graphics card a frame can take longer than the whole movement.
+  // So stretch it, once it is certain that the app itself asks for it.
+  await expect(company).toHaveCSS("transition-property", /left, top/);
+  await page.addStyleTag({
+    content: ".moving button { transition-duration: 2s !important }",
+  });
   const samples = await company.evaluate(async (el) => {
     const at = () => el.getBoundingClientRect().x;
     const frame = () => new Promise(requestAnimationFrame);

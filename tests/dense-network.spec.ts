@@ -61,8 +61,8 @@ function collisions(page: Page) {
   });
 }
 
-const sizes = (project: string) =>
-  project === "Mobil"
+const sizes = (phone: boolean | undefined) =>
+  phone
     ? [
         [393, 852],
         [360, 740],
@@ -76,16 +76,18 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
-  page,
-}, info) => {
-  await page.goto(url);
-  await page.evaluate(() => document.fonts.ready);
-  const search = page.getByRole("searchbox");
-  const toggle = page.getByRole("button", {
-    name: "Mittelbare Beteiligungen anzeigen",
-  });
-  for (const [width, height] of sizes(info.project.name)) {
+// One test per window, so that each stays within the time of a single test.
+for (const [index, window] of ["großen", "kleinen"].entries())
+  test(`Auch dichte Nachbarschaften sind im ${window} Fenster auf einen Blick lesbar`, async ({
+    page,
+  }, info) => {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const search = page.getByRole("searchbox");
+    const toggle = page.getByRole("button", {
+      name: "Mittelbare Beteiligungen anzeigen",
+    });
+    const [width, height] = sizes(info.project.use.hasTouch)[index];
     await page.setViewportSize({ width, height });
     for (const name of [
       "Brandkasse Hannover",
@@ -118,14 +120,15 @@ test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
           .toEqual([]);
       }
     }
-  }
-});
+  });
 
 test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu den Namen", async ({
   page,
 }, info) => {
-  await page.goto(url);
+  // Sized before the page loads: WebKit's emulation otherwise keeps the old
+  // height when it decides what is in the viewport.
   await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto(url);
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
   const search = page.getByRole("searchbox");
   await search.fill("SVN");

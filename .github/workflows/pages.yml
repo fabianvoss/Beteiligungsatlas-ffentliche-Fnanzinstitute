@@ -34,8 +34,33 @@ jobs:
         with:
           path: dist
 
+  iphone:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps webkit
+      - run: pnpm build
+      - run: pnpm exec playwright test --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --reporter=list
+        env:
+          WEBKIT: "1"
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: test-results-iphone-${{ matrix.shard }}
+          path: test-results/
+          if-no-files-found: ignore
+
   publish:
-    needs: test
+    needs: [test, iphone]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

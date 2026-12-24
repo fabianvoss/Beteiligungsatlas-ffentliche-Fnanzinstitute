@@ -8,5 +8,13 @@
 - **2026-12-23**: In der Sitzung zu #29 war der Netzzugang offen. Die Websites der Sparkassen Scheeßel und Harburg-Buxtehude brachen Abrufe dennoch ab. Siehe [Recherchenotiz](../research/sparkassen-niedersachsen-referenzfall.md).
 - **2026-12-23**: `tesseract` war in der Cloud-Sitzung zu #30 Paket 4 nicht vorinstalliert, `apt-get install tesseract-ocr tesseract-ocr-deu` funktionierte. Manche Amtsblätter sind reine Bildscans (Stadt Osnabrück).
 - **2026-12-23**: Klicks auf Suchtreffer blieben auf dem iPhone wirkungslos. WebKit (Safari und alle Browser auf dem iPhone) gibt angeklickten Schaltflächen keinen Fokus, das Suchfeld schloss die Liste deshalb vor dem Klick. Die Browser-Tests liefen nur mit Chromium und zeigten das nicht. Folgerung: Schließen beim Verlassen nie allein an `onBlur` ohne `relatedTarget` hängen; `tests/search.spec.ts` ahmt das Verhalten nach.
+- **2026-12-24**: Die CI prüft zusätzlich mit WebKit und den Maßen eines iPhones (Projekt „iPhone“, Job `iphone`, zwei Teilläufe mit je einem Worker). In der Cloud-Sitzung war WebKit nicht vorinstalliert, diese Tests liefen nur in der CI eines Entwurfs-PRs. Wo WebKit installiert ist: `pnpm build && WEBKIT=1 pnpm exec playwright test --project=iPhone --trace off`. Fehlersuche ohne WebKit: Chromium mit `devices["iPhone 15"]` (ohne `defaultBrowserType`) zeigt alles, was nur an den Maßen liegt.
+- **2026-12-24**: Was mit WebKit anders ist:
+  - Tests unterscheiden nach Eigenschaften (`hasTouch`, Fensterbreite), nicht nach Projektnamen. Das iPhone-Fenster ist nur 659 px hoch, Teile des Netzes liegen darunter.
+  - Kein Mausrad, und Playwright kann nur einzeln tippen. Ziehen und Aufziehen ahmt `tests/atlas.spec.ts` mit Zeigerereignissen nach.
+  - Wird die Fenstergröße erst nach dem Laden vergrößert, rechnet „im Bild“ (`toBeInViewport`) weiter mit der alten Höhe.
+  - Eine Testseite ohne `viewport`-Meta wird 980 px breit ausgelegt; `tests/render.ts` setzt es.
+  - Ohne Grafikkarte zeichnet WebKit um ein Vielfaches langsamer als Chromium. Eine Aufzeichnung (`--trace`) bremst zusätzlich und verfälscht Zeitmessungen.
+- **2026-12-24**: Der wandernde Lichtpunkt ließ WebKit in jedem Bild alle Symbole neu zeichnen (in der CI 240 ms je Bild, hinter dem geöffneten Profil 390 ms). Seither liegen die Linien auf einer eigenen Ebene (29 ms), und der Punkt ruht, solange das Profil den ganzen Bildschirm deckt. Folgerung: Dauerhaft laufende Animationen auf eine eigene Ebene legen.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
