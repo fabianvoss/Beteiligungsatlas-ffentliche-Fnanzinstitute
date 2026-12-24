@@ -1,0 +1,327 @@
+/* Wegwerfcode (#94), ergänzt das Aussehen aus ../style.css. */
+.entwurf {
+  height: 100dvh;
+  min-height: 0;
+}
+.entwurf main {
+  min-height: 0;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+}
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 8px;
+}
+.stempel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #06070c;
+  background: #f2ee7e;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.wahl {
+  display: flex;
+  border: 1px solid #ffffff24;
+  border-radius: 32px;
+  padding: 2px;
+  background: #161720aa;
+}
+.entwurf .wahl button {
+  border-radius: 32px;
+  padding: 6px 13px;
+  font-size: 14px;
+  color: #b8bac8;
+  white-space: nowrap;
+}
+.entwurf .wahl button[aria-pressed="true"] {
+  background: var(--blue);
+  color: #0a0b14;
+}
+.frage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 20px;
+  padding-top: 8px;
+}
+.frage h1 {
+  font-size: 16px;
+  font-weight: 550;
+  text-align: center;
+}
+.flaeche,
+.liste {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1100px;
+}
+.flaeche > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.linie path {
+  fill: none;
+  stroke-width: 1.3;
+}
+.linie .treffer {
+  stroke: transparent;
+  stroke-width: 18;
+}
+.linie.tippbar {
+  cursor: pointer;
+  pointer-events: stroke;
+}
+.ring {
+  --tint: #c1c5ff;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--tint);
+  color: var(--tint);
+  background: #0c0e1b;
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--tint) 35%, transparent);
+}
+.entwurf .knoten {
+  position: absolute;
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.knoten.seite-l {
+  flex-direction: row-reverse;
+  text-align: right;
+  transform: translateY(-20px);
+}
+.knoten.seite-r {
+  text-align: left;
+  transform: translateY(-20px);
+}
+.knoten.unten {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  transform: translate(-50%, -20px);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: 2px;
+  min-width: 0;
+}
+.seite-l .text {
+  align-items: flex-end;
+}
+.seite-r .text {
+  align-items: flex-start;
+}
+.unten .text {
+  align-items: center;
+}
+.knoten b {
+  font-size: 14px;
+  font-weight: 500;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.marke {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 1px 9px;
+  border-radius: 20px;
+  border: 1px solid #76b8ff55;
+  color: #a9d2ff;
+  background: #06101e;
+  white-space: nowrap;
+}
+.marke.bestimmt {
+  background: #9ccdff;
+  border-color: #9ccdff;
+  color: #06101e;
+  font-weight: 700;
+}
+.marke.kann-blockieren {
+  border: 2px solid #9ccdff;
+  color: #dcedff;
+}
+.marke.redet-mit {
+  color: #a9d2ff;
+}
+.marke.offen {
+  color: var(--muted);
+  border: 1px dashed #a9acbc88;
+}
+.marke.treuhand {
+  color: #ff8da0;
+  border-color: #ff8da066;
+}
+.marke.unsicher {
+  border-style: dashed;
+  border-width: 1px;
+}
+.marke.bestimmt.unsicher {
+  background: #9ccdffc4;
+  border-color: #fff;
+}
+.nachweis,
+.zusatz {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.zusatz {
+  color: #c5c6d3;
+}
+.ziel {
+  position: absolute;
+  transform: translate(-50%, -20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 260px;
+  text-align: center;
+  font-size: 15px;
+}
+.ziel .ring {
+  box-shadow:
+    inset 0 0 14px color-mix(in srgb, var(--tint) 45%, transparent),
+    0 0 24px color-mix(in srgb, var(--tint) 45%, transparent);
+  border-width: 2px;
+}
+.schild {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.schild.aussen {
+  align-items: flex-end;
+  margin-right: 30px;
+  background: #06101ee6;
+  padding: 2px 4px;
+  border-radius: 8px;
+}
+.entwurf .zurueck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  gap: 5px;
+  color: var(--blue);
+  padding: 8px 10px 8px 4px;
+  font-size: 14px;
+}
+.fuss {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+  max-width: 760px;
+}
+.fuss strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+}
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  max-width: 620px;
+}
+.liste > li {
+  border-bottom: 1px solid #ffffff14;
+}
+.entwurf .liste > li > button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  grid-auto-flow: row dense;
+  align-items: center;
+  column-gap: 9px;
+  padding: 5px 2px;
+  text-align: left;
+  line-height: 1.25;
+}
+.liste button .ring {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+}
+.liste button b {
+  grid-column: 2;
+  font-weight: 500;
+}
+.liste button .marke {
+  grid-column: 3;
+  justify-self: end;
+}
+.liste button .nachweis {
+  grid-column: 3;
+  justify-self: end;
+}
+.liste button .zusatz {
+  grid-column: 2;
+}
+.offen-zeile {
+  background: #ffffff08;
+}
+.liste ol {
+  list-style: none;
+  margin: 0;
+  padding: 2px 8px 6px 49px;
+  font-size: 14px;
+}
+.liste ol li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 7px;
+  padding: 2px 0;
+}
+.bis {
+  flex-basis: 100%;
+}
+.summe {
+  padding: 0 8px 8px 49px;
+  font-size: 13px;
+}
+.varianten {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 max(4px, env(safe-area-inset-bottom));
+  padding: 1px 6px;
+  border-radius: 32px;
+  background: #f6f6fc;
+  color: #0a0b14;
+  font-size: 13px;
+  box-shadow: 0 4px 14px #0008;
+}
+.entwurf .varianten button {
+  color: #0a0b14;
+  padding: 4px;
+}
