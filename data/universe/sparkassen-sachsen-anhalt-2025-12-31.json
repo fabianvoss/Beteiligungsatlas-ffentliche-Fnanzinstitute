@@ -1,0 +1,104 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel OSV und Sitz in Sachsen-Anhalt; Gegenprobe über den Jahresbericht 2025 des OSV.",
+  "sources": ["st-dsgv-rangliste-2025", "st-osv-jahresbericht-2025"],
+  "entries": [
+    {
+      "id": "saalesparkasse",
+      "rank": 66,
+      "name": "Saalesparkasse",
+      "seat": "Halle (Saale)",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-magdeburg",
+      "rank": 122,
+      "name": "Sparkasse MagdeBurg",
+      "seat": "Magdeburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "salzlandsparkasse",
+      "rank": 155,
+      "name": "Salzlandsparkasse",
+      "seat": "Staßfurt",
+      "status": "erfasst"
+    },
+    {
+      "id": "harzsparkasse",
+      "rank": 161,
+      "name": "Harzsparkasse",
+      "seat": "Wernigerode",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-burgenlandkreis",
+      "rank": 176,
+      "name": "Sparkasse Burgenlandkreis",
+      "seat": "Zeitz",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-boerde",
+      "rank": 208,
+      "name": "Kreissparkasse Börde",
+      "seat": "Haldensleben",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-anhalt-bitterfeld",
+      "rank": 210,
+      "name": "Kreissparkasse Anhalt-Bitterfeld",
+      "seat": "Bitterfeld",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-wittenberg",
+      "rank": 242,
+      "name": "Sparkasse Wittenberg",
+      "seat": "Lutherstadt Wittenberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mansfeld-suedharz",
+      "rank": 244,
+      "name": "Sparkasse Mansfeld-Südharz",
+      "seat": "Lutherstadt Eisleben",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-stendal",
+      "rank": 273,
+      "name": "Kreissparkasse Stendal",
+      "seat": "Stendal",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-altmark-west",
+      "rank": 293,
+      "name": "Sparkasse Altmark West",
+      "seat": "Salzwedel",
+      "status": "erfasst"
+    },
+    {
+      "id": "stadtsparkasse-dessau",
+      "rank": 303,
+      "name": "Stadtsparkasse Dessau",
+      "seat": "Dessau",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": [
+    {
+      "name": "Kreissparkasse Börde",
+      "reason": "Die Rangliste nennt als Sitz Haldensleben, die Satzung von 2008 und das Impressum Oschersleben.",
+      "source": "st-dsgv-rangliste-2025"
+    },
+    {
+      "name": "Salzlandsparkasse",
+      "reason": "Die Rangliste nennt als Sitz Bernburg; Impressum und OSV-Jahresbericht 2025 nennen die Anschrift in Staßfurt, die erfasst ist.",
+      "source": "st-dsgv-rangliste-2025"
+    }
+  ]
+}
