@@ -1,0 +1,106 @@
+/* The way between two institutions, in the place of the net. The net keeps its
+   size beneath, unseen, and with it where it was zoomed and moved to. */
+.net-area {
+  display: contents;
+}
+.net-area:has(> .way) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.net-area:has(> .way) > :not(.way) {
+  visibility: hidden;
+}
+.way {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  padding: 10px 8px;
+}
+.way ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.way li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.way-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.way-steps span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 0 8px;
+  border-radius: 20px;
+  border: 1px solid #76b8ff55;
+  color: #a9d2ff;
+  background: #06101e;
+}
+.way-steps .unsettled {
+  border: 1px dashed #a9acbc99;
+  color: #d4d4de;
+}
+.way-steps .trust {
+  color: #ff8da0;
+  border-color: #ff8da066;
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.station i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: #0c0e1b;
+  font-style: normal;
+}
+.station b {
+  font-weight: 500;
+}
+.way > p {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+.way > button {
+  flex: none;
+}
+.sentences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.sentences li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}

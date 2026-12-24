@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { associationLabel, percent } from "./model.ts";
+import { associationLabel, hyphenated, percent } from "./model.ts";
 import {
   relationshipKinds,
   type Graph,
@@ -123,26 +123,20 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
   };
 }
 
-/** Where a long name may break, instead of wherever the browser would. */
-const hyphenated = (name: string) =>
-  name.replace(
-    "Sparkassenstützungsfonds",
-    "Sparkassen\u00adstützungs\u00adfonds",
-  );
-
 export function Network({
   graph,
   navigation,
   holdings,
+  joining = [],
   select,
-  calculate,
 }: {
   graph: Graph;
   navigation: Navigation;
-  /** The owners and holdings of the focused institution, if any of it is indirect. */
+  /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
+  /** Who a calculated view would draw in, so that they start their way outside the picture. */
+  joining?: string[];
   select: (id: string) => void;
-  calculate?: (source: string, target: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [{ width, height }, resize] = useState({ width: 0, height: 0 });
@@ -155,7 +149,7 @@ export function Network({
     return () => observer.disconnect();
   }, []);
   const { view, focus, animate, history, reset } = navigation;
-  const total = navigation.indirect ? holdings : undefined;
+  const total = holdings;
   const base = useMemo(() => layout(graph), [graph]);
   const { positions, extent } = useMemo(
     () => neighborhood(base, view.focus, total?.circle),
@@ -334,14 +328,11 @@ export function Network({
   const lone = active
     ? []
     : [...nodes.values()].filter(({ id }) => !base.neighbors.get(id)!.size);
-  // Those that the reduced net draws together start their way outside the picture.
-  const joining = new Set([
-    ...(holdings?.circle.above ?? []),
-    ...(holdings?.circle.below ?? []),
-  ]);
+  // Those that a calculated net draws together start their way outside the picture.
+  const drawnIn = new Set(joining);
   const visible = [...nodes.values()].filter(
     ({ id, x, y }) =>
-      joining.has(id) ||
+      drawnIn.has(id) ||
       (x >= -200 && x <= width + 200 && y >= -90 && y <= height + 90),
   );
   const parent =
@@ -444,6 +435,16 @@ export function Network({
     const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
     return { left: x, top: y };
   };
+  const openWay = ({ source, target }: TotalNet["lines"][number]) =>
+    navigation.openWay({ source, target });
+  /** A neighbor in a calculated view opens its way instead of taking the focus. */
+  const choose = (id: string) => {
+    const way = total?.lines.find(
+      (l) => l.steps && id !== active && (l.source === id || l.target === id),
+    );
+    if (way) openWay(way);
+    else focus(id);
+  };
   const recordedLinks = () =>
     graph.relationships.map((edge) => {
       const kind = edge.kinds.includes("Kapitalbeteiligung")
@@ -484,13 +485,14 @@ export function Network({
           <span>
             {t.before && <small>{t.before}</small>}
             {t.value}
-            {t.after && <small>{t.after}</small>}
+            {t.after?.map((word) => (
+              <small key={word}>{word}</small>
+            ))}
           </span>
         )) as ReactNode,
         title: t.title,
         name: t.title,
-        open: () =>
-          t.recorded ? select(t.recorded) : calculate?.(t.source, t.target),
+        open: () => (t.recorded ? select(t.recorded) : openWay(t)),
       };
     });
   /** Around the focus, the rest of the net only shows from farther away. */
@@ -1043,7 +1045,7 @@ export function Network({
                     aria-label={short}
                     aria-pressed={id === active}
                     data-size={label && !distant ? "symbol " + id : undefined}
-                    onClick={() => focus(id)}
+                    onClick={() => choose(id)}
                   >
                     {distant ? (
                       <>

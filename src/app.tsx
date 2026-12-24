@@ -1,4 +1,11 @@
-import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
+import {
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  type ReactNode,
+} from "react";
 import {
   CalendarDays,
   ArrowLeft,
@@ -17,10 +24,18 @@ import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import { atlas, date, historical, regionalOverview } from "./model.ts";
+import {
+  atlas,
+  date,
+  historical,
+  regionalOverview,
+  hyphenated,
+  sightNames,
+} from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { Regions } from "./regional-view.tsx";
-import { IndirectToggle, totalNet } from "./holdings.tsx";
+import { SightButton, sightNets } from "./holdings.tsx";
+import { Way } from "./way.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -175,9 +190,36 @@ function App() {
   const previous = navigation.history.at(-1)?.focus;
   const { focus } = navigation.view;
   const { hiddenKinds } = filters;
-  const holdings = useMemo(
-    () => (focus ? totalNet(focus, hiddenKinds) : undefined),
+  const nets = useMemo(
+    () => (focus ? sightNets(focus, hiddenKinds) : undefined),
     [focus, hiddenKinds],
+  );
+  const { sight, way } = navigation;
+  /** The calculated view shown, if the focus has one and it is chosen. */
+  const calculated = sight === "direct" || !nets ? undefined : sight;
+  const shown = calculated && nets![calculated];
+  const wayLine =
+    way &&
+    shown?.net.lines.find(
+      (l) => l.source === way.source && l.target === way.target,
+    );
+  const { openWay } = navigation;
+  const closeWay = useCallback(() => openWay(undefined), [openWay]);
+  // A filter can take the way out of the net. Then "Zurück" must not lead back
+  // from it.
+  const lost = !!way && !wayLine;
+  useEffect(() => {
+    if (lost) closeWay();
+  }, [lost, closeWay]);
+  const joining = useMemo(
+    () =>
+      nets
+        ? [nets.influence, nets.assets].flatMap(({ net }) => [
+            ...net.circle.above,
+            ...net.circle.below,
+          ])
+        : [],
+    [nets],
   );
   const other = view === "network" ? "regions" : "network";
   /** One button that leads to the other view. */
@@ -193,11 +235,11 @@ function App() {
       </span>
     </button>
   );
-  const indirect = view === "network" && holdings && (
-    <IndirectToggle
-      active={navigation.indirect}
-      note={holdings.note}
-      change={navigation.showIndirect}
+  const sightButton = view === "network" && nets && (
+    <SightButton
+      sight={sight}
+      notes={shown?.notes ?? []}
+      change={navigation.nextSight}
     />
   );
   return (
@@ -238,15 +280,13 @@ function App() {
                     <ArrowLeft size={18} />
                   </button>
                   <div className="title">
-                    <h1>{current.short}</h1>
+                    <h1>{hyphenated(current.short)}</h1>
                     <p>
                       {current.name && current.name !== current.short && (
                         <span>{current.name}</span>
                       )}
-                      {phone && indirect && navigation.indirect ? (
-                        <span className="shown">
-                          Mit mittelbaren Beteiligungen
-                        </span>
+                      {phone && sightButton && calculated ? (
+                        <span className="shown">{sightNames[calculated]}</span>
                       ) : (
                         <span>
                           {current.kind} · {current.connections}{" "}
@@ -258,7 +298,7 @@ function App() {
                     </p>
                   </div>
                   <div className="actions">
-                    {indirect}
+                    {sightButton}
                     <button
                       className="profile"
                       aria-label="Profil öffnen"
@@ -303,15 +343,28 @@ function App() {
               select={select}
             />
           ) : (
-            <Network
-              graph={filters.graph}
-              navigation={navigation}
-              holdings={holdings?.net}
-              select={(id) => select({ kind: "relationship", id })}
-              calculate={(source, target) =>
-                select({ kind: "share", source, target })
-              }
-            />
+            // The net stays beneath the way, so zoom and focus are kept.
+            <div className="net-area">
+              <Network
+                graph={filters.graph}
+                navigation={navigation}
+                holdings={shown?.net}
+                joining={joining}
+                select={(id) => select({ kind: "relationship", id })}
+              />
+              {calculated && wayLine && (
+                <Way
+                  line={wayLine}
+                  close={closeWay}
+                  open={() => {
+                    const { stake, recorded } = wayLine;
+                    if (stake)
+                      select({ kind: "way", sight: calculated, stake });
+                    else select({ kind: "relationship", id: recorded! });
+                  }}
+                />
+              )}
+            </div>
           )}
         </main>
       </div>

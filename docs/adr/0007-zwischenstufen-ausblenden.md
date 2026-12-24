@@ -1,5 +1,7 @@
 # Zwischenstufen ausblenden statt Gesamtanteile auf jeder Ebene
 
+_Teilweise überholt durch [ADR-0009](0009-einfluss-und-vermoegen.md): An die Stelle des Buttons treten die Ansichten „Einfluss“ und „Vermögen“, und Treuhänderanteile zählen dort beim Treugeber. Die Regeln zu Endpunkten, Regionalverbänden und Trägern ohne Anteil gelten für „Vermögen“ weiter._
+
 Der Schalter „Unmittelbar | Gesamt“ zeigte Holding und Eigentümer nebeneinander und denselben Anteil auf jeder Ebene. Das verwirrte, und die Summe lag über 100 %. An seine Stelle tritt ein Button, der um die gewählte Institution nur die Eigentümer am Ende der Kette und die erreichten Beteiligungen stehen lässt ([#71](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/71)). In der Oberfläche heißt er „Mittelbare Beteiligungen anzeigen“, das Wort Zwischenstufe kommt dort nicht vor.
 
 Der Button erscheint bei jeder mittelbaren Beteiligung, auch wenn niemand ausgeblendet wird. Zuerst hing er an den ausgeblendeten Zwischenstufen. Beim SVN fehlte er dadurch, obwohl der Verband über die öffentlichen Versicherer mittelbar beteiligt ist, und der Name versprach etwas anderes. Ohne mittelbare Beteiligung fehlt er, auch bei der LBBW: Der Anteil des Landes über die Landesbeteiligungen BW steht dort bei diesen.
