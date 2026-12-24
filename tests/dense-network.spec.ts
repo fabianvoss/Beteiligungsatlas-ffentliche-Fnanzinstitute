@@ -61,8 +61,8 @@ function collisions(page: Page) {
   });
 }
 
-const sizes = (project: string) =>
-  project === "Mobil"
+const sizes = (phone: boolean | undefined) =>
+  phone
     ? [
         [393, 852],
         [360, 740],
@@ -85,7 +85,7 @@ test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
   const toggle = page.getByRole("button", {
     name: "Mittelbare Beteiligungen anzeigen",
   });
-  for (const [width, height] of sizes(info.project.name)) {
+  for (const [width, height] of sizes(info.project.use.hasTouch)) {
     await page.setViewportSize({ width, height });
     for (const name of [
       "Brandkasse Hannover",

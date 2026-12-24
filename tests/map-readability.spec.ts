@@ -66,7 +66,7 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
   await expect(dialog).toContainText("Treuhand");
   await expect(dialog).not.toContainText("Kapitalquote");
   await dialog.getByRole("button", { name: "Schließen" }).click();
-  if (info.project.name === "Mobil") await trust.tap();
+  if (info.project.use.hasTouch) await trust.tap();
   else await trust.click();
   await expect(dialog).toContainText("Treuhand");
   await dialog.getByRole("button", { name: "Schließen" }).click();
@@ -78,8 +78,7 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
         .matrixTransform(path.getScreenCTM()!);
       return { x: p.x, y: p.y };
     });
-  if (info.project.name === "Mobil")
-    await page.touchscreen.tap(point.x, point.y);
+  if (info.project.use.hasTouch) await page.touchscreen.tap(point.x, point.y);
   else {
     await page.mouse.move(point.x, point.y);
     await expect(arrow).toHaveCSS("cursor", "pointer");
@@ -103,7 +102,7 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
   await expect(node.locator(".core")).toBeVisible();
   const label = node.locator(".map-tooltip");
   await expect(label).not.toBeVisible();
-  if (info.project.name === "Mobil") await node.tap();
+  if (info.project.use.hasTouch) await node.tap();
   else {
     await node.hover();
     await expect(label).toHaveText("HanBG");
@@ -121,7 +120,7 @@ test("Lichtpunkte in der Gesamtansicht und im Fokus zeigen den Namen bei Bedarf"
   ).toContainText("HanBG");
   for (let i = 0; i < 4; i++) await zoom.click();
   await expect(node.locator(".core")).toBeVisible();
-  if (info.project.name !== "Mobil") {
+  if (!info.project.use.hasTouch) {
     await node.hover();
     await expect(label).toBeVisible();
   } else await node.tap();
@@ -170,6 +169,8 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
       await expect(
         network.getByRole("button", { name, exact: true }),
       ).toBeVisible();
+    // On a low screen part of the net lies below the window.
+    await network.scrollIntoViewIfNeeded();
     const arrow = network.locator(".edge.fade").filter({
       has: page.locator("title", { hasText: title }),
     });
@@ -217,7 +218,7 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
       return null;
     });
     expect(point).not.toBeNull();
-    if (info.project.name === "Mobil")
+    if (info.project.use.hasTouch)
       await page.touchscreen.tap(point!.x, point!.y);
     else {
       await page.mouse.move(point!.x, point!.y);

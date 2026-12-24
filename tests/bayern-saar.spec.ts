@@ -57,7 +57,7 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   const box = (await ring.boundingBox())!;
   const x = box.x + box.width * 0.9,
     y = box.y + box.height * 0.5;
-  if (info.project.name === "Mobil") await page.touchscreen.tap(x, y);
+  if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
   else {
     await page.mouse.move(x, y);
     await expect(panel.locator(".chart .center")).toContainText(

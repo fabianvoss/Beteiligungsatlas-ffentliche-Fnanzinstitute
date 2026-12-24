@@ -342,6 +342,8 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
     if ((await toggle.getAttribute("aria-pressed")) === "false")
       await toggle.click();
     await expect(figures).toHaveCount(count);
+    // On a low screen part of the net lies below the window.
+    await network.scrollIntoViewIfNeeded();
     for (const item of [
       ...(await figures.all()),
       ...(await network.locator(".planet:not(.fade)").all()),
@@ -367,7 +369,7 @@ test("Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliede
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
   const { choose, toggle, node } = parts(page);
-  for (const [width, height] of info.project.name === "Mobil"
+  for (const [width, height] of info.project.use.hasTouch
     ? [
         [393, 852],
         [393, 660],

@@ -307,7 +307,7 @@ test("Verblasste Piktogramme zeigen beim Überfahren und Tastaturfokus ihren Nam
   await expect(dim.locator("svg")).toBeVisible();
   const label = dim.locator(".map-tooltip");
   await expect(label).not.toBeVisible();
-  if (info.project.name === "Mobil") {
+  if (info.project.use.hasTouch) {
     await dim.tap();
     await expect(dim).toHaveAttribute("aria-pressed", "true");
     await expect(dim.getByText("B", { exact: true })).toBeVisible();

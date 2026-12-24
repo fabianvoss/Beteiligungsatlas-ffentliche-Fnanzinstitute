@@ -36,6 +36,10 @@ jobs:
 
   iphone:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -45,13 +49,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps webkit
       - run: pnpm build
-      - run: pnpm exec playwright test --project=iPhone
+      - run: pnpm exec playwright test --project=iPhone --shard=${{ matrix.shard }}/2 --reporter=list --trace=retain-on-failure
         env:
           WEBKIT: "1"
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: test-results-iphone
+          name: test-results-iphone-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
 

@@ -1,10 +1,51 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 
 const historicalUrl = new URL(
   process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
 );
 historicalUrl.searchParams.set("datenstand", "nordlb-2025-12-31");
+
+type Touch = "touchStart" | "touchMove" | "touchEnd";
+
+/**
+ * Fingers on a horizontal line through the net. Chromium takes real touches.
+ * WebKit offers Playwright only single taps, so there the pointer events that a
+ * finger would cause are sent to the net itself.
+ */
+async function fingers(page: Page, net: Locator, y: number) {
+  if (page.context().browser()!.browserType().name() === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    return async (type: Touch, ...xs: number[]) => {
+      await session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: xs.map((x, id) => ({ x, y, id })),
+      });
+    };
+  }
+  // Such a pointer is not active, so the net cannot capture it.
+  await net.evaluate((el) => (el.setPointerCapture = () => {}));
+  let down: number[] = [];
+  return async (type: Touch, ...xs: number[]) => {
+    const [event, at] = (
+      {
+        touchStart: ["pointerdown", xs],
+        touchMove: ["pointermove", xs],
+        touchEnd: ["pointerup", down],
+      } as const
+    )[type];
+    down = [...at];
+    for (const [id, x] of at.entries())
+      await net.dispatchEvent(event, {
+        pointerId: id + 1,
+        pointerType: "touch",
+        isPrimary: !id,
+        button: event === "pointermove" ? -1 : 0,
+        clientX: x,
+        clientY: y,
+      });
+  };
+}
 
 test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   page,
@@ -244,17 +285,9 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
     const rect = (await node.boundingBox())!;
     return Math.round(rect.x + rect.width / 2 - x) || 0;
   };
-  const mobile = info.project.name === "Mobil";
+  const mobile = !!info.project.use.hasTouch;
   if (mobile) {
-    const session = await page.context().newCDPSession(page);
-    const touch = (
-      type: "touchStart" | "touchMove" | "touchEnd",
-      ...xs: number[]
-    ) =>
-      session.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: xs.map((x, id) => ({ x, y, id })),
-      });
+    const touch = await fingers(page, graph, y);
     await touch("touchStart", x - 80);
     await touch("touchMove", x - 40);
     await touch("touchEnd");
@@ -350,9 +383,7 @@ test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   await expect(panel).not.toContainText(/NORD|HanBG|Zusammengefasst/);
 });
 
-test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
-  page,
-}, info) => {
+test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({ page }) => {
   await page.goto(historicalUrl.href);
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
   const panel = page.getByRole("dialog");
@@ -367,7 +398,8 @@ test("Profilverlauf und Kartenverlauf bleiben unabhängig", async ({
   await expect(panel.getByRole("table")).toHaveCount(0);
   await expect(panel).not.toContainText("Niedersachsen gesamt");
   expect(await panel.evaluate((el) => el.clientWidth >= innerWidth - 1)).toBe(
-    info.project.name === "Mobil",
+    // Up to this width the panel takes the whole screen.
+    page.viewportSize()!.width <= 760,
   );
   await button("NORD/LB").click();
   await panel
@@ -402,7 +434,11 @@ test("Zurück erhält den aufgeklappten Rechenweg und den gezoomten Kartenaussch
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const neighbor = graph.getByRole("button", { name: "HanBG", exact: true });
   await neighbor.hover();
-  const position = async () => Math.round((await neighbor.boundingBox())!.y);
+  // Within the net: on a low screen, tapping "Zurück" scrolls the page.
+  const position = async () =>
+    Math.round(
+      (await neighbor.boundingBox())!.y - (await graph.boundingBox())!.y,
+    );
   const before = await position();
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await panel.getByText("Rechenweg").click();
@@ -452,7 +488,7 @@ test("HanBG zeigt das Stammkapital des Landes Niedersachsen im aktuellen Profil"
   const box = (await ring.boundingBox())!;
   const x = box.x + box.width * 0.9,
     y = box.y + box.height * 0.5;
-  if (info.project.name === "Mobil") await page.touchscreen.tap(x, y);
+  if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
   else {
     await page.mouse.move(x, y);
     await expect(panel.locator(".chart .center")).toContainText(
