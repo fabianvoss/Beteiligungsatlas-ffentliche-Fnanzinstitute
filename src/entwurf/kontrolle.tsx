@@ -1,248 +1,69 @@
-// ENTWURF zu #94, Wegwerfcode. Frage: Wie zeigt der Atlas „Kontrolle“ und „Vermögen und Gewinn“
-// samt dem Weg zwischen zwei Institutionen? Zwei Varianten: Netz (A) und Liste (B), ?variante=.
+// ENTWURF zu #94, Wegwerfcode. Frage: Wie zeigt der Atlas „Einfluss“ und „Vermögen“?
+// Zwei offene Punkte mit je zwei Varianten: die zwei Knöpfe (?knoepfe=) und der Weg (?wegart=).
 import { createRoot } from "react-dom/client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { atlas } from "../model.ts";
-import { category, relationshipColors } from "../symbols.ts";
 import {
-  anteil,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type CSSProperties,
+} from "react";
+import { ArrowLeft, Coins, Info, Vote, X } from "lucide-react";
+import { atlas } from "../model.ts";
+import { category } from "../symbols.ts";
+import {
+  ansichtFuer,
   faelle,
-  kanten,
-  kontrolle,
-  landschaften,
-  mehrereTreugeber,
+  name,
+  netzFuer,
   prozent,
-  stufe,
+  rechenweg,
+  vermerke,
   wege,
-  type Edge,
-  type Fall,
-  type Sicht,
-} from "./faelle.ts";
+  type Ansicht,
+  type Eintrag,
+  type Schritt,
+} from "./daten.ts";
 
-/** Die Treuhand an einem Treuhänder, auch wo sie nicht mitgerechnet wird. */
-const treuhandAn = (id: string) =>
-  kanten(faelle[2], true).find((e) => e.art === "treuhand" && e.to === id);
-
-const name = (id: string) =>
-  id === "landschaften"
-    ? `${landschaften.length} Landschaften`
-    : id === "sicherungsreserve"
-      ? "Sicherungsreserve"
-      : atlas.profile(id).short;
-
-/** Was unter dem Namen in der Übersicht steht. */
-function marke(edges: Edge[], id: string, fall: Fall, sicht: Sicht) {
-  const treu = edges.find((e) => e.art === "treuhand" && e.from === id);
-  const halter = treuhandAn(id);
-  const stand = wege(edges, id, fall.ziel)
-    .flat()
-    .find((e) => e.stand)?.stand;
-  const zusatz = [
-    treu && `über ${name(treu.to)}`,
-    halter &&
-      (sicht === "vermoegen"
-        ? "Treuhand · wirtschaftlich offen"
-        : "Treuhänder"),
-    id === "landschaftliche-brandkasse-hannover" &&
-      `Träger: ${landschaften.length} Landschaften`,
-  ];
-  if (sicht === "vermoegen") {
-    const bp = anteil(edges, id, fall.ziel);
-    return {
-      text: prozent(bp),
-      art: bp === null ? "offen" : "wert",
-      nachweis: stand ? `Stand ${stand}` : treu ? "Zuordnung offen" : "",
-      zusatz: zusatz.filter(Boolean).join(" · "),
-      unsicher: !!stand || !!treu,
-    };
-  }
-  const k = kontrolle(edges, id, fall.ziel);
-  return {
-    text: k.stufe,
-    art: k.stufe.replace(" ", "-"),
-    nachweis:
-      k.stufe === "offen"
-        ? "nicht belegt"
-        : (k.belegt ? "belegt" : "abgeleitet") + (stand ? ` · ${stand}` : ""),
-    zusatz: [
-      k.bei !== fall.ziel && `bei ${name(k.bei)}`,
-      mehrereTreugeber.has(id) && "keiner allein",
-      ...zusatz,
-    ]
-      .filter(Boolean)
-      .join(" · "),
-    unsicher: !!stand,
-  };
-}
-
-/** Wer in der Übersicht steht: die Enden der Ketten, der Stärkste zuerst. */
-function enden(edges: Edge[], fall: Fall) {
-  const ids = [...new Set(edges.map((e) => e.from))].filter(
-    (id) => !edges.some((e) => e.to === id),
-  );
-  const gewicht = (id: string) =>
-    anteil(edges, id, fall.ziel) ?? kontrolle(edges, id, fall.ziel).summe;
-  return ids.sort((a, b) => gewicht(b) - gewicht(a));
-}
-
-function Symbol({ id }: { id: string }) {
-  const { Icon, color } =
-    id === "landschaften" ? category(landschaften[0]) : category(id);
+function Ring({ id }: { id: string }) {
+  const { Icon, color } = category(id);
   return (
     <span className="ring" style={{ "--tint": color } as React.CSSProperties}>
-      <Icon size={19} />
+      <Icon size={17} />
     </span>
   );
 }
 
-function Marke({ m }: { m: ReturnType<typeof marke> }) {
-  return (
-    <>
-      <span className={"marke " + m.art + (m.unsicher ? " unsicher" : "")}>
-        {m.text}
-      </span>
-      {m.nachweis && <span className="nachweis">{m.nachweis}</span>}
-      {m.zusatz && <span className="zusatz">{m.zusatz}</span>}
-    </>
-  );
-}
-
-/** Die Kanten eines Wegs samt den Trägern ohne Anteil darüber. */
-function wegKanten(edges: Edge[], von: string, ziel: string) {
-  const list = [...new Set(wege(edges, von, ziel).flat())];
-  const treuhand = treuhandAn(von);
-  if (treuhand) list.unshift(treuhand);
-  if (von === "landschaftliche-brandkasse-hannover")
-    list.unshift({ from: "landschaften", to: von, bp: null, art: "traeger" });
-  return list;
-}
-
-function kantenText(edges: Edge[], e: Edge, sicht: Sicht) {
-  if (e.art === "treuhand")
-    return { text: "Treuhand", nachweis: "belegt", art: "treuhand" };
-  if (e.art === "traeger")
-    return sicht === "kontrolle"
-      ? { text: "reden mit", nachweis: "belegt: Träger", art: "redet-mit" }
-      : {
-          text: "Anteil offen",
-          nachweis: "kein Gewinn an Träger",
-          art: "offen",
-        };
-  if (sicht === "vermoegen")
-    return {
-      text: prozent(e.bp),
-      nachweis: e.stand ? `Stand ${e.stand}` : "",
-      art: e.bp === null ? "offen" : "wert",
-    };
-  // Eigene und kontrollierte Anteile desselben Ursprungs zählen zusammen.
-  const s = stufe(e.bp);
-  return {
-    text: s,
-    nachweis:
-      e.bp === null
-        ? "nicht belegt"
-        : (e.stimmen ? "belegt" : "abgeleitet") +
-          (e.stand ? ` · ${e.stand}` : ""),
-    art: s.replace(" ", "-"),
-  };
-}
-
-/** Der Satz unter dem Weg. */
-function ergebnis(edges: Edge[], fall: Fall, von: string, sicht: Sicht) {
-  const ziel = name(fall.ziel);
-  if (sicht === "vermoegen") {
-    if (edges.some((e) => e.art === "treuhand" && e.from === von))
-      return `${name(von)}: ${prozent(anteil(edges, von, fall.ziel))} über Treuhänder. Wem sie wirtschaftlich zustehen, ist offen.`;
-    const bp = anteil(edges, von, fall.ziel);
-    const rechnung = wege(edges, von, fall.ziel)
-      .map((w) => w.map((e) => prozent(e.bp)).join(" × "))
-      .join(" + ");
-    return bp === null
-      ? `${name(von)} an ${ziel}: offen. Zum 31.12.2025 nicht belegt.`
-      : `${name(von)}: ${rechnung}${/[×+]/.test(rechnung) ? ` = ${prozent(bp)}` : ""} von ${ziel}.${treuhandAn(von) ? " Treuhänderisch gehalten: Wem es wirtschaftlich zusteht, ist offen." : ""}${
-          wege(edges, von, fall.ziel)
-            .flat()
-            .some((e) => e.stand)
-            ? " Aus anderen Ständen, zum 31.12.2025 offen."
-            : ""
-        }`;
-  }
-  const k = kontrolle(edges, von, fall.ziel);
-  if (k.stufe === "offen")
-    return `Ob ${name(von)} ${ziel} bestimmt, ist offen: Anteile zum 31.12.2025 nicht belegt.`;
-  const teile = k.teile
-    .map(
-      (e) =>
-        prozent(e.bp) + (e.from === von ? " selbst" : ` über ${name(e.from)}`),
-    )
-    .join(" + ");
-  const grund =
-    k.stufe === "bestimmt"
-      ? "mehr als die Hälfte"
-      : k.stufe === "kann blockieren"
-        ? "mehr als ein Viertel"
-        : "höchstens ein Viertel";
-  if (mehrereTreugeber.has(von))
-    return `Mehrere Träger: Keiner bestimmt allein. ${name(k.teile[0].from)} hält ${prozent(k.summe)}, höchstens ein Viertel.`;
-  const stand = k.teile.some((e) => e.stand)
-    ? " Aus anderen Ständen, zum 31.12.2025 offen."
-    : "";
-  return `${name(von)} ${k.stufe === "bestimmt" ? "bestimmt" : k.stufe === "redet mit" ? "redet mit bei" : "kann blockieren bei"} ${name(k.bei)}: ${teile}, ${grund}.${stand}`;
-}
-
-function useSize() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const observer = new ResizeObserver(([entry]) =>
-      setSize({
-        w: entry.contentRect.width,
-        h: entry.contentRect.height,
-      }),
-    );
-    observer.observe(ref.current!);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, size] as const;
-}
-
-const farbe = (e: Edge) =>
-  relationshipColors[
-    e.art === "treuhand"
-      ? "Treuhand"
-      : e.art === "traeger"
-        ? "Trägerschaft"
-        : "Kapitalbeteiligung"
-  ];
-
-function Linie({
-  d,
+function Knoten({
   e,
-  gestrichelt,
+  spalte,
   onClick,
-  label,
 }: {
-  d: string;
-  e: Edge;
-  gestrichelt?: boolean;
+  e: Eintrag;
+  spalte?: number;
   onClick?: () => void;
-  label: string;
 }) {
+  const Tag = onClick ? "button" : "div";
   return (
-    <g
-      className={onClick ? "linie tippbar" : "linie"}
+    <Tag
+      className="knoten"
+      data-id={e.id}
       onClick={onClick}
-      aria-label={label}
+      style={{ "--spalte": spalte } as CSSProperties}
     >
-      <path className="treffer" d={d} />
-      <path
-        d={d}
-        stroke={farbe(e)}
-        strokeDasharray={gestrichelt ? "7 5" : undefined}
-        markerEnd="url(#spitze)"
-      />
-    </g>
+      <Ring id={e.id} />
+      <span className="text">
+        <b>{name(e.id)}</b>
+        {e.text && (
+          <span className={"wert" + (e.unsicher ? " unsicher" : "")}>
+            {e.text}
+          </span>
+        )}
+        {e.vermerk && <span className="vermerk">{e.vermerk}</span>}
+      </span>
+    </Tag>
   );
 }
 
@@ -262,244 +83,222 @@ const Spitze = () => (
   </defs>
 );
 
-type AnsichtProps = {
-  edges: Edge[];
-  fall: Fall;
-  sicht: Sicht;
-  weg: string | null;
-  waehle: (id: string | null) => void;
-};
+type Linie = { id: string; d: string; e: Eintrag };
 
-/** Übersicht im Netz: oben, wer am Ende der Kette steht, unten das Ziel. */
-function Netz({ edges, fall, sicht, waehle }: AnsichtProps) {
-  const [ref, { w, h }] = useSize();
-  const ids = enden(edges, fall);
-  const reihe = ids.length <= 3;
-  const zeilen = Math.ceil(ids.length / 2);
-  const abstand = Math.min(100, (h - 150) / Math.max(zeilen - 1, 1));
-  const ziel = {
-    x: w / 2,
-    y: reihe
-      ? Math.min(h - 60, 330)
-      : Math.min(h - 45, 40 + zeilen * abstand + 40),
-  };
-  const gasse = w < 700 ? 34 : 130;
-  const platz = (i: number) =>
-    reihe
-      ? { x: (w * (2 * i + 1)) / (2 * ids.length), y: 40, seite: 0 }
-      : {
-          x: w / 2 + (i % 2 ? 1 : -1) * (gasse + 20),
-          y: 34 + Math.floor(i / 2) * abstand,
-          seite: i % 2 ? 1 : -1,
+/** Das Netz um die Auswahl: Eigentümer oben, Beteiligungen unten. */
+function Netz({
+  ziel,
+  oben,
+  unten,
+  tippe,
+  mitte,
+  knoepfe,
+}: {
+  ziel: string;
+  oben: Eintrag[];
+  unten: Eintrag[];
+  tippe: (id: string) => void;
+  /** Ein aufgespannter Weg an Stelle der oberen oder unteren Hälfte. */
+  mitte?: { seite: "oben" | "unten"; inhalt: ReactNode };
+  /** Variante B: die zwei Knöpfe links und rechts der Auswahl. */
+  knoepfe?: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [linien, setLinien] = useState<Linie[]>([]);
+  const [hoehe, setHoehe] = useState(0);
+  useLayoutEffect(() => {
+    const box = ref.current!;
+    const zeichne = () => {
+      const r = box.getBoundingClientRect();
+      const rahmen = (el: Element) => {
+        const q = el.getBoundingClientRect();
+        return {
+          l: q.left - r.left,
+          r: q.right - r.left,
+          t: q.top - r.top + box.scrollTop,
+          b: q.bottom - r.top + box.scrollTop,
+          x: q.left - r.left + q.width / 2,
+          y: q.top - r.top + box.scrollTop + q.height / 2,
         };
-  return (
-    <div className="flaeche" ref={ref}>
-      {w > 0 && (
-        <>
-          <svg width={w} height={h}>
-            <Spitze />
-            {ids.map((id, i) => {
-              const p = platz(i);
-              const e = wege(edges, id, fall.ziel)[0];
-              const indirekt = wege(edges, id, fall.ziel).some(
-                (w) => w.length > 1,
-              );
-              const unten = reihe ? 40 + 118 : p.y;
-              const d = reihe
-                ? `M${p.x} ${unten} C${p.x} ${ziel.y - 40} ${ziel.x} ${unten} ${ziel.x} ${ziel.y - 27}`
-                : `M${p.x - p.seite * 22} ${p.y} C${ziel.x} ${p.y} ${ziel.x} ${p.y} ${ziel.x} ${ziel.y - 27}`;
-              return (
-                <Linie
-                  key={id}
-                  d={d}
-                  e={e.find((x) => x.art === "treuhand") ?? e[0]}
-                  gestrichelt={indirekt}
-                  onClick={() => waehle(id)}
-                  label={`Weg von ${name(id)} zeigen`}
-                />
-              );
-            })}
-          </svg>
-          {ids.map((id, i) => {
-            const p = platz(i);
-            return (
-              <button
-                key={id}
-                className={
-                  "knoten " +
-                  (p.seite < 0 ? "seite-l" : p.seite > 0 ? "seite-r" : "unten")
-                }
-                style={{
-                  top: p.y,
-                  ...(p.seite < 0
-                    ? { right: w - p.x - 20, maxWidth: p.x + 16 }
-                    : p.seite > 0
-                      ? { left: p.x - 20, maxWidth: w - p.x + 16 }
-                      : { left: p.x, width: w / ids.length - 4 }),
-                }}
-                onClick={() => waehle(id)}
-              >
-                <Symbol id={id} />
-                <span className="text">
-                  <b>{name(id)}</b>
-                  <Marke m={marke(edges, id, fall, sicht)} />
-                </span>
-              </button>
+      };
+      const mittelring = box.querySelector(".ziel .ring");
+      if (!mittelring) return;
+      const z = rahmen(box.querySelector(".ziel")!);
+      const zr = rahmen(mittelring);
+      const schmal = r.width < 700;
+      const next: Linie[] = [];
+      for (const [seite, list] of [
+        ["oben", oben],
+        ["unten", unten],
+      ] as const) {
+        if (mitte) continue;
+        for (const e of list) {
+          const knoten = box.querySelector(`.${seite} [data-id="${e.id}"]`)!;
+          const k = rahmen(knoten.querySelector(".ring")!);
+          const ganz = rahmen(knoten);
+          let d: string;
+          if (schmal) {
+            const x = k.x < zr.x ? k.r : k.l;
+            const ende = seite === "oben" ? z.t - 2 : z.b + 2;
+            d =
+              seite === "oben"
+                ? `M${x} ${k.y} C${zr.x} ${k.y} ${zr.x} ${k.y} ${zr.x} ${ende}`
+                : `M${zr.x} ${ende} C${zr.x} ${k.y} ${zr.x} ${k.y} ${x} ${k.y}`;
+          } else if (seite === "oben") {
+            // Versetzte Reihen: erst senkrecht durch die Lücke, dann zur Auswahl.
+            const b = Math.max(
+              ...[...knoten.parentElement!.children].map((c) => rahmen(c).b),
             );
-          })}
-          <div className="ziel" style={{ left: ziel.x, top: ziel.y }}>
-            <Symbol id={fall.ziel} />
-            <b>{name(fall.ziel)}</b>
-          </div>
-        </>
-      )}
+            d = `M${ganz.x} ${ganz.b} V${b} C${ganz.x} ${z.t - 10} ${zr.x} ${b} ${zr.x} ${z.t - 2}`;
+          } else {
+            const t = Math.min(
+              ...[...knoten.parentElement!.children].map((c) => rahmen(c).t),
+            );
+            d = `M${zr.x} ${z.b} C${zr.x} ${t} ${k.x} ${z.b} ${k.x} ${t - 2} V${k.t - 2}`;
+          }
+          next.push({ id: seite + e.id, d, e });
+        }
+      }
+      setLinien(next);
+      setHoehe(box.scrollHeight);
+    };
+    zeichne();
+    const observer = new ResizeObserver(zeichne);
+    observer.observe(box);
+    document.fonts.ready.then(zeichne);
+    return () => observer.disconnect();
+  }, [ziel, oben, unten, mitte?.seite]);
+  const gruppe = (seite: "oben" | "unten", list: Eintrag[]) =>
+    mitte?.seite === seite ? (
+      mitte.inhalt
+    ) : (
+      <div
+        className={
+          seite +
+          " gruppe" +
+          (mitte ? " blass" : "") +
+          (list.length <= 3 ? " wenige" : "") +
+          (list.length > 7 ? " versetzt" : "")
+        }
+      >
+        {list.map((e, i) => (
+          <Knoten
+            key={e.id}
+            spalte={i + 1}
+            e={e}
+            onClick={e.weg ? () => tippe(e.id) : undefined}
+          />
+        ))}
+      </div>
+    );
+  return (
+    <div
+      className={"netz" + (oben.length + unten.length > 12 ? " dicht" : "")}
+      ref={ref}
+    >
+      <svg width="100%" height={hoehe}>
+        <Spitze />
+        {linien.map((l) => (
+          <g
+            key={l.id}
+            className={l.e.weg ? "linie tippbar" : "linie"}
+            onClick={l.e.weg ? () => tippe(l.e.id) : undefined}
+          >
+            <path className="treffer" d={l.d} />
+            <path
+              d={l.d}
+              stroke={l.e.farbe}
+              strokeDasharray={l.e.gestrichelt ? "7 5" : undefined}
+              markerEnd="url(#spitze)"
+            />
+          </g>
+        ))}
+      </svg>
+      {gruppe("oben", oben)}
+      <div className="zielzeile">
+        {knoepfe}
+        <div className="ziel">
+          <Ring id={ziel} />
+          <b>{name(ziel)}</b>
+        </div>
+      </div>
+      {gruppe("unten", unten)}
     </div>
   );
 }
 
-/** Der aufgespannte Weg, nur von oben nach unten. */
-function Weg({ edges, fall, sicht, weg, waehle }: AnsichtProps) {
-  const [ref, { w, h }] = useSize();
-  const list = wegKanten(edges, weg!, fall.ziel);
-  // Höhe über dem Ziel: der längste Weg nach unten.
-  const hoehe = (id: string): number =>
-    id === fall.ziel
+/** Der aufgespannte Weg als Kette, nur von oben nach unten. */
+function Kette({
+  list,
+  ohne,
+}: {
+  list: Schritt[][];
+  /** Die Auswahl, wenn sie schon in der Mitte des Netzes steht. */
+  ohne?: string;
+}) {
+  const schritte = [
+    ...new Map(list.flat().map((s) => [s.von + s.zu, s])).values(),
+  ];
+  const ids = [...new Set(schritte.flatMap((s) => [s.von, s.zu]))];
+  // Ebene: der längste Weg von ganz oben.
+  const ebene = (id: string, tiefe = 0): number =>
+    tiefe > 6
       ? 0
-      : 1 +
-        Math.max(...list.filter((e) => e.from === id).map((e) => hoehe(e.to)));
-  const ids = [...new Set([...list.map((e) => e.from), fall.ziel])];
-  const oben = Math.max(...ids.map(hoehe));
-  const schritt = Math.min(130, (h - 60) / oben);
-  const x = w < 700 ? w * 0.46 : w * 0.44;
-  const y = (id: string) => 30 + (oben - hoehe(id)) * schritt;
+      : Math.max(
+          0,
+          ...schritte
+            .filter((s) => s.zu === id)
+            .map((s) => ebene(s.von, tiefe + 1) + 1),
+        );
+  ids.sort((a, b) => ebene(a) - ebene(b));
+  const wert = (s: Schritt) => (s.treu ? "Treuhand" : prozent(s.bp));
   return (
-    <div className="flaeche" ref={ref}>
-      {w > 0 && (
-        <>
-          <svg width={w} height={h}>
-            <Spitze />
-            {list.map((e) => {
-              const ueber = hoehe(e.from) - hoehe(e.to) > 1;
-              const d = ueber
-                ? `M${x - 20} ${y(e.from)} C${x - 120} ${y(e.from) + 30} ${x - 120} ${y(e.to) - 30} ${x - 24} ${y(e.to)}`
-                : `M${x} ${y(e.from) + 21} V${y(e.to) - 24}`;
-              return (
-                <Linie
-                  key={e.from + e.to}
-                  d={d}
-                  e={e}
-                  gestrichelt={e.art === "treuhand" || !!e.stand}
-                  label={`${name(e.from)} zu ${name(e.to)}`}
-                />
-              );
-            })}
-          </svg>
-          {list.map((e) => {
-            const ueber = hoehe(e.from) - hoehe(e.to) > 1;
-            const t = kantenText(edges, e, sicht);
-            return (
-              <div
-                key={e.from + e.to}
-                className={"schild" + (ueber ? " aussen" : "")}
-                style={{
-                  top: (y(e.from) + y(e.to)) / 2,
-                  ...(ueber ? { right: w - x + 40 } : { left: x + 10 }),
-                }}
-              >
-                <span
-                  className={"marke " + t.art + (e.stand ? " unsicher" : "")}
-                >
-                  {t.text}
-                </span>
-                {t.nachweis && <span className="nachweis">{t.nachweis}</span>}
-              </div>
-            );
-          })}
-          {ids.map((id) => (
-            <div
-              key={id}
-              className="knoten seite-r stumm"
-              style={{ left: x - 20, top: y(id), maxWidth: w - x + 16 }}
-            >
-              <Symbol id={id} />
-              <span className="text">
-                <b>{name(id)}</b>
-                {id === "sicherungsreserve" && (
-                  <span className="zusatz">der Landesbanken · DSGV e.V.</span>
-                )}
-                {mehrereTreugeber.has(id) && (
-                  <span className="zusatz">mehrere Regionalverbände</span>
-                )}
-              </span>
-            </div>
-          ))}
-        </>
-      )}
-      <button className="zurueck" onClick={() => waehle(null)}>
-        <ArrowLeft size={17} /> Alle
-      </button>
-    </div>
-  );
-}
-
-/** Variante B: eine Zeile je Ende, der Weg klappt darunter auf. */
-function Liste({ edges, fall, sicht, weg, waehle }: AnsichtProps) {
-  return (
-    <ul className="liste">
-      {enden(edges, fall).map((id) => {
-        const offen = weg === id;
+    <ol className="kette">
+      {ids.map((id, i) => {
+        const vorher = ids[i - 1];
+        // Der Schritt von der Station darüber zuerst.
+        const rein = schritte
+          .filter((s) => s.zu === id)
+          .sort((a) => (a.von === vorher ? -1 : 1));
         return (
-          <li key={id} className={offen ? "offen-zeile" : ""}>
-            <button
-              aria-expanded={offen}
-              onClick={() => waehle(offen ? null : id)}
-            >
-              <Symbol id={id} />
-              <b>{name(id)}</b>
-              <Marke m={marke(edges, id, fall, sicht)} />
-            </button>
-            {offen &&
-              ketten(edges, id, fall.ziel).map((kette, i) => (
-                <ol key={i}>
-                  <li>{name(kette[0].from)}</li>
-                  {kette.map((e) => {
-                    const t = kantenText(edges, e, sicht);
-                    return (
-                      <li key={e.to}>
-                        <span className="pfeil" style={{ color: farbe(e) }}>
-                          ↓
-                        </span>
-                        <span
-                          className={
-                            "marke " + t.art + (e.stand ? " unsicher" : "")
-                          }
-                        >
-                          {t.text}
-                        </span>
-                        <span className="nachweis">{t.nachweis}</span>
-                        <span className="bis">{name(e.to)}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ))}
-            {offen && (
-              <p className="summe">{ergebnis(edges, fall, id, sicht)}</p>
+          <li key={id}>
+            {rein.length > 0 && (
+              <span className="schritte">
+                {rein.map((s) => (
+                  <span
+                    key={s.von}
+                    className={
+                      "wert" +
+                      (s.treu ? " treu" : s.bp === null ? " unsicher" : "")
+                    }
+                  >
+                    {s.von === vorher
+                      ? `↓ ${wert(s)}`
+                      : `${wert(s)} direkt von ${name(s.von)}`}
+                  </span>
+                ))}
+              </span>
+            )}
+            {id !== ohne && (
+              <span className="station">
+                <Ring id={id} />
+                <b>{name(id)}</b>
+              </span>
             )}
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }
 
-/** Jeder Weg als eigene Kette, mit dem, was über dem Anfang steht. */
-function ketten(edges: Edge[], von: string, ziel: string) {
-  const darueber = wegKanten(edges, von, ziel).filter(
-    (e) => e.to === von && e.from !== von,
-  );
-  return wege(edges, von, ziel).map((w) => [...darueber, ...w]);
-}
+const Saetze = ({ list }: { list: string[] }) => (
+  <ul className="saetze">
+    {list.map((s) => (
+      <li key={s}>{s}</li>
+    ))}
+  </ul>
+);
 
 function Wahl<T extends string>({
   label,
@@ -509,14 +308,20 @@ function Wahl<T extends string>({
 }: {
   label: string;
   wert: T;
-  optionen: [T, string][];
+  optionen: [T, ReactNode, string?][];
   setze: (v: T) => void;
 }) {
   return (
     <div className="wahl" role="group" aria-label={label}>
-      {optionen.map(([v, text]) => (
-        <button key={v} aria-pressed={v === wert} onClick={() => setze(v)}>
-          {text}
+      {optionen.map(([v, inhalt, titel]) => (
+        <button
+          key={v}
+          aria-pressed={v === wert}
+          aria-label={titel}
+          title={titel}
+          onClick={() => setze(v)}
+        >
+          {inhalt}
         </button>
       ))}
     </div>
@@ -525,41 +330,142 @@ function Wahl<T extends string>({
 
 const start = () => {
   const q = new URLSearchParams(location.search);
+  const ansicht = q.get("ansicht");
   return {
     fall: faelle.find((f) => f.id === q.get("fall"))?.id ?? faelle[0].id,
-    sicht: (q.get("sicht") === "vermoegen"
-      ? "vermoegen"
-      : "kontrolle") as Sicht,
-    variante: q.get("variante") === "B" ? "B" : "A",
-    weg: q.get("weg"),
-    staende: q.get("staende") === "stichtag" ? "stichtag" : "andere",
-    treuhand: q.get("treuhand") === "treugeber" ? "treugeber" : "treuhaender",
+    ansicht: (ansicht === "einfluss" || ansicht === "vermoegen"
+      ? ansicht
+      : "standard") as Ansicht,
+    knoepfe: q.get("knoepfe") === "B" ? "B" : "A",
+    wegart: q.get("wegart") === "B" ? "B" : "A",
+    auf: q.get("auf") ?? "",
+    rechnung: q.get("rechnung") ? "1" : "",
+    ticket: q.get("ticket") ? "1" : "",
   };
 };
 
 function App() {
   const [s, set] = useState(start);
-  const setze = (neu: Partial<typeof s>) => set((alt) => ({ ...alt, ...neu }));
+  const [profil, setProfil] = useState(false);
+  const setze = (neu: Partial<typeof s>) => {
+    setProfil(false);
+    set((alt) => ({ ...alt, ...neu }));
+  };
   useEffect(() => {
     const q = new URLSearchParams();
     for (const [k, v] of Object.entries(s)) if (v) q.set(k, v);
     history.replaceState(null, "", "?" + q);
   }, [s]);
-  const fall = faelle.find((f) => f.id === s.fall)!;
-  let edges = kanten(fall, s.staende === "andere");
-  // Vermögen: ohne belegte wirtschaftliche Zuordnung bleibt der Anteil beim Treuhänder.
-  if (s.sicht === "vermoegen" && s.treuhand === "treuhaender")
-    edges = edges
-      .map((e) => (e.art === "treuhand" ? { ...e, from: "" } : e))
-      .filter((e) => e.from);
-  const weg = s.weg && enden(edges, fall).includes(s.weg) ? s.weg : null;
-  const props: AnsichtProps = {
-    edges,
-    fall,
-    sicht: s.sicht,
-    weg,
-    waehle: (id) => setze({ weg: id }),
-  };
+  const ziel = faelle.find((f) => f.id === s.fall)!.ziel;
+  const ticket = !!s.ticket && ziel === "saarlb";
+  const { oben, unten } = useMemo(
+    () => ansichtFuer(s.ansicht, ziel, ticket),
+    [s.ansicht, ziel, ticket],
+  );
+  const netz = netzFuer(ticket);
+  const hoch = oben.some((e) => e.id === s.auf && e.weg);
+  const auf = hoch || unten.some((e) => e.id === s.auf && e.weg) ? s.auf : "";
+  const [von, zu] = hoch ? [auf, ziel] : [ziel, auf];
+  const list = auf ? wege(netz, s.ansicht, von, zu) : [];
+  const saetze = auf
+    ? rechenweg(netz, s.ansicht, von, zu, ticket)
+    : ([] as string[]);
+  const knopf = (ansicht: Ansicht) =>
+    setze({
+      ansicht: s.ansicht === ansicht ? "standard" : ansicht,
+      auf: "",
+      rechnung: "",
+    });
+  const knoepfe = (
+    <div className={"knoepfe " + s.knoepfe} role="group" aria-label="Ansicht">
+      {(
+        [
+          ["einfluss", "Einfluss", Vote],
+          ["vermoegen", "Vermögen", Coins],
+        ] as const
+      ).map(([id, text, Icon]) => (
+        <button
+          key={id}
+          aria-pressed={s.ansicht === id}
+          aria-label={text}
+          title={text}
+          onClick={() => knopf(id)}
+        >
+          <Icon size={18} />
+          <span>{text}</span>
+        </button>
+      ))}
+    </div>
+  );
+  const zurueck = () =>
+    profil
+      ? setProfil(false)
+      : s.rechnung && s.wegart === "A"
+        ? setze({ rechnung: "" })
+        : auf
+          ? setze({ auf: "", rechnung: "" })
+          : setze({ ansicht: "standard" });
+  const fuss =
+    s.ansicht === "einfluss"
+      ? "Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll."
+      : s.ansicht === "vermoegen"
+        ? "Rechnerischer Anteil, kein Anspruch auf Auszahlung."
+        : "";
+  const rechenKnopf = (
+    <button
+      className="rechnen"
+      aria-expanded={!!s.rechnung}
+      onClick={() => setze({ rechnung: s.rechnung ? "" : "1" })}
+    >
+      Rechenweg
+    </button>
+  );
+  let flaeche: ReactNode;
+  if (profil)
+    flaeche = (
+      <section className="blatt">
+        <h2>Profil: {atlas.profile(ziel).name}</h2>
+        <Saetze list={vermerke(ziel)} />
+      </section>
+    );
+  else if (auf && s.wegart === "A")
+    flaeche = s.rechnung ? (
+      <section className="blatt">
+        <h2>
+          Rechenweg: {name(von)} an {name(zu)}
+        </h2>
+        <Saetze list={saetze} />
+      </section>
+    ) : (
+      <section className="blatt mittig">
+        <Kette list={list} />
+        {rechenKnopf}
+      </section>
+    );
+  else
+    flaeche = (
+      <Netz
+        knoepfe={s.knoepfe === "B" ? knoepfe : undefined}
+        ziel={ziel}
+        oben={oben}
+        unten={unten}
+        tippe={(id) => setze({ auf: id, rechnung: "" })}
+        mitte={
+          auf
+            ? {
+                seite: hoch ? "oben" : "unten",
+                inhalt: (
+                  <div className="eingespannt">
+                    <Kette list={list} ohne={ziel} />
+                    {rechenKnopf}
+                    {s.rechnung && <Saetze list={saetze} />}
+                  </div>
+                ),
+              }
+            : undefined
+        }
+      />
+    );
   return (
     <div className="stage entwurf">
       <header>
@@ -569,83 +475,68 @@ function App() {
             label="Fall"
             wert={s.fall}
             optionen={faelle.map((f) => [f.id, f.tab])}
-            setze={(id) => setze({ fall: id, weg: null })}
+            setze={(fall) => setze({ fall, auf: "", rechnung: "" })}
           />
         </div>
       </header>
       <main>
-        <div className="frage">
-          <Wahl
-            label="Sicht"
-            wert={s.sicht}
-            optionen={[
-              ["kontrolle", "Kontrolle"],
-              ["vermoegen", "Vermögen und Gewinn"],
-            ]}
-            setze={(sicht) => setze({ sicht })}
-          />
-          <h1>
-            {s.sicht === "kontrolle"
-              ? `Wer kann bei ${name(fall.ziel)} bestimmen?`
-              : `Wem steht wie viel von ${name(fall.ziel)} zu?`}
-          </h1>
+        <div className="auswahl">
+          <button className="rund" aria-label="Zurück" onClick={zurueck}>
+            <ArrowLeft size={18} />
+          </button>
+          <h1>{name(ziel)}</h1>
+          {s.knoepfe === "A" && knoepfe}
+          <button
+            className="rund"
+            aria-label="Profil"
+            aria-pressed={profil}
+            onClick={() => setProfil(!profil)}
+          >
+            <Info size={18} />
+          </button>
+          <button
+            className="rund"
+            aria-label="Auswahl aufheben"
+            onClick={() =>
+              setze({ ansicht: "standard", auf: "", rechnung: "" })
+            }
+          >
+            <X size={18} />
+          </button>
         </div>
-        {fall.id === "srv" && (
-          <Wahl
-            label="Stände"
-            wert={s.staende}
-            optionen={[
-              ["andere", "Mit anderen Ständen"],
-              ["stichtag", "Nur 31.12.2025"],
-            ]}
-            setze={(staende) => setze({ staende })}
-          />
-        )}
-        {fall.id === "nordlb" && s.sicht === "vermoegen" && (
-          <Wahl
-            label="Treuhand"
-            wert={s.treuhand}
-            optionen={[
-              ["treuhaender", "Beim Treuhänder"],
-              ["treugeber", "Beim Treugeber"],
-            ]}
-            setze={(treuhand) => setze({ treuhand, weg: null })}
-          />
-        )}
-        {s.variante === "B" ? (
-          <Liste {...props} />
-        ) : weg ? (
-          <Weg {...props} />
-        ) : (
-          <Netz {...props} />
-        )}
-        <p className="fuss">
-          {weg && s.variante === "A" ? (
-            <strong>{ergebnis(edges, fall, weg, s.sicht)}</strong>
-          ) : s.sicht === "kontrolle" ? (
-            "Bestimmt: über 50 %. Blockiert: über 25 %. Belegt: Stimmen nachgewiesen. Abgeleitet: nur aus dem Anteil." +
-            (fall.id === "srv"
-              ? " Geschäfte der KG führt die SRV Komplementär-GmbH."
-              : "")
-          ) : (
-            fall.vermoegen
-          )}
-        </p>
+        {flaeche}
+        {fuss && <p className="fuss">{fuss}</p>}
       </main>
       <nav className="varianten" aria-label="Varianten des Entwurfs">
-        {[ChevronLeft, ChevronRight].map((Icon, i) => (
+        <span>Knöpfe</span>
+        <Wahl
+          label="Knöpfe"
+          wert={s.knoepfe}
+          optionen={[
+            ["A", "A", "Knöpfe A: in der Namenszeile"],
+            ["B", "B", "Knöpfe B: neben der Auswahl"],
+          ]}
+          setze={(knoepfe) => setze({ knoepfe })}
+        />
+        <span>Weg</span>
+        <Wahl
+          label="Weg"
+          wert={s.wegart}
+          optionen={[
+            ["A", "A", "Weg A: nur der Weg"],
+            ["B", "B", "Weg B: im Netz"],
+          ]}
+          setze={(wegart) => setze({ wegart })}
+        />
+        {ziel === "saarlb" && (
           <button
-            key={i}
-            style={{ order: i * 2 }}
-            aria-label={i ? "Nächste Variante" : "Vorige Variante"}
-            onClick={() => setze({ variante: s.variante === "A" ? "B" : "A" })}
+            className="beispiel"
+            aria-pressed={ticket}
+            onClick={() => setze({ ticket: ticket ? "" : "1", auf: "" })}
           >
-            <Icon size={18} />
+            Stand 2022
           </button>
-        ))}
-        <span style={{ order: 1 }}>
-          {s.variante === "A" ? "A · Netz" : "B · Liste"}
-        </span>
+        )}
       </nav>
     </div>
   );

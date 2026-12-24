@@ -33,7 +33,7 @@ await writeFile(
   `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Entwurf: Kontrolle und Vermögen · Beteiligungsatlas</title><link rel="icon" href="data:,">
+<title>Entwurf: Einfluss und Vermögen · Beteiligungsatlas</title><link rel="icon" href="data:,">
 <style>${files(".css")}</style></head>
 <body><div id="root"></div><script>${files(".js")}</script></body></html>`,
 );
