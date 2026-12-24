@@ -2,6 +2,8 @@
 
 Recherche zu Ticket #65, Stichtag 31.12.2025. Abrufdatum aller Quellen: 23.12.2026. Die Werte sind in die Daten übernommen. Jede Fundstelle wurde dabei am Original nachgesehen; die unabhängige Prüfung steht aus.
 
+Nachtrag 2026-12-24: Überholt ist „die unabhängige Prüfung steht aus“. Nach [#77](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/pull/77) (`5983260`) hat die unabhängige Belegprüfung alle 24 Quoten und die Summe bestätigt, ihre Korrekturen sind eingearbeitet.
+
 **Bezugsgröße** jeder Quote ist das Stammkapital des SVN (Kapitalquote). Laut SVN beträgt es 619,56 Mio. € per 31.12.2025 ([Organe und Gremien](https://svn.sparkasse.de/verband/organe-und-gremien.html)).
 
 „Seite“ ist die Seite der PDF-Datei, nicht die gedruckte Seitenzahl. Nichts ist geschätzt oder aus dem Rest berechnet.
