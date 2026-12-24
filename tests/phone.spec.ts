@@ -31,6 +31,67 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
   await expect(overview).toBeVisible();
 });
 
+test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
+  page,
+}) => {
+  await page.goto(atlas);
+  const search = page.getByRole("searchbox");
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+  for (const term of ["NORD/LB", "SVN", "Landessparkasse zu Oldenburg"]) {
+    await search.fill(term);
+    await search.press("Enter");
+    await expect(chosen).toContainText(term);
+    await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+    await expect(chosen).toHaveCount(0);
+    // Nothing is chosen, and the institution still stands in the middle by name.
+    const node = net.getByRole("button", { name: term, exact: true });
+    await expect(node).toHaveAttribute("aria-pressed", "false");
+    await expect(node.getByText(term)).toBeVisible();
+    await expect(net.locator(".fade")).toHaveCount(0);
+    const off = async () => {
+      const [a, b] = [(await node.boundingBox())!, (await net.boundingBox())!];
+      return Math.max(
+        Math.abs(a.x + a.width / 2 - b.x - b.width / 2),
+        Math.abs(a.y + a.height / 2 - b.y - b.height / 2),
+      );
+    };
+    await expect.poll(off).toBeLessThan(2);
+    // Once they have arrived, names cover neither each other nor a figure or
+    // symbol.
+    const covering = () =>
+      net.evaluate((el) => {
+        const boxes = [
+          ...el.querySelectorAll(
+            ".planet > span:not(.map-tooltip), .quote:not(.unlabeled), .planet",
+          ),
+        ]
+          .filter((e) => e.checkVisibility({ visibilityProperty: true }))
+          .map((e) => ({ e, box: e.getBoundingClientRect() }));
+        return boxes.flatMap(({ e, box }, i) =>
+          boxes
+            .slice(i + 1)
+            .filter(
+              (o) =>
+                !e.contains(o.e) &&
+                !(e.matches(".planet") && o.e.matches(".planet")) &&
+                Math.min(box.right, o.box.right) -
+                  Math.max(box.left, o.box.left) >
+                  1 &&
+                Math.min(box.bottom, o.box.bottom) -
+                  Math.max(box.top, o.box.top) >
+                  1,
+            )
+            .map((o) => `${e.textContent} auf ${o.e.textContent}`),
+        );
+      });
+    await expect.poll(covering, term).toEqual([]);
+  }
+  // From here the way to all institutions is one tap.
+  await page.getByRole("button", { name: "Gesamtansicht" }).click();
+  await expect(net.locator("canvas")).toBeVisible();
+});
+
 test("Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm", async ({
   page,
 }) => {

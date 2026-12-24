@@ -41,6 +41,9 @@ import type { TotalNet } from "./holdings.tsx";
 
 type Size = { width: number; height: number };
 
+/** From this scale on, lines carry their figures. */
+const readable = 0.72;
+
 function markerId(kind: RelationshipKind) {
   return "tip-" + relationshipKinds.indexOf(kind);
 }
@@ -147,7 +150,7 @@ export function Network({
   const { view, focus, animate, history, reset } = navigation;
   const total = navigation.indirect ? holdings : undefined;
   const base = useMemo(() => layout(graph), [graph]);
-  const { positions, extent: fit } = useMemo(
+  const { positions, extent } = useMemo(
     () => neighborhood(base, view.focus, total?.circle),
     [base, view.focus, total],
   );
@@ -162,9 +165,9 @@ export function Network({
           : undefined,
     [base, active, total],
   );
-  const center = active ? positions.get(active)! : { x: 0, y: 0 };
+  const middle = active ?? view.near;
+  const center = middle ? positions.get(middle)! : { x: 0, y: 0 };
 
-  const scale = view.zoom / fit;
   // The browser knows how large the names and figures are, so measure them
   // once and again with every new font or text.
   const [sizes, setSizes] = useState(new Map<string, Size>());
@@ -174,6 +177,14 @@ export function Network({
     ? Math.min(width / 2 - 42, 280)
     : Math.min(width / 2 - 196, 510);
   const ry = Math.min(height * (narrow ? 0.36 : 0.385), 390);
+  // Room that symbols and their names need between the closest institutions.
+  const room = narrow ? 55 : 80;
+  // Around a former focus the net stands close enough for most names.
+  const fit =
+    !active && view.near && ry > 0
+      ? Math.min(extent, 1 / readable, (base.gap * ry) / (narrow ? 115 : 90))
+      : extent;
+  const scale = view.zoom / fit;
   // Too many neighbors for one ring stand in columns beside the focused
   // institution, and if their names don't fit there either, on several rings.
   // Both are measured in pixels.
@@ -270,10 +281,10 @@ export function Network({
   // In a fitted neighborhood the extent reflects the number of neighbors,
   // not the user's distance from them. Keep their symbols at normal zoom.
   const detailScale = active ? view.zoom : scale;
-  const detailed = detailScale >= 0.72;
+  const detailed = detailScale >= readable;
   // The overview keeps plain lights until full symbols and their names fit
   // between even the closest institutions.
-  const crowded = !active && base.gap * ry * scale < (narrow ? 55 : 80);
+  const crowded = !active && base.gap * ry * scale < room;
   const distant = detailScale < 0.5 || crowded;
   const compact = nodes.size > 100 && (active ? distant : scale < 0.66);
   // The detailed view mounts after a canvas overview, so it has no prior
@@ -536,10 +547,13 @@ export function Network({
     // What is out of the picture or hidden for now keeps its last size.
     if (changed.length) setSizes(new Map([...sizes, ...changed]));
   });
+  /** Lines of the whole net whose figure has no room. */
+  const without = new Set<string>();
   /** Whether a line carries its figure, or only a place to tap. */
   const shown = (link: (typeof links)[number]) =>
     detailed &&
     !!link.caption &&
+    !without.has(link.id) &&
     !link.ends.some((id) => labels?.get(id)?.hidden);
   const boxOf = (link: (typeof links)[number]) =>
     shown(link) ? sizeOf("figure " + link.id) : { width: 24, height: 24 };
@@ -584,11 +598,14 @@ export function Network({
         ...sizeOf("name " + node.id),
         side: sideOf(node),
       })),
-      figures.map((link) => ({
-        x: link.label.left - view.x,
-        y: link.label.top - view.y,
-        ...boxOf(link),
-      })),
+      // In the whole net the names choose first and figures take what is left.
+      active
+        ? figures.map((link) => ({
+            x: link.label.left - view.x,
+            y: link.label.top - view.y,
+            ...boxOf(link),
+          }))
+        : [],
       { width, height },
       { beside, above: 10 },
     );
@@ -618,6 +635,43 @@ export function Network({
     settleBesideNames();
     labels = namesAroundFigures();
     settleBesideNames();
+  }
+  if (!active && !distant) thinOut();
+  /**
+   * In the whole net, names and figures only stand where they cover nothing.
+   * The former focus comes first, then the best connected.
+   */
+  function thinOut() {
+    const taken: Box[] = named.map(symbolOf);
+    const rank = (id: string) =>
+      id === view.near ? Infinity : base.neighbors.get(id)!.size;
+    for (const { id } of [...named].sort((a, b) => rank(b.id) - rank(a.id))) {
+      const label = labels!.get(id);
+      if (!label) continue;
+      const box = { ...label, ...sizeOf("name " + id) };
+      if (id !== view.near && taken.some((other) => covered(box, other)))
+        labels!.set(id, { ...label, hidden: true });
+      else taken.push(box);
+    }
+    for (const link of figures.filter(shown)) {
+      const { x, y } = placeFigure(
+        { x: link.label.left - view.x, y: link.label.top - view.y },
+        sizeOf("figure " + link.id),
+        ...(link.ends.map((id) => {
+          const { x, y } = nodes.get(id)!;
+          return { x: x - view.x, y: y - view.y };
+        }) as [Point, Point]),
+        taken,
+      );
+      link.label = { left: x + view.x, top: y + view.y };
+      const box = {
+        x: link.label.left - view.x,
+        y: link.label.top - view.y,
+        ...sizeOf("figure " + link.id),
+      };
+      if (taken.some((other) => covered(box, other))) without.add(link.id);
+      else taken.push(box);
+    }
   }
   function listedNames() {
     const { column, cards, places, floor } = arranged!;
@@ -1052,7 +1106,9 @@ export function Network({
       <div
         className={
           "zoom glass" +
-          (!active && (view.zoom !== 1 || view.x || view.y) ? " moved" : "")
+          (!active && (view.near || view.zoom !== 1 || view.x || view.y)
+            ? " moved"
+            : "")
         }
       >
         <button

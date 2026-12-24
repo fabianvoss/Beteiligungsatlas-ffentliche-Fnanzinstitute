@@ -8,7 +8,12 @@ import {
 } from "react";
 import type { Point } from "./layout.ts";
 
-export type View = Point & { focus?: string; zoom: number };
+export type View = Point & {
+  focus?: string;
+  /** Without a focus, the institution in the middle of the whole net. */
+  near?: string;
+  zoom: number;
+};
 const overview: View = { x: 0, y: 0, zoom: 1 };
 
 export function useNavigation() {
@@ -32,6 +37,12 @@ export function useNavigation() {
     visit(history.at(-1) ?? overview);
     setHistory(history.slice(0, -1));
   }
+  /** Gives up the focus, but stays at its place in the net. */
+  function release() {
+    const { focus: near, x, y, zoom } = view;
+    visit({ near, x, y, zoom });
+    setHistory([]);
+  }
   function reset() {
     visit(overview);
     setHistory([]);
@@ -49,6 +60,7 @@ export function useNavigation() {
     history,
     focus,
     back,
+    release,
     reset,
     indirect,
     showIndirect,
