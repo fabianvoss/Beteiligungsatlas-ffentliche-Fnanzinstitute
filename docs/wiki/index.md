@@ -15,6 +15,10 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Ausbaureihenfolge](ausbaureihenfolge.md): Reihenfolge der Tickets und ihre Begründung
 
+## Darstellung
+
+- [Dichte Netze](dichte-netze.md): wann das fokussierte Netz Spalten oder Ringe statt eines Rings zeigt und wie das geprüft wird (#74)
+
 ## Fachlogik
 
 - [Beteiligungsrechnung](beteiligungsrechnung.md): Entscheidungen zu zugerechneten Anteilen und Quoten von ungeklärtem Umfang
