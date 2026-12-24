@@ -98,6 +98,24 @@
     text-align: center;
   }
 }
+/* Up to here the row has no room for the note beside the name. It moves into
+   the bar below the net, above the legend and beside the zoom. The net keeps
+   its height, which dense nets need to stand in columns. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .holdings p {
+    position: absolute;
+    left: var(--pad);
+    right: calc(var(--pad) + 130px);
+    bottom: 32px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .map main:has(.holdings p) .legend {
+    bottom: 2px;
+    height: 28px;
+    line-height: 14px;
+  }
+}
 .panel h4 {
   margin: 14px 0 0;
   font-size: 13px;
