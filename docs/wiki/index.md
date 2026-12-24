@@ -28,6 +28,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
+- [Sachsen-Anhalt](../research/sachsen-anhalt.md): zwölf Sparkassen, Investitionsbank, Aufnahmefälle und offene Anteile (#89, #42)
 - [Anteile am Stammkapital des SVN](../research/svn-stammkapital-anteile.md): Quoten der Sparkassen zum 31.12.2025 und offene Fälle (#65)
 - [Stimmgewichte in Mitgliedschaften](../research/stimmgewichte-mitgliedschaften.md): was Satzungen zu Stimmen in Verbänden festlegen
 - [VGH Versicherungen](../research/vgh.md): Rechtsträger, Träger, Kapitalanteile und offene Anteile der Landschaften (#25)
