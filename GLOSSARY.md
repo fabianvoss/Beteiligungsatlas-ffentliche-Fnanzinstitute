@@ -62,10 +62,10 @@ Die Zugehörigkeit eines Mitglieds zu einem Verband. Sie kann mit einem **Verban
 Die Zuständigkeit einer Landesbank für die zentralbankbezogene Betreuung bestimmter Sparkassen.
 
 **Organisatorische Zuordnung**:
-Die Zugehörigkeit einer **unselbstständigen Einheit** zu ihrem **Rechtsträger**. Sie begründet keine Kapitalbeteiligung.
+Die Zugehörigkeit einer **unselbstständigen Einheit** zu ihrem **Rechtsträger**. Erfasst ist damit auch ein rechtlich unselbstständiges Sondervermögen bei dem Rechtsträger, der es hält, und eine Einheit, die Teil einer anderen unselbstständigen Einheit ist. Fasst eine Einheit mehrere Sondervermögen verschiedener Rechtsträger zusammen, meint jede Zuordnung nur das eigene. Sie begründet keine Kapitalbeteiligung.
 
 **Treuhand**:
-Eine Beziehung, bei der ein formeller Inhaber für fremde Rechnung oder im fremden Interesse handelt, soweit dies belegt ist. Der Pfeil führt vom Treugeber zum Treuhänder. Die konkreten Rechte und wirtschaftlichen Zuordnungen ergeben sich aus den jeweils nachgewiesenen Grundlagen.
+Eine Beziehung, bei der ein formeller Inhaber für fremde Rechnung oder im fremden Interesse handelt, soweit dies belegt ist. Der Pfeil führt vom Treugeber zum Treuhänder. Wird für ein Sondervermögen gehandelt, dessen Träger der rechtliche Treugeber ist, führt er vom Sondervermögen aus, und die Beziehung nennt den rechtlichen Treugeber. Die konkreten Rechte und wirtschaftlichen Zuordnungen ergeben sich aus den jeweils nachgewiesenen Grundlagen.
 
 **Wirtschaftliche Zuordnung**:
 Die belegte Zuordnung eines von einem formellen Inhaber gehaltenen Rechts oder Vermögensanteils zu einer anderen Einheit.

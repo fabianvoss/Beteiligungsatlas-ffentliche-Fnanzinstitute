@@ -277,8 +277,10 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           )}
           {role.value === "Organisatorische Zuordnung" && (
             <p>
-              Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die
-              organisatorische Zuordnung begründet keine Kapitalbeteiligung.
+              {atlas.profile(r.source).kind === "Unselbstständige Einheit"
+                ? "Eine unselbstständige Einheit kann Teil einer anderen sein."
+                : "Eine unselbstständige Einheit gehört zu einem Rechtsträger."}{" "}
+              Die organisatorische Zuordnung begründet keine Kapitalbeteiligung.
             </p>
           )}
           <Proof
