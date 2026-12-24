@@ -21,6 +21,8 @@ Gilt für jeden Rechercheauftrag und jede Belegprüfung. Ein Auftrag verweist hi
 | `src/model.ts`                                    | Fassung in `composeSnapshot`, Abgleich mit `loadSparkassenUniverse` |
 | `docs/wiki/index.md`                              | Verweis auf die Notiz                                               |
 
+Vor jeder neuen Institution alle Dateien in `data/` nach Firma, Kurzname und Sitz absuchen, auch die offenen Branches parallel laufender Länder: Versicherungsholdings und Verbandsgesellschaften kommen in mehreren Ländern vor. Steht sie schon im Bestand, gilt deren `id`. Nach dem Einmergen von `main` die Suche wiederholen.
+
 Vorlage ist das zuletzt aufgenommene Land. Felder: [README, „Daten aktualisieren“](../../README.md#daten-aktualisieren). Begriffe: `GLOSSARY.md`. Darstellung und Rechnung: `docs/adr/`, vor allem [0005](../adr/0005-institutionen-und-kapitalstruktur.md), [0006](../adr/0006-verbandsanteile-in-beteiligungsketten.md) (Verbandsanteile, alleinige Trägerschaft, gerundete Quoten) und [0008](../adr/0008-treuhand-fuer-fonds-des-sicherungssystems.md) (Treuhand).
 
 ## Auszüge und Stichtage
@@ -28,6 +30,7 @@ Vorlage ist das zuletzt aufgenommene Land. Felder: [README, „Daten aktualisier
 - `extract` ist wörtlich. Auslassungen als `[…]`, Tabellenzellen mit `·` verbunden, Abschriften von Grafiken mit „(Transkription)“. Satzzeichen, Einheiten aus dem Spaltenkopf (`%`, `€`) und Verbindungswörter nur so, wie sie dort stehen.
 - `location` nennt die Seite der Datei als „PDF-S. N“, eine abweichend aufgedruckte davor: „S. 127 (PDF-S. 129)“.
 - `url` führt auf das Dokument, das den Auszug enthält, nicht auf eine Übersichtsseite oder Suchmaske.
+- Den Jahrgang nennt das Dokument selbst (Titelblatt, Seitenkopf der zitierten Seite), nicht der Link oder die Übersichtsseite. Dateinamen ohne Jahreszahl führen oft auf ältere Fassungen. `pnpm belege` prüft den Jahrgang nicht.
 - Belege für Werte und Beziehungen gelten zum Stichtag. Ältere und spätere Stände gehören in `context`, `note` oder `open` (Regeln im README, „Dokumentfassungen, Konflikte und Abdeckung“).
 
 ## Offene Punkte
