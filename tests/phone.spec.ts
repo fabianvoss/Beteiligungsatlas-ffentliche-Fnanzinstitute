@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { wholeNet, zoom } from "./controls.ts";
+import { toggleFilters, wholeNet, zoom } from "./controls.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 
@@ -152,6 +152,88 @@ test("Auch auf einem Laptop passt das Netz samt Bedienung auf einen Bildschirm",
   }
 });
 
+test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen", async ({
+  page,
+}) => {
+  await page.goto(atlas);
+  const search = page.getByRole("searchbox");
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+  const toggle = page.getByRole("button", {
+    name: "Mittelbare Beteiligungen anzeigen",
+  });
+  for (const width of [761, 900, 1050]) {
+    await page.setViewportSize({ width, height: 600 });
+    await search.fill("SV Saar");
+    await search.press("Enter");
+    if ((await toggle.getAttribute("aria-pressed")) === "true")
+      await toggle.click();
+    const before = (await net.boundingBox())!;
+    await toggle.click();
+    const name = chosen.getByRole("heading");
+    // One line, not broken into letters or words.
+    expect((await name.boundingBox())!.height, `${width}`).toBeLessThan(30);
+    const note = (await page.getByText(/^Ohne /).boundingBox())!;
+    const picture = (await net.boundingBox())!;
+    expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height);
+    // Dense nets need the height, and switching must not move the net.
+    expect(picture).toEqual(before);
+    const zoomBox = (await page.locator(".zoom").boundingBox())!;
+    expect(note.x + note.width).toBeLessThanOrEqual(zoomBox.x);
+    for (const entry of await page.locator(".legend span").all()) {
+      const box = (await entry.boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(note.y + note.height);
+      expect(box.y + box.height).toBeLessThanOrEqual(600);
+    }
+  }
+});
+
+test("Der Filter behält seinen Namen, wenn eine Art abgewählt ist", async ({
+  page,
+}) => {
+  await page.goto(atlas);
+  const filter = page.locator(".relationship-filters summary");
+  await toggleFilters(page);
+  await page.getByRole("checkbox").first().uncheck();
+  for (const width of [393, 900, 1264]) {
+    await page.setViewportSize({ width, height: 663 });
+    await expect(filter).toHaveAccessibleName(
+      /^Beziehungen filtern, \d+ von \d+ Arten$/,
+    );
+  }
+});
+
+test("Auch beim Verkleinern nennt die Legende eines dichten Netzes nur seine Arten", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1264, height: 585 });
+  await page.goto(atlas);
+  const search = page.getByRole("searchbox");
+  await search.fill("NORD/LB");
+  await search.press("Enter");
+  const legend = page.locator(".legend span");
+  await expect(legend.first()).toBeVisible();
+  const kinds = await legend.allTextContents();
+  await zoom(page, "out");
+  await expect(legend).toHaveText(kinds);
+});
+
+test("Am Handy steht der Name dicht neben dem Pfeil zurück", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 663 });
+  await page.goto(atlas);
+  const search = page.getByRole("searchbox");
+  await search.fill("NORD/LB");
+  await search.press("Enter");
+  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+  const back = (await chosen
+    .getByRole("button", { name: "Zurück" })
+    .boundingBox())!;
+  const name = (await chosen.getByRole("heading").boundingBox())!;
+  expect(name.x - back.x - back.width).toBeLessThanOrEqual(2);
+});
+
 test("Um die Auswahl stehen nur ihre Nachbarn, Verkleinern zeigt die übrigen blass", async ({
   page,
 }) => {
@@ -168,7 +250,7 @@ test("Um die Auswahl stehen nur ihre Nachbarn, Verkleinern zeigt die übrigen bl
   await expect(lines).toHaveText([/^BAB → Bürgschaftsbank Bremen/]);
   await zoom(page, "out");
   await expect(others).not.toHaveCount(0);
-  await expect(lines).not.toHaveCount(1);
+  await expect.poll(() => lines.count()).toBeGreaterThan(1);
 });
 
 test("Auf dem Handy erscheint die Gesamtansicht erst, wenn das Netz verschoben ist", async ({
