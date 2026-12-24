@@ -4,8 +4,13 @@ import { atlas, reference, regionalOverview } from "../src/model.ts";
 import { loadSparkassenUniverse } from "../src/sparkassen.ts";
 import data from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
+import mecklenburg from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 
-const area = { association: "osv", region: "Sachsen-Anhalt" };
+const area = {
+  association: "osv",
+  region: "Sachsen-Anhalt",
+  elsewhere: mecklenburg.entries.flatMap((e) => e.id ?? []),
+};
 const link = (source: string, target: string) => {
   const found = atlas.graph.relationships.find(
     (r) => r.source === source && r.target === target,

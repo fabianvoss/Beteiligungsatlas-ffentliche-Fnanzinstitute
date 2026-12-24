@@ -102,7 +102,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   // The view stays when the focus changes and on the way back.
   await choose("NORD/LB");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(figures).toHaveCount(20);
+  await expect(figures).toHaveCount(21);
   expect((await figures.allInnerTexts()).sort()).toEqual(
     [
       "11,89 %",
@@ -125,6 +125,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
       "20,00 %",
       "7,35 %",
       "offen",
+      "26,00 %",
     ].sort(),
   );
   expect(await dashes(line("Land Niedersachsen", "NORD/LB"))).not.toBe("none");
@@ -318,7 +319,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, ein 
   await expect(toggle).toHaveAccessibleDescription("");
   // Its 25 Sparkassen stand there themselves, beside twenty-one holdings. The net
   // is dense, so which figures find room depends on the picture.
-  await expect(network.locator(".edge")).toHaveCount(46);
+  await expect(network.locator(".edge")).toHaveCount(47);
   await expect(
     line("Sparkasse Hannover", "SVN").locator("title"),
   ).toContainText("16,66 %");
@@ -402,7 +403,7 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   await page.goto(url);
   const { choose, toggle, figures, network } = parts(page);
   for (const [name, count] of [
-    ["NORD/LB", 20],
+    ["NORD/LB", 21],
     ["Land Baden-Württemberg", 8],
     ["L-Bank", 8],
     ["Austria Beteiligung", 4],

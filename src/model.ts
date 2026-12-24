@@ -21,6 +21,8 @@ import sicherungssystem from "../data/sicherungssystem-2025-12-31.json" with { t
 import bremenHamburg from "../data/bremen-hamburg-2025-12-31.json" with { type: "json" };
 import schleswigHolstein from "../data/schleswig-holstein-2025-12-31.json" with { type: "json" };
 import schleswigHolsteinUniverse from "../data/universe/sparkassen-schleswig-holstein-2025-12-31.json" with { type: "json" };
+import mecklenburgVorpommern from "../data/mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
+import mecklenburgVorpommernUniverse from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
@@ -30,11 +32,11 @@ import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
-    // The historical stand records no shares in the SVN, so none are open there.
+    // The historical stand records no shares in the SVN or SZV, so none are open there.
     snapshot: {
       ...snapshot,
       institutions: snapshot.institutions.map((institution) =>
-        institution.id === "svn"
+        institution.id === "svn" || institution.id === "szv"
           ? { ...institution, structure: "entfällt" }
           : institution,
       ),
@@ -71,6 +73,7 @@ const versions = loadAtlasVersions([
       sicherungssystem,
       bremenHamburg,
       schleswigHolstein,
+      mecklenburgVorpommern,
       sachsenAnhalt,
     ),
   },
@@ -99,10 +102,19 @@ if (schleswigHolsteinUniverse !== null)
     association: "sgvsh",
     region: "Schleswig-Holstein",
   });
+if (mecklenburgVorpommernUniverse !== null)
+  loadSparkassenUniverse(versions.current, mecklenburgVorpommernUniverse, {
+    association: "szv",
+    region: "Mecklenburg-Vorpommern",
+  });
 if (sachsenAnhaltUniverse !== null)
   loadSparkassenUniverse(versions.current, sachsenAnhaltUniverse, {
     association: "osv",
     region: "Sachsen-Anhalt",
+    // The OSV spans several Länder. The fixture has no universe files.
+    elsewhere: mecklenburgVorpommernUniverse?.entries.flatMap(
+      (e) => e.id ?? [],
+    ),
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
