@@ -6,6 +6,7 @@ import {
   neighborhood,
   placeNames,
   spacing,
+  spread,
   type Point,
 } from "../src/layout.ts";
 import type { Graph, Institution } from "../src/atlas.ts";
@@ -283,4 +284,59 @@ test("Namen weichen Prozentwerten, fremden Symbolen und einander aus und bleiben
     for (const other of others) assert.ok(!meet(name, other), nodes[i].id);
     assert.ok(name.x >= 50 && name.x <= view.width - 50, nodes[i].id);
   });
+});
+
+const shared = (a: Point, b: Point) =>
+  Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 24;
+
+const figure = (id: string, to: Point) => ({
+  id,
+  share: 0.5,
+  at: (share: number) => ({ x: to.x * share, y: to.y * share }),
+  width: 60,
+  height: 24,
+});
+
+test("Freie Zahlen bleiben an ihrem Platz", () => {
+  const places = spread(
+    [figure("a", { x: 300, y: 0 }), figure("b", { x: -300, y: 0 })],
+    [],
+  );
+  assert.deepEqual(places.get("a"), { x: 150, y: 0 });
+  assert.deepEqual(places.get("b"), { x: -150, y: 0 });
+});
+
+test("Sich deckende Zahlen weichen entlang ihrer Linie aus", () => {
+  const places = spread(
+    [figure("a", { x: 300, y: 20 }), figure("b", { x: 300, y: -20 })],
+    [],
+  );
+  const [a, b] = [places.get("a")!, places.get("b")!];
+  assert.ok(!shared(a, b));
+  assert.deepEqual(a, { x: 150, y: 10 });
+  assert.ok(Math.abs(b.y / b.x + 20 / 300) < 1e-9, "auf der eigenen Linie");
+});
+
+test("Zahlen halten die Symbole frei", () => {
+  const symbol = { x: 150, y: 0, width: 40, height: 40 };
+  const place = spread([figure("a", { x: 300, y: 0 })], [symbol]).get("a")!;
+  assert.ok(Math.abs(place.x - symbol.x) >= 50);
+});
+
+test("Ein Name lässt eine unbeschriftete Klickfläche frei", () => {
+  const label = {
+    id: "a",
+    symbol: { x: 100, y: 100, width: 40, height: 40 },
+    width: 80,
+    height: 16,
+    side: "south" as const,
+  };
+  const view = { width: 400, height: 400 };
+  const gap = { beside: 13, above: 10 };
+  const free = placeNames([label], [], view, gap).get("a")!;
+  const target = { ...free, width: 24, height: 24 };
+  const moved = placeNames([label], [], view, gap, [target]).get("a")!;
+  assert.ok(
+    Math.abs(moved.x - target.x) >= 52 || Math.abs(moved.y - target.y) >= 20,
+  );
 });

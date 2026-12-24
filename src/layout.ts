@@ -411,6 +411,12 @@ export type Label = {
 };
 
 /** The area that both cover, with a little air between them. */
+function holds(box: Box, { x, y }: Point) {
+  return (
+    Math.abs(box.x - x) < box.width / 2 && Math.abs(box.y - y) < box.height / 2
+  );
+}
+
 function overlap(a: Box, b: Box) {
   const x = (a.width + b.width) / 2 + 2 - Math.abs(a.x - b.x);
   const y = (a.height + b.height) / 2 + 2 - Math.abs(a.y - b.y);
@@ -426,6 +432,8 @@ export function placeNames(
   figures: Box[],
   view: { width: number; height: number },
   gap: { beside: number; above: number },
+  /** Click areas without a figure. A name rather leaves them free. */
+  targets: Box[] = [],
 ) {
   const placed = new Map<string, Box>();
   const outside = ({ x, y, width, height }: Box) => {
@@ -452,27 +460,30 @@ export function placeNames(
     ];
     const half = width / 2;
     const slide = Math.max(0, half - symbol.width / 2);
-    return [0, -1, 1].flatMap((shift) =>
-      sides.map((place): Box => {
-        if (place === "left" || place === "right")
+    // Where the near places are all taken, a name may stand a line further out.
+    return [0, 1].flatMap((out) =>
+      [0, -1, 1].flatMap((shift) =>
+        sides.map((place): Box => {
+          if (place === "left" || place === "right")
+            return {
+              x: symbol.x + (place === "left" ? -1 : 1) * (dx + out * height),
+              y: symbol.y + (shift * (symbol.height + height)) / 3,
+              width,
+              height,
+            };
+          const x = symbol.x + shift * slide;
+          // Slide along the edge of the picture, but stay beside the symbol.
+          const kept = Math.min(view.width - half, Math.max(half, x));
           return {
-            x: symbol.x + (place === "left" ? -dx : dx),
-            y: symbol.y + (shift * (symbol.height + height)) / 3,
+            x: inside
+              ? Math.min(symbol.x + slide, Math.max(symbol.x - slide, kept))
+              : x,
+            y: symbol.y + (place === "north" ? -1 : 1) * (dy + out * height),
             width,
             height,
           };
-        const x = symbol.x + shift * slide;
-        // Slide along the edge of the picture, but stay beside the symbol.
-        const kept = Math.min(view.width - half, Math.max(half, x));
-        return {
-          x: inside
-            ? Math.min(symbol.x + slide, Math.max(symbol.x - slide, kept))
-            : x,
-          y: symbol.y + (place === "north" ? -dy : dy),
-          width,
-          height,
-        };
-      }),
+        }),
+      ),
     );
   }
   const options = labels.map((label) => {
@@ -486,6 +497,9 @@ export function placeNames(
         (inside ? 4 * outside(box) : 0) +
         // A covered figure weighs more than anything else.
         1e6 * figures.filter((figure) => overlap(box, figure)).length +
+        1e3 * targets.filter((target) => overlap(box, target)).length +
+        // A name over the middle of a symbol would take its click.
+        1e3 * labels.filter(({ symbol }) => holds(box, symbol)).length +
         labels.reduce(
           (sum, { id, symbol }) =>
             id === label.id ? sum : sum + 4 * overlap(box, symbol),
@@ -508,4 +522,45 @@ export function placeNames(
       placed.set(id, best.box);
     });
   return new Map([...placed].map(([id, { x, y }]) => [id, { x, y }]));
+}
+
+/** The area that two boxes share. */
+const covered = (a: Box, b: Box) =>
+  Math.max(0, (a.width + b.width) / 2 - Math.abs(a.x - b.x)) *
+  Math.max(0, (a.height + b.height) / 2 - Math.abs(a.y - b.y));
+
+/**
+ * Places for figures that each may move along their own line. A figure keeps
+ * its preferred share of the line unless it would cover an earlier figure or a
+ * symbol there; then it takes the nearest free share, or else the least covered.
+ */
+export function spread(
+  figures: {
+    id: string;
+    share: number;
+    at: (share: number) => Point;
+    width: number;
+    height: number;
+  }[],
+  symbols: Box[],
+) {
+  const taken = [...symbols];
+  return new Map(
+    figures.map(({ id, share, at, width, height }) => {
+      let best: Box | undefined,
+        least = Infinity;
+      for (let i = 0; i <= 24; i++) {
+        // 0, 1, -1, 2, -2 and so on, in steps of 3 % of the line.
+        const step = i % 2 ? (i + 1) / 2 : -i / 2;
+        const next = share + step * 0.03;
+        if (step && (next < 0.22 || next > 0.84)) continue;
+        const box = { ...at(next), width, height };
+        const sum = taken.reduce((sum, other) => sum + covered(box, other), 0);
+        if (sum < least) [best, least] = [box, sum];
+        if (!sum) break;
+      }
+      taken.push(best!);
+      return [id, { x: best!.x, y: best!.y }];
+    }),
+  );
 }

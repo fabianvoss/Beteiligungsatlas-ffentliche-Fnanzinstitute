@@ -23,6 +23,8 @@ import {
   layout,
   neighborhood,
   placeNames,
+  spread,
+  type Box,
   type Label,
   type Point,
 } from "./layout.ts";
@@ -117,6 +119,14 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
     path: `M ${from.x} ${from.y} L ${from.x + x * end} ${from.y + y * end}`,
     control: from,
     label,
+    /** A figure may move along a straight line if its place is taken. */
+    slide: {
+      share: 0.46,
+      at: (share: number) => ({
+        x: from.x + x * end * share,
+        y: from.y + y * end * share,
+      }),
+    },
   };
 }
 
@@ -293,8 +303,10 @@ export function Network({
           ? 0.64
           : 0.44
         : 0.5;
-    const { x, y } = between(nodes.get(active!)!, nodes.get(other)!, share);
-    return { left: x, top: y };
+    const at = (share: number) =>
+      between(nodes.get(active!)!, nodes.get(other)!, share);
+    const { x, y } = at(share);
+    return { label: { left: x, top: y }, slide: { share, at } };
   };
   const recordedLinks = () =>
     graph.relationships.map((edge) => {
@@ -326,7 +338,7 @@ export function Network({
         id: "total " + t.source + " " + t.target,
         kind: t.kind,
         style: t.style,
-        drawn: drawn && { ...drawn, label: totalLabel(t) },
+        drawn: drawn && { ...drawn, ...totalLabel(t) },
         caption: (t.value && (
           <span>
             {t.before && <small>{t.before}</small>}
@@ -406,25 +418,66 @@ export function Network({
   });
   const sizeOf = (key: string) => sizes.get(key) ?? { width: 0, height: 0 };
   const beside = narrow ? 13 : 21;
-  const labels = placeNames(
-    named.map((node) => ({
-      id: node.id,
-      symbol: {
-        x: node.x - view.x,
-        y: node.y - view.y,
-        ...sizeOf("symbol " + node.id),
-      },
-      ...sizeOf("name " + node.id),
-      side: sideOf(node),
-    })),
-    figures.map(({ id, label }) => ({
+  const symbolOf = (node: (typeof named)[number]) => ({
+    x: node.x,
+    y: node.y,
+    ...sizeOf("symbol " + node.id),
+  });
+  const namesBeside = (occupied: Box[], targets: Box[] = []) =>
+    placeNames(
+      named.map((node) => ({
+        id: node.id,
+        symbol: { ...symbolOf(node), x: node.x - view.x, y: node.y - view.y },
+        ...sizeOf("name " + node.id),
+        side: sideOf(node),
+      })),
+      occupied,
+      { width, height },
+      { beside, above: 10 },
+      targets,
+    );
+  // Figures give way along their lines to each other, to symbols and to
+  // names; names then avoid the figures. A second round settles what the first
+  // one left covered.
+  let labels = namesBeside([]);
+  let moved = new Map<string, Point>();
+  // The click areas of lines without a figure.
+  const bare = links
+    .filter((l) => l.direct && !(detailed && l.caption))
+    .map(({ label }) => ({
       x: label.left - view.x,
       y: label.top - view.y,
-      ...sizeOf("figure " + id),
-    })),
-    { width, height },
-    { beside, above: 10 },
-  );
+      width: 24,
+      height: 24,
+    }));
+  const placeOf = ({ id, label }: (typeof links)[number]) => {
+    const place = moved.get(id);
+    return place ? { left: place.x, top: place.y } : label;
+  };
+  for (let round = 0; round < 2; round++) {
+    moved = spread(
+      figures.flatMap((l) =>
+        "slide" in l && l.slide
+          ? [{ id: l.id, ...l.slide, ...sizeOf("figure " + l.id) }]
+          : [],
+      ),
+      named.flatMap((node) => {
+        const { x, y } = labels.get(node.id)!;
+        return [
+          symbolOf(node),
+          { x: x + view.x, y: y + view.y, ...sizeOf("name " + node.id) },
+        ];
+      }),
+    );
+    labels = namesBeside(
+      figures.map((link) => ({
+        x: placeOf(link).left - view.x,
+        y: placeOf(link).top - view.y,
+        ...sizeOf("figure " + link.id),
+      })),
+      bare,
+    );
+  }
   return (
     <>
       <div
@@ -541,7 +594,7 @@ export function Network({
                     }
                     style={
                       {
-                        ...link.label,
+                        ...placeOf(link),
                         "--tint": relationshipColors[link.kind],
                       } as CSSProperties
                     }
