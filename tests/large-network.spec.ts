@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import { mount } from "./render.ts";
 import type { Graph } from "../src/atlas.ts";
 
 async function renderNetwork(
@@ -16,19 +17,10 @@ async function renderNetwork(
     minify: true,
     define: { "process.env.NODE_ENV": '"production"' },
   });
-  await page.setContent('<div id="root"></div>');
-  if (fixture)
-    await page
-      .locator("#root")
-      .evaluate(
-        (root, data) => root.setAttribute("data-graph", JSON.stringify(data)),
-        fixture,
-      );
-  for (const file of outputFiles) {
-    if (file.path.endsWith(".css"))
-      await page.addStyleTag({ content: style(file.text) });
-    else await page.addScriptTag({ content: file.text });
-  }
+  await mount(page, outputFiles, {
+    style,
+    root: fixture && JSON.stringify(fixture),
+  });
 }
 
 // The hub's distance in pixels from the middle of the overview.

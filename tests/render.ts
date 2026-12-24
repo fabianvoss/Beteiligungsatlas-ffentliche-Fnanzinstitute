@@ -31,15 +31,28 @@ export async function renderAtlas(page: Page, fixture: object) {
       },
     ],
   });
-  // As in the built page: without it a phone lays the page out 980 px wide.
+  await mount(page, outputFiles);
+}
+
+/** The bundled styles and script on a page set up like the built one. */
+export async function mount(
+  page: Page,
+  outputFiles: { path: string; text: string }[],
+  { style = (css: string) => css, root = "" } = {},
+) {
+  // Without the viewport meta a phone lays the page out 980 px wide.
   await page.setContent(
-    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div>',
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div>`,
   );
-  // Styles first, as in the built page: a canvas must not be drawn before the
-  // browser knows the font it is meant to carry.
+  if (root)
+    await page
+      .locator("#root")
+      .evaluate((el, data) => el.setAttribute("data-graph", data), root);
+  // Styles first: a canvas must not be drawn before the browser knows the font
+  // it is meant to carry.
   for (const file of outputFiles)
     if (file.path.endsWith(".css"))
-      await page.addStyleTag({ content: file.text });
+      await page.addStyleTag({ content: style(file.text) });
   for (const file of outputFiles)
     if (!file.path.endsWith(".css"))
       await page.addScriptTag({ content: file.text });

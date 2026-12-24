@@ -3,41 +3,47 @@ import { pathToFileURL } from "node:url";
 
 const url = pathToFileURL("dist/index.html").href;
 const variants: Record<string, string> = {
-  now: "",
-  before:
-    ".links{will-change:auto!important;contain:none!important}.glint{animation-play-state:running!important}",
-  "no-glint": ".glint{display:none!important}",
+  base: "",
+  "no-listed-inset": ".space .planet.listed{box-shadow:none!important}",
+  "no-planet-shadow": ".planet,.planet:before{box-shadow:none!important}",
+  "no-text-shadow": "*{text-shadow:none!important}",
+  "no-backdrop":
+    "*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+  "no-stage": ".stage{background:#05101f!important}",
+  "no-tint-bg": ".planet{background:#0c0e1b!important}",
 };
 
-test("diag frames", async ({ page }) => {
-  test.setTimeout(90000);
+test("diag clicks", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(url);
-  const search = page.getByRole("searchbox");
-  const measure = async (label: string) => {
-    for (const [name, css] of Object.entries(variants)) {
-      const ms = await page.evaluate(async (css) => {
-        const style = document.head.appendChild(
-          document.createElement("style"),
-        );
-        style.textContent = css;
-        const frame = () => new Promise(requestAnimationFrame);
-        for (let i = 0; i < 3; i++) await frame();
+  const toggle = page.getByRole("button", {
+    name: "Mittelbare Beteiligungen anzeigen",
+  });
+  for (const name of ["SVN", "Land Niedersachsen"]) {
+    await page.getByRole("searchbox").fill(name);
+    await page.getByRole("searchbox").press("Enter");
+    await page.waitForTimeout(1000);
+    for (const [label, css] of Object.entries(variants)) {
+      const style = await page.addStyleTag({ content: css || "a{}" });
+      let script = 0,
+        start = Date.now();
+      for (let i = 0; i < 4; i++) await toggle.click();
+      const click = (Date.now() - start) / 4;
+      script = await page.evaluate(async () => {
+        const button = document.querySelector<HTMLElement>(
+          "button[aria-pressed][aria-describedby], .holdings button",
+        )!;
         const start = performance.now();
-        let n = 0;
-        while (performance.now() - start < 2000) (await frame(), n++);
-        style.remove();
-        return Math.round((performance.now() - start) / n);
-      }, css);
-      console.log("FRAME", label, name, ms);
+        for (let i = 0; i < 4; i++) {
+          button.click();
+          await new Promise((r) => setTimeout(r));
+          document.body.getBoundingClientRect();
+        }
+        return (performance.now() - start) / 4;
+      });
+      console.log("CLICK", name, label, Math.round(click), Math.round(script));
+      await style.evaluate((el) => (el as Element).remove());
     }
-  };
-  for (const name of ["NORD/LB", "SVN"]) {
-    await search.fill(name);
-    await search.press("Enter");
-    await page.waitForTimeout(1500);
-    await measure(name);
   }
-  await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await page.waitForTimeout(1500);
-  await measure("dialog");
 });
