@@ -23,3 +23,7 @@ Alle vom 2026-12-23.
 - **2026-12-23**: Ein Nutzungslimit unterbrach alle Sitzungen für rund drei Stunden. Ein geplanter Termin kurz nach dem Zurücksetzen stößt sie wieder an; Recherchen pushen Zwischenstände früh.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-24**: Rückblick auf #48 (PR #79). Zwei Muster traten nicht zum ersten Mal auf:
+  - „Nicht gefunden“ und „nicht abrufbar“ sind die unsichersten Aussagen einer Recherche. Die unabhängige Prüfung fand alle acht Oldenburger Anteile in einem Bericht, den die Notiz als nicht abrufbar führte. Prüfaufträge nennen deshalb die offenen Punkte ausdrücklich und lassen selbst danach suchen, auch in anderen Jahrgängen.
+  - Drei Läufe der CI waren rot, weil Beschriftungen lokal nur um Bruchteile eines Pixels passten. Knappe Fälle vor dem Push mit breiterer Schrift messen, siehe [Dichte Netze](dichte-netze.md).
