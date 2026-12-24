@@ -17,6 +17,8 @@ import sparkassenNiedersachsen from "../data/sparkassen-niedersachsen-2025-12-31
 import nbank from "../data/nbank-2025-12-31.json" with { type: "json" };
 import vgh from "../data/vgh-2025-12-31.json" with { type: "json" };
 import nordlbBeteiligungen from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import mecklenburgVorpommern from "../data/mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
+import mecklenburgVorpommernUniverse from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -24,11 +26,11 @@ import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
-    // The historical stand records no shares in the SVN, so none are open there.
+    // The historical stand records no shares in the SVN or SZV, so none are open there.
     snapshot: {
       ...snapshot,
       institutions: snapshot.institutions.map((institution) =>
-        institution.id === "svn"
+        institution.id === "svn" || institution.id === "szv"
           ? { ...institution, structure: "entfällt" }
           : institution,
       ),
@@ -61,6 +63,7 @@ const versions = loadAtlasVersions([
       nbank,
       vgh,
       nordlbBeteiligungen,
+      mecklenburgVorpommern,
     ),
   },
 ]);
@@ -83,6 +86,11 @@ export const regionalOverview = historical ? undefined : currentOverview;
 // The synthetic browser fixture replaces universe files with null.
 if (sparkassenUniverse !== null)
   loadSparkassenUniverse(versions.current, sparkassenUniverse);
+if (mecklenburgVorpommernUniverse !== null)
+  loadSparkassenUniverse(versions.current, mecklenburgVorpommernUniverse, {
+    association: "szv",
+    region: "Mecklenburg-Vorpommern",
+  });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
 export const euro = (cents: bigint | null) =>

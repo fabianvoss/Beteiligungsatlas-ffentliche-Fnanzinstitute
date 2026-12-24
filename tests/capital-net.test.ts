@@ -373,8 +373,13 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
   // Whoever has a share stands there with it, and nobody stands there twice.
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, supported } = atlas.capitalNet(id);
+    // Two that hold each other stand there once as owner and once as holding.
+    const above = stakes.filter((s) => s.target === id).map((s) => s.source);
     const others = [
-      ...stakes.map((s) => (s.source === id ? s.target : s.source)),
+      ...above,
+      ...stakes
+        .filter((s) => s.source === id && !above.includes(s.target))
+        .map((s) => s.target),
       ...skipped.above,
       ...skipped.below,
       ...supported
@@ -428,7 +433,7 @@ test("Jeder Sparkassenzweckverband ist als solcher gekennzeichnet, kein anderer 
     assert.equal(
       type === "Sparkassenzweckverband",
       kind === "Verband" &&
-        /sparkassenzweckverband|zweckverband der sparkasse/i.test(name ?? ""),
+        /sparkassenzweckverband|zweckverband .*sparkasse/i.test(name ?? ""),
       id,
     );
   }
