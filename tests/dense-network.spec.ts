@@ -95,6 +95,7 @@ test("Auch dichte Nachbarschaften sind auf einen Blick lesbar", async ({
       "DSGV e.V.",
       "VöV Rück",
       "SVN",
+      "SVBW",
       "BWK",
       "Land Hessen",
       "BayernLB",

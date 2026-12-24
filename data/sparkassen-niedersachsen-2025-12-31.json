@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden, Paket 1 bis 5) · Anteile am Stammkapital des SVN",
   "sources": [
     {
@@ -1051,6 +1051,72 @@
       "retrieved": "2026-12-23",
       "from": "2024-12-31",
       "to": "2024-12-31"
+    },
+    {
+      "id": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Celle-Gifhorn-Wolfsburg",
+      "url": "https://www.sparkasse-cgw.de/content/dam/myif/spk-gifhorn-wolfsburg/work/download/de/ihre-sparkasse/Gesch%C3%A4ftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "zv-nienburg-aenderung-2025",
+      "title": "4. Änderung der Verbandsordnung für den Sparkassenzweckverband Nienburg vom 20. März 2025 · Die Harke vom 27. März 2025",
+      "publisher": "Die Harke (Bekanntmachung), abrufbar bei der Samtgemeinde Weser-Aue",
+      "url": "https://www.weser-aue.de/downloads/datei/ODJlNzUxYjBkNzU2MzE3NnBXRkFNa1VCSjdlQllDSW9uWFNIYzljZ0JqMEZ4M3pVd0ZyQ0VUZVI5V21RS1RjOXd3RjJLaHVBRTQ1V1NKWkliem9hNG5DSzhSMDY4VFUwOVBrRTZldGZSc1NOQWlSODFJOW5IT0lXeThOSHRLeU9YV0N2ZGo1L2R3dHVVVk40RWZXSitlZU11cEJSR3VtWlVLY1RCRDhEcWdLVjRpd0J6cTRpeEVIcFE3dmlLeDNPd1h6NGFMWjF4dC9IZ1dpTA",
+      "version": "2025-03-20",
+      "published": "2025-03-27",
+      "retrieved": "2026-12-24",
+      "from": "2025-04-01",
+      "to": null
+    },
+    {
+      "id": "stadt-goettingen-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht 2025 (Januar 2026, Redaktionsschluss 31. Dezember 2025)",
+      "publisher": "Stadt Göttingen",
+      "url": "https://www.goettingen.de/downloads/datei/ODc3YzYyMjIwMzRiOTYyMVNuek1ycG1kOWdKYU10cUF1M2RRZDg4S3U2SVcrT2tRdE91L1o3KzRPbGpIQURudklNbzRkaEJrYy9HZjNaSnFzZUEvU1R4Sy9TdjdoSmZJZDZBVm5DakZ6VlcrNmloVzk2QkNEQnMvU2xjSFdVTTZqaytLVThGUTQ1dmR3am5xZkJmaGR1TVdWcGxkdFA0U3M2QU1oQT09",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-verbandsordnung-2026",
+      "title": "Verbandsordnung für den Sparkassenzweckverband Göttingen vom 29. Oktober 2026",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/dokumente/verbandsordnung/",
+      "version": "2026-10-29",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lk-ammerland-haushalt-2026",
+      "title": "Haushalt 2026 · Beteiligungsbericht, Abschnitt 3.8 Sparkassenzweckverband Oldenburg",
+      "publisher": "Landkreis Ammerland",
+      "url": "https://ammerland.de/media/custom/3047_1127_1.PDF?1772023148=",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "stadt-nienburg-vorlage-11-128-2021",
+      "title": "Vorlage 11/128/2021 · Entsendung von Mitgliedern in die Verbandsversammlung des Sparkassenzweckverbandes Nienburg",
+      "publisher": "Stadt Nienburg/Weser",
+      "url": "https://ratsinfo.nienburg.de/bineu/vo0050.php?__kvonr=50953",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2219,6 +2285,26 @@
             "extract": "Träger (§ 5, 30 NSpG) ist der Sparkassenzweckverband Celle-Gifhorn-Wolfsburg."
           }
         ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Gifhorn."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Gifhorn",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Gifhorn."
+          }
+        ]
       }
     },
     {
@@ -2287,7 +2373,19 @@
           "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "zv-nienburg-aenderung-2025",
+          "location": "Einleitung · PDF-S. 1",
+          "extract": "Änderung der Verbandsordnung für den Sparkassenzweckverband Nienburg vom 22. August 2013 in der Fassung der 3. Änderung vom 18. Oktober 2021"
+        },
+        {
+          "source": "stadt-nienburg-vorlage-11-128-2021",
+          "location": "Sachdarstellung und Anlage",
+          "extract": "Anlage: Verbandsordnung für den Sparkassenzweckverband Nienburg vom 22. August 2013 in der Fassung 3. Änderung vom 18.10.2021 - nur online einsehbar in der Gremieninfo",
+          "asOf": null
+        }
+      ],
       "structure": "nicht erfasst",
       "function": {
         "value": "Träger der Sparkasse Nienburg",
@@ -2296,6 +2394,26 @@
             "source": "spk-nienburg-satzung-2018",
             "location": "§ 1 Abs. 3 · PDF-S. 2",
             "extract": "Träger (§§ 5, 30 NSpG) ist der Sparkassenzweckverband Nienburg."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Nienburg/Weser und ist ebenfalls Mitglied des Sparkassenverbands Niedersachsen."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Nienburg/Weser",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Nienburg/Weser und ist ebenfalls Mitglied des Sparkassenverbands Niedersachsen."
           }
         ]
       }
@@ -5033,6 +5151,426 @@
           }
         ]
       }
+    },
+    {
+      "id": "gemeinde-bothel",
+      "short": "Gemeinde Bothel",
+      "name": "Gemeinde Bothel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-brockel",
+      "short": "Gemeinde Brockel",
+      "name": "Gemeinde Brockel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-fintel",
+      "short": "Gemeinde Fintel",
+      "name": "Gemeinde Fintel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-helvesiek",
+      "short": "Gemeinde Helvesiek",
+      "name": "Gemeinde Helvesiek",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-hemslingen",
+      "short": "Gemeinde Hemslingen",
+      "name": "Gemeinde Hemslingen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-lauenbrueck",
+      "short": "Gemeinde Lauenbrück",
+      "name": "Gemeinde Lauenbrück",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-scheessel",
+      "short": "Gemeinde Scheeßel",
+      "name": "Gemeinde Scheeßel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-stemmen",
+      "short": "Gemeinde Stemmen",
+      "name": "Gemeinde Stemmen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-vahlde",
+      "short": "Gemeinde Vahlde",
+      "name": "Gemeinde Vahlde",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-elsdorf",
+      "short": "Gemeinde Elsdorf",
+      "name": "Gemeinde Elsdorf",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-gyhum",
+      "short": "Gemeinde Gyhum",
+      "name": "Gemeinde Gyhum",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-gifhorn",
+      "short": "Landkreis Gifhorn",
+      "name": "Landkreis Gifhorn",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+          "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-celle",
+      "short": "Landkreis Celle",
+      "name": "Landkreis Celle",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+          "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-celle",
+      "short": "Stadt Celle",
+      "name": "Stadt Celle",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+          "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-wolfsburg",
+      "short": "Stadt Wolfsburg",
+      "name": "Stadt Wolfsburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+          "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "landkreis-nienburg",
+      "short": "Landkreis Nienburg/Weser",
+      "name": "Landkreis Nienburg/Weser",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-nienburg",
+      "short": "Stadt Nienburg/Weser",
+      "name": "Stadt Nienburg/Weser",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-landesbergen",
+      "short": "Gemeinde Landesbergen",
+      "name": "Gemeinde Landesbergen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-leese",
+      "short": "Gemeinde Leese",
+      "name": "Gemeinde Leese",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-pennigsehl",
+      "short": "Gemeinde Pennigsehl",
+      "name": "Gemeinde Pennigsehl",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-raddestorf",
+      "short": "Gemeinde Raddestorf",
+      "name": "Gemeinde Raddestorf",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "stadt-rehburg-loccum",
+      "short": "Stadt Rehburg-Loccum",
+      "name": "Stadt Rehburg-Loccum",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "flecken-steyerberg",
+      "short": "Flecken Steyerberg",
+      "name": "Flecken Steyerberg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-stolzenau",
+      "short": "Gemeinde Stolzenau",
+      "name": "Gemeinde Stolzenau",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "flecken-wiedensahl",
+      "short": "Flecken Wiedensahl",
+      "name": "Flecken Wiedensahl",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "flecken-diepenau",
+      "short": "Flecken Diepenau",
+      "name": "Flecken Diepenau",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "flecken-uchte",
+      "short": "Flecken Uchte",
+      "name": "Flecken Uchte",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "gemeinde-warmsen",
+      "short": "Gemeinde Warmsen",
+      "name": "Gemeinde Warmsen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "spk-nienburg-geschaeftsbericht-2025",
+          "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+          "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst"
     }
   ],
   "relationships": [
@@ -5773,7 +6311,7 @@
         ]
       },
       "context": [],
-      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Die elf Mitgliedsgemeinden sind in § 1 Abs. 1 der Verbandsordnung genannt, ihre Mitgliedschaften sind noch offen."
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden."
     },
     {
       "id": "sparkasse-scheessel-svn",
@@ -5807,7 +6345,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Die Mitgliedsgemeinden des Zweckverbands sind noch offen. Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; das Inhaltsverzeichnis 2006 des Amtsblatts Rotenburg nennt eine Satzung der Sparkasse Scheeßel vom 07.09.2006 (S. 319), ihr Text ist nicht abgerufen."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021. In den Amtsblättern des Landkreises Rotenburg von der Ausgabe 22/2021 bis Ende 2025 wurde keine Änderung der Verbandsordnung gefunden. Sitz und Verbandsmitgliedschaft der Sparkasse sind nur durch die DSGV-Rangliste belegt; das Inhaltsverzeichnis 2006 des Amtsblatts Rotenburg nennt eine Satzung der Sparkasse Scheeßel vom 07.09.2006 (S. 319), ihr Text ist nicht abgerufen."
     },
     {
       "id": "kreissparkasse-diepholz-svn",
@@ -6215,7 +6753,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 01.09.2019. Die Verbandsordnung vom 30.04.2019 wurde nicht gefunden; die Mitglieder des Zweckverbands sind offen. In den Amtsblättern des Landkreises Gifhorn und der Stadt Wolfsburg 2019–2025 wurde keine Änderung der Sparkassensatzung gefunden."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Satzung gilt seit 01.09.2019. Die Verbandsordnung vom 30.04.2019 wurde nicht im Wortlaut gefunden. In den Amtsblättern des Landkreises Gifhorn und der Stadt Wolfsburg 2019–2025 wurde keine Änderung der Sparkassensatzung gefunden."
     },
     {
       "id": "sparkasse-nienburg-svn",
@@ -6265,7 +6803,7 @@
         ]
       },
       "context": [],
-      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung in der Fassung vom 12.07.2018 wurde am 31.07.2018 in „Die Harke“ und der „Kreiszeitung“ bekannt gemacht; das Inkrafttreten der 2. Änderung ist nicht sicher belegt. In den Amtsblättern des Landkreises Nienburg seit Beginn des Online-Archivs am 10.11.2021 wurde keine Änderungssatzung gefunden; die Zeit davor und die Tageszeitungen sind nicht geprüft. Die Mitglieder des Zweckverbands sind offen."
+      "open": "Aus der Trägerschaft folgt keine Kapitalquote. Die Sparkassensatzung in der Fassung vom 12.07.2018 wurde am 31.07.2018 in „Die Harke“ und der „Kreiszeitung“ bekannt gemacht; das Inkrafttreten der 2. Änderung ist nicht sicher belegt. In den Amtsblättern des Landkreises Nienburg seit Beginn des Online-Archivs am 10.11.2021 wurde keine Änderungssatzung gefunden; die Zeit davor und die Tageszeitungen sind nicht geprüft."
     },
     {
       "id": "sparkasse-goettingen-svn",
@@ -6366,9 +6904,15 @@
           "location": "Meldung vom 12.03.2026",
           "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
           "asOf": null
+        },
+        {
+          "source": "zv-goettingen-verbandsordnung-2026",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: • Landkreis Göttingen 50 % • Stadt Göttingen 50 %.",
+          "asOf": null
         }
       ],
-      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
+      "open": "Im Beteiligungsbericht im Haushalt 2025/2026 und im Jahresabschluss 2024 des Landkreises wurde der Zweckverband nicht gefunden. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war nicht mehr abrufbar, die Anteile bleiben deshalb offen; die Fassung vom 29.10.2026 nennt je 50 %. Die Mitgliedschaft des Zweckverbands im Verband ist nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht."
     },
     {
       "id": "stadt-goettingen-zv-sparkasse-goettingen",
@@ -6390,6 +6934,18 @@
       },
       "context": [
         {
+          "source": "stadt-goettingen-beteiligungsbericht-2025",
+          "location": "Vorbemerkungen · PDF-S. 6",
+          "extract": "ebenfalls zu 50 % über den Sparkassenzweckverband an der Sparkasse Göttingen.",
+          "asOf": null
+        },
+        {
+          "source": "stadt-goettingen-beteiligungsbericht-2025",
+          "location": "Vorwort · PDF-S. 2",
+          "extract": "Zum Stichtag 31. Dezember 2024",
+          "asOf": null
+        },
+        {
           "source": "zv-goettingen-meldung-2024",
           "location": "Meldung vom 28.08.2024",
           "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 19.08.2024 eine neue Verbandsordnung beschlossen",
@@ -6400,9 +6956,15 @@
           "location": "Meldung vom 12.03.2026",
           "extract": "Die Verbandsversammlung des Sparkassenzweckverbandes Göttingen hat am 29.09.2025 eine neue Verbandsordnung beschlossen.",
           "asOf": null
+        },
+        {
+          "source": "zv-goettingen-verbandsordnung-2026",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "An dem Verband sind die Verbandsmitglieder wie folgt beteiligt: • Landkreis Göttingen 50 % • Stadt Göttingen 50 %.",
+          "asOf": null
         }
       ],
-      "open": "Belegt durch den Geschäftsbericht 2025. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war unter der Adresse der Verbandsordnung nicht mehr abrufbar; dort steht die Fassung vom 29.10.2026. Die Beteiligungsverhältnisse am Stichtag und die Mitgliedschaft des Zweckverbands im Verband sind deshalb nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht. Dass am Stichtag die Fassung von 2024 galt, stützt sich auf die Meldungen des Zweckverbands vom 28.08.2024 und 12.03.2026."
+      "open": "Der Beteiligungsbericht 2025 der Stadt nennt 50 % zum 31.12.2024. Die am Stichtag geltende Verbandsordnung vom 19.08.2024 war nicht mehr abrufbar, die Anteile bleiben deshalb offen; die Fassung vom 29.10.2026 nennt je 50 %. Die Mitgliedschaft des Zweckverbands im Verband ist nicht erfasst. Eine weitere Verbandsordnung wurde am 29.09.2025 beschlossen, aber erst am 12.03.2026 bekannt gemacht."
     },
     {
       "id": "sparkasse-duderstadt-svn",
@@ -7458,12 +8020,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 648,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Stadt Delmenhorst 6,48"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "stadt-oldenburg-zv-sparkasse-oldenburg",
@@ -7479,12 +8053,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1989,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Stadt Oldenburg 19,89"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-ammerland-zv-sparkasse-oldenburg",
@@ -7500,12 +8086,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1345,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Ammerland 13,45"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-cloppenburg-zv-sparkasse-oldenburg",
@@ -7521,12 +8119,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1616,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Cloppenburg 16,16"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-friesland-zv-sparkasse-oldenburg",
@@ -7542,12 +8152,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 910,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Friesland 9,10"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-oldenburg-zv-sparkasse-oldenburg",
@@ -7563,12 +8185,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1268,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Oldenburg 12,68"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-vechta-zv-sparkasse-oldenburg",
@@ -7584,12 +8218,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 1392,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Vechta 13,92"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "landkreis-wesermarsch-zv-sparkasse-oldenburg",
@@ -7605,12 +8251,24 @@
           }
         ]
       },
-      "context": [],
-      "open": "Belegt durch den Auszug aus dem Bericht über das Geschäftsjahr 2025. Sparkassensatzung und Verbandsordnung wurden nicht im Wortlaut gefunden; gesucht wurde mit Websuchen und auf den Berichtsseiten der LzO. Amtsblätter wurden nicht durchsucht. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
-        "value": null,
-        "evidence": []
-      }
+        "value": 831,
+        "evidence": [
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Landkreis Wesermarsch 8,31"
+          },
+          {
+            "source": "lk-ammerland-haushalt-2026",
+            "location": "Beteiligungsbericht Abschnitt 3.8 · Beteiligungsverhältnis · PDF-S. 41",
+            "extract": "Berechnung der Beteiligungsquote erfolgt gem. § 2 Absatz 3 und 4 der Verbandsordnung und gilt derzeit für die kommunale Wahlperiode 2021 bis 2026."
+          }
+        ]
+      },
+      "roundedShare": true,
+      "context": [],
+      "open": "Die Mitgliedschaft ist durch den Auszug aus dem Bericht über das Geschäftsjahr 2025 belegt, der Anteil durch den Beteiligungsbericht im Haushalt 2026 des Landkreises Ammerland (Verbandsordnung in der Fassung vom 16.12.2021, Wahlperiode 2021 bis 2026). Die Quelle rundet auf zwei Nachkommastellen: Die acht Anteile ergeben gedruckt 99,99 %, die Quelle nennt als Summe 100,00 %. Die Verbandsordnung wurde nicht im Wortlaut gefunden."
     },
     {
       "id": "sparkasse-osnabrueck-svn",
@@ -7973,7 +8631,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Ohne Angabe zu den Anteilen blieben auch die Haushaltspläne 2025 und 2026 und der Beteiligungsbericht 2021 der Stadt Hameln, der Gesamtabschluss 2024 des Landkreises und der Geschäftsbericht 2015 der Sparkasse. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -7994,7 +8652,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Ohne Angabe zu den Anteilen blieben auch die Haushaltspläne 2025 und 2026 und der Beteiligungsbericht 2021 der Stadt Hameln, der Gesamtabschluss 2024 des Landkreises und der Geschäftsbericht 2015 der Sparkasse. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8015,7 +8673,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Ohne Angabe zu den Anteilen blieben auch die Haushaltspläne 2025 und 2026 und der Beteiligungsbericht 2021 der Stadt Hameln, der Gesamtabschluss 2024 des Landkreises und der Geschäftsbericht 2015 der Sparkasse. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8036,7 +8694,7 @@
         ]
       },
       "context": [],
-      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
+      "open": "Belegt durch den Geschäftsbericht 2025. Sparkassensatzung und Verbandsordnung wurden nicht gefunden. In den 161 am 23.12.2026 abgerufenen Ausgaben der Jahresseiten 2021 (ab 04.11.2021) bis 2025 des Amtsblatts des Landkreises Hameln-Pyrmont wurde in der Textebene weder eine Verbandsordnung des Zweckverbands noch eine Sparkassensatzung gefunden; ältere Jahrgänge sind nicht geprüft. Ohne Angabe zu den Anteilen blieben auch die Haushaltspläne 2025 und 2026 und der Beteiligungsbericht 2021 der Stadt Hameln, der Gesamtabschluss 2024 des Landkreises und der Geschäftsbericht 2015 der Sparkasse. Die Anteile der Mitglieder sind nicht erfasst, weil die Verbandsordnung nicht gefunden wurde.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8425,7 +9083,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8447,7 +9105,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8469,7 +9127,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8491,7 +9149,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8513,7 +9171,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8535,7 +9193,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8557,7 +9215,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -8579,7 +9237,7 @@
         ]
       },
       "context": [],
-      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht.",
+      "open": "Verbandsordnung nicht gefunden; Beteiligungsverhältnis, Sitz und eine Mitgliedschaft des Zweckverbands im SVN sind nicht belegt. In den 372 am 23.12.2026 aus den Amtsblatt-Ordnern 2020–2026 des Landkreises Stade abgerufenen PDF wurde in der Textebene „Stade-Altes Land“ nicht gefunden. Ältere Jahrgänge und eigene Veröffentlichungen der Mitgliedskommunen sind nicht durchsucht. Das Online-Amtsblatt des Landkreises Stade beginnt 2020. Die Jahresregister 2018 und 2019 des Amtsblatts des Landkreises Harburg nennen den Verband nicht.",
       "associationShare": {
         "value": null,
         "evidence": []
@@ -9201,18 +9859,713 @@
       },
       "context": [],
       "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+    },
+    {
+      "id": "gemeinde-bothel-zv-sparkasse-scheessel",
+      "source": "gemeinde-bothel",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-brockel-zv-sparkasse-scheessel",
+      "source": "gemeinde-brockel",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-fintel-zv-sparkasse-scheessel",
+      "source": "gemeinde-fintel",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-helvesiek-zv-sparkasse-scheessel",
+      "source": "gemeinde-helvesiek",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-hemslingen-zv-sparkasse-scheessel",
+      "source": "gemeinde-hemslingen",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-lauenbrueck-zv-sparkasse-scheessel",
+      "source": "gemeinde-lauenbrueck",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-scheessel-zv-sparkasse-scheessel",
+      "source": "gemeinde-scheessel",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-stemmen-zv-sparkasse-scheessel",
+      "source": "gemeinde-stemmen",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-vahlde-zv-sparkasse-scheessel",
+      "source": "gemeinde-vahlde",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-elsdorf-zv-sparkasse-scheessel",
+      "source": "gemeinde-elsdorf",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "gemeinde-gyhum-zv-sparkasse-scheessel",
+      "source": "gemeinde-gyhum",
+      "target": "zv-sparkasse-scheessel",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "zv-scheessel-verbandsordnung-2021",
+            "location": "§ 1 Abs. 1 · Amtsblatt S. 289 (PDF-S. 5)",
+            "extract": "Verbandsmitglieder des Zweckverbandes – im Folgenden „Verband“ genannt – sind die Gemeinden a) im Altkreis Rotenburg (Wümme) Bothel, Brockel, Fintel, Helvesiek, Hemslingen, Lauenbrück, Scheeßel, Stemmen und Vahlde. b) im Altkreis Bremervörde Elsdorf und Gyhum."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "zv-scheessel-verbandsordnung-2021",
+          "location": "§ 2 Abs. 3 · Amtsblatt S. 289 (PDF-S. 5)",
+          "extract": "An dem Verband sind die Verbandsmitglieder in dem Verhältnis beteiligt, in dem die Einwohnerzahl des einzelnen Verbandsmitglieds zu der Gesamteinwohnerzahl aller Verbandsmitglieder steht."
+        }
+      ],
+      "open": "Die Verbandsordnung vom 02.11.2021 gilt seit 01.12.2021; in den Amtsblättern des Landkreises Rotenburg bis Ende 2025 wurde keine Änderung gefunden. Das Beteiligungsverhältnis richtet sich nach den Einwohnerzahlen und wird von der Verbandsversammlung festgesetzt; die festgesetzten Anteile sind nicht bekannt."
+    },
+    {
+      "id": "landkreis-gifhorn-zv-sparkasse-celle-gifhorn-wolfsburg",
+      "source": "landkreis-gifhorn",
+      "target": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 30.04.2019 ist im Wortlaut nicht gefunden (Amtsblatt Gifhorn 2019 Nr. 4 bis 9, Amtsblatt Wolfsburg 2019); ein Entwurf liegt im Ratsinformationssystem der Stadt Celle."
+    },
+    {
+      "id": "landkreis-celle-zv-sparkasse-celle-gifhorn-wolfsburg",
+      "source": "landkreis-celle",
+      "target": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2500,
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 30.04.2019 ist im Wortlaut nicht gefunden (Amtsblatt Gifhorn 2019 Nr. 4 bis 9, Amtsblatt Wolfsburg 2019); ein Entwurf liegt im Ratsinformationssystem der Stadt Celle."
+    },
+    {
+      "id": "stadt-celle-zv-sparkasse-celle-gifhorn-wolfsburg",
+      "source": "stadt-celle",
+      "target": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2500,
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 30.04.2019 ist im Wortlaut nicht gefunden (Amtsblatt Gifhorn 2019 Nr. 4 bis 9, Amtsblatt Wolfsburg 2019); ein Entwurf liegt im Ratsinformationssystem der Stadt Celle."
+    },
+    {
+      "id": "stadt-wolfsburg-zv-sparkasse-celle-gifhorn-wolfsburg",
+      "source": "stadt-wolfsburg",
+      "target": "zv-sparkasse-celle-gifhorn-wolfsburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "spk-celle-gifhorn-wolfsburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen der Geschäftstätigkeit · PDF-S. 3",
+            "extract": "An dem Verband sind die Landkreise Gifhorn zu 30 % und Celle zu 25 % sowie die Städte Celle zu 25 % und Wolfsburg zu 20 % beteiligt."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 30.04.2019 ist im Wortlaut nicht gefunden (Amtsblatt Gifhorn 2019 Nr. 4 bis 9, Amtsblatt Wolfsburg 2019); ein Entwurf liegt im Ratsinformationssystem der Stadt Celle."
+    },
+    {
+      "id": "zv-sparkasse-nienburg-svn",
+      "source": "zv-sparkasse-nienburg",
+      "target": "svn",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Nienburg/Weser und ist ebenfalls Mitglied des Sparkassenverbands Niedersachsen."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Rechte und Pflichten aus der Verbandsmitgliedschaft sind nicht untersucht."
+    },
+    {
+      "id": "landkreis-nienburg-zv-sparkasse-nienburg",
+      "source": "landkreis-nienburg",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "stadt-nienburg-zv-sparkasse-nienburg",
+      "source": "stadt-nienburg",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-landesbergen-zv-sparkasse-nienburg",
+      "source": "gemeinde-landesbergen",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-leese-zv-sparkasse-nienburg",
+      "source": "gemeinde-leese",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-pennigsehl-zv-sparkasse-nienburg",
+      "source": "gemeinde-pennigsehl",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-raddestorf-zv-sparkasse-nienburg",
+      "source": "gemeinde-raddestorf",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "stadt-rehburg-loccum-zv-sparkasse-nienburg",
+      "source": "stadt-rehburg-loccum",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "flecken-steyerberg-zv-sparkasse-nienburg",
+      "source": "flecken-steyerberg",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-stolzenau-zv-sparkasse-nienburg",
+      "source": "gemeinde-stolzenau",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "flecken-wiedensahl-zv-sparkasse-nienburg",
+      "source": "flecken-wiedensahl",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "flecken-diepenau-zv-sparkasse-nienburg",
+      "source": "flecken-diepenau",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "flecken-uchte-zv-sparkasse-nienburg",
+      "source": "flecken-uchte",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
+    },
+    {
+      "id": "gemeinde-warmsen-zv-sparkasse-nienburg",
+      "source": "gemeinde-warmsen",
+      "target": "zv-sparkasse-nienburg",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "spk-nienburg-geschaeftsbericht-2025",
+            "location": "Lagebericht 2025 · Grundlagen · PDF-S. 3",
+            "extract": "Träger der Sparkasse Nienburg ist der Sparkassenzweckverband Nienburg, dem der Landkreis Nienburg/Weser, die Stadt Nienburg/Weser sowie die Gemeinden Landesbergen, Leese, Pennigsehl, Raddestorf, Stadt Rehburg-Loccum, Flecken Steyerberg, Stolzenau, Wiedensahl, Flecken Diepenau, Flecken Uchte und Warmsen als Verbandsmitglieder angehören."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "context": [],
+      "open": "Belegt durch den Geschäftsbericht 2025 der Sparkasse. Die Verbandsordnung vom 22.08.2013 in der Fassung der 4. Änderung ist im Volltext nicht gefunden; die Beteiligungsverhältnisse sind deshalb nicht erfasst. Gefunden ist nur die 4. Änderung (Sitzungsladung und Bekanntmachungen, in Kraft seit 01.04.2025). Die Vorlage 11/128/2021 der Stadt Nienburg/Weser nennt dieselben 13 Mitglieder aus der Fusionsvereinbarung von 2000 und verweist auf die Verbandsordnung in der Fassung vom 18.10.2021, die nur in der Gremieninfo einsehbar ist."
     }
   ],
-  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Die Beteiligungsverhältnisse im Sparkassenzweckverband Stade-Altes Land sind nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst. Die Anteile am Stammkapital des SVN zum 31.12.2025 sind für 24 von 37 Sparkassen erfasst, zusammen 65,84 %.",
+  "gaps": "In Niedersachsen sind alle 37 Sparkassen der DSGV-Rangliste 2025 mit unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst. Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen. Ob der Sparkassenzweckverband Oldenburg Mitglied des SVN ist, ist nicht belegt. Stimm- und Organrechte sowie der Haftungsumfang sind noch nicht erfasst. Die Anteile am Stammkapital des SVN zum 31.12.2025 sind für 24 von 37 Sparkassen erfasst, zusammen 65,84 %.",
   "coverage": [
     {
       "region": "Niedersachsen",
       "group": "Sparkassen und kommunale Träger",
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "universe": "Sparkassen im Verbandsgebiet des SVN zum 31.12.2025: 37 Sparkassen der DSGV-Rangliste 2025 (36 mit Kürzel SVN, dazu die Weser-Elbe Sparkasse mit HSGV/SVN), darunter die Sparkasse Harburg-Buxtehude mit Sitz in Hamburg und die Weser-Elbe Sparkasse mit Sitz in Bremerhaven.",
-      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder der Sparkassenzweckverbände Celle-Gifhorn-Wolfsburg, Nienburg und Scheeßel sind offen, ebenso die Beteiligungsverhältnisse in Stade-Altes Land. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; der Abgleich der DSGV-Rangliste mit der SVN-Liste zeigt um den Stichtag keine weitere Fusion; darüber hinaus wurden Fusionen nicht gezielt gesucht.",
+      "reason": "37 von 37 Sparkassen sind mit ihren unmittelbaren Trägern erfasst (Aurich-Norden, Celle-Gifhorn-Wolfsburg, Diepholz, Emsland, Hannover, LeerWittmund, Lüneburg, Nienburg, Rotenburg Osterholz, Scheeßel, Verden, Wilhelmshaven, Barsinghausen, Göttingen, Duderstadt, Osterode am Harz, Hildesheim Goslar Peine, Schaumburg, Northeim, Grafschaft Bentheim, Stade, Oldenburg, Osnabrück, Uelzen Lüchow-Dannenberg, Hameln-Weserbergland, Bersenbrück, Melle, Walsrode, Soltau, Harburg-Buxtehude, Weser-Elbe, Stade-Altes Land, Cuxhaven, Emden, Einbeck, Burgdorf, Bad Pyrmont). Die Braunschweigische Landessparkasse ist zusätzlich als unselbstständige Einheit der NORD/LB erfasst. Die Mitglieder aller 21 Sparkassenzweckverbände sind erfasst; die Anteile am Verband fehlen ganz für Scheeßel, Nienburg, Hameln-Weserbergland und Stade-Altes Land und Göttingen. Die Stadtsparkasse Burgdorf wurde zum 01.01.2026 mit der Sparkasse Hannover zusammengelegt; der Abgleich der DSGV-Rangliste mit der SVN-Liste zeigt um den Stichtag keine weitere Fusion; darüber hinaus wurden Fusionen nicht gezielt gesucht.",
       "evidence": [
         {
           "source": "dsgv-sparkassenrangliste-2025",
@@ -9362,7 +10715,35 @@
         "zv-weser-elbe-sparkasse",
         "landkreis-cuxhaven",
         "sparkassenstiftung-bremerhaven",
-        "braunschweigische-landessparkasse"
+        "braunschweigische-landessparkasse",
+        "gemeinde-bothel",
+        "gemeinde-brockel",
+        "gemeinde-fintel",
+        "gemeinde-helvesiek",
+        "gemeinde-hemslingen",
+        "gemeinde-lauenbrueck",
+        "gemeinde-scheessel",
+        "gemeinde-stemmen",
+        "gemeinde-vahlde",
+        "gemeinde-elsdorf",
+        "gemeinde-gyhum",
+        "landkreis-gifhorn",
+        "landkreis-celle",
+        "stadt-celle",
+        "stadt-wolfsburg",
+        "landkreis-nienburg",
+        "stadt-nienburg",
+        "gemeinde-landesbergen",
+        "gemeinde-leese",
+        "gemeinde-pennigsehl",
+        "gemeinde-raddestorf",
+        "stadt-rehburg-loccum",
+        "flecken-steyerberg",
+        "gemeinde-stolzenau",
+        "flecken-wiedensahl",
+        "flecken-diepenau",
+        "flecken-uchte",
+        "gemeinde-warmsen"
       ],
       "regions": ["ni"]
     }

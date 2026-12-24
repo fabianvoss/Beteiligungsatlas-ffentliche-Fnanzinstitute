@@ -208,9 +208,17 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
         const p = el
           .getPointAtLength((el.getTotalLength() * i) / 20)
           .matrixTransform(el.getScreenCTM()!);
+        // A tap right beside a figure or symbol goes to that button.
+        const clear = [-10, 0, 10].every((dx) =>
+          [-10, 0, 10].every(
+            (dy) =>
+              !document.elementFromPoint(p.x + dx, p.y + dy)?.closest("button"),
+          ),
+        );
         if (
+          clear &&
           document.elementFromPoint(p.x, p.y)?.closest(".edge") ===
-          el.parentElement
+            el.parentElement
         )
           return { x: p.x, y: p.y };
       }
