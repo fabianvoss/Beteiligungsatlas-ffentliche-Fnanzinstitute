@@ -503,9 +503,8 @@ function Help() {
         werden.
       </p>
       <p>
-        Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. In jedem
-        Profil mit erfassten Anteilen führt „Beteiligung berechnen“ zur freien
-        Auswahl zweier Institutionen.
+        Wähle eine Linie oder Prozentzahl, um den Rechenweg zu sehen. Er lässt
+        sich auch im Profil unter „Mittelbare Beteiligungen“ öffnen.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>
@@ -685,9 +684,6 @@ export function Panel({
       { selection: next, scroll: 0, expanded: [] },
     ]);
   };
-  /** Change the current entry in place, keeping scroll position and keyboard focus. */
-  const replace: Select = (next) =>
-    setStack([...stack.slice(0, -1), { ...stack.at(-1)!, selection: next }]);
   useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -735,7 +731,7 @@ export function Panel({
           ) : selection.kind === "historical" ? (
             <HistoricalReference />
           ) : selection.kind === "share" ? (
-            <ShareCalculation {...selection} change={replace} select={select} />
+            <ShareCalculation {...selection} select={select} />
           ) : selection.kind === "relationship" ? (
             <Relationship
               row={atlas.relationship(selection.id)}
