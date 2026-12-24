@@ -28,17 +28,17 @@ Alle vier sind GmbHs. Der DSGV e.V. führt ihre Anteile im [Jahresabschluss 2025
 
 ## Darstellung
 
-- Das Sicherungssystem ist eine unselbstständige Einheit des DSGV e.V., verbunden durch die organisatorische Zuordnung.
-- Treuhand führt vom DSGV e.V. zu Beta und Delta und von jedem der elf Regionalverbände zu Alpha und Gamma. Die Verbände nennt die [DSGV-Seite](https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html) als Träger der elf Sparkassenstützungsfonds.
-- Der Anteil je Verband ist nirgends veröffentlicht. Unter „Über Treuhänder“ sagt die Anwendung, dass der Treuhänder für mehrere handelt.
-- Zwischen Sicherungssystem und FIDES-Gesellschaften steht keine eigene Linie: Treugeber sind laut den Quellen der Verein und die Verbände, nicht das System.
+Der Weg führt über die Fonds, damit im Netz steht, wofür die Gesellschaften handeln ([ADR-0008](../adr/0008-treuhand-fuer-fonds-des-sicherungssystems.md)).
 
-Nicht gewählt: Treuhand vom Sicherungssystem an die Gesellschaften (es ist nicht rechtsfähig und wird in den Satzungen nicht als Treugeber genannt) und ein Sammelknoten „Sparkassenstützungsfonds“ (elf Sondervermögen verschiedener Verbände sind keine Einheit eines Rechtsträgers).
+- Sicherungssystem, „Sparkassenstützungsfonds“ und „Sicherungsreserve der Landesbanken“ sind unselbstständige Einheiten. Das System gehört zum DSGV e.V., die beiden Fonds sind Teile des Systems (Rahmensatzung § 1 Abs. 2).
+- Jeder der elf Regionalverbände ist dem Sparkassenstützungsfonds organisatorisch zugeordnet. Gemeint ist je sein eigenes Sondervermögen. Die Verbände nennt die [DSGV-Seite](https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html) als Träger der elf Fonds.
+- Treuhand führt von den Stützungsfonds zu Alpha und Gamma und von der Sicherungsreserve zu Beta und Delta. Der rechtliche Treugeber (Regionalverbände oder DSGV e.V. als Träger) steht mit Beleg im Vermerk der Linie.
+- Die Anteile des DSGV e.V. an den vier Gesellschaften stehen nur im Profil. Als Kapitalbeteiligung mit offener Quote erhielte der Verein in der Rechnung mittelbare Anteile an Helaba, NORD/LB und deren Beteiligungen, auch über Alpha und Gamma, die für die Stützungsfonds handeln. Außerdem wäre die Kapitalstruktur der Gesellschaften dann als teilweise erfasst zu führen.
 
 ## Wo die Quellen etwas anderes zeigen als die Ausgangsannahme
 
 - Die Gesellschaften „gehören zum Sicherungssystem“: Keine Fundstelle nennt sie Teil oder Mitglied des Systems. Rahmensatzung (103 Seiten), DSGV-Satzung und DSGV-Seite erwähnen FIDES nicht.
-- Treugeber ist nach Staatsvertrag und Helaba-Satzung der DSGV e.V. oder die Regionalverbände, nicht das System.
+- Treugeber ist nach Staatsvertrag und Helaba-Satzung der DSGV e.V. oder die Regionalverbände, weder das System noch ein Fonds. Die Linie vom Fonds ist eine Darstellungsentscheidung.
 - Der [Konzerngeschäftsbericht 2025 der NORD/LB](https://www.nordlb.de/fileadmin/redaktion/Investor_Relations/pdf/2025/NORDLB_Konzerngeschaeftsbericht_2025.pdf), S. 14 und 127, nennt als Träger dagegen „das Sicherungssystem der Sparkassenfinanzgruppe mit den zwei Treuhandgesellschaften“. Satzung und Staatsvertrag nennen die Gesellschaften selbst als Träger.
 - Die Zuordnung von Gamma zu den Stützungsfonds steht nicht im Staatsvertrag, der beide Treugeber zur Wahl nennt, sondern im Beschluss der Kommission und in der Antwort der Landesregierung.
 

@@ -903,43 +903,6 @@
       },
       "context": [],
       "open": "Weitere Stimm- und Organrechte sowie historische Haftungsverpflichtungen sind noch nicht gesondert erfasst."
-    },
-    {
-      "id": "beta-dsgv-ev-treuhand",
-      "source": "dsgv-ev",
-      "target": "beta",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2024-en",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
-          },
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
-          }
-        ]
-      },
-      "note": {
-        "value": "Treuhand bezogen auf die Trägerstellung der FIDES Beta GmbH an der Helaba für den DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2024-en",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
-          },
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
-          }
-        ]
-      },
-      "context": [],
-      "open": "Treuhandvertrag, Weisungsrechte und Gesellschafterverhältnisse bleiben offen."
     }
   ],
   "coverage": [

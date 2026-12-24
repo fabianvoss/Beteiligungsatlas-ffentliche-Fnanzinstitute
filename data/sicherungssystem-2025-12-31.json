@@ -88,13 +88,7 @@
       "short": "Sicherungssystem",
       "name": "Sicherungssystem der Sparkassen-Finanzgruppe",
       "kind": "Unselbstständige Einheit",
-      "aliases": [
-        "Institutssicherung",
-        "Haftungsverbund",
-        "Sparkassenstützungsfonds",
-        "Sicherungsreserve der Landesbanken und Girozentralen",
-        "IPS"
-      ],
+      "aliases": ["Institutssicherung", "Haftungsverbund", "IPS"],
       "identity": [
         {
           "source": "sisy-rahmensatzung",
@@ -160,6 +154,74 @@
           "extract": "Die Mittel des Sicherungssystems sind keine öffentlichen Mittel."
         }
       ]
+    },
+    {
+      "id": "sparkassenstuetzungsfonds",
+      "short": "Sparkassenstützungsfonds",
+      "name": "Sparkassenstützungsfonds der Regionalverbände",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Sparkassen-Teilfonds"],
+      "identity": [
+        {
+          "source": "sisy-dsgv-seite",
+          "location": "Abschnitt Aufbau",
+          "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+        }
+      ],
+      "structure": "entfällt",
+      "function": {
+        "value": "Sammelbezeichnung für elf Sondervermögen, je eines bei jedem Regionalverband. Es ist kein gemeinsamer Fonds",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "sisy-rahmensatzung",
+          "location": "§ 1 Abs. 2, S. 10",
+          "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+        }
+      ]
+    },
+    {
+      "id": "sicherungsreserve",
+      "short": "Sicherungsreserve der Landesbanken",
+      "name": "Sicherungsreserve der Landesbanken und Girozentralen",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Teilfonds der Landesbanken und Girozentralen"],
+      "identity": [
+        {
+          "source": "helaba-satzung-2026",
+          "location": "§ 4 Abs. 1, S. 7",
+          "extract": "als Träger der Sicherungsreserve der Landesbanken und Girozentralen"
+        }
+      ],
+      "structure": "entfällt",
+      "function": {
+        "value": "Teilfonds der Landesbanken und Girozentralen, Sondervermögen beim DSGV e.V.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "relationships": [
@@ -194,16 +256,86 @@
       }
     },
     {
-      "id": "hsgv-alpha-treuhand",
+      "id": "sicherungssystem-sparkassenstuetzungsfonds",
+      "source": "sicherungssystem",
+      "target": "sparkassenstuetzungsfonds",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die elf Sparkassenstützungsfonds sind Teilvermögen des Einheitlichen Stützungsfonds, mit dem das Sicherungssystem seine Aufgaben erfüllt.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "Der Einheitliche Stützungsfonds besteht aus 13 funktional miteinander verknüpften ESF-Teilvermögen der regionalen Sparkassen- und Giroverbände"
+          },
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "elf regionalen Sparkassen-Teilfonds (\"Sparkassenstützungsfonds\")"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sicherungssystem-sicherungsreserve",
+      "source": "sicherungssystem",
+      "target": "sicherungsreserve",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Sicherungsreserve ist das Teilvermögen der Landesbanken und Girozentralen im Einheitlichen Stützungsfonds.",
+        "evidence": [
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "§ 1 Abs. 2, S. 10",
+            "extract": "der Landesbanken und Girozentralen nach Teil 1 Kapitel 4"
+          },
+          {
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 4 § 79 Abs. 1, S. 59",
+            "extract": "Der DSGV verwaltet die Mittel der Teilvermögen Landesbanken und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-sparkassenstuetzungsfonds",
       "source": "hsgv",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -213,12 +345,12 @@
         ]
       },
       "note": {
-        "value": "HSGV als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "HSGV hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -226,20 +358,19 @@
             "extract": "Hanseatischer Sparkassen- und Giroverband"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "osv-alpha-treuhand",
+      "id": "osv-sparkassenstuetzungsfonds",
       "source": "osv",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -249,12 +380,12 @@
         ]
       },
       "note": {
-        "value": "OSV als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "OSV hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -262,20 +393,19 @@
             "extract": "Ostdeutscher Sparkassenverband"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "rsgv-alpha-treuhand",
+      "id": "rsgv-sparkassenstuetzungsfonds",
       "source": "rsgv",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -285,12 +415,12 @@
         ]
       },
       "note": {
-        "value": "RSGV als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "RSGV hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -298,20 +428,19 @@
             "extract": "Rheinischer Sparkassen- und Giroverband"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "sgvht-alpha-treuhand",
+      "id": "sgvht-sparkassenstuetzungsfonds",
       "source": "sgvht",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -321,12 +450,12 @@
         ]
       },
       "note": {
-        "value": "SGVHT als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "SGVHT hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -334,20 +463,19 @@
             "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "sgvsh-alpha-treuhand",
+      "id": "sgvsh-sparkassenstuetzungsfonds",
       "source": "sgvsh",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -357,12 +485,12 @@
         ]
       },
       "note": {
-        "value": "SGVSH als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "SGVSH hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -370,56 +498,19 @@
             "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svbw-alpha-treuhand",
-      "source": "svbw",
-      "target": "alpha",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Baden-Württemberg"
-          }
-        ]
-      },
-      "note": {
-        "value": "SVBW als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Baden-Württemberg"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svb-alpha-treuhand",
+      "id": "svb-sparkassenstuetzungsfonds",
       "source": "svb",
-      "target": "alpha",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -429,12 +520,12 @@
         ]
       },
       "note": {
-        "value": "SVB als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "value": "SVB hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -442,454 +533,19 @@
             "extract": "Sparkassenverband Bayern"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svn-alpha-treuhand",
-      "source": "svn",
-      "target": "alpha",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Niedersachsen"
-          }
-        ]
-      },
-      "note": {
-        "value": "SVN als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Niedersachsen"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svrp-alpha-treuhand",
-      "source": "svrp",
-      "target": "alpha",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Rheinland-Pfalz"
-          }
-        ]
-      },
-      "note": {
-        "value": "SVRP als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Rheinland-Pfalz"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svsaar-alpha-treuhand",
-      "source": "svsaar",
-      "target": "alpha",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Saar"
-          }
-        ]
-      },
-      "note": {
-        "value": "SV Saar als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Saar"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svwl-alpha-treuhand",
-      "source": "svwl",
-      "target": "alpha",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Westfalen-Lippe"
-          }
-        ]
-      },
-      "note": {
-        "value": "SVWL als Träger eines Sparkassenstützungsfonds. Die Satzung der Helaba nennt FIDES Alpha Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
-        "evidence": [
-          {
-            "source": "helaba-satzung-2026",
-            "location": "§ 4 Abs. 1, S. 7",
-            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Westfalen-Lippe"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "hsgv-gamma-treuhand",
-      "source": "hsgv",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Hanseatischer Sparkassen- und Giroverband"
-          }
-        ]
-      },
-      "note": {
-        "value": "HSGV als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Hanseatischer Sparkassen- und Giroverband"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "osv-gamma-treuhand",
-      "source": "osv",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Ostdeutscher Sparkassenverband"
-          }
-        ]
-      },
-      "note": {
-        "value": "OSV als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Ostdeutscher Sparkassenverband"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "rsgv-gamma-treuhand",
-      "source": "rsgv",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Rheinischer Sparkassen- und Giroverband"
-          }
-        ]
-      },
-      "note": {
-        "value": "RSGV als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Rheinischer Sparkassen- und Giroverband"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "sgvht-gamma-treuhand",
-      "source": "sgvht",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
-          }
-        ]
-      },
-      "note": {
-        "value": "SGVHT als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassen- und Giroverband Hessen-Thüringen"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "sgvsh-gamma-treuhand",
-      "source": "sgvsh",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
-          }
-        ]
-      },
-      "note": {
-        "value": "SGVSH als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svbw-gamma-treuhand",
+      "id": "svbw-sparkassenstuetzungsfonds",
       "source": "svbw",
-      "target": "gamma",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -899,22 +555,12 @@
         ]
       },
       "note": {
-        "value": "SVBW als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
+        "value": "SVBW hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -922,86 +568,19 @@
             "extract": "Sparkassenverband Baden-Württemberg"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svb-gamma-treuhand",
-      "source": "svb",
-      "target": "gamma",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Bayern"
-          }
-        ]
-      },
-      "note": {
-        "value": "SVB als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
-          },
-          {
-            "source": "sisy-dsgv-seite",
-            "location": "Abschnitt Die Träger der regionalen Sparkassenstützungsfonds",
-            "extract": "Sparkassenverband Bayern"
-          }
-        ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
-    },
-    {
-      "id": "svn-gamma-treuhand",
+      "id": "svn-sparkassenstuetzungsfonds",
       "source": "svn",
-      "target": "gamma",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1011,22 +590,12 @@
         ]
       },
       "note": {
-        "value": "SVN als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
+        "value": "SVN hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1034,30 +603,19 @@
             "extract": "Sparkassenverband Niedersachsen"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svrp-gamma-treuhand",
+      "id": "svrp-sparkassenstuetzungsfonds",
       "source": "svrp",
-      "target": "gamma",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1067,22 +625,12 @@
         ]
       },
       "note": {
-        "value": "SVRP als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
+        "value": "SVRP hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1090,30 +638,19 @@
             "extract": "Sparkassenverband Rheinland-Pfalz"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svsaar-gamma-treuhand",
+      "id": "svsaar-sparkassenstuetzungsfonds",
       "source": "svsaar",
-      "target": "gamma",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1123,22 +660,12 @@
         ]
       },
       "note": {
-        "value": "SV Saar als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
+        "value": "SV Saar hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1146,30 +673,19 @@
             "extract": "Sparkassenverband Saar"
           }
         ]
-      },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      }
     },
     {
-      "id": "svwl-gamma-treuhand",
+      "id": "svwl-sparkassenstuetzungsfonds",
       "source": "svwl",
-      "target": "gamma",
+      "target": "sparkassenstuetzungsfonds",
       "role": {
-        "value": "Treuhand",
+        "value": "Organisatorische Zuordnung",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1179,22 +695,12 @@
         ]
       },
       "note": {
-        "value": "SVWL als Träger eines Sparkassenstützungsfonds. FIDES Gamma hält die Beteiligung an der NORD/LB für die Sparkassenstützungsfonds. Der Staatsvertrag nennt als Treugeber den DSGV oder die Sparkassen-Regionalverbände; die Zuordnung von Gamma zum Sparkassenstützungsfonds nennen die Kommission und das Finanzministerium.",
+        "value": "SVWL hat einen eigenen Sparkassenstützungsfonds als Sondervermögen. Die Linie meint nur diesen, die elf Fonds bilden kein gemeinsames Vermögen.",
         "evidence": [
           {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "sisy-eu-sa49094",
-            "location": "Rn. 40, S. 8",
-            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
-          },
-          {
-            "source": "sisy-nds-18-9549",
-            "location": "Vorbemerkung der Landesregierung, S. 1",
-            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+            "source": "sisy-rahmensatzung",
+            "location": "Teil 1 Kapitel 2 § 40 Abs. 1, S. 35",
+            "extract": "Der Verband verwaltet die Mittel der Teilvermögen und legt sie jeweils als rechtlich unselbstständiges Sondervermögen getrennt vom sonstigen Verbandsvermögen an."
           },
           {
             "source": "sisy-dsgv-seite",
@@ -1202,8 +708,151 @@
             "extract": "Sparkassenverband Westfalen-Lippe"
           }
         ]
+      }
+    },
+    {
+      "id": "sparkassenstuetzungsfonds-alpha-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "alpha",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+          }
+        ]
       },
-      "open": "Die Quellen nennen die Regionalverbände gemeinsam. Welcher Anteil auf welchen Verband oder Fonds entfällt, ob jeder der elf Verbände beteiligt ist, sowie Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+      "note": {
+        "value": "Rechtliche Treugeber sind nach der Satzung der Helaba die Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Alpha GmbH als Treuhänderin der Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden. Welcher Anteil auf welchen Verband oder Fonds entfällt und ob alle elf beteiligt sind, ist offen."
+    },
+    {
+      "id": "sparkassenstuetzungsfonds-gamma-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "gamma",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtliche Treugeber sind nach dem Staatsvertrag die Sparkassen-Regionalverbände in ihrer Eigenschaft als Träger der Sparkassenstützungsfonds. Dass Gamma für diese Fonds handelt, nennen die Kommission und das Finanzministerium.",
+        "evidence": [
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          },
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-eu-sa49094",
+            "location": "Rn. 40, S. 8",
+            "extract": "the support fund of the savings bank (\"Sparkassenstützungsfonds\", financing FIDES Gamma)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden. Welcher Anteil auf welchen Verband oder Fonds entfällt und ob alle elf beteiligt sind, ist offen."
+    },
+    {
+      "id": "sicherungsreserve-beta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "beta",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtlicher Treugeber ist nach der Satzung der Helaba der DSGV e.V. als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
+        "evidence": [
+          {
+            "source": "helaba-satzung-2026",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH als Treuhänderin des Deutschen Sparkassen- und Giroverbandes e.V."
+          },
+          {
+            "source": "helaba-satzung-2024-en",
+            "location": "§ 4 Abs. 1, S. 7",
+            "extract": "FIDES Beta GmbH as trustee of the German Savings Bank Association (DSGV)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
+    },
+    {
+      "id": "sicherungsreserve-delta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "delta",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtlicher Treugeber ist nach dem Staatsvertrag der DSGV e.V. in seiner Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen.",
+        "evidence": [
+          {
+            "source": "nordlb-stv-voris",
+            "location": "§ 3 Abs. 3 Satz 1",
+            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
+          },
+          {
+            "source": "sisy-nds-18-9549",
+            "location": "Vorbemerkung der Landesregierung, S. 1",
+            "extract": "Die beiden Treuhandgesellschaften für die Sicherungsreserve der Landesbanken (FIDES Delta) und des Sparkassenstützungsfonds (FIDES Gamma)"
+          }
+        ]
+      },
+      "open": "Treuhandvertrag und Weisungsrechte sind nicht veröffentlicht oder hier nicht gefunden."
     }
   ],
   "coverage": [
@@ -1213,7 +862,15 @@
       "relationship": "Treuhand",
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
-      "institutions": ["alpha", "beta", "gamma", "delta", "sicherungssystem"],
+      "institutions": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "sicherungssystem",
+        "sparkassenstuetzungsfonds",
+        "sicherungsreserve"
+      ],
       "universe": "Anteile an verbundenen Unternehmen im Jahresabschluss 2025 des DSGV e.V.",
       "reason": "Der Jahresabschluss 2025 des DSGV e.V. führt vier FIDES-Gesellschaften, alle sind erfasst. Ob Regionalverbände weitere halten, ist nicht abschließend geprüft. Jahresabschlüsse der vier Gesellschaften nach 2012, Treuhandverträge, Gesellschafterquoten und Einzelzuordnungen fehlen.",
       "evidence": [

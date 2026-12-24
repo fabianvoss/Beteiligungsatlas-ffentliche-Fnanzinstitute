@@ -1518,38 +1518,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "dsgv-ev-delta",
-      "source": "dsgv-ev",
-      "target": "delta",
-      "role": {
-        "value": "Treuhand",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          }
-        ]
-      },
-      "note": {
-        "value": "Die Treuhand betrifft den Anteil an der NORD/LB, den FIDES Delta für den DSGV e.V. im Bereich Landesbanken hält.",
-        "evidence": [
-          {
-            "source": "nordlb-stv-voris",
-            "location": "§ 3 Abs. 3 Satz 1",
-            "extract": "ihre Beteiligung am Stammkapital der Bank treuhänderisch für den DSGV in dessen Eigenschaft als Träger der Sicherungsreserve der Landesbanken und Girozentralen oder für die Sparkassen-Regionalverbände in deren Eigenschaft als Träger der Sparkassenstützungsfonds halten"
-          },
-          {
-            "source": "bank",
-            "location": "Anm. 5",
-            "extract": "Fides Delta: […] DSGV/Landesbanken",
-            "asOf": null
-          }
-        ]
-      },
-      "open": "Treuhandvertrag und Weisungsrechte sind nicht belegt."
     }
   ],
   "coverage": [

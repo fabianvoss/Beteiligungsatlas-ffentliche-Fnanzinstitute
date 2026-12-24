@@ -249,7 +249,7 @@ test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigen
     "Hand > Ziel": 3000,
     "Ziel > Tochter": 5000,
   });
-  assert.deepEqual(atlas.entrusted("dsgv-ev", "helaba"), ["beta"]);
+  assert.deepEqual(atlas.entrusted("sicherungsreserve", "helaba"), ["beta"]);
 });
 
 /** The shares on one side of the net around an institution, in basis points. */
