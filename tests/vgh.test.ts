@@ -125,7 +125,7 @@ test("Die ÖRAG verbindet ÖSA Feuer und Ostfriesische Brandkasse", () => {
 
 test("Die Anteile an der VöV Rück folgen aus den Beträgen am Stammkapital", () => {
   const rows = atlas.profile("voev-rueck").structure.rows;
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 9);
   assert.equal(
     atlas.capitalShare("oldenburgische-landesbrandkasse", "voev-rueck").direct
       .bp,

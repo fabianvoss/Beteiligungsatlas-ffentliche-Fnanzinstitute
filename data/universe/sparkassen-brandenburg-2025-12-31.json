@@ -1,0 +1,86 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-24",
+  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel OSV und Sitz in Brandenburg; Gegenprobe über den Jahresbericht 2025 des OSV.",
+  "sources": ["bb-dsgv-rangliste-2025", "bb-osv-jahresbericht-2025"],
+  "entries": [
+    {
+      "id": "mbs",
+      "rank": 9,
+      "name": "Mittelbrandenburgische Sparkasse in Potsdam",
+      "seat": "Potsdam",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-spree-neisse",
+      "rank": 94,
+      "name": "Sparkasse Spree-Neiße",
+      "seat": "Cottbus",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-oder-spree",
+      "rank": 130,
+      "name": "Sparkasse Oder-Spree",
+      "seat": "Frankfurt (Oder)",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-barnim",
+      "rank": 196,
+      "name": "Sparkasse Barnim",
+      "seat": "Eberswalde",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-maerkisch-oderland",
+      "rank": 204,
+      "name": "Sparkasse Märkisch-Oderland",
+      "seat": "Strausberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-elbe-elster",
+      "rank": 218,
+      "name": "Sparkasse Elbe-Elster",
+      "seat": "Finsterwalde",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-niederlausitz",
+      "rank": 230,
+      "name": "Sparkasse Niederlausitz",
+      "seat": "Senftenberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-ostprignitz-ruppin",
+      "rank": 264,
+      "name": "Sparkasse Ostprignitz-Ruppin",
+      "seat": "Neuruppin",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-uckermark",
+      "rank": 286,
+      "name": "Sparkasse Uckermark",
+      "seat": "Prenzlau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-prignitz",
+      "rank": 304,
+      "name": "Sparkasse Prignitz",
+      "seat": "Pritzwalk",
+      "status": "erfasst"
+    },
+    {
+      "id": "stadtsparkasse-schwedt",
+      "rank": 324,
+      "name": "Stadtsparkasse Schwedt",
+      "seat": "Schwedt/Oder",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

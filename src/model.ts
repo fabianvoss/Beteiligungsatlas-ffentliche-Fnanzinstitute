@@ -27,6 +27,8 @@ import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: 
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import thueringen from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import thueringenUniverse from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+import brandenburgBerlin from "../data/brandenburg-berlin-2025-12-31.json" with { type: "json" };
+import brandenburgUniverse from "../data/universe/sparkassen-brandenburg-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
@@ -86,6 +88,7 @@ const versions = loadAtlasVersions([
       mecklenburgVorpommern,
       sachsenAnhalt,
       thueringen,
+      brandenburgBerlin,
     ),
   },
 ]);
@@ -123,8 +126,16 @@ if (sachsenAnhaltUniverse !== null)
     association: "osv",
     region: "Sachsen-Anhalt",
     // The OSV spans several Länder. The fixture has no universe files.
-    elsewhere: mecklenburgVorpommernUniverse?.entries.flatMap(
-      (e) => e.id ?? [],
+    elsewhere: [mecklenburgVorpommernUniverse, brandenburgUniverse].flatMap(
+      (u) => u?.entries.flatMap((e) => e.id ?? []) ?? [],
+    ),
+  });
+if (brandenburgUniverse !== null)
+  loadSparkassenUniverse(versions.current, brandenburgUniverse, {
+    association: "osv",
+    region: "Brandenburg",
+    elsewhere: [mecklenburgVorpommernUniverse, sachsenAnhaltUniverse].flatMap(
+      (u) => u?.entries.flatMap((e) => e.id ?? []) ?? [],
     ),
   });
 if (thueringenUniverse !== null)
