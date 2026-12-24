@@ -10,9 +10,14 @@ import {
   type WayLayout,
 } from "../src/way-layout.ts";
 
-/** What is left for the way below the header and above its result. */
-const phone = { width: 393, height: 440 };
-const desktop = { width: 1264, height: 350 };
+/**
+ * What is left for the way below the header and above its result, as measured
+ * in the browser. On a phone a name of two lines in the header takes 18 px.
+ */
+const phone = { width: 393, height: 427 };
+const desktop = { width: 1264, height: 339 };
+/** The sentence about what counts elsewhere takes this much more. */
+const sentence = { 393: 34, 1264: 19 } as const;
 
 const meet = (a: WayBox, b: WayBox) =>
   Math.abs(a.x - b.x) < (a.width + b.width) / 2 &&
@@ -60,14 +65,23 @@ function check(layout: WayLayout, area: typeof phone, what: string) {
     for (const other of boxes.slice(i + 1))
       assert.ok(!meet(box, other), what + ": überdeckt");
   });
+  // The arrow at the end of a line points the way the whole way runs.
+  const ahead = layout.direction === "down" ? "y" : "x";
+  for (const { points } of layout.lines)
+    assert.ok(
+      points.at(-1)![ahead] - points.at(-2)![ahead] >= 8,
+      what + ": Pfeil zeigt zurück",
+    );
+  // Not even the line of an institution itself runs through its name.
   for (const line of layout.lines)
-    for (let i = 1; i < line.points.length; i++)
-      for (const { id, box } of nodes)
+    for (let i = 1; i < line.points.length; i++) {
+      const [a, b] = [line.points[i - 1], line.points[i]];
+      for (const [id, name] of layout.names)
+        assert.ok(!crosses(a, b, name), what + ": Linie durch Namen " + id);
+      for (const id of layout.symbols.keys())
         if (id !== line.from && id !== line.to)
-          assert.ok(
-            !crosses(line.points[i - 1], line.points[i], box),
-            what + ": Linie durch " + id,
-          );
+          assert.ok(!crosses(a, b, symbol(id)), what + ": Linie durch " + id);
+    }
 }
 
 const arrange = (
@@ -123,30 +137,36 @@ test("Zwei Wege zum selben Ziel verzweigen sich und laufen dort zusammen", () =>
 test("Alle Wege im Bestand passen am Handy und am Rechner ins Bild, ohne dass sich etwas überdeckt", () => {
   const ways = new Map<
     string,
-    { from: string; to: string; figure?: string }[]
+    {
+      steps: { from: string; to: string; figure?: string }[];
+      elsewhere: boolean;
+    }
   >();
   for (const { id } of atlas.graph.institutions)
     for (const sight of ["influenceNet", "assetsNet"] as const) {
       const net = atlas[sight](id, []);
-      for (const { source, target, steps } of net.stakes)
-        ways.set(
-          `${sight} ${source} ${target}`,
-          steps.map((step) => ({
+      for (const { source, target, steps, elsewhere } of net.stakes)
+        ways.set(`${sight} ${source} ${target}`, {
+          elsewhere: elsewhere.length > 0,
+          steps: steps.map((step) => ({
             from: step.from,
             to: step.to,
             figure: step.share ? stepFigure(step) : undefined,
           })),
-        );
+        });
       for (const { source, target, open } of net.supported)
         if (open)
-          ways.set(`${sight} ${source} ${target}`, [
-            { from: source, to: target, figure: "offen" },
-          ]);
+          ways.set(`${sight} ${source} ${target}`, {
+            elsewhere: false,
+            steps: [{ from: source, to: target, figure: "offen" }],
+          });
     }
   assert.ok(ways.size > 3000);
   const moving: string[] = [];
-  for (const [key, steps] of ways)
-    for (const area of [phone, desktop]) {
+  for (const [key, { steps, elsewhere }] of ways)
+    for (const full of [phone, desktop]) {
+      const less = elsewhere ? sentence[full.width as 393 | 1264] : 0;
+      const area = { width: full.width, height: full.height - less };
       const layout = arrange(steps, area, (id) =>
         hyphenated(atlas.profile(id).short),
       );

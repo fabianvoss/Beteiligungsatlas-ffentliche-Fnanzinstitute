@@ -301,7 +301,7 @@ function arrange(
   );
   /** The least room between two levels, for the figures that stand there. */
   const least = levels.slice(1).map((_, l) => {
-    if (down) return m.figure + 10;
+    if (down) return m.figure + 8;
     const passing = edges.filter(
       (e, i) =>
         e.figure &&
@@ -421,7 +421,12 @@ function arrange(
         )
       : point(from.y, from.x + rim);
     const enter = down ? point(to.x, to.y - rim) : point(to.y, to.x - rim);
-    const points = [leave, point(cross.get(e.from)!, end(first))];
+    // The line only ever runs on, so that the arrow at its end points ahead:
+    // the last piece is straight and long enough for it.
+    const along = (p: Point) => (down ? p.y : p.x);
+    const out = Math.max(end(first), along(leave) + 1);
+    const into = Math.min(starts[last], along(enter) - 9);
+    const points = [leave, point(cross.get(e.from)!, out)];
     for (const key of chain.slice(1, -1)) {
       const l = levelOf.get(key)!;
       points.push(
@@ -429,7 +434,7 @@ function arrange(
         point(cross.get(key)!, end(l)),
       );
     }
-    points.push(point(cross.get(e.to)!, starts[last]), enter);
+    points.push(point(cross.get(e.to)!, into), enter);
     return { from: e.from, to: e.to, points };
   });
 
@@ -507,10 +512,12 @@ function arrange(
         [false, 0],
         [false, -0.4],
         [false, 0.4],
+        [false, -0.48],
+        [false, 0.48],
       ] as const) {
         for (const { a, b } of pieces) {
-          for (let step = 0; step <= 20 && !found; step++) {
-            const t = usual + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.05;
+          for (let step = 0; step <= 40 && !found; step++) {
+            const t = usual + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.025;
             if (t < 0 || t > 1) continue;
             const box = {
               x: a.x + (b.x - a.x) * t + aside * size.width,
@@ -579,13 +586,11 @@ export function layoutWay(
     directions.flatMap((direction) =>
       rooms.flatMap((room) =>
         orders.slice(spread, spread + 2).flatMap((order) =>
-          // Beside its symbol a name leaves the lines free, where two at most
-          // share a level.
+          // Beside its symbol a name is clear of the lines only where they run
+          // downwards, and where two institutions at most share a level.
           (direction === "down" && widest(order) <= 2
             ? [true, false]
-            : direction === "down"
-              ? [false]
-              : [false, true]
+            : [false]
           ).map((aside) => ({ direction, aside, room, order })),
         ),
       ),

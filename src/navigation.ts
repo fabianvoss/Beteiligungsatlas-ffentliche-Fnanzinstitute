@@ -92,7 +92,7 @@ function gesture(points: Map<number, Point>) {
 
 export function useGestures(
   ref: RefObject<HTMLDivElement | null>,
-  navigation: Navigation,
+  navigation: Pick<Navigation, "setView">,
   extent: number,
 ) {
   const pointers = useRef(new Map<number, Point>());

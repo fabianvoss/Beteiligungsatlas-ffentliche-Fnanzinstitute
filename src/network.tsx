@@ -36,6 +36,7 @@ import {
   rings,
   type Card,
 } from "./dense.ts";
+import { Edge, lineKind, Markers, textWidth } from "./map.tsx";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
 
@@ -44,16 +45,8 @@ type Size = { width: number; height: number };
 /** From this scale on, lines carry their figures. */
 const readable = 0.72;
 
-function markerId(kind: RelationshipKind) {
-  return "tip-" + relationshipKinds.indexOf(kind);
-}
-
-const measure = document.createElement("canvas").getContext("2d")!;
 // The names in the overview use the same font here and in the stylesheet.
-function textWidth(text: string) {
-  measure.font = hubFont;
-  return measure.measureText(text).width + 6;
-}
+const hubWidth = (text: string) => textWidth(text, hubFont) + 6;
 
 function between(from: Point, to: Point, t: number): Point {
   return {
@@ -321,7 +314,7 @@ export function Network({
             degree: base.neighbors.get(id)!.size,
           })),
           width,
-          (id) => textWidth(nodes.get(id)!.short),
+          (id) => hubWidth(nodes.get(id)!.short),
         ).map((label) => [label.id, label])
       : [],
   );
@@ -447,9 +440,7 @@ export function Network({
   };
   const recordedLinks = () =>
     graph.relationships.map((edge) => {
-      const kind = edge.kinds.includes("Kapitalbeteiligung")
-        ? "Kapitalbeteiligung"
-        : relationshipKinds.find((kind) => edge.kinds.includes(kind))!;
+      const kind = lineKind(edge);
       const bp = edge.bp ?? edge.associationBp ?? null;
       const caption = bp === null ? "" : percent(bp);
       const association =
@@ -912,62 +903,25 @@ export function Network({
                 height={height}
                 aria-hidden="true"
               >
-                {relationshipKinds.map((kind) => (
-                  <marker
-                    key={kind}
-                    id={markerId(kind)}
-                    markerWidth="10"
-                    markerHeight="10"
-                    markerUnits="userSpaceOnUse"
-                    orient="auto"
-                    refX="8"
-                    refY="5"
-                  >
-                    <path
-                      d="M1 1 L9 5 L1 9"
-                      stroke={relationshipColors[kind]}
-                      fill="none"
-                      strokeWidth="1.45"
-                    />
-                  </marker>
-                ))}
+                <Markers set="tip" />
                 {links.map(
                   ({ id, kind, style, direct, path, title, open }, i) => (
-                    <g
+                    <Edge
                       key={id}
-                      className={"edge " + style + (direct ? "" : " fade")}
-                      onClick={open}
-                    >
-                      <title>{title}</title>
-                      <path
-                        d={path}
-                        fill="none"
-                        stroke="transparent"
-                        strokeWidth="24"
-                      />
-                      <path
-                        className="stroke"
-                        d={path}
-                        fill="none"
-                        stroke={relationshipColors[kind]}
-                        strokeWidth="1.1"
-                        opacity={distant ? 0.4 : 0.72}
-                        markerEnd={`url(#${markerId(kind)})`}
-                      />
-                      {/* Only around the focus: every moving light costs power. */}
-                      {active && direct && style === "recorded" && (
-                        <path
-                          className="glint"
-                          style={{ animationDelay: -i * 1.37 + "s" }}
-                          d={path}
-                          fill="none"
-                          stroke="white"
-                          pathLength="100"
-                          strokeDasharray="3 100"
-                          strokeLinecap="round"
-                        />
-                      )}
-                    </g>
+                      set="tip"
+                      kind={kind}
+                      path={path}
+                      title={title}
+                      open={open}
+                      className={style + (direct ? "" : " fade")}
+                      opacity={distant ? 0.4 : 0.72}
+                      // Only around the focus: every moving light costs power.
+                      glint={
+                        active && direct && style === "recorded"
+                          ? -i * 1.37
+                          : undefined
+                      }
+                    />
                   ),
                 )}
               </svg>
