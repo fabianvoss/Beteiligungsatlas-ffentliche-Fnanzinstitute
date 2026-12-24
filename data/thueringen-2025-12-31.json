@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-24",
-  "scope": "Sparkassen in Thüringen mit Trägern, Thüringer Aufbaubank, Bürgschaftsbank und MBG Thüringen, SV SparkassenVersicherung",
-  "gaps": "In Thüringen sind die Anteile an den Sparkassenzweckverbänden, die meisten Anteile der Sparkassen am SGVHT und die Quoten an Bürgschaftsbank und MBG nicht belegt.",
+  "scope": "Sparkassen in Thüringen mit Trägern, Thüringer Aufbaubank, Bürgschaftsbank und MBG Thüringen, SV SparkassenVersicherung, HTSB, Consal, Private Equity Thüringen",
+  "gaps": "In Thüringen sind die Anteile an den Sparkassenzweckverbänden, zehn Anteile der Sparkassen am SGVHT und die Quoten der Bürgschaftsbank und der SV Lebensversicherung an der MBG nicht belegt.",
   "sources": [
     {
       "id": "st-dsgv-rangliste-2025",
@@ -43,17 +43,6 @@
       "publisher": "Sparkasse Mittelthüringen",
       "url": "https://www.sparkasse-mittelthueringen.de/content/dam/myif/spk-mittelthueringen/work/dokumente/pdf/daten-und-fakten/Jahresabschluss_2025_SPK_Mittelth%C3%BCringen.pdf",
       "version": "2025-12-31",
-      "published": null,
-      "retrieved": "2026-12-24",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "th-zvverzeichnis",
-      "title": "Verzeichnis der Zweckverbände in Thüringen 2019",
-      "publisher": "Thüringer Landesamt für Statistik",
-      "url": "https://statistik.thueringen.de/webshop/pdf/2019/70801_2019_00.pdf",
-      "version": "2019-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -140,7 +129,7 @@
       "id": "th-got-ja",
       "title": "Jahresabschluss 2025 der Kreissparkasse Gotha",
       "publisher": "Kreissparkasse Gotha",
-      "url": "https://www.kreissparkasse-gotha.de/content/dam/myif/ksk-gotha/work/dokumente/pdf/preise-leistungen/jahresabschluss.pdf",
+      "url": "https://www.kreissparkasse-gotha.de/content/dam/myif/ksk-gotha/work/dokumente/pdf/preise-leistungen/jahresabschluss_2025.pdf",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-24",
@@ -302,11 +291,110 @@
       "to": null
     },
     {
-      "id": "th-svh-gb",
-      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Holding AG",
-      "publisher": "SV SparkassenVersicherung Holding AG",
-      "url": "https://sparkassenversicherung.de/dam/jcr:e42c82ff-6d80-495c-b557-2f6bb6704a79/SV_Holding_2025.pdf?view=",
+      "id": "th-gera-anhang",
+      "title": "Anhang zum 31. Dezember 2025 der Sparkasse Gera-Greiz",
+      "publisher": "Sparkasse Gera-Greiz",
+      "url": "https://www.sparkasse-gera-greiz.de/content/dam/myif/sk-gera-greiz/work/dokumente/pdf/preise-leistungen/bilanzanhang.pdf",
       "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-hbn-anhang",
+      "title": "Anhang zum 31. Dezember 2025 der Kreissparkasse Hildburghausen",
+      "publisher": "Kreissparkasse Hildburghausen",
+      "url": "https://www.sparkasse-hildburghausen.de/content/dam/myif/ksk-hildburghausen/work/dokumente/pdf/preise-leistungen/anhang.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-sgvht-struktur",
+      "title": "S-Finanzgruppe in Hessen und Thüringen: Struktur",
+      "publisher": "Sparkassen- und Giroverband Hessen-Thüringen",
+      "url": "https://www.sgvht.de/application/files/9617/6769/7280/SGVHT_Strukturschaubild_2026-01.pdf",
+      "version": "2026-01-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-sok-lagebericht",
+      "title": "Lagebericht 2025 der Kreissparkasse Saale-Orla",
+      "publisher": "Kreissparkasse Saale-Orla",
+      "url": "https://www.ksk-saale-orla.de/content/dam/myif/ksk-saale-orla/work/dokumente/pdf/allgemein/lagebericht.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-slf-ja24",
+      "title": "Jahresabschluss und Lagebericht 2024 der Kreissparkasse Saalfeld-Rudolstadt",
+      "publisher": "Kreissparkasse Saalfeld-Rudolstadt",
+      "url": "https://www.sparkasse-saalfeld-rudolstadt.de/content/dam/myif/ksk-saalfeld-rudolstadt/work/dokumente/pdf/meinesparkasse/KSK%20Saalfeld-Rudolstadt%20Jahresabschluss%20und%20Lagebericht%202024.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-ndh-gb16",
+      "title": "Geschäftsbericht 2016 der Kreissparkasse Nordhausen",
+      "publisher": "Kreissparkasse Nordhausen",
+      "url": "https://www.kreissparkasse-nordhausen.de/content/dam/myif/ksk-nordhausen/work/dokumente/pdf/geschaeftsbericht/Geschaeftsbericht_2016.pdf",
+      "version": "2016-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-ilm-ab06",
+      "title": "Amtsblatt des Ilm-Kreises 09/06",
+      "publisher": "Ilm-Kreis",
+      "url": "https://www.ilm-kreis.de/media/custom/1626_145_1.PDF",
+      "version": "2006-07-25",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-ilm-bb26",
+      "title": "Beteiligungsbericht 2026 des Landkreises Ilm-Kreis",
+      "publisher": "Ilm-Kreis",
+      "url": "https://www.ilm-kreis.de/output/download.php?file=%2Fmedia%2Fcustom%2F2778_5052_1.PDF%3F1790155636&fn=Beteiligungsbericht_des_Ilm-Kreises_2026",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-ilm-seite",
+      "title": "Beteiligungsverhältnisse des Landkreises",
+      "publisher": "Ilm-Kreis",
+      "url": "https://www.ilm-kreis.de/Landkreis/Beh%C3%B6rden-weitere-Organisationen/Beteiligungsverh%C3%A4ltnisse-des-Landkreises/",
+      "version": "2026-12-24",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-sm-bb24",
+      "title": "Beteiligungsbericht 2024 des Landkreises Schmalkalden-Meiningen",
+      "publisher": "Landkreis Schmalkalden-Meiningen",
+      "url": "https://www.lra-sm.de/wp-content/uploads/2026/05/2024-12-31_LRA-SM_K_Beteiligungsbericht-2024.pdf",
+      "version": "2024-12-31",
       "published": null,
       "retrieved": "2026-12-24",
       "from": null,
@@ -1042,7 +1130,7 @@
       "identity": [
         {
           "source": "th-got-ja",
-          "location": "Lagebericht · PDF-S. 41",
+          "location": "Lagebericht · PDF-S. 38",
           "extract": "Ihr Träger ist der Landkreis Gotha.",
           "asOf": "2025-12-31"
         }
@@ -1150,10 +1238,10 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsübersicht · PDF-S. 5",
-          "extract": "Sparkasse Arnstadt-Ilmenau",
-          "asOf": "2018-12-31"
+          "source": "th-ilm-bb26",
+          "location": "Überblick über die Beteiligungen · PDF-S. 4",
+          "extract": "Träger Ilm-Kreis",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -1166,9 +1254,10 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "th-sok-amtsblatt",
-          "location": "Beschluss 120-10/2025 · PDF-S. 36",
-          "extract": "Der Kreistag des Saale-Orla-Kreises beschließt"
+          "source": "th-sok-lagebericht",
+          "location": "Lagebericht · Rechtliche Rahmenbedingungen · PDF-S. 6",
+          "extract": "Die Trägerschaft der Kreissparkasse Saale-Orla obliegt dem Saale-Orla-Kreis.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -1282,41 +1371,13 @@
       "structure": "teilweise"
     },
     {
-      "id": "sv-holding",
-      "short": "SV Holding",
-      "name": "SV SparkassenVersicherung Holding AG",
-      "kind": "Gesellschaft",
-      "identity": [
-        {
-          "source": "th-svh-gb",
-          "location": "Lagebericht · PDF-S. 11",
-          "extract": "Der Unternehmenssitz der Gesellschaft ist Stuttgart.",
-          "asOf": "2025-12-31"
-        }
-      ],
-      "context": [],
-      "structure": "vollständig",
-      "aliases": ["SVH"],
-      "seats": {
-        "value": "Stuttgart",
-        "evidence": [
-          {
-            "source": "th-svh-gb",
-            "location": "Lagebericht · PDF-S. 11",
-            "extract": "Der Unternehmenssitz der Gesellschaft ist Stuttgart.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      }
-    },
-    {
       "id": "sv-gebaeude",
       "short": "SV Gebäudeversicherung",
       "name": "SV SparkassenVersicherung Gebäudeversicherung AG",
       "kind": "Versicherer",
       "identity": [
         {
-          "source": "th-svh-gb",
+          "source": "sn-svh-stuttgart-gb-2025",
           "location": "Anhang · Anteilsbesitz · PDF-S. 57",
           "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
           "asOf": "2025-12-31"
@@ -1328,7 +1389,7 @@
         "value": "Stuttgart",
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -1343,7 +1404,7 @@
       "kind": "Versicherer",
       "identity": [
         {
-          "source": "th-svh-gb",
+          "source": "sn-svh-stuttgart-gb-2025",
           "location": "Anhang · Anteilsbesitz · PDF-S. 57",
           "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
           "asOf": "2025-12-31"
@@ -1358,7 +1419,7 @@
         "value": "Stuttgart",
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -1373,7 +1434,7 @@
       "kind": "Gesellschaft",
       "identity": [
         {
-          "source": "th-svh-gb",
+          "source": "sn-svh-stuttgart-gb-2025",
           "location": "Lagebericht · PDF-S. 11",
           "extract": "Das Aktienkapital der Gesellschaft hält die Sparkassen- […] Beteiligungen Baden-Württemberg GmbH zu 63,3 %.",
           "asOf": "2025-12-31"
@@ -1381,6 +1442,95 @@
       ],
       "context": [],
       "structure": "nicht erfasst"
+    },
+    {
+      "id": "htsb",
+      "short": "HTSB",
+      "name": "Hessisch-Thüringische Sparkassen-Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "th-sgvht-struktur",
+          "location": "Beteiligungen an Gemeinschafts-Einrichtungen · PDF-S. 1",
+          "extract": "HTSB Hessisch-Thüringische Sparkassen-Beteiligungsgesellschaft mbH",
+          "asOf": "2026-01-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "th-sgvht-struktur",
+          "location": "Beteiligungen an Gemeinschafts-Einrichtungen · PDF-S. 1",
+          "extract": "(100 % Sparkassen in Hessen/Thüringen)",
+          "asOf": "2026-01-31"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "th-mt-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Sparkassen-Be- Frankfurt am 1,38",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "consal",
+      "short": "Consal",
+      "name": "Consal Beteiligungsgesellschaft AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+          "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "private-equity-thueringen",
+      "short": "Private Equity Thüringen",
+      "name": "Private Equity Thüringen GmbH & Co. KG i. L.",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "th-tab-gb",
+          "location": "Zusammengefasster Anhang · Konsolidierungskreis · PDF-S. 47",
+          "extract": "Private Equity Thüringen GmbH & Co. KG i. L., Erfurt",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "aliases": ["PET"],
+      "seats": {
+        "value": "Erfurt",
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Zusammengefasster Anhang · Konsolidierungskreis · PDF-S. 47",
+            "extract": "Private Equity Thüringen GmbH & Co. KG i. L., Erfurt",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1469,7 +1619,28 @@
           }
         ]
       },
-      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt."
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-gera-anhang",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 11",
+            "extract": "Sparkassen- und Giroverband Frankfurt am 1,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 176,
+        "evidence": [
+          {
+            "source": "th-gera-anhang",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 11",
+            "extract": "Sparkassen- und Giroverband Frankfurt am 1,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "rhoen-rennsteig-sparkasse-sgvht",
@@ -1491,7 +1662,24 @@
           }
         ]
       },
-      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt."
+      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt.",
+      "note": {
+        "value": "Zum 31.12.2024 nennt der Beteiligungsbericht des Landkreises Schmalkalden-Meiningen 1,58 % am SGVHT und 1,68 % an der HTSB.",
+        "evidence": [
+          {
+            "source": "th-sm-bb24",
+            "location": "f) Sparkassenzweckverband Rhön-Rennsteig · S. 260 (PDF-S. 261)",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen 1,58 %",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "th-sm-bb24",
+            "location": "f) Sparkassenzweckverband Rhön-Rennsteig · S. 260 (PDF-S. 261)",
+            "extract": "Hessisch-Thüringische Sparkassenbeteiligungsgesellschaft mbH 1,68 %",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "wartburg-sparkasse-sgvht",
@@ -1612,7 +1800,18 @@
           }
         ]
       },
-      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt."
+      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt.",
+      "note": {
+        "value": "Zum 31.12.2024 hielt die Sparkasse 0,69 %.",
+        "evidence": [
+          {
+            "source": "th-slf-ja24",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Sparkassen- und Girover- Frankfurt/Main 0,69",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "kreissparkasse-gotha-sgvht",
@@ -1640,18 +1839,18 @@
           {
             "source": "th-got-ja",
             "location": "Anhang · Anteilsbesitz · PDF-S. 16",
-            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,71",
+            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,79",
             "asOf": "2025-12-31"
           }
         ]
       },
       "quote": {
-        "value": 71,
+        "value": 79,
         "evidence": [
           {
             "source": "th-got-ja",
             "location": "Anhang · Anteilsbesitz · PDF-S. 16",
-            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,71",
+            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,79",
             "asOf": "2025-12-31"
           }
         ]
@@ -1787,7 +1986,28 @@
           }
         ]
       },
-      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt."
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-hbn-anhang",
+            "location": "Anhang · Anteilsbesitz · S. 7 (PDF-S. 11)",
+            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,29",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 29,
+        "evidence": [
+          {
+            "source": "th-hbn-anhang",
+            "location": "Anhang · Anteilsbesitz · S. 7 (PDF-S. 11)",
+            "extract": "Sparkassen- und Giroverband Frankfurt am Main 0,29",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-sonneberg-sgvht",
@@ -1955,16 +2175,22 @@
         ]
       },
       "note": {
-        "value": "Belegt ist nur die Haftung im Innenverhältnis (Landkreis 2/3, Stadt Suhl 1/3), kein Anteil an Überschuss oder Vermögen.",
+        "value": "Belegt ist nur die Haftung im Innenverhältnis (Landkreis 2/3, Stadt Suhl 1/3), kein Anteil an Überschuss oder Vermögen. Zum 31.12.2024 führt der Landkreis Schmalkalden-Meiningen die Verbandsmitglieder mit 2/3 und 1/3; nach dem Anteilsverhältnis werden die Überschüsse verteilt.",
         "evidence": [
           {
             "source": "th-suhl-bb",
             "location": "IX. Sparkassenzweckverband „Rhön-Rennsteig“ · PDF-S. 85",
             "extract": "Untereinander haften der Landkreis Schmalkalden-Meiningen mit 2/3 und die Stadt Suhl mit 1/3 für die Verbindlichkeiten des Sparkassenzweckverbandes „Rhön-Rennsteig“."
+          },
+          {
+            "source": "th-sm-bb24",
+            "location": "f) Sparkassenzweckverband Rhön-Rennsteig · S. 259 (PDF-S. 260)",
+            "extract": "Landkreis Schmalkalden-Meiningen 2/3",
+            "asOf": "2024-12-31"
           }
         ]
       },
-      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung liegt nicht vor."
+      "open": "Ein Anteil am Zweckverband zum 31.12.2025 ist nicht belegt; die Satzung liegt nicht vor."
     },
     {
       "id": "stadt-suhl-zv-sparkasse-rhoen-rennsteig",
@@ -1982,16 +2208,28 @@
         ]
       },
       "note": {
-        "value": "Belegt ist nur die Haftung im Innenverhältnis (Landkreis 2/3, Stadt Suhl 1/3), kein Anteil an Überschuss oder Vermögen.",
+        "value": "Belegt ist nur die Haftung im Innenverhältnis (Landkreis 2/3, Stadt Suhl 1/3), kein Anteil an Überschuss oder Vermögen. Zum 31.12.2024 führt der Landkreis Schmalkalden-Meiningen die Verbandsmitglieder mit 2/3 und 1/3; nach dem Anteilsverhältnis werden die Überschüsse verteilt. Die Stadt Suhl nennt 33,33 %.",
         "evidence": [
           {
             "source": "th-suhl-bb",
             "location": "IX. Sparkassenzweckverband „Rhön-Rennsteig“ · PDF-S. 85",
             "extract": "Untereinander haften der Landkreis Schmalkalden-Meiningen mit 2/3 und die Stadt Suhl mit 1/3 für die Verbindlichkeiten des Sparkassenzweckverbandes „Rhön-Rennsteig“."
+          },
+          {
+            "source": "th-sm-bb24",
+            "location": "f) Sparkassenzweckverband Rhön-Rennsteig · S. 259 (PDF-S. 260)",
+            "extract": "Stadt Suhl 1/3",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "th-suhl-bb",
+            "location": "Zweckverbände mit städtischer Beteiligung · PDF-S. 7",
+            "extract": "Sparkassenzweckverband „Rhön-Rennsteig“ (RRS) - 33,33 %",
+            "asOf": "2024-12-31"
           }
         ]
       },
-      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung liegt nicht vor."
+      "open": "Ein Anteil am Zweckverband zum 31.12.2025 ist nicht belegt; die Satzung liegt nicht vor."
     },
     {
       "id": "stadt-gera-sparkasse-gera-greiz",
@@ -2103,6 +2341,11 @@
             "extract": "im Innenverhältnis haftet der Wartburgkreis zu 73 vom Hundert und die kreisfreie Stadt Eisenach zu 27 vom Hundert."
           },
           {
+            "source": "th-wartburg-satzung",
+            "location": "§ 9 · PDF-S. 4",
+            "extract": "Die nach § 21 Abs. 2 des Thüringer Sparkassengesetzes zur Ausschüttung gelangenden Jahresüberschüsse der Sparkasse sowie das nach § 23 Satz 4 des Thüringer Sparkassengesetzes bei einer Auflösung der Sparkasse nach Erfüllung sämtlicher Verbindlichkeiten verbleibende Vermögen werden nach dem in § 11 Abs. 4 2 Halbsatz genannten Verhältnis an die Träger verteilt"
+          },
+          {
             "source": "th-wartburg-kreis",
             "location": "Kreisbeteiligungen",
             "extract": "Wartburg-Sparkasse AöR (73 % Landkreis Wartburgkreis, 27 % Stadt Eisenach)",
@@ -2133,6 +2376,11 @@
             "source": "th-wartburg-satzung",
             "location": "§ 11 Abs. 4 · PDF-S. 5",
             "extract": "im Innenverhältnis haftet der Wartburgkreis zu 73 vom Hundert und die kreisfreie Stadt Eisenach zu 27 vom Hundert."
+          },
+          {
+            "source": "th-wartburg-satzung",
+            "location": "§ 9 · PDF-S. 4",
+            "extract": "Die nach § 21 Abs. 2 des Thüringer Sparkassengesetzes zur Ausschüttung gelangenden Jahresüberschüsse der Sparkasse sowie das nach § 23 Satz 4 des Thüringer Sparkassengesetzes bei einer Auflösung der Sparkasse nach Erfüllung sämtlicher Verbindlichkeiten verbleibende Vermögen werden nach dem in § 11 Abs. 4 2 Halbsatz genannten Verhältnis an die Träger verteilt"
           },
           {
             "source": "th-wartburg-kreis",
@@ -2189,7 +2437,7 @@
         "evidence": [
           {
             "source": "th-got-ja",
-            "location": "Lagebericht · PDF-S. 41",
+            "location": "Lagebericht · PDF-S. 38",
             "extract": "Ihr Träger ist der Landkreis Gotha.",
             "asOf": "2025-12-31"
           }
@@ -2279,10 +2527,10 @@
           "asOf": "2022-12-31"
         },
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsunternehmen · PDF-S. 9",
-          "extract": "Die Vertretungskörperschaft des Trägers beschließt nach § 20 Abs. 5 über die Entlastung des Verwaltungsrates.",
-          "asOf": "2018-12-31"
+          "source": "th-slf-ja24",
+          "location": "Lagebericht · PDF-S. 37",
+          "extract": "Träger der Sparkasse ist der Landkreis Saalfeld-Ru- dolstadt.",
+          "asOf": "2024-12-31"
         }
       ],
       "soleHolder": true,
@@ -2296,7 +2544,18 @@
           }
         ]
       },
-      "open": "Eine Satzung, die den Träger nennt, liegt nicht vor. Der Träger ist daraus erschlossen, dass der Kreistag dem Verwaltungsrat Entlastung erteilt; das steht nach § 20 Abs. 5 ThürSpkG dem Träger zu."
+      "open": "Eine Satzung und ein Wortlautbeleg zum 31.12.2025 liegen nicht vor.",
+      "note": {
+        "value": "Alleinige Trägerschaft nach dem Wortlaut im Jahresabschluss 2024 (zum 31.12.2024). Die Entlastung durch den Kreistag belegt nur, dass der Kreis Träger ist.",
+        "evidence": [
+          {
+            "source": "th-slf-ja24",
+            "location": "Lagebericht · PDF-S. 37",
+            "extract": "Träger der Sparkasse ist der Landkreis Saalfeld-Ru- dolstadt.",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-nordhausen-kreissparkasse-nordhausen",
@@ -2304,10 +2563,10 @@
       "target": "kreissparkasse-nordhausen",
       "context": [
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsunternehmen · PDF-S. 9",
-          "extract": "Die Vertretungskörperschaft des Trägers beschließt nach § 20 Abs. 5 über die Entlastung des Verwaltungsrates.",
-          "asOf": "2018-12-31"
+          "source": "th-ndh-gb16",
+          "location": "Rechtliche Rahmenbedingungen · PDF-S. 11",
+          "extract": "Träger der Sparkasse ist der Landkreis Nordhausen",
+          "asOf": "2016-12-31"
         }
       ],
       "soleHolder": true,
@@ -2321,7 +2580,18 @@
           }
         ]
       },
-      "open": "Eine Satzung, die den Träger nennt, liegt nicht vor. Der Träger ist daraus erschlossen, dass der Kreistag dem Verwaltungsrat Entlastung erteilt; das steht nach § 20 Abs. 5 ThürSpkG dem Träger zu."
+      "open": "Eine Satzung und ein Wortlautbeleg zum 31.12.2025 liegen nicht vor.",
+      "note": {
+        "value": "Alleinige Trägerschaft nach dem Wortlaut im Geschäftsbericht 2016. Die Entlastung durch den Kreistag belegt nur, dass der Kreis Träger ist.",
+        "evidence": [
+          {
+            "source": "th-ndh-gb16",
+            "location": "Rechtliche Rahmenbedingungen · PDF-S. 11",
+            "extract": "Träger der Sparkasse ist der Landkreis Nordhausen",
+            "asOf": "2016-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "ilm-kreis-sparkasse-arnstadt-ilmenau",
@@ -2329,22 +2599,28 @@
       "target": "sparkasse-arnstadt-ilmenau",
       "context": [
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsübersicht · PDF-S. 5",
-          "extract": "Sparkasse Arnstadt-Ilmenau",
-          "asOf": "2018-12-31"
+          "source": "th-ilm-ab06",
+          "location": "Jahresbericht der Sparkasse 2005 · PDF-S. 6",
+          "extract": "Träger der Sparkasse ist der Ilm-Kreis.",
+          "asOf": "2006-07-25"
         },
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsunternehmen · PDF-S. 9",
-          "extract": "Die Vertretungskörperschaft des Trägers beschließt nach § 20 Abs. 5 über die Entlastung des Verwaltungsrates.",
-          "asOf": "2018-12-31"
+          "source": "th-ilm-seite",
+          "location": "Beteiligungsverhältnisse",
+          "extract": "Sparkasse Arnstadt-Ilmenau",
+          "asOf": "2026-12-24"
         }
       ],
       "soleHolder": true,
       "role": {
         "value": "Trägerschaft",
         "evidence": [
+          {
+            "source": "th-ilm-bb26",
+            "location": "Überblick über die Beteiligungen · PDF-S. 4",
+            "extract": "Träger Ilm-Kreis",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "th-arn-entlastung",
             "location": "Beschluss-Nr. 021/24",
@@ -2352,7 +2628,17 @@
           }
         ]
       },
-      "open": "Eine Satzung, die den Träger nennt, liegt nicht vor. Der Träger ist daraus erschlossen, dass der Kreistag dem Verwaltungsrat Entlastung erteilt; das steht nach § 20 Abs. 5 ThürSpkG dem Träger zu."
+      "note": {
+        "value": "Alleinige Trägerschaft nach dem Wortlaut im Amtsblatt 09/06 („Träger der Sparkasse ist der Ilm-Kreis“); der Beteiligungsbericht 2026 führt nur den Ilm-Kreis als Träger.",
+        "evidence": [
+          {
+            "source": "th-ilm-ab06",
+            "location": "Jahresbericht der Sparkasse 2005 · PDF-S. 6",
+            "extract": "Träger der Sparkasse ist der Ilm-Kreis.",
+            "asOf": "2006-07-25"
+          }
+        ]
+      }
     },
     {
       "id": "saale-orla-kreis-kreissparkasse-saale-orla",
@@ -2360,10 +2646,9 @@
       "target": "kreissparkasse-saale-orla",
       "context": [
         {
-          "source": "th-ilm-bb",
-          "location": "Beteiligungsunternehmen · PDF-S. 9",
-          "extract": "Die Vertretungskörperschaft des Trägers beschließt nach § 20 Abs. 5 über die Entlastung des Verwaltungsrates.",
-          "asOf": "2018-12-31"
+          "source": "th-sok-amtsblatt",
+          "location": "Beschluss 120-10/2025 · PDF-S. 36",
+          "extract": "den Mitgliedern des Verwaltungsrates der Kreissparkasse Saale-Orla für das Geschäftsjahr 2024 die Entlastung erteilt wird."
         }
       ],
       "soleHolder": true,
@@ -2371,13 +2656,13 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "th-sok-amtsblatt",
-            "location": "Beschluss 120-10/2025 · PDF-S. 36",
-            "extract": "den Mitgliedern des Verwaltungsrates der Kreissparkasse Saale-Orla für das Geschäftsjahr 2024 die Entlastung erteilt wird."
+            "source": "th-sok-lagebericht",
+            "location": "Lagebericht · Rechtliche Rahmenbedingungen · PDF-S. 6",
+            "extract": "Die Trägerschaft der Kreissparkasse Saale-Orla obliegt dem Saale-Orla-Kreis.",
+            "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Eine Satzung, die den Träger nennt, liegt nicht vor. Der Träger ist daraus erschlossen, dass der Kreistag dem Verwaltungsrat Entlastung erteilt; das steht nach § 20 Abs. 5 ThürSpkG dem Träger zu."
+      }
     },
     {
       "id": "th-thueringer-aufbaubank",
@@ -2428,13 +2713,29 @@
         "value": true,
         "evidence": [
           {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 24 · PDF-S. 103",
+            "extract": "24 Bürgschaftsbank Thüringen GmbH, Erfurt 31,50 31,50",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "th-bbt-gesellschafter",
             "location": "Gesellschafter",
             "extract": "Landesbank Hessen-Thüringen, Girozentrale Frankfurt am Main"
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "quote": {
+        "value": 3150,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 24 · PDF-S. 103",
+            "extract": "24 Bürgschaftsbank Thüringen GmbH, Erfurt 31,50 31,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "thueringer-aufbaubank-buergschaftsbank-thueringen",
@@ -2445,13 +2746,41 @@
         "value": true,
         "evidence": [
           {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 7,9",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "th-bbt-gesellschafter",
             "location": "Gesellschafter",
             "extract": "Thüringer Aufbaubank, Anstalt des öffentlichen Rechts, Erfurt"
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "quote": {
+        "value": 790,
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 7,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Die Beteiligungsliste nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Jahresabschluss 2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 7,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "buergschaftsbank-thueringen-mbg-thueringen",
@@ -2468,7 +2797,7 @@
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "open": "Die Quote ist in keiner gelesenen Unterlage genannt; die Gesellschafterliste trägt kein Datum."
     },
     {
       "id": "helaba-mbg-thueringen",
@@ -2479,13 +2808,29 @@
         "value": true,
         "evidence": [
           {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 163 · PDF-S. 108",
+            "extract": "163 Mittelständische Beteiligungsgesellschaft Thüringen mbH, Erfurt 38,56 38,56",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "th-mbg-gesellschafter",
             "location": "Gesellschafter",
             "extract": "Landesbank Hessen-Thüringen, Girozentrale Frankfurt am Main"
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "quote": {
+        "value": 3856,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 163 · PDF-S. 108",
+            "extract": "163 Mittelständische Beteiligungsgesellschaft Thüringen mbH, Erfurt 38,56 38,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "thueringer-aufbaubank-mbg-thueringen",
@@ -2496,24 +2841,52 @@
         "value": true,
         "evidence": [
           {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 5,2",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "th-mbg-gesellschafter",
             "location": "Gesellschafter",
             "extract": "Thüringer Aufbaubank, Anstalt des öffentlichen Rechts, Erfurt"
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "quote": {
+        "value": 520,
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 5,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Die Beteiligungsliste nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Jahresabschluss 2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
+            "extract": "Unmittelbare Beteiligung 5,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
-      "id": "sgvht-sv-holding",
+      "id": "sgvht-sv-holding-stuttgart",
       "source": "sgvht",
-      "target": "sv-holding",
+      "target": "sv-holding-stuttgart",
       "context": [],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "Sparkassen- und Giroverband Hessen-Thüringen, […] 142.103 33,03",
             "asOf": "2025-12-31"
@@ -2524,7 +2897,7 @@
         "value": 3303,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "Sparkassen- und Giroverband Hessen-Thüringen, […] 142.103 33,03",
             "asOf": "2025-12-31"
@@ -2533,15 +2906,15 @@
       }
     },
     {
-      "id": "svrp-sv-holding",
+      "id": "svrp-sv-holding-stuttgart",
       "source": "svrp",
-      "target": "sv-holding",
+      "target": "sv-holding-stuttgart",
       "context": [],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "Sparkassenverband Rheinland-Pfalz, Budenheim 15.789 3,67",
             "asOf": "2025-12-31"
@@ -2552,7 +2925,7 @@
         "value": 367,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "Sparkassenverband Rheinland-Pfalz, Budenheim 15.789 3,67",
             "asOf": "2025-12-31"
@@ -2561,15 +2934,15 @@
       }
     },
     {
-      "id": "sv-bw-beteiligungen-sv-holding",
+      "id": "sv-bw-beteiligungen-sv-holding-stuttgart",
       "source": "sv-bw-beteiligungen",
-      "target": "sv-holding",
+      "target": "sv-holding-stuttgart",
       "context": [],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "272.274 63,30",
             "asOf": "2025-12-31"
@@ -2580,7 +2953,7 @@
         "value": 6330,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Aktionäre · PDF-S. 52",
             "extract": "272.274 63,30",
             "asOf": "2025-12-31"
@@ -2589,15 +2962,15 @@
       }
     },
     {
-      "id": "sv-holding-sv-gebaeude",
-      "source": "sv-holding",
+      "id": "sv-holding-stuttgart-sv-gebaeude",
+      "source": "sv-holding-stuttgart",
       "target": "sv-gebaeude",
       "context": [],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -2608,7 +2981,18 @@
         "value": 9999,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 57",
+            "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -2617,15 +3001,15 @@
       }
     },
     {
-      "id": "sv-holding-sv-leben",
-      "source": "sv-holding",
+      "id": "sv-holding-stuttgart-sv-leben",
+      "source": "sv-holding-stuttgart",
       "target": "sv-leben",
       "context": [],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -2636,7 +3020,18 @@
         "value": 9999,
         "evidence": [
           {
-            "source": "th-svh-gb",
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 57",
+            "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
@@ -2659,7 +3054,563 @@
           }
         ]
       },
-      "open": "Die Quote ist nicht veröffentlicht; die Gesellschafterliste trägt kein Datum."
+      "open": "Die Quote ist in keiner gelesenen Unterlage genannt; die Gesellschafterliste trägt kein Datum."
+    },
+    {
+      "id": "sparkasse-mittelthueringen-htsb",
+      "source": "sparkasse-mittelthueringen",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-mt-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Sparkassen-Be- Frankfurt am 1,38",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 138,
+        "evidence": [
+          {
+            "source": "th-mt-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Sparkassen-Be- Frankfurt am 1,38",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-mt-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Sparkassen-Be- Frankfurt am 1,38",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-unstrut-hainich-htsb",
+      "source": "sparkasse-unstrut-hainich",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-uh-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 0,821",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 82,
+        "evidence": [
+          {
+            "source": "th-uh-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 0,821",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Anhang nennt 0,821 %; hier auf ganze Basispunkte gerundet. Die Tabelle nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-uh-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 0,821",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-gotha-htsb",
+      "source": "kreissparkasse-gotha",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-got-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 82,
+        "evidence": [
+          {
+            "source": "th-got-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-got-ja",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 16",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-gera-greiz-htsb",
+      "source": "sparkasse-gera-greiz",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-gera-anhang",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 11",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 2,09",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 209,
+        "evidence": [
+          {
+            "source": "th-gera-anhang",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 11",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 2,09",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-gera-anhang",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 11",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am 2,09",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-hildburghausen-htsb",
+      "source": "kreissparkasse-hildburghausen",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-hbn-anhang",
+            "location": "Anhang · Anteilsbesitz · S. 7 (PDF-S. 11)",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,34",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 34,
+        "evidence": [
+          {
+            "source": "th-hbn-anhang",
+            "location": "Anhang · Anteilsbesitz · S. 7 (PDF-S. 11)",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,34",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "th-hbn-anhang",
+            "location": "Anhang · Anteilsbesitz · S. 7 (PDF-S. 11)",
+            "extract": "Hessisch-Thüringische Spar- Frankfurt am Main 0,34",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-gebaeude-deutsche-rueck",
+      "source": "sv-gebaeude",
+      "target": "deutsche-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 58",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf 20,00 SVG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 58",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf 20,00 SVG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 58",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf 20,00 SVG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-leben-oerag",
+      "source": "sv-leben",
+      "target": "oerag",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft, Düsseldorf 17,00 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1700,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft, Düsseldorf 17,00 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft, Düsseldorf 17,00 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-leben-consal",
+      "source": "sv-leben",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München 11,18 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1118,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München 11,18 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München 11,18 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostfriesische-brandkasse-consal",
+      "source": "ostfriesische-brandkasse",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "Anhang · Kapitalanlagen in Beteiligungen · PDF-S. 38",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 0,26",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 26,
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "Anhang · Kapitalanlagen in Beteiligungen · PDF-S. 38",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 0,26",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-consal",
+      "source": "vkb",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 55",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft München 71,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7140,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 55",
+            "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft München 71,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-allgemeine-consal",
+      "source": "sv-sachsen-allgemeine",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "Anhang · Beteiligungen · PDF-S. 41",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 0,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 40,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "Anhang · Beteiligungen · PDF-S. 41",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 0,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-holding-consal",
+      "source": "provinzial-holding",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1502,
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Angabe aus dem Konzernanteilsbesitz; die Zeile nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote gilt ohne eigenen Stand zum Stichtag.",
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "combined": {
+        "value": "ungeklärt"
+      }
+    },
+    {
+      "id": "thueringer-aufbaubank-private-equity-thueringen",
+      "source": "thueringer-aufbaubank",
+      "target": "private-equity-thueringen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Liste des Anteilsbesitzes · PDF-S. 55",
+            "extract": "Erfurt 14,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1410,
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Liste des Anteilsbesitzes · PDF-S. 55",
+            "extract": "Erfurt 14,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Mit dem Anteil des Europäischen Fonds für regionale Entwicklung im Treuhandbereich weist die TAB 56,46 % aus.",
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "Liste des Anteilsbesitzes · PDF-S. 55",
+            "extract": "* einschließlich Anteil Europäischer Fonds für regionale Entwicklung (EFRE)/Treuhandbereich",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-private-equity-thueringen",
+      "source": "helaba",
+      "target": "private-equity-thueringen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 195 · PDF-S. 109",
+            "extract": "195 Private Equity Thüringen GmbH & Co. KG i.L., Erfurt 14,11 14,11",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1411,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 195 · PDF-S. 109",
+            "extract": "195 Private Equity Thüringen GmbH & Co. KG i.L., Erfurt 14,11 14,11",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-leben-private-equity-thueringen",
+      "source": "sv-leben",
+      "target": "private-equity-thueringen",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Private Equity Thüringen GmbH & Co. KG (i.L.), Erfurt 7,06 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 706,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Private Equity Thüringen GmbH & Co. KG (i.L.), Erfurt 7,06 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 59",
+            "extract": "Private Equity Thüringen GmbH & Co. KG (i.L.), Erfurt 7,06 SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -2670,7 +3621,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-24",
       "universe": "Sparkassen mit Sitz in Thüringen zum 31.12.2025: 16 Institute der DSGV-Rangliste 2025 mit Verbandskürzel SGVHT.",
-      "reason": "16 von 16 Sparkassen sind mit Trägern und SGVHT-Mitgliedschaft erfasst. Offen sind die Anteile an den beiden Zweckverbänden, die Anteile von zwölf Sparkassen am SGVHT und die Satzungen der Träger, die nur aus Unterlagen des Kreises erschlossen sind. Stimm- und Organrechte sind nicht erfasst.",
+      "reason": "16 von 16 Sparkassen sind mit Trägern und SGVHT-Mitgliedschaft erfasst, sechs mit Anteil am SGVHT. Offen sind die Anteile an den beiden Zweckverbänden, zehn Anteile am SGVHT und die Satzungen mehrerer Träger. Stimm- und Organrechte sind nicht erfasst.",
       "evidence": [
         {
           "source": "st-dsgv-rangliste-2025",

@@ -69,8 +69,9 @@ const versions = loadAtlasVersions([
       lbbw,
       {
         ...helaba,
-        // Thüringen records the first shares in the SGVHT.
-        // The fixture's files are empty.
+        // Thüringen records the first shares in the SGVHT. The browser test
+        // fixture replaces every data file with {}, so institutions may be
+        // missing from either of them.
         institutions: helaba.institutions?.map(
           (institution) =>
             thueringen.institutions?.find((i) => i.id === institution.id) ??

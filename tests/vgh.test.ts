@@ -106,6 +106,8 @@ test("Die Deutsche Rück verbindet Brandkasse und Ostfriesische Brandkasse", () 
     [
       ["norddeutsche-gesellschaft-vermoegensanlagen", 2000],
       ["ostfriesische-brandkasse", 115],
+      // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
+      ["sv-gebaeude", 2000],
     ],
   );
 });
@@ -119,6 +121,8 @@ test("Die ÖRAG verbindet ÖSA Feuer und Ostfriesische Brandkasse", () => {
     [
       ["oesa-feuer", 50],
       ["ostfriesische-brandkasse", 50],
+      // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
+      ["sv-leben", 1700],
     ],
   );
 });

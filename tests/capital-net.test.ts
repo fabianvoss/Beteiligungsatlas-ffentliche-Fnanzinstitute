@@ -422,6 +422,7 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
   assert.deepEqual(owners("deutsche-rueck"), {
     [brandkasse]: 2029,
     "ostfriesische-landschaft": 58,
+    "sv-gebaeude": 2000,
     svn: 29,
   });
   assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });

@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 import { atlas, reference, regionalOverview } from "../src/model.ts";
 import { loadSparkassenUniverse } from "../src/sparkassen.ts";
 import data from "../data/thueringen-2025-12-31.json" with { type: "json" };
+import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+
+const ownersOf = (id: string) =>
+  atlas
+    .profile(id)
+    .structure.rows.map((r) => r.source)
+    .sort();
 
 const area = { association: "sgvht", region: "Thüringen" };
 const link = (source: string, target: string) => {
@@ -72,8 +79,32 @@ test("Zweckverbände und zwei unmittelbare Träger sind unterschieden", () => {
 
 test("Anteile am SGVHT stehen nur, wo sie zum Stichtag belegt sind", () => {
   assert.equal(link("sparkasse-mittelthueringen", "sgvht").bp, 259);
-  assert.equal(link("kreissparkasse-gotha", "sgvht").bp, 71);
-  assert.equal(link("sparkasse-gera-greiz", "sgvht").bp, null);
+  // Jahresabschluss 2025; the former 0,71 came from the report for 2022.
+  assert.equal(link("kreissparkasse-gotha", "sgvht").bp, 79);
+  assert.equal(link("sparkasse-gera-greiz", "sgvht").bp, 176);
+  assert.equal(link("kreissparkasse-hildburghausen", "sgvht").bp, 29);
+  // The list of SGVHT shares is closed: every other Sparkasse stays open.
+  assert.deepEqual(
+    universe.entries
+      .filter(({ id }) => link(id!, "sgvht").bp !== null)
+      .map(({ id }) => id)
+      .sort(),
+    [
+      "kreissparkasse-gotha",
+      "kreissparkasse-hildburghausen",
+      "sparkasse-gera-greiz",
+      "sparkasse-mittelthueringen",
+      "sparkasse-sonneberg",
+      "sparkasse-unstrut-hainich",
+    ],
+  );
+});
+
+test("Fünf Sparkassen halten Anteile an der HTSB, die Helaba nur mittelbar", () => {
+  assert.equal(link("sparkasse-mittelthueringen", "htsb").bp, 138);
+  assert.equal(link("sparkasse-gera-greiz", "htsb").bp, 209);
+  assert.equal(ownersOf("htsb").length, 5);
+  assert.ok(!ownersOf("htsb").includes("helaba"));
 });
 
 test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", () => {
@@ -83,10 +114,46 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
     link(source, "buergschaftsbank-thueringen");
     link(source, "mbg-thueringen");
   }
-  link("buergschaftsbank-thueringen", "mbg-thueringen");
-  link("sv-leben", "mbg-thueringen");
-  assert.equal(link("sgvht", "sv-holding").bp, 3303);
-  assert.equal(link("sv-holding", "sv-gebaeude").bp, 9999);
+  assert.equal(
+    link("thueringer-aufbaubank", "buergschaftsbank-thueringen").bp,
+    790,
+  );
+  assert.equal(link("thueringer-aufbaubank", "mbg-thueringen").bp, 520);
+  assert.equal(link("helaba", "buergschaftsbank-thueringen").bp, 3150);
+  assert.equal(link("helaba", "mbg-thueringen").bp, 3856);
+  // No source read names these two shares.
+  for (const source of ["buergschaftsbank-thueringen", "sv-leben"]) {
+    const r = link(source, "mbg-thueringen");
+    assert.equal(r.bp, null, r.id);
+    assert.match(r.open ?? "", /in keiner gelesenen Unterlage/);
+  }
+  assert.equal(link("sgvht", "sv-holding-stuttgart").bp, 3303);
+  assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, 9999);
+  // One company, one record: it lives in the Sachsen file.
+  const holding = sachsen.institutions.find(
+    (i) => i.id === "sv-holding-stuttgart",
+  );
+  assert.equal(holding?.structure, "vollständig");
+  assert.equal(
+    data.institutions.some((i) => i.id.startsWith("sv-holding")),
+    false,
+  );
+});
+
+test("Consal und Private Equity Thüringen verbinden untersuchte Institute", () => {
+  assert.deepEqual(ownersOf("consal"), [
+    "ostfriesische-brandkasse",
+    "provinzial-holding",
+    "sv-leben",
+    "sv-sachsen-allgemeine",
+    "vkb",
+  ]);
+  assert.equal(link("sv-leben", "consal").bp, 1118);
+  assert.deepEqual(ownersOf("private-equity-thueringen"), [
+    "helaba",
+    "sv-leben",
+    "thueringer-aufbaubank",
+  ]);
 });
 
 test("Thüringen ist nur im aktuellen Stand und als teilweise erfasst geführt", () => {
