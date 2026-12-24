@@ -150,7 +150,7 @@ function sightNet(
   const left = [
     ...(keepers.length
       ? [
-          `Anteile bleiben hier bei ${keepers.length > 1 ? "den Treuhändern" : "dem Treuhänder"} ${listing.format(keepers.map(short))}.`,
+          `Anteile bleiben ${keepers.length > 1 ? "bei Treuhändern" : "beim Treuhänder"}: ${listing.format(keepers.map(short))}.`,
         ]
       : []),
     ...(between.length ? [without(between.map(short))] : []),

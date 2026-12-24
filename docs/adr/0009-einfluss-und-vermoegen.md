@@ -8,20 +8,28 @@ Wer mehr als 50 % an einer Gesellschaft hat, dem zählen deren Anteile voll, zus
 
 Festgelegte Anteile an Sparkassenzweckverbänden zählen wie Kapitalquoten, der Rechenweg nennt sie als Anteil am Verband und sagt, dass die Stimmen davon abweichen können. Ist eine Stimmverteilung belegt, nach der die Anteilsmehrheit keine Stimmenmehrheit hat, soll der Verband stehen bleiben. Im Bestand gibt es keinen solchen Fall, deshalb ist dafür nichts gebaut; kommt einer hinzu, braucht er eine Angabe im Datenbestand.
 
-Jeder unmittelbare Anteil an einer Institution zählt genau einmal, auch bei gegenseitiger Beteiligung: Er gehört dem, der den Halter beherrscht und selbst von niemandem beherrscht wird, im Kreis bleibt er beim Halter. Sind alle Anteile bekannt, ergeben sie deshalb zusammen 100 %. Die Regeln zu Regionalverbänden aus ADR-0007 gelten weiter.
+Jeder unmittelbare Anteil an einer Institution zählt genau einmal, auch bei gegenseitiger Beteiligung: Er gehört dem, der mehr als 50 % am Halter hat und an dem selbst niemand mehr als 50 % hat, im Kreis bleibt er beim Halter. Sind alle Anteile bekannt, ergeben sie deshalb zusammen 100 %. Die Regeln zu Regionalverbänden aus ADR-0007 gelten weiter.
+
+An einem Regionalverband zählen die unmittelbaren Anteile der Sparkassen wie jeder andere, und auch hier gilt die 50-%-Regel: Der Landkreis Osnabrück hat jeweils 100 % an den Kreissparkassen Bersenbrück und Melle und zeigt deshalb deren je 1,22 % am SVN voll, zusammen 2,44 %. Die Sparkasse Osnabrück zählt nicht mit, denn am Zweckverband hat der Landkreis genau 50 %; „Vermögen“ zeigt mit deren halbem Anteil 5,72 %. Vom Verband aus gesehen bleiben die unmittelbaren Halter stehen, sonst stünden um den SVN Dutzende Kommunen. Der Wert kann sich deshalb nach der gewählten Institution unterscheiden. Hinter dem Verband wird bei „Einfluss“ nicht weitergerechnet.
+
+Niemand ist an sich selbst beteiligt: Hält eine Tochter Anteile an ihrer Mutter, bleiben sie bei der Tochter. In anderen Ringen aus mehreren Mehrheiten gibt es kein oberes Ende, dort bleibt jeder Anteil beim unmittelbaren Halter. Im Bestand kommt ein solcher Ring nicht vor.
 
 ## Vermögen
 
 Die bisherige Rechnung durch Multiplikation mit den Endpunkten aus ADR-0007, neu mit einem Unterschied: Was ein Treuhänder hält, zählt beim Treugeber. Die Ansicht nennt, dass die Zahl ein rechnerischer Anteil ist und kein Anspruch auf Auszahlung.
 
+„mindestens“ steht auch dort, wo rechnerisch nichts mehr dazukommen kann, etwa beim Land Baden-Württemberg an der Austria Beteiligung: Sein weiterer Weg führt über Landesbeteiligungen BW, deren Anteil als eigener Endpunkt im Netz steht. „mindestens“ heißt dort nur, dass das Land auch auf diesem Weg beteiligt ist, nicht dass ein Anteil fehlt.
+
 ## Treuhand
 
-Bei „Einfluss“ zählt der Anteil beim Treugeber mit dem Vermerk „über …“. Steht der Treugeber als Sammelknoten für mehrere, von denen keiner die Mehrheit hat (`collective`), bleibt der Anteil beim Treuhänder.
+Bei „Einfluss“ zählt der Anteil beim Treugeber mit dem Vermerk „über …“. Steht der Treugeber als Sammelknoten für mehrere, von denen keiner die Mehrheit hat (`collective`), bleibt der Anteil beim Treuhänder. Dasselbe gilt bei mehreren Treugebern.
+
+Bei „Vermögen“ zählt die Treuhand am oberen Ende der Kette. Steht ein Treuhänder hinter einem anderen Endpunkt, wird sein Teil nicht durchgerechnet: Beim Treugeber heißt es dann „mindestens“, und der Weg nennt den Endpunkt. Nicht unterstützt sind Halter über einem Treuhänder oder über einem Treugeber und eine Treuhand hinter einer Treuhand. Ein Test prüft, dass der Bestand keinen solchen Fall hat.
 
 ## Weg
 
-Ein Tipp auf Linie, Wert oder Institution am Ende zeigt statt des Netzes die Ketten von oben nach unten mit allen Zwischenstufen. Das Netz bleibt darunter bestehen, damit der Pfeil zurück zum selben Ausschnitt führt. Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten Institution mit belegtem Anteil; auf Träger dahinter weist nichts eigens hin.
+Ein Tipp auf Linie, Wert oder Institution am Ende zeigt statt des Netzes die Ketten von oben nach unten mit allen Zwischenstufen. Das Netz bleibt darunter bestehen, damit der Pfeil zurück zum selben Ausschnitt führt. Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten Institution mit belegtem Anteil; auf Träger dahinter weist nichts eigens hin. Steht ein Teil des Anteils im Netz bei einem anderen Endpunkt, sagt der Weg das selbst, denn seine Ketten ergeben dann mehr als die Zahl im Netz.
 
 ## Folgen
 
-Beide Ansichten rechnen in `src/views.ts` auf den Regeln aus `src/shares.ts`. Fehlt in der Kette ein belegter Anteil, heißt es „mindestens“; ist gar keiner belegt, „offen“. Träger ohne Anteil bleiben mit „offen“ stehen, reine Mitgliedschaften und Komplementärstellungen ohne Anteil erscheinen nicht. Der Knopf steht nur, wo sich eine der beiden Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; das gilt auch, wo nur eine Treuhand beim Treugeber erscheint.
+Beide Ansichten rechnen in `src/views.ts` auf den Regeln aus `src/shares.ts`. Fehlt in der Kette ein belegter Anteil, heißt es „mindestens“; ist gar keiner belegt, „offen“. Träger ohne Anteil bleiben mit „offen“ stehen. An einer unselbstständigen Einheit steht kein „offen“, weil an ihr keine Anteile bestehen können; die Linie öffnet dort die Beziehung. Reine Mitgliedschaften und Komplementärstellungen ohne Anteil erscheinen nicht. Der Knopf steht nur, wo sich eine der beiden Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; das gilt auch, wo nur eine Treuhand beim Treugeber erscheint. Dass eine alleinige Trägerschaft unmittelbar als „Trägerschaft“ und in den Ansichten mit 100 % steht, ist kein Unterschied: Ändert sich sonst nichts, fehlt der Knopf.

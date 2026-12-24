@@ -187,6 +187,11 @@ test("Ein langer Kurzname bricht am Handy um und läuft nicht unter den Knopf", 
         ];
       });
       expect(text, `${name} ${width}`).toBeLessThanOrEqual(actions);
+      // Breaks between the parts of the word, whatever the browser knows.
+      if (name === "Sparkassenstützungsfonds")
+        expect(await heading.evaluate((el) => el.textContent)).toBe(
+          "Sparkassen\u00adstützungs\u00adfonds",
+        );
     }
   }
 });
@@ -196,10 +201,13 @@ test("Bleiben alle Anteile bei den Treuhändern, sagt das ein Hinweis", async ({
 }) => {
   const hint = page.locator(".holdings p");
   const sentence =
-    "Anteile bleiben hier bei den Treuhändern FIDES Alpha und FIDES Gamma.";
+    "Anteile bleiben bei Treuhändern: FIDES Alpha und FIDES Gamma.";
   await open(page, "Sparkassenstützungsfonds");
   await show(page, "Einfluss");
   await expect(hint).toContainText(sentence);
+  // Two notes, each on one line.
+  const height = (await hint.boundingBox())!.height;
+  expect(height).toBeLessThan(phone(page) ? 25 : 34);
   await show(page, "Vermögen");
   await expect(hint).not.toContainText(sentence);
   await open(page, "Sicherungsreserve der Landesbanken");

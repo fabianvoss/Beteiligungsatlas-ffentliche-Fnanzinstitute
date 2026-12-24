@@ -80,6 +80,25 @@ test("Passen die Namen nicht in Spalten, gibt es keine", () => {
   );
 });
 
+test("Am Handy dürfen sich die Karten einer Spalte berühren, aber nicht überdecken", () => {
+  // Nine rows with a name on two lines and a figure, as beside the SGVSH.
+  const items = cards(18).map((c) => ({
+    ...c,
+    figures: [{ id: "f" + c.id, width: 60, height: 18 }],
+  }));
+  const height = 9 * (28 + 1 + 18);
+  const at = (view: typeof phone) =>
+    columns(items, view, 40, columnCount(18, view, 40)!);
+  const { places } = at({ ...phone, height })!;
+  const rows = items
+    .filter((_, i) => i % 2 === 0)
+    .map(({ id }) => places.get(id)!.symbol.y);
+  // Without a gap, from the upper rim to the lower one.
+  rows.slice(1).forEach((y, i) => assert.equal(y - rows[i], 47));
+  assert.equal(rows[0], 23.5 - height / 2);
+  assert.equal(at({ ...phone, height: height - 1 }), undefined);
+});
+
 test("Auf Ringen bleiben auch sehr viele Symbole getrennt und im Bild", () => {
   for (const count of [23, 47, 60]) {
     const points = rings(count, phone, 34);

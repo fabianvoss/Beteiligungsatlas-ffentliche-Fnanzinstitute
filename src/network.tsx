@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { associationLabel, percent } from "./model.ts";
+import { associationLabel, hyphenated, percent } from "./model.ts";
 import {
   relationshipKinds,
   type Graph,
@@ -122,13 +122,6 @@ function connection(from: Point, to: Point, clearance: number, around?: Point) {
     label,
   };
 }
-
-/** Where a long name may break, instead of wherever the browser would. */
-const hyphenated = (name: string) =>
-  name.replace(
-    "Sparkassenstützungsfonds",
-    "Sparkassen\u00adstützungs\u00adfonds",
-  );
 
 export function Network({
   graph,

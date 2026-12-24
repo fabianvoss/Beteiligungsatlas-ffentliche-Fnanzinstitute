@@ -1,5 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
-import { calculation, show, sightButton, toggleFilters } from "./controls.ts";
+import {
+  calculation,
+  settled,
+  show,
+  sightButton,
+  toggleFilters,
+} from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import {
   combinedStake,
@@ -27,6 +33,7 @@ async function choose(page: Page, name: string) {
   const search = page.getByRole("searchbox");
   await search.fill(name);
   await search.press("Enter");
+  await settled(page);
 }
 
 /** The calculation behind a row under "Mittelbare Beteiligungen" in a profile. */

@@ -53,15 +53,15 @@ Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben ein
 
 ## Einfluss und Vermögen
 
-Mit einer Institution im Fokus steht in der Zeile über der Karte ein Knopf, der der Reihe nach zwischen „Unmittelbar“, „Einfluss“ und „Vermögen“ durchschaltet. Er steht nur, wo sich eine der beiden berechneten Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; entfallende Mitgliedschaften allein zählen nicht. Er nennt die Ansicht am Rechner als Beschriftung, für Vorleseprogramme immer als „Ansicht: …“, am Handy unter dem Namen der Institution. Die Regeln und ihre Gründe stehen in [ADR-0009](adr/0009-einfluss-und-vermoegen.md).
+Mit einer Institution im Fokus steht in der Zeile über der Karte ein Knopf, der der Reihe nach zwischen „Unmittelbar“, „Einfluss“ und „Vermögen“ durchschaltet. Er steht nur, wo sich eine der beiden berechneten Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; entfallende Mitgliedschaften allein zählen nicht. Auch eine alleinige Trägerschaft allein zählt nicht: Sie steht unmittelbar als „Trägerschaft“ und in den Ansichten mit 100 %. Er nennt die Ansicht am Rechner als Beschriftung, für Vorleseprogramme immer als „Ansicht: …“, am Handy unter dem Namen der Institution. Die Regeln und ihre Gründe stehen in [ADR-0009](adr/0009-einfluss-und-vermoegen.md).
 
 Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den berechneten Ansichten, wer ausgeblendet ist („Ohne BayernLB Holding AG.“) und was die Zahlen bedeuten. Ab drei Namen heißt es „Ohne … und 2 weitere.“, bei zwei langen Namen „Ohne … und eine weitere.“
 
-- **Einfluss.** Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll. Das Land Niedersachsen steht so mit 58,11 % an der NORD/LB, die Brandkasse Hannover mit 90 % an der Öffentlichen Leben Oldenburg.
+- **Einfluss.** Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll. Das Land Niedersachsen steht so mit 58,11 % an der NORD/LB, die Brandkasse Hannover mit 90 % an der Öffentlichen Leben Oldenburg. Das gilt auch für Anteile an Regionalverbänden: Der Landkreis Osnabrück steht mit den 2,44 % seiner beiden Kreissparkassen am SVN.
 - **Vermögen.** Die Anteile werden durchgerechnet, bei der Öffentlichen Leben Oldenburg 72 % für die Brandkasse Hannover.
 - **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Ist ein Regionalverband gewählt, bleiben seine unmittelbaren Halter stehen.
-- **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht.
-- **Treuhand.** Der Anteil steht beim Treugeber mit „über …“. Bei „Einfluss“ bleibt er beim Treuhänder, wenn der Treugeber ein Sammelknoten ohne Mehrheit ist.
+- **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
+- **Treuhand.** Der Anteil steht beim Treugeber mit „über …“. Bei „Einfluss“ bleibt er beim Treuhänder, wenn der Treugeber ein Sammelknoten ohne Mehrheit ist oder es mehrere Treugeber gibt. Ist der Treugeber selbst gewählt, nennt ein Hinweis die Treuhänder („Anteile bleiben bei Treuhändern: FIDES Alpha und FIDES Gamma.“).
 - **Linien.** Es gibt nur Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht beim Hinweis „Ohne Mitgliedschaften gerechnet.“
@@ -70,7 +70,9 @@ Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Die Ge
 
 ### Weg
 
-In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: die Ketten von oben nach unten mit allen Zwischenstufen und ihren Anteilen. Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Eine Linie ohne Anteil öffnet die Beziehung.
+In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: die Ketten von oben nach unten mit allen Zwischenstufen und ihren Anteilen. Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ die Zahl im Netz vom Weg ab, weil ein Teil bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+
+Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter den Weg aus dem Netz, schließt er sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
 ## Länderübersicht
 

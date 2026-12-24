@@ -127,7 +127,7 @@ Die Ketten von einer Institution hinunter zu einer anderen mit allen **Zwischens
 Ein Eintrag im Netz, der für mehrere gleichartige Einheiten steht, deren Anteile nicht einzeln veröffentlicht sind.
 
 **Zwischenstufe**:
-Eine **Institution**, über die eine andere am Ziel beteiligt ist. Bei **Vermögen** tritt zu den Eigentümern hin jede mit vollständig erfassten Haltern zurück, zu den Beteiligungen hin nur Gesellschaften, die weder Bank noch **Versicherer** sind, und **Sparkassenzweckverbände**. Bei **Einfluss** tritt zurück, wen ein anderer mit mehr als 50 % beherrscht. In der Oberfläche steht dafür der Name der Institution.
+Eine **Institution**, über die eine andere am Ziel beteiligt ist. Bei **Vermögen** tritt zu den Eigentümern hin jede mit vollständig erfassten Haltern zurück, zu den Beteiligungen hin nur Gesellschaften, die weder Bank noch **Versicherer** sind, und **Sparkassenzweckverbände**. Bei **Einfluss** tritt zurück, an wem ein anderer mehr als 50 % hat. In der Oberfläche steht dafür der Name der Institution.
 
 **Endpunkt**:
 Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit einem Anteil an ihr erfasst ist, weil ihre Halter nur teilweise erfasst oder wechselseitig beteiligt sind oder weil sie ein Verband ist, aber kein **Sparkassenzweckverband**.

@@ -29,6 +29,7 @@ import {
   date,
   historical,
   regionalOverview,
+  hyphenated,
   sightNames,
 } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
@@ -279,7 +280,7 @@ function App() {
                     <ArrowLeft size={18} />
                   </button>
                   <div className="title">
-                    <h1>{current.short}</h1>
+                    <h1>{hyphenated(current.short)}</h1>
                     <p>
                       {current.name && current.name !== current.short && (
                         <span>{current.name}</span>

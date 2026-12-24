@@ -101,7 +101,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, figures, line, panel } = parts(page);
+  const { choose, toggle, figure, figures, line, network, panel } = parts(page);
   await choose("Land Niedersachsen");
   const share = figure("Land Niedersachsen", "NORD/LB");
   await expect(share).toHaveText("9,12 %");
@@ -139,6 +139,13 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
       "26,00 %",
     ].sort(),
   );
+  // The owners together hold all of it.
+  const owned = network.getByRole("button", { name: / → NORD\/LB · / });
+  await expect(owned).toHaveCount(7);
+  const sum = (await owned.allInnerTexts())
+    .map((text) => parseFloat(text.replace(",", ".")))
+    .reduce((a, b) => a + b);
+  expect(sum).toBeCloseTo(100, 5);
   expect(await dashes(line("Land Niedersachsen", "NORD/LB"))).not.toBe("none");
   expect(await dashes(line("SVN", "NORD/LB"))).toBe("none");
   await page.getByRole("button", { name: /^Zurück/ }).click();
@@ -526,7 +533,44 @@ test("Auf dem Handy ist der Knopf ein Zeichen, der Hinweis steht unter dem Netz"
     await page.setViewportSize({ width, height: 852 });
     // The longest note.
     await choose("Deutsche Rück");
-    await show(page, "Vermögen");
+    // However many lines the note has, each stands on one line of its own in
+    // the room below the net, inside the window.
+    for (const sight of ["Einfluss", "Vermögen"] as const) {
+      await show(page, sight);
+      const lines = await page
+        .locator(".holdings p span")
+        .evaluateAll((spans) =>
+          spans.map((span) => {
+            const { top, bottom, left, right } = span.getBoundingClientRect();
+            const text = document.createRange();
+            text.selectNodeContents(span);
+            return {
+              note: span.textContent,
+              rows: new Set(
+                [...text.getClientRects()].map((r) => Math.round(r.top)),
+              ).size,
+              top,
+              bottom,
+              left,
+              right,
+            };
+          }),
+        );
+      expect(lines, sight).toHaveLength(2);
+      const net = (await page
+        .getByRole("region", { name: "Beteiligungsnetz" })
+        .boundingBox())!;
+      let above = net.y + net.height;
+      for (const { note, rows, top, bottom, left, right } of lines) {
+        expect(rows, `${note} ${width}`).toBe(1);
+        expect(bottom - top, `${note} ${width}`).toBeLessThan(13);
+        expect(top, `${note} ${width}`).toBeGreaterThanOrEqual(above);
+        expect(left).toBeGreaterThanOrEqual(0);
+        expect(right).toBeLessThanOrEqual(width);
+        above = bottom;
+      }
+      expect(above).toBeLessThanOrEqual(852);
+    }
     const button = (await toggle.boundingBox())!;
     const note = (await page
       .getByText("Ohne Norddt. Ges. für Vermögensanlagen und eine weitere.")

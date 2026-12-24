@@ -73,6 +73,27 @@ export async function wholeNet(page: Page) {
 export const toggleFilters = (page: Page) =>
   page.getByTitle("Beziehungen filtern").click();
 
+/**
+ * Waits until the net has come to rest. The class "moving" stays on the net
+ * afterwards, so only the movements themselves tell.
+ */
+export const settled = (page: Page) =>
+  page.locator(".space").evaluate(async (space) => {
+    const frame = () => new Promise(requestAnimationFrame);
+    // What moves without end, such as the dots on a line, does not count.
+    const moving = () =>
+      space
+        .getAnimations({ subtree: true })
+        .some(
+          (a) =>
+            a.playState === "running" &&
+            a.effect!.getComputedTiming().endTime !== Infinity,
+        );
+    // A movement may start only with the frame after the click.
+    for (let still = 0; still < 2; still = moving() ? 0 : still + 1)
+      await frame();
+  });
+
 /** The one button that steps through the views of the net. */
 export const sightButton = (page: Page) =>
   page.getByRole("button", { name: /^Ansicht: / });
