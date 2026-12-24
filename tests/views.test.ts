@@ -121,6 +121,24 @@ test("Bei gegenseitiger Beteiligung zählt jeder Anteil genau einmal", () => {
   assert.equal(total, 10000);
 });
 
+test("Niemand ist an sich selbst beteiligt, der Anteil der eigenen Tochter bleibt bei ihr", () => {
+  const net = load(
+    [
+      ["Bank", "Tochter", "60/100"],
+      ["X", "Tochter", "40/100"],
+      ["Tochter", "Bank", "20/100"],
+      ["Y", "Bank", "40/100"],
+      ["Z", "Bank", "40/100"],
+    ],
+    { structure: { Tochter: full, Bank: full } },
+  );
+  assert.deepEqual(owners(net.influenceNet("Bank"), "Bank"), {
+    Tochter: 2000,
+    Y: 4000,
+    Z: 4000,
+  });
+});
+
 test("Ohne Treugeber-Mehrheit und ohne Kette bleibt nichts liegen: Treuhand zählt beim Treugeber", () => {
   const net = load(
     [
@@ -147,6 +165,30 @@ test("Ohne Treugeber-Mehrheit und ohne Kette bleibt nichts liegen: Treuhand zäh
   });
   assert.deepEqual(holdings(net.assetsNet("Geber"), "Geber"), { Bank: 2000 });
   assert.ok(net.influenceNet("Geber").differs);
+});
+
+test("Hält der Treuhänder auch über einen Endpunkt, heißt es beim Treugeber mindestens", () => {
+  const net = load(
+    [
+      ["Treuhaender", "Holding", "30/100"],
+      ["Y", "Holding", null],
+      ["Holding", "Bank", "90/100"],
+      ["Geber", "Bank", "10/100"],
+    ],
+    {
+      relationships: [trust("Geber", "Treuhaender")],
+      structure: { Holding: "teilweise", Bank: full },
+    },
+  );
+  const view = net.assetsNet("Bank");
+  assert.deepEqual(owners(view, "Bank"), {
+    Holding: 9000,
+    Geber: "mindestens 1000",
+  });
+  assert.deepEqual(view.stakes.find((s) => s.source === "Geber")!.elsewhere, [
+    "Holding",
+  ]);
+  assert.equal(holdings(net.assetsNet("Geber"), "Geber").Bank, 3700);
 });
 
 test("Bei mehreren Treugebern ohne Mehrheit bleibt der Anteil nach Einfluss beim Treuhänder", () => {
@@ -342,6 +384,21 @@ test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen
       }
   }
   assert.ok(checked > 300, String(checked));
+});
+
+test("Im Bestand steht kein Treuhänder mitten in einer Kette", () => {
+  // „Vermögen“ passes on what a trustee holds at the upper end of a chain only
+  // (ADR-0009). A chain goes on above it if somebody holds the trustee or the
+  // Treugeber, or if one Treuhand follows another.
+  const trusts = atlas.graph.relationships.filter((r) =>
+    r.kinds.includes("Treuhand"),
+  );
+  assert.ok(trusts.length > 0);
+  for (const { source, target } of trusts) {
+    for (const id of [source, target])
+      assert.deepEqual(atlas.profile(id).stakes.rows, [], id);
+    assert.ok(!trusts.some((r) => r.target === source), source);
+  }
 });
 
 test("Die vier Fälle des Entwurfs", () => {

@@ -11,6 +11,7 @@ export type Basis = keyof typeof basisKinds;
 export type Ratio = { numerator: bigint; denominator: bigint };
 const none: Ratio = { numerator: 0n, denominator: 1n };
 export const whole: Ratio = { numerator: 1n, denominator: 1n };
+export const half: Ratio = { numerator: 1n, denominator: 2n };
 export function reduce(numerator: bigint, denominator: bigint): Ratio {
   let [a, b] = [numerator, denominator];
   while (b) [a, b] = [b, a % b];

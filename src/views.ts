@@ -4,9 +4,9 @@ import type { RelationshipKind } from "./atlas.ts";
 import {
   basisKinds,
   greater,
+  half,
   sum,
   unsettled,
-  whole,
   type CapitalNet,
   type Share,
   type ShareCore,
@@ -67,7 +67,6 @@ export type NetView = {
   differs: boolean;
 };
 
-const half = { numerator: 1n, denominator: 2n };
 const unique = <T>(list: T[]) => [...new Set(list)];
 const proven = (shares: Share[]) =>
   sum(shares.filter((s) => s.state === "berechnet"));
@@ -186,7 +185,8 @@ export function netViews(core: ShareCore) {
       const all = ancestors(holder);
       const reach = new Map([...all].map((a) => [a, controlled(a, all)]));
       const masters = [...all].filter(
-        (a) => a !== holder && reach.get(a)!.has(holder),
+        // Nobody holds shares in itself.
+        (a) => a !== holder && a !== end && reach.get(a)!.has(holder),
       );
       // In a circle of control nobody stands above the others.
       if (masters.some((a) => reach.get(holder)!.has(a))) return holder;
@@ -395,10 +395,16 @@ export function netViews(core: ShareCore) {
     elsewhere: string[];
     kinds: RelationshipKind[];
   };
-  function merge(source: string, target: string, parts: Part[]): ViewStake {
+  function merge(
+    source: string,
+    target: string,
+    parts: Part[],
+    /** Ends of the net that more of the source's share stands with. */
+    rest: string[] = [],
+  ): ViewStake {
     const shares = parts.map((p) => p.share);
     const known = proven(shares.map((s) => s.known));
-    const partial = parts.some((p) => p.partial);
+    const partial = rest.length > 0 || parts.some((p) => p.partial);
     const paths = shares.flatMap((s) => s.paths);
     const via = unique(parts.flatMap((p) => (p.trustee ? [p.trustee] : [])));
     const indirect = via.length > 0 || paths.some((p) => p.steps.length > 1);
@@ -416,7 +422,7 @@ export function netViews(core: ShareCore) {
       proven: paths.every((p) => p.steps.every((s) => core.isProven(s))),
       kind: via.length ? "Treuhand" : colorOf(parts.flatMap((p) => p.kinds)),
       via,
-      elsewhere: unique(parts.flatMap((p) => p.elsewhere)),
+      elsewhere: unique([...parts.flatMap((p) => p.elsewhere), ...rest]),
       steps: distinct([
         ...via.map((trustee) => ({
           from: source,
@@ -485,8 +491,24 @@ export function netViews(core: ShareCore) {
             ]),
         ),
     );
+    /**
+     * The net knows how much of a holder's share stands with another end, but
+     * not that a Treugeber and its trustees are one holder.
+     */
+    const ends = new Set(
+      net.stakes.filter((s) => s.target === id).map((s) => s.source),
+    );
+    const beside = (source: string) =>
+      [source, ...trustees.map((r) => r.target)]
+        .filter((at) => at === source || principalOf(at) === source)
+        .filter((at) => !ends.has(at))
+        .flatMap((at) => calculate(at, id).paths)
+        .flatMap((p) => p.steps.slice(1).map((s) => s.source))
+        .filter((at) => ends.has(at));
     const stakes = [
-      ...owners.map(([source, parts]) => merge(source, id, parts)),
+      ...owners.map(([source, parts]) =>
+        merge(source, id, parts, unique(beside(source))),
+      ),
       ...held.map(([target, parts]) => merge(id, target, parts)),
     ];
     const known = new Set([

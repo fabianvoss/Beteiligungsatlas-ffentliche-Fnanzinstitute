@@ -5,7 +5,7 @@ import { category } from "./symbols.ts";
 import { Name, type Select } from "./links.tsx";
 import { ShareCalculation, brief } from "./share-view.tsx";
 import type { Calculated } from "./holdings.tsx";
-import { equal, type Share } from "./shares.ts";
+import { equal, half, type Share } from "./shares.ts";
 import type { ViewStake, WayStep } from "./views.ts";
 
 const short = (id: string) => atlas.profile(id).short;
@@ -109,8 +109,6 @@ export function Way({
     </section>
   );
 }
-
-const half = { numerator: 1n, denominator: 2n };
 
 /** Why something counts by influence, one sentence each. */
 function reasons({ source, target, via, total, known, reasons }: ViewStake) {
