@@ -4,7 +4,7 @@ Der Atlas soll zeigen, wer Kontrolle und Bezugsrechte hat, auch wo kein Kapital 
 
 Je Ziel gilt genau eine Grundlage, damit nichts doppelt zählt: erfasste Kapitalbeteiligungen, sonst Verbandsanteile, sonst die alleinige Trägerschaft mit 100 %. Der Verbandsanteil ist ein eigenes Feld und keine Kapitalquote. Die alleinige Trägerschaft wird je Beziehung ausdrücklich vermerkt. Sie aus der Zahl der erfassten Träger abzuleiten, hätte Lücken im Bestand als 100 % ausgegeben.
 
-Eine Zurechnung nach Beherrschung, bei der eine Mehrheit voll zählt, haben wir verworfen. Sie setzt Stimm- und Organrechte voraus, die nicht erfasst sind.
+Eine Zurechnung nach Beherrschung, bei der eine Mehrheit voll zählt, haben wir verworfen. Sie setzt Stimm- und Organrechte voraus, die nicht erfasst sind. _Überholt durch [ADR-0009](0009-einfluss-und-vermoegen.md): Die Ansicht „Einfluss“ rechnet so, als Rechenregel und nicht als Beleg._
 
 ## Folgen
 
