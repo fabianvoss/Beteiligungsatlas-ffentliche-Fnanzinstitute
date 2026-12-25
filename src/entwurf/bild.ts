@@ -573,7 +573,8 @@ export class Picture {
     // What gets a symbol: whoever has room, the important first.
     const size = narrow ? 28 : 34;
     const large = narrow ? 40 : 48;
-    const degree = (id: string) => s.neighbors.get(id)!.size;
+    // A bundle has no star of its own.
+    const degree = (id: string) => s.neighbors.get(id)?.size ?? 99;
     const share = new Map(
       selection?.data.members.map((m) => [m.id, m.share ?? -1]),
     );
@@ -651,6 +652,13 @@ export class Picture {
       if (item.alpha <= 0.2 || (moon && z < 2.4)) return;
       // From afar the sky is stars alone.
       if (!isOwn(item) && camera.k < ks * 1.3) return;
+      // The selection is larger than the others.
+      const lit = [...symbols].find((o) => o.id === selection?.id);
+      if (
+        lit &&
+        Math.hypot(lit.x - item.x, lit.y - item.y) < (large + size) / 2
+      )
+        return;
       if (near(item, size + 2, (other) => symbols.has(other))) return;
       const box = square(item, radiusOf(item) - 2);
       if (names.some((name) => overlaps(box, name))) return;
