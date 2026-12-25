@@ -10,6 +10,7 @@ export function makeRoom(
   extent: (id: string) => Extent,
   fixed: Set<string> = new Set(),
   keep: (p: Point) => void = () => {},
+  rounds = 2000,
 ) {
   const list = [...places].map(([id, p]) => ({
     id,
@@ -19,7 +20,7 @@ export function makeRoom(
   }));
   const cell =
     Math.max(...list.map((n) => Math.max(2 * n.half, n.bottom + n.top))) + 4;
-  for (let round = 0; round < 2000; round++) {
+  for (let round = 0; round < rounds; round++) {
     let touching = 0;
     const cells = new Map<number, typeof list>();
     for (const b of list) {

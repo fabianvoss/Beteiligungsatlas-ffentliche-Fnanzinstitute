@@ -26,6 +26,8 @@ type Around = {
   net: Map<string, Point>;
   extent: Sky["box"];
   k0: number;
+  /** The one the net was followed from: it keeps its name. */
+  before?: string;
   /** How far the net lies from the place of its middle in the sky. */
   offset: Point;
   /** Where its middle stood on the screen when it was arranged, and how near. */
@@ -108,6 +110,8 @@ export class Picture {
   private detach: () => void;
   /** How long the last frames took to draw, in milliseconds. */
   times: number[] = [];
+  /** How long following took to arrange each net. */
+  private arranged: number[] = [];
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -435,10 +439,12 @@ export class Picture {
       }
     }
     const net = regroup(from, id, members, space, scale, this.extent);
+    this.arranged.push(performance.now() - now);
     const offset = { x: there.x - sky.x, y: there.y - sky.y };
     const at = this.at(id, k0);
     this.around = {
       id,
+      before: before.id,
       data,
       members: new Set(members.keys()),
       net,
@@ -467,20 +473,23 @@ export class Picture {
     const around = this.around;
     // Nothing moves under a finger; lifting it asks again.
     if (!around || this.released || this.fingers) return;
-    if (this.flight || this.tween) return this.rest();
+    if (this.flight || this.tween || this.netNow(performance.now()).t < 1)
+      return this.rest();
     // Only once the net has fully left the sky.
     if (this.camera.k < this.fit() * 3) return;
     const small = Math.min(this.width, this.height);
     const off = (p: Point) =>
       Math.hypot(p.x - this.width / 2, p.y - this.height / 2);
-    // Small movements leave the net as it is.
+    // Small movements leave the net as it is: its middle has to be left, or
+    // another one be put right onto it, as from the inner arcs of a large net.
     const held = off(this.shown.get(around.id)!);
-    if (held < small * 0.19) return;
+    if (held < 44) return;
     let found: string | undefined;
     let best = Infinity;
     for (const item of this.items) {
       const d = off(item);
-      if (item.id === around.id || d > small * 0.22 || d + 30 > held) continue;
+      const left = held >= small * 0.19 && d < small * 0.22 && d + 30 < held;
+      if (item.id === around.id || (!left && d >= 24)) continue;
       if (!this.sky.neighbors.get(item.id)!.size) continue;
       // Following the lines: a partner counts before a stranger.
       const score = around.members.has(item.id) ? d : d * 1.8;
@@ -884,9 +893,11 @@ export class Picture {
       const rank =
         id === active?.id
           ? 1e9
-          : active?.members.has(id)
-            ? 2e6 + share.get(id)! * 1000 + degree(id)
-            : degree(id) + clear.get(id)! * 1000;
+          : id === active?.before && active.members.has(id)
+            ? 9e8
+            : active?.members.has(id)
+              ? 2e6 + share.get(id)! * 1000 + degree(id)
+              : degree(id) + clear.get(id)! * 1000;
       items.push({ id, alpha, rank, clear: clear.get(id)!, ...p });
     }
     // What one has brought to the middle tells its shares, without a tap.
@@ -1144,8 +1155,12 @@ export class Picture {
         );
       }
       // The ring marks the selection, wherever the net has been followed to.
-      if (active && id === this.chosen) {
-        ctx.globalAlpha = 1;
+      if (
+        active &&
+        id === this.chosen &&
+        (id === active.id || active.members.has(id) || symbols.has(item))
+      ) {
+        ctx.globalAlpha = alpha;
         ctx.strokeStyle = "white";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -1223,6 +1238,7 @@ export class Picture {
       symbols: [...symbols].map(({ id, x, y }) => ({ id, x, y })),
       points: this.items.map(({ id, x, y, alpha }) => ({ id, x, y, alpha })),
       times: this.times,
+      arranged: this.arranged,
       camera: this.camera,
       released: this.released,
       close: this.close,
