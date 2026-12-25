@@ -1,14 +1,13 @@
 // Entwurf zu #119, Wegwerfcode: Wie sehen Detailansicht, Übergang und
-// Sternenhimmel künftig aus? Drei Formen (A, B, C) auf der Seite
-// entwurf-karte.html, mit ?form=, ?wahl= und ?probe=1 in der Adresse.
+// Sternenhimmel künftig aus? Seite entwurf-karte.html, mit ?himmel=spirale
+// oder haufen, ?wahl= und ?probe=1 in der Adresse.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Search, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { atlas, sights, sightNames, type Sight } from "../model.ts";
 import { Picture } from "./bild.ts";
 import { fullName, known, sightsOf } from "./daten.ts";
-import { forms, type Form } from "./formen.ts";
-import { inflate } from "./himmel.ts";
+import { inflate, variants, type Variant } from "./himmel.ts";
 import { loadSprites } from "./zeichen.tsx";
 
 const quick = [
@@ -18,12 +17,12 @@ const quick = [
   ["hanbg", "HanBG"],
   ["landkreis-osnabrueck", "Lkr. Osnabrück"],
 ];
-const keys = Object.keys(forms) as Form[];
+const keys = Object.keys(variants) as Variant[];
 
 function App() {
   const query = new URLSearchParams(location.search);
-  const [form, setForm] = useState<Form>(
-    keys.find((k) => k === query.get("form")) ?? "B",
+  const [variant, setVariant] = useState<Variant>(
+    keys.find((k) => k === query.get("himmel")) ?? "spirale",
   );
   const [selected, select] = useState(query.get("wahl") ?? undefined);
   const [probe, setProbe] = useState(query.get("probe") === "1");
@@ -52,7 +51,7 @@ function App() {
   }, []);
   useEffect(() => {
     if (!ready) return;
-    const p = new Picture(canvas.current!, select, setAway);
+    const p = new Picture(canvas.current!, select, setAway, select);
     picture.current = p;
     const observer = new ResizeObserver(([entry]) =>
       p.resize(entry.contentRect.width, entry.contentRect.height),
@@ -68,33 +67,21 @@ function App() {
   }, [ready, graph]);
   useEffect(() => {
     picture.current?.show(
-      form,
+      variant,
       current?.id,
       sight,
       sight === "direct" ? undefined : calculated![sight],
     );
-  }, [ready, graph, form, current?.id, sight]);
+  }, [ready, graph, variant, current?.id, sight]);
   useEffect(() => {
     const url = new URL(location.href);
-    url.searchParams.set("form", form);
+    url.searchParams.set("himmel", variant);
     if (selected) url.searchParams.set("wahl", selected);
     else url.searchParams.delete("wahl");
     if (probe) url.searchParams.set("probe", "1");
     else url.searchParams.delete("probe");
     history.replaceState(null, "", url);
-  }, [form, selected, probe]);
-
-  const turn = (by: number) =>
-    setForm(keys[(keys.indexOf(form) + by + keys.length) % keys.length]);
-  useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if ((e.target as Element).closest("input")) return;
-      if (e.key === "ArrowLeft") turn(-1);
-      if (e.key === "ArrowRight") turn(1);
-    }
-    addEventListener("keydown", key);
-    return () => removeEventListener("keydown", key);
-  });
+  }, [variant, selected, probe]);
 
   const results = search
     ? probe
@@ -204,23 +191,15 @@ function App() {
       </main>
       <footer>
         <div className="forms">
-          <button aria-label="Vorige Form" onClick={() => turn(-1)}>
-            <ChevronLeft size={16} />
-          </button>
-          {keys.map((k) => (
+          {keys.map((key) => (
             <button
-              key={k}
-              aria-pressed={k === form}
-              title={forms[k]}
-              onClick={() => setForm(k)}
+              key={key}
+              aria-pressed={key === variant}
+              onClick={() => setVariant(key)}
             >
-              {k}
+              {variants[key]}
             </button>
           ))}
-          <button aria-label="Nächste Form" onClick={() => turn(1)}>
-            <ChevronRight size={16} />
-          </button>
-          <span>{forms[form]}</span>
         </div>
         <div className="quick">
           {quick.map(([id, label]) => (

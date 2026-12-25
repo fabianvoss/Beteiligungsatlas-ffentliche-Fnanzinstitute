@@ -59,3 +59,17 @@ export async function loadSprites() {
     }),
   );
 }
+
+/** A cool and a warm cloud. */
+export const cloudSprites = ["122, 146, 255", "255, 208, 160"].map((color) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  const fade = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  fade.addColorStop(0, `rgba(${color}, 0.55)`);
+  fade.addColorStop(0.45, `rgba(${color}, 0.2)`);
+  fade.addColorStop(1, `rgba(${color}, 0)`);
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 128, 128);
+  return canvas;
+});

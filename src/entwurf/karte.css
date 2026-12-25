@@ -173,11 +173,6 @@ body,
 .entwurf .forms button {
   min-width: 40px;
 }
-.entwurf .forms span {
-  color: #a9acbc;
-  font-size: 13px;
-  margin-left: 4px;
-}
 .entwurf .quick {
   display: flex;
   gap: 6px;

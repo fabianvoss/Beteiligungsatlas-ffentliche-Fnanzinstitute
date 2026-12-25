@@ -1,46 +1,34 @@
-// Die drei Formen um eine Auswahl. Alle Maße sind Bildpunkte um die Auswahl bei
-// Zoom 1 der Detailansicht.
+// Der geteilte Kreis um eine Auswahl. Alle Maße sind Bildpunkte um die Auswahl
+// bei Zoom 1 der Detailansicht.
 import type { Point } from "../layout.ts";
-
-export type Form = "A" | "B" | "C";
-export const forms: Record<Form, string> = {
-  A: "Umlaufbahnen",
-  B: "Geteilter Kreis",
-  C: "Bündel",
-};
 
 export type Member = {
   id: string;
   /** Owner or sponsor of the selection, otherwise its holding. */
   owner: boolean;
-  /** For the order, null if open. */
+  /** For the order of the names, null if open. */
   share: number | null;
-  /** Those of one group stand together and form a bundle. */
+  /** Those of one group stand together. */
   group: string;
 };
-export type Bundle = {
-  id: string;
-  label: string;
-  owner: boolean;
-  members: string[];
-  at: Point;
-  /** From this zoom on it stands open. */
-  opens: number;
-  /** Where each member stands then. */
-  open: Map<string, Point>;
-};
-export type Shape = { places: Map<string, Point>; bundles: Bundle[] };
 
-type Room = { a: number; b: number; spacing: number };
+export type Room = { a: number; b: number; spacing: number };
 
-/** Half axes of the ellipse that uses the picture. Names need room beside it. */
-function room(width: number, height: number): Room {
+/**
+ * Half axes of the ellipse. A small net leaves room around it, where the rest
+ * of the net peeks in.
+ */
+export function room(width: number, height: number, n: number): Room {
   const narrow = width <= 760;
-  const b = Math.max(90, height / 2 - (narrow ? 48 : 38));
+  const dense = n > 24;
+  const b = Math.max(90, height / 2 - (narrow ? (dense ? 56 : 92) : 64));
   return {
     a: Math.max(
       90,
-      Math.min(width / 2 - (narrow ? 50 : 130), narrow ? 170 : b * 2.1),
+      Math.min(
+        width / 2 - (narrow ? (dense ? 52 : 74) : 160),
+        narrow ? 160 : b * 1.9,
+      ),
     ),
     b,
     spacing: narrow ? 40 : 46,
@@ -79,42 +67,6 @@ function ellipse(a: number, b: number) {
   };
 }
 
-const bySize = (x: Member, y: Member) =>
-  (y.share ?? -1) - (x.share ?? -1) || x.id.localeCompare(y.id);
-
-/** A: two or three orbits, the highest shares inside. */
-function orbits(members: Member[], { a, b, spacing }: Room) {
-  const places = new Map<string, Point>();
-  const sorted = [...members].sort(bySize);
-  const n = sorted.length;
-  const sizes =
-    n <= 9
-      ? [0.86]
-      : n <= 24
-        ? [0.58, 1]
-        : n <= 70
-          ? [0.46, 0.73, 1]
-          : [0.4, 0.6, 0.8, 1];
-  const rings = sizes.map((size) => ellipse(a * size, b * size));
-  const total = rings.reduce((sum, r) => sum + r.length, 0);
-  let done = 0;
-  rings.forEach((ring, i) => {
-    const count =
-      i === rings.length - 1
-        ? n - done
-        : Math.min(
-            n - done,
-            Math.floor(ring.length / spacing),
-            Math.round((n * ring.length) / total),
-          );
-    sorted.slice(done, done + count).forEach((member, k) => {
-      places.set(member.id, ring.at((k + (i % 2 ? 0.5 : 0)) / count));
-    });
-    done += count;
-  });
-  return places;
-}
-
 /** How many arcs lie one behind the other. */
 function depth(n: number, { a, b, spacing }: Room) {
   let fits = 0,
@@ -127,18 +79,27 @@ function depth(n: number, { a, b, spacing }: Room) {
   return arcs;
 }
 
+/** The mean of angles, turned so that `middle` is zero. */
+const turned = (angles: number[], middle: number) =>
+  angles
+    .map((v) => Math.atan2(Math.sin(v - middle), Math.cos(v - middle)))
+    .reduce((sum, v) => sum + v, 0) / angles.length;
+
 /**
- * B: owners start at the top, holdings at the bottom. Each side gets as much of
- * the circle as its number needs.
+ * Owners start at the top, holdings at the bottom. Each side gets as much of
+ * the circle as its number needs. Those of one group stand together; groups
+ * and their members follow the direction in which they stand in the sky.
  */
-function split<T extends { id: string; owner: boolean }>(
-  units: T[],
+export function split(
+  members: Member[],
   space: Room,
+  /** The direction of each in the sky, as an angle on the screen. */
+  towards: (id: string) => number,
 ) {
-  const places = new Map<string, Point & { u: number }>();
-  const n = units.length;
-  const top = units.filter((u) => u.owner),
-    bottom = units.filter((u) => !u.owner);
+  const places = new Map<string, Point>();
+  const n = members.length;
+  const top = members.filter((u) => u.owner),
+    bottom = members.filter((u) => !u.owner);
   const both = top.length && bottom.length;
   const fraction = both
     ? Math.max(0.16, Math.min(0.84, top.length / n))
@@ -146,87 +107,35 @@ function split<T extends { id: string; owner: boolean }>(
       ? 1
       : 0;
   const arcs = depth(n, space);
-  const sizes = n <= 7 ? [0.86] : [1, 0.76, 0.53, 0.33].slice(0, arcs);
+  const sizes = n <= 7 ? [0.92] : [1, 0.76, 0.53, 0.33].slice(0, arcs);
   const rings = sizes.map((size) => ellipse(space.a * size, space.b * size));
-  const place = (list: T[], middle: number, part: number) => {
+  const place = (list: Member[], middle: number, part: number) => {
     // A gap between the two sides.
     const used = both ? part - 0.04 : part;
-    list.forEach((unit, i) => {
-      const u =
-        part === 1
-          ? middle + i / list.length
-          : middle - used / 2 + ((i + 0.5) / list.length) * used;
-      const ring = rings[i % rings.length];
-      places.set(unit.id, { ...ring.at(u), u });
-    });
+    const centre = middle * 2 * Math.PI - Math.PI / 2;
+    const groups = new Map<string, Member[]>();
+    for (const member of list)
+      (
+        groups.get(member.group) ??
+        groups.set(member.group, []).get(member.group)!
+      ).push(member);
+    const order = (ids: Member[]) =>
+      turned(
+        ids.map((m) => towards(m.id)),
+        centre,
+      );
+    [...groups.values()]
+      .sort((a, b) => order(a) - order(b))
+      .flatMap((group) => group.sort((a, b) => order([a]) - order([b])))
+      .forEach((member, i) => {
+        const u =
+          part === 1
+            ? middle + i / list.length
+            : middle - used / 2 + ((i + 0.5) / list.length) * used;
+        places.set(member.id, rings[i % rings.length].at(u));
+      });
   };
   place(top, 0, fraction);
   place(bottom, 0.5, 1 - fraction);
   return places;
-}
-
-export function shape(
-  form: Form,
-  members: Member[],
-  width: number,
-  height: number,
-): Shape {
-  const space = room(width, height);
-  if (form === "A") return { places: orbits(members, space), bundles: [] };
-  const groups = new Map<string, Member[]>();
-  for (const member of [...members].sort(
-    (x, y) => x.group.localeCompare(y.group, "de") || bySize(x, y),
-  )) {
-    const key = (member.owner ? "o " : "u ") + member.group;
-    (groups.get(key) ?? groups.set(key, []).get(key)!).push(member);
-  }
-  const bundled = form === "C" && members.length > 12;
-  const units = [...groups].flatMap(([key, list]) =>
-    bundled && list.length >= 4
-      ? [{ id: "bündel " + key, owner: list[0].owner, list }]
-      : list.map((m) => ({ id: m.id, owner: m.owner, list: [m] })),
-  );
-  const spots = split(units, space);
-  const places = new Map<string, Point>();
-  const bundles: Bundle[] = [];
-  for (const unit of units) {
-    const at = spots.get(unit.id)!;
-    if (!unit.id.startsWith("bündel ")) {
-      places.set(unit.id, at);
-      continue;
-    }
-    const nearest = Math.min(
-      Math.hypot(at.x, at.y),
-      ...[...spots]
-        .filter(([id]) => id !== unit.id)
-        .map(([, p]) => Math.hypot(p.x - at.x, p.y - at.y)),
-    );
-    // A sunflower of the members, on the screen once the bundle stands open.
-    const radius = 27 * Math.sqrt(unit.list.length);
-    const opens = Math.max(1.7, Math.min(4, (radius * 1.5) / nearest));
-    const open = new Map(
-      unit.list.map((m, i) => {
-        const r = 27 * Math.sqrt(i + 0.5);
-        const angle = i * 2.39996;
-        return [
-          m.id,
-          {
-            x: at.x + (r * Math.cos(angle)) / opens,
-            y: at.y + (r * Math.sin(angle)) / opens,
-          },
-        ];
-      }),
-    );
-    unit.list.forEach((m) => places.set(m.id, at));
-    bundles.push({
-      id: unit.id,
-      label: `${unit.list[0].group} (${unit.list.length})`,
-      owner: unit.owner,
-      members: unit.list.map((m) => m.id),
-      at,
-      opens,
-      open,
-    });
-  }
-  return { places, bundles };
 }

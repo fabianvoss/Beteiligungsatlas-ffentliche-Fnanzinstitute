@@ -2,27 +2,25 @@
 // hängt allein von Auswahl und Zoom ab, deshalb springt beim Zoomen nichts.
 import type { Graph, Institution } from "../atlas.ts";
 import { emphasis, type Point } from "../layout.ts";
-import { textWidth } from "../map.tsx";
+import { lineKind, textWidth } from "../map.tsx";
 import type { SightNet } from "../holdings.tsx";
-import type { Sight } from "../model.ts";
+import { percent, type Sight } from "../model.ts";
 import { relationshipColors, categories } from "../symbols.ts";
 import { surroundings, type Surroundings } from "./daten.ts";
-import { shape, type Bundle, type Form, type Shape } from "./formen.ts";
-import { sky, type Sky } from "./himmel.ts";
-import { glow, starSprites, symbolSprites } from "./zeichen.tsx";
+import { room, split } from "./formen.ts";
+import { sky, type Sky, type Variant } from "./himmel.ts";
+import { surroundingNet } from "./netz.ts";
+import { cloudSprites, glow, starSprites, symbolSprites } from "./zeichen.tsx";
 
 type Camera = Point & { k: number };
 type Box = { left: number; top: number; right: number; bottom: number };
 type Selection = {
   id: string;
-  sight: Sight;
   data: Surroundings;
-  shape: Shape;
   members: Set<string>;
-  /** The institutions that the neighbors are connected with themselves. */
-  moons: Map<string, { parent: string; at: Point }>;
-  /** Further connections of a neighbor that have no moon beside it. */
-  more: Map<string, number>;
+  /** Where each institution stands around it, in pixels at zoom 1. */
+  net: Map<string, Point>;
+  extent: Sky["box"];
   k0: number;
 };
 type Label = Box & {
@@ -35,22 +33,23 @@ type Seen = {
   label: number;
   side?: number;
 };
-/** An institution or bundle as it stands in this frame. */
+/** An institution as it stands in this frame. */
 type Item = Point & {
   id: string;
   alpha: number;
   rank: number;
-  bundle?: Bundle;
+  /** How much of the net around it is told, when it is not a neighbor. */
+  clear: number;
 };
 
 export type Choice = {
-  form: Form;
+  variant: Variant;
   sight: Sight;
   selected?: string;
 };
 
 const font = "500 12px Plex, Arial, sans-serif";
-const small = "400 11px Plex, Arial, sans-serif";
+const smallFont = "400 11px Plex, Arial, sans-serif";
 const clamp = (v: number, low = 0, high = 1) =>
   Math.max(low, Math.min(high, v));
 const smooth = (t: number) => {
@@ -72,7 +71,13 @@ export class Picture {
   private aspect = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
   private selection?: Selection;
-  private form: Form = "B";
+  private variant: Variant = "spirale";
+  /** The selection was left by zooming out: only a faint light remains. */
+  private released = false;
+  /** 1 while the selection has the focus. */
+  private focusing = 0;
+  /** How bright the light of the last selection still is. */
+  private light = 0;
   private seen = new Map<string, Seen>();
   private shown = new Map<string, Point>();
   private tween?: { from: Map<string, Point>; start: number };
@@ -90,6 +95,8 @@ export class Picture {
     private canvas: HTMLCanvasElement,
     private tap: (id: string) => void,
     private moved: (away: boolean) => void,
+    /** The focus was left, or found again, by zooming. */
+    private focused: (id: string | undefined) => void,
   ) {
     this.ctx = canvas.getContext("2d")!;
     this.detach = this.listen();
@@ -140,7 +147,7 @@ export class Picture {
     const aspect = this.width > this.height ? 1.8 : 0.75;
     if (aspect === this.aspect) return;
     this.aspect = aspect;
-    this.sky = sky(this.graph, aspect);
+    this.sky = sky(this.graph, aspect, this.variant);
   }
 
   private fit() {
@@ -158,7 +165,8 @@ export class Picture {
     return { ...this.middle(), k: this.fit() };
   }
   private place() {
-    this.camera = this.selection ? this.detail() : this.home();
+    this.camera =
+      this.selection && !this.released ? this.detail() : this.home();
   }
   private detail(): Camera {
     const { id, k0 } = this.selection!;
@@ -171,77 +179,75 @@ export class Picture {
     calculated?: SightNet;
   } = { sight: "direct" };
 
-  /** Selection, form or view changed: everything glides to its new place. */
+  /** Selection, sky or view changed: everything glides to its new place. */
   show(
-    form: Form,
+    variant: Variant,
     id: string | undefined,
     sight: Sight,
     calculated: SightNet | undefined,
   ) {
+    const newSky = variant !== this.variant;
+    // The focus was left by zooming: the light stays.
+    if (!newSky && !id && this.released) return;
     const newFocus = id !== this.wanted.id;
-    if (!newFocus && form === this.form && sight === this.wanted.sight) return;
-    this.form = form;
-    this.wanted = { id, sight, calculated };
+    if (!newSky && !newFocus && sight === this.wanted.sight) return;
+    this.variant = variant;
+    if (id || !this.released) {
+      this.wanted = { id, sight, calculated };
+      this.released = false;
+    }
     if (!this.width || !this.graph) return;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       this.tween = { from: new Map(this.shown), start: performance.now() };
     this.flight = undefined;
+    if (newSky) {
+      this.aspect = 0;
+      this.arrange();
+    }
     this.rebuild();
-    if (newFocus && this.selection) this.camera = this.detail();
+    if (newSky) this.place();
+    else if (newFocus && this.selection) this.camera = this.detail();
     this.draw();
   }
 
   private rebuild() {
-    const { id, sight, calculated } = this.wanted;
+    const { sight, calculated } = this.wanted;
+    const id = this.released ? this.selection?.id : this.wanted.id;
     if (!id || !this.byId.has(id)) {
       this.selection = undefined;
+      this.released = false;
       return;
     }
     const data = surroundings(this.graph, id, sight, calculated);
-    const built = shape(this.form, data.members, this.width, this.height);
-    const members = new Set(data.members.map((m) => m.id));
-    // Each institution behind the neighbors stands beside one of them.
-    const behind = new Map<string, string[]>();
-    for (const member of members)
-      for (const next of this.sky.neighbors.get(member) ?? [])
-        if (next !== id && !members.has(next))
-          (behind.get(next) ?? behind.set(next, []).get(next)!).push(member);
-    const moons = new Map<string, { parent: string; at: Point }>();
-    const count = new Map<string, number>();
-    const more = new Map<string, number>();
-    for (const [moon, parents] of [...behind].sort(
-      (a, b) => a[1].length - b[1].length,
-    )) {
-      const parent = parents.reduce((a, b) =>
-        (count.get(b) ?? 0) < (count.get(a) ?? 0) ? b : a,
-      );
-      const n = count.get(parent) ?? 0;
-      count.set(parent, n + 1);
-      for (const other of parents)
-        if (other !== parent) more.set(other, (more.get(other) ?? 0) + 1);
-      if (n >= 9) {
-        more.set(parent, (more.get(parent) ?? 0) + 1);
-        continue;
-      }
-      // A fan on the side away from the selection.
-      const from = built.places.get(parent)!;
-      const out = Math.atan2(from.y, from.x);
-      const angle = out + ((n % 2 ? 1 : -1) * Math.ceil((n % 5) / 2)) / 2.1;
-      const radius = 23 + 9 * Math.floor(n / 5);
-      moons.set(moon, {
-        parent,
-        at: { x: radius * Math.cos(angle), y: radius * Math.sin(angle) },
-      });
+    const space = room(this.width, this.height, data.members.length);
+    const at = this.sky.positions.get(id)!;
+    const places = split(data.members, space, (other) => {
+      const p = this.sky.positions.get(other)!;
+      return Math.atan2(p.y - at.y, p.x - at.x);
+    });
+    const net = surroundingNet(
+      this.graph.institutions.map((n) => n.id),
+      this.sky.neighbors,
+      id,
+      places,
+      space,
+      this.sky.positions,
+    );
+    const k0 = this.fit() * 5;
+    const extent = { ...this.sky.box };
+    for (const p of net.values()) {
+      extent.left = Math.min(extent.left, at.x + p.x / k0);
+      extent.right = Math.max(extent.right, at.x + p.x / k0);
+      extent.top = Math.min(extent.top, at.y + p.y / k0);
+      extent.bottom = Math.max(extent.bottom, at.y + p.y / k0);
     }
     this.selection = {
       id,
-      sight,
       data,
-      shape: built,
-      members,
-      moons,
-      more,
-      k0: this.fit() * 5,
+      members: new Set(places.keys()),
+      net,
+      extent,
+      k0,
     };
   }
 
@@ -249,7 +255,7 @@ export class Picture {
 
   private limit(k: number) {
     const ks = this.fit();
-    return clamp(k, ks, this.selection ? this.selection.k0 * 8 : ks * 40);
+    return clamp(k, ks, ks * 40);
   }
 
   private zoom(factor: number, from: Point, to = from) {
@@ -284,9 +290,23 @@ export class Picture {
           ),
         );
     }
-    const { left, right, top, bottom } = this.sky.box;
+    const { left, right, top, bottom } =
+      this.selection && !this.released ? this.selection.extent : this.sky.box;
     this.camera = { x: clamp(x, left, right), y: clamp(y, top, bottom), k };
     this.flight = undefined;
+    // Zooming in exactly at the last selection opens it again.
+    if (this.released && this.selection && factor > 1 && k > ks * 1.25) {
+      const focus = this.sky.positions.get(this.selection.id)!;
+      const off = Math.hypot(
+        (focus.x - this.camera.x) * k + mid.x - to.x,
+        (focus.y - this.camera.y) * k + mid.y - to.y,
+      );
+      if (off < 70 && this.light > 0.5) {
+        this.released = false;
+        this.wanted = { ...this.wanted, id: this.selection.id };
+        this.focused(this.selection.id);
+      }
+    }
     this.draw();
   }
 
@@ -299,24 +319,10 @@ export class Picture {
     this.fly(this.home(), 1100);
   }
   toSelection() {
-    if (this.selection) this.fly(this.detail(), 1100);
+    if (this.selection && !this.released) this.fly(this.detail(), 1100);
   }
   zoomBy(factor: number) {
     this.zoom(factor, { x: this.width / 2, y: this.height / 2 });
-  }
-
-  private openBundle(bundle: Bundle) {
-    const selection = this.selection!;
-    const focus = this.sky.positions.get(selection.id)!;
-    const { k0 } = selection;
-    this.fly(
-      {
-        x: focus.x + bundle.at.x / k0,
-        y: focus.y + bundle.at.y / k0,
-        k: this.limit(k0 * bundle.opens * 1.02),
-      },
-      650,
-    );
   }
 
   private listen() {
@@ -361,9 +367,7 @@ export class Picture {
         return;
       const hit = this.hit(at(e));
       if (!hit) return;
-      const bundle = this.selection?.shape.bundles.find((b) => b.id === hit);
-      if (bundle) this.openBundle(bundle);
-      else this.tap(hit);
+      this.tap(hit);
     };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -464,76 +468,79 @@ export class Picture {
       } else moving = true;
     }
 
-    const { camera, selection, sky: s, width, height, ctx } = this;
+    const { camera, sky: s, width, height, ctx } = this;
     const ks = this.fit();
     const narrow = width <= 760;
+    const small = Math.min(width, height);
+    const mid = { x: width / 2, y: height / 2 };
     const toScreen = (p: Point): Point => ({
-      x: (p.x - camera.x) * camera.k + width / 2,
-      y: (p.y - camera.y) * camera.k + height / 2,
+      x: (p.x - camera.x) * camera.k + mid.x,
+      y: (p.y - camera.y) * camera.k + mid.y,
     });
 
-    // How far the neighbors have left the sky for their form: 0 in the sky.
+    // Zoomed out, the focus is left and nothing is selected any more.
+    if (
+      this.selection &&
+      !this.released &&
+      !this.tween &&
+      camera.k < ks * 1.25
+    ) {
+      this.released = true;
+      this.wanted = { ...this.wanted, id: undefined };
+      this.focused(undefined);
+    }
+    const memory = this.selection;
+    const active = this.released ? undefined : memory;
+
+    // The light of the last selection goes out once one looks elsewhere.
+    let light = 0;
+    if (memory) {
+      const p = toScreen(s.positions.get(memory.id)!);
+      const elsewhere =
+        this.released &&
+        camera.k > ks * 2 &&
+        Math.hypot(p.x - mid.x, p.y - mid.y) > small * 0.45;
+      light = elsewhere ? 0 : 1;
+    }
+    const ease = (from: number, to: number) => {
+      if (from === to) return to;
+      moving = true;
+      return from + clamp(to - from, -step / 3, step / 3);
+    };
+    this.light = memory ? ease(this.light, light) : 0;
+    this.focusing = active ? ease(this.focusing, 1) : ease(this.focusing, 0);
+
+    // How far the net has left the sky for its place around the selection.
     let morph = 0,
-      z = 0;
+      z = 0,
+      explore = 0;
     let focus: Point | undefined;
-    if (selection) {
-      const { k0, id } = selection;
+    if (active) {
+      const { k0, id } = active;
       const world = s.positions.get(id)!;
       focus = toScreen(world);
       z = camera.k / k0;
-      const start = Math.log(ks * 1.1);
-      morph = smooth(
-        (Math.log(camera.k) - start) / (Math.log(k0 * 0.96) - start),
+      const start = Math.log(ks * 1.25);
+      morph = smooth((Math.log(camera.k) - start) / (Math.log(ks * 3) - start));
+      // Away from the selection, what is in the middle gets told.
+      explore = Math.max(
+        smooth(
+          (Math.hypot(focus.x - mid.x, focus.y - mid.y) / small - 0.08) / 0.25,
+        ),
+        smooth((z - 1.3) / 0.7),
       );
-      // Far from the selection, the sky stays as it is.
-      const radius = Math.max(width, height) / 2;
-      const away = Math.hypot(camera.x - world.x, camera.y - world.y) * k0;
-      morph *= 1 - smooth((away - 1.8 * radius) / (1.5 * radius));
     }
 
     // Positions
     const positions = new Map<string, Point>();
-    for (const { id } of this.graph.institutions)
-      positions.set(id, toScreen(s.positions.get(id)!));
-    const alphas = new Map<string, number>();
-    const bundles: (Bundle & { screen: Point; open: Map<string, Point> })[] =
-      [];
-    const spread = new Map<string, number>();
-    if (selection && focus) {
-      const towards = (id: string, target: Point) => {
-        const from = positions.get(id)!;
-        positions.set(id, {
-          x: mix(from.x, target.x, morph),
-          y: mix(from.y, target.y, morph),
-        });
-      };
-      const form = (p: Point) => ({
-        x: focus.x + p.x * z,
-        y: focus.y + p.y * z,
-      });
-      for (const [id, place] of selection.shape.places)
-        towards(id, form(place));
-      for (const bundle of selection.shape.bundles) {
-        const open = smooth((z / bundle.opens - 0.68) / 0.32);
-        const screen = form(bundle.at);
-        for (const [id, place] of bundle.open) {
-          const at = form(place);
-          const from = positions.get(id)!;
-          // Already moved to the bundle above, now unfold.
-          positions.set(id, {
-            x: from.x + (at.x - screen.x) * open * morph,
-            y: from.y + (at.y - screen.y) * open * morph,
-          });
-          spread.set(id, open);
-        }
-        bundles.push({ ...bundle, screen, open: bundle.open });
-        alphas.set(bundle.id, morph * (1 - open));
-        spread.set(bundle.id, open);
+    for (const { id } of this.graph.institutions) {
+      const at = toScreen(s.positions.get(id)!);
+      if (active && focus && morph > 0) {
+        const to = active.net.get(id)!;
+        at.x = mix(at.x, focus.x + to.x * z, morph);
+        at.y = mix(at.y, focus.y + to.y * z, morph);
       }
-      for (const [id, { parent, at }] of selection.moons) {
-        const base = positions.get(parent)!;
-        towards(id, { x: base.x + at.x, y: base.y + at.y });
-      }
+      positions.set(id, at);
     }
 
     if (this.tween) {
@@ -551,32 +558,47 @@ export class Picture {
     }
     this.shown = positions;
 
+    const alphas = new Map<string, number>();
+    const clear = new Map<string, number>();
     for (const { id } of this.graph.institutions) {
-      let alpha = 1;
-      if (selection && id !== selection.id) {
-        if (selection.members.has(id))
-          alpha = 1 - morph * (1 - (spread.get(id) ?? 1));
-        else if (selection.moons.has(id)) {
-          const parent = selection.moons.get(id)!.parent;
-          alpha =
-            mix(0.3, 0.6, morph) *
-            (1 - morph * (1 - (spread.get(parent) ?? 1)));
-        } else alpha = 0.3 * (1 - morph);
+      let alpha = 1,
+        told = 1;
+      if (active && id !== active.id && !active.members.has(id)) {
+        const p = positions.get(id)!;
+        const d = Math.hypot(p.x - mid.x, p.y - mid.y) / small;
+        told = explore * (1 - smooth((d - 0.3) / 0.3));
+        alpha = mix(1, mix(0.36, 1, told), morph);
       }
       alphas.set(id, alpha);
+      clear.set(id, told);
     }
 
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    this.lines(positions, morph, spread, bundles);
+    // Clouds where the sky is dense, fading as one comes closer.
+    const haze =
+      (1 - morph) * (1 - 0.75 * smooth(Math.log(camera.k / ks) / Math.log(7)));
+    if (haze > 0.01)
+      for (const cloud of s.glows) {
+        const p = toScreen(cloud);
+        const r = cloud.r * camera.k;
+        ctx.globalAlpha = cloud.alpha * haze;
+        ctx.drawImage(
+          cloudSprites[cloud.warm ? 1 : 0],
+          p.x - r,
+          p.y - r,
+          2 * r,
+          2 * r,
+        );
+      }
+    this.lines(positions, morph, clear);
 
     // What gets a symbol: whoever has room, the important first.
     const size = narrow ? 28 : 34;
     const large = narrow ? 40 : 48;
-    // A bundle has no star of its own.
-    const degree = (id: string) => s.neighbors.get(id)?.size ?? 99;
+    const degree = (id: string) => s.neighbors.get(id)!.size;
     const share = new Map(
-      selection?.data.members.map((m) => [m.id, m.share ?? -1]),
+      active?.data.members.map((m) => [m.id, m.share ?? -1]),
     );
     const items: Item[] = [];
     const onScreen = (p: Point, edge = 40) =>
@@ -586,24 +608,13 @@ export class Picture {
       const alpha = alphas.get(id)!;
       if (alpha < 0.02 || !onScreen(p)) continue;
       const rank =
-        id === selection?.id
+        id === active?.id
           ? 1e9
-          : selection?.members.has(id)
+          : active?.members.has(id)
             ? 2e6 + share.get(id)! * 1000 + degree(id)
-            : selection?.moons.has(id)
-              ? degree(id) / 1000
-              : degree(id);
-      items.push({ id, alpha, rank, ...p });
+            : degree(id) + clear.get(id)! * 1000;
+      items.push({ id, alpha, rank, clear: clear.get(id)!, ...p });
     }
-    for (const bundle of bundles)
-      if (alphas.get(bundle.id)! > 0.02)
-        items.push({
-          id: bundle.id,
-          alpha: alphas.get(bundle.id)!,
-          rank: 5e6 + bundle.members.length,
-          bundle,
-          ...bundle.screen,
-        });
     items.sort((a, b) => b.rank - a.rank || a.id.localeCompare(b.id));
     this.items = items;
 
@@ -636,7 +647,7 @@ export class Picture {
     };
     const symbols = new Set<Item>();
     const radiusOf = (item: Item) =>
-      (item.id === selection?.id ? large : size) / 2;
+      (item.id === active?.id ? large : size) / 2;
     const square = ({ x, y }: Point, r: number): Box => ({
       left: x - r,
       top: y - r,
@@ -646,14 +657,13 @@ export class Picture {
     const labels = new Map<Item, Label>();
     const taken: Box[] = [];
     const names: Box[] = [];
-    const isOwn = (item: Item) => !!selection && item.rank >= 1e6;
+    const isOwn = (item: Item) => !!active && item.rank >= 1e6;
     const symbol = (item: Item) => {
-      const moon = selection?.moons.has(item.id) && morph > 0.5;
-      if (item.alpha <= 0.2 || (moon && z < 2.4)) return;
+      if (item.alpha <= 0.2) return;
       // From afar the sky is stars alone.
       if (!isOwn(item) && camera.k < ks * 1.3) return;
       // The selection is larger than the others.
-      const lit = [...symbols].find((o) => o.id === selection?.id);
+      const lit = [...symbols].find((o) => o.id === active?.id);
       if (
         lit &&
         Math.hypot(lit.x - item.x, lit.y - item.y) < (large + size) / 2
@@ -675,22 +685,23 @@ export class Picture {
       const own = isOwn(item);
       if (item.alpha < 0.5 || labels.has(item)) return;
       if (!own) {
-        if (selection && morph > 0.5 && z < 2.4) return;
+        // Around a selection, only what one looks at is told.
+        if (active && morph > 0.5 && item.clear < 0.5) return;
         if (!symbols.has(item) && degree(item.id) < 6) return;
         if (spare <= 0) return;
       }
       // A neighbor shows its name even as a point, if the name finds room.
       const radius = symbols.has(item) ? radiusOf(item) : 5;
-      const name = item.bundle?.label ?? this.byId.get(item.id)!.short;
+      const name = this.byId.get(item.id)!.short;
       const lines = this.wrap(name, narrow ? 92 : 150);
       const figure =
-        own && !item.bundle && item.id !== selection!.id
-          ? selection!.data.figures.get(item.id)
+        own && item.id !== active!.id
+          ? active!.data.figures.get(item.id)
           : undefined;
       const w =
         Math.max(
           ...lines.map((l) => this.measure(l)),
-          figure ? this.measure(figure, small) : 0,
+          figure ? this.measure(figure, smallFont) : 0,
         ) + 4;
       const h = lines.length * 14 + (figure ? 13 : 0);
       const { x, y } = item;
@@ -710,7 +721,7 @@ export class Picture {
       if (own && focus && morph > 0.5) {
         const dx = x - focus.x,
           dy = y - focus.y;
-        if (item.id === selection!.id) order = [2, 3, 0, 1, 4, 5, 6, 7];
+        if (item.id === active!.id) order = [2, 3, 0, 1, 4, 5, 6, 7];
         else if (Math.abs(dx) < (narrow ? 45 : 70))
           order = dy < 0 ? [3, 0, 1, 6, 7, 2] : [2, 0, 1, 4, 5, 3];
         else
@@ -738,7 +749,7 @@ export class Picture {
     };
     // The most important neighbors first get both, symbol and name. A name
     // rather turns a later neighbor into a point than go missing.
-    const lead = selection
+    const lead = active
       ? items.filter(isOwn).slice(0, Math.round((width * height) / 20000))
       : [];
     const others = items.filter(isOwn).map((o) => ({ o, box: square(o, 9) }));
@@ -748,8 +759,12 @@ export class Picture {
       label(item, avoid);
       if (!labels.has(item)) label(item, []);
     }
-    for (const item of items.slice(lead.length)) symbol(item);
-    for (const item of items) label(item, []);
+    // Neighbors before the rest: nothing pale stands on their names.
+    for (const item of items.slice(lead.length)) if (isOwn(item)) symbol(item);
+    for (const item of items) if (isOwn(item)) label(item, []);
+    for (const item of items) if (!isOwn(item)) symbol(item);
+    for (const item of items) if (!isOwn(item)) label(item, []);
+    const figures = this.figures(positions, clear, morph, taken);
 
     // Fade symbols and names in and out, never switch them.
     const fade = (from: number, to: number) => {
@@ -763,27 +778,33 @@ export class Picture {
       if (!state) this.seen.set(item.id, (state = { symbol: 0, label: 0 }));
       state.symbol = fade(state.symbol, symbols.has(item) ? 1 : 0);
       state.label = fade(state.label, labels.has(item) ? 1 : 0);
-      const { x, y, id, alpha, bundle } = item;
-      const kind = this.byId.get(bundle ? bundle.members[0] : id)!.kind;
-      const moon = !!selection?.moons.has(id) && morph > 0.5;
+      const { x, y, id, alpha } = item;
+      const kind = this.byId.get(id)!.kind;
+      // Those of the last selection stay a little brighter.
+      const lit = this.released && memory!.members.has(id) ? this.light : 0;
       const dot = 1 - state.symbol;
       if (dot > 0) {
-        const r = moon
-          ? 6
-          : isOwn(item) && morph > 0.5 && id !== selection!.id
+        const r =
+          isOwn(item) && morph > 0.5 && id !== active!.id
             ? 7
-            : (degree(id) === 1
-                ? 4.6
-                : 3 + 4.6 * emphasis(degree(bundle ? bundle.members[0] : id))) *
-              clamp((camera.k / ks) ** 0.25, 1, 1.6) *
+            : (degree(id) === 1 ? 2.9 : 2.8 + 6 * emphasis(degree(id))) *
+              clamp((camera.k / ks) ** 0.3, 1, 1.8) *
               clamp(width / 500, 0.85, 1.1) *
-              (this.graph.institutions.length > 900 ? 0.8 : 1);
-        ctx.globalAlpha = alpha * dot;
-        ctx.drawImage(starSprites.get(kind)!, x - r, y - r, 2 * r, 2 * r);
+              (this.graph.institutions.length > 900 ? 0.8 : 1) *
+              (1 + 0.5 * lit);
+        // A dot never stands on a name.
+        const box = square(item, 4);
+        if (isOwn(item) || !names.some((name) => overlaps(box, name))) {
+          ctx.globalAlpha = alpha * dot;
+          ctx.drawImage(starSprites.get(kind)!, x - r, y - r, 2 * r, 2 * r);
+          if (lit > 0.01) {
+            ctx.globalAlpha = lit * dot * 0.8;
+            ctx.drawImage(starSprites.get(kind)!, x - r, y - r, 2 * r, 2 * r);
+          }
+        }
       }
       if (state.symbol > 0) {
-        const lit = id === selection?.id;
-        const d = (lit ? large : moon ? size * 0.7 : size) * glow;
+        const d = (id === active?.id ? large : size) * glow;
         const grow = 0.6 + 0.4 * state.symbol;
         ctx.globalAlpha = alpha * state.symbol;
         ctx.drawImage(
@@ -793,15 +814,8 @@ export class Picture {
           d * grow,
           d * grow,
         );
-        if (bundle) {
-          ctx.strokeStyle = categories[kind].color;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(x, y, size / 2 + 4, 0, 2 * Math.PI);
-          ctx.stroke();
-        }
       }
-      if (id === selection?.id) {
+      if (id === active?.id) {
         ctx.globalAlpha = 1;
         ctx.strokeStyle = "white";
         ctx.lineWidth = 1.5;
@@ -840,36 +854,26 @@ export class Picture {
           box.figure,
           box.top + 6 + box.lines.length * 14,
           "#b9d6ff",
-          small,
+          smallFont,
         );
       this.boxes.push({ ...box, id: item.id });
     }
-    if (selection && morph > 0.9 && z > 0.8) {
-      ctx.font = small;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#a9acbc";
-      for (const [id, n] of selection.more) {
-        if (selection.moons.size && n < 1) continue;
-        const p = positions.get(id)!;
-        const item = items.find((i) => i.id === id);
-        if (!item || item.alpha < 0.5 || z < 1.8) continue;
-        const box = {
-          left: p.x - 12,
-          right: p.x + 12,
-          top: p.y - size / 2 - 14,
-          bottom: p.y - size / 2 - 1,
-        };
-        if (taken.some((t) => overlaps(box, t))) continue;
-        ctx.globalAlpha = 0.9;
-        ctx.fillText("+" + n, p.x, box.top + 7);
-      }
+    ctx.font = smallFont;
+    ctx.textAlign = "center";
+    for (const { x, y, text, alpha } of figures) {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#06070ce6";
+      ctx.lineWidth = 3.5;
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = "#b9d6ff";
+      ctx.fillText(text, x, y);
     }
     ctx.globalAlpha = 1;
     this.report(labels, symbols);
 
     this.moved(
-      Math.abs(Math.log(camera.k / (selection?.k0 ?? ks))) > 0.05 ||
-        (!!selection && morph < 0.95),
+      Math.abs(Math.log(camera.k / (active?.k0 ?? ks))) > 0.05 ||
+        (!!focus && Math.hypot(focus.x - mid.x, focus.y - mid.y) > 24),
     );
     this.times.push(performance.now() - started);
     if (this.times.length > 120) this.times.shift();
@@ -884,6 +888,7 @@ export class Picture {
       points: this.items.map(({ id, x, y, alpha }) => ({ id, x, y, alpha })),
       times: this.times,
       camera: this.camera,
+      released: this.released,
       selection: this.selection && {
         id: this.selection.id,
         members: this.selection.members.size,
@@ -894,14 +899,59 @@ export class Picture {
     };
   }
 
+  /** The shares on the lines in the middle of the picture. */
+  private figures(
+    positions: Map<string, Point>,
+    clear: Map<string, number>,
+    morph: number,
+    taken: Box[],
+  ) {
+    const { camera, width, height } = this;
+    const ks = this.fit();
+    const active = this.released ? undefined : this.selection;
+    const found: (Point & { text: string; alpha: number })[] = [];
+    if (!active && camera.k < ks * 4) return found;
+    const reach = Math.min(width, height) * 0.4;
+    for (const edge of this.graph.relationships) {
+      const { source, target } = edge;
+      const bp = edge.bp ?? edge.associationBp ?? null;
+      if (bp === null) continue;
+      if (active) {
+        if (source === active.id || target === active.id) continue;
+        if (morph < 0.9) continue;
+        if (Math.max(clear.get(source)!, clear.get(target)!) < 0.6) continue;
+      }
+      const a = positions.get(source)!,
+        b = positions.get(target)!;
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 90) continue;
+      const x = (a.x + b.x) / 2,
+        y = (a.y + b.y) / 2;
+      if (Math.hypot(x - width / 2, y - height / 2) > reach) continue;
+      const text = percent(bp);
+      const w = this.measure(text, smallFont) + 6;
+      const box = {
+        left: x - w / 2,
+        right: x + w / 2,
+        top: y - 7,
+        bottom: y + 7,
+      };
+      if (taken.some((t) => overlaps(box, t))) continue;
+      taken.push(box);
+      found.push({ x, y, text, alpha: 0.85 });
+      if (found.length >= 10) break;
+    }
+    return found;
+  }
+
   private lines(
     positions: Map<string, Point>,
     morph: number,
-    spread: Map<string, number>,
-    bundles: (Bundle & { screen: Point })[],
+    clear: Map<string, number>,
   ) {
-    const { ctx, selection, width, height, camera } = this;
+    const { ctx, width, height, camera, focusing, light } = this;
     const ks = this.fit();
+    const memory = this.selection;
+    const active = this.released ? undefined : memory;
     const visible = (a: Point, b: Point) =>
       Math.max(a.x, b.x) > 0 &&
       Math.min(a.x, b.x) < width &&
@@ -910,49 +960,43 @@ export class Picture {
     const base = new Path2D(),
       orbit = new Path2D(),
       pale = new Path2D(),
-      stubs = new Path2D();
-    /** Longer lines would cross the picture. */
-    const long = Math.min(width, height) * 0.35;
+      faint = new Path2D(),
+      told = new Path2D();
+    const long = Math.min(width, height) * 0.45;
     const add = (path: Path2D, a: Point, b: Point) => {
       path.moveTo(a.x, a.y);
       path.lineTo(b.x, b.y);
+    };
+    const focus = memory && positions.get(memory.id)!;
+    /** Whether a line passes through the middle of the selection. */
+    const across = (a: Point, b: Point) => {
+      const x = b.x - a.x,
+        y = b.y - a.y;
+      const t = clamp(
+        ((focus!.x - a.x) * x + (focus!.y - a.y) * y) / (x * x + y * y || 1),
+      );
+      return Math.hypot(a.x + x * t - focus!.x, a.y + y * t - focus!.y) < 90;
     };
     for (const { source, target } of this.graph.relationships) {
       const a = positions.get(source)!,
         b = positions.get(target)!;
       if (!visible(a, b)) continue;
+      // The lines of the selection are drawn on top.
+      if (memory && (source === memory.id || target === memory.id)) continue;
       const inSystem =
         this.sky.neighbors.get(source)!.size === 1 ||
         this.sky.neighbors.get(target)!.size === 1;
-      if (!selection) add(inSystem ? orbit : base, a, b);
-      else if (source === selection.id || target === selection.id) continue;
+      if (!active || morph < 0.5) add(inSystem ? orbit : base, a, b);
+      else if (Math.max(clear.get(source)!, clear.get(target)!) > 0.5)
+        add(told, a, b);
       else {
-        const { members, moons } = selection;
-        const sm = members.has(source),
-          tm = members.has(target);
-        const beside =
-          (sm && moons.get(target)?.parent === source) ||
-          (tm && moons.get(source)?.parent === target);
-        const open =
-          (spread.get(source) ?? 1) * (spread.get(target) ?? 1) > 0.5;
-        const shortEnough = Math.hypot(a.x - b.x, a.y - b.y) < long;
-        if (open && (beside || (sm && tm && shortEnough))) add(pale, a, b);
-        else {
-          add(base, a, b);
-          if (morph > 0.6 && (sm || tm))
-            for (const [from, to, member] of [
-              [a, b, source],
-              [b, a, target],
-            ] as const) {
-              if (!members.has(member) || (spread.get(member) ?? 1) < 0.5)
-                continue;
-              const d = Math.hypot(to.x - from.x, to.y - from.y) || 1;
-              add(stubs, from, {
-                x: from.x + ((to.x - from.x) / d) * 24,
-                y: from.y + ((to.y - from.y) / d) * 24,
-              });
-            }
-        }
+        const sm = active.members.has(source),
+          tm = active.members.has(target);
+        // Between neighbors, long lines would cross the names.
+        const short = Math.hypot(a.x - b.x, a.y - b.y) < long;
+        if ((sm && tm && !short) || (!sm && !tm && across(a, b)))
+          add(faint, a, b);
+        else add(pale, a, b);
       }
     }
     const stroke = (path: Path2D, alpha: number) => {
@@ -962,15 +1006,16 @@ export class Picture {
       ctx.lineWidth = 1;
       ctx.stroke(path);
     };
-    const near = clamp(Math.log(camera.k / ks) / Math.log(5));
-    stroke(base, selection ? 0.07 * (1 - morph) : mix(0.13, 0.3, near));
-    stroke(orbit, mix(0.26, 0.36, near));
-    stroke(pale, selection ? mix(0.09, 0.28, morph) : 0);
-    stroke(stubs, 0.3 * smooth((morph - 0.6) / 0.4));
-    if (!selection) return;
+    const near = smooth(Math.log(camera.k / ks) / Math.log(6));
+    // From afar the lines are so faint that the shape speaks.
+    stroke(base, mix(0.045, 0.3, near));
+    stroke(orbit, mix(0.13, 0.36, near));
+    stroke(pale, 0.17);
+    stroke(faint, 0.045);
+    stroke(told, 0.34);
+    if (!memory || !focus) return;
 
-    // The lines of the selection shine, in the sky as well.
-    const focus = positions.get(selection.id)!;
+    // The lines of the selection shine, and faintly still after leaving it.
     const arrow = (from: Point, to: Point, clearance: number) => {
       const d = Math.hypot(to.x - from.x, to.y - from.y);
       if (d < 70) return;
@@ -986,59 +1031,31 @@ export class Picture {
       ctx.stroke();
     };
     const size = width <= 760 ? 28 : 34;
-    const draw = (
-      from: Point,
-      to: Point,
-      kind: keyof typeof relationshipColors,
-      style: string,
-      alpha: number,
-      toFocus: boolean,
-    ) => {
-      if (alpha < 0.02 || !visible(from, to)) return;
-      ctx.globalAlpha = alpha * 0.85;
-      ctx.strokeStyle = relationshipColors[kind];
-      ctx.lineWidth = mix(1.6, 1.2, morph);
+    for (const line of memory.data.lines) {
+      const from = positions.get(line.source)!,
+        to = positions.get(line.target)!;
+      const alpha = mix(0.45 * light, 0.85, focusing);
+      if (alpha < 0.02 || !visible(from, to)) continue;
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = relationshipColors[line.kind];
+      ctx.lineWidth = mix(1.4, 1.2, morph);
       ctx.setLineDash(
-        style === "computed" ? [6, 4] : style === "unproven" ? [1, 4] : [],
+        line.style === "computed"
+          ? [6, 4]
+          : line.style === "unproven"
+            ? [1, 4]
+            : [],
       );
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(to.x, to.y);
       ctx.stroke();
-      if (morph > 0.5)
-        arrow(from, to, toFocus ? size * 0.72 + 6 : size / 2 + 2);
-    };
-    const inBundle = new Map(
-      bundles.flatMap((b) => b.members.map((id) => [id, b.id] as const)),
-    );
-    for (const line of selection.data.lines) {
-      const other = line.source === selection.id ? line.target : line.source;
-      const bundle = inBundle.get(other);
-      const open = bundle ? spread.get(bundle)! : 1;
-      draw(
-        positions.get(line.source)!,
-        positions.get(line.target)!,
-        line.kind,
-        line.style,
-        1 - morph * (1 - open),
-        line.target === selection.id,
-      );
-    }
-    for (const bundle of bundles) {
-      const line = selection.data.lines.find(
-        (l) =>
-          bundle.members.includes(l.source) ||
-          bundle.members.includes(l.target),
-      )!;
-      const owner = line.target === selection.id;
-      draw(
-        owner ? bundle.screen : focus,
-        owner ? focus : bundle.screen,
-        line.kind,
-        line.style,
-        morph * (1 - spread.get(bundle.id)!),
-        owner,
-      );
+      if (active && morph > 0.5)
+        arrow(
+          from,
+          to,
+          line.target === memory.id ? size * 0.72 + 6 : size / 2 + 2,
+        );
     }
     ctx.setLineDash([]);
   }
