@@ -1,4 +1,4 @@
-// Was um eine Auswahl steht, in jeder der drei Ansichten, aus den vorhandenen
+// Was um eine Auswahl steht, in jeder der drei Sichten, aus den vorhandenen
 // Rechnungen.
 import type { Graph, RelationshipKind } from "../atlas.ts";
 import { sightNets, type SightNet } from "../holdings.tsx";
@@ -21,7 +21,7 @@ export type Surroundings = {
 
 const isSavings = (name: string) => /sparkasse(?!n)/i.test(name);
 
-/** Those of a sort stand together and can be bundled. */
+/** Those of a sort stand together. */
 function group({ short, kind, id }: Graph["institutions"][number]) {
   if (kind === "Kommune") {
     if (/^(Land)?[Kk]reis|kreis\b/.test(short)) return "Kreise";
