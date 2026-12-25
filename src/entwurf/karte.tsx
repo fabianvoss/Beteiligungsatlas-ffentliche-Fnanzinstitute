@@ -1,13 +1,13 @@
 // Entwurf zu #119, Wegwerfcode: Wie sehen Detailansicht, Übergang und
-// Sternenhimmel künftig aus? Seite entwurf-karte.html, mit
-// ?himmel=verbindungen oder sitz, ?wahl= und ?probe=1 in der Adresse.
+// Sternenhimmel künftig aus? Seite entwurf-karte.html, mit ?wahl= und
+// ?probe=1 in der Adresse.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Search, X } from "lucide-react";
 import { atlas, sights, sightNames, type Sight } from "../model.ts";
 import { Picture } from "./bild.ts";
 import { fullName, known, sightsOf } from "./daten.ts";
-import { inflate, variants, type Variant } from "./himmel.ts";
+import { inflate } from "./himmel.ts";
 import { loadSprites } from "./zeichen.tsx";
 
 const quick = [
@@ -17,13 +17,9 @@ const quick = [
   ["hanbg", "HanBG"],
   ["landkreis-osnabrueck", "Lkr. Osnabrück"],
 ];
-const keys = Object.keys(variants) as Variant[];
 
 function App() {
   const query = new URLSearchParams(location.search);
-  const [variant, setVariant] = useState<Variant>(
-    keys.find((k) => k === query.get("himmel")) ?? "verbindungen",
-  );
   const [selected, select] = useState(query.get("wahl") ?? undefined);
   const [probe, setProbe] = useState(query.get("probe") === "1");
   const [wanted, setSight] = useState<Sight>("direct");
@@ -67,21 +63,19 @@ function App() {
   }, [ready, graph]);
   useEffect(() => {
     picture.current?.show(
-      variant,
       current?.id,
       sight,
       sight === "direct" ? undefined : calculated![sight],
     );
-  }, [ready, graph, variant, current?.id, sight]);
+  }, [ready, graph, current?.id, sight]);
   useEffect(() => {
     const url = new URL(location.href);
-    url.searchParams.set("himmel", variant);
     if (selected) url.searchParams.set("wahl", selected);
     else url.searchParams.delete("wahl");
     if (probe) url.searchParams.set("probe", "1");
     else url.searchParams.delete("probe");
     history.replaceState(null, "", url);
-  }, [variant, selected, probe]);
+  }, [selected, probe]);
 
   const results = search
     ? probe
@@ -190,17 +184,6 @@ function App() {
         {!ready && <p className="probe">Lädt …</p>}
       </main>
       <footer>
-        <div className="forms">
-          {keys.map((key) => (
-            <button
-              key={key}
-              aria-pressed={key === variant}
-              onClick={() => setVariant(key)}
-            >
-              {variants[key]}
-            </button>
-          ))}
-        </div>
         <div className="quick">
           {quick.map(([id, label]) => (
             <button

@@ -1,16 +1,10 @@
-// Der Sternenhimmel als Galaxie. Keine vorgegebene Form: Die Lage folgt
-// allein aus den Verbindungen, wahlweise zieht zusätzlich das Land des Sitzes
-// sanft in seine Richtung. Derselbe Bestand ergibt dasselbe Bild.
+// Der Sternenhimmel als Galaxie. Keine vorgegebene Form: Die Lage folgt aus
+// den Verbindungen, zusätzlich zieht das Land des Sitzes sanft in seine
+// Richtung. Derselbe Bestand ergibt dasselbe Bild.
 import type { Graph } from "../atlas.ts";
 import { layout, type Point } from "../layout.ts";
 import { groups } from "./gruppen.ts";
 import { seatOf } from "./sitz.ts";
-
-export type Variant = "verbindungen" | "sitz";
-export const variants: Record<Variant, string> = {
-  verbindungen: "Verbindungen",
-  sitz: "Verbindungen und Sitz",
-};
 
 /** A faint cloud where it is dense. */
 export type Glow = Point & {
@@ -214,26 +208,6 @@ function arrange(
   return { rms, group };
 }
 
-/** Turns the longest stretch of the shape along the longer side of the screen. */
-function turn(list: System[], upright: boolean) {
-  let xx = 0,
-    yy = 0,
-    xy = 0;
-  for (const s of list) {
-    xx += s.x * s.x;
-    yy += s.y * s.y;
-    xy += s.x * s.y;
-  }
-  const angle = (upright ? Math.PI / 2 : 0) - 0.5 * Math.atan2(2 * xy, xx - yy);
-  const cos = Math.cos(angle),
-    sin = Math.sin(angle);
-  for (const s of list) {
-    const { x, y } = s;
-    s.x = x * cos - y * sin;
-    s.y = x * sin + y * cos;
-  }
-}
-
 /** Mist where the stars crowd. */
 function mist(positions: Map<string, Point>, radius: number): Glow[] {
   const points = [...positions.values()];
@@ -276,16 +250,17 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
   return glows;
 }
 
-export function sky(graph: Graph, aspect: number, variant: Variant): Sky {
+export function sky(graph: Graph, aspect: number): Sky {
   const { neighbors } = layout(graph);
   const all = systems(graph, neighbors);
-  const seats = (s: System) => (variant === "sitz" ? seatOf(s.id) : undefined);
   // Who has no connection at all drifts at the edge.
   const list = all.filter((s) => s.degree > 0);
-  const { rms } = arrange(list, neighbors, list.map(seats));
+  const { rms } = arrange(
+    list,
+    neighbors,
+    list.map((s) => seatOf(s.id)),
+  );
   const upright = aspect < 1;
-  // With the seats, north stays up.
-  if (variant === "verbindungen") turn(list, upright);
   // Stretched a little, to use the screen.
   const wide = Math.max(...list.map((s) => Math.abs(s.x))),
     high = Math.max(...list.map((s) => Math.abs(s.y)));
@@ -309,7 +284,7 @@ export function sky(graph: Graph, aspect: number, variant: Variant): Sky {
   }
   relax(list, 0.45 * unit, 80);
   for (const loose of all.filter((s) => !s.degree)) {
-    const seat = seats(loose);
+    const seat = seatOf(loose.id);
     const angle = seat
       ? Math.atan2(seat.y, seat.x) + 0.5 * scatter(loose.id)
       : hash(loose.id) * 2 * Math.PI;
