@@ -1,0 +1,67 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { composeSnapshot, loadAtlas } from "../src/atlas.ts";
+import { atlas, reference } from "../src/model.ts";
+import { evidence, example } from "./example.ts";
+
+// Gemeindeverzeichnis des Statistischen Bundesamts, Gebietsstand 31.12.2025.
+
+test("Das Land folgt aus dem belegten Sitz", () => {
+  for (const [id, lands] of Object.entries({
+    // Hannover, Braunschweig und Magdeburg
+    nordlb: ["ni", "ni", "st"],
+    helaba: ["he", "th"],
+    "sparkasse-aurich-norden": ["ni", "ni"],
+    // Der Stadtteil Harburg gehört zu Hamburg, auch wenn der SVN sie führt.
+    "sparkasse-harburg-buxtehude": ["hh"],
+    "weser-elbe-sparkasse": ["hb"],
+    // Namensgleiche Orte: Münster in Westfalen, Mühlhausen in Thüringen.
+    "lbs-nordwest": ["nw", "ni"],
+    "sparkasse-unstrut-hainich": ["th"],
+    // Ein Land liegt, wo es liegt.
+    sn: ["sn"],
+  }))
+    assert.deepEqual(atlas.profile(id).lands, lands, id);
+});
+
+test("Ohne belegten Sitz bleibt das Land leer", () => {
+  assert.equal(atlas.profile("stadt-dresden").seats, undefined);
+  assert.deepEqual(atlas.profile("stadt-dresden").lands, []);
+});
+
+test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
+  const abroad = new Set(["Prag", "Luxemburg-Findel"]);
+  const missing = atlas.graph.institutions.flatMap(({ id }) => {
+    const seats = atlas.profile(id).seats?.value?.split(/, | und /) ?? [];
+    const expected = seats.filter((seat) => !abroad.has(seat)).length;
+    return expected && atlas.profile(id).lands.length !== expected ? [id] : [];
+  });
+  assert.deepEqual(missing, []);
+});
+
+test("Der historische Stand bleibt, wie er war: Nur Länder haben dort ein Land", () => {
+  assert.deepEqual(reference.profile("nordlb").lands, []);
+  assert.deepEqual(reference.profile("ni").lands, ["ni"]);
+});
+
+test("Ein Ort braucht einen Beleg und ein vorhandenes Land", () => {
+  const id = "Bank A";
+  const land = "Land";
+  const seated = {
+    ...example,
+    institutions: example.institutions.map((i) =>
+      i.id === id ? { ...i, seats: { value: "Musterstadt", evidence } } : i,
+    ),
+  };
+  const load = (place: object) =>
+    loadAtlas(composeSnapshot(seated, { places: [place] })).profile(id);
+  assert.deepEqual(load({ id: "Musterstadt", land, evidence }).lands, [land]);
+  assert.throws(
+    () => load({ id: "Musterstadt", land, evidence: [] }),
+    /Ort ohne Beleg: Musterstadt/,
+  );
+  assert.throws(
+    () => load({ id: "Musterstadt", land: "fehlt", evidence }),
+    /Unbekanntes Land: Musterstadt/,
+  );
+});

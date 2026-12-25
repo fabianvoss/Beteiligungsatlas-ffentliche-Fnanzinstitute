@@ -34,6 +34,7 @@ import berlinerSparkasse from "../data/berliner-sparkasse-2025-12-31.json" with 
 import brandenburgBerlin from "../data/brandenburg-berlin-2025-12-31.json" with { type: "json" };
 import brandenburgUniverse from "../data/universe/sparkassen-brandenburg-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
+import sitze from "../data/sitze-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
@@ -97,6 +98,7 @@ const versions = loadAtlasVersions([
       sachsen,
       brandenburgBerlin,
       berlinerSparkasse,
+      sitze,
     ),
   },
 ]);

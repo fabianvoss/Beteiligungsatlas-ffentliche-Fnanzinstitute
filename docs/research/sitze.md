@@ -1,0 +1,10 @@
+# Sitz und Land
+
+Stand 25.12.2026, Ticket #102. Daten: `data/sitze-2025-12-31.json`.
+
+- Den Sitz selbst belegt jede Institution in ihrem eigenen Feld `seats`. Diese Datei ordnet nur den genannten Ort seinem Land zu.
+- Quelle ist das Gemeindeverzeichnis des Statistischen Bundesamts, Gebietsstand 31.12.2025. Der Auszug je Ort gibt Regionalschlüssel und Gemeindenamen der genannten Zeile wieder. Die ersten beiden Ziffern des Schlüssels sind das Land.
+- Gleichnamige Orte sind nach dem Verbandsgebiet der Institution entschieden: Burgdorf (Region Hannover), Eisenach und Mühlhausen (Thüringen), Freiberg (Sachsen), Husum und Mölln (Schleswig-Holstein), Münster (Nordrhein-Westfalen), Schwerin (Mecklenburg-Vorpommern).
+- Harburg ist ein Stadtteil und steht deshalb unter Hamburg. Prag und Luxemburg-Findel liegen im Ausland und haben keinen Eintrag.
+- `pnpm belege` meldet die Quelle als nicht lesbar, weil sie eine Excel-Datei ist. Die Auszüge sind aus der Datei selbst übernommen.
+- Offen sind die Sitze, die noch keine Quelle im Bestand belegt, vor allem bei Kommunen und Sparkassenzweckverbänden (#124).

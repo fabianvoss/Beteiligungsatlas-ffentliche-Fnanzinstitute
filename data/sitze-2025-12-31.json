@@ -1,0 +1,1460 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-25",
+  "sources": [
+    {
+      "id": "gemeindeverzeichnis-2025",
+      "title": "Gemeindeverzeichnis: Alle politisch selbständigen Gemeinden mit ausgewählten Merkmalen am 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugJ/31122025_Auszug_GV.xlsx?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-25",
+      "from": null,
+      "to": null
+    }
+  ],
+  "places": [
+    {
+      "id": "Altenburg",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15969",
+          "extract": "16 · 0 · 77 · 0001 · 001 · Altenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Annaberg-Buchholz",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14100",
+          "extract": "14 · 5 · 21 · 0020 · 020 · Annaberg-Buchholz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Aurich",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2369",
+          "extract": "03 · 4 · 52 · 0001 · 001 · Aurich, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Oldesloe",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1232",
+          "extract": "01 · 0 · 62 · 0004 · 004 · Bad Oldesloe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Pyrmont",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1686",
+          "extract": "03 · 2 · 52 · 0003 · 003 · Bad Pyrmont, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Barsinghausen",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1580",
+          "extract": "03 · 2 · 41 · 0002 · 002 · Barsinghausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bautzen",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14427",
+          "extract": "14 · 6 · 25 · 0020 · 020 · Bautzen / Budyšin, Stadt, Hochschulstadt / Wysokošulske město"
+        }
+      ]
+    },
+    {
+      "id": "Berlin",
+      "land": "be",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12613",
+          "extract": "11 · 0 · 00 · 0000 · 000 · Berlin, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bersenbrück",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2667",
+          "extract": "03 · 4 · 59 · 5402 · 010 · Bersenbrück, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bitterfeld-Wolfen",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14869",
+          "extract": "15 · 0 · 82 · 0015 · 015 · Bitterfeld-Wolfen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bordesholm",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 759",
+          "extract": "01 · 0 · 58 · 5889 · 022 · Bordesholm"
+        }
+      ]
+    },
+    {
+      "id": "Braunschweig",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1308",
+          "extract": "03 · 1 · 01 · 0000 · 000 · Braunschweig, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bremen",
+      "land": "hb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2749",
+          "extract": "04 · 0 · 11 · 0000 · 000 · Bremen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bremerhaven",
+      "land": "hb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2752",
+          "extract": "04 · 0 · 12 · 0000 · 000 · Bremerhaven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Burgdorf",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1582",
+          "extract": "03 · 2 · 41 · 0003 · 003 · Burgdorf, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bückeburg",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1839",
+          "extract": "03 · 2 · 57 · 0009 · 009 · Bückeburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Chemnitz",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14095",
+          "extract": "14 · 5 · 11 · 0000 · 000 · Chemnitz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Cottbus",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12620",
+          "extract": "12 · 0 · 52 · 0000 · 000 · Cottbus/Chóśebuz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Cuxhaven",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1923",
+          "extract": "03 · 3 · 52 · 0011 · 011 · Cuxhaven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Dessau-Roßlau",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14838",
+          "extract": "15 · 0 · 01 · 0000 · 000 · Dessau-Roßlau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Dresden",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14422",
+          "extract": "14 · 6 · 12 · 0000 · 000 · Dresden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Duderstadt",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1526",
+          "extract": "03 · 1 · 59 · 0010 · 010 · Duderstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Döbeln",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14212",
+          "extract": "14 · 5 · 22 · 0080 · 080 · Döbeln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Düsseldorf",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2757",
+          "extract": "05 · 1 · 11 · 0000 · 000 · Düsseldorf, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Eberswalde",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12633",
+          "extract": "12 · 0 · 60 · 0052 · 052 · Eberswalde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Einbeck",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1450",
+          "extract": "03 · 1 · 55 · 0013 · 013 · Einbeck, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Eisenach",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15322",
+          "extract": "16 · 0 · 63 · 0105 · 105 · Eisenach, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Elmshorn",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 505",
+          "extract": "01 · 0 · 56 · 0015 · 015 · Elmshorn, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Emden",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2344",
+          "extract": "03 · 4 · 02 · 0000 · 000 · Emden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Erfurt",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15193",
+          "extract": "16 · 0 · 51 · 0000 · 000 · Erfurt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Eutin",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 451",
+          "extract": "01 · 0 · 55 · 0012 · 012 · Eutin, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Finsterwalde",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12723",
+          "extract": "12 · 0 · 62 · 0140 · 140 · Finsterwalde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Flensburg",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 10",
+          "extract": "01 · 0 · 01 · 0000 · 000 · Flensburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Frankfurt (Oder)",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12623",
+          "extract": "12 · 0 · 53 · 0000 · 000 · Frankfurt (Oder), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Frankfurt am Main",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3611",
+          "extract": "06 · 4 · 12 · 0000 · 000 · Frankfurt am Main, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Freiberg",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14224",
+          "extract": "14 · 5 · 22 · 0180 · 180 · Freiberg, Stadt, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Gera",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15196",
+          "extract": "16 · 0 · 52 · 0000 · 000 · Gera, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gifhorn",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1317",
+          "extract": "03 · 1 · 51 · 0009 · 009 · Gifhorn, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gotha",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15477",
+          "extract": "16 · 0 · 67 · 0029 · 029 · Gotha, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Greifswald",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13774",
+          "extract": "13 · 0 · 75 · 0039 · 039 · Greifswald, Universitäts- und Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Grimma",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14741",
+          "extract": "14 · 7 · 29 · 0160 · 160 · Grimma, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Göttingen",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1532",
+          "extract": "03 · 1 · 59 · 0016 · 016 · Göttingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Halle (Saale)",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14841",
+          "extract": "15 · 0 · 02 · 0000 · 000 · Halle (Saale), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hamburg",
+      "land": "hh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1303",
+          "extract": "02 · 0 · 00 · 0000 · 000 · Hamburg, Freie und Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Hamburg-Harburg",
+      "land": "hh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1303",
+          "extract": "02 · 0 · 00 · 0000 · 000 · Hamburg, Freie und Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Hameln",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1692",
+          "extract": "03 · 2 · 52 · 0006 · 006 · Hameln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hannover",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1578",
+          "extract": "03 · 2 · 41 · 0001 · 001 · Hannover, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Heide",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 24",
+          "extract": "01 · 0 · 51 · 0044 · 044 · Heide, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hildburghausen",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15568",
+          "extract": "16 · 0 · 69 · 0024 · 024 · Hildburghausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hildesheim",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1715",
+          "extract": "03 · 2 · 54 · 0021 · 021 · Hildesheim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Husum",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 298",
+          "extract": "01 · 0 · 54 · 0056 · 056 · Husum, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ilmenau",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15613",
+          "extract": "16 · 0 · 70 · 0029 · 029 · Ilmenau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Itzehoe",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1110",
+          "extract": "01 · 0 · 61 · 0046 · 046 · Itzehoe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Jena",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15199",
+          "extract": "16 · 0 · 53 · 0000 · 000 · Jena, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Karlsruhe",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7519",
+          "extract": "08 · 2 · 12 · 0000 · 000 · Karlsruhe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kiel",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13",
+          "extract": "01 · 0 · 02 · 0000 · 000 · Kiel, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Leer",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2572",
+          "extract": "03 · 4 · 57 · 0013 · 013 · Leer (Ostfriesland), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Leinefelde-Worbis",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15212",
+          "extract": "16 · 0 · 61 · 0115 · 115 · Leinefelde-Worbis, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Leipzig",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14722",
+          "extract": "14 · 7 · 13 · 0000 · 000 · Leipzig, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lutherstadt Eisleben",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15037",
+          "extract": "15 · 0 · 87 · 0130 · 130 · Eisleben, Lutherstadt"
+        }
+      ]
+    },
+    {
+      "id": "Lutherstadt Wittenberg",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15187",
+          "extract": "15 · 0 · 91 · 0375 · 375 · Wittenberg, Lutherstadt"
+        }
+      ]
+    },
+    {
+      "id": "Lübeck",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 16",
+          "extract": "01 · 0 · 03 · 0000 · 000 · Lübeck, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Lüneburg",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2057",
+          "extract": "03 · 3 · 55 · 0022 · 022 · Lüneburg, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Magdeburg",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14844",
+          "extract": "15 · 0 · 03 · 0000 · 000 · Magdeburg, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Mainz",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6275",
+          "extract": "07 · 3 · 15 · 0000 · 000 · Mainz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mannheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7616",
+          "extract": "08 · 2 · 22 · 0000 · 000 · Mannheim, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Meiningen",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15465",
+          "extract": "16 · 0 · 66 · 5050 · 042 · Meiningen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Melle",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2652",
+          "extract": "03 · 4 · 59 · 0024 · 024 · Melle, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Meppen",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2448",
+          "extract": "03 · 4 · 54 · 0035 · 035 · Meppen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mölln",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 151",
+          "extract": "01 · 0 · 53 · 0090 · 090 · Mölln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mühlhausen",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15351",
+          "extract": "16 · 0 · 64 · 0046 · 046 · Mühlhausen/Thüringen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "München",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 8629",
+          "extract": "09 · 1 · 62 · 0000 · 000 · München, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Münster",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3121",
+          "extract": "05 · 5 · 15 · 0000 · 000 · Münster, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neubrandenburg",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13257",
+          "extract": "13 · 0 · 71 · 0107 · 107 · Neubrandenburg, Vier-Tore-Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuhardenberg",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12859",
+          "extract": "12 · 0 · 64 · 5412 · 340 · Neuhardenberg"
+        }
+      ]
+    },
+    {
+      "id": "Neumünster",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 19",
+          "extract": "01 · 0 · 04 · 0000 · 000 · Neumünster, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuruppin",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13003",
+          "extract": "12 · 0 · 68 · 0320 · 320 · Neuruppin, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neustrelitz",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13259",
+          "extract": "13 · 0 · 71 · 0110 · 110 · Neustrelitz, Residenzstadt"
+        }
+      ]
+    },
+    {
+      "id": "Nienburg/Weser",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1791",
+          "extract": "03 · 2 · 56 · 0022 · 022 · Nienburg (Weser), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Norden",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2385",
+          "extract": "03 · 4 · 52 · 0019 · 019 · Norden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Nordhausen",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15280",
+          "extract": "16 · 0 · 62 · 0041 · 041 · Nordhausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Nordhorn",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2537",
+          "extract": "03 · 4 · 56 · 0015 · 015 · Nordhorn, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Northeim",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1446",
+          "extract": "03 · 1 · 55 · 0011 · 011 · Northeim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oldenburg",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2347",
+          "extract": "03 · 4 · 03 · 0000 · 000 · Oldenburg (Oldb), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oschersleben (Bode)",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14898",
+          "extract": "15 · 0 · 83 · 0415 · 415 · Oschersleben (Bode), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Osnabrück",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2350",
+          "extract": "03 · 4 · 04 · 0000 · 000 · Osnabrück, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Osterode am Harz",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1538",
+          "extract": "03 · 1 · 59 · 0026 · 026 · Osterode am Harz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pasewalk",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13778",
+          "extract": "13 · 0 · 75 · 0105 · 105 · Pasewalk, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Plauen",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14325",
+          "extract": "14 · 5 · 23 · 0320 · 320 · Plauen, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Potsdam",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12626",
+          "extract": "12 · 0 · 54 · 0000 · 000 · Potsdam, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Prenzlau",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13206",
+          "extract": "12 · 0 · 73 · 0452 · 452 · Prenzlau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pritzwalk",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13099",
+          "extract": "12 · 0 · 70 · 0316 · 316 · Pritzwalk, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rendsburg",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 676",
+          "extract": "01 · 0 · 58 · 0135 · 135 · Rendsburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Riesa",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14640",
+          "extract": "14 · 6 · 27 · 0230 · 230 · Riesa, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rinteln",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1843",
+          "extract": "03 · 2 · 57 · 0031 · 031 · Rinteln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rostock",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13245",
+          "extract": "13 · 0 · 03 · 0000 · 000 · Rostock, Hanse- und Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Rotenburg (Wümme)",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2131",
+          "extract": "03 · 3 · 57 · 0039 · 039 · Rotenburg (Wümme), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Saalfeld",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15702",
+          "extract": "16 · 0 · 73 · 0077 · 077 · Saalfeld/Saale, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Saarbrücken",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12500",
+          "extract": "10 · 0 · 41 · 0100 · 100 · Saarbrücken, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Salzwedel",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14855",
+          "extract": "15 · 0 · 81 · 0455 · 455 · Salzwedel, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Scheeßel",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2133",
+          "extract": "03 · 3 · 57 · 0041 · 041 · Scheeßel"
+        }
+      ]
+    },
+    {
+      "id": "Schleiz",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15843",
+          "extract": "16 · 0 · 75 · 0098 · 098 · Schleiz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schleswig",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 855",
+          "extract": "01 · 0 · 59 · 0075 · 075 · Schleswig, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schwedt/Oder",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13213",
+          "extract": "12 · 0 · 73 · 5051 · 532 · Schwedt/Oder, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schwerin",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13248",
+          "extract": "13 · 0 · 04 · 0000 · 000 · Schwerin, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Senftenberg",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12917",
+          "extract": "12 · 0 · 66 · 0304 · 304 · Senftenberg/Zły Komorow, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Soltau",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2208",
+          "extract": "03 · 3 · 58 · 0021 · 021 · Soltau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sondershausen",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15388",
+          "extract": "16 · 0 · 65 · 0067 · 067 · Sondershausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sonneberg",
+      "land": "th",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15686",
+          "extract": "16 · 0 · 72 · 0018 · 018 · Sonneberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Stade",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2240",
+          "extract": "03 · 3 · 59 · 0038 · 038 · Stade, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Staßfurt",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15123",
+          "extract": "15 · 0 · 89 · 0310 · 310 · Staßfurt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Stendal",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15144",
+          "extract": "15 · 0 · 90 · 0535 · 535 · Stendal, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Strausberg",
+      "land": "bb",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12826",
+          "extract": "12 · 0 · 64 · 0472 · 472 · Strausberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Stuttgart",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7001",
+          "extract": "08 · 1 · 11 · 0000 · 000 · Stuttgart, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Syke",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1629",
+          "extract": "03 · 2 · 51 · 0041 · 041 · Syke, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sögel",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2502",
+          "extract": "03 · 4 · 54 · 5407 · 047 · Sögel"
+        }
+      ]
+    },
+    {
+      "id": "Uelzen",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2288",
+          "extract": "03 · 3 · 60 · 0025 · 025 · Uelzen, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Vechta",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2698",
+          "extract": "03 · 4 · 60 · 0009 · 009 · Vechta, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Verden (Aller)",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2332",
+          "extract": "03 · 3 · 61 · 0012 · 012 · Verden (Aller), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Walsrode",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2212",
+          "extract": "03 · 3 · 58 · 0024 · 024 · Walsrode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Waren (Müritz)",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13261",
+          "extract": "13 · 0 · 71 · 0156 · 156 · Waren (Müritz), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wedel",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 525",
+          "extract": "01 · 0 · 56 · 0050 · 050 · Wedel, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wernigerode",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15005",
+          "extract": "15 · 0 · 85 · 0370 · 370 · Wernigerode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wilhelmshaven",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2353",
+          "extract": "03 · 4 · 05 · 0000 · 000 · Wilhelmshaven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Winsen (Luhe)",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1973",
+          "extract": "03 · 3 · 53 · 0040 · 040 · Winsen (Luhe), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wismar",
+      "land": "mv",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13680",
+          "extract": "13 · 0 · 74 · 0087 · 087 · Wismar, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Wittmund",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2728",
+          "extract": "03 · 4 · 62 · 0019 · 019 · Wittmund, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Zeitz",
+      "land": "st",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14948",
+          "extract": "15 · 0 · 84 · 0590 · 590 · Zeitz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Zeven",
+      "land": "ni",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2195",
+          "extract": "03 · 3 · 57 · 5408 · 057 · Zeven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Zittau",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14552",
+          "extract": "14 · 6 · 26 · 0610 · 610 · Zittau, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Zwickau",
+      "land": "sn",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14396",
+          "extract": "14 · 5 · 24 · 0330 · 330 · Zwickau, Stadt, Hochschulstadt"
+        }
+      ]
+    }
+  ]
+}
