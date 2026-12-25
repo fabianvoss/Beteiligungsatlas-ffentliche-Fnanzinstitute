@@ -25,6 +25,11 @@ type Selection = {
   more: Map<string, number>;
   k0: number;
 };
+type Label = Box & {
+  lines: string[];
+  figure?: string;
+  align: CanvasTextAlign;
+};
 type Seen = {
   symbol: number;
   label: number;
@@ -583,7 +588,7 @@ export class Picture {
         id === selection?.id
           ? 1e9
           : selection?.members.has(id)
-            ? 1e6 + share.get(id)! * 100 + degree(id)
+            ? 2e6 + share.get(id)! * 1000 + degree(id)
             : selection?.moons.has(id)
               ? degree(id) / 1000
               : degree(id);
@@ -629,49 +634,45 @@ export class Picture {
       return false;
     };
     const symbols = new Set<Item>();
-    for (const item of items) {
-      const own = selection && item.rank >= 1e6;
-      const moon = selection?.moons.has(item.id) && morph > 0.5;
-      if (item.alpha <= 0.2 || (moon && z < 2.4)) continue;
-      // From afar the sky is stars alone.
-      if (!own && camera.k < ks * 1.3) continue;
-      const taken = (other: Item) => symbols.has(other);
-      if (near(item, size + 2, taken)) continue;
-      // A star needs room around it, a neighbor of the selection only among symbols.
-      if (!own && near(item, size * 0.72, (o) => o.alpha >= item.alpha))
-        continue;
-      symbols.add(item);
-    }
-
-    // Names, the important first and only where they cover nothing.
-    const taken: Box[] = [...symbols].map((item) => {
-      const r = (item.id === selection?.id ? large : size) / 2;
-      return {
-        left: item.x - r,
-        top: item.y - r,
-        right: item.x + r,
-        bottom: item.y + r,
-      };
+    const radiusOf = (item: Item) =>
+      (item.id === selection?.id ? large : size) / 2;
+    const square = ({ x, y }: Point, r: number): Box => ({
+      left: x - r,
+      top: y - r,
+      right: x + r,
+      bottom: y + r,
     });
-    const labels = new Map<
-      Item,
-      Box & { lines: string[]; figure?: string; align: CanvasTextAlign }
-    >();
+    const labels = new Map<Item, Label>();
+    const taken: Box[] = [];
+    const names: Box[] = [];
+    const isOwn = (item: Item) => !!selection && item.rank >= 1e6;
+    const symbol = (item: Item) => {
+      const moon = selection?.moons.has(item.id) && morph > 0.5;
+      if (item.alpha <= 0.2 || (moon && z < 2.4)) return;
+      // From afar the sky is stars alone.
+      if (!isOwn(item) && camera.k < ks * 1.3) return;
+      if (near(item, size + 2, (other) => symbols.has(other))) return;
+      const box = square(item, radiusOf(item) - 2);
+      if (names.some((name) => overlaps(box, name))) return;
+      // A star needs room around it, a neighbor of the selection only among symbols.
+      if (!isOwn(item) && near(item, size * 0.72, (o) => o.alpha >= item.alpha))
+        return;
+      symbols.add(item);
+      taken.push(square(item, radiusOf(item)));
+    };
     // At first only the largest stars carry names, more with every step closer.
     let spare = Math.round(((width * height) / 17000) * (camera.k / ks) ** 1.5);
-    for (const item of items) {
-      const own = !!selection && item.rank >= 1e6;
-      const symbol = symbols.has(item);
-      if (item.alpha < 0.5) continue;
+    /** Places the name, if it covers nothing. */
+    const label = (item: Item, avoid: Box[]) => {
+      const own = isOwn(item);
+      if (item.alpha < 0.5 || labels.has(item)) return;
       if (!own) {
-        if (selection && morph > 0.5 && z < 2.4) continue;
-        if (!symbol && (degree(item.id) < 6 || spare <= 0)) continue;
-        if (spare <= 0) continue;
+        if (selection && morph > 0.5 && z < 2.4) return;
+        if (!symbols.has(item) && degree(item.id) < 6) return;
+        if (spare <= 0) return;
       }
       // A neighbor shows its name even as a point, if the name finds room.
-      const radius = symbol
-        ? (item.id === selection?.id ? large : size) / 2
-        : 5;
+      const radius = symbols.has(item) ? radiusOf(item) : 5;
       const name = item.bundle?.label ?? this.byId.get(item.id)!.short;
       const lines = this.wrap(name, narrow ? 92 : 150);
       const figure =
@@ -715,17 +716,32 @@ export class Picture {
         const [left, top, align] = spots[i];
         const box = { left, top, right: left + w, bottom: top + h };
         if (left < 2 || top < 2 || box.right > width - 2) continue;
-        if (box.bottom > height - 2 || taken.some((t) => overlaps(box, t)))
-          continue;
+        if (box.bottom > height - 2) continue;
+        if (taken.some((t) => overlaps(box, t))) continue;
+        if (avoid.some((t) => overlaps(box, t))) continue;
         taken.push(box);
+        names.push(box);
         labels.set(item, { ...box, lines, figure, align });
         if (!own) spare--;
-        const state = this.seen.get(item.id);
-        if (state) state.side = i;
+        if (seen) seen.side = i;
         else this.seen.set(item.id, { symbol: 0, label: 0, side: i });
-        break;
+        return;
       }
+    };
+    // The most important neighbors first get both, symbol and name. A name
+    // rather turns a later neighbor into a point than go missing.
+    const lead = selection
+      ? items.filter(isOwn).slice(0, Math.round((width * height) / 20000))
+      : [];
+    const others = items.filter(isOwn).map((o) => ({ o, box: square(o, 9) }));
+    for (const item of lead) {
+      symbol(item);
+      const avoid = others.filter(({ o }) => o !== item).map(({ box }) => box);
+      label(item, avoid);
+      if (!labels.has(item)) label(item, []);
     }
+    for (const item of items.slice(lead.length)) symbol(item);
+    for (const item of items) label(item, []);
 
     // Fade symbols and names in and out, never switch them.
     const fade = (from: number, to: number) => {
@@ -746,12 +762,14 @@ export class Picture {
       if (dot > 0) {
         const r = moon
           ? 6
-          : (degree(id) === 1
-              ? 4.6
-              : 3 + 4.6 * emphasis(degree(bundle ? bundle.members[0] : id))) *
-            clamp((camera.k / ks) ** 0.25, 1, 1.6) *
-            clamp(width / 500, 0.85, 1.1) *
-            (this.graph.institutions.length > 900 ? 0.8 : 1);
+          : isOwn(item) && morph > 0.5 && id !== selection!.id
+            ? 7
+            : (degree(id) === 1
+                ? 4.6
+                : 3 + 4.6 * emphasis(degree(bundle ? bundle.members[0] : id))) *
+              clamp((camera.k / ks) ** 0.25, 1, 1.6) *
+              clamp(width / 500, 0.85, 1.1) *
+              (this.graph.institutions.length > 900 ? 0.8 : 1);
         ctx.globalAlpha = alpha * dot;
         ctx.drawImage(starSprites.get(kind)!, x - r, y - r, 2 * r, 2 * r);
       }
