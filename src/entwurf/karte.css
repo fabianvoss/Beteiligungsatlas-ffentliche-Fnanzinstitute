@@ -102,11 +102,11 @@ body,
 .entwurf .row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   min-height: 44px;
 }
 .entwurf .row button {
-  padding: 0 9px;
+  padding: 0 8px;
 }
 .entwurf .name {
   flex: 1;
