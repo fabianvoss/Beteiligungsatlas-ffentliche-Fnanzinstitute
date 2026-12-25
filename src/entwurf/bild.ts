@@ -1,5 +1,7 @@
 // Himmel und Detail sind ein Bild mit einer Kamera. Wo eine Institution steht,
-// hängt allein von Auswahl und Zoom ab, deshalb springt beim Zoomen nichts.
+// hängt allein vom Netz um die Mitte und vom Zoom ab, deshalb springt beim
+// Zoomen und Schieben nichts. Erst wenn die Bewegung ruht, ordnet sich das
+// Netz um die Institution, die in der Mitte angekommen ist.
 import type { Graph, Institution } from "../atlas.ts";
 import type { Point } from "../layout.ts";
 import { lineKind, textWidth } from "../map.tsx";
@@ -8,14 +10,15 @@ import { percent, type Sight } from "../model.ts";
 import { relationshipColors, categories } from "../symbols.ts";
 import { surroundings, type Surroundings } from "./daten.ts";
 import { room, split } from "./formen.ts";
-import { boxOf, sky, type Sky, type Variant } from "./himmel.ts";
-import { surroundingNet } from "./netz.ts";
+import { boxOf, sky, type Sky } from "./himmel.ts";
+import { regroup, surroundingNet } from "./netz.ts";
 import { makeRoom, type Extent } from "./platz.ts";
 import { cloudSprites, glow, starSprites, symbolSprites } from "./zeichen.tsx";
 
 type Camera = Point & { k: number };
 type Box = { left: number; top: number; right: number; bottom: number };
-type Selection = {
+/** The net around the institution in the middle, told like a selection. */
+type Around = {
   id: string;
   data: Surroundings;
   members: Set<string>;
@@ -23,6 +26,16 @@ type Selection = {
   net: Map<string, Point>;
   extent: Sky["box"];
   k0: number;
+  /** The one the net was followed from: it keeps its name. */
+  before?: string;
+  /** How far the net lies from the place of its middle in the sky. */
+  offset: Point;
+  /** Where its middle stood on the screen when it was arranged, and how near. */
+  rest: Point;
+  zoom: number;
+  /** The net before, while this one takes its place. */
+  from?: Map<string, Point>;
+  start: number;
 };
 type Label = Box & {
   lines: string[];
@@ -41,12 +54,6 @@ type Item = Point & {
   rank: number;
   /** How much of the net around it is told, when it is not a neighbor. */
   clear: number;
-};
-
-export type Choice = {
-  variant: Variant;
-  sight: Sight;
-  selected?: string;
 };
 
 const font = "500 12px Plex, Arial, sans-serif";
@@ -71,8 +78,14 @@ export class Picture {
   private sky!: Sky;
   private aspect = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
-  private selection?: Selection;
-  private variant: Variant = "verbindungen";
+  private around?: Around;
+  /** The net of the selection as it was opened. */
+  private first?: Around;
+  /** The selected institution, also while its light lingers. */
+  private chosen?: string;
+  /** Fingers or the mouse button on the picture. */
+  private fingers = 0;
+  private quiet = 0;
   /** From how many times the whole sky on, every institution has room. */
   private close = 6;
   /** How far each moves apart from its star until there, in the sky. */
@@ -97,6 +110,8 @@ export class Picture {
   private detach: () => void;
   /** How long the last frames took to draw, in milliseconds. */
   times: number[] = [];
+  /** How long following took to arrange each net. */
+  private arranged: number[] = [];
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -111,6 +126,7 @@ export class Picture {
   }
   destroy() {
     this.detach();
+    clearTimeout(this.quiet);
     cancelAnimationFrame(this.frame);
     document.fonts.removeEventListener("loadingdone", this.forget);
   }
@@ -129,8 +145,11 @@ export class Picture {
     this.canvas.width = width * this.ratio;
     this.canvas.height = height * this.ratio;
     if (!this.graph) return;
+    const aspect = this.aspect;
     this.arrange();
-    this.rebuild();
+    // A following net stays, unless the screen was turned.
+    if (aspect !== this.aspect || this.around?.id === this.chosen)
+      this.rebuild();
     if (first || !before) this.place();
     else this.camera.k *= this.fit() / before;
     this.draw();
@@ -155,7 +174,7 @@ export class Picture {
     const aspect = this.width > this.height ? 1.8 : 0.75;
     if (aspect !== this.aspect) {
       this.aspect = aspect;
-      this.sky = sky(this.graph, aspect, this.variant);
+      this.sky = sky(this.graph, aspect);
       this.spreadFor = "";
     }
     this.open();
@@ -240,12 +259,18 @@ export class Picture {
     return { ...this.middle(), k: this.fit() };
   }
   private place() {
-    this.camera =
-      this.selection && !this.released ? this.detail() : this.home();
+    this.camera = this.around && !this.released ? this.detail() : this.home();
   }
   private detail(): Camera {
-    const { id, k0 } = this.selection!;
-    return { ...this.at(id, k0), k: k0 };
+    const { k0 } = this.around!;
+    return { ...this.origin(k0), k: k0 };
+  }
+
+  /** Where the middle of the net lies in the sky at this zoom. */
+  private origin(k: number): Point {
+    const { id, offset } = this.around!;
+    const p = this.at(id, k);
+    return { x: p.x + offset.x, y: p.y + offset.y };
   }
 
   private wanted: {
@@ -254,47 +279,47 @@ export class Picture {
     calculated?: SightNet;
   } = { sight: "direct" };
 
-  /** Selection, sky or view changed: everything glides to its new place. */
-  show(
-    variant: Variant,
-    id: string | undefined,
-    sight: Sight,
-    calculated: SightNet | undefined,
-  ) {
-    const newSky = variant !== this.variant;
+  /** Selection or view changed: everything glides to its new place. */
+  show(id: string | undefined, sight: Sight, calculated: SightNet | undefined) {
     // The focus was left by zooming: the light stays.
-    if (!newSky && !id && this.released) return;
+    if (!id && this.released) return;
     const newFocus = id !== this.wanted.id;
-    if (!newSky && !newFocus && sight === this.wanted.sight) return;
-    this.variant = variant;
-    if (id || !this.released) {
-      this.wanted = { id, sight, calculated };
-      this.released = false;
-    }
+    if (!newFocus && sight === this.wanted.sight) return;
+    this.wanted = { id, sight, calculated };
+    this.released = false;
+    this.chosen = id;
     if (!this.width || !this.graph) return;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
       this.tween = { from: new Map(this.shown), start: performance.now() };
     this.flight = undefined;
-    if (newSky) {
-      this.aspect = 0;
-      this.arrange();
-    }
+    const followed = this.around && this.around.id !== id;
     this.rebuild();
-    if (newSky) this.place();
-    else if (newFocus && this.selection) this.camera = this.detail();
+    if ((newFocus || followed) && this.around) this.camera = this.detail();
     this.draw();
   }
 
-  private rebuild() {
+  /** What an institution tells when the net is arranged around it. */
+  private tell(id: string) {
     const { sight, calculated } = this.wanted;
-    const id = this.released ? this.selection?.id : this.wanted.id;
+    return id === this.chosen
+      ? surroundings(this.graph, id, sight, calculated)
+      : surroundings(this.graph, id, "direct", undefined);
+  }
+
+  private space(members: number) {
+    return room(this.width, this.height, members);
+  }
+
+  /** The net of the selection, opened from the sky. */
+  private rebuild() {
+    const id = this.chosen;
     if (!id || !this.byId.has(id)) {
-      this.selection = undefined;
+      this.around = this.first = this.chosen = undefined;
       this.released = false;
       return;
     }
-    const data = surroundings(this.graph, id, sight, calculated);
-    const space = room(this.width, this.height, data.members.length);
+    const data = this.tell(id);
+    const space = this.space(data.members.length);
     const k0 = this.fit() * 5;
     const at = this.at(id, k0);
     const places = split(data.members, space, (other) => {
@@ -310,6 +335,22 @@ export class Picture {
       this.sky.positions,
       this.extent,
     );
+    this.around = this.first = {
+      id,
+      data,
+      members: new Set(places.keys()),
+      net,
+      extent: this.reach(at, net, k0),
+      k0,
+      offset: { x: 0, y: 0 },
+      rest: { x: 0, y: 0 },
+      zoom: 1,
+      start: 0,
+    };
+  }
+
+  /** How far the camera may go: the sky and the whole net. */
+  private reach(at: Point, net: Map<string, Point>, k0: number) {
     const extent = { ...this.spread };
     for (const p of net.values()) {
       extent.left = Math.min(extent.left, at.x + p.x / k0);
@@ -317,15 +358,145 @@ export class Picture {
       extent.top = Math.min(extent.top, at.y + p.y / k0);
       extent.bottom = Math.max(extent.bottom, at.y + p.y / k0);
     }
-    this.selection = {
-      id,
-      data,
-      members: new Set(places.keys()),
-      net,
-      extent,
-      k0,
+    return extent;
+  }
+
+  /** The places around the middle at this moment, also between two nets. */
+  private netNow(now: number) {
+    const { net, from, start } = this.around!;
+    const t = smooth((now - start) / 650);
+    if (!from || t >= 1) return { net, t: 1 };
+    return {
+      t,
+      net: new Map(
+        [...net].map(([id, p]) => {
+          const q = from.get(id)!;
+          return [id, { x: mix(q.x, p.x, t), y: mix(q.y, p.y, t) }];
+        }),
+      ),
     };
   }
+
+  /**
+   * Arranges the net around `id`, which stays where it is. With `inView`, its
+   * partners keep inside the picture even if it is not quite in the middle.
+   */
+  private follow(id: string, inView: boolean) {
+    const { camera, width, height } = this;
+    const before = this.around!;
+    const { k0 } = before;
+    const now = performance.now();
+    const old = this.netNow(now).net;
+    const centre = old.get(id)!;
+    const from = new Map(
+      [...old].map(([other, p]) => [
+        other,
+        { x: p.x - centre.x, y: p.y - centre.y },
+      ]),
+    );
+    const origin = this.origin(camera.k);
+    const there = {
+      x: origin.x + centre.x / k0,
+      y: origin.y + centre.y / k0,
+    };
+    const sky = this.at(id, camera.k);
+    const data = this.tell(id);
+    const zoom = inView ? camera.k / k0 : 1;
+    const scale = clamp(zoom, 0.7, 1.6);
+    const full = this.space(data.members.length);
+    const space = {
+      a: full.a / scale,
+      b: full.b / scale,
+      spacing: full.spacing / scale,
+    };
+    // Each partner keeps to the side on which it already stands.
+    const members = split(data.members, space, (other) => {
+      const p = from.get(other)!;
+      return Math.atan2(p.y, p.x);
+    });
+    const rest = inView
+      ? {
+          x: (there.x - camera.x) * camera.k,
+          y: (there.y - camera.y) * camera.k,
+        }
+      : { x: 0, y: 0 };
+    if (inView) {
+      const narrow = width <= 760;
+      const side = narrow ? (data.members.length > 24 ? 40 : 58) : 90;
+      const squeeze = (v: number, half: number, free: number) =>
+        v * Math.min(1, Math.max(60, free) / zoom / half);
+      for (const p of members.values()) {
+        p.x = squeeze(
+          p.x,
+          space.a,
+          width / 2 + (p.x > 0 ? -rest.x : rest.x) - side,
+        );
+        p.y = squeeze(
+          p.y,
+          space.b,
+          height / 2 + (p.y > 0 ? -rest.y - 52 : rest.y - 34),
+        );
+      }
+    }
+    const net = regroup(from, id, members, space, scale, this.extent);
+    this.arranged.push(performance.now() - now);
+    const offset = { x: there.x - sky.x, y: there.y - sky.y };
+    const at = this.at(id, k0);
+    this.around = {
+      id,
+      before: before.id,
+      data,
+      members: new Set(members.keys()),
+      net,
+      extent: this.reach({ x: at.x + offset.x, y: at.y + offset.y }, net, k0),
+      k0,
+      offset,
+      rest,
+      zoom,
+      from: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? undefined
+        : from,
+      start: now,
+    };
+    // Names choose their side anew, outward from the new middle.
+    for (const state of this.seen.values()) state.side = undefined;
+    this.draw();
+  }
+
+  /** Waits until the picture rests, then looks who has come to the middle. */
+  private rest(time = 240) {
+    clearTimeout(this.quiet);
+    this.quiet = window.setTimeout(this.settle, time);
+  }
+
+  private settle = () => {
+    const around = this.around;
+    // Nothing moves under a finger; lifting it asks again.
+    if (!around || this.released || this.fingers) return;
+    if (this.flight || this.tween || this.netNow(performance.now()).t < 1)
+      return this.rest();
+    // Only once the net has fully left the sky.
+    if (this.camera.k < this.fit() * 3) return;
+    const small = Math.min(this.width, this.height);
+    const off = (p: Point) =>
+      Math.hypot(p.x - this.width / 2, p.y - this.height / 2);
+    // Small movements leave the net as it is: its middle has to be left, or
+    // another one be put right onto it, as from the inner arcs of a large net.
+    const held = off(this.shown.get(around.id)!);
+    if (held < 44) return;
+    let found: string | undefined;
+    let best = Infinity;
+    for (const item of this.items) {
+      const d = off(item);
+      const left = held >= small * 0.19 && d < small * 0.22 && d + 30 < held;
+      if (item.id === around.id || (!left && d >= 24)) continue;
+      if (!this.sky.neighbors.get(item.id)!.size) continue;
+      // Following the lines: a partner counts before a stranger.
+      const score = around.members.has(item.id) ? d : d * 1.8;
+      if (score < best) [found, best] = [item.id, score];
+    }
+    if (found) this.follow(found, true);
+  };
 
   /* Camera */
 
@@ -343,7 +514,7 @@ export class Picture {
     let y = camera.y + (from.y - mid.y) / camera.k - (to.y - mid.y) / k;
     // What is under the finger stays there while the places part around it.
     const parted = this.opened(k) - this.opened(camera.k);
-    if (parted && !(this.selection && !this.released)) {
+    if (parted && !(this.around && !this.released)) {
       const drift = this.drift(from);
       x += drift.x * parted;
       y += drift.y * parted;
@@ -358,9 +529,9 @@ export class Picture {
         this.middle(),
         clamp(Math.log(camera.k / k) / (Math.log(camera.k / ks) || 1)),
       );
-    // Zooming in on the selection brings it back to the middle.
-    else if (this.selection && camera.k < this.selection.k0) {
-      const focus = this.at(this.selection.id, k);
+    // Zooming in on the middle of the net brings it back to the middle.
+    else if (this.around && camera.k < this.around.k0) {
+      const focus = this.origin(k);
       const near = Math.hypot(
         (focus.x - camera.x) * camera.k + mid.x - to.x,
         (focus.y - camera.y) * camera.k + mid.y - to.y,
@@ -368,32 +539,31 @@ export class Picture {
       if (near < 70)
         pull(
           focus,
-          clamp(
-            Math.log(k / camera.k) / Math.log(this.selection.k0 / camera.k),
-          ),
+          clamp(Math.log(k / camera.k) / Math.log(this.around.k0 / camera.k)),
         );
     }
     const { left, right, top, bottom } =
-      this.selection && !this.released
-        ? this.selection.extent
+      this.around && !this.released
+        ? this.around.extent
         : this.opened(k)
           ? this.spread
           : this.sky.box;
     this.camera = { x: clamp(x, left, right), y: clamp(y, top, bottom), k };
     this.flight = undefined;
     // Zooming in exactly at the last selection opens it again.
-    if (this.released && this.selection && factor > 1 && k > ks * 1.25) {
-      const focus = this.at(this.selection.id, k);
+    if (this.released && this.around && factor > 1 && k > ks * 1.25) {
+      const focus = this.origin(k);
       const off = Math.hypot(
         (focus.x - this.camera.x) * k + mid.x - to.x,
         (focus.y - this.camera.y) * k + mid.y - to.y,
       );
       if (off < 70 && this.light > 0.5) {
         this.released = false;
-        this.wanted = { ...this.wanted, id: this.selection.id };
-        this.focused(this.selection.id);
+        this.wanted = { ...this.wanted, id: this.around.id };
+        this.focused(this.around.id);
       }
     }
+    this.rest();
     this.draw();
   }
 
@@ -423,7 +593,9 @@ export class Picture {
     this.fly(this.home(), 1100);
   }
   toSelection() {
-    if (this.selection && !this.released) this.fly(this.detail(), 1100);
+    if (!this.around || this.released) return;
+    if (this.around.id !== this.chosen) this.follow(this.chosen!, false);
+    this.fly(this.detail(), 1100);
   }
   zoomBy(factor: number) {
     this.zoom(factor, { x: this.width / 2, y: this.height / 2 });
@@ -450,6 +622,7 @@ export class Picture {
       if (!pointers.size) dragged = false;
       else dragged = true;
       pointers.set(e.pointerId, at(e));
+      this.fingers = pointers.size;
       el.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
@@ -467,11 +640,14 @@ export class Picture {
       this.zoom(from.distance ? to.distance / from.distance : 1, from, to);
     };
     const up = (e: PointerEvent) => {
-      if (!pointers.delete(e.pointerId) || dragged || e.type !== "pointerup")
-        return;
+      if (!pointers.delete(e.pointerId)) return;
+      this.fingers = pointers.size;
+      if (dragged || e.type !== "pointerup") return this.rest();
       const hit = this.hit(at(e));
       if (!hit) return;
-      this.tap(hit);
+      // The selection is still selected: tapping it goes back to it.
+      if (hit === this.chosen && this.around?.id !== hit) this.toSelection();
+      else this.tap(hit);
     };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -583,23 +759,20 @@ export class Picture {
     });
 
     // Zoomed out, the focus is left and nothing is selected any more.
-    if (
-      this.selection &&
-      !this.released &&
-      !this.tween &&
-      camera.k < ks * 1.25
-    ) {
+    if (this.around && !this.released && !this.tween && camera.k < ks * 1.25) {
       this.released = true;
       this.wanted = { ...this.wanted, id: undefined };
       this.focused(undefined);
+      // The light that stays is that of the selection.
+      this.around = this.first;
     }
-    const memory = this.selection;
+    const memory = this.around;
     const active = this.released ? undefined : memory;
 
     // The light of the last selection goes out once one looks elsewhere.
     let light = 0;
     if (memory) {
-      const p = toScreen(this.at(memory.id, camera.k));
+      const p = toScreen(this.origin(camera.k));
       const elsewhere =
         this.released &&
         camera.k > ks * 2 &&
@@ -619,19 +792,25 @@ export class Picture {
       z = 0,
       explore = 0;
     let focus: Point | undefined;
+    let net: Map<string, Point> | undefined;
+    let settled = 1;
     if (active) {
-      const { k0, id } = active;
-      const world = this.at(id, camera.k);
-      focus = toScreen(world);
+      const { k0, rest } = active;
+      focus = toScreen(this.origin(camera.k));
+      ({ net, t: settled } = this.netNow(now));
+      if (settled < 1) moving = true;
       z = camera.k / k0;
       const start = Math.log(ks * 1.25);
       morph = smooth((Math.log(camera.k) - start) / (Math.log(ks * 3) - start));
       // Away from the selection, what is in the middle gets told.
       explore = Math.max(
         smooth(
-          (Math.hypot(focus.x - mid.x, focus.y - mid.y) / small - 0.08) / 0.25,
+          (Math.hypot(focus.x - mid.x - rest.x, focus.y - mid.y - rest.y) /
+            small -
+            0.08) /
+            0.25,
         ),
-        smooth((z - 1.3) / 0.7),
+        smooth((z / active.zoom - 1.3) / 0.7),
       );
     }
 
@@ -640,7 +819,7 @@ export class Picture {
     for (const { id } of this.graph.institutions) {
       const at = toScreen(this.at(id, camera.k));
       if (active && focus && morph > 0) {
-        const to = active.net.get(id)!;
+        const to = net!.get(id)!;
         at.x = mix(at.x, focus.x + to.x * z, morph);
         at.y = mix(at.y, focus.y + to.y * z, morph);
       }
@@ -695,7 +874,7 @@ export class Picture {
           2 * r,
         );
       }
-    this.lines(positions, morph, clear);
+    this.lines(positions, morph, clear, settled);
 
     // What gets a symbol: whoever has room, the important first.
     const size = narrow ? 28 : 34;
@@ -714,9 +893,11 @@ export class Picture {
       const rank =
         id === active?.id
           ? 1e9
-          : active?.members.has(id)
-            ? 2e6 + share.get(id)! * 1000 + degree(id)
-            : degree(id) + clear.get(id)! * 1000;
+          : id === active?.before && active.members.has(id)
+            ? 9e8
+            : active?.members.has(id)
+              ? 2e6 + share.get(id)! * 1000 + degree(id)
+              : degree(id) + clear.get(id)! * 1000;
       items.push({ id, alpha, rank, clear: clear.get(id)!, ...p });
     }
     // What one has brought to the middle tells its shares, without a tap.
@@ -973,12 +1154,23 @@ export class Picture {
           d * grow,
         );
       }
-      if (id === active?.id) {
-        ctx.globalAlpha = 1;
+      // The ring marks the selection, wherever the net has been followed to.
+      if (
+        active &&
+        id === this.chosen &&
+        (id === active.id || active.members.has(id) || symbols.has(item))
+      ) {
+        ctx.globalAlpha = alpha;
         ctx.strokeStyle = "white";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(x, y, (symbols.has(item) ? large / 2 : 8) + 4, 0, 2 * Math.PI);
+        ctx.arc(
+          x,
+          y,
+          (symbols.has(item) ? radiusOf(item) : 8) + 4,
+          0,
+          2 * Math.PI,
+        );
         ctx.stroke();
       }
     }
@@ -1030,7 +1222,8 @@ export class Picture {
     this.report(labels, symbols);
 
     this.moved(
-      Math.abs(Math.log(camera.k / (active?.k0 ?? ks))) > 0.05 ||
+      (!!active && active.id !== this.chosen) ||
+        Math.abs(Math.log(camera.k / (active?.k0 ?? ks))) > 0.05 ||
         (!!focus && Math.hypot(focus.x - mid.x, focus.y - mid.y) > 24),
     );
     this.times.push(performance.now() - started);
@@ -1045,6 +1238,7 @@ export class Picture {
       symbols: [...symbols].map(({ id, x, y }) => ({ id, x, y })),
       points: this.items.map(({ id, x, y, alpha }) => ({ id, x, y, alpha })),
       times: this.times,
+      arranged: this.arranged,
       camera: this.camera,
       released: this.released,
       close: this.close,
@@ -1058,10 +1252,12 @@ export class Picture {
         name: labels.has(i),
       })),
       find: (id: string) => this.shown.get(id),
-      selection: this.selection && {
-        id: this.selection.id,
-        members: this.selection.members.size,
-        k0: this.selection.k0,
+      selection: this.around && {
+        id: this.around.id,
+        chosen: this.chosen,
+        members: this.around.members.size,
+        partners: [...this.around.members],
+        k0: this.around.k0,
         fit: this.fit(),
       },
       size: { width: this.width, height: this.height },
@@ -1080,7 +1276,7 @@ export class Picture {
   ) {
     const { camera, width, height } = this;
     const ks = this.fit();
-    const active = this.released ? undefined : this.selection;
+    const active = this.released ? undefined : this.around;
     const found: (Point & { text: string; alpha: number })[] = [];
     if (!active && camera.k < ks * 4) return found;
     // Right after opening, only the selection tells its shares.
@@ -1123,10 +1319,11 @@ export class Picture {
     positions: Map<string, Point>,
     morph: number,
     clear: Map<string, number>,
+    settled: number,
   ) {
     const { ctx, width, height, camera, focusing, light } = this;
     const ks = this.fit();
-    const memory = this.selection;
+    const memory = this.around;
     const active = this.released ? undefined : memory;
     const visible = (a: Point, b: Point) =>
       Math.max(a.x, b.x) > 0 &&
@@ -1206,7 +1403,7 @@ export class Picture {
     for (const line of memory.data.lines) {
       const from = positions.get(line.source)!,
         to = positions.get(line.target)!;
-      const alpha = mix(0.65 * light, 0.85, focusing);
+      const alpha = mix(0.65 * light, 0.85, focusing) * mix(0.2, 1, settled);
       if (alpha < 0.02 || !visible(from, to)) continue;
       ctx.globalAlpha = alpha;
       ctx.strokeStyle = relationshipColors[line.kind];

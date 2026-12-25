@@ -1,6 +1,7 @@
 // Das Netz um eine Auswahl: Jede Institution steht genau einmal, die Nachbarn
 // auf dem geteilten Kreis, alles Weitere außerhalb davon, von ihnen aus nach
-// außen. So lässt es sich durch Verschieben erkunden.
+// außen. So lässt es sich durch Verschieben erkunden. Kommt dabei eine andere
+// in die Mitte, ordnet sich das Netz um sie (`regroup`).
 import type { Point } from "../layout.ts";
 import type { Room } from "./formen.ts";
 import { makeRoom, type Extent } from "./platz.ts";
@@ -152,6 +153,57 @@ export function surroundingNet(
     (id) => (pinned.has(id) ? { half: 70, top: 30, bottom: 60 } : extent(id)),
     pinned,
     clear,
+  );
+  return places;
+}
+
+/**
+ * The net around another institution, out of the net as it stands: its
+ * partners take their places around it, the others move out of the middle and
+ * otherwise stay where they are.
+ */
+export function regroup(
+  before: Map<string, Point>,
+  focus: string,
+  members: Map<string, Point>,
+  space: Room,
+  /** Pixels on the screen for one of the net. */
+  zoom: number,
+  extent: (id: string) => Extent,
+) {
+  // Farther out than any partner in every direction, not only off the ellipse.
+  const a = Math.max(space.a + 96 / zoom, space.b + 60 / zoom),
+    b = Math.max(space.b + 84 / zoom, space.a + 40 / zoom);
+  const centre = before.get(focus)!;
+  const places = new Map<string, Point>();
+  // Only near the middle can anyone come to stand in another's way.
+  const near = new Map<string, Point>();
+  for (const [id, p] of before) {
+    let place = members.get(id) ?? { x: p.x - centre.x, y: p.y - centre.y };
+    if (id === focus) place = { x: 0, y: 0 };
+    else if (!members.has(id)) {
+      // Outward like ripples, which keeps them as far apart as they were: a
+      // bare push to the edge would pile them up there.
+      const r = Math.hypot(place.x / a, place.y / b);
+      const out = Math.hypot(1, r) / (r || 1);
+      place = r ? { x: place.x * out, y: place.y * out } : { x: 0, y: b + 1 };
+    }
+    places.set(id, place);
+    if (Math.hypot(place.x / a, place.y / b) < 2) near.set(id, place);
+  }
+  const clear = (p: Point) => {
+    const inside = Math.hypot(p.x / a, p.y / b);
+    if (inside >= 1 || !inside) return;
+    p.x /= inside;
+    p.y /= inside;
+  };
+  const pinned = new Set([focus, ...members.keys()]);
+  makeRoom(
+    near,
+    (id) => (pinned.has(id) ? { half: 70, top: 30, bottom: 60 } : extent(id)),
+    pinned,
+    clear,
+    40,
   );
   return places;
 }

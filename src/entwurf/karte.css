@@ -165,14 +165,6 @@ body,
   padding-block: 6px max(8px, env(safe-area-inset-bottom));
   border-top: 1px solid #ffffff20;
 }
-.entwurf .forms {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.entwurf .forms button {
-  min-width: 40px;
-}
 .entwurf .quick {
   display: flex;
   gap: 6px;
