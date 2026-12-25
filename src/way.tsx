@@ -19,8 +19,8 @@ import {
   sightNotes,
   stepFigure,
 } from "./model.ts";
-import { category, relationshipColors } from "./symbols.ts";
-import { Edge, lineKind, Markers, textWidth } from "./map.tsx";
+import { category, lineKind, relationshipColors } from "./symbols.ts";
+import { Edge, Markers, textWidth } from "./map.tsx";
 import { useGestures } from "./navigation.ts";
 import { layoutWay } from "./way-layout.ts";
 import type { Point } from "./layout.ts";

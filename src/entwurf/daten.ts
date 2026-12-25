@@ -2,7 +2,7 @@
 // Rechnungen.
 import type { Graph, RelationshipKind } from "../atlas.ts";
 import { sightNets, type SightNet } from "../holdings.tsx";
-import { lineKind } from "../map.tsx";
+import { lineKind } from "../symbols.ts";
 import { atlas, percent, type Sight } from "../model.ts";
 import type { Member } from "./formen.ts";
 

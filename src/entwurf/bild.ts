@@ -4,10 +4,10 @@
 // Netz um die Institution, die in der Mitte angekommen ist.
 import type { Graph, Institution } from "../atlas.ts";
 import type { Point } from "../layout.ts";
-import { lineKind, textWidth } from "../map.tsx";
+import { textWidth } from "../map.tsx";
 import type { SightNet } from "../holdings.tsx";
 import { percent, type Sight } from "../model.ts";
-import { relationshipColors, categories } from "../symbols.ts";
+import { relationshipColors, categories, lineKind } from "../symbols.ts";
 import { surroundings, type Surroundings } from "./daten.ts";
 import { room, split } from "./formen.ts";
 import { boxOf, sky, type Sky } from "./himmel.ts";

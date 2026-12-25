@@ -8,12 +8,6 @@ export function textWidth(text: string, font: string) {
   return context.measureText(text).width;
 }
 
-/** The color a recorded relationship is drawn in: capital before all else. */
-export const lineKind = ({ kinds }: { kinds: RelationshipKind[] }) =>
-  kinds.includes("Kapitalbeteiligung")
-    ? "Kapitalbeteiligung"
-    : relationshipKinds.find((kind) => kinds.includes(kind))!;
-
 const markerId = (set: string, kind: RelationshipKind) =>
   set + "-" + relationshipKinds.indexOf(kind);
 
