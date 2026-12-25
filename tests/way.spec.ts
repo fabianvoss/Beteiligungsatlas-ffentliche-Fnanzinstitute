@@ -148,20 +148,34 @@ test("Mit der Tastatur führt Tab vom Knopf erst zu den Zahlen, dann zu den Inst
   page,
   browserName,
 }) => {
-  // Safari reaches buttons only with Option, on the map as on the way.
-  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
   await expect(
     way(page).getByRole("button", { name: "Rechenweg" }),
   ).toBeFocused();
-  // All figures before all institutions, as on the map.
-  for (const next of [
-    step(page, "Land Niedersachsen", "NORD/LB"),
-    step(page, "Land Niedersachsen", "HanBG"),
-    step(page, "HanBG", "NORD/LB"),
-    way(page).getByRole("button", { name: "Land Niedersachsen", exact: true }),
-  ]) {
-    await page.keyboard.press(tab);
-    await expect(next).toBeFocused();
+  // Tab follows the document, as long as nothing sets an order of its own:
+  // after the result all figures, then all institutions, as on the map.
+  await expect(way(page).locator("[tabindex]")).toHaveCount(0);
+  const order = await way(page)
+    .locator("button")
+    .evaluateAll((all) =>
+      all.map((el) => el.getAttribute("aria-label") ?? el.textContent),
+    );
+  expect(order).toEqual([
+    "Rechenweg",
+    "Land Niedersachsen → NORD/LB · Kapitalbeteiligung · 9,12 %",
+    "Land Niedersachsen → HanBG · Kapitalbeteiligung · 100,00 %",
+    "HanBG → NORD/LB · Kapitalbeteiligung · 48,99 %",
+    "Land Niedersachsen",
+    "HanBG",
+    "NORD/LB",
+  ]);
+  // The WebKit of the tests does not move to buttons with Tab, as Safari
+  // does not on a Mac without its setting for it.
+  if (browserName === "webkit") return;
+  for (const name of order.slice(1)) {
+    await page.keyboard.press("Tab");
+    await expect(
+      way(page).getByRole("button", { name: name!, exact: true }),
+    ).toBeFocused();
   }
 });
