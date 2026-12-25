@@ -1,15 +1,16 @@
 // Himmel und Detail sind ein Bild mit einer Kamera. Wo eine Institution steht,
 // hängt allein von Auswahl und Zoom ab, deshalb springt beim Zoomen nichts.
 import type { Graph, Institution } from "../atlas.ts";
-import { emphasis, type Point } from "../layout.ts";
+import type { Point } from "../layout.ts";
 import { lineKind, textWidth } from "../map.tsx";
 import type { SightNet } from "../holdings.tsx";
 import { percent, type Sight } from "../model.ts";
 import { relationshipColors, categories } from "../symbols.ts";
 import { surroundings, type Surroundings } from "./daten.ts";
 import { room, split } from "./formen.ts";
-import { sky, type Sky, type Variant } from "./himmel.ts";
+import { boxOf, sky, type Sky, type Variant } from "./himmel.ts";
 import { surroundingNet } from "./netz.ts";
+import { makeRoom, type Extent } from "./platz.ts";
 import { cloudSprites, glow, starSprites, symbolSprites } from "./zeichen.tsx";
 
 type Camera = Point & { k: number };
@@ -71,7 +72,13 @@ export class Picture {
   private aspect = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
   private selection?: Selection;
-  private variant: Variant = "spirale";
+  private variant: Variant = "verbindungen";
+  /** From how many times the whole sky on, every institution has room. */
+  private close = 6;
+  /** How far each moves apart from its star until there, in the sky. */
+  private apart = new Map<string, Point>();
+  private spread = { left: 0, right: 0, top: 0, bottom: 0 };
+  private spreadFor = "";
   /** The selection was left by zooming out: only a faint light remains. */
   private released = false;
   /** 1 while the selection has the focus. */
@@ -133,6 +140,7 @@ export class Picture {
     this.graph = graph;
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
     this.aspect = 0;
+    this.spreadFor = "";
     this.seen.clear();
     this.shown.clear();
     if (!this.width) return;
@@ -145,9 +153,76 @@ export class Picture {
   /** The sky is arranged once for upright and once for wide screens. */
   private arrange() {
     const aspect = this.width > this.height ? 1.8 : 0.75;
-    if (aspect === this.aspect) return;
-    this.aspect = aspect;
-    this.sky = sky(this.graph, aspect, this.variant);
+    if (aspect !== this.aspect) {
+      this.aspect = aspect;
+      this.sky = sky(this.graph, aspect, this.variant);
+      this.spreadFor = "";
+    }
+    this.open();
+  }
+
+  /** What symbol and name of an institution take up. */
+  private extent = (id: string): Extent => {
+    const lines = this.wrap(this.byId.get(id)!.short, 92);
+    const wide = Math.max(
+      this.measure("00,00 %", smallFont),
+      ...lines.map((l) => this.measure(l)),
+    );
+    return {
+      half: Math.max(18, (wide + 4) / 2),
+      top: 16,
+      // Symbol, name and the share under it.
+      bottom: 17 + lines.length * 14 + 14,
+    };
+  };
+
+  /**
+   * Coming closer, crowded places part more than empty ones: here is where
+   * each stands once there is room for all symbols and names.
+   */
+  private open() {
+    const size = this.width + "x" + this.height;
+    if (size === this.spreadFor) return;
+    this.spreadFor = size;
+    const ks = this.fit();
+    const { positions, box } = this.sky;
+    let taken = 0;
+    for (const id of positions.keys()) {
+      const e = this.extent(id);
+      taken += 2 * e.half * (e.top + e.bottom);
+    }
+    const sky = (box.right - box.left) * (box.bottom - box.top) * ks * ks;
+    this.close = Math.max(6, Math.sqrt((3 * taken) / sky));
+    const k = ks * this.close;
+    const places = new Map(
+      [...positions].map(([id, p]) => [id, { x: p.x * k, y: p.y * k }]),
+    );
+    makeRoom(places, this.extent);
+    this.apart = new Map(
+      [...places].map(([id, p]) => {
+        const from = positions.get(id)!;
+        return [id, { x: p.x / k - from.x, y: p.y / k - from.y }];
+      }),
+    );
+    this.spread = boxOf(
+      new Map([...places].map(([id, p]) => [id, { x: p.x / k, y: p.y / k }])),
+    );
+  }
+
+  /** 0 from afar, 1 once there is room for all. */
+  private opened(k: number) {
+    const from = Math.log(2);
+    return smooth(
+      (Math.log(k / this.fit()) - from) / (Math.log(this.close) - from),
+    );
+  }
+
+  /** Where an institution stands in the sky at this zoom. */
+  private at(id: string, k: number): Point {
+    const p = this.sky.positions.get(id)!,
+      d = this.apart.get(id)!,
+      w = this.opened(k);
+    return { x: p.x + d.x * w, y: p.y + d.y * w };
   }
 
   private fit() {
@@ -170,7 +245,7 @@ export class Picture {
   }
   private detail(): Camera {
     const { id, k0 } = this.selection!;
-    return { ...this.sky.positions.get(id)!, k: k0 };
+    return { ...this.at(id, k0), k: k0 };
   }
 
   private wanted: {
@@ -220,7 +295,8 @@ export class Picture {
     }
     const data = surroundings(this.graph, id, sight, calculated);
     const space = room(this.width, this.height, data.members.length);
-    const at = this.sky.positions.get(id)!;
+    const k0 = this.fit() * 5;
+    const at = this.at(id, k0);
     const places = split(data.members, space, (other) => {
       const p = this.sky.positions.get(other)!;
       return Math.atan2(p.y - at.y, p.x - at.x);
@@ -232,9 +308,9 @@ export class Picture {
       places,
       space,
       this.sky.positions,
+      this.extent,
     );
-    const k0 = this.fit() * 5;
-    const extent = { ...this.sky.box };
+    const extent = { ...this.spread };
     for (const p of net.values()) {
       extent.left = Math.min(extent.left, at.x + p.x / k0);
       extent.right = Math.max(extent.right, at.x + p.x / k0);
@@ -255,7 +331,7 @@ export class Picture {
 
   private limit(k: number) {
     const ks = this.fit();
-    return clamp(k, ks, ks * 12);
+    return clamp(k, ks, ks * Math.max(12, this.close * 2));
   }
 
   private zoom(factor: number, from: Point, to = from) {
@@ -265,6 +341,13 @@ export class Picture {
     const mid = { x: this.width / 2, y: this.height / 2 };
     let x = camera.x + (from.x - mid.x) / camera.k - (to.x - mid.x) / k;
     let y = camera.y + (from.y - mid.y) / camera.k - (to.y - mid.y) / k;
+    // What is under the finger stays there while the places part around it.
+    const parted = this.opened(k) - this.opened(camera.k);
+    if (parted && !(this.selection && !this.released)) {
+      const drift = this.drift(from);
+      x += drift.x * parted;
+      y += drift.y * parted;
+    }
     const pull = (target: Point, t: number) => {
       x = mix(x, target.x, t);
       y = mix(y, target.y, t);
@@ -277,7 +360,7 @@ export class Picture {
       );
     // Zooming in on the selection brings it back to the middle.
     else if (this.selection && camera.k < this.selection.k0) {
-      const focus = this.sky.positions.get(this.selection.id)!;
+      const focus = this.at(this.selection.id, k);
       const near = Math.hypot(
         (focus.x - camera.x) * camera.k + mid.x - to.x,
         (focus.y - camera.y) * camera.k + mid.y - to.y,
@@ -291,12 +374,16 @@ export class Picture {
         );
     }
     const { left, right, top, bottom } =
-      this.selection && !this.released ? this.selection.extent : this.sky.box;
+      this.selection && !this.released
+        ? this.selection.extent
+        : this.opened(k)
+          ? this.spread
+          : this.sky.box;
     this.camera = { x: clamp(x, left, right), y: clamp(y, top, bottom), k };
     this.flight = undefined;
     // Zooming in exactly at the last selection opens it again.
     if (this.released && this.selection && factor > 1 && k > ks * 1.25) {
-      const focus = this.sky.positions.get(this.selection.id)!;
+      const focus = this.at(this.selection.id, k);
       const off = Math.hypot(
         (focus.x - this.camera.x) * k + mid.x - to.x,
         (focus.y - this.camera.y) * k + mid.y - to.y,
@@ -308,6 +395,23 @@ export class Picture {
       }
     }
     this.draw();
+  }
+
+  /** How the institutions at a point of the screen move as they part. */
+  private drift(on: Point): Point {
+    let x = 0,
+      y = 0,
+      total = 0;
+    for (const item of this.items) {
+      const d = (item.x - on.x) ** 2 + (item.y - on.y) ** 2;
+      if (d > 120 ** 2) continue;
+      const weight = 1 / (d + 100) ** 1.5;
+      const apart = this.apart.get(item.id)!;
+      x += apart.x * weight;
+      y += apart.y * weight;
+      total += weight;
+    }
+    return total ? { x: x / total, y: y / total } : { x: 0, y: 0 };
   }
 
   private fly(to: Camera, time = 900) {
@@ -495,7 +599,7 @@ export class Picture {
     // The light of the last selection goes out once one looks elsewhere.
     let light = 0;
     if (memory) {
-      const p = toScreen(s.positions.get(memory.id)!);
+      const p = toScreen(this.at(memory.id, camera.k));
       const elsewhere =
         this.released &&
         camera.k > ks * 2 &&
@@ -517,7 +621,7 @@ export class Picture {
     let focus: Point | undefined;
     if (active) {
       const { k0, id } = active;
-      const world = s.positions.get(id)!;
+      const world = this.at(id, camera.k);
       focus = toScreen(world);
       z = camera.k / k0;
       const start = Math.log(ks * 1.25);
@@ -534,7 +638,7 @@ export class Picture {
     // Positions
     const positions = new Map<string, Point>();
     for (const { id } of this.graph.institutions) {
-      const at = toScreen(s.positions.get(id)!);
+      const at = toScreen(this.at(id, camera.k));
       if (active && focus && morph > 0) {
         const to = active.net.get(id)!;
         at.x = mix(at.x, focus.x + to.x * z, morph);
@@ -577,8 +681,7 @@ export class Picture {
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     // Clouds where the sky is dense, fading as one comes closer.
-    const haze =
-      (1 - morph) * (1 - 0.75 * smooth(Math.log(camera.k / ks) / Math.log(7)));
+    const haze = (1 - morph) * (1 - this.opened(camera.k));
     if (haze > 0.01)
       for (const cloud of s.glows) {
         const p = toScreen(cloud);
@@ -705,6 +808,7 @@ export class Picture {
         return;
       symbols.add(item);
       taken.push(square(item, radiusOf(item)));
+      return true;
     };
     // At first only the largest stars carry names, more with every step closer.
     let spare = Math.round(((width * height) / 17000) * (camera.k / ks) ** 1.5);
@@ -713,7 +817,9 @@ export class Picture {
       const own = isOwn(item);
       if (item.alpha < 0.5 || labels.has(item)) return;
       const told = item === hub || shares.has(item.id);
-      if (!own && !told) {
+      // In the open sky a symbol never comes without its name.
+      const paired = !own && !active && symbols.has(item);
+      if (!own && !told && !paired) {
         // Around a selection, only what one looks at is told.
         if (active && morph > 0.5 && item.clear < 0.5) return;
         if (!symbols.has(item) && degree(item.id) < 6) return;
@@ -722,7 +828,7 @@ export class Picture {
       // A neighbor shows its name even as a point, if the name finds room.
       const radius = symbols.has(item) ? radiusOf(item) : 5;
       const name = this.byId.get(item.id)!.short;
-      const lines = this.wrap(name, narrow ? 92 : 150);
+      const lines = this.wrap(name, narrow || !own ? 92 : 150);
       const figure =
         own && item.id !== active!.id
           ? active!.data.figures.get(item.id)
@@ -756,9 +862,12 @@ export class Picture {
         else
           order = dx > 0 ? [0, 2, 3, 4, 6, 1, 5, 7] : [1, 2, 3, 5, 7, 0, 4, 6];
       }
+      // Below is where room is kept for it; once there, no other side, or it
+      // would stand on a neighbor's place.
+      else if (paired) order = camera.k < ks * this.close ? [2, 0, 1, 3] : [2];
       const seen = this.seen.get(item.id);
       // Keep the side it has, so that names don't hop around while zooming.
-      if (seen?.side !== undefined && seen.label > 0.5)
+      if (!paired && seen?.side !== undefined && seen.label > 0.5)
         order = [seen.side, ...order.filter((i) => i !== seen.side)];
       for (const i of order) {
         const [left, top, align] = spots[i];
@@ -770,7 +879,7 @@ export class Picture {
         taken.push(box);
         names.push(box);
         labels.set(item, { ...box, lines, figure, align });
-        if (!own && !shares.has(item.id)) spare--;
+        if (!own && !paired && !shares.has(item.id)) spare--;
         if (seen) seen.side = i;
         else this.seen.set(item.id, { symbol: 0, label: 0, side: i });
         return;
@@ -791,7 +900,14 @@ export class Picture {
     // Neighbors before the rest: nothing pale stands on their names.
     for (const item of items.slice(lead.length)) if (isOwn(item)) symbol(item);
     for (const item of items) if (isOwn(item)) label(item, []);
-    for (const item of items) if (!isOwn(item)) symbol(item);
+    for (const item of items)
+      if (!isOwn(item) && symbol(item) && !active) {
+        label(item, []);
+        if (!labels.has(item)) {
+          symbols.delete(item);
+          taken.pop();
+        }
+      }
     for (const item of items) if (!isOwn(item)) label(item, []);
     const figures = this.figures(
       positions,
@@ -827,15 +943,17 @@ export class Picture {
         const r =
           isOwn(item) && morph > 0.5 && id !== active!.id
             ? 7
-            : (degree(id) === 1 ? 2.9 : 2.8 + 6 * emphasis(degree(id))) *
+            : Math.min(14, 3 + 1.3 * Math.sqrt(degree(id))) *
               clamp((camera.k / ks) ** 0.3, 1, 1.8) *
-              clamp(width / 500, 0.85, 1.1) *
+              clamp(width / 500, 0.95, 1.15) *
               (this.graph.institutions.length > 900 ? 0.8 : 1) *
               (1 + 0.5 * lit);
         // A dot never stands on a name.
         const box = square(item, 4);
         if (isOwn(item) || !names.some((name) => overlaps(box, name))) {
-          ctx.globalAlpha = alpha * dot;
+          // The less connected shine less from afar.
+          ctx.globalAlpha =
+            alpha * dot * (degree(id) === 1 && !isOwn(item) ? 0.75 : 1);
           ctx.drawImage(starSprites.get(kind)!, x - r, y - r, 2 * r, 2 * r);
           if (lit > 0.01) {
             ctx.globalAlpha = lit * dot * 0.8;
@@ -929,6 +1047,16 @@ export class Picture {
       times: this.times,
       camera: this.camera,
       released: this.released,
+      close: this.close,
+      zoom: this.camera.k / this.fit(),
+      canvasHeight: this.height,
+      onScreen: this.items.map((i) => ({
+        id: i.id,
+        x: i.x,
+        y: i.y,
+        symbol: symbols.has(i),
+        name: labels.has(i),
+      })),
       find: (id: string) => this.shown.get(id),
       selection: this.selection && {
         id: this.selection.id,

@@ -1,6 +1,6 @@
 // Entwurf zu #119, Wegwerfcode: Wie sehen Detailansicht, Übergang und
-// Sternenhimmel künftig aus? Seite entwurf-karte.html, mit ?himmel=spirale
-// oder haufen, ?wahl= und ?probe=1 in der Adresse.
+// Sternenhimmel künftig aus? Seite entwurf-karte.html, mit
+// ?himmel=verbindungen oder sitz, ?wahl= und ?probe=1 in der Adresse.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Search, X } from "lucide-react";
@@ -22,7 +22,7 @@ const keys = Object.keys(variants) as Variant[];
 function App() {
   const query = new URLSearchParams(location.search);
   const [variant, setVariant] = useState<Variant>(
-    keys.find((k) => k === query.get("himmel")) ?? "spirale",
+    keys.find((k) => k === query.get("himmel")) ?? "verbindungen",
   );
   const [selected, select] = useState(query.get("wahl") ?? undefined);
   const [probe, setProbe] = useState(query.get("probe") === "1");

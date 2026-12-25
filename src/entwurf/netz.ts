@@ -3,6 +3,7 @@
 // außen. So lässt es sich durch Verschieben erkunden.
 import type { Point } from "../layout.ts";
 import type { Room } from "./formen.ts";
+import { makeRoom, type Extent } from "./platz.ts";
 
 /** Room between two institutions that are not neighbors of the selection. */
 const spacing = 66;
@@ -14,6 +15,7 @@ export function surroundingNet(
   members: Map<string, Point>,
   space: Room,
   sky: Map<string, Point>,
+  extent: (id: string) => Extent,
 ) {
   const places = new Map<string, Point>([[focus, { x: 0, y: 0 }], ...members]);
   // The clear middle, in which only the selection and its neighbors stand.
@@ -66,7 +68,7 @@ export function surroundingNet(
   }
   // What has no way to the selection lies far out, in its direction of the sky.
   const centre = sky.get(focus)!;
-  const extent = Math.max(
+  const reach = Math.max(
     a,
     b,
     ...[...places.values()].map((p) => Math.hypot(p.x, p.y)),
@@ -76,7 +78,7 @@ export function surroundingNet(
     if (places.has(id)) continue;
     const at = sky.get(id)!;
     const angle = Math.atan2(at.y - centre.y, at.x - centre.x);
-    const radius = extent + 140 + (loose++ % 5) * spacing;
+    const radius = reach + 140 + (loose++ % 5) * spacing;
     places.set(id, {
       x: radius * Math.cos(angle),
       y: radius * Math.sin(angle),
@@ -142,5 +144,14 @@ export function surroundingNet(
     }
     for (const id of free) clear(places.get(id)!);
   }
+  // Every one has room for its name. Around the neighbors more, theirs stand
+  // beside them.
+  const pinned = new Set([focus, ...members.keys()]);
+  makeRoom(
+    places,
+    (id) => (pinned.has(id) ? { half: 70, top: 30, bottom: 60 } : extent(id)),
+    pinned,
+    clear,
+  );
   return places;
 }

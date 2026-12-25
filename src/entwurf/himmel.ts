@@ -1,18 +1,24 @@
-// Der Sternenhimmel als Galaxie. Wer nur eine Verbindung hat, kreist dicht um
-// seine Institution. Die Gruppen aus den Verbindungen bilden die Arme einer
-// Spirale oder einzelne Sternhaufen. Derselbe Bestand ergibt dasselbe Bild.
+// Der Sternenhimmel als Galaxie. Keine vorgegebene Form: Die Lage folgt
+// allein aus den Verbindungen, wahlweise zieht zusätzlich das Land des Sitzes
+// sanft in seine Richtung. Derselbe Bestand ergibt dasselbe Bild.
 import type { Graph } from "../atlas.ts";
 import { layout, type Point } from "../layout.ts";
 import { groups } from "./gruppen.ts";
+import { seatOf } from "./sitz.ts";
 
-export type Variant = "spirale" | "haufen";
+export type Variant = "verbindungen" | "sitz";
 export const variants: Record<Variant, string> = {
-  spirale: "Spirale",
-  haufen: "Sternhaufen",
+  verbindungen: "Verbindungen",
+  sitz: "Verbindungen und Sitz",
 };
 
 /** A faint cloud where it is dense. */
-export type Glow = Point & { r: number; alpha: number; warm?: boolean };
+export type Glow = Point & {
+  r: number;
+  alpha: number;
+  warm?: boolean;
+  wide?: true;
+};
 
 export type Sky = {
   positions: Map<string, Point>;
@@ -20,6 +26,8 @@ export type Sky = {
   glows: Glow[];
   box: { left: number; right: number; top: number; bottom: number };
 };
+
+const golden = 2.39996;
 
 /** A sun with what orbits it. */
 type System = Point & {
@@ -55,30 +63,18 @@ function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
   }
   return suns.sort().map((id): System => {
     const list = (moons.get(id) ?? []).sort();
-    const places: Point[] = [];
-    let radius = 0.3 + Math.min(0.2, list.length * 0.012);
-    for (let done = 0; done < list.length;) {
-      const space = Math.floor((2 * Math.PI * radius) / 0.24);
-      const here = Math.min(space, list.length - done);
-      for (let i = 0; i < here; i++) {
-        const angle =
-          (2 * Math.PI * (i + (done ? 0.5 : 0))) / here + hash(id) * 6;
-        places.push({
-          x: radius * Math.cos(angle),
-          y: radius * Math.sin(angle),
-        });
-      }
-      done += here;
-      radius += 0.22;
-    }
-    const outer = places.length
-      ? Math.hypot(places.at(-1)!.x, places.at(-1)!.y)
-      : 0.08;
+    // A loose cloud around the sun, denser towards it.
+    const places = list.map((moon, i): Point => {
+      const way = 0.55 * Math.sqrt(i + 1.2) * (1 + 0.45 * scatter(moon));
+      const angle = i * golden + hash(id) * 6 + scatter(moon + "a");
+      return { x: way * Math.cos(angle), y: way * Math.sin(angle) };
+    });
+    const outer = places.length ? 0.55 * Math.sqrt(places.length + 1) : 0.2;
     return {
       id,
       x: 0,
       y: 0,
-      r: outer + 0.04,
+      r: outer + 0.1,
       degree: degree(id),
       population: 1 + list.length,
       moons: list,
@@ -122,204 +118,204 @@ function relax(list: System[], gap: number, rounds = 60) {
   }
 }
 
-/** The groups of systems, the most populous first. */
-function communities(
+/**
+ * Forces after ForceAtlas2 with logarithmic springs: what is closely connected
+ * contracts, groups with little between them part, the well connected end up
+ * inside, and next to no pull to the middle leaves the outline ragged.
+ */
+function arrange(
   list: System[],
   neighbors: Map<string, Set<string>>,
-  smallest: number,
+  seats: (Point | undefined)[],
 ) {
-  const suns = new Set(list.map((s) => s.id));
+  const index = new Map(list.map((s, i) => [s.id, i]));
   const pairs = list.flatMap((s) =>
     [...neighbors.get(s.id)!]
-      .filter((id) => id > s.id && suns.has(id))
+      .filter((id) => id > s.id && index.has(id))
       .map((id): [string, string] => [s.id, id]),
   );
   const group = groups(
     list.map((s) => s.id),
     pairs,
   );
-  const byGroup = new Map<number, System[]>();
-  for (const system of list) {
-    const g = group.get(system.id)!;
-    (byGroup.get(g) ?? byGroup.set(g, []).get(g)!).push(system);
+  const n = list.length;
+  const x = new Float64Array(n),
+    y = new Float64Array(n),
+    fx = new Float64Array(n),
+    fy = new Float64Array(n);
+  // Mass grows with what a system holds together.
+  const mass = list.map((s) => 1 + s.degree * 0.5);
+  list.forEach((s, i) => {
+    // Members of a group start together.
+    const g = group.get(s.id)!;
+    const way = 8 * Math.sqrt(g + 0.5);
+    x[i] = way * Math.cos(g * golden) + 3 * scatter(s.id);
+    y[i] = way * Math.sin(g * golden) + 3 * scatter(s.id + "y");
+  });
+  const links = pairs.map(([a, b]) => ({
+    i: index.get(a)!,
+    j: index.get(b)!,
+    w: group.get(a) === group.get(b) ? 0.7 : 0.3,
+  }));
+  const rounds = 500;
+  for (let round = 0; round < rounds; round++) {
+    fx.fill(0);
+    fy.fill(0);
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        const dx = x[i] - x[j],
+          dy = y[i] - y[j];
+        const f = (0.16 * mass[i] * mass[j]) / (dx * dx + dy * dy + 0.05);
+        fx[i] += dx * f;
+        fy[i] += dy * f;
+        fx[j] -= dx * f;
+        fy[j] -= dy * f;
+      }
+    for (const { i, j, w } of links) {
+      const dx = x[j] - x[i],
+        dy = y[j] - y[i];
+      const d = Math.hypot(dx, dy) || 0.01;
+      const f = (w * 2.2 * Math.log(1 + d)) / d;
+      fx[i] += dx * f;
+      fy[i] += dy * f;
+      fx[j] -= dx * f;
+      fy[j] -= dy * f;
+    }
+    let spread = 0;
+    for (let i = 0; i < n; i++) spread += x[i] * x[i] + y[i] * y[i];
+    spread = Math.sqrt(spread / n);
+    const step = 0.9 * (1 - round / rounds) + 0.04;
+    for (let i = 0; i < n; i++) {
+      const d = Math.hypot(x[i], y[i]) || 0.01;
+      fx[i] -= (x[i] / d) * 0.09 * mass[i];
+      fy[i] -= (y[i] / d) * 0.09 * mass[i];
+      const force = Math.hypot(fx[i], fy[i]) || 1;
+      const move = Math.min(step, (force / mass[i]) * step);
+      x[i] += (fx[i] / force) * move;
+      y[i] += (fy[i] / force) * move;
+      const seat = seats[i];
+      if (seat) {
+        // The fewer connections, the more the seat counts.
+        const pull = (0.022 / (1 + list[i].degree / 10)) * (step + 0.2);
+        x[i] += (seat.x * spread * 0.55 - x[i]) * pull;
+        y[i] += (seat.y * spread * 0.55 - y[i]) * pull;
+      }
+    }
   }
-  const size = (c: System[]) => c.reduce((n, s) => n + s.population, 0);
-  const all = [...byGroup.values()].sort(
-    (a, b) => size(b) - size(a) || a[0].id.localeCompare(b[0].id),
-  );
-  const large = all.filter((c, i) => i < 3 || size(c) >= smallest);
-  // A small group joins the one it has most to do with.
-  for (const rest of all.filter((c) => !large.includes(c))) {
-    const links = (c: System[]) => {
-      const ids = new Set(c.map((s) => s.id));
-      return rest.reduce(
-        (n, s) =>
-          n + [...neighbors.get(s.id)!].filter((id) => ids.has(id)).length,
-        0,
-      );
-    };
-    large
-      .reduce((a, b) => (links(b) > links(a) || size(b) < size(a) / 4 ? b : a))
-      .push(...rest);
-  }
-  return large;
+  // Loose ends stay in sight.
+  const rms = Math.sqrt(x.reduce((a, v, i) => a + v * v + y[i] * y[i], 0) / n);
+  list.forEach((s, i) => {
+    const d = Math.hypot(x[i], y[i]);
+    const far = 1.7 * rms;
+    const pull = d > far ? (far + (d - far) * 0.3) / d : 1;
+    s.x = x[i] * pull;
+    s.y = y[i] * pull;
+  });
+  return { rms, group };
 }
 
-const golden = 2.39996;
-
-/** A bright core and curved arms with dark between them, seen at a slant. */
-function spiral(
-  list: System[],
-  neighbors: Map<string, Set<string>>,
-  aspect: number,
-): Glow[] {
-  const population = list.reduce((n, s) => n + s.population, 0);
-  const R = Math.sqrt(list.reduce((area, s) => area + (s.r + 0.16) ** 2, 0));
-  const radius = R * 1.9;
-  // The most connected make the core.
-  const byDegree = [...list].sort(
-    (a, b) => b.degree - a.degree || a.id.localeCompare(b.id),
-  );
-  const core: System[] = [];
-  for (let n = 0; n < population * 0.14 && core.length < byDegree.length;) {
-    core.push(byDegree[core.length]);
-    n += core.at(-1)!.population;
+/** Turns the longest stretch of the shape along the longer side of the screen. */
+function turn(list: System[], upright: boolean) {
+  let xx = 0,
+    yy = 0,
+    xy = 0;
+  for (const s of list) {
+    xx += s.x * s.x;
+    yy += s.y * s.y;
+    xy += s.x * s.y;
   }
-  const inCore = new Set(core);
-  const outer = list.filter((s) => !inCore.has(s));
-  // The groups fill the arms, so that these weigh about the same.
-  const count = 3;
-  const arms: System[][][] = Array.from({ length: count }, () => []);
-  const weights = new Array<number>(count).fill(0);
-  for (const community of communities(outer, neighbors, 6)) {
-    const lightest = weights.indexOf(Math.min(...weights));
-    arms[lightest].push(community);
-    weights[lightest] += community.reduce((n, s) => n + s.population, 0);
+  const angle = (upright ? Math.PI / 2 : 0) - 0.5 * Math.atan2(2 * xy, xx - yy);
+  const cos = Math.cos(angle),
+    sin = Math.sin(angle);
+  for (const s of list) {
+    const { x, y } = s;
+    s.x = x * cos - y * sin;
+    s.y = x * sin + y * cos;
   }
-  core.forEach((system, i) => {
-    const r = radius * 0.23 * Math.sqrt((i + 0.3) / core.length);
-    system.x = r * Math.cos(i * golden);
-    system.y = r * Math.sin(i * golden);
-  });
-  const glows: Glow[] = [
-    { x: 0, y: 0, r: radius * 0.5, alpha: 0.5, warm: true },
-    { x: 0, y: 0, r: radius * 0.22, alpha: 0.6, warm: true },
-  ];
-  const along = (arm: number, t: number) => {
-    const angle = (arm * 2 * Math.PI) / count + 3.9 * Math.sqrt(t) + 0.4;
-    const r = radius * (0.17 + 0.9 * t);
-    return { angle, r, x: r * Math.cos(angle), y: r * Math.sin(angle) };
-  };
-  arms.forEach((groups, arm) => {
-    const inOrder = groups.flat();
-    let before = 0;
-    for (const system of inOrder) {
-      const t = ((before + system.population / 2) / weights[arm]) ** 0.9;
-      before += system.population;
-      const spine = along(arm, t);
-      // Large ones keep to the spine, small ones stray.
-      const stray =
-        radius * (0.085 + 0.05 * t) * (system.population > 4 ? 0.5 : 1);
-      const across = scatter(system.id) * stray;
-      system.x = spine.x + across * Math.cos(spine.angle);
-      system.y = spine.y + across * Math.sin(spine.angle);
-    }
-    for (let i = 0; i < 22; i++) {
-      const t = (i + 0.5) / 22;
-      glows.push({
-        ...along(arm, t),
-        r: radius * (0.19 - 0.07 * t),
-        alpha: 0.52 - 0.24 * t,
-      });
-    }
-  });
-  // Upright on the phone, lying on a wide screen.
-  const upright = aspect < 1;
-  const turn = upright ? 0.35 : -0.18;
-  const tilt = (p: Point) => {
-    const x = p.x * Math.cos(turn) - p.y * Math.sin(turn),
-      y = p.x * Math.sin(turn) + p.y * Math.cos(turn);
-    p.x = upright ? x * 0.66 : x;
-    p.y = upright ? y * 1.04 : y * 0.55;
-  };
-  list.forEach(tilt);
-  glows.forEach(tilt);
-  relax(list, 0.08, 40);
-  return glows;
 }
 
-/** The groups as irregular clusters with much dark between them. */
-function clusters(
-  list: System[],
-  neighbors: Map<string, Set<string>>,
-  aspect: number,
-): Glow[] {
-  const placed: (Point & { r: number })[] = [];
-  const stretch = Math.sqrt(aspect);
+/** Mist where the stars crowd. */
+function mist(positions: Map<string, Point>, radius: number): Glow[] {
+  const points = [...positions.values()];
+  const counted = points
+    .map((p) => ({
+      p,
+      n: points.filter((o) => Math.hypot(o.x - p.x, o.y - p.y) < radius).length,
+    }))
+    .sort((a, b) => b.n - a.n);
+  const most = counted[0].n;
   const glows: Glow[] = [];
-  communities(list, neighbors, 12).forEach((community, number) => {
-    const members = [...community].sort(
-      (a, b) => b.degree - a.degree || a.id.localeCompare(b.id),
-    );
-    const r =
-      Math.sqrt(members.reduce((area, s) => area + (s.r + 0.16) ** 2, 0)) *
-      1.25;
-    // The first free place on a spiral around the largest.
-    let at = { x: 0, y: 0 };
-    for (let i = 0; ; i++) {
-      const way = 0.22 * Math.sqrt(i) * (1 + number * 0.02);
-      const angle = i * 0.7 + number;
-      at = {
-        x: way * Math.cos(angle) * stretch * 1.5,
-        y: (way * Math.sin(angle) * 1.5) / stretch,
-      };
-      if (
-        placed.every(
-          (o) => Math.hypot(o.x - at.x, o.y - at.y) > (o.r + r) * 1.22 + 0.5,
-        )
-      )
-        break;
-    }
-    placed.push({ ...at, r });
-    const lean = hash(members[0].id) * Math.PI;
-    const long = 1.05 + hash(members[0].id + "l") * 0.3;
-    members.forEach((system, i) => {
-      // Dense in the middle, loose outside.
-      const way =
-        r *
-        ((i + 0.3) / members.length) ** 0.72 *
-        (1 + 0.3 * scatter(system.id));
-      const angle = i * golden + scatter(system.id + "a");
-      const x = way * Math.cos(angle) * long,
-        y = (way * Math.sin(angle)) / long;
-      system.x = at.x + x * Math.cos(lean) - y * Math.sin(lean);
-      system.y = at.y + x * Math.sin(lean) + y * Math.cos(lean);
+  for (const { p, n } of counted) {
+    if (n < 4) break;
+    if (glows.some((g) => Math.hypot(g.x - p.x, g.y - p.y) < radius * 0.8))
+      continue;
+    const dense = n / most;
+    glows.push({
+      x: p.x,
+      y: p.y,
+      r: radius * (1.4 + dense),
+      alpha: 0.2 + 0.35 * dense,
+      warm: dense > 0.6,
     });
-    glows.push(
-      { ...at, r: r * 1.5, alpha: 0.34 },
-      { ...at, r: r * 0.7, alpha: 0.3, warm: number === 0 },
-    );
-  });
-  relax(list, 0.08, 40);
+  }
+  // A wide faint veil joins the crowds into one body.
+  for (const { p, n } of counted) {
+    if (
+      glows.some((g) => g.wide && Math.hypot(g.x - p.x, g.y - p.y) < radius * 3)
+    )
+      continue;
+    if (n < 3) break;
+    glows.push({
+      x: p.x,
+      y: p.y,
+      r: radius * 5.5,
+      alpha: 0.13 + 0.16 * (n / most),
+      wide: true,
+    });
+  }
   return glows;
 }
 
 export function sky(graph: Graph, aspect: number, variant: Variant): Sky {
   const { neighbors } = layout(graph);
   const all = systems(graph, neighbors);
+  const seats = (s: System) => (variant === "sitz" ? seatOf(s.id) : undefined);
   // Who has no connection at all drifts at the edge.
   const list = all.filter((s) => s.degree > 0);
-  const glows = (variant === "spirale" ? spiral : clusters)(
-    list,
-    neighbors,
-    aspect,
+  const { rms } = arrange(list, neighbors, list.map(seats));
+  const upright = aspect < 1;
+  // With the seats, north stays up.
+  if (variant === "verbindungen") turn(list, upright);
+  // Stretched a little, to use the screen.
+  const wide = Math.max(...list.map((s) => Math.abs(s.x))),
+    high = Math.max(...list.map((s) => Math.abs(s.y)));
+  const stretch = Math.min(
+    1.45,
+    Math.max(0.8, Math.sqrt((aspect * high) / wide)),
   );
-  const width = Math.max(...list.map((s) => Math.abs(s.x))),
-    height = Math.max(...list.map((s) => Math.abs(s.y)));
+  for (const s of list) {
+    s.x *= stretch;
+    s.y /= stretch;
+  }
+  // The clouds around the suns as large as there is space between them.
+  const own = list.reduce((area, s) => area + s.r * s.r, 0);
+  const unit = Math.min(3, Math.sqrt((0.34 * 2.2 * rms * rms) / own));
+  for (const s of all) {
+    s.r *= unit;
+    for (const p of s.places) {
+      p.x *= unit;
+      p.y *= unit;
+    }
+  }
+  relax(list, 0.45 * unit, 80);
   for (const loose of all.filter((s) => !s.degree)) {
-    const angle = hash(loose.id) * 2 * Math.PI;
-    loose.x = width * Math.cos(angle);
-    loose.y = height * Math.sin(angle);
+    const seat = seats(loose);
+    const angle = seat
+      ? Math.atan2(seat.y, seat.x) + 0.5 * scatter(loose.id)
+      : hash(loose.id) * 2 * Math.PI;
+    const way = rms * (1.05 + 0.45 * hash(loose.id + "w"));
+    loose.x = way * Math.cos(angle) * (upright ? 0.75 : 1.3);
+    loose.y = way * Math.sin(angle) * (upright ? 1.2 : 0.8);
   }
   const positions = new Map<string, Point>();
   for (const { id, x, y, moons, places } of all) {
@@ -328,18 +324,22 @@ export function sky(graph: Graph, aspect: number, variant: Variant): Sky {
       positions.set(moon, { x: x + places[i].x, y: y + places[i].y });
     });
   }
-  const xs = [...positions.values()].map((p) => p.x),
-    ys = [...positions.values()].map((p) => p.y);
   return {
     positions,
     neighbors,
-    glows,
-    box: {
-      left: Math.min(...xs),
-      right: Math.max(...xs),
-      top: Math.min(...ys),
-      bottom: Math.max(...ys),
-    },
+    glows: mist(positions, rms * 0.16),
+    box: boxOf(positions),
+  };
+}
+
+export function boxOf(positions: Map<string, Point>) {
+  const xs = [...positions.values()].map((p) => p.x),
+    ys = [...positions.values()].map((p) => p.y);
+  return {
+    left: Math.min(...xs),
+    right: Math.max(...xs),
+    top: Math.min(...ys),
+    bottom: Math.max(...ys),
   };
 }
 
