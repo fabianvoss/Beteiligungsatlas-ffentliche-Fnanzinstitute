@@ -37,3 +37,6 @@
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
 
 - **2026-12-24**: Unter einer unveränderten Adresse kann eine neue Fassung liegen: Der Beteiligungsbericht des Regionalverbands Saarbrücken war inzwischen der Jahrgang 2023, die DSGV-Verbandsübersicht hatte den Satz zum SVB umformuliert. Beim Berichtigen eines Auszugs deshalb auch Titel, Fassung und Stichtag der Quelle prüfen. gesetze-im-internet.de war nicht abrufbar; der Wortlaut der Präambel wurde an der [Textausgabe der bpb](https://www.bpb.de/system/files/dokument_pdf/bpb_Grundgesetz_DE_2025.pdf) geprüft.
+
+- **2026-12-25** ([#122](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/122)): Zweimal (#118, #121) lief ein iPhone-Job in das Zeitlimit von 25 Minuten, weil der Ubuntu-Spiegel die Systempakete für WebKit zu langsam lieferte. Kein Test war gelaufen, ein einmaliger Neustart half.
+- **2026-12-25** (#119): Wird eine Sitzung in der App von Hand angehalten, nimmt sie ein weitergegebenes „Weiter“ der Leitung nicht an. Der Projektinhaber muss dort selbst schreiben.
