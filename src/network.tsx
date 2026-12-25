@@ -16,7 +16,7 @@ import {
   type RelationshipKind,
 } from "./atlas.ts";
 import { hubFont, Lights } from "./lights.tsx";
-import { categories, relationshipColors } from "./symbols.ts";
+import { categories, lineKind, relationshipColors } from "./symbols.ts";
 import {
   emphasis,
   hubLabels,
@@ -36,7 +36,7 @@ import {
   rings,
   type Card,
 } from "./dense.ts";
-import { Edge, lineKind, Markers, textWidth } from "./map.tsx";
+import { Edge, Markers, textWidth } from "./map.tsx";
 import { useGestures, type Navigation } from "./navigation.ts";
 import type { TotalNet } from "./holdings.tsx";
 
