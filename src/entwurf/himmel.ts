@@ -228,8 +228,8 @@ function spiral(
       const t = (i + 0.5) / 22;
       glows.push({
         ...along(arm, t),
-        r: radius * (0.17 - 0.07 * t),
-        alpha: 0.3 - 0.17 * t,
+        r: radius * (0.19 - 0.07 * t),
+        alpha: 0.52 - 0.24 * t,
       });
     }
   });

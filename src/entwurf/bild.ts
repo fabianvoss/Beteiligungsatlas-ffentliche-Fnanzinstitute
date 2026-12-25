@@ -255,7 +255,7 @@ export class Picture {
 
   private limit(k: number) {
     const ks = this.fit();
-    return clamp(k, ks, ks * 40);
+    return clamp(k, ks, ks * 12);
   }
 
   private zoom(factor: number, from: Point, to = from) {
