@@ -271,7 +271,7 @@ test("Linien aus dem Hintergrund liegen unter denen zwischen sichtbaren Nachbarn
   await zoom(page, "out");
   // In SVG the last element is painted on top and receives the click.
   const lines = network.locator(".edge.fade title");
-  expect(await lines.count()).toBeGreaterThan(1);
+  await expect.poll(() => lines.count()).toBeGreaterThan(1);
   await expect(lines.last()).toHaveText(
     "Land Niedersachsen → NORD/LB · Trägerschaft und Kapitalbeteiligung",
   );

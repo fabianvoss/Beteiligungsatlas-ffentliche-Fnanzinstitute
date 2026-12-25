@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { phone, show, sightButton, toggleFilters } from "./controls.ts";
 
@@ -20,6 +20,12 @@ const link = (page: Page, from: string, to: string) =>
 const anyWay = (page: Page) => page.getByRole("region", { name: /^Weg von / });
 const way = (page: Page) =>
   page.getByRole("region", { name: `Weg von Brandkasse Hannover zu ` });
+/** The institutions of a way, as they stand on the map: top down or rightwards. */
+const institutions = (region: Locator) => region.locator("button.planet");
+const names = (region: Locator) =>
+  institutions(region).evaluateAll((all) =>
+    all.map((el) => el.getAttribute("aria-label")),
+  );
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -70,8 +76,9 @@ test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", as
     net(page).getByRole("button", { name: "Brandkasse Hannover", exact: true }),
   ]) {
     await target.click();
-    // From the top down, with every station between.
-    await expect(way(page).getByRole("listitem")).toContainText([
+    // From the top down, with every institution between.
+    await expect(institutions(way(page))).toHaveCount(3);
+    expect(await names(way(page))).toEqual([
       "Brandkasse Hannover",
       "Landesbrandkasse Oldenburg",
       oldenburg,
@@ -213,11 +220,13 @@ test("Die Treuhand steht nicht am Wert, aber im Namen der Linie, im Weg und im R
     const height = (await hint.boundingBox())!.height;
     expect(height).toBeLessThan(phone(page) ? 25 : 34);
     await share.click();
-    await expect(anyWay(page).getByRole("listitem")).toContainText([
-      fund,
-      "FIDES Gamma",
-      "NORD/LB",
-    ]);
+    await expect(institutions(anyWay(page))).toHaveCount(3);
+    expect(await names(anyWay(page))).toEqual([fund, "FIDES Gamma", "NORD/LB"]);
+    // The trust is a line of its own without a figure.
+    const trust = anyWay(page).getByRole("button", {
+      name: `${fund} → FIDES Gamma · Treuhand`,
+    });
+    await expect(trust).toHaveText("");
     await page.getByRole("button", { name: "Rechenweg" }).click();
     await expect(panel).toContainText(
       `Der Anteil zählt beim Treugeber ${fund}, über FIDES Gamma. Hinter ${fund} stehen mehrere Fonds gemeinsam, nach den Belegen hat keiner allein die Mehrheit.`,
@@ -269,11 +278,13 @@ test("Auch ein Träger mit offenem Anteil öffnet den Weg, der zur Beziehung fü
   for (const sight of ["Einfluss", "Vermögen"] as const) {
     await show(page, sight);
     await net(page).getByRole("button", { name: owner, exact: true }).click();
-    await expect(anyWay(page).getByRole("listitem")).toContainText([
-      owner,
-      "Brandkasse Hannover",
-    ]);
-    await expect(anyWay(page)).toContainText("↓ offen");
+    await expect(institutions(anyWay(page))).toHaveCount(2);
+    expect(await names(anyWay(page))).toEqual([owner, "Brandkasse Hannover"]);
+    await expect(
+      anyWay(page).getByRole("button", {
+        name: `${owner} → Brandkasse Hannover · `,
+      }),
+    ).toHaveText("offen");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Brandkasse Hannover",
     );

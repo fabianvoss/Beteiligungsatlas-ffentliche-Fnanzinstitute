@@ -354,7 +354,12 @@ function App() {
               />
               {calculated && wayLine && (
                 <Way
+                  key={wayLine.source + " " + wayLine.target}
+                  sight={calculated}
                   line={wayLine}
+                  focused={focus!}
+                  select={select}
+                  focus={navigation.focus}
                   close={closeWay}
                   open={() => {
                     const { stake, recorded } = wayLine;

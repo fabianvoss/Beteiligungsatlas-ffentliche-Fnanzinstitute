@@ -15,82 +15,77 @@
 .way {
   position: absolute;
   inset: 0;
-  overflow: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: safe center;
-  gap: 14px;
-  padding: 10px 8px;
 }
-.way ol {
-  list-style: none;
-  margin: 0;
+/* As much of the net's place as the result below leaves. */
+.way-map {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: clip;
+  user-select: none;
+}
+.way-map[data-fits="false"] {
+  touch-action: none;
+  cursor: grab;
+}
+.way .space {
+  inset: auto;
+}
+/* Sizes and breaks come from way-layout.ts. */
+.way .space .planet.listed.planet {
+  height: var(--symbol);
+}
+.way .space .planet.listed > span:not(.map-tooltip) {
+  max-width: none;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  hyphens: manual;
+  background: none;
 }
-.way li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.way-steps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-}
-.way-steps span {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.35;
-  padding: 0 8px;
-  border-radius: 20px;
-  border: 1px solid #76b8ff55;
-  color: #a9d2ff;
-  background: #06101e;
-}
-.way-steps .unsettled {
-  border: 1px dashed #a9acbc99;
-  color: #d4d4de;
-}
-.way-steps .trust {
-  color: #ff8da0;
-  border-color: #ff8da066;
-}
-.station {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-.station i {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
+.way-foot {
+  order: 1;
   flex: none;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  background: #0c0e1b;
-  font-style: normal;
-}
-.station b {
-  font-weight: 500;
-}
-.way > p {
-  max-width: 420px;
-  font-size: 13px;
-  line-height: 1.4;
+  padding: 4px 12px 8px;
   text-align: center;
+}
+.way-foot p {
+  margin: 0;
+}
+.way-foot > p {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.way-foot > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+.way-result {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.15;
+}
+.way-result span {
+  font-size: 12px;
   color: var(--muted);
 }
-.way > button {
+.way-result strong {
+  font-size: 26px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.way-result small {
+  font-size: 13px;
+  font-weight: 450;
+}
+.way-foot button {
   flex: none;
 }
 .sentences {
