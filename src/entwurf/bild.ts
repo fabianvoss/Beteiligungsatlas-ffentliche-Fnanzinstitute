@@ -563,11 +563,12 @@ export class Picture {
     for (const { id } of this.graph.institutions) {
       let alpha = 1,
         told = 1;
-      if (active && id !== active.id && !active.members.has(id)) {
+      if (active) {
         const p = positions.get(id)!;
         const d = Math.hypot(p.x - mid.x, p.y - mid.y) / small;
         told = explore * (1 - smooth((d - 0.3) / 0.3));
-        alpha = mix(1, mix(0.36, 1, told), morph);
+        if (id !== active.id && !active.members.has(id))
+          alpha = mix(1, mix(0.36, 1, told), morph);
       }
       alphas.set(id, alpha);
       clear.set(id, told);
@@ -614,6 +615,33 @@ export class Picture {
             ? 2e6 + share.get(id)! * 1000 + degree(id)
             : degree(id) + clear.get(id)! * 1000;
       items.push({ id, alpha, rank, clear: clear.get(id)!, ...p });
+    }
+    // What one has brought to the middle tells its shares, without a tap.
+    const exploring = active ? morph > 0.9 && explore > 0.5 : camera.k > ks * 4;
+    let hub: Item | undefined;
+    if (exploring) {
+      let best = 80;
+      for (const item of items) {
+        const d = Math.hypot(item.x - mid.x, item.y - mid.y);
+        if (item.id !== active?.id && d < best && degree(item.id) > 1)
+          [hub, best] = [item, d];
+      }
+    }
+    const shares = new Map<string, string>();
+    if (hub) {
+      for (const { source, target, bp, associationBp } of this.graph
+        .relationships) {
+        const share = bp ?? associationBp ?? null;
+        if (source !== hub.id && target !== hub.id) continue;
+        const other = source === hub.id ? target : source;
+        if (share !== null && other !== active?.id)
+          if (target === hub.id || !shares.has(other))
+            shares.set(other, percent(share));
+      }
+      for (const item of items)
+        if (item === hub) item.rank = 9e5;
+        else if (!active?.members.has(item.id) && shares.has(item.id))
+          item.rank = 8e5 + degree(item.id);
     }
     items.sort((a, b) => b.rank - a.rank || a.id.localeCompare(b.id));
     this.items = items;
@@ -684,7 +712,8 @@ export class Picture {
     const label = (item: Item, avoid: Box[]) => {
       const own = isOwn(item);
       if (item.alpha < 0.5 || labels.has(item)) return;
-      if (!own) {
+      const told = item === hub || shares.has(item.id);
+      if (!own && !told) {
         // Around a selection, only what one looks at is told.
         if (active && morph > 0.5 && item.clear < 0.5) return;
         if (!symbols.has(item) && degree(item.id) < 6) return;
@@ -697,7 +726,7 @@ export class Picture {
       const figure =
         own && item.id !== active!.id
           ? active!.data.figures.get(item.id)
-          : undefined;
+          : shares.get(item.id);
       const w =
         Math.max(
           ...lines.map((l) => this.measure(l)),
@@ -741,7 +770,7 @@ export class Picture {
         taken.push(box);
         names.push(box);
         labels.set(item, { ...box, lines, figure, align });
-        if (!own) spare--;
+        if (!own && !shares.has(item.id)) spare--;
         if (seen) seen.side = i;
         else this.seen.set(item.id, { symbol: 0, label: 0, side: i });
         return;
@@ -764,7 +793,18 @@ export class Picture {
     for (const item of items) if (isOwn(item)) label(item, []);
     for (const item of items) if (!isOwn(item)) symbol(item);
     for (const item of items) if (!isOwn(item)) label(item, []);
-    const figures = this.figures(positions, clear, morph, taken);
+    const figures = this.figures(
+      positions,
+      clear,
+      morph,
+      explore,
+      taken,
+      // Those already written under a name are not written again.
+      new Set(
+        [...labels.keys()].filter((i) => shares.has(i.id)).map((i) => i.id),
+      ),
+      hub?.id,
+    );
 
     // Fade symbols and names in and out, never switch them.
     const fade = (from: number, to: number) => {
@@ -889,6 +929,7 @@ export class Picture {
       times: this.times,
       camera: this.camera,
       released: this.released,
+      find: (id: string) => this.shown.get(id),
       selection: this.selection && {
         id: this.selection.id,
         members: this.selection.members.size,
@@ -904,18 +945,25 @@ export class Picture {
     positions: Map<string, Point>,
     clear: Map<string, number>,
     morph: number,
+    explore: number,
     taken: Box[],
+    named: Set<string>,
+    hub?: string,
   ) {
     const { camera, width, height } = this;
     const ks = this.fit();
     const active = this.released ? undefined : this.selection;
     const found: (Point & { text: string; alpha: number })[] = [];
     if (!active && camera.k < ks * 4) return found;
+    // Right after opening, only the selection tells its shares.
+    if (active && explore < 0.5) return found;
     const reach = Math.min(width, height) * 0.4;
     for (const edge of this.graph.relationships) {
       const { source, target } = edge;
       const bp = edge.bp ?? edge.associationBp ?? null;
       if (bp === null) continue;
+      if (source === hub && named.has(target)) continue;
+      if (target === hub && named.has(source)) continue;
       if (active) {
         if (source === active.id || target === active.id) continue;
         if (morph < 0.9) continue;
@@ -962,12 +1010,12 @@ export class Picture {
       pale = new Path2D(),
       faint = new Path2D(),
       told = new Path2D();
-    const long = Math.min(width, height) * 0.45;
     const add = (path: Path2D, a: Point, b: Point) => {
       path.moveTo(a.x, a.y);
       path.lineTo(b.x, b.y);
     };
     const focus = memory && positions.get(memory.id)!;
+    const clearing = Math.min(width, height) * 0.3;
     /** Whether a line passes through the middle of the selection. */
     const across = (a: Point, b: Point) => {
       const x = b.x - a.x,
@@ -975,7 +1023,9 @@ export class Picture {
       const t = clamp(
         ((focus!.x - a.x) * x + (focus!.y - a.y) * y) / (x * x + y * y || 1),
       );
-      return Math.hypot(a.x + x * t - focus!.x, a.y + y * t - focus!.y) < 90;
+      return (
+        Math.hypot(a.x + x * t - focus!.x, a.y + y * t - focus!.y) < clearing
+      );
     };
     for (const { source, target } of this.graph.relationships) {
       const a = positions.get(source)!,
@@ -989,15 +1039,9 @@ export class Picture {
       if (!active || morph < 0.5) add(inSystem ? orbit : base, a, b);
       else if (Math.max(clear.get(source)!, clear.get(target)!) > 0.5)
         add(told, a, b);
-      else {
-        const sm = active.members.has(source),
-          tm = active.members.has(target);
-        // Between neighbors, long lines would cross the names.
-        const short = Math.hypot(a.x - b.x, a.y - b.y) < long;
-        if ((sm && tm && !short) || (!sm && !tm && across(a, b)))
-          add(faint, a, b);
-        else add(pale, a, b);
-      }
+      // Lines through the middle would cross the names.
+      else if (across(a, b)) add(faint, a, b);
+      else add(pale, a, b);
     }
     const stroke = (path: Path2D, alpha: number) => {
       if (alpha < 0.005) return;
@@ -1010,8 +1054,8 @@ export class Picture {
     // From afar the lines are so faint that the shape speaks.
     stroke(base, mix(0.045, 0.3, near));
     stroke(orbit, mix(0.13, 0.36, near));
-    stroke(pale, 0.17);
-    stroke(faint, 0.045);
+    stroke(pale, 0.13);
+    stroke(faint, 0.035);
     stroke(told, 0.34);
     if (!memory || !focus) return;
 
@@ -1034,11 +1078,11 @@ export class Picture {
     for (const line of memory.data.lines) {
       const from = positions.get(line.source)!,
         to = positions.get(line.target)!;
-      const alpha = mix(0.45 * light, 0.85, focusing);
+      const alpha = mix(0.65 * light, 0.85, focusing);
       if (alpha < 0.02 || !visible(from, to)) continue;
       ctx.globalAlpha = alpha;
       ctx.strokeStyle = relationshipColors[line.kind];
-      ctx.lineWidth = mix(1.4, 1.2, morph);
+      ctx.lineWidth = mix(active ? 1.4 : 1.8, 1.2, morph);
       ctx.setLineDash(
         line.style === "computed"
           ? [6, 4]
