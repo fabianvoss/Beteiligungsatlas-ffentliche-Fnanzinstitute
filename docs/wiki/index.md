@@ -17,9 +17,9 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Darstellung
 
-- [Dichte Netze](dichte-netze.md): wann das fokussierte Netz Spalten oder Ringe statt eines Rings zeigt und wie das geprüft wird (#74)
+- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), und wie Lesbarkeit geprüft wird
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
-- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und ruhigerer Hintergrund um die Auswahl
+- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und wie sich die Karte beim Zoomen verhält
 
 ## Fachlogik
 
@@ -45,3 +45,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [NORD/LB und HanBG](../research/nordlb-hanbg.md): erfasste und ausgelassene Beteiligungen und die Auslegung des ersten Aufnahmekriteriums für #50
 - [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
+- [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte (#102)

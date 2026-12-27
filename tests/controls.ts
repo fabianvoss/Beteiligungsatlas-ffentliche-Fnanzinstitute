@@ -74,25 +74,24 @@ export const toggleFilters = (page: Page) =>
   page.getByTitle("Beziehungen filtern").click();
 
 /**
- * Waits until the net has come to rest. The class "moving" stays on the net
- * afterwards, so only the movements themselves tell.
+ * Waits until the net has come to rest. A movement may start only with the frame
+ * after the click.
  */
 export const settled = (page: Page) =>
-  page.locator(".space").evaluate(async (space) => {
+  page.locator(".viewport").evaluate(async (net) => {
     const frame = () => new Promise(requestAnimationFrame);
-    // What moves without end, such as the dots on a line, does not count.
-    const moving = () =>
-      space
-        .getAnimations({ subtree: true })
-        .some(
-          (a) =>
-            a.playState === "running" &&
-            a.effect!.getComputedTiming().endTime !== Infinity,
-        );
-    // A movement may start only with the frame after the click.
-    for (let still = 0; still < 2; still = moving() ? 0 : still + 1)
+    for (let still = 0; still < 3; still++) {
       await frame();
+      if (net.getAttribute("aria-busy") === "true") still = -1;
+    }
   });
+
+/** Chooses an institution by its name and waits until its net stands. */
+export async function choose(page: Page, name: string) {
+  await page.getByRole("searchbox").fill(name);
+  await page.getByRole("searchbox").press("Enter");
+  await settled(page);
+}
 
 /** The one button that steps through the views of the net. */
 export const sightButton = (page: Page) =>
@@ -109,6 +108,7 @@ export async function show(
     await button.click();
   }
   await expect(button).toHaveAccessibleName(wanted);
+  await settled(page);
 }
 
 /** From a figure in a calculated view over the way to its calculation. */

@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from "@playwright/test";
-import { fingers, wholeNet, zoom } from "./controls.ts";
+import { fingers, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const historicalUrl = new URL(
@@ -147,19 +147,7 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
       page.getByRole("region", { name: "Kurzvorschau" }),
     ).toHaveCount(0);
     // Finish the return to the overview before clicking a moving target.
-    await expect
-      .poll(() =>
-        node.evaluate((el) =>
-          el
-            .getAnimations()
-            .some(
-              (a) =>
-                a instanceof CSSTransition &&
-                ["left", "top"].includes(a.transitionProperty),
-            ),
-        ),
-      )
-      .toBe(false);
+    await settled(page);
     await node.click();
     await expect(node).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText(/Niedersachsen gesamt/)).toHaveCount(0);
@@ -184,6 +172,7 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   const land = node("Land Niedersachsen");
   await expect(land).toBeInViewport();
   async function position(node: Locator) {
+    await settled(page);
     const box = (await node.boundingBox())!;
     const viewport = (await graph.boundingBox())!;
     return [
@@ -202,7 +191,6 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   ).toBeVisible();
   await zoom(page, "out");
   const hanbg = node("HanBG");
-  await hanbg.hover();
   const previous = await position(hanbg);
   await hanbg.click();
   await expect(preview).toContainText("HanBG");
@@ -210,7 +198,6 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   await expect(
     graph.getByRole("button", { name: /HanBG → NORD\/LB/ }),
   ).toBeVisible();
-  await hanbg.hover();
   await expect.poll(() => position(hanbg)).toEqual([0, 0]);
   await preview.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(panel).toContainText("Hannoversche Beteiligungsgesellschaft");
@@ -242,6 +229,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
   const x = box.x + box.width / 2,
     y = box.y + box.height / 2;
   const offset = async () => {
+    await settled(page);
     const rect = (await node.boundingBox())!;
     return Math.round(rect.x + rect.width / 2 - x) || 0;
   };
@@ -252,8 +240,8 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
     await touch("touchMove", x - 40);
     await touch("touchEnd");
     await expect.poll(offset).toBe(40);
-    await touch("touchStart", x - 100, x + 100);
-    await touch("touchMove", x - 45, x + 45);
+    await touch("touchStart", x - 40, x + 40);
+    await touch("touchMove", x - 160, x + 160);
     await touch("touchEnd");
   } else {
     await page.mouse.move(x - 100, y);
@@ -262,10 +250,11 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
     await page.mouse.up();
     await expect.poll(offset).toBe(40);
     await page.mouse.move(x, y);
-    await page.mouse.wheel(0, 480);
+    await page.mouse.wheel(0, -700);
   }
-  await expect(graph.getByText("48,99 %")).toHaveCount(0);
-  await expect(graph.getByText("HanBG", { exact: true })).not.toBeVisible();
+  // From so close, only the middle of the net is in the picture.
+  await expect(node).toBeVisible();
+  await expect(graph.getByText("HanBG", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const reset = page.getByRole("button", { name: "Gesamtansicht" });
   if (mobile) await reset.tap();
@@ -287,38 +276,57 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
   await expect(institutions).toHaveCount(9);
-  const sizes = () =>
-    institutions.evaluateAll((buttons) =>
-      buttons.map((button) => {
-        const { width, height } = button.getBoundingClientRect();
-        const symbol = button.firstElementChild!.getBoundingClientRect();
-        return [width, height, symbol.width, symbol.height].map(Math.round);
-      }),
-    );
-  const detail = await sizes();
-  for (const size of detail) expect(size).toEqual(detail[0]);
-  await zoom(page, "out");
-  await zoom(page, "out");
-  await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
-  await zoom(page, "out");
-  await zoom(page, "out");
-  await expect(graph.getByText("NORD/LB", { exact: true })).toBeVisible();
-  await expect(graph.getByText("HanBG", { exact: true })).not.toBeVisible();
-  const lights = await sizes();
-  expect(lights[0][0]).toBeLessThan(detail[0][0]);
-  // The touch targets stay equal, only the light of the hub is larger.
-  for (const size of lights)
-    expect(size.slice(0, 2)).toEqual(lights[0].slice(0, 2));
-  const light = async (name: string) =>
-    (await graph
-      .getByRole("button", { name, exact: true })
-      .locator(".core")
-      .boundingBox())!.width;
-  expect(await light("NORD/LB")).toBeGreaterThan(1.4 * (await light("HanBG")));
+  const sizes = await institutions.evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const { width, height } = button.getBoundingClientRect();
+      return [width, height].map(Math.round);
+    }),
+  );
+  for (const size of sizes) expect(size).toEqual(sizes[0]);
+  await expect(graph.locator(".point")).toHaveCount(0);
   await page.getByRole("searchbox").press("Enter");
   await expect(institutions).toHaveCount(9);
   await expect(page).toHaveTitle(
     "Beteiligungsatlas öffentlicher Finanzinstitute",
+  );
+
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  await settled(page);
+  // Only the hubs carry names, all of them as stars.
+  const named = graph.locator(".planet");
+  const hubs = await named.evaluateAll((all) =>
+    all.map((el) => el.getAttribute("aria-label")!),
+  );
+  expect(hubs.length).toBeGreaterThan(4);
+  expect(hubs.length).toBeLessThan(40);
+  await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
+  for (const hub of ["DSGV e.V.", "NORD/LB", "SVN"])
+    expect(hubs).toContain(hub);
+  // The largest shines widest. Next to the middle of a star all are bright.
+  const light = (name: string) =>
+    graph.evaluate((net, name) => {
+      const canvas = net.querySelectorAll("canvas")[1];
+      const box = canvas.getBoundingClientRect();
+      const star = net
+        .querySelector(`[aria-label="${name}"]`)!
+        .getBoundingClientRect();
+      const ratio = canvas.width / box.width;
+      const size = Math.round(24 * ratio);
+      const { data } = canvas
+        .getContext("2d")!
+        .getImageData(
+          (star.x + star.width / 2 - box.x) * ratio - size / 2,
+          (star.y + star.height / 2 - box.y) * ratio - size / 2,
+          size,
+          size,
+        );
+      return data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0);
+    }, name);
+  // They stand in the order of their connections.
+  expect(await light(hubs[0])).toBeGreaterThan(
+    1.4 * (await light(hubs.at(-1)!)),
   );
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({

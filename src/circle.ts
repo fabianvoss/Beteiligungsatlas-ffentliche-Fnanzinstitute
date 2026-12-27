@@ -1,15 +1,32 @@
-// Der geteilte Kreis um eine Auswahl. Alle Maße sind Bildpunkte um die Auswahl
-// bei Zoom 1 der Detailansicht.
-import type { Point } from "../layout.ts";
+// The divided circle around a selection. All measures are pixels around it, at
+// the zoom in which it opens.
+import { phoneWidth, type Point } from "./point.ts";
+
+/** Those of a sort stand together, in this order. */
+const sorts = [
+  "Länder",
+  "Kreise",
+  "Städte",
+  "Weitere Kommunen",
+  "Zweckverbände",
+  "Verbände",
+  "Sparkassen",
+  "Banken",
+  "Versicherer",
+  "Gesellschaften",
+  "Stiftungen",
+  "Unselbstständige Einheiten",
+] as const;
+export type Sort = (typeof sorts)[number];
 
 export type Member = {
   id: string;
   /** Owner or sponsor of the selection, otherwise its holding. */
   owner: boolean;
-  /** For the order of the names, null if open. */
+  /** In percent, null if open. */
   share: number | null;
-  /** Those of one group stand together. */
-  group: string;
+  sort: Sort;
+  name: string;
 };
 
 export type Room = { a: number; b: number; spacing: number };
@@ -19,7 +36,7 @@ export type Room = { a: number; b: number; spacing: number };
  * of the net peeks in.
  */
 export function room(width: number, height: number, n: number): Room {
-  const narrow = width <= 760;
+  const narrow = width <= phoneWidth;
   const dense = n > 24;
   const b = Math.max(90, height / 2 - (narrow ? (dense ? 56 : 92) : 64));
   return {
@@ -67,75 +84,59 @@ function ellipse(a: number, b: number) {
   };
 }
 
+/** The sizes of the arcs, one behind the other. */
+const arcs = [1, 0.76, 0.53, 0.33];
+
 /** How many arcs lie one behind the other. */
 function depth(n: number, { a, b, spacing }: Room) {
   let fits = 0,
-    arcs = 0;
-  for (const size of [1, 0.76, 0.53, 0.33]) {
+    used = 0;
+  for (const size of arcs) {
     fits += (ellipse(a * size, b * size).length / spacing) * 0.8;
-    arcs++;
+    used++;
     if (fits >= n) break;
   }
-  return arcs;
+  return used;
 }
 
-/** The mean of angles, turned so that `middle` is zero. */
-const turned = (angles: number[], middle: number) =>
-  angles
-    .map((v) => Math.atan2(Math.sin(v - middle), Math.cos(v - middle)))
-    .reduce((sum, v) => sum + v, 0) / angles.length;
+/** Highest share first, open ones last, then by name. */
+const order = (a: Member, b: Member) =>
+  sorts.indexOf(a.sort) - sorts.indexOf(b.sort) ||
+  (b.share ?? -1) - (a.share ?? -1) ||
+  a.name.localeCompare(b.name, "de") ||
+  (a.id < b.id ? -1 : 1);
 
 /**
- * Owners start at the top, holdings at the bottom. Each side gets as much of
- * the circle as its number needs. Those of one group stand together; groups
- * and their members follow the direction in which they stand in the sky.
+ * Owners stand at the top, holdings at the bottom, each from left to right.
+ * Each side gets as much of the circle as its number needs. Those of a sort
+ * stand together. Nothing but the members themselves counts, so that a new
+ * institution elsewhere in the atlas moves none of them.
  */
-export function split(
-  members: Member[],
-  space: Room,
-  /** The direction of each in the sky, as an angle on the screen. */
-  towards: (id: string) => number,
-) {
+export function split(members: Member[], space: Room) {
   const places = new Map<string, Point>();
   const n = members.length;
-  const top = members.filter((u) => u.owner),
-    bottom = members.filter((u) => !u.owner);
+  const top = members.filter((m) => m.owner).sort(order),
+    bottom = members.filter((m) => !m.owner).sort(order);
   const both = top.length && bottom.length;
   const fraction = both
     ? Math.max(0.16, Math.min(0.84, top.length / n))
     : top.length
       ? 1
       : 0;
-  const arcs = depth(n, space);
-  const sizes = n <= 7 ? [0.92] : [1, 0.76, 0.53, 0.33].slice(0, arcs);
+  const sizes = n <= 7 ? [0.92] : arcs.slice(0, depth(n, space));
   const rings = sizes.map((size) => ellipse(space.a * size, space.b * size));
   const place = (list: Member[], middle: number, part: number) => {
     // A gap between the two sides.
     const used = both ? part - 0.04 : part;
-    const centre = middle * 2 * Math.PI - Math.PI / 2;
-    const groups = new Map<string, Member[]>();
-    for (const member of list)
-      (
-        groups.get(member.group) ??
-        groups.set(member.group, []).get(member.group)!
-      ).push(member);
-    const order = (ids: Member[]) =>
-      turned(
-        ids.map((m) => towards(m.id)),
-        centre,
-      );
-    [...groups.values()]
-      .sort((a, b) => order(a) - order(b))
-      .flatMap((group) => group.sort((a, b) => order([a]) - order([b])))
-      .forEach((member, i) => {
-        const u =
-          part === 1
-            ? middle + i / list.length
-            : middle - used / 2 + ((i + 0.5) / list.length) * used;
-        places.set(member.id, rings[i % rings.length].at(u));
-      });
+    list.forEach(({ id }, i) => {
+      const u =
+        part === 1
+          ? middle + i / list.length
+          : middle - used / 2 + ((i + 0.5) / list.length) * used;
+      places.set(id, rings[i % rings.length].at(u));
+    });
   };
   place(top, 0, fraction);
-  place(bottom, 0.5, 1 - fraction);
+  place(bottom.reverse(), 0.5, 1 - fraction);
   return places;
 }

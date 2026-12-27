@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { show, toggleFilters, wholeNet, zoom } from "./controls.ts";
+import {
+  choose,
+  fingers,
+  settled,
+  show,
+  toggleFilters,
+  wholeNet,
+  zoom,
+} from "./controls.ts";
+import { collisions } from "./map.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 
@@ -47,9 +56,11 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
     // Nothing is chosen, and the institution still stands in the middle by name.
     const node = net.getByRole("button", { name: term, exact: true });
     await expect(node).toHaveAttribute("aria-pressed", "false");
-    await expect(node.getByText(term)).toBeVisible();
+    await settled(page);
+    await expect(node.locator("span")).toBeVisible();
     await expect(net.locator(".fade")).toHaveCount(0);
     const off = async () => {
+      await settled(page);
       const [a, b] = [(await node.boundingBox())!, (await net.boundingBox())!];
       return Math.max(
         Math.abs(a.x + a.width / 2 - b.x - b.width / 2),
@@ -59,37 +70,12 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
     await expect.poll(off).toBeLessThan(2);
     // Once they have arrived, names cover neither each other nor a figure or
     // symbol.
-    const covering = () =>
-      net.evaluate((el) => {
-        const boxes = [
-          ...el.querySelectorAll(
-            ".planet > span:not(.map-tooltip), .quote:not(.unlabeled), .planet",
-          ),
-        ]
-          .filter((e) => e.checkVisibility({ visibilityProperty: true }))
-          .map((e) => ({ e, box: e.getBoundingClientRect() }));
-        return boxes.flatMap(({ e, box }, i) =>
-          boxes
-            .slice(i + 1)
-            .filter(
-              (o) =>
-                !e.contains(o.e) &&
-                !(e.matches(".planet") && o.e.matches(".planet")) &&
-                Math.min(box.right, o.box.right) -
-                  Math.max(box.left, o.box.left) >
-                  1 &&
-                Math.min(box.bottom, o.box.bottom) -
-                  Math.max(box.top, o.box.top) >
-                  1,
-            )
-            .map((o) => `${e.textContent} auf ${o.e.textContent}`),
-        );
-      });
-    await expect.poll(covering, term).toEqual([]);
+    expect(await collisions(page), term).toEqual([]);
   }
   // From here the way to all institutions is one tap.
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
-  await expect(net.locator("canvas")).toBeVisible();
+  await settled(page);
+  await expect(net.locator(".planet:not(.point)")).toHaveCount(0);
 });
 
 test("Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm", async ({
@@ -232,23 +218,43 @@ test("Am Handy steht der Name dicht neben dem Pfeil zurück", async ({
   expect(name.x - back.x - back.width).toBeLessThanOrEqual(2);
 });
 
-test("Um die Auswahl stehen nur ihre Nachbarn, Verkleinern zeigt die übrigen blass", async ({
+test("Um die Auswahl stehen ihre Nachbarn hell und die übrigen von Anfang an blass, Verschieben wählt nichts Neues", async ({
   page,
 }) => {
   await page.goto(atlas);
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const search = page.getByRole("searchbox");
-  await search.fill("WFB Bremen");
-  await search.press("Enter");
+  await choose(page, "WFB Bremen");
   await expect(net.locator(".planet:not(.fade)")).toHaveCount(6);
-  const others = net.locator(".planet.fade").filter({ visible: true });
-  // Of the faded lines, only the one between two neighbors remains.
-  const lines = net.locator(".edge.fade title");
-  await expect(others).toHaveCount(0);
-  await expect(lines).toHaveText([/^BAB → Bürgschaftsbank Bremen/]);
-  await zoom(page, "out");
-  await expect(others).not.toHaveCount(0);
-  await expect.poll(() => lines.count()).toBeGreaterThan(1);
+  const own = await net
+    .locator(".planet:not(.fade)")
+    .evaluateAll((all) => all.map((el) => el.ariaLabel));
+  const pale = net.locator(".planet.fade");
+  expect(await pale.count()).toBeGreaterThan(3);
+  // They have no names yet and only the line between two neighbors opens.
+  await expect(pale.locator("span")).toHaveCount(0);
+  const lines = net.locator(".quote.beyond");
+  await expect(lines).toHaveCount(1);
+  await expect(lines).toHaveAccessibleName(/^BAB → Bürgschaftsbank Bremen/);
+  // What comes to the middle gets clearer, while the selection stays.
+  const box = (await net.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const touch = await fingers(page, net, box.y + box.height - 60);
+  for (let i = 0; i < 3; i++) {
+    await touch("touchStart", x + 150);
+    for (let step = 1; step <= 5; step++)
+      await touch("touchMove", x + 150 - 60 * step);
+    await touch("touchEnd");
+  }
+  await settled(page);
+  // The six bright ones are no longer all that carry names.
+  const now = await net
+    .locator(".planet:has(span)")
+    .evaluateAll((all) => all.map((el) => el.ariaLabel));
+  expect(now.filter((name) => !own.includes(name)).length).toBeGreaterThan(0);
+  await expect(
+    page.getByRole("region", { name: "Kurzvorschau" }),
+  ).toContainText("WFB Bremen");
+  expect(await collisions(page)).toEqual([]);
 });
 
 test("Auf dem Handy erscheint die Gesamtansicht erst, wenn das Netz verschoben ist", async ({
@@ -276,10 +282,11 @@ test("Lichtpunkte wandern nur auf den Linien der gewählten Institution", async 
   await search.press("Enter");
   // They repaint the net all the time, so the rest of it has to go without.
   await zoom(page, "out");
-  await expect(net.locator(".edge.fade").first()).toBeAttached();
-  await expect(net.locator(".edge:not(.fade) .glint")).toHaveCount(2);
+  await settled(page);
+  await expect(net.locator(".planet.fade")).not.toHaveCount(0);
+  await expect(net.locator(".quote:not(.beyond)")).toHaveCount(2);
   await expect(lights).toHaveCount(2);
   await page.getByRole("button", { name: "Auswahl aufheben" }).click();
-  await expect(net.locator(".edge").first()).toBeAttached();
+  await settled(page);
   await expect(lights).toHaveCount(0);
 });

@@ -8,7 +8,7 @@ import {
   Network,
   HandHeart,
 } from "lucide-react";
-import type { RelationshipKind } from "./atlas.ts";
+import { relationshipKinds, type RelationshipKind } from "./atlas.ts";
 import { atlas } from "./model.ts";
 
 export const categories = {
@@ -39,3 +39,9 @@ export const relationshipColors: Record<RelationshipKind, string> = {
   Treuhand: "#ff8da0",
   Komplementärstellung: "#d6e87a",
 };
+
+/** The kind that gives a recorded line its color: capital before all else. */
+export const lineKind = ({ kinds }: { kinds: RelationshipKind[] }) =>
+  kinds.includes("Kapitalbeteiligung")
+    ? "Kapitalbeteiligung"
+    : relationshipKinds.find((kind) => kinds.includes(kind))!;

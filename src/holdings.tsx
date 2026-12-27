@@ -3,7 +3,6 @@ import { Coins, Vote } from "lucide-react";
 import { atlas, sightNames, sightNotes, type Sight } from "./model.ts";
 import { Skip } from "./skip.tsx";
 import { brief } from "./share-view.tsx";
-import type { Circle } from "./layout.ts";
 import type { RelationshipKind } from "./atlas.ts";
 import { basisKinds, unsettled } from "./shares.ts";
 import type { NetView, ViewStake, WayStep } from "./views.ts";
@@ -19,6 +18,8 @@ export type TotalLine = {
   target: string;
   /** Missing where a Trägerschaft can have no share. */
   value?: string;
+  /** The same as a number in percent, null if open. */
+  share: number | null;
   before?: string;
   after?: string;
   title: string;
@@ -33,11 +34,11 @@ export type TotalLine = {
   /** Solid if held directly, dashed as soon as others stand between, dotted if not proven. */
   style: "recorded" | "computed" | "unproven";
 };
-export type TotalNet = { circle: Circle; lines: TotalLine[] };
+export type TotalNet = { lines: TotalLine[] };
 
 function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
   const { source, target, indirect, elsewhere, via } = stake;
-  const { least, value, attributed } = brief(stake);
+  const { least, value, bp, attributed } = brief(stake);
   const direct = stake.holders.includes(source);
   return {
     source,
@@ -45,6 +46,7 @@ function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
     stake,
     steps: stake.steps,
     value,
+    share: bp === null ? null : bp / 100,
     before: least ? "mindestens" : undefined,
     after: attributed ? "inkl. zugerechneter" : undefined,
     title:
@@ -78,6 +80,7 @@ function supportOf({
     source,
     target,
     value: open ? "offen" : undefined,
+    share: null,
     title: `${short(source)} → ${short(target)} · ${kind}`,
     recorded: id,
     steps: open
@@ -138,7 +141,6 @@ function sightNet(
     ...stakes.map((s) => lineOf(sight, s)),
     ...supported.map(supportOf),
   ];
-  const above = lines.filter((l) => l.target === id).map((l) => l.source);
   const left = [
     ...(between.length ? [without(between.map(short))] : []),
     ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
@@ -146,12 +148,6 @@ function sightNet(
   return {
     notes: [...(left ? [left] : []), sightNotes[sight]],
     net: {
-      circle: {
-        above,
-        below: lines
-          .filter((l) => l.source === id && !above.includes(l.target))
-          .map((l) => l.target),
-      },
       lines,
     },
   };
