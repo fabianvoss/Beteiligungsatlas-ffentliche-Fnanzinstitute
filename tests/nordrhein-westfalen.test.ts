@@ -58,7 +58,8 @@ test("Einzelanteile sind vom jeweiligen Stammkapital und vom Verbandsanteil getr
   assert.equal(capital("sparkasse-koelnbonn", "rsgv").bp, 1553);
   assert.equal(capital("sparkasse-essen", "rsgv").bp, 540);
   assert.equal(capital("sparkasse-muensterland-ost", "svwl").bp, 805);
-  assert.equal(capital("sparkasse-dortmund", "svwl").bp, null);
+  assert.equal(capital("sparkasse-dortmund", "svwl").bp, 668);
+  assert.equal(capital("kreissparkasse-steinfurt", "svwl").bp, 342);
   const city = atlas.relationship("stadt-dortmund-zv-sparkasse-dortmund");
   assert.equal(city.bp, null);
   assert.equal(city.associationShare?.value?.numerator, 189n);

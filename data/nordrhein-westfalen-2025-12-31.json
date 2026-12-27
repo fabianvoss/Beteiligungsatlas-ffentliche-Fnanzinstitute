@@ -682,7 +682,7 @@
       "url": "https://www2.haan.de/bi/getfile.php?id=33316&type=do",
       "version": "2009-11-03",
       "published": null,
-      "retrieved": "2026-12-26",
+      "retrieved": "2026-12-27",
       "from": "2009-03-13",
       "to": null
     },
@@ -805,17 +805,6 @@
       "published": null,
       "retrieved": "2026-12-27",
       "from": "2010-03-30",
-      "to": null
-    },
-    {
-      "id": "nw-quelle-74",
-      "title": "Geschäftsbericht 2024",
-      "publisher": "Kreissparkasse Steinfurt",
-      "url": "https://www.ksk-steinfurt.de/content/dam/myif/ksk-steinfurt/work/dokumente/pdf/geschaeftsberichte/geschaeftsbericht_2024.pdf?n=true",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-27",
-      "from": null,
       "to": null
     },
     {
@@ -1271,13 +1260,13 @@
     },
     {
       "id": "nw-quelle-116",
-      "title": "Satzung des Sparkassenzweckverbandes der Städte Attendorn und Lennestadt sowie der Gemeinde Kirchhundem",
+      "title": "Neufassung der Satzung des Sparkassenzweckverbandes der Städte Attendorn und Lennestadt sowie der Gemeinde Kirchhundem",
       "publisher": "Gemeinde Kirchhundem",
       "url": "https://www.kirchhundem.de/PDF/Satzung_des_Sparkassenzweckverbandes.PDF?Ext=PDF&ObjID=529&ObjLa=1&ObjSvrID=4085&WTR=1&_ts=1756816349",
-      "version": "1992-06-30",
-      "published": null,
+      "version": "2025-07-15",
+      "published": "2026-01-21",
       "retrieved": "2026-12-27",
-      "from": null,
+      "from": "2026-01-22",
       "to": null
     },
     {
@@ -1428,6 +1417,61 @@
       "title": "Lagebericht und Jahresabschluss 2025 der Sparkasse Geseke",
       "publisher": "Sparkasse Geseke",
       "url": "https://www.sparkasse-geseke.de/content/dam/myif/sk-geseke/work/dokumente/pdf/PublikationenundZahlen/Lagebericht%20und%20Jahresabschluss%202025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-quelle-131",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Stadtsparkasse Remscheid",
+      "url": "https://www.stadtsparkasse-remscheid.de/content/dam/myif/ssk-remscheid/work/dokumente/pdf/allgemein/Jahresabschluss2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-steinfurt-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Kreissparkasse Steinfurt",
+      "url": "https://www.ksk-steinfurt.de/content/dam/myif/ksk-steinfurt/work/dokumente/pdf/geschaeftsberichte/geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-steinfurt-satzung-2022",
+      "title": "Amtsblatt für den Regierungsbezirk Münster Nr. 47/2022, Ziffer 220",
+      "publisher": "Bezirksregierung Münster",
+      "url": "https://www.bezreg-muenster.de/zentralablage/dokumente/service/amtsblaetter/amtsblaetter_2022/amtsblatt_47_2022.pdf",
+      "version": null,
+      "published": "2022-11-25",
+      "retrieved": "2026-12-27",
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-sparkasse-dortmund-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Dortmund",
+      "url": "https://www.sparkasse-dortmund.de/content/dam/myif/spk-dortmund/work/dokumente/pdf/allgemein/jahresabschluss-2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-sparkasse-paderborn-detmold-hoexter-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Paderborn-Detmold-Höxter",
+      "url": "https://www.sparkasse-pdh.de/content/dam/myif/spk-paderborn-detmold/work/dokumente/pdf/allgemein/geschaeftsbericht_2025.pdf?n=true",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-27",
@@ -4659,7 +4703,7 @@
         {
           "source": "nw-quelle-69",
           "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+          "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
         },
         {
           "source": "nw-quelle-90",
@@ -4694,7 +4738,7 @@
         {
           "source": "nw-quelle-69",
           "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+          "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
         }
       ],
       "context": [],
@@ -4739,7 +4783,7 @@
         {
           "source": "nw-quelle-69",
           "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+          "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
         }
       ],
       "context": [],
@@ -4769,7 +4813,7 @@
         {
           "source": "nw-quelle-69",
           "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+          "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
         }
       ],
       "context": [],
@@ -4784,7 +4828,7 @@
         {
           "source": "nw-quelle-69",
           "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+          "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
         }
       ],
       "context": [],
@@ -5150,8 +5194,8 @@
           "extract": "48 Kreissparkasse Steinfurt Ibbenbüren SVWL"
         },
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5191,8 +5235,8 @@
       "kind": "Verband",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5203,8 +5247,8 @@
         "value": "Träger der Kreissparkasse Steinfurt",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
@@ -5213,8 +5257,8 @@
         "value": "Ibbenbüren",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
@@ -5223,8 +5267,8 @@
         "value": "Körperschaft des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
@@ -5237,8 +5281,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5252,8 +5296,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5267,8 +5311,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5282,8 +5326,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5297,8 +5341,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5312,8 +5356,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5327,8 +5371,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5342,8 +5386,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5357,8 +5401,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5372,8 +5416,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5387,8 +5431,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5402,8 +5446,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5417,8 +5461,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5432,8 +5476,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5447,8 +5491,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5462,8 +5506,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5477,8 +5521,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5492,8 +5536,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5507,8 +5551,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5522,8 +5566,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5537,8 +5581,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5552,8 +5596,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -5567,8 +5611,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-74",
-          "location": "Abschnitt 1 · PDF-S. 3",
+          "source": "nw-steinfurt-2025",
+          "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
           "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
         }
       ],
@@ -6248,7 +6292,7 @@
         {
           "source": "nw-quelle-97",
           "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
         }
       ],
       "context": [],
@@ -7406,7 +7450,7 @@
         {
           "source": "nw-quelle-97",
           "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
         }
       ],
       "context": [],
@@ -7421,7 +7465,7 @@
         {
           "source": "nw-quelle-97",
           "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
         }
       ],
       "context": [],
@@ -7436,7 +7480,7 @@
         {
           "source": "nw-quelle-97",
           "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+          "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
         }
       ],
       "context": [],
@@ -8898,7 +8942,14 @@
           "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird."
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-116",
+          "location": "§ 1, Name und Sitz · PDF-S. 1",
+          "extract": "Der Verband trägt den Namen Sparkassenzweckverband der Städte Attendorn und Lennestadt sowie der Gemeinde Kirchhundem. Er hat seinen Sitz in Attendorn.",
+          "asOf": "2026-01-22"
+        }
+      ],
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {
@@ -8915,9 +8966,9 @@
         "value": "Attendorn",
         "evidence": [
           {
-            "source": "nw-quelle-116",
-            "location": "§ 1 Abs. 3 · PDF-S. 1",
-            "extract": "Der Verband trägt den Namen Sparkassenzweckverband der Städte Attendorn und Lennestadt sowie der Gemeinde Kirchhundem. Er hat seinen Sitz in Attendorn."
+            "source": "nw-quelle-115",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
           }
         ]
       }
@@ -13394,7 +13445,26 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "note": {
+        "value": "Veröffentlichter Einzelanteil: 0,8692 %. Die Anzeige ist auf zwei Nachkommastellen gerundet.",
+        "evidence": [
+          {
+            "source": "nw-quelle-131",
+            "location": "Anhang · Aktiva 7, S. 11 (PDF-S. 15) (Transkription)",
+            "extract": "Name · Sitz · Anteil am Kapital in % […] Rheinischer Sparkassen- und Giroverband · Düsseldorf · 0,8692"
+          }
+        ]
+      },
+      "quote": {
+        "value": 87,
+        "evidence": [
+          {
+            "source": "nw-quelle-131",
+            "location": "Anhang · Aktiva 7, S. 11 (PDF-S. 15) (Transkription)",
+            "extract": "Name · Sitz · Anteil am Kapital in % […] Rheinischer Sparkassen- und Giroverband · Düsseldorf · 0,8692"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-remscheid-stadtsparkasse-remscheid",
@@ -14153,7 +14223,16 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "quote": {
+        "value": 668,
+        "evidence": [
+          {
+            "source": "nw-sparkasse-dortmund-2025",
+            "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · S. 75 (PDF-S. 76)",
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 6,68 %."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-dortmund-zv-sparkasse-dortmund",
@@ -14285,7 +14364,26 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "quote": {
+        "value": 731,
+        "evidence": [
+          {
+            "source": "nw-sparkasse-paderborn-detmold-hoexter-2025",
+            "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · PDF-S. 48",
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 7,312 %."
+          }
+        ]
+      },
+      "note": {
+        "value": "Veröffentlichter Einzelanteil: 7,312 %. Die Anzeige ist auf zwei Nachkommastellen gerundet.",
+        "evidence": [
+          {
+            "source": "nw-sparkasse-paderborn-detmold-hoexter-2025",
+            "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · PDF-S. 48",
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 7,312 %."
+          }
+        ]
+      }
     },
     {
       "id": "kreis-hoexter-zv-sparkasse-paderborn-detmold-hoexter",
@@ -14354,7 +14452,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           }
         ]
       },
@@ -14365,7 +14463,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           },
           {
             "source": "nw-quelle-69",
@@ -14442,7 +14540,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           }
         ]
       },
@@ -14453,7 +14551,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           },
           {
             "source": "nw-quelle-69",
@@ -14581,7 +14679,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           }
         ]
       },
@@ -14592,7 +14690,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           },
           {
             "source": "nw-quelle-69",
@@ -14669,7 +14767,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           }
         ]
       },
@@ -14680,7 +14778,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           },
           {
             "source": "nw-quelle-69",
@@ -14706,7 +14804,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           }
         ]
       },
@@ -14717,7 +14815,7 @@
           {
             "source": "nw-quelle-69",
             "location": "§ 13 Abs. 1, S. 211 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird im Verhältnis 80 / 17 / 3 auf die bisherigen Träger der Sparkassen Paderborn-Detmold, Höxter und Delbrück aufgeteilt. Von dem auf den bisherigen Träger der Sparkasse Paderborn-Detmold entfallenden Teil werden zunächst 4,5 % der Stadt Blomberg zugeteilt. Der dann für die bisherigen Träger der Sparkasse Paderborn-Detmold verbleibende Teil wird jeweils zur Hälfte den Verbandsmitgliedern Kreis Paderborn, Stadt Paderborn und Stadt Marsberg einerseits und Kreis Lippe, Stadt Barntrup, Stadt Detmold, Stadt Horn-Bad Meinberg und Stadt Lage andererseits zugeteilt. Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
+            "extract": "Zwischen den Verbandsmitgliedern Kreis Lippe und den Städten Barntrup, Detmold, Horn-Bad Meinberg und Lage wird der hälftige Anteil rechnerisch auf die vorhandenen Gesamteinlagen des ehemaligen Gebietes der Sparkasse Detmold (anrechnungsfähige Verbindlichkeiten – ohne Kreditinstitute) am Ende des Geschäftsjahres aufgeteilt."
           },
           {
             "source": "nw-quelle-69",
@@ -15422,7 +15520,16 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "quote": {
+        "value": 342,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-2025",
+            "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · PDF-S. 54",
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 3,42%."
+          }
+        ]
+      }
     },
     {
       "id": "kreis-steinfurt-zv-kreissparkasse-steinfurt",
@@ -15433,23 +15540,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Kreis Steinfurt: · 26,7 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 2670,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Kreis Steinfurt: · 26,7 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-altenberge-zv-kreissparkasse-steinfurt",
@@ -15460,23 +15587,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Altenberge: · 1,6 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 160,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Altenberge: · 1,6 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-emsdetten-zv-kreissparkasse-steinfurt",
@@ -15487,23 +15634,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Emsdetten: · 13,3 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 1330,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Emsdetten: · 13,3 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-greven-zv-kreissparkasse-steinfurt",
@@ -15514,23 +15681,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Greven: · 7,0 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 700,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Greven: · 7,0 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-hoerstel-zv-kreissparkasse-steinfurt",
@@ -15541,23 +15728,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Hörstel: · 3,6 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 360,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Hörstel: · 3,6 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-hopsten-zv-kreissparkasse-steinfurt",
@@ -15568,23 +15775,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Hopsten: · 1,1 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 110,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Hopsten: · 1,1 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-horstmar-zv-kreissparkasse-steinfurt",
@@ -15595,23 +15822,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Horstmar: · 1,0 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 100,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Horstmar: · 1,0 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-ibbenbueren-zv-kreissparkasse-steinfurt",
@@ -15622,23 +15869,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ibbenbüren: · 11,5 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 1150,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ibbenbüren: · 11,5 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-ladbergen-zv-kreissparkasse-steinfurt",
@@ -15649,23 +15916,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ladbergen: · 1,4 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 140,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ladbergen: · 1,4 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-laer-zv-kreissparkasse-steinfurt",
@@ -15676,23 +15963,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Laer: · 0,9 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 90,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Laer: · 0,9 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-lienen-zv-kreissparkasse-steinfurt",
@@ -15703,23 +16010,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Lienen: · 1,3 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 130,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Lienen: · 1,3 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-lotte-zv-kreissparkasse-steinfurt",
@@ -15730,23 +16057,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Lotte: · 1,0 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 100,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Lotte: · 1,0 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-metelen-zv-kreissparkasse-steinfurt",
@@ -15757,23 +16104,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Metelen: · 0,8 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 80,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Metelen: · 0,8 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-mettingen-zv-kreissparkasse-steinfurt",
@@ -15784,23 +16151,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Mettingen: · 2,5 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Mettingen: · 2,5 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-neuenkirchen-zv-kreissparkasse-steinfurt",
@@ -15811,23 +16198,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Neuenkirchen: · 2,7 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 270,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Neuenkirchen: · 2,7 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-nordwalde-zv-kreissparkasse-steinfurt",
@@ -15838,23 +16245,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Nordwalde: · 1,6 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 160,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Nordwalde: · 1,6 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-ochtrup-zv-kreissparkasse-steinfurt",
@@ -15865,23 +16292,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ochtrup: · 6,7 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 670,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Ochtrup: · 6,7 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-recke-zv-kreissparkasse-steinfurt",
@@ -15892,23 +16339,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Recke: · 2,2 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 220,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Recke: · 2,2 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-saerbeck-zv-kreissparkasse-steinfurt",
@@ -15919,23 +16386,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Saerbeck: · 1,5 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 150,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Saerbeck: · 1,5 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-steinfurt-zv-kreissparkasse-steinfurt",
@@ -15946,23 +16433,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Steinfurt: · 6,9 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 690,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Steinfurt: · 6,9 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "stadt-tecklenburg-zv-kreissparkasse-steinfurt",
@@ -15973,23 +16480,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Tecklenburg: · 1,7 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 170,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Tecklenburg: · 1,7 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-westerkappeln-zv-kreissparkasse-steinfurt",
@@ -16000,23 +16527,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Westerkappeln: · 1,5 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 150,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Westerkappeln: · 1,5 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "gemeinde-wettringen-zv-kreissparkasse-steinfurt",
@@ -16027,23 +16574,43 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
       "note": {
-        "value": "Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026.",
+        "value": "Die Satzung nennt die Anteile auf eine Nachkommastelle. Ihre Summe beträgt 99,9 %. Die Fusion mit Lengerich gilt ab 01.01.2026.",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
-            "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Wettringen: · 1,4 %"
           }
         ]
-      }
+      },
+      "associationShare": {
+        "value": 140,
+        "evidence": [
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 319 (PDF-S. 3)",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern nach folgendem Schlüssel zugeteilt:"
+          },
+          {
+            "source": "nw-steinfurt-satzung-2022",
+            "location": "§ 13 Abs. 1, S. 320 (PDF-S. 4)",
+            "extract": "Wettringen: · 1,4 %"
+          }
+        ]
+      },
+      "roundedShare": true
     },
     {
       "id": "zv-kreissparkasse-steinfurt-kreissparkasse-steinfurt",
@@ -16054,8 +16621,8 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           }
         ]
@@ -16071,8 +16638,8 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-74",
-            "location": "Abschnitt 1 · PDF-S. 3",
+            "source": "nw-steinfurt-2025",
+            "location": "Lagebericht, Abschnitt 1 · PDF-S. 2",
             "extract": "Träger unserer Sparkasse ist der Sparkassenzweckverband, der von dem Kreis Steinfurt und den Städten und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ibbenbüren."
           },
           {
@@ -19096,7 +19663,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           }
         ]
       },
@@ -19106,7 +19673,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           },
           {
             "source": "nw-quelle-97",
@@ -19132,7 +19699,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           }
         ]
       },
@@ -19142,7 +19709,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           },
           {
             "source": "nw-quelle-97",
@@ -19168,7 +19735,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           }
         ]
       },
@@ -19178,7 +19745,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           },
           {
             "source": "nw-quelle-97",
@@ -19204,7 +19771,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           }
         ]
       },
@@ -19214,7 +19781,7 @@
           {
             "source": "nw-quelle-97",
             "location": "§ 13 Abs. 1, S. 75 (PDF-S. 3)",
-            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh: 57,80 %, Stadt Versmold: 15,00 %, Kreis Gütersloh: 14,45 % und Stadt Rietberg: 12,75 %"
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird den Mitgliedern im folgenden Verhältnis zugeteilt: Stadt Gütersloh 57,80 %, Stadt Versmold 15,00 %, Kreis Gütersloh 14,45 % und Stadt Rietberg 12,75 %"
           },
           {
             "source": "nw-quelle-97",
@@ -19817,7 +20384,7 @@
         "evidence": [
           {
             "source": "nw-quelle-104",
-            "location": "Anhang zum 31.12.2025, S. 57 (PDF-S. 56)",
+            "location": "Anhang zum 31.12.2025, S. 56 (PDF-S. 55)",
             "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 1,41 %."
           }
         ]
@@ -20926,7 +21493,14 @@
       "id": "stadt-attendorn-zv-sparkasse-attendorn-lennestadt-kirchhundem",
       "source": "stadt-attendorn",
       "target": "zv-sparkasse-attendorn-lennestadt-kirchhundem",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-116",
+          "location": "§ 16 Abs. 2 · PDF-S. 7",
+          "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+          "asOf": "2026-01-22"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -20942,42 +21516,31 @@
           }
         ]
       },
-      "associationShare": {
-        "value": "11/22",
+      "note": {
+        "value": "Die Neufassung nennt die Anteile 11/22, 7/22 und 4/22. Maßgeblich für die Rechnung wäre die zum Stichtag gültige Fassung.",
         "evidence": [
           {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
             "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
+            "location": "§ 16 Abs. 2 · PDF-S. 7",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+            "asOf": "2026-01-22"
           }
         ]
       },
-      "note": {
-        "value": "Die Verbandssatzung von 1992 nennt die Sparkasse Südsauerland. Die Brüche 11/22, 7/22 und 4/22 sind maßgeblich. Die Neufassung vom Januar 2026 führt dieselben Brüche fort. Die URL der Gemeinde liefert je nach Abruf die ältere oder die neuere Fassung.",
-        "evidence": [
-          {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
-            "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
-          }
-        ]
-      }
+      "open": "Die frühere Fassung nennt denselben Schlüssel. Der aktuelle Download enthält die erst im Januar 2026 bekannt gemachte Neufassung. Der Stichtagsbeleg für den Verbandsanteil bleibt offen."
     },
     {
       "id": "stadt-lennestadt-zv-sparkasse-attendorn-lennestadt-kirchhundem",
       "source": "stadt-lennestadt",
       "target": "zv-sparkasse-attendorn-lennestadt-kirchhundem",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-116",
+          "location": "§ 16 Abs. 2 · PDF-S. 7",
+          "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+          "asOf": "2026-01-22"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -20993,42 +21556,31 @@
           }
         ]
       },
-      "associationShare": {
-        "value": "7/22",
+      "note": {
+        "value": "Die Neufassung nennt die Anteile 11/22, 7/22 und 4/22. Maßgeblich für die Rechnung wäre die zum Stichtag gültige Fassung.",
         "evidence": [
           {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
             "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
+            "location": "§ 16 Abs. 2 · PDF-S. 7",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+            "asOf": "2026-01-22"
           }
         ]
       },
-      "note": {
-        "value": "Die Verbandssatzung von 1992 nennt die Sparkasse Südsauerland. Die Brüche 11/22, 7/22 und 4/22 sind maßgeblich. Die Neufassung vom Januar 2026 führt dieselben Brüche fort. Die URL der Gemeinde liefert je nach Abruf die ältere oder die neuere Fassung.",
-        "evidence": [
-          {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
-            "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
-          }
-        ]
-      }
+      "open": "Die frühere Fassung nennt denselben Schlüssel. Der aktuelle Download enthält die erst im Januar 2026 bekannt gemachte Neufassung. Der Stichtagsbeleg für den Verbandsanteil bleibt offen."
     },
     {
       "id": "gemeinde-kirchhundem-zv-sparkasse-attendorn-lennestadt-kirchhundem",
       "source": "gemeinde-kirchhundem",
       "target": "zv-sparkasse-attendorn-lennestadt-kirchhundem",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-116",
+          "location": "§ 16 Abs. 2 · PDF-S. 7",
+          "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+          "asOf": "2026-01-22"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -21044,36 +21596,18 @@
           }
         ]
       },
-      "associationShare": {
-        "value": "4/22",
+      "note": {
+        "value": "Die Neufassung nennt die Anteile 11/22, 7/22 und 4/22. Maßgeblich für die Rechnung wäre die zum Stichtag gültige Fassung.",
         "evidence": [
           {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
             "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
+            "location": "§ 16 Abs. 2 · PDF-S. 7",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt.",
+            "asOf": "2026-01-22"
           }
         ]
       },
-      "note": {
-        "value": "Die Verbandssatzung von 1992 nennt die Sparkasse Südsauerland. Die Brüche 11/22, 7/22 und 4/22 sind maßgeblich. Die Neufassung vom Januar 2026 führt dieselben Brüche fort. Die URL der Gemeinde liefert je nach Abruf die ältere oder die neuere Fassung.",
-        "evidence": [
-          {
-            "source": "nw-quelle-115",
-            "location": "Lagebericht, Abschnitt 1 · PDF-S. 26",
-            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband, der von den Städten Attendorn und Lennestadt sowie der Gemeinde Kirchhundem gebildet wird. Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Attendorn und ist ebenfalls Mitglied des SVWL."
-          },
-          {
-            "source": "nw-quelle-116",
-            "location": "§ 16 Abs. 2 · PDF-S. 5",
-            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend dem in § 13 Abs. 1 bestimmten Verhältnis auf die Verbandsmitglieder umgelegt."
-          }
-        ]
-      }
+      "open": "Die frühere Fassung nennt denselben Schlüssel. Der aktuelle Download enthält die erst im Januar 2026 bekannt gemachte Neufassung. Der Stichtagsbeleg für den Verbandsanteil bleibt offen."
     },
     {
       "id": "zv-sparkasse-attendorn-lennestadt-kirchhundem-sparkasse-attendorn-lennestadt-kirchhundem",
