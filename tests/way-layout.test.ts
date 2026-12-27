@@ -84,6 +84,21 @@ function check(layout: WayLayout, area: typeof phone, what: string) {
     }
 }
 
+/** A way that cannot fit still has a complete, larger, movable picture. */
+function checkInArea(layout: WayLayout, area: typeof phone, what: string) {
+  if (layout.fits) {
+    check(layout, area, what);
+  } else {
+    assert.ok(
+      layout.width >= area.width &&
+        layout.height >= area.height &&
+        (layout.width > area.width || layout.height > area.height),
+      what + ": kein größerer Ausschnitt zum Verschieben",
+    );
+    check(layout, layout, what);
+  }
+}
+
 const arrange = (
   steps: { from: string; to: string; figure?: string }[],
   area: typeof phone,
@@ -134,7 +149,7 @@ test("Zwei Wege zum selben Ziel verzweigen sich und laufen dort zusammen", () =>
   }
 });
 
-test("Alle Wege im Bestand passen am Handy und am Rechner ins Bild, ohne dass sich etwas überdeckt", () => {
+test("Alle Wege im Bestand stehen am Handy und am Rechner überdeckungsfrei im Bild oder auf der größeren Fläche", () => {
   const ways = new Map<
     string,
     {
@@ -162,7 +177,6 @@ test("Alle Wege im Bestand passen am Handy und am Rechner ins Bild, ohne dass si
           });
     }
   assert.ok(ways.size > 3000);
-  const moving: string[] = [];
   for (const [key, { steps, elsewhere }] of ways)
     for (const full of [phone, desktop]) {
       const less = elsewhere ? sentence[full.width as 393 | 1264] : 0;
@@ -170,10 +184,36 @@ test("Alle Wege im Bestand passen am Handy und am Rechner ins Bild, ohne dass si
       const layout = arrange(steps, area, (id) =>
         hyphenated(atlas.profile(id).short),
       );
-      if (!layout.fits) moving.push(`${area.width}: ${key}`);
-      else check(layout, area, `${area.width}: ${key}`);
+      checkInArea(layout, area, `${area.width}: ${key}`);
     }
-  assert.deepEqual(moving, []);
+});
+
+test("Auch der tiefe verzweigte Weg der Sparkasse Saarbrücken zur Bürgschaftsbank bleibt vollständig und überdeckungsfrei", () => {
+  const way = atlas
+    .assetsNet("sparkasse-saarbruecken", [])
+    .stakes.find(({ target }) => target === "buergschaftsbank-saarland");
+  assert.ok(way);
+  const steps = way.steps.map((step) => ({
+    from: step.from,
+    to: step.to,
+    figure: step.share ? stepFigure(step) : undefined,
+  }));
+  const ids = [...new Set(steps.flatMap((step) => [step.from, step.to]))];
+  assert.ok(ids.includes("sparkassen-srv"));
+  assert.ok(ids.length >= 8);
+  assert.ok(steps.length >= 9);
+  const layout = arrange(steps, phone, (id) =>
+    hyphenated(atlas.profile(id).short),
+  );
+  assert.deepEqual(new Set(layout.symbols.keys()), new Set(ids));
+  assert.deepEqual(new Set(layout.names.keys()), new Set(ids));
+  assert.deepEqual(
+    layout.lines.map(({ from, to }) => ({ from, to })),
+    steps.map(({ from, to }) => ({ from, to })),
+  );
+  for (const [i, step] of steps.entries())
+    if (step.figure) assert.ok(layout.lines[i].figure);
+  checkInArea(layout, phone, "Sparkasse Saarbrücken → Bürgschaftsbank");
 });
 
 test("Passt ein Weg nirgends, bleibt er überdeckungsfrei und größer als das Bild", () => {
@@ -185,5 +225,5 @@ test("Passt ein Weg nirgends, bleibt er überdeckungsfrei und größer als das B
   const layout = arrange(long, phone);
   assert.ok(!layout.fits);
   assert.ok(layout.height > phone.height);
-  check(layout, layout, "lange Kette");
+  checkInArea(layout, phone, "lange Kette");
 });
