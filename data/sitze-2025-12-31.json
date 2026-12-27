@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "sources": [
     {
       "id": "gemeindeverzeichnis-2025",
@@ -566,6 +566,17 @@
       ]
     },
     {
+      "id": "Homburg",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12586",
+          "extract": "10 · 0 · 45 · 0114 · 114 · Homburg, Kreisstadt"
+        }
+      ]
+    },
+    {
       "id": "Husum",
       "land": "sh",
       "evidence": [
@@ -573,6 +584,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 298",
           "extract": "01 · 0 · 54 · 0056 · 056 · Husum, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Idar-Oberstein",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4826",
+          "extract": "07 · 1 · 34 · 0045 · 045 · Idar-Oberstein, Stadt"
         }
       ]
     },
@@ -606,6 +628,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15199",
           "extract": "16 · 0 · 53 · 0000 · 000 · Jena, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kaiserslautern",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6266",
+          "extract": "07 · 3 · 12 · 0000 · 000 · Kaiserslautern, Stadt"
         }
       ]
     },
@@ -775,6 +808,17 @@
       ]
     },
     {
+      "id": "Merzig",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12525",
+          "extract": "10 · 0 · 42 · 0113 · 113 · Merzig, Kreisstadt"
+        }
+      ]
+    },
+    {
       "id": "Mölln",
       "land": "sh",
       "evidence": [
@@ -848,6 +892,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 19",
           "extract": "01 · 0 · 04 · 0000 · 000 · Neumünster, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neunkirchen",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12544",
+          "extract": "10 · 0 · 43 · 0114 · 114 · Neunkirchen, Kreisstadt"
         }
       ]
     },
@@ -973,6 +1028,17 @@
       ]
     },
     {
+      "id": "Ottweiler",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12546",
+          "extract": "10 · 0 · 43 · 0115 · 115 · Ottweiler, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Pasewalk",
       "land": "mv",
       "evidence": [
@@ -1061,6 +1127,17 @@
       ]
     },
     {
+      "id": "Rockenhausen",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6511",
+          "extract": "07 · 3 · 33 · 5007 · 502 · Rockenhausen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Rostock",
       "land": "mv",
       "evidence": [
@@ -1101,6 +1178,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12500",
           "extract": "10 · 0 · 41 · 0100 · 100 · Saarbrücken, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Saarlouis",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12561",
+          "extract": "10 · 0 · 44 · 0115 · 115 · Saarlouis, Kreisstadt"
         }
       ]
     },
@@ -1211,6 +1299,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15686",
           "extract": "16 · 0 · 72 · 0018 · 018 · Sonneberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "St. Wendel",
+      "land": "sl",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12607",
+          "extract": "10 · 0 · 46 · 0117 · 117 · St. Wendel, Kreisstadt"
         }
       ]
     },
