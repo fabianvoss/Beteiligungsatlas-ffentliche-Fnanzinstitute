@@ -383,7 +383,14 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
   // Behind another institution they would add nothing to its share.
   assert.deepEqual(capitalNet("Ziel").supported, []);
   // Whoever has a share stands there with it, and nobody stands there twice.
-  const mutual = ["sgvsh sparkasse-suedholstein"];
+  // The Helaba owns the Frankfurter Sparkasse, a member of the SGVHT, which
+  // in turn holds shares in the Helaba.
+  const mutual = [
+    "sgvsh sparkasse-suedholstein",
+    "helaba sgvht",
+    "frankfurter-sparkasse sgvht",
+    "frankfurter-sparkasse helaba",
+  ];
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, supported } = atlas.capitalNet(id);
     const above = stakes.filter((s) => s.target === id).map((s) => s.source);

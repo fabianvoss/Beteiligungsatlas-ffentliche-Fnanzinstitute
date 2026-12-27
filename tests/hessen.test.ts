@@ -104,8 +104,9 @@ test("Verbandsanteile stehen nur, wo der Schlüssel Überschuss oder Vermögen v
   }
 });
 
-test("Sechs Sparkassen nennen ihren Anteil an SGVHT und HTSB zum Stichtag", () => {
+test("Sieben Sparkassen nennen ihren Anteil an SGVHT und HTSB zum Stichtag", () => {
   assert.deepEqual(quoted("sgvht"), {
+    "frankfurter-sparkasse": 1554,
     "nassauische-sparkasse": 1040,
     "sparkasse-hanau": 304,
     "staedtische-sparkasse-offenbach": 158,
@@ -114,6 +115,7 @@ test("Sechs Sparkassen nennen ihren Anteil an SGVHT und HTSB zum Stichtag", () =
     "sparkasse-gruenberg": 28,
   });
   assert.deepEqual(quoted("htsb"), {
+    "frankfurter-sparkasse": 1549,
     "nassauische-sparkasse": 1040,
     "sparkasse-hanau": 302,
     "staedtische-sparkasse-offenbach": 161,
@@ -149,10 +151,29 @@ test("S-International Mittelhessen und Marktservice verbinden Sparkassen", () =>
   );
   assert.equal(link("helaba", "sparkassen-marktservice").bp, 4000);
   assert.equal(link("sparkasse-darmstadt", "sparkassen-marktservice").bp, 1000);
-  // Land and Helaba contradict each other here, so no figure is shown.
+  // The Land swaps two rows; the holder itself and the Helaba agree on 10 %.
+  const owned = link("frankfurter-sparkasse", "sparkassen-marktservice");
+  assert.equal(owned.bp, 1000);
+  assert.match(
+    owned.note?.value ?? "",
+    /Beteiligungsbericht 2025 des Landes Hessen/,
+  );
+});
+
+test("Den Anteil an der neue leben Pensionskasse hält die Frankfurter Sparkasse, nicht die Helaba", () => {
   assert.equal(
-    link("frankfurter-sparkasse", "sparkassen-marktservice").bp,
-    null,
+    atlas.graph.relationships.some(
+      (r) => r.source === "helaba" && r.target === "neue-leben-pensionskasse",
+    ),
+    false,
+  );
+  assert.equal(
+    link("frankfurter-sparkasse", "neue-leben-pensionskasse").bp,
+    320,
+  );
+  assert.equal(
+    link("nassauische-sparkasse", "neue-leben-pensionskasse").bp,
+    470,
   );
 });
 

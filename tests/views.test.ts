@@ -441,13 +441,18 @@ test("Die vier Fälle des Entwurfs", () => {
 
 test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellschaften", () => {
   const funds = ["sicherungsreserve", "sparkassenstuetzungsfonds"];
-  for (const [bank, share] of [
-    ["nordlb", 1189],
-    ["helaba", 411],
+  // Part of the Helaba belongs to itself, by way of the Frankfurter Sparkasse
+  // and the SGVHT. Whoever owns it therefore has at least the direct share.
+  for (const [bank, share, assets] of [
+    ["nordlb", 1189, 1189],
+    ["helaba", 411, "mindestens 411"],
   ] as const)
-    for (const view of [atlas.influenceNet(bank), atlas.assetsNet(bank)]) {
+    for (const [view, expected] of [
+      [atlas.influenceNet(bank), share],
+      [atlas.assetsNet(bank), assets],
+    ] as const) {
       const shares = owners(view, bank);
-      for (const fund of funds) assert.equal(shares[fund], share);
+      for (const fund of funds) assert.equal(shares[fund], expected);
       for (const trustee of ["alpha", "beta", "gamma", "delta"])
         assert.ok(!(trustee in shares), trustee);
     }

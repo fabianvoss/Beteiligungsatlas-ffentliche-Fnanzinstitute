@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-27",
   "scope": "Sparkassen in Hessen mit Trägern, Frankfurter Sparkasse und Frankfurter Bankgesellschaft, WIBank, LBS Hessen-Thüringen, Bürgschaftsbank Hessen und MBG H, S-International Mittelhessen, Sparkassen-Marktservice",
-  "gaps": "In Hessen sind die Anteile an zwölf Sparkassenzweckverbänden und elf Anteile am Zweckverband Langen-Seligenstadt, 25 Anteile der Sparkassen am SGVHT, acht Quoten an der S-International Mittelhessen und die Quote der Frankfurter Sparkasse am Sparkassen-Marktservice nicht belegt.",
+  "gaps": "In Hessen sind die Anteile an zwölf Sparkassenzweckverbänden und elf Anteile am Zweckverband Langen-Seligenstadt, 24 Anteile der Sparkassen am SGVHT und acht Quoten an der S-International Mittelhessen nicht belegt.",
   "sources": [
     {
       "id": "st-dsgv-rangliste-2025",
@@ -59,6 +59,17 @@
       "from": "2025-12-31",
       "to": "2025-12-31",
       "announcement": "https://finanzen.hessen.de/presse/hessens-beteiligungen-erwirtschaften-2025-rund-zwei-milliarden-euro"
+    },
+    {
+      "id": "ffm-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Frankfurter Sparkasse",
+      "url": "https://www.frankfurter-sparkasse.de/content/dam/myif/sk-frankfurt/work/dokumente/pdf/Ihre-Sparkasse/unternehmen/geschaeftsbericht_frankfurter_sparkasse_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     },
     {
       "id": "hs-fbg-unternehmen",
@@ -199,6 +210,17 @@
       "url": "https://marburg-biedenkopf.de/bekanntmachungen/2024/OEB_2024_12_20_ZB_SPK.pdf",
       "version": "2025-01-01",
       "published": "2024-12-20",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hs-fulda-bb",
+      "title": "Beteiligungsbericht 2025 der Stadt Fulda",
+      "publisher": "Stadt Fulda",
+      "url": "https://www.fulda.de/d67/20_Stadtkaemmerei/20.2_Steuern_und_Beteiligungen/Beteiligungsbericht_2025.pdf",
+      "version": "2024-12-31",
+      "published": null,
       "retrieved": "2026-12-27",
       "from": null,
       "to": null
@@ -3946,7 +3968,28 @@
           }
         ]
       },
-      "open": "Ein Anteil am SGVHT zum 31.12.2025 ist nicht belegt."
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "Erfurt 15,54 k.A. k.A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1554,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "Erfurt 15,54 k.A. k.A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "nassauische-sparkasse-sgvht",
@@ -4810,6 +4853,45 @@
             "source": "hs-naspa-gb",
             "location": "Anhang · Anteilsbesitz · PDF-S. 72",
             "extract": "gesellschaft mbH Frankfurt am Main 10,4 3.591 472 31.12.2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frankfurter-sparkasse-htsb",
+      "source": "frankfurter-sparkasse",
+      "target": "htsb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "Sparkassen-Beteiligungsgesellschaft mbH1 am Main 15,49 3.591 472",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1549,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "Sparkassen-Beteiligungsgesellschaft mbH1 am Main 15,49 3.591 472",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Eigenkapital und Ergebnis stammen laut Fußnote aus dem Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "Sparkassen-Beteiligungsgesellschaft mbH1 am Main 15,49 3.591 472",
             "asOf": "2025-12-31"
           }
         ]
@@ -6346,7 +6428,14 @@
       "id": "landkreis-fulda-sparkasse-fulda",
       "source": "landkreis-fulda",
       "target": "sparkasse-fulda",
-      "context": [],
+      "context": [
+        {
+          "source": "hs-fulda-bb",
+          "location": "S. 145 (PDF-S. 145) · Haftung der Träger",
+          "extract": "Im Innenverhältnis haften der Landkreis Fulda zu 65 vom Hundert und die Stadt Fulda zu 35 vom Hundert",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -6364,7 +6453,14 @@
       "id": "stadt-fulda-sparkasse-fulda",
       "source": "stadt-fulda",
       "target": "sparkasse-fulda",
-      "context": [],
+      "context": [
+        {
+          "source": "hs-fulda-bb",
+          "location": "S. 145 (PDF-S. 145) · Haftung der Träger",
+          "extract": "Im Innenverhältnis haften der Landkreis Fulda zu 65 vom Hundert und die Stadt Fulda zu 35 vom Hundert",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -8262,9 +8358,10 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "hs-rechnungshof",
-            "location": "S. 3 (PDF-S. 8) · Fn. 3",
-            "extract": "Träger der Frankfurter Sparkasse ist keine kommunale Körperschaft, sondern die Landesbank Hessen-Thüringen Girozentrale."
+            "source": "ffm-gb-2025",
+            "location": "S. 94 (PDF-S. 94) · Grundlagen",
+            "extract": "Die Landesbank Hessen-Thüringen Girozentrale, Frankfurt am Main und Erfurt, ist alleiniger Träger der Frankfurter Sparkasse.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -8304,16 +8401,6 @@
             "location": "S. 228 (PDF-S. 230)",
             "extract": "Frankfurter Sparkasse Landesbank Hessen-Thüringen 100.000.315,00 100,00",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "note": {
-        "value": "Die Frankfurter Sparkasse hat keinen kommunalen Träger, Träger ist die Helaba. Das nennt der Rechnungshof mit Stand März 2018, die Quote von 100 % ist zum 31.12.2025 belegt.",
-        "evidence": [
-          {
-            "source": "hs-rechnungshof",
-            "location": "S. 3 (PDF-S. 8) · Fn. 3",
-            "extract": "Träger der Frankfurter Sparkasse ist keine kommunale Körperschaft, sondern die Landesbank Hessen-Thüringen Girozentrale."
           }
         ]
       }
@@ -8859,15 +8946,32 @@
         "value": true,
         "evidence": [
           {
-            "source": "helaba-he-beteiligungsbericht-2025",
-            "location": "S. 234 (PDF-S. 236)",
-            "extract": "Frankfurter Sparkasse 300.400,00 40,00",
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "GmbH & Co. KG1 am Main 10,00 4.219 221",
             "asOf": "2025-12-31"
           }
         ]
       },
       "quote": {
-        "value": 4000,
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "GmbH & Co. KG1 am Main 10,00 4.219 221",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 216 · PDF-S. 110",
+            "extract": "216 Sparkassen-Marktservice Beteiligungs GmbH & Co. KG, Frankfurt am Main 50,00 40,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 des Landes Hessen nennt für die Frankfurter Sparkasse 300.400 Euro und 40 %. Sie selbst nennt 10 %, und die Helaba nennt 50 % im Konzern, davon 40 % unmittelbar. Vermutlich sind im Landesbericht die Anteile der Frankfurter Sparkasse und der HTSD vertauscht.",
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
@@ -8880,19 +8984,72 @@
             "location": "Anteilsbesitz Nr. 216 · PDF-S. 110",
             "extract": "216 Sparkassen-Marktservice Beteiligungs GmbH & Co. KG, Frankfurt am Main 50,00 40,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "GmbH & Co. KG1 am Main 10,00 4.219 221",
+            "asOf": "2025-12-31"
           }
-        ],
-        "conflict": {
-          "question": "Hält die Frankfurter Sparkasse 40 % oder 10 % an der Gesellschaft?",
-          "checks": {
-            "entity": "Beide Quellen nennen die Sparkassen-Marktservice Beteiligungs GmbH & Co. KG.",
-            "asOf": "Beide Berichte gelten zum 31.12.2025.",
-            "basis": "Das Land nennt für die Frankfurter Sparkasse 300.400 Euro und 40 %. Die Helaba nennt 50 % im Konzern und davon 40 % unmittelbar; für ihre Tochter bleiben 10 %.",
-            "rounding": "10 % und 40 % lassen sich nicht durch Rundung vereinbaren."
+        ]
+      }
+    },
+    {
+      "id": "frankfurter-sparkasse-neue-leben-pensionskasse",
+      "source": "frankfurter-sparkasse",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG1 Hamburg 3,20 31.976 800",
+            "asOf": "2025-12-31"
           }
-        }
+        ]
       },
-      "open": "Land Hessen und Helaba widersprechen sich. Vermutlich sind im Beteiligungsbericht des Landes die Anteile der Frankfurter Sparkasse und der HTSD vertauscht."
+      "quote": {
+        "value": 320,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "neue leben Pensionskasse AG1 Hamburg 3,20 31.976 800",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nassauische-sparkasse-neue-leben-pensionskasse",
+      "source": "nassauische-sparkasse",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hs-naspa-gb",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 72",
+            "extract": "neue leben Pensionskasse AG Hamburg 4,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 470,
+        "evidence": [
+          {
+            "source": "hs-naspa-gb",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 72",
+            "extract": "neue leben Pensionskasse AG Hamburg 4,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -8903,7 +9060,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-27",
       "universe": "Sparkassen mit Sitz in Hessen zum 31.12.2025: 31 Institute der DSGV-Rangliste 2025 mit Verbandskürzel SGVHT.",
-      "reason": "31 von 31 Sparkassen sind mit Trägern und SGVHT-Mitgliedschaft erfasst, sechs mit Anteil am SGVHT. Offen sind 25 Anteile am SGVHT und die meisten Anteile an den Zweckverbänden. Stimm- und Organrechte sind nicht erfasst.",
+      "reason": "31 von 31 Sparkassen sind mit Trägern und SGVHT-Mitgliedschaft erfasst, sieben mit Anteil am SGVHT. Offen sind 24 Anteile am SGVHT und die meisten Anteile an den Zweckverbänden. Stimm- und Organrechte sind nicht erfasst.",
       "evidence": [
         {
           "source": "st-dsgv-rangliste-2025",
@@ -9096,7 +9253,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-27",
       "universe": "Förderinstitut, Bausparkasse, Banktöchter, Bürgschaftsbank und Beteiligungsgesellschaften nach dem Anteilsbesitz der Helaba und dem Beteiligungsbericht 2025 des Landes Hessen.",
-      "reason": "Offen sind die weiteren Gesellschafter von Bürgschaftsbank und MBG H, acht Quoten an der S-International Mittelhessen und ein Widerspruch beim Sparkassen-Marktservice.",
+      "reason": "Offen sind die weiteren Gesellschafter von Bürgschaftsbank und MBG H und acht Quoten an der S-International Mittelhessen.",
       "evidence": [
         {
           "source": "helaba-bericht-2025",
