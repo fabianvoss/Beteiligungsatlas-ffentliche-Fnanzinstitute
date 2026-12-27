@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { surroundingNet } from "../src/around.ts";
 import { room, split, type Member } from "../src/circle.ts";
 import { atlas } from "../src/model.ts";
+import type { Point } from "../src/point.ts";
 import { sky } from "../src/sky.ts";
 import {
   calculatedLines,
@@ -52,8 +53,12 @@ test("Im Kreis stehen gleiche Arten beisammen, darin der höchste Anteil zuerst"
     ],
     { a: 300, b: 200, spacing: 10 },
   );
-  // Clockwise from the bottom, where the circle of owners alone starts at the top.
-  const turn = [...places.keys()];
+  // Owners alone fill the whole circle, clockwise from the top.
+  const turned = ([, { x, y }]: [string, Point]) =>
+    (Math.atan2(y, x) + 2.5 * Math.PI) % (2 * Math.PI);
+  const turn = [...places]
+    .sort((a, b) => turned(a) - turned(b))
+    .map(([id]) => id);
   assert.deepEqual(turn, [
     "viel",
     "a",
@@ -89,6 +94,7 @@ test("Auch berechnete Anteile zählen für die Reihenfolge", () => {
         source: "ni",
         target: "nordlb",
         value: "58,11 %",
+        share: 58.11,
         before: "mindestens",
         title: "Titel",
         kind: "Kapitalbeteiligung",

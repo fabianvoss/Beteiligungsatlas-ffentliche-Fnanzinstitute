@@ -61,3 +61,36 @@ for (const count of [undefined, 1300])
     );
     expect(flaws).toEqual([]);
   });
+
+test("Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen", async ({
+  page,
+}) => {
+  const { stars, all } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return { stars: map.stars(), all: map.ids.length };
+  }, screen(page));
+  expect(stars).toBe(all);
+});
+
+test("Auch eine blasse Linie im Umfeld lässt sich öffnen, wo sie allein liegt", async ({
+  page,
+}) => {
+  const { lines, share } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.pale("NORD/LB");
+  }, screen(page));
+  expect(lines).toBeGreaterThan(5);
+  // Most of the free space still opens nothing.
+  expect(share).toBeLessThan(0.25);
+});
+
+test("Weitab von der letzten Auswahl fehlt keine ihrer Linien", async ({
+  page,
+}) => {
+  const { drawn, other } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.trace("SGVSH", "DSGV e.V.");
+  }, screen(page));
+  expect(drawn).toBeGreaterThan(1000);
+  expect(other).toBe(0);
+});

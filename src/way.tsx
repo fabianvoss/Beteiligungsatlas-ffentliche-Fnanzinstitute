@@ -20,7 +20,8 @@ import {
   stepFigure,
 } from "./model.ts";
 import { category, lineKind, relationshipColors } from "./symbols.ts";
-import { Edge, Markers, textWidth } from "./map.tsx";
+import { textWidth } from "./lettering.ts";
+import { Edge, Markers } from "./map.tsx";
 import { listen } from "./gestures.ts";
 import { layoutWay } from "./way-layout.ts";
 import type { Point } from "./point.ts";

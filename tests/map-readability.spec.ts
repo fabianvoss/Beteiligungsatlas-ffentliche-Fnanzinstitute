@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { choose, settled, toggleFilters, zoom } from "./controls.ts";
-import { drawn, onLine } from "./map.ts";
+import { arrow, drawn, onLine } from "./map.ts";
 import { pathToFileURL } from "node:url";
 
 test("Sicherungsreserve und FIDES Beta bleiben beim Verkleinern als Institutionen erkennbar, bis der Himmel alle zeigt", async ({
@@ -245,4 +245,61 @@ test("Eine Linie zwischen zwei Nachbarn hat Vorrang vor denen aus dem Hintergrun
     await expect(dialog).toContainText("NORD/LB");
     await dialog.getByRole("button", { name: "Schließen" }).click();
   }
+});
+
+test("Auch ohne Auswahl zeigen Linien aus der Nähe Art und Richtung", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(
+    (process.env.ATLAS_URL || pathToFileURL("dist/index.html").href) +
+      "?datenstand=nordlb-2025-12-31",
+  );
+  await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
+    0,
+  );
+  for (const owner of ["HanBG", "SVN", "SZV", "FIDES Delta"]) {
+    const { color, dash } = await drawn(page, owner, "NORD/LB");
+    expect(dash).toBe("solid");
+    // The blue of capital shares.
+    expect(color[2]).toBeGreaterThan(color[0] + 60);
+    expect(await arrow(page, owner, "NORD/LB")).toBe("NORD/LB");
+  }
+});
+
+test("Die höchsten Anteile bekommen auch im vollen Kreis einen Namen", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  await choose(page, "SGVHT");
+  for (const name of ["Helaba", "SV Holding Stuttgart"])
+    await expect(
+      network.getByRole("button", { name, exact: true }).locator("span"),
+    ).toBeVisible();
+});
+
+test("Zurück führt nach dem Herauszoomen auf den Weg davor", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+  await choose(page, "Helaba");
+  await choose(page, "DSGV e.V.");
+  for (let i = 0; i < 16 && (await chosen.count()); i++) {
+    await zoom(page, "out");
+    await settled(page);
+  }
+  await expect(chosen).toHaveCount(0);
+  await choose(page, "NORD/LB");
+  for (const name of ["DSGV e.V.", "Helaba"]) {
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    await expect(chosen).toContainText(name);
+  }
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(chosen).toHaveCount(0);
 });

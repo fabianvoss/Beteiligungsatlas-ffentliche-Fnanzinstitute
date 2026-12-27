@@ -11,7 +11,7 @@ import type { Graph } from "./atlas.ts";
 import { listen } from "./gestures.ts";
 import type { TotalNet } from "./holdings.tsx";
 import type { Navigation } from "./navigation.ts";
-import type { Point } from "./point.ts";
+import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
 import { categories } from "./symbols.ts";
@@ -39,7 +39,7 @@ export function Network({
   holdings,
   select,
 }: {
-  /** The whole net. Where its institutions stand never depends on a filter. */
+  /** The whole net. The sky shows it, whatever a filter hides. */
   full: Graph;
   /** The same without what a filter hides. */
   graph: Graph;
@@ -70,6 +70,15 @@ export function Network({
           )
         : [],
     [focus, holdings, recorded],
+  );
+
+  /** Whoever has a line, recorded or calculated. */
+  const linked = useMemo(
+    () =>
+      new Set(
+        [...full.relationships, ...own].flatMap((r) => [r.source, r.target]),
+      ),
+    [full, own],
   );
 
   const openLine = (line: Line) =>
@@ -169,7 +178,10 @@ export function Network({
         calculated: !!holdings,
         // Its mark would be mistaken for a share in the calculated views.
         previous: holdings ? undefined : history.at(-1)?.focus,
-        foot: holdings && matchMedia("(max-width: 760px)").matches ? note : 0,
+        foot:
+          holdings && matchMedia(`(max-width: ${phoneWidth}px)`).matches
+            ? note
+            : 0,
       },
       aim,
     );
@@ -181,12 +193,7 @@ export function Network({
     [full],
   );
 
-  const style = (box: {
-    left: number;
-    top: number;
-    right: number;
-    bottom: number;
-  }) => ({
+  const style = (box: Rect) => ({
     left: box.left,
     top: box.top,
     width: box.right - box.left,
@@ -224,14 +231,15 @@ export function Network({
           {institutions.map(({ id, x, y, size, symbol, pale, name }) => (
             <button
               key={id}
+              // The two others only tell the tests what is drawn.
               className={
-                "planet" +
-                (symbol ? "" : " point") +
-                (pale ? " fade" : "") +
-                (id === history.at(-1)?.focus && !holdings ? " previous" : "")
+                "planet" + (symbol ? "" : " point") + (pale ? " fade" : "")
               }
               style={{ left: x, top: y, width: size, height: size }}
-              aria-label={byId.get(id)!.short}
+              aria-label={
+                byId.get(id)!.short +
+                (linked.has(id) ? "" : ", noch ohne erfasste Beziehungen")
+              }
               aria-pressed={id === scene!.focus}
               onClick={() => choose(id)}
               onFocus={() => setHint(picture.current!.hint(id))}

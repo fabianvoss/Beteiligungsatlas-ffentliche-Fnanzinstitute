@@ -9,7 +9,7 @@ type Kind = Institution["kind"];
 const size = 128;
 const middle = size / 2;
 
-/** The share of a symbol's tile that is left for its glow. */
+/** How many times as wide as its symbol a tile is, to leave room for its glow. */
 export const glow = 1.5;
 
 export type Sprites = {

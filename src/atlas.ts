@@ -432,6 +432,7 @@ export type Institution = {
   id: string;
   short: string;
   kind: z.infer<typeof institution>["kind"];
+  type?: z.infer<typeof institution>["type"];
 };
 export type Relationship = {
   id: string;

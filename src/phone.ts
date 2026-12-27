@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { phoneWidth } from "./point.ts";
 
 /** Whether the window is at most as wide as this, in pixels. */
 function upTo(width: number) {
@@ -12,8 +13,8 @@ function upTo(width: number) {
 
 /**
  * Whether some controls stand elsewhere because the screen is as narrow as a
- * phone. The same width as in the styles.
+ * phone.
  */
-export const usePhone = upTo(760);
+export const usePhone = upTo(phoneWidth);
 /** Whether some symbols stand without their text, see the styles. */
 export const useNarrow = upTo(1200);

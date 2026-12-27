@@ -18,16 +18,22 @@ export function useNavigation() {
   /** Where the map stands, and whether it was moved. It lives longer than it. */
   const standing = useRef<{ place: Place; away: boolean }>(undefined);
   function visit(next: View) {
+    left.current = undefined;
     if (next.aim !== "here") standing.current = undefined;
     change(next);
   }
   const [history, setHistory] = useState<Stop[]>([]);
+  /** The focus that zooming out left. "Zurück" leads to it from the next one. */
+  const left = useRef<string>(undefined);
   /** Stands above the focus, so "Zurück" leaves it first. */
   const [way, setWay] = useState<Way>();
   function focus(id: string) {
     setWay(undefined);
     const { current } = standing;
-    if (view.focus !== id || current?.away)
+    if (!view.focus && left.current) {
+      if (left.current !== id)
+        setHistory([...history, { focus: left.current }]);
+    } else if (view.focus !== id || current?.away)
       setHistory([...history, { focus: view.focus, place: current?.place }]);
     visit({ focus: id, aim: "home" });
   }
@@ -51,7 +57,9 @@ export function useNavigation() {
   /** Zooming left the focus, or found the last one again. */
   function zoomed(focus: string | undefined) {
     setWay(undefined);
+    const last = view.focus;
     visit({ focus, aim: "here" });
+    if (!focus) left.current = last;
   }
   /** What the net around the focus shows. Independent of the history. */
   const [sight, setSight] = useState<Sight>("direct");

@@ -2,12 +2,6 @@
 import { relationshipKinds, type RelationshipKind } from "./atlas.ts";
 import { relationshipColors } from "./symbols.ts";
 
-const context = document.createElement("canvas").getContext("2d")!;
-export function textWidth(text: string, font: string) {
-  context.font = font;
-  return context.measureText(text).width;
-}
-
 const markerId = (set: string, kind: RelationshipKind) =>
   set + "-" + relationshipKinds.indexOf(kind);
 

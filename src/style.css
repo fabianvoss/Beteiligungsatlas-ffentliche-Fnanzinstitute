@@ -318,6 +318,17 @@ main {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
+@media (hover: hover) {
+  .overlay .planet:hover {
+    box-shadow:
+      inset 0 0 14px #ffffff3d,
+      0 0 26px #88baff80;
+  }
+  .overlay .quote:not(.unlabeled):hover {
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #88baff80;
+  }
+}
 /* While the map moves, they do not follow it, and a tap goes by the picture. */
 .viewport[aria-busy="true"] .overlay button {
   pointer-events: none;
@@ -454,7 +465,7 @@ main {
 .way .space .planet.listed:not([aria-pressed="true"]):before {
   display: none;
 }
-.way .space .planet.listed > span:not(.map-tooltip) {
+.way .space .planet.listed > span {
   max-width: var(--room);
   font-size: 14px;
   line-height: 17px;
@@ -478,7 +489,7 @@ main {
   .way .space .planet.listed:not([aria-pressed="true"]) {
     height: 40px;
   }
-  .way .space .planet.listed > span:not(.map-tooltip) {
+  .way .space .planet.listed > span {
     font-size: 12px;
     line-height: 14px;
   }
@@ -496,7 +507,7 @@ main {
   .way .space .planet.listed:not([aria-pressed="true"]) {
     height: 32px;
   }
-  .way .space .planet.listed > span:not(.map-tooltip) {
+  .way .space .planet.listed > span {
     font-size: 11.5px;
   }
 }

@@ -1,5 +1,9 @@
 // How wide names are and where they break.
-import { textWidth } from "./map.tsx";
+const context = document.createElement("canvas").getContext("2d")!;
+export function textWidth(text: string, font: string) {
+  context.font = font;
+  return context.measureText(text).width;
+}
 
 export const nameFont = "500 12px Plex, Arial, sans-serif";
 export const figureFont = "400 11px Plex, Arial, sans-serif";

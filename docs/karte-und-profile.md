@@ -8,15 +8,15 @@ Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der K
 
 Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Sterne und Symbole zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung, bei den einzeln anwählbaren auch beim Tastaturfokus. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
-Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang.
+Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
 
-Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt.
+Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
 
 ### Am Rechner
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 1050 px Breite stehen die Schalter dort ohne Beschriftung.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
@@ -35,19 +35,19 @@ Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch
 
 ## Anordnung
 
-Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Himmel), `src/spread.ts` (Platz aus der Nähe), `src/circle.ts` und `src/surroundings.ts` (Auswahl und Umgebung), `src/picture.ts` (Kamera und Zeichnung).
+Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Himmel), `src/spread.ts` (Platz aus der Nähe), `src/circle.ts` (Auswahl), `src/around.ts` (Umgebung), `src/surroundings.ts` (Linien und Nachbarn je Ansicht), `src/picture.ts` (Kamera und Zeichnung).
 
 ### Himmel
 
-Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt den erfassten und eingeblendeten Verbindungen: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Ohne belegten Sitz folgt die Lage allein den Verbindungen. Derselbe Bestand ergibt immer dasselbe Bild.
+Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen, auch wenn ein Filter sie ausblendet: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Ohne belegten Sitz folgt die Lage allein den Verbindungen. Derselbe Bestand ergibt immer dasselbe Bild.
 
-Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind zart. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
+Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 
 Beim Herangehen wird jeder Stern für sich zum Symbol, sobald um ihn herum Platz ist, große Knotenpunkte zuerst. Gedrängte Stellen gehen dabei weiter auseinander als leere. Ganz nah hat jede Institution im Bild Symbol und Namen, ohne dass sich etwas überdeckt, auch bei 1.300 Institutionen. Prozentzahlen erscheinen an der Institution in der Bildmitte. Kleine Netze wie der historische Bestand zeigen Symbole und Namen von Anfang an.
 
 ### Auswahl
 
-Um die Auswahl stehen ihre Nachbarn auf einem geteilten Kreis, für jede Art der Institution ein Abschnitt, darin nach Anteil und Name. Die Reihenfolge hängt nur von diesen drei Angaben ab. Neue Daten an anderer Stelle ändern sie also nicht. Bei vielen Nachbarn hat der Kreis mehrere Reihen. Das gilt in „Unmittelbar“, „Einfluss“ und „Vermögen“ gleich.
+Um die Auswahl stehen ihre Nachbarn auf einem geteilten Kreis, Eigentümer oben, Beteiligungen unten. Beide Hälften haben für jede Art der Institution einen Abschnitt, darin geht es nach Anteil und Name. Die Reihenfolge hängt nur von diesen Angaben ab. Neue Daten an anderer Stelle ändern sie also nicht. Bei vielen Nachbarn hat der Kreis mehrere Reihen. Das gilt in „Unmittelbar“, „Einfluss“ und „Vermögen“ gleich.
 
 Der Anteil steht unter dem Namen des Nachbarn, sonst auf der Linie. Reicht der Platz nicht, bekommen die höchsten Anteile zuerst ihren Namen. Herangehen zeigt die übrigen, ein Hinweis unter dem Netz sagt das und nennt das Profil. Jede Linie lässt sich auch ohne sichtbare Zahl öffnen und nennt Vorleseprogrammen ihren Wert.
 

@@ -2,10 +2,10 @@
 // from the connections, and the Land of its seat gently pulls it its way.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
-import type { Point } from "./point.ts";
+import type { Point, Rect } from "./point.ts";
 
 /** A faint cloud where it is dense. */
-export type Glow = Point & {
+type Cloud = Point & {
   r: number;
   alpha: number;
   warm?: boolean;
@@ -15,8 +15,8 @@ export type Glow = Point & {
 export type Sky = {
   positions: Map<string, Point>;
   neighbors: Map<string, Set<string>>;
-  glows: Glow[];
-  box: { left: number; right: number; top: number; bottom: number };
+  clouds: Cloud[];
+  box: Rect;
 };
 
 const golden = 2.39996;
@@ -262,7 +262,7 @@ function arrange(
 }
 
 /** Mist where the stars crowd. */
-function mist(positions: Map<string, Point>, radius: number): Glow[] {
+function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   const points = [...positions.values()];
   const counted = points
     .map((p) => ({
@@ -271,13 +271,13 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
     }))
     .sort((a, b) => b.n - a.n);
   const most = counted[0]?.n;
-  const glows: Glow[] = [];
+  const clouds: Cloud[] = [];
   for (const { p, n } of counted) {
     if (n < 4) break;
-    if (glows.some((g) => Math.hypot(g.x - p.x, g.y - p.y) < radius * 0.8))
+    if (clouds.some((g) => Math.hypot(g.x - p.x, g.y - p.y) < radius * 0.8))
       continue;
     const dense = n / most;
-    glows.push({
+    clouds.push({
       x: p.x,
       y: p.y,
       r: radius * (1.4 + dense),
@@ -288,11 +288,13 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
   // A wide faint veil joins the crowds into one body.
   for (const { p, n } of counted) {
     if (
-      glows.some((g) => g.wide && Math.hypot(g.x - p.x, g.y - p.y) < radius * 3)
+      clouds.some(
+        (g) => g.wide && Math.hypot(g.x - p.x, g.y - p.y) < radius * 3,
+      )
     )
       continue;
     if (n < 3) break;
-    glows.push({
+    clouds.push({
       x: p.x,
       y: p.y,
       r: radius * 5.5,
@@ -300,7 +302,7 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
       wide: true,
     });
   }
-  return glows;
+  return clouds;
 }
 
 /** `seat` gives the direction in which an institution has its seat. */
@@ -366,7 +368,7 @@ export function sky(
   return {
     positions,
     neighbors,
-    glows: mist(positions, rms * 0.16),
+    clouds: mist(positions, rms * 0.16),
     box: boxOf(positions),
   };
 }

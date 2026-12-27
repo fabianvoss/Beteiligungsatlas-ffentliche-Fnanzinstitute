@@ -1,10 +1,11 @@
-// The map as one picture with one camera. Where an institution stands depends
-// on the selection and the zoom alone, so nothing jumps while zooming, and
+// The map as one picture with one camera. In the sky an institution always
+// stands in the same place. Around a selection its place depends on the
+// selection and the lines shown. Zooming only parts them, so nothing jumps, and
 // moving the picture rearranges nothing.
 import { surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
-import type { Point } from "./point.ts";
+import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import { boxOf, direction, neighborsOf, sky, type Sky } from "./sky.ts";
@@ -14,13 +15,12 @@ import { membersOf, type Line } from "./surroundings.ts";
 import { relationshipColors } from "./symbols.ts";
 
 type Camera = Point & { k: number };
-export type Rect = { left: number; top: number; right: number; bottom: number };
 
 /** A camera independent of the screen: the zoom counts from the whole sky. */
 export type Place = Point & { zoom: number; upright: boolean };
 
 /** What the picture shows. */
-export type Shown = {
+type Shown = {
   /** All recorded lines that no filter hides. */
   recorded: Line[];
   focus?: string;
@@ -36,7 +36,7 @@ export type Shown = {
 /** Where the camera goes with it. */
 export type Aim = "opening" | "home" | "here" | Place;
 
-export type Placed = Point & {
+type Placed = Point & {
   id: string;
   /** Full symbol or only a point of light. */
   symbol: boolean;
@@ -133,7 +133,7 @@ const square = ({ x, y }: Point, r: number): Rect => ({
 const holds = (b: Rect, { x, y }: Point) =>
   x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
 /** How far the nearest other point is, by the longer of both directions. */
-function apart(p: Point, all: Point[]) {
+function distance(p: Point, all: Point[]) {
   let least = Infinity;
   for (const o of all)
     if (o !== p)
@@ -152,8 +152,8 @@ function off(p: Point, a: Point, b: Point) {
   const t = clamp(((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1));
   return Math.hypot(a.x + x * t - p.x, a.y + y * t - p.y);
 }
-/** Whether a line passes through a rectangle. */
-function crosses(a: Point, b: Point, r: Rect) {
+/** Between which parts of its way a line passes through a rectangle. */
+function passage(a: Point, b: Point, r: Rect): [number, number] | undefined {
   let from = 0,
     to = 1;
   for (const [start, way, low, high] of [
@@ -161,7 +161,7 @@ function crosses(a: Point, b: Point, r: Rect) {
     [a.y, b.y - a.y, r.top, r.bottom],
   ]) {
     if (Math.abs(way) < 1e-9) {
-      if (start < low || start > high) return false;
+      if (start < low || start > high) return;
       continue;
     }
     const s = (low - start) / way,
@@ -169,7 +169,31 @@ function crosses(a: Point, b: Point, r: Rect) {
     from = Math.max(from, Math.min(s, t));
     to = Math.min(to, Math.max(s, t));
   }
-  return from < to;
+  if (from < to) return [from, to];
+}
+const crosses = (a: Point, b: Point, r: Rect) => !!passage(a, b, r);
+/**
+ * The head of an arrow that ends so many pixels before `to`, and before the
+ * name there.
+ */
+function arrow(
+  path: Path2D,
+  from: Point,
+  to: Point,
+  clearance: number,
+  name?: Rect,
+) {
+  const d = Math.hypot(to.x - from.x, to.y - from.y);
+  if (d < 70) return;
+  const met = name && passage(from, to, name);
+  if (met) clearance = Math.max(clearance, d * (1 - met[0]) + 4);
+  const ux = (to.x - from.x) / d,
+    uy = (to.y - from.y) / d;
+  const x = to.x - ux * clearance,
+    y = to.y - uy * clearance;
+  path.moveTo(x - ux * 7 - uy * 4, y - uy * 7 + ux * 4);
+  path.lineTo(x, y);
+  path.lineTo(x - ux * 7 + uy * 4, y - uy * 7 - ux * 4);
 }
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -191,6 +215,8 @@ const rowsOf = (line: Line): Row[] => [
   ...(line.after ? [{ text: line.after, line }] : []),
 ];
 
+/** How wide a name may get in pixels before it breaks. */
+const nameWidth = 92;
 /** Out of this many times the whole sky, the focus is left. */
 const leaving = 1.25;
 /** A figure takes the color of its line, a little lighter. */
@@ -337,7 +363,7 @@ export class Picture {
     return { x: this.width / 2, y: (this.height - this.foot) / 2 };
   }
   private get narrow() {
-    return this.width <= 760;
+    return this.width <= phoneWidth;
   }
   private degree(id: string) {
     return this.sky.neighbors.get(id)!.size;
@@ -345,7 +371,10 @@ export class Picture {
 
   /** What symbol, name and figure of an institution take up. */
   private extent = (id: string): Extent => {
-    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const lines = this.text.wrap(
+      hyphenated(this.byId.get(id)!.short),
+      nameWidth,
+    );
     const lone = !this.degree(id);
     const wide = Math.max(
       this.text.measure("100,00 %", figureFont),
@@ -588,7 +617,10 @@ export class Picture {
   }
   /** What a neighbor takes up with its name and figures under its symbol. */
   private under(id: string, rows: Row[]): Extent {
-    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const lines = this.text.wrap(
+      hyphenated(this.byId.get(id)!.short),
+      nameWidth,
+    );
     const { small } = this.sizes;
     return {
       half: Math.max(small / 2 + 1, this.widthOf(lines, rows) / 2),
@@ -654,12 +686,24 @@ export class Picture {
       [x - slant - w, y + slant, "right"],
       [x + slant, y - slant - h, "left"],
       [x - slant - w, y - slant - h, "right"],
+      // Between those, where a neighbor would go without a name.
+      [x - radius, y + gap, "left"],
+      [x + radius - w, y + gap, "right"],
+      [x - radius, y - gap - h, "left"],
+      [x + radius - w, y - gap - h, "right"],
+      [x + gap, y - radius, "left"],
+      [x - gap - w, y - radius, "right"],
+      [x + gap, y + radius - h, "left"],
+      [x - gap - w, y + radius - h, "right"],
     ];
   }
 
   private freeSides(id: string, places: Map<string, Point>) {
     const middle = { x: 0, y: 0 };
-    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const lines = this.text.wrap(
+      hyphenated(this.byId.get(id)!.short),
+      nameWidth,
+    );
     const w = this.widthOf(lines, []),
       h = textOf({ lines, rows: [] });
     const passed = this.spots(middle, this.sizes.large / 2 + 4, w, h).map(
@@ -842,7 +886,27 @@ export class Picture {
       const d = off(p, from, to) + (own ? 0 : 3);
       if (d < best) [best, line] = [d, other];
     }
+    line ??= this.paleLine(p, last);
     return line && { line };
+  }
+  /** A pale line far from others, so that a tap beside it opens nothing. */
+  private paleLine(p: Point, { positions, morph }: Frame) {
+    const { active } = this;
+    if (!active || morph < 0.9) return;
+    const focus = positions.get(active.id)!;
+    let found: Line | undefined;
+    let best = Infinity,
+      next = Infinity;
+    for (const line of this.shown.recorded) {
+      const { source, target } = line;
+      if (source === active.id || target === active.id) continue;
+      const [a, b] = this.ends(line, positions);
+      if (!this.visible(a, b) || !this.remote(focus, a, b)) continue;
+      const d = off(p, a, b);
+      if (d < best) [found, best, next] = [line, d, best];
+      else next = Math.min(next, d);
+    }
+    return best < 7 && next > best + 7 ? found : undefined;
   }
 
   /** What a pointer on an institution tells, if the picture doesn't. */
@@ -903,7 +967,7 @@ export class Picture {
       .flatMap((o) => {
         const at = this.tapping(o, set);
         // Where others lie this close, there is room once one comes closer.
-        if (!at || (!(active && o.own) && apart(at, set) < 3)) return [];
+        if (!at || (!(active && o.own) && distance(at, set) < 3)) return [];
         set.push(at);
         const { part: _, ...open } = o;
         return [{ ...open, at }];
@@ -911,7 +975,7 @@ export class Picture {
     // None reaches the middle of another, also once the browser has rounded
     // both to whole pixels.
     for (const { at, ...o } of bare) {
-      const half = Math.max(1, Math.min(12, apart(at, set) - 2));
+      const half = Math.max(1, Math.min(12, distance(at, set) - 2));
       lines.push({ ...o, box: square(at, half), figure: false });
     }
     return {
@@ -979,7 +1043,7 @@ export class Picture {
         const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
         const t = mix(start, end, way);
         const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-        const room = apart(p, set);
+        const room = distance(p, set);
         if (room <= best) continue;
         const hit = this.hit(p);
         if (hit && "line" in hit && hit.line === line)
@@ -1345,7 +1409,7 @@ export class Picture {
       const seen = this.seen.get(item.id);
       const name = hyphenated(this.byId.get(item.id)!.short);
       const avoid = leave();
-      const wraps = own && !chosen && !narrow ? [150, 92] : [92];
+      const wraps = own && !chosen && !narrow ? [150, nameWidth] : [nameWidth];
       for (const wrap of wraps) {
         const lines = this.text.wrap(name, wrap);
         const w = this.widthOf(lines, rows),
@@ -1366,7 +1430,7 @@ export class Picture {
           if (avoid.some((t) => overlaps(box, t))) continue;
           // Under its symbol its room is kept, elsewhere it leaves theirs to
           // the others.
-          if (sure && (i !== 2 || wrap !== 92)) {
+          if (sure && (i !== 2 || wrap !== nameWidth)) {
             let covers = false;
             for (const [other, room] of kept)
               if (other !== item && !labels.has(other) && overlaps(box, room)) {
@@ -1417,7 +1481,7 @@ export class Picture {
           const label = labels.get(other);
           if (!label || Math.abs(other.x - item.x) > 200) continue;
           if (Math.abs(other.y - item.y) > 120) continue;
-          const kept = { taken: [...taken], names: [...names] };
+          const before = { taken: [...taken], names: [...names] };
           const side = this.seen.get(other.id)!.side;
           for (const list of [taken, names])
             list.splice(
@@ -1432,8 +1496,8 @@ export class Picture {
           if (labels.has(item) && labels.has(other)) break;
           labels.delete(item);
           labels.set(other, label);
-          taken.splice(0, taken.length, ...kept.taken);
-          names.splice(0, names.length, ...kept.names);
+          taken.splice(0, taken.length, ...before.taken);
+          names.splice(0, names.length, ...before.names);
           this.seen.get(other.id)!.side = side;
           const seen = this.seen.get(item.id);
           if (seen) seen.side = at;
@@ -1475,9 +1539,15 @@ export class Picture {
         // Outward from the selection.
         const dx = item.x - focus.x,
           dy = item.y - focus.y;
-        if (Math.abs(dx) < (narrow ? 45 : 70))
-          return dy < 0 ? [3, 0, 1, 6, 7, 2] : [2, 0, 1, 4, 5, 3];
-        return dx > 0 ? [0, 2, 3, 4, 6, 1, 5, 7] : [1, 2, 3, 5, 7, 0, 4, 6];
+        const order =
+          Math.abs(dx) < (narrow ? 45 : 70)
+            ? dy < 0
+              ? [3, 0, 1, 6, 7, 2]
+              : [2, 0, 1, 4, 5, 3]
+            : dx > 0
+              ? [0, 2, 3, 4, 6, 1, 5, 7]
+              : [1, 2, 3, 5, 7, 0, 4, 6];
+        return [...order, 8, 9, 10, 11, 12, 13, 14, 15];
       }
     }
     // Under the symbol is where room is made for it.
@@ -1643,7 +1713,7 @@ export class Picture {
     below.globalCompositeOperation = "destination-over";
     const haze = (1 - morph) * (1 - this.opened(camera.k));
     if (haze > 0.01)
-      for (const cloud of this.sky.glows) {
+      for (const cloud of this.sky.clouds) {
         const p = this.onScreen(cloud);
         const r = cloud.r * camera.k;
         below.globalAlpha = cloud.alpha * haze;
@@ -1742,8 +1812,9 @@ export class Picture {
         ? this.light
         : 0;
     const dot = 1 - symbol;
-    // A point never stands on a name.
+    // Around a selection, no pale point stands on a name. The sky shows all.
     const covered = () => {
+      if (!active || morph < 0.5) return false;
       const box = square(item, 4);
       return names.some((name) => overlaps(box, name));
     };
@@ -1788,7 +1859,7 @@ export class Picture {
     }
   }
 
-  private lines({ positions, clear, morph }: Frame) {
+  private lines({ positions, clear, morph, labels }: Frame) {
     const {
       below: ctx,
       width,
@@ -1800,67 +1871,72 @@ export class Picture {
       active,
     } = this;
     const ks = this.fit();
-    const base = new Path2D(),
-      orbit = new Path2D(),
-      pale = new Path2D(),
-      faint = new Path2D(),
-      told = new Path2D();
-    // Between two neighbors a line keeps its color.
-    const among: [Line, Point, Point][] = [];
+    const near =
+      this.close === 1 ? 1 : smooth(Math.log(camera.k / ks) / Math.log(6));
+    // From afar the lines are so faint that the shape speaks.
+    const alphas = {
+      base: mix(0.045, this.few ? 0.7 : 0.3, near),
+      orbit: mix(0.13, this.few ? 0.7 : 0.36, near),
+      pale: 0.13,
+      faint: 0.035,
+      told: 0.34,
+      among: 0.36,
+    };
+    type Role = keyof typeof alphas;
+    const paths = new Map<string, { role: Role; line: Line; path: Path2D }>();
+    let among = 0;
+    const { small, large } = this.sizes;
+    const names = new Map([...labels].map(([{ id }, label]) => [id, label]));
     const focus = selection && positions.get(selection.id)!;
-    const clearing = Math.min(width, height) * 0.3;
     for (const line of this.shown.recorded) {
       const { source, target } = line;
       // The lines of the selection are drawn on top.
-      if (selection && (source === selection.id || target === selection.id))
-        continue;
+      if (active && (source === active.id || target === active.id)) continue;
       const [a, b] = this.ends(line, positions);
       if (!this.visible(a, b)) continue;
-      if (
-        active &&
-        morph > 0.5 &&
+      let role: Role;
+      if (!active || morph < 0.5)
+        role =
+          this.degree(source) === 1 || this.degree(target) === 1
+            ? "orbit"
+            : "base";
+      else if (
         !this.shown.calculated &&
         active.members.has(source) &&
         active.members.has(target)
       ) {
-        among.push([line, a, b]);
-        continue;
-      }
-      const path =
-        !active || morph < 0.5
-          ? this.degree(source) === 1 || this.degree(target) === 1
-            ? orbit
-            : base
-          : Math.max(clear.get(source)!, clear.get(target)!) > 0.5
-            ? told
-            : // Lines through the middle would cross the names.
-              off(focus!, a, b) < clearing
-              ? faint
-              : pale;
+        role = "among";
+        among++;
+      } else if (Math.max(clear.get(source)!, clear.get(target)!) > 0.5)
+        role = "told";
+      // Lines through the middle would cross the names.
+      else role = this.remote(focus!, a, b) ? "pale" : "faint";
+      const key = role + line.kind;
+      let group = paths.get(key);
+      if (!group) paths.set(key, (group = { role, line, path: new Path2D() }));
+      const { path } = group;
       path.moveTo(a.x, a.y);
       path.lineTo(b.x, b.y);
+      // Where one looks closely, lines tell whom they lead to.
+      if (
+        role === "among" ||
+        role === "told" ||
+        ((role === "base" || role === "orbit") && near > 0.7)
+      )
+        arrow(
+          path,
+          a,
+          b,
+          (this.seen.get(target)?.symbol ?? 0) > 0.5 ? small / 2 + 3 : 9,
+          names.get(target),
+        );
     }
-    const stroke = (path: Path2D, alpha: number) => {
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = "#88baff";
-      ctx.lineWidth = 1;
-      ctx.stroke(path);
-    };
-    const near =
-      this.close === 1 ? 1 : smooth(Math.log(camera.k / ks) / Math.log(6));
-    // From afar the lines are so faint that the shape speaks.
-    stroke(base, mix(0.045, 0.3, near));
-    stroke(orbit, mix(0.13, 0.36, near));
-    stroke(pale, 0.13);
-    stroke(faint, 0.035);
-    stroke(told, 0.34);
-    ctx.globalAlpha = among.length > 12 ? 0.2 : 0.36;
-    for (const [line, a, b] of among) {
+    if (among > 12) alphas.among = 0.2;
+    ctx.lineWidth = 1;
+    for (const { role, line, path } of paths.values()) {
+      ctx.globalAlpha = alphas[role];
       ctx.strokeStyle = relationshipColors[line.kind];
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
+      ctx.stroke(path);
     }
     if (!selection) return;
 
@@ -1869,7 +1945,6 @@ export class Picture {
     if (alpha < 0.02) return;
     ctx.globalAlpha = alpha;
     ctx.lineWidth = mix(active ? 1.4 : 1.8, 1.2, morph);
-    const { small, large } = this.sizes;
     for (const line of selection.own) {
       const [from, to] = this.ends(line, positions);
       if (!this.visible(from, to)) continue;
@@ -1886,26 +1961,21 @@ export class Picture {
       ctx.lineTo(to.x, to.y);
       ctx.stroke();
       ctx.setLineDash([]);
-      if (active && morph > 0.5)
-        this.arrow(
+      if (active && morph > 0.5) {
+        const head = new Path2D();
+        arrow(
+          head,
           from,
           to,
           (line.target === selection.id ? large / 2 + 5 : small / 2) + 2,
+          names.get(line.target),
         );
+        ctx.stroke(head);
+      }
     }
   }
-  private arrow(from: Point, to: Point, clearance: number) {
-    const d = Math.hypot(to.x - from.x, to.y - from.y);
-    if (d < 70) return;
-    const { below: ctx } = this;
-    const ux = (to.x - from.x) / d,
-      uy = (to.y - from.y) / d;
-    const x = to.x - ux * clearance,
-      y = to.y - uy * clearance;
-    ctx.beginPath();
-    ctx.moveTo(x - ux * 7 - uy * 4, y - uy * 7 + ux * 4);
-    ctx.lineTo(x, y);
-    ctx.lineTo(x - ux * 7 + uy * 4, y - uy * 7 - ux * 4);
-    ctx.stroke();
+  /** Whether a line leaves the middle free, where the selection opens. */
+  private remote(focus: Point, a: Point, b: Point) {
+    return off(focus, a, b) >= Math.min(this.width, this.height) * 0.3;
   }
 }

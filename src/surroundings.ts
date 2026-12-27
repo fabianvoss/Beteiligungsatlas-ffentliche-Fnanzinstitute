@@ -17,9 +17,7 @@ export type Line = {
   value?: string;
   before?: string;
   after?: string;
-  /** Who, whom and how, without the figure where it stands beside it. */
-  title: string;
-  /** The same with the figure. */
+  /** Who, whom, how and how much. */
   name: string;
   /** The recorded relationship to open, otherwise the way. */
   recorded?: string;
@@ -27,7 +25,7 @@ export type Line = {
   share: number | null;
 };
 
-function sortOf({ short, kind, id }: Institution): Sort {
+function sortOf({ short, kind, type }: Institution): Sort {
   if (kind === "Kommune")
     return /^(Land)?[Kk]reis|kreis\b/.test(short)
       ? "Kreise"
@@ -35,9 +33,7 @@ function sortOf({ short, kind, id }: Institution): Sort {
         ? "Städte"
         : "Weitere Kommunen";
   if (kind === "Verband")
-    return /^ZV|zweckverband/i.test(short + " " + id)
-      ? "Zweckverbände"
-      : "Verbände";
+    return type === "Sparkassenzweckverband" ? "Zweckverbände" : "Verbände";
   if (kind === "Bank")
     return /sparkasse(?!n)/i.test(short) ? "Sparkassen" : "Banken";
   return (
@@ -59,7 +55,7 @@ export function recordedLines(graph: Graph): Line[] {
     const value = bp === null ? undefined : percent(bp);
     const association =
       edge.bp === null && bp !== null ? associationLabel(target) + " " : "";
-    const title = `${short.get(source)} → ${short.get(target)} · ${edge.kind}`;
+    const name = `${short.get(source)} → ${short.get(target)} · ${edge.kind}`;
     return {
       id,
       source,
@@ -67,8 +63,7 @@ export function recordedLines(graph: Graph): Line[] {
       kind: lineKind(edge),
       style: "recorded",
       value,
-      title,
-      name: title + (value ? " · " + association + value : ""),
+      name: name + (value ? " · " + association + value : ""),
       recorded: id,
       share: bp === null ? null : bp / 100,
     };
@@ -77,8 +72,7 @@ export function recordedLines(graph: Graph): Line[] {
 
 export function calculatedLines({ lines }: TotalNet): Line[] {
   return lines.map((line) => {
-    const { source, target, kind, style, value, before, after } = line;
-    const figure = value?.match(/([\d.]+)(?:,(\d+))? %/);
+    const { source, target, kind, style, value, before, after, share } = line;
     return {
       id: "total " + source + " " + target,
       source,
@@ -88,12 +82,9 @@ export function calculatedLines({ lines }: TotalNet): Line[] {
       value,
       before,
       after,
-      title: line.title,
       name: line.title,
       recorded: line.recorded,
-      share: figure
-        ? Number(figure[1].replaceAll(".", "") + "." + (figure[2] ?? 0))
-        : null,
+      share,
     };
   });
 }

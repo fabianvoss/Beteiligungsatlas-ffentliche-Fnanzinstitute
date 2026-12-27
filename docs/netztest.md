@@ -36,7 +36,7 @@ Die 4.410 Institutionen des Versuchs brauchen in Node rund 0,6 s, weil sich ab 1
 
 ## Himmel und Umgebung
 
-Seit dem 27.12.2026 gilt die neue Karte (#102), die Abschnitte oben beschreiben frühere Stände. Der Himmel wird beim Start und nach jeder Filteränderung berechnet, die Umgebung bei jeder Auswahl. Gemessen in Node in einer Cloud-Sitzung, der größere Bestand aus Kopien des erfassten:
+Seit dem 27.12.2026 gilt die neue Karte (#102), die Abschnitte oben beschreiben frühere Stände. Der Himmel wird beim Start und beim Wechsel zwischen Hoch- und Querformat berechnet, die Umgebung bei jeder Auswahl und Filteränderung. Gemessen in Node in einer Cloud-Sitzung, der größere Bestand aus Kopien des erfassten:
 
 | Institutionen | Himmel | Umgebung einer Auswahl |
 | ------------- | ------ | ---------------------- |

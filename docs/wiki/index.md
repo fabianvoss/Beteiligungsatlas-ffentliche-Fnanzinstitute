@@ -19,7 +19,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 - [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), und wie Lesbarkeit geprüft wird
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
-- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und ruhigerer Hintergrund um die Auswahl
+- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und wie sich die Karte beim Zoomen verhält
 
 ## Fachlogik
 

@@ -114,6 +114,45 @@ export async function drawn(page: Page, from: string, to: string) {
     }, ends);
 }
 
+/** At which of its two ends the line between two institutions has its arrow. */
+export async function arrow(page: Page, from: string, to: string) {
+  const ends = [
+    await onLine(page, from, to, 0),
+    await onLine(page, from, to, 1),
+  ];
+  const [atFrom, atTo] = await page
+    .locator(".viewport canvas")
+    .first()
+    .evaluate((el, [a, b]) => {
+      const canvas = el as HTMLCanvasElement;
+      const box = canvas.getBoundingClientRect();
+      const ratio = canvas.width / box.width;
+      const { data } = canvas
+        .getContext("2d")!
+        .getImageData(0, 0, canvas.width, canvas.height);
+      const length = Math.hypot(b.x - a.x, b.y - a.y);
+      const [ux, uy] = [(b.x - a.x) / length, (b.y - a.y) / length];
+      // What is drawn on both sides of the line, where only an arrow is as wide.
+      const beside = (start: { x: number; y: number }, way: number) => {
+        let most = 0;
+        for (let at = 14; at < 60; at += 0.5) {
+          const both = [-3, 3].map((side) => {
+            const x = start.x + way * at * ux - side * uy - box.x;
+            const y = start.y + way * at * uy + side * ux - box.y;
+            const column = Math.floor(x * ratio),
+              row = Math.floor(y * ratio);
+            return data[4 * (row * canvas.width + column) + 3];
+          });
+          most = Math.max(most, Math.min(...both));
+        }
+        return most;
+      };
+      return [beside(a, 1), beside(b, -1)];
+    }, ends);
+  if (Math.max(atFrom, atTo) < 30) return "none";
+  return atTo > atFrom ? to : from;
+}
+
 /**
  * Names and figures of the map that cover each other or a symbol, reach out of
  * the picture or lie under something else.
@@ -169,7 +208,7 @@ export async function collisions(page: Page) {
       // Symbols are round. A point is far smaller than the place to tap it.
       for (const { el: symbol, text: name, box: around } of symbols) {
         if (symbol.contains(el)) continue;
-        // In the open sky a star behind a name is not drawn.
+        // In the open sky a name may lie on other stars.
         if (
           symbol.matches(".point:not(:has(span))") &&
           !document.querySelector('.viewport [aria-pressed="true"]')

@@ -4,10 +4,10 @@ import { recordedLines, calculatedLines } from "../src/surroundings.ts";
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
+import type { Rect } from "../src/point.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
-type Rect = { left: number; top: number; right: number; bottom: number };
 export type View = "direct" | "influence" | "assets";
 export type Survey = {
   width: number;
@@ -123,7 +123,9 @@ async function open({ width, height, count }: Survey) {
           (l) => l.source === id || l.target === id,
         );
         const foot = sight && width <= 760 ? 28 : 0;
-        rest(() => picture.show({ recorded, focus: id, own, foot }, "home"));
+        const calculated = !!sight;
+        const shown = { recorded, focus: id, own, calculated, foot };
+        rest(() => picture.show(shown, "home"));
         const at = `${short.get(id)}, ${view}: `;
         found.push(...flaws(foot).map((flaw) => at + flaw));
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
@@ -153,6 +155,69 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /** How many institutions the sky shows at first. */
+    stars() {
+      const drawn = new Set<string>();
+      const context = above.getContext("2d")!;
+      const draw = context.drawImage;
+      // Only what the last picture shows counts.
+      context.clearRect = function (...box: [number, number, number, number]) {
+        drawn.clear();
+        CanvasRenderingContext2D.prototype.clearRect.apply(this, box);
+      };
+      context.drawImage = function (this: typeof context, ...how: unknown[]) {
+        const [, x, y, w, h] = how as number[];
+        if (this.globalAlpha > 0.3) drawn.add([x + w / 2, y + h / 2].join());
+        Reflect.apply(draw, this, how);
+      } as typeof draw;
+      rest(() => picture.show({ recorded, own: [] }, "home"));
+      return drawn.size;
+    },
+    /** How far the lines around one institution differ once another was chosen. */
+    trace(name: string, chosen: string) {
+      const find = (short: string) =>
+        full.institutions.find((n) => n.short === short)!.id;
+      const sky = { recorded, own: [] };
+      const from = new Map(scene.institutions.map((n) => [n.id, n]));
+      const close = () => {
+        rest(() => picture.show(sky, "home"));
+        const { x, y } = from.get(find(name))!;
+        rest(() => picture.move(1e6, { x, y }));
+        return below
+          .getContext("2d")!
+          .getImageData(0, 0, below.width, below.height).data;
+      };
+      const before = close();
+      const id = find(chosen);
+      const own = recorded.filter((l) => l.source === id || l.target === id);
+      rest(() => picture.show({ recorded, focus: id, own }, "home"));
+      const after = close();
+      let [drawn, other] = [0, 0];
+      for (let i = 3; i < before.length; i += 4) {
+        if (before[i] > 10) drawn++;
+        if (Math.abs(before[i] - after[i]) > 10) other++;
+      }
+      return { drawn, other };
+    },
+    /** What the pale lines around a selection open, wherever they lie. */
+    pale(name: string) {
+      const id = full.institutions.find((n) => n.short === name)!.id;
+      const own = recorded.filter((l) => l.source === id || l.target === id);
+      rest(() => picture.show({ recorded, focus: id, own }, "home"));
+      const told = new Set(scene.lines.map((l) => l.line));
+      const found = new Set<string>();
+      let tried = 0,
+        met = 0;
+      for (let x = 10; x < width; x += 7)
+        for (let y = 10; y < height; y += 7) {
+          tried++;
+          const hit = picture.hit({ x, y });
+          if (!hit || !("line" in hit) || told.has(hit.line)) continue;
+          met++;
+          found.add(hit.line.name);
+        }
+      return { lines: found.size, share: met / tried };
     },
     /** The whole sky from as close as all need for their names, screen by screen. */
     sky() {

@@ -18,6 +18,8 @@ export type TotalLine = {
   target: string;
   /** Missing where a Trägerschaft can have no share. */
   value?: string;
+  /** The same as a number in percent, null if open. */
+  share: number | null;
   before?: string;
   after?: string;
   title: string;
@@ -36,7 +38,7 @@ export type TotalNet = { lines: TotalLine[] };
 
 function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
   const { source, target, indirect, elsewhere, via } = stake;
-  const { least, value, attributed } = brief(stake);
+  const { least, value, bp, attributed } = brief(stake);
   const direct = stake.holders.includes(source);
   return {
     source,
@@ -44,6 +46,7 @@ function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
     stake,
     steps: stake.steps,
     value,
+    share: bp === null ? null : bp / 100,
     before: least ? "mindestens" : undefined,
     after: attributed ? "inkl. zugerechneter" : undefined,
     title:
@@ -77,6 +80,7 @@ function supportOf({
     source,
     target,
     value: open ? "offen" : undefined,
+    share: null,
     title: `${short(source)} → ${short(target)} · ${kind}`,
     recorded: id,
     steps: open
