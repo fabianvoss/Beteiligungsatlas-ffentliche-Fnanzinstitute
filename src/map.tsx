@@ -1,18 +1,6 @@
-// Bausteine der Karte, aus denen das Netz und ein Weg darin bestehen.
+// Bausteine, aus denen ein Weg gezeichnet ist.
 import { relationshipKinds, type RelationshipKind } from "./atlas.ts";
 import { relationshipColors } from "./symbols.ts";
-
-const context = document.createElement("canvas").getContext("2d")!;
-export function textWidth(text: string, font: string) {
-  context.font = font;
-  return context.measureText(text).width;
-}
-
-/** The color a recorded relationship is drawn in: capital before all else. */
-export const lineKind = ({ kinds }: { kinds: RelationshipKind[] }) =>
-  kinds.includes("Kapitalbeteiligung")
-    ? "Kapitalbeteiligung"
-    : relationshipKinds.find((kind) => kinds.includes(kind))!;
 
 const markerId = (set: string, kind: RelationshipKind) =>
   set + "-" + relationshipKinds.indexOf(kind);
@@ -47,8 +35,6 @@ export function Edge({
   path,
   title,
   open,
-  className,
-  opacity = 0.72,
   glint,
 }: {
   set: string;
@@ -56,22 +42,19 @@ export function Edge({
   path: string;
   title: string;
   open: () => void;
-  className: string;
-  opacity?: number;
   /** How long after the others a light starts to travel along the line. */
   glint?: number;
 }) {
   return (
-    <g className={"edge " + className} onClick={open}>
+    <g className="edge" onClick={open}>
       <title>{title}</title>
       <path d={path} fill="none" stroke="transparent" strokeWidth="24" />
       <path
-        className="stroke"
         d={path}
         fill="none"
         stroke={relationshipColors[kind]}
         strokeWidth="1.1"
-        opacity={opacity}
+        opacity="0.72"
         markerEnd={`url(#${markerId(set, kind)})`}
       />
       {glint !== undefined && (

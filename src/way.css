@@ -37,7 +37,7 @@
 .way .space .planet.listed.planet {
   height: var(--symbol);
 }
-.way .space .planet.listed > span:not(.map-tooltip) {
+.way .space .planet.listed > span {
   max-width: none;
   padding: 0;
   white-space: nowrap;

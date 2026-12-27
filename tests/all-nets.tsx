@@ -1,0 +1,267 @@
+// The map without the page around it, on a clock of its own: it comes to rest at
+// once, so that every net can be looked at.
+import { recordedLines, calculatedLines } from "../src/surroundings.ts";
+import { sightNets } from "../src/holdings.tsx";
+import { atlas } from "../src/model.ts";
+import { Picture, type Scene } from "../src/picture.ts";
+import type { Rect } from "../src/point.ts";
+import { loadSprites } from "../src/sprites.tsx";
+import { grown } from "./graphs.ts";
+
+export type View = "direct" | "influence" | "assets";
+export type Survey = {
+  width: number;
+  height: number;
+  /** So many institutions, by copies of the recorded ones. */
+  count?: number;
+};
+
+const overlap = (a: Rect, b: Rect) =>
+  Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+  Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+let queue: (() => void)[] = [];
+let now = 0;
+window.requestAnimationFrame = (f) => queue.push(() => f((now += 100)));
+const later = window.setTimeout;
+function rest(act: () => void) {
+  // Only what the map itself asks for runs on this clock.
+  window.setTimeout = ((f: () => void) => queue.push(f)) as typeof later;
+  act();
+  while (queue.length) queue.shift()!();
+  window.setTimeout = later;
+}
+
+/** Copies are no associations of their own, so that is not written out. */
+const plain = {
+  ...atlas.graph,
+  relationships: atlas.graph.relationships.map((r) => ({
+    ...r,
+    bp: r.bp ?? r.associationBp ?? null,
+  })),
+};
+
+async function open({ width, height, count }: Survey) {
+  await document.fonts.load("500 12px Plex");
+  await document.fonts.load("400 11px Plex");
+  const full = count ? grown(plain, count) : atlas.graph;
+  const recorded = recordedLines(full);
+  const [below, above] = [0, 1].map(() => document.createElement("canvas"));
+  let scene!: Scene;
+  const picture = new Picture(below, above, full, {
+    moving() {},
+    rest: (next) => (scene = next),
+    focused() {},
+  });
+  const sprites = await loadSprites();
+  rest(() => {
+    picture.show({ recorded, own: [] }, "home");
+    picture.resize(width, height, 1);
+    picture.dress(sprites);
+  });
+  const short = new Map(full.institutions.map((n) => [n.id, n.short]));
+
+  /** What covers something else, is cut off or cannot be opened. */
+  function flaws(foot = 0) {
+    const found: string[] = [];
+    const { institutions, lines, focus, unnamed } = scene;
+    const floor = height - foot - (unnamed ? 18 : 0);
+    const texts: { of?: string; what: string; box: Rect }[] = [
+      ...institutions.flatMap(({ id, name }) =>
+        name ? [{ of: id, what: short.get(id)!, box: name }] : [],
+      ),
+      ...lines.flatMap(({ line, figure, box }) =>
+        figure ? [{ what: line.name, box }] : [],
+      ),
+    ];
+    texts.forEach(({ of, what, box }, i) => {
+      if (
+        box.left < 0 ||
+        box.top < 0 ||
+        box.right > width ||
+        box.bottom > floor
+      )
+        found.push(`${what} ragt hinaus`);
+      for (const other of texts.slice(i + 1))
+        if (overlap(box, other.box)) found.push(`${what} auf ${other.what}`);
+      for (const { id, x, y, size, symbol } of institutions) {
+        if (id === of) continue;
+        const dx = Math.max(box.left - x, 0, x - box.right);
+        const dy = Math.max(box.top - y, 0, y - box.bottom);
+        if (Math.hypot(dx, dy) < (symbol ? size / 2 - 1 : 3))
+          found.push(
+            `${what} auf ${symbol ? "dem Zeichen" : "dem Punkt"} von ${short.get(id)}`,
+          );
+      }
+    });
+    const shown = institutions.filter((n) => n.symbol);
+    shown.forEach((a, i) => {
+      for (const b of shown.slice(i + 1))
+        if (Math.hypot(a.x - b.x, a.y - b.y) < (a.size + b.size) / 2)
+          found.push(`${short.get(a.id)} im Zeichen von ${short.get(b.id)}`);
+    });
+    for (const { line, box, own } of lines) {
+      if (focus && !own) continue;
+      const hit = picture.hit({
+        x: (box.left + box.right) / 2,
+        y: (box.top + box.bottom) / 2,
+      });
+      if (!hit || !("line" in hit) || hit.line !== line)
+        found.push(`${line.name} öffnet etwas anderes`);
+    }
+    return found;
+  }
+
+  return {
+    ids: full.institutions.map((n) => n.id),
+    /** Every net of these institutions in a view. */
+    nets(ids: string[], view: View) {
+      const found: string[] = [];
+      for (const id of ids) {
+        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        if (view !== "direct" && !sight) continue;
+        const own = (sight ? calculatedLines(sight.net) : recorded).filter(
+          (l) => l.source === id || l.target === id,
+        );
+        const foot = sight && width <= 760 ? 28 : 0;
+        const calculated = !!sight;
+        const shown = { recorded, focus: id, own, calculated, foot };
+        rest(() => picture.show(shown, "home"));
+        const at = `${short.get(id)}, ${view}: `;
+        found.push(...flaws(foot).map((flaw) => at + flaw));
+        const places = new Map(scene.institutions.map((n) => [n.id, n]));
+        const members = new Set(own.flatMap((l) => [l.source, l.target]));
+        members.add(id);
+        let without = 0;
+        for (const member of members) {
+          const place = places.get(member);
+          if (!place) {
+            found.push(at + short.get(member) + " fehlt");
+            continue;
+          }
+          const { x, y, name } = place;
+          if (!name) without++;
+          if (x < 12 || y < 12 || x > width - 12 || y > height - foot - 12)
+            found.push(at + short.get(member) + " steht am Rand");
+          const hit = picture.hit({ x, y });
+          if (!hit || !("institution" in hit) || hit.institution !== member)
+            found.push(at + short.get(member) + " ist nicht zu treffen");
+        }
+        if (!places.get(id)?.name) found.push(at + "ohne eigenen Namen");
+        // With more, a line below says that some names are missing.
+        if (without && members.size <= 9)
+          found.push(at + without + " von " + members.size + " ohne Namen");
+        const open = new Set(scene.lines.map((l) => l.line));
+        for (const line of own)
+          if (!open.has(line)) found.push(at + line.name + " fehlt");
+      }
+      return found;
+    },
+    /** How many institutions the sky shows at first. */
+    stars() {
+      const drawn = new Set<string>();
+      const context = above.getContext("2d")!;
+      const draw = context.drawImage;
+      // Only what the last picture shows counts.
+      context.clearRect = function (...box: [number, number, number, number]) {
+        drawn.clear();
+        CanvasRenderingContext2D.prototype.clearRect.apply(this, box);
+      };
+      context.drawImage = function (this: typeof context, ...how: unknown[]) {
+        const [, x, y, w, h] = how as number[];
+        if (this.globalAlpha > 0.3) drawn.add([x + w / 2, y + h / 2].join());
+        Reflect.apply(draw, this, how);
+      } as typeof draw;
+      rest(() => picture.show({ recorded, own: [] }, "home"));
+      return drawn.size;
+    },
+    /** How far the lines around one institution differ once another was chosen. */
+    trace(name: string, chosen: string) {
+      const find = (short: string) =>
+        full.institutions.find((n) => n.short === short)!.id;
+      const sky = { recorded, own: [] };
+      const from = new Map(scene.institutions.map((n) => [n.id, n]));
+      const close = () => {
+        rest(() => picture.show(sky, "home"));
+        const { x, y } = from.get(find(name))!;
+        rest(() => picture.move(1e6, { x, y }));
+        return below
+          .getContext("2d")!
+          .getImageData(0, 0, below.width, below.height).data;
+      };
+      const before = close();
+      const id = find(chosen);
+      const own = recorded.filter((l) => l.source === id || l.target === id);
+      rest(() => picture.show({ recorded, focus: id, own }, "home"));
+      const after = close();
+      let [drawn, other] = [0, 0];
+      for (let i = 3; i < before.length; i += 4) {
+        if (before[i] > 10) drawn++;
+        if (Math.abs(before[i] - after[i]) > 10) other++;
+      }
+      return { drawn, other };
+    },
+    /** What the pale lines around a selection open, wherever they lie. */
+    pale(name: string) {
+      const id = full.institutions.find((n) => n.short === name)!.id;
+      const own = recorded.filter((l) => l.source === id || l.target === id);
+      rest(() => picture.show({ recorded, focus: id, own }, "home"));
+      const told = new Set(scene.lines.map((l) => l.line));
+      const found = new Set<string>();
+      let tried = 0,
+        met = 0;
+      for (let x = 10; x < width; x += 7)
+        for (let y = 10; y < height; y += 7) {
+          tried++;
+          const hit = picture.hit({ x, y });
+          if (!hit || !("line" in hit) || told.has(hit.line)) continue;
+          met++;
+          found.add(hit.line.name);
+        }
+      return { lines: found.size, share: met / tried };
+    },
+    /** The whole sky from as close as all need for their names, screen by screen. */
+    sky() {
+      const found: string[] = [];
+      const seen = new Set<string>();
+      rest(() => picture.show({ recorded, own: [] }, "home"));
+      rest(() => picture.zoomBy(1e6));
+      const { zoom, ...middle } = picture.place();
+      const todo = [{ ...middle, zoom: zoom / 2 }];
+      const been = new Set<string>();
+      const at = { x: width / 2, y: height / 2 };
+      while (todo.length) {
+        rest(() => picture.show({ recorded, own: [] }, todo.pop()!));
+        const place = picture.place();
+        const key = [place.x, place.y].map((c) => c.toFixed(3)).join();
+        if (been.has(key)) continue;
+        been.add(key);
+        found.push(...flaws());
+        for (const { id, x, y, name, symbol } of scene.institutions) {
+          if (x < 90 || y < 30 || x > width - 90 || y > height - 90) continue;
+          seen.add(id);
+          if (!symbol || !name)
+            found.push(short.get(id) + " ohne Zeichen oder Namen");
+        }
+        for (const [dx, dy] of [
+          [180 - width, 0],
+          [width - 180, 0],
+          [0, 120 - height],
+          [0, height - 120],
+        ]) {
+          picture.move(1, at, { x: at.x + dx, y: at.y + dy });
+          todo.push(picture.place());
+          picture.show({ recorded, own: [] }, place);
+        }
+      }
+      const missing = full.institutions.filter((n) => !seen.has(n.id));
+      found.push(...missing.map((n) => n.short + " nie zu sehen"));
+      return found;
+    },
+  };
+}
+declare global {
+  interface Window {
+    openMap: typeof open;
+  }
+}
+window.openMap = open;

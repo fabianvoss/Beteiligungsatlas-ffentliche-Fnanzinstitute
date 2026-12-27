@@ -159,10 +159,19 @@ function Header({
   );
 }
 
-function CoverageButton({ select }: { select: Select }) {
+function CoverageButton({
+  select,
+  below,
+}: {
+  select: Select;
+  /** Beside the zoom, as the row above belongs to the selection. */
+  below?: boolean;
+}) {
   return (
     <button
-      className={"coverage" + (historical ? " historical" : "")}
+      className={
+        "coverage" + (historical ? " historical" : "") + (below ? " below" : "")
+      }
       title={
         (historical ? "Historischer Datenstand" : "Datenstand") +
         " und Abdeckung"
@@ -180,6 +189,8 @@ function CoverageButton({ select }: { select: Select }) {
 
 function App() {
   const phone = usePhone();
+  /** A phone keeps a line below the net for this warning. */
+  const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
   const [view, setView] = useState<"network" | "regions">("network");
@@ -211,16 +222,6 @@ function App() {
   useEffect(() => {
     if (lost) closeWay();
   }, [lost, closeWay]);
-  const joining = useMemo(
-    () =>
-      nets
-        ? [nets.influence, nets.assets].flatMap(({ net }) => [
-            ...net.circle.above,
-            ...net.circle.below,
-          ])
-        : [],
-    [nets],
-  );
   const other = view === "network" ? "regions" : "network";
   /** One button that leads to the other view. */
   const viewButton = regionalOverview && (
@@ -332,7 +333,7 @@ function App() {
                 </div>
               )}
             </div>
-            {!current && <CoverageButton select={select} />}
+            {!warned && !current && <CoverageButton select={select} />}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions
@@ -346,12 +347,13 @@ function App() {
             // The net stays beneath the way, so zoom and focus are kept.
             <div className="net-area">
               <Network
+                full={graph}
                 graph={filters.graph}
                 navigation={navigation}
                 holdings={shown?.net}
-                joining={joining}
                 select={(id) => select({ kind: "relationship", id })}
               />
+              {(warned || current) && <CoverageButton select={select} below />}
               {calculated && wayLine && (
                 <Way
                   key={wayLine.source + " " + wayLine.target}

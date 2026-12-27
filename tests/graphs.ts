@@ -1,0 +1,51 @@
+import type { Graph, Institution } from "../src/atlas.ts";
+
+/** A made-up net of these institutions and links. */
+export function graph(
+  ids: string[],
+  links: [string, string][],
+  kind: Institution["kind"] = "Bank",
+): Graph {
+  return {
+    institutions: ids.map((id) => ({ id, short: id, kind })),
+    relationships: links.map(([source, target]) => ({
+      id: source + ">" + target,
+      source,
+      target,
+      bp: null,
+      kind: "Trägerschaft",
+      kinds: ["Trägerschaft"],
+    })),
+  };
+}
+
+/** The same net with every list turned around. */
+export const reversed = ({ institutions, relationships }: Graph): Graph => ({
+  institutions: [...institutions].reverse(),
+  relationships: [...relationships].reverse(),
+});
+
+/** The recorded net grown to this many institutions by copies of itself. */
+export function grown(base: Graph, to: number): Graph {
+  const institutions = [...base.institutions];
+  const relationships = [...base.relationships];
+  for (let copy = 1; institutions.length < to; copy++) {
+    const named = (id: string) => id + " " + copy;
+    const added = base.institutions.slice(0, to - institutions.length);
+    const ids = new Set(added.map((n) => n.id));
+    institutions.push(
+      ...added.map((n) => ({ ...n, id: named(n.id), short: named(n.short) })),
+    );
+    base.relationships.forEach((r, i) => {
+      if (!ids.has(r.source) || !ids.has(r.target)) return;
+      relationships.push({
+        ...r,
+        id: named(r.id),
+        source: named(r.source),
+        // A few lead into the recorded net.
+        target: i % 23 ? named(r.target) : r.target,
+      });
+    });
+  }
+  return { institutions, relationships };
+}

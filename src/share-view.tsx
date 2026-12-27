@@ -37,7 +37,9 @@ export function brief({
   attributed,
 }: Pick<CapitalShare, "total" | "known" | "attributed">) {
   const least = total.state === "offen" && known.state === "berechnet";
-  return { least, value: figure(least ? known : total), attributed };
+  const share = least ? known : total;
+  const bp = share.state === "berechnet" ? share.bp : null;
+  return { least, value: figure(share), bp, attributed };
 }
 
 function ShareRow({

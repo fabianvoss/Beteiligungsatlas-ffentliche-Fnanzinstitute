@@ -10,6 +10,7 @@ const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 async function open(page: Page, name: string) {
   await page.getByRole("searchbox").fill(name);
   await page.getByRole("searchbox").press("Enter");
+  await settled(page);
 }
 const net = (page: Page) =>
   page.getByRole("region", { name: "Beteiligungsnetz" });

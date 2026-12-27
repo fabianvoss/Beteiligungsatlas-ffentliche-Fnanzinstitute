@@ -12,14 +12,17 @@ Gilt für jeden Rechercheauftrag und jede Belegprüfung. Ein Auftrag verweist hi
 
 ## Dateien je Land
 
-| Datei                                             | Inhalt                                                              |
-| ------------------------------------------------- | ------------------------------------------------------------------- |
-| `data/<land>-<stichtag>.json`                     | Institutionen, Beziehungen, Quellen, Belege, Abdeckung              |
-| `data/universe/sparkassen-<land>-<stichtag>.json` | Grundgesamtheit zum Abgleich                                        |
-| `docs/research/<land>.md`                         | Grundgesamtheit, Aufnahme, Modellentscheidungen, offene Punkte      |
-| `tests/<land>.test.ts`                            | belegte Sollwerte                                                   |
-| `src/model.ts`                                    | Fassung in `composeSnapshot`, Abgleich mit `loadSparkassenUniverse` |
-| `docs/wiki/index.md`                              | Verweis auf die Notiz                                               |
+| Datei                                             | Inhalt                                                                        |
+| ------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `data/<land>-<stichtag>.json`                     | Institutionen, Beziehungen, Quellen, Belege, Abdeckung                        |
+| `data/universe/sparkassen-<land>-<stichtag>.json` | Grundgesamtheit zum Abgleich                                                  |
+| `data/sitze-<stichtag>.json`                      | jeder neue Ort aus `seats` mit seinem Land, Beleg aus dem Gemeindeverzeichnis |
+| `docs/research/<land>.md`                         | Grundgesamtheit, Aufnahme, Modellentscheidungen, offene Punkte                |
+| `tests/<land>.test.ts`                            | belegte Sollwerte                                                             |
+| `src/model.ts`                                    | Fassung in `composeSnapshot`, Abgleich mit `loadSparkassenUniverse`           |
+| `docs/wiki/index.md`                              | Verweis auf die Notiz                                                         |
+
+Die Karte rückt Institutionen sanft in die Richtung ihres Landes. Dafür genügt der belegte Sitz in `seats`, und der Ort muss in `data/sitze-<stichtag>.json` stehen ([Sitz und Land](../research/sitze.md)). Lässt sich kein Sitz belegen, bleibt das Feld leer: Das ist kein Fehler, die Lage folgt dann allein den Verbindungen. Ein Ort in `seats` ohne Eintrag lässt dagegen `tests/sitze.test.ts` fehlschlagen. Orte im Ausland bekommen keinen Eintrag, sie stehen dort in der Liste `abroad`.
 
 Vor jeder neuen Institution alle Dateien in `data/` nach Firma, Kurzname und Sitz absuchen, auch die offenen Branches parallel laufender Länder: Versicherungsholdings und Verbandsgesellschaften kommen in mehreren Ländern vor. Steht sie schon im Bestand, gilt deren `id`. Nach dem Einmergen von `main` die Suche wiederholen.
 
