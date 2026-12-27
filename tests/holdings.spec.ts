@@ -659,7 +659,7 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
   page,
 }) => {
   await page.goto(url);
-  const { choose, figure, dash, panel } = parts(page);
+  const { choose, figure, dash, node, panel } = parts(page);
   await choose("Land Baden-Württemberg");
   await show(page, "Vermögen");
   const share = figure("Land Baden-Württemberg", "LBBW");
@@ -668,6 +668,10 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
   await expect(panel.locator(".open-step")).toContainText("Offene Stelle");
   await backToNet(page);
   await choose("SRV Beteiligungs-GmbH");
+  // What the view has a line for is not without relationships there.
+  await expect(node("SRV Beteiligungs-GmbH")).toHaveText(
+    /^SRV\s?Beteiligungs-\s?GmbH$/,
+  );
   await expect(figure("Land Saarland", "SRV Beteiligungs-GmbH")).toHaveText(
     "offen",
   );

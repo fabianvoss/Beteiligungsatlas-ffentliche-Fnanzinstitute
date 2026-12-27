@@ -611,9 +611,16 @@ export class Picture {
   }
 
   private rowsAt(id: string, lines: Line[] = []): Row[] {
-    return this.degree(id)
-      ? lines.flatMap(rowsOf)
-      : loneNote.map((text) => ({ text }));
+    return !lines.length && this.lone(id)
+      ? loneNote.map((text) => ({ text }))
+      : lines.flatMap(rowsOf);
+  }
+  /** Whether it has no line, neither recorded nor calculated. */
+  private lone(id: string) {
+    return (
+      !this.degree(id) &&
+      !this.shown.own.some((l) => l.source === id || l.target === id)
+    );
   }
   /** What a neighbor takes up with its name and figures under its symbol. */
   private under(id: string, rows: Row[]): Extent {
@@ -917,7 +924,7 @@ export class Picture {
     return {
       x: item.x,
       y: item.y,
-      text: this.degree(id) ? short : [short, ...loneNote].join(" "),
+      text: this.lone(id) ? [short, ...loneNote].join(" ") : short,
     };
   }
 
