@@ -28,6 +28,9 @@ import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: 
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import thueringen from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import thueringenUniverse from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+import nordrheinWestfalen from "../data/nordrhein-westfalen-2025-12-31.json" with { type: "json" };
+import rheinlandUniverse from "../data/universe/sparkassen-nordrhein-westfalen-rsgv-2025-12-31.json" with { type: "json" };
+import westfalenUniverse from "../data/universe/sparkassen-nordrhein-westfalen-svwl-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import sachsenUniverse from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
 import berlinerSparkasse from "../data/berliner-sparkasse-2025-12-31.json" with { type: "json" };
@@ -71,14 +74,17 @@ const versions = loadAtlasVersions([
       lbbw,
       {
         ...helaba,
-        // Thüringen records the first shares in the SGVHT. The browser test
+        // The regional associations have documented capital shares. The browser test
         // fixture replaces every data file with {}, so institutions may be
         // missing from either of them.
-        institutions: helaba.institutions?.map(
-          (institution) =>
+        institutions: helaba.institutions?.map((institution) => {
+          if (institution.id === "rsgv" || institution.id === "svwl")
+            return { ...institution, structure: "teilweise" };
+          return (
             thueringen.institutions?.find((i) => i.id === institution.id) ??
-            institution,
-        ),
+            institution
+          );
+        }),
       },
       bayernlb,
       saarlb,
@@ -97,6 +103,7 @@ const versions = loadAtlasVersions([
       sachsen,
       brandenburgBerlin,
       berlinerSparkasse,
+      nordrheinWestfalen,
     ),
   },
 ]);
@@ -164,6 +171,16 @@ if (thueringenUniverse !== null)
   loadSparkassenUniverse(versions.current, thueringenUniverse, {
     association: "sgvht",
     region: "Thüringen",
+  });
+if (rheinlandUniverse !== null)
+  loadSparkassenUniverse(versions.current, rheinlandUniverse, {
+    association: "rsgv",
+    region: "Nordrhein-Westfalen (Rheinland)",
+  });
+if (westfalenUniverse !== null)
+  loadSparkassenUniverse(versions.current, westfalenUniverse, {
+    association: "svwl",
+    region: "Nordrhein-Westfalen (Westfalen-Lippe)",
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";

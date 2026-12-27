@@ -27,6 +27,8 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Recherche
 
+- [Nordrhein-Westfalen](../research/nordrhein-westfalen.md): Abgleich von 70 Sparkassen, Träger und offene Verbandsanteile (#32, 26.12.2026)
+
 - [FIDES und Sicherungssystem](../research/sicherungssystem-fides.md): Rechtsnatur, Träger, Fonds, Treugeber und gewählte Darstellung (#11, ADR-0008)
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
