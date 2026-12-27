@@ -103,7 +103,12 @@ const versions = loadAtlasVersions([
       sachsenAnhalt,
       thueringen,
       sachsen,
-      brandenburgBerlin,
+      {
+        ...brandenburgBerlin,
+        institutions: brandenburgBerlin.institutions?.map((i) =>
+          i.id === "vkb" ? { ...i, structure: "vollständig" } : i,
+        ),
+      },
       berlinerSparkasse,
     ),
   },

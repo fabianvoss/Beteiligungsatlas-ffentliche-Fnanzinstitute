@@ -68,3 +68,35 @@ test("Förderbank SIKB und Feuerversicherung sind eingebunden, LBS ist keine eig
     false,
   );
 });
+
+test("Saarländische Sparkassen und Verband halten Anteile an VBG/VKB", () => {
+  assert.equal(link("svsaar", "vkb").bp, 28);
+  assert.equal(link("vbg", "vkb").bp, 8392);
+  assert.equal(link("sparkasse-neunkirchen", "vbg").bp, 17);
+  assert.equal(link("kreissparkasse-saarlouis", "vbg").bp, 41);
+  assert.equal(link("kreissparkasse-saarpfalz", "vbg").bp, 26);
+  assert.ok(
+    link("sparkasse-saarbruecken", "vbg").kinds.includes("Kapitalbeteiligung"),
+  );
+  assert.equal(link("sparkasse-saarbruecken", "vbg").bp, null);
+  assert.equal(atlas.profile("vkb").structure.rows.length, 4);
+});
+
+test("Gemeinsame Fördergesellschaften stehen mit belegten und offenen Kapitalanteilen im Netz", () => {
+  assert.equal(link("sikb", "sparkassen-sikb-beteiligung").bp, 4000);
+  assert.equal(
+    atlas.profile("sparkassen-sikb-beteiligung").structure.rows.length,
+    9,
+  );
+  assert.equal(link("saarlb", "kbg-saarland").bp, 3300);
+  assert.ok(
+    link("svsaar", "buergschaftsbank-saarland").kinds.includes(
+      "Kapitalbeteiligung",
+    ),
+  );
+  assert.ok(
+    link("sikb", "buergschaftsbank-saarland").kinds.includes(
+      "Kapitalbeteiligung",
+    ),
+  );
+});
