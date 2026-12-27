@@ -1,0 +1,55 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-27",
+  "basis": "DSGV-Rangliste 2025, alle sechs Institute mit Verbandskürzel SVSaar; Gegenprobe mit Mitgliedssparkassenliste und Jahresbericht des SVSaar.",
+  "sources": [
+    "sl-dsgv-rangliste-2025",
+    "sl-svsaar-liste",
+    "svsaar-bericht-2025"
+  ],
+  "entries": [
+    {
+      "id": "sparkasse-saarbruecken",
+      "rank": 46,
+      "name": "Sparkasse Saarbrücken",
+      "seat": "Saarbrücken",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-saarlouis",
+      "rank": 110,
+      "name": "Kreissparkasse Saarlouis",
+      "seat": "Saarlouis",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-merzig-wadern",
+      "rank": 213,
+      "name": "Sparkasse Merzig-Wadern",
+      "seat": "Merzig",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-saarpfalz",
+      "rank": 228,
+      "name": "Kreissparkasse Saarpfalz",
+      "seat": "Homburg Saar",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neunkirchen",
+      "rank": 231,
+      "name": "Sparkasse Neunkirchen",
+      "seat": "Neunkirchen Saar",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-st-wendel",
+      "rank": 276,
+      "name": "Kreissparkasse St. Wendel",
+      "seat": "Sankt Wendel",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

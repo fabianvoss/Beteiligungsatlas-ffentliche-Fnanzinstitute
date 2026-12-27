@@ -64,13 +64,14 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   const none = { above: [], below: [] };
   assert.deepEqual(capitalNet("B").skipped, none);
   assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
-  // A member without a recorded Verbandsanteil.
-  assert.deepEqual(atlas.capitalNet("ksk-kusel"), {
-    stakes: [],
-    skipped: none,
-    supported: [],
-    differs: false,
+  // Kusel has no through-chain but holds 4.47% of S-International Saar Pfalz.
+  const kusel = atlas.capitalNet("ksk-kusel");
+  assert.deepEqual(totals(kusel), {
+    "ksk-kusel > s-international-saar-pfalz": 447,
   });
+  assert.deepEqual(kusel.skipped, none);
+  assert.deepEqual(kusel.supported, []);
+  assert.equal(kusel.differs, false);
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
@@ -99,8 +100,14 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
   // case since it reaches the MBG Sachsen also through the Bürgschaftsbank,
   // and so does the Helaba the MBG Thüringen.
   assert.equal(differing("helaba"), true);
-  for (const id of ["saarlb", "provinzial-leben-hannover"])
-    assert.equal(differing(id), false, id);
+  // SaarLB has a direct open stake and an indirect one via SIKB: 13 % × 40 %.
+  const saarStake = atlas
+    .capitalNet("saarlb")
+    .stakes.find((stake) => stake.target === "sparkassen-sikb-beteiligung");
+  assert.equal(differing("saarlb"), true);
+  assert.equal(saarStake?.share.indirect.bp, 520);
+  assert.equal(saarStake?.share.total.state, "offen");
+  assert.equal(differing("provinzial-leben-hannover"), false);
   for (const { id } of atlas.graph.institutions) {
     const { stakes, skipped, differs } = atlas.capitalNet(id);
     const changed = stakes.filter((s) => {

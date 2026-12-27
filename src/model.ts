@@ -38,6 +38,8 @@ import sitze from "../data/sitze-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
+import saarland from "../data/saarland-2025-12-31.json" with { type: "json" };
+import saarlandUniverse from "../data/universe/sparkassen-saarland-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
@@ -82,7 +84,13 @@ const versions = loadAtlasVersions([
         ),
       },
       bayernlb,
-      saarlb,
+      {
+        ...saarlb,
+        institutions: saarlb.institutions?.map((i) =>
+          i.id === "svsaar" ? { ...i, structure: "teilweise" } : i,
+        ),
+      },
+      saarland,
       regionalverbande,
       laender,
       sparkassenNiedersachsen,
@@ -96,7 +104,12 @@ const versions = loadAtlasVersions([
       sachsenAnhalt,
       thueringen,
       sachsen,
-      brandenburgBerlin,
+      {
+        ...brandenburgBerlin,
+        institutions: brandenburgBerlin.institutions?.map((i) =>
+          i.id === "vkb" ? { ...i, structure: "vollständig" } : i,
+        ),
+      },
       berlinerSparkasse,
       sitze,
     ),
@@ -166,6 +179,11 @@ if (thueringenUniverse !== null)
   loadSparkassenUniverse(versions.current, thueringenUniverse, {
     association: "sgvht",
     region: "Thüringen",
+  });
+if (saarlandUniverse !== null)
+  loadSparkassenUniverse(versions.current, saarlandUniverse, {
+    association: "svsaar",
+    region: "Saarland",
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
