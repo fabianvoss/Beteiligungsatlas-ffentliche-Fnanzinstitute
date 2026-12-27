@@ -304,7 +304,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
   for (const hub of ["DSGV e.V.", "NORD/LB", "SVN"])
     expect(hubs).toContain(hub);
-  // The largest shines widest.
+  // The largest shines widest. Next to the middle of a star all are bright.
   const light = (name: string) =>
     graph.evaluate((net, name) => {
       const canvas = net.querySelectorAll("canvas")[1];
@@ -313,7 +313,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
         .querySelector(`[aria-label="${name}"]`)!
         .getBoundingClientRect();
       const ratio = canvas.width / box.width;
-      const size = Math.round(10 * ratio);
+      const size = Math.round(24 * ratio);
       const { data } = canvas
         .getContext("2d")!
         .getImageData(

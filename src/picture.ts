@@ -217,6 +217,7 @@ export class Picture {
   private ratio = 1;
   /** So much of the height a note below covers. */
   private foot = 0;
+  private gone = false;
   private graph: Graph;
   private byId: Map<string, Institution>;
   private sky!: Sky;
@@ -271,15 +272,21 @@ export class Picture {
     this.ctx = above.getContext("2d")!;
     this.graph = graph;
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
+    // WebKit neither loads a font for a canvas nor reports one that is there.
+    for (const font of [nameFont, figureFont])
+      if (!document.fonts.check(font))
+        document.fonts.load(font).then(this.remeasure, () => {});
     document.fonts.addEventListener("loadingdone", this.remeasure);
   }
   destroy() {
+    this.gone = true;
     cancelAnimationFrame(this.frame);
     clearTimeout(this.resting);
     document.fonts.removeEventListener("loadingdone", this.remeasure);
   }
   /** Names take up other room once their font is there. */
   private remeasure = () => {
+    if (this.gone) return;
     this.text.forget();
     this.spreadFor = "";
     if (!this.width) return;
@@ -338,7 +345,7 @@ export class Picture {
     const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
     const lone = !this.degree(id);
     const wide = Math.max(
-      this.text.measure("00,00 %", figureFont),
+      this.text.measure("100,00 %", figureFont),
       ...lines.map((l) => this.text.measure(l)),
       ...(lone ? loneNote.map((l) => this.text.measure(l, figureFont)) : []),
     );
@@ -882,19 +889,27 @@ export class Picture {
       lines.push({ line, own, from, to, box, figure: true });
       set.push(center(box));
     }
-    // The other lines get a place to tap. Those of the selection choose first.
+    // The other lines get a place to tap. Those of the selection choose first,
+    // and among them the shorter ones, which have less choice.
     const bare = open
       .filter(({ line }) => !figureOf.has(line))
-      .sort((a, b) => Number(b.own) - Number(a.own))
+      .map((o) => ({ ...o, part: this.inside(o) }))
+      .sort(
+        (a, b) =>
+          Number(b.own) - Number(a.own) || a.part.length - b.part.length,
+      )
       .flatMap((o) => {
         const at = this.tapping(o, set);
-        if (!at) return [];
+        // Where others lie this close, there is room once one comes closer.
+        if (!at || (!(active && o.own) && apart(at, set) < 3)) return [];
         set.push(at);
-        return [{ ...o, at }];
+        const { part: _, ...open } = o;
+        return [{ ...open, at }];
       });
-    // None reaches the middle of another.
+    // None reaches the middle of another, also once the browser has rounded
+    // both to whole pixels.
     for (const { at, ...o } of bare) {
-      const half = Math.max(1, Math.min(12, apart(at, set) - 1));
+      const half = Math.max(1, Math.min(12, apart(at, set) - 2));
       lines.push({ ...o, box: square(at, half), figure: false });
     }
     return {
@@ -927,11 +942,8 @@ export class Picture {
       away: this.away,
     };
   }
-  /** Where a tap opens this line and nothing else, clear of the places set. */
-  private tapping({ line, from, to }: Open, set: Point[]) {
-    let best = 0;
-    let found: Point | undefined;
-    // The part of the line that is in the picture.
+  /** The part of a line that is in the picture. */
+  private inside({ from, to }: Open) {
     let start = 0.07,
       end = 0.93;
     for (const [a, b, size] of [
@@ -943,17 +955,34 @@ export class Picture {
       start = Math.max(start, Math.min(t, u));
       end = Math.min(end, Math.max(t, u));
     }
+    const length = (end - start) * Math.hypot(to.x - from.x, to.y - from.y);
+    return { start, end, length };
+  }
+  /** Where a tap opens this line and nothing else, clear of the places set. */
+  private tapping(
+    { line, from, to, part }: Open & { part: { start: number; end: number } },
+    set: Point[],
+  ) {
+    const { start, end } = part;
     if (start > end) return;
-    // From its middle outward to both ends.
-    for (let i = 0; i < 26 && best <= 13; i++) {
-      const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / 26;
-      const t = mix(start, end, way);
-      const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-      const room = apart(p, set);
-      if (room <= best) continue;
-      const hit = this.hit(p);
-      if (hit && "line" in hit && hit.line === line) [best, found] = [room, p];
-    }
+    let best = 0;
+    let found: Point | undefined;
+    // From its middle outward to both ends, and closer still where many lines
+    // run side by side.
+    for (const [steps, enough] of [
+      [26, 13],
+      [151, 4],
+    ])
+      for (let i = 0; i < steps && best <= enough; i++) {
+        const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
+        const t = mix(start, end, way);
+        const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
+        const room = apart(p, set);
+        if (room <= best) continue;
+        const hit = this.hit(p);
+        if (hit && "line" in hit && hit.line === line)
+          [best, found] = [room, p];
+      }
     return found;
   }
 
@@ -1255,9 +1284,13 @@ export class Picture {
       if (near(item, small + 2, (other) => symbols.has(other))) return false;
       const box = square(item, radiusOf(item));
       if (names.some((name) => overlaps(box, name))) return false;
-      // A star needs room around it, a neighbor of the selection only among
-      // symbols.
-      if (!own && near(item, small * 0.72, (o) => o.alpha >= item.alpha))
+      // A star needs room around it. A neighbor of the selection only needs it
+      // among symbols, as does the one that is in the middle.
+      if (
+        !own &&
+        item !== hub &&
+        near(item, small * 0.72, (o) => o.alpha >= item.alpha)
+      )
         return false;
       symbols.add(item);
       if (item.id === active?.id) middle = item;
@@ -1356,6 +1389,38 @@ export class Picture {
     // Neighbors before the rest: nothing pale stands on their names.
     for (const item of own.slice(lead.length)) symbol(item);
     for (const item of own) labelOwn(item);
+    // Where only a few are missing, one that stands in the way makes room, if it
+    // has another place itself.
+    const missing = own.filter((o) => o.alpha >= 0.5 && !labels.has(o));
+    if (active && missing.length <= 8)
+      for (const item of missing) {
+        const at = this.seen.get(item.id)?.side;
+        for (const other of own) {
+          const label = labels.get(other);
+          if (!label || Math.abs(other.x - item.x) > 200) continue;
+          if (Math.abs(other.y - item.y) > 120) continue;
+          const kept = { taken: [...taken], names: [...names] };
+          const side = this.seen.get(other.id)!.side;
+          for (const list of [taken, names])
+            list.splice(
+              list.findIndex(
+                (r) => r.left === label.left && r.top === label.top,
+              ),
+              1,
+            );
+          labels.delete(other);
+          labelOwn(item);
+          if (labels.has(item)) labelOwn(other);
+          if (labels.has(item) && labels.has(other)) break;
+          labels.delete(item);
+          labels.set(other, label);
+          taken.splice(0, taken.length, ...kept.taken);
+          names.splice(0, names.length, ...kept.names);
+          this.seen.get(other.id)!.side = side;
+          const seen = this.seen.get(item.id);
+          if (seen) seen.side = at;
+        }
+      }
     // The names of the largest stars leave each other's stars free.
     const largest = active
       ? []

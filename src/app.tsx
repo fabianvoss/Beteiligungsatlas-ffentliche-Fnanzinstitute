@@ -189,6 +189,8 @@ function CoverageButton({
 
 function App() {
   const phone = usePhone();
+  /** A phone keeps a line below the net for this warning. */
+  const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
   const [view, setView] = useState<"network" | "regions">("network");
@@ -331,7 +333,7 @@ function App() {
                 </div>
               )}
             </div>
-            {!current && <CoverageButton select={select} />}
+            {!warned && !current && <CoverageButton select={select} />}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions
@@ -351,7 +353,7 @@ function App() {
                 holdings={shown?.net}
                 select={(id) => select({ kind: "relationship", id })}
               />
-              {current && <CoverageButton select={select} below />}
+              {(warned || current) && <CoverageButton select={select} below />}
               {calculated && wayLine && (
                 <Way
                   key={wayLine.source + " " + wayLine.target}

@@ -1490,10 +1490,13 @@ h2 .name {
   .coverage.below:not(.historical) {
     display: none;
   }
+  .map main:has(.coverage.historical) {
+    padding-bottom: 44px;
+  }
   .coverage.below {
     left: 12px;
     right: auto;
-    bottom: 12px;
+    bottom: 0;
     width: auto;
     font-size: 12px;
   }

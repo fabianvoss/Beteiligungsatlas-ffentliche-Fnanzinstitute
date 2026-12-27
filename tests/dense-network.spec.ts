@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
-import { choose, show, sightButton, zoom } from "./controls.ts";
+import {
+  fingers,
+  choose,
+  settled,
+  show,
+  sightButton,
+  zoom,
+} from "./controls.ts";
 import { collisions, named } from "./map.ts";
 import { pathToFileURL } from "node:url";
 
@@ -103,11 +110,24 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
       }),
     ).toBe(true);
   }
-  // The closer, the more of those in the picture carry their names.
+  // Close enough, all in the picture carry their names, and the hint is gone.
   expect(await named(page)).toBeLessThan(0.6);
-  for (let i = 0; i < 8; i++) await zoom(page, "in");
-  expect(await named(page)).toBe(1);
+  for (let i = 0; i < 8 && (await hint.count()); i++) {
+    await zoom(page, "in");
+    await settled(page);
+  }
   await expect(hint).toHaveCount(0);
+  // From this close a small picture may show the middle of the net alone, so
+  // look along to its neighbors.
+  const box = (await network.boundingBox())!;
+  const touch = await fingers(page, network, box.y + box.height / 2);
+  const x = box.x + box.width / 2;
+  for (let i = 0; i < 8 && Number.isNaN(await named(page)); i++) {
+    await touch("touchStart", x + 50);
+    for (const way of [20, -20, -50]) await touch("touchMove", x + way);
+    await touch("touchEnd");
+  }
+  expect(await named(page)).toBe(1);
 });
 
 test("Ein Zahlenfeld führt zum Rechenweg und bleibt mit der Tastatur erreichbar", async ({

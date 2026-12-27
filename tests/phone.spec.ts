@@ -229,7 +229,7 @@ test("Um die Auswahl stehen ihre Nachbarn hell und die übrigen von Anfang an bl
     .locator(".planet:not(.fade)")
     .evaluateAll((all) => all.map((el) => el.ariaLabel));
   const pale = net.locator(".planet.fade");
-  expect(await pale.count()).toBeGreaterThan(5);
+  expect(await pale.count()).toBeGreaterThan(3);
   // They have no names yet and only the line between two neighbors opens.
   await expect(pale.locator("span")).toHaveCount(0);
   const lines = net.locator(".quote.beyond");

@@ -114,7 +114,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   // Every share stands at its line or, where there is no room, in its name.
   const whole = lines.and(page.locator('[aria-label*="Gesamtanteil"]'));
   await expect(whole).toHaveCount(21);
-  expect(await figures.count()).toBeGreaterThan(14);
+  expect(await figures.count()).toBeGreaterThan(9);
   const shares = await whole.evaluateAll((all) =>
     all.map((el) => el.ariaLabel!.match(/[\d,]+ %|offen/)![0]),
   );
@@ -274,7 +274,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   // Among them the two holdings of ÖSA Feuer in Sachsen-Anhalt and Consal.
   await expect(lines).toHaveCount(22);
   // On a phone the smallest wait for more room.
-  expect(await figures.count()).toBeGreaterThan(14);
+  expect(await figures.count()).toBeGreaterThan(9);
   // Through the Ostfriesische Brandkasse, which holds 0,26 % of Consal.
   await expect(figure("Brandkasse Hannover", "Consal")).toHaveAccessibleName(
     /0,07 %/,

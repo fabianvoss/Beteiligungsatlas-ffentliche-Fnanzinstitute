@@ -209,9 +209,12 @@ test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen get
   await node("X").click();
   await settled(page);
   await node("B").click();
-  // E is two steps from X and may lie outside the focused picture.
-  await zoom(page, "out");
   await settled(page);
+  // E is two steps from X and may lie outside the focused picture.
+  for (let i = 0; i < 3 && !(await node("E").count()); i++) {
+    await zoom(page, "out");
+    await settled(page);
+  }
   const previous = (await node("X").boundingBox())!;
   const other = (await node("E").boundingBox())!;
   expect(
