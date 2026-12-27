@@ -94,10 +94,9 @@
   .holdings button {
     padding: 0;
   }
-  /* The note stands below the net, which keeps its place. The room stays the
-     same in all views: more would turn columns of dense nets into rings. */
-  .map main:has(.holdings) {
-    padding-bottom: 26px;
+  /* The note stands on the net, which leaves room for its names and figures. */
+  .map main:has(.holdings p) .dense-hint {
+    bottom: 28px;
   }
   /* .map as well, to win over the lines of the name row. */
   .map .preview .holdings p {
@@ -109,31 +108,36 @@
     font-size: 11px;
     line-height: 12px;
     text-align: center;
+    background: #030a16d9;
+    pointer-events: none;
   }
 }
 /* Up to here the row has no room for the note beside the name. It moves into
-   the bar below the net, above the legend and beside the zoom. The net keeps
-   its height, which dense nets need to stand in columns. */
+   the bar below the net, above the legend and beside the zoom. The bar is high
+   enough for it in every view, so that switching never moves the net. */
 @media (min-width: 761px) and (max-width: 1050px) {
   /* Also .preview, or its own lines of text would set the size. */
   .preview .holdings p {
     position: absolute;
     left: var(--pad);
     right: calc(var(--pad) + 130px);
-    bottom: 32px;
+    bottom: 46px;
     max-width: none;
     text-align: left;
     font-size: 12px;
     line-height: 16px;
   }
-  /* Side by side, the legend below keeps its line. */
+  /* Side by side, the legend below keeps its lines. */
   .preview .holdings p span {
     display: inline;
   }
-  .map main:has(.holdings p) .legend {
-    bottom: 2px;
-    height: 28px;
+  .map .legend {
+    bottom: 3px;
+    height: 42px;
     line-height: 14px;
+  }
+  .map .zoom {
+    bottom: 14px;
   }
 }
 .panel h4 {

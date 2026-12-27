@@ -21,7 +21,7 @@ import {
 } from "./model.ts";
 import { category, lineKind, relationshipColors } from "./symbols.ts";
 import { Edge, Markers, textWidth } from "./map.tsx";
-import { useGestures } from "./navigation.ts";
+import { listen } from "./gestures.ts";
 import { layoutWay } from "./way-layout.ts";
 import type { Point } from "./layout.ts";
 import { Name, type Select } from "./links.tsx";
@@ -101,8 +101,29 @@ function WayMap({
   }, [steps, area, fonts]);
   // Only a way that fits nowhere is moved and zoomed, without moving the net.
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
-  const { zoom, handlers } = useGestures(ref, { setView }, 1);
   const fits = !layout || layout.fits;
+  /** Zoom while what is at `from` comes to `to`, seen from the middle. */
+  const zoom = (factor: number, from: Point = { x: 0, y: 0 }, to = from) =>
+    setView((current) => {
+      const zoom = Math.max(0.15, Math.min(4, current.zoom * factor));
+      const ratio = zoom / current.zoom;
+      return {
+        zoom,
+        x: to.x + (current.x - from.x) * ratio,
+        y: to.y + (current.y - from.y) * ratio,
+      };
+    });
+  useEffect(() => {
+    const el = ref.current!;
+    if (fits) return;
+    const inside = ({ x, y }: Point) => ({
+      x: x - el.clientWidth / 2,
+      y: y - el.clientHeight / 2,
+    });
+    return listen(el, {
+      move: (factor, from, to) => zoom(factor, inside(from), inside(to)),
+    });
+  }, [fits]);
   /** Top down or from left to right, as the arrows run. */
   const order = layout
     ? [...layout.symbols].sort(([, a], [, b]) =>
@@ -136,12 +157,7 @@ function WayMap({
     };
   });
   return (
-    <div
-      className="way-map"
-      data-fits={fits}
-      ref={ref}
-      {...(fits ? {} : handlers)}
-    >
+    <div className="way-map" data-fits={fits} ref={ref}>
       {layout && (
         <div
           className="space"

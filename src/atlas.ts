@@ -825,6 +825,8 @@ export function loadAtlas(input: unknown) {
     if (!value) throw Error("Unbekannte Beziehung: " + id);
     return value;
   }
+  /** The Länder of its seat, none if there is no evidence for it. */
+  const landsOf = (id: string) => profiles.get(id)?.lands ?? [];
   const { asOf, updated, scope, gaps, sources, coverage } = data;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
     capitalShares(connections, profile);
@@ -843,6 +845,7 @@ export function loadAtlas(input: unknown) {
     coverage,
     graph,
     profile,
+    landsOf,
     relationship,
     search,
     capitalShare,

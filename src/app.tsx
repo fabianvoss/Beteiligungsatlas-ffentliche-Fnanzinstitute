@@ -211,16 +211,6 @@ function App() {
   useEffect(() => {
     if (lost) closeWay();
   }, [lost, closeWay]);
-  const joining = useMemo(
-    () =>
-      nets
-        ? [nets.influence, nets.assets].flatMap(({ net }) => [
-            ...net.circle.above,
-            ...net.circle.below,
-          ])
-        : [],
-    [nets],
-  );
   const other = view === "network" ? "regions" : "network";
   /** One button that leads to the other view. */
   const viewButton = regionalOverview && (
@@ -346,10 +336,10 @@ function App() {
             // The net stays beneath the way, so zoom and focus are kept.
             <div className="net-area">
               <Network
+                full={graph}
                 graph={filters.graph}
                 navigation={navigation}
                 holdings={shown?.net}
-                joining={joining}
                 select={(id) => select({ kind: "relationship", id })}
               />
               {calculated && wayLine && (

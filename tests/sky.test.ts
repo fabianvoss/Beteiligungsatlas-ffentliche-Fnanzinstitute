@@ -79,3 +79,20 @@ test("Auch kleinste und unverbundene Bestände ergeben einen Himmel", () => {
       assert.ok(Number.isFinite(x) && Number.isFinite(y));
   }
 });
+
+test("Auch ein Netz um eine einzige Institution hat eine Ausdehnung", () => {
+  const others = ["b", "c", "d", "e", "f"];
+  const { positions } = sky(
+    graph(
+      ["a", ...others],
+      others.map((id) => [id, "a"]),
+    ),
+    1.8,
+    () => undefined,
+  );
+  const list = [...positions.values()];
+  list.forEach((p, i) => {
+    for (const q of list.slice(i + 1))
+      assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 0.3);
+  });
+});

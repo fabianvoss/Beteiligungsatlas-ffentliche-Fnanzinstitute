@@ -1,6 +1,14 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { named, onLine } from "./map.ts";
 import { pathToFileURL } from "node:url";
-import { phone, show, sightButton, toggleFilters } from "./controls.ts";
+import {
+  phone,
+  settled,
+  show,
+  sightButton,
+  toggleFilters,
+  zoom,
+} from "./controls.ts";
 
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
@@ -10,6 +18,7 @@ const oldenburg = "Öffentliche Leben Oldenburg";
 async function open(page: Page, name: string) {
   await page.getByRole("searchbox").fill(name);
   await page.getByRole("searchbox").press("Enter");
+  await settled(page);
 }
 const net = (page: Page) =>
   page.getByRole("region", { name: "Beteiligungsnetz" });
@@ -87,15 +96,8 @@ test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", as
     await expect(way(page)).toHaveCount(0);
     await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
   }
-  const line = net(page)
-    .locator(".edge")
-    .filter({
-      has: page.locator("title", {
-        hasText: `Brandkasse Hannover → ${oldenburg} · `,
-      }),
-    });
-  // The line is thin, its box mostly empty: send the click to the line itself.
-  await line.dispatchEvent("click");
+  const { x, y } = await onLine(page, "Brandkasse Hannover", oldenburg, 0.7);
+  await page.mouse.click(x, y);
   await expect(way(page)).toBeVisible();
 });
 
@@ -124,19 +126,25 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
   }
 });
 
-test("Auf einem niedrigen Handy behalten dichte Netze in den berechneten Ansichten ihre Spalten", async ({
+test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
   page,
 }) => {
-  // An iPhone with the bars of its browser. In rings only a few figures show,
-  // as it happens once the two notes below the net take more room. The direct
-  // view sits right at the limit and depends on the browser's fonts.
+  // An iPhone with the bars of its browser.
   await page.setViewportSize({ width: 393, height: 659 });
   await open(page, "NORD/LB");
-  const figures = net(page).locator(".quote:not(.unlabeled)");
+  const lines = net(page).locator(".quote:not(.beyond)");
+  const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
   for (const sight of ["Einfluss", "Vermögen"] as const) {
     await show(page, sight);
-    await expect.poll(() => figures.count(), sight).toBeGreaterThan(18);
+    // Those without room stand in the name of their line.
+    await expect(lines, sight).toHaveCount(22);
+    expect(await figures.count(), sight).toBeGreaterThan(9);
+    for (const line of await lines.all())
+      await expect(line).toHaveAccessibleName(/( %|offen|Trägerschaft)/);
   }
+  expect(await named(page)).toBeLessThan(1);
+  for (let i = 0; i < 3; i++) await zoom(page, "in");
+  expect(await named(page)).toBe(1);
 });
 
 test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zählt", async ({

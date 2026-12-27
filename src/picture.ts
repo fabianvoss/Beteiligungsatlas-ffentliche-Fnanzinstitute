@@ -1,0 +1,1812 @@
+// The map as one picture with one camera. Where an institution stands depends
+// on the selection and the zoom alone, so nothing jumps while zooming, and
+// moving the picture rearranges nothing.
+import { surroundingNet } from "./around.ts";
+import type { Graph, Institution } from "./atlas.ts";
+import { room, split, type Member } from "./circle.ts";
+import type { Point } from "./layout.ts";
+import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
+import { atlas, hyphenated } from "./model.ts";
+import { boxOf, direction, neighborsOf, sky, type Sky } from "./sky.ts";
+import { makeRoom, type Extent } from "./spread.ts";
+import { glow, type Sprites } from "./sprites.tsx";
+import { membersOf, type Line } from "./surroundings.ts";
+import { relationshipColors } from "./symbols.ts";
+
+type Camera = Point & { k: number };
+export type Rect = { left: number; top: number; right: number; bottom: number };
+
+/** A camera independent of the screen: the zoom counts from the whole sky. */
+export type Place = Point & { zoom: number; upright: boolean };
+
+/** What the picture shows. */
+export type Shown = {
+  /** All recorded lines that no filter hides. */
+  recorded: Line[];
+  focus?: string;
+  /** The lines between the focus and its neighbors in the view shown. */
+  own: Line[];
+  /** The figures there are calculated, not recorded. */
+  calculated?: boolean;
+  /** The focus before, which keeps a mark. */
+  previous?: string;
+  /** So many pixels a note covers at the bottom. */
+  foot?: number;
+};
+/** Where the camera goes with it. */
+export type Aim = "opening" | "home" | "here" | Place;
+
+export type Placed = Point & {
+  id: string;
+  /** Full symbol or only a point of light. */
+  symbol: boolean;
+  size: number;
+  /** Neither the focus nor one of its neighbors, and not looked at. */
+  pale: boolean;
+  name?: Rect & { lines: string[]; align: CanvasTextAlign };
+};
+export type Drawn = {
+  line: Line;
+  /** The focus is at one end, or there is none. */
+  own: boolean;
+  from: Point;
+  to: Point;
+  /** Where the figure stands, or where a line without one is best tapped. */
+  box: Rect;
+  figure: boolean;
+};
+/** What stands in the picture once it has come to rest. */
+export type Scene = {
+  focus?: string;
+  institutions: Placed[];
+  lines: Drawn[];
+  /** Some neighbors stand without their name. */
+  unnamed: boolean;
+  /** Not the whole sky in the middle. */
+  away: boolean;
+};
+
+type Selection = {
+  id: string;
+  members: Map<string, Member>;
+  own: Line[];
+  /** The lines to each neighbor that carry a figure. */
+  figures: Map<string, Line[]>;
+  /** Where each institution stands around it, in pixels at zoom 1. */
+  net: Map<string, Point>;
+  extent: Rect;
+  /** The camera's zoom at which the net opens. */
+  k0: number;
+  /** From this many times that zoom on, every neighbor has room for its name. */
+  roomy: number;
+  /** The sides of the focus from the one that the fewest lines pass. */
+  sides: number[];
+};
+/** A line of small text under a name, a figure if it belongs to a line. */
+type Row = { text: string; line?: Line };
+type Label = Rect & {
+  lines: string[];
+  rows: Row[];
+  align: CanvasTextAlign;
+};
+type Figure = Rect & { text: string; line: Line };
+/** A line that can be opened. */
+type Open = { line: Line; own: boolean; from: Point; to: Point };
+/** How far symbol and name of an institution have faded in, and its side. */
+type Seen = { symbol: number; label: number; side?: number };
+/** An institution as it stands in this frame. */
+type Item = Point & {
+  id: string;
+  alpha: number;
+  rank: number;
+  /** How much of the net around it is told, when it is not a neighbor. */
+  clear: number;
+};
+type Frame = {
+  camera: Camera;
+  positions: Map<string, Point>;
+  items: Item[];
+  symbols: Set<Item>;
+  labels: Map<Item, Label>;
+  names: Rect[];
+  figures: Figure[];
+  open: Open[];
+  clear: Map<string, number>;
+  morph: number;
+};
+
+const clamp = (v: number, low = 0, high = 1) =>
+  Math.max(low, Math.min(high, v));
+const smooth = (t: number) => {
+  const v = clamp(t);
+  return v * v * (3 - 2 * v);
+};
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const overlaps = (a: Rect, b: Rect) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const square = ({ x, y }: Point, r: number): Rect => ({
+  left: x - r,
+  top: y - r,
+  right: x + r,
+  bottom: y + r,
+});
+const holds = (b: Rect, { x, y }: Point) =>
+  x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+/** How far the nearest other point is, by the longer of both directions. */
+function apart(p: Point, all: Point[]) {
+  let least = Infinity;
+  for (const o of all)
+    if (o !== p)
+      least = Math.min(
+        least,
+        Math.max(Math.abs(o.x - p.x), Math.abs(o.y - p.y)),
+      );
+  return least;
+}
+/** What lines say, to notice whether anything changed. */
+const told = (lines: Line[]) => lines.map((l) => l.id + l.name).join();
+/** How far a point is from a line between two others. */
+function off(p: Point, a: Point, b: Point) {
+  const x = b.x - a.x,
+    y = b.y - a.y;
+  const t = clamp(((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1));
+  return Math.hypot(a.x + x * t - p.x, a.y + y * t - p.y);
+}
+/** Whether a line passes through a rectangle. */
+function crosses(a: Point, b: Point, r: Rect) {
+  let from = 0,
+    to = 1;
+  for (const [start, way, low, high] of [
+    [a.x, b.x - a.x, r.left, r.right],
+    [a.y, b.y - a.y, r.top, r.bottom],
+  ]) {
+    if (Math.abs(way) < 1e-9) {
+      if (start < low || start > high) return false;
+      continue;
+    }
+    const s = (low - start) / way,
+      t = (high - start) / way;
+    from = Math.max(from, Math.min(s, t));
+    to = Math.min(to, Math.max(s, t));
+  }
+  return from < to;
+}
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seat = (id: string) => direction(atlas.landsOf(id));
+const textOf = ({ lines, rows }: Pick<Label, "lines" | "rows">) =>
+  lines.length * lineHeight.name + rows.length * lineHeight.figure;
+/** Where the small text under a name stands. */
+const rowBox = (label: Label, i: number): Rect => {
+  const top =
+    label.top + label.lines.length * lineHeight.name + i * lineHeight.figure;
+  return { ...label, top, bottom: top + lineHeight.figure };
+};
+const center = (b: Rect): Point => ({
+  x: (b.left + b.right) / 2,
+  y: (b.top + b.bottom) / 2,
+});
+/** The figure of a line, in as many rows as it takes. */
+const rowsOf = (line: Line): Row[] => [
+  { text: [line.before, line.value].filter(Boolean).join(" "), line },
+  ...(line.after ? [{ text: line.after, line }] : []),
+];
+
+/** Out of this many times the whole sky, the focus is left. */
+const leaving = 1.25;
+/** A figure takes the color of its line, a little lighter. */
+const figureColors = Object.fromEntries(
+  Object.entries(relationshipColors).map(([kind, color]) => [
+    kind,
+    "#" +
+      [1, 3, 5]
+        .map((i) =>
+          Math.round(mix(parseInt(color.slice(i, i + 2), 16), 255, 0.42)),
+        )
+        .map((v) => v.toString(16).padStart(2, "0"))
+        .join(""),
+  ]),
+);
+const loneNote = ["noch ohne erfasste", "Beziehungen"];
+
+export class Picture {
+  /** Lines and clouds, and above them symbols and names. */
+  private below: CanvasRenderingContext2D;
+  private ctx: CanvasRenderingContext2D;
+  private width = 0;
+  private height = 0;
+  private ratio = 1;
+  /** So much of the height a note below covers. */
+  private foot = 0;
+  private graph: Graph;
+  private byId: Map<string, Institution>;
+  private sky!: Sky;
+  private aspect = 0;
+  private camera: Camera = { x: 0, y: 0, k: 0 };
+  private shown: Shown = { recorded: [], own: [] };
+  private aim: Aim = "home";
+  private selection?: Selection;
+  /** From how many times the whole sky on, every institution has room. */
+  private close = 6;
+  /** How far each moves apart from its star until there, in the sky. */
+  private apart = new Map<string, Point>();
+  private spread: Rect = { left: 0, right: 0, top: 0, bottom: 0 };
+  private spreadFor = "";
+  /** The selection was left: only a faint light of it remains. */
+  private released = false;
+  /** Zooming in on the last selection opens it again. */
+  private findable = false;
+  /** On the way out to the whole sky. */
+  private going = false;
+  /** 1 while the selection has the focus. */
+  private focusing = 0;
+  /** How bright the light of the last selection still is. */
+  private light = 0;
+  private seen = new Map<string, Seen>();
+  private last?: Frame;
+  private tween?: { from: Map<string, Point>; start: number };
+  private flight?: { from: Camera; to: Camera; start: number; time: number };
+  private frame = 0;
+  private drawnAt = 0;
+  private resting = 0;
+  private quiet = true;
+  private sprites?: Sprites;
+  private text = new Lettering();
+
+  constructor(
+    /** Lights can travel along the lines between the two. */
+    below: HTMLCanvasElement,
+    above: HTMLCanvasElement,
+    /** All institutions with all their relationships. The sky never changes. */
+    graph: Graph,
+    private report: {
+      /** The picture begins to move. */
+      moving: () => void;
+      /** It has come to rest. */
+      rest: (scene: Scene) => void;
+      /** The focus was left by zooming out, or found again by zooming in. */
+      focused: (id: string | undefined) => void;
+    },
+  ) {
+    this.below = below.getContext("2d")!;
+    this.ctx = above.getContext("2d")!;
+    this.graph = graph;
+    this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
+    document.fonts.addEventListener("loadingdone", this.remeasure);
+  }
+  destroy() {
+    cancelAnimationFrame(this.frame);
+    clearTimeout(this.resting);
+    document.fonts.removeEventListener("loadingdone", this.remeasure);
+  }
+  /** Names take up other room once their font is there. */
+  private remeasure = () => {
+    this.text.forget();
+    this.spreadFor = "";
+    if (!this.width) return;
+    this.arrange();
+    this.rebuild();
+    this.draw();
+  };
+  dress(sprites: Sprites) {
+    this.sprites = sprites;
+    this.draw();
+  }
+
+  /** The screen in pixels, and how many of its own make up one of them. */
+  resize(width: number, height: number, ratio: number) {
+    if (!width || !height) return;
+    const before = this.width && this.fit();
+    this.width = width;
+    this.height = height;
+    this.ratio = ratio;
+    for (const { canvas } of [this.below, this.ctx]) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    const { aspect } = this;
+    this.arrange();
+    this.rebuild();
+    if (before && aspect === this.aspect) this.camera.k *= this.fit() / before;
+    else this.go(before ? "opening" : this.aim);
+    this.draw();
+  }
+
+  /** The sky is arranged once for upright and once for wide screens. */
+  private arrange() {
+    const aspect = this.width > this.height ? 1.8 : 0.75;
+    if (aspect !== this.aspect) {
+      this.aspect = aspect;
+      this.sky = sky(this.graph, aspect, seat);
+      this.spreadFor = "";
+    }
+    this.open();
+  }
+
+  /** Where the camera looks. */
+  private get mid(): Point {
+    return { x: this.width / 2, y: (this.height - this.foot) / 2 };
+  }
+  private get narrow() {
+    return this.width <= 760;
+  }
+  private degree(id: string) {
+    return this.sky.neighbors.get(id)!.size;
+  }
+
+  /** What symbol, name and figure of an institution take up. */
+  private extent = (id: string): Extent => {
+    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const lone = !this.degree(id);
+    const wide = Math.max(
+      this.text.measure("00,00 %", figureFont),
+      ...lines.map((l) => this.text.measure(l)),
+      ...(lone ? loneNote.map((l) => this.text.measure(l, figureFont)) : []),
+    );
+    return {
+      half: Math.max(18, (wide + 4) / 2),
+      top: 18,
+      bottom:
+        20 +
+        lines.length * lineHeight.name +
+        (lone ? 2 : 1) * lineHeight.figure,
+    };
+  };
+
+  /**
+   * Coming closer, crowded places part more than empty ones: here is where
+   * each stands once there is room for all symbols and names.
+   */
+  private open() {
+    const size = this.width + "x" + this.height;
+    if (size === this.spreadFor) return;
+    this.spreadFor = size;
+    const ks = this.fit();
+    const { positions, box } = this.sky;
+    let taken = 0;
+    for (const id of positions.keys()) {
+      const e = this.extent(id);
+      taken += 2 * e.half * (e.top + e.bottom);
+    }
+    const sky = (box.right - box.left) * (box.bottom - box.top) * ks * ks;
+    // Few stand evenly, among many some places are crowded.
+    const crowded = this.few ? 1.2 : 3;
+    const need = Math.sqrt((crowded * taken) / Math.max(1, sky));
+    // A small net has room for everything from the start.
+    this.close = need <= 1 ? 1 : Math.max(6, need);
+    const k = ks * this.close;
+    const places = new Map(
+      [...positions].map(([id, p]) => [id, { x: p.x * k, y: p.y * k }]),
+    );
+    makeRoom(places, this.extent);
+    this.apart = new Map(
+      [...places].map(([id, p]) => {
+        const from = positions.get(id)!;
+        return [id, { x: p.x / k - from.x, y: p.y / k - from.y }];
+      }),
+    );
+    this.spread = boxOf(
+      new Map([...places].map(([id, p]) => [id, { x: p.x / k, y: p.y / k }])),
+    );
+  }
+
+  /** 0 from afar, 1 once there is room for all. */
+  private opened(k: number) {
+    if (this.close === 1) return 1;
+    const from = Math.log(2);
+    return smooth(
+      (Math.log(k / this.fit()) - from) / (Math.log(this.close) - from),
+    );
+  }
+
+  /** Where an institution stands in the sky at this zoom. */
+  private at(id: string, k: number): Point {
+    const p = this.sky.positions.get(id)!,
+      d = this.apart.get(id)!,
+      w = this.opened(k);
+    return { x: p.x + d.x * w, y: p.y + d.y * w };
+  }
+
+  private get few() {
+    return this.graph.institutions.length <= 30;
+  }
+  /** The zoom at which the whole sky fills the screen. */
+  private fit() {
+    const { left, right, top, bottom } = this.sky.box;
+    const { few } = this;
+    // The names of a small net need room at its edge.
+    const [x, y] = few ? [this.narrow ? 100 : 220, 130] : [28, 28];
+    return Math.min(
+      (this.width - x) / Math.max(1, right - left),
+      (this.height - y) / Math.max(1, bottom - top),
+      few ? 180 : Infinity,
+    );
+  }
+  private middle(): Point {
+    const { left, right, top, bottom } = this.sky.box;
+    return { x: (left + right) / 2, y: (top + bottom) / 2 };
+  }
+  private home(): Camera {
+    return { ...this.middle(), k: this.fit() };
+  }
+  private detail(): Camera {
+    const { id, k0 } = this.selection!;
+    return { ...this.at(id, k0), k: k0 };
+  }
+  private get active() {
+    return this.released ? undefined : this.selection;
+  }
+
+  private go(aim: Aim) {
+    if (aim === "here" && this.camera.k) return;
+    this.flight = undefined;
+    if (typeof aim === "object" && aim.upright === this.aspect < 1)
+      this.camera = {
+        x: aim.x,
+        y: aim.y,
+        k: this.limit(aim.zoom * this.fit()),
+      };
+    else this.camera = this.active ? this.detail() : this.home();
+  }
+
+  /** Where the camera stands, to come back to it. */
+  place(): Place {
+    const { x, y, k } = this.camera;
+    return { x, y, zoom: k / this.fit(), upright: this.aspect < 1 };
+  }
+  /** Whether the picture was moved or zoomed since it opened. */
+  get away() {
+    if (!this.width) return false;
+    const { active, camera } = this;
+    const to = active ? this.detail() : this.home();
+    return (
+      Math.abs(Math.log(camera.k / to.k)) > 0.05 ||
+      Math.hypot(camera.x - to.x, camera.y - to.y) * camera.k > 24
+    );
+  }
+
+  /** Shows something else: everything glides to its new place. */
+  show(shown: Shown, aim: Aim) {
+    const left = !shown.focus && this.active;
+    // Left or found again by zooming, it already shows that.
+    const known =
+      aim === "here" &&
+      !this.going &&
+      shown.focus === this.active?.id &&
+      shown.recorded === this.shown.recorded &&
+      (!shown.focus || told(shown.own) === told(this.selection!.own));
+    this.shown = shown;
+    this.aim = aim;
+    this.foot = shown.foot ?? 0;
+    if (!this.width) return;
+    if (known) return this.draw();
+    for (const seen of this.seen.values()) seen.side = undefined;
+    this.glide();
+    if (left && aim === "home") {
+      // The net folds back into the sky on the way out.
+      this.going = true;
+      this.fly(this.home());
+      return;
+    }
+    this.going = false;
+    if (shown.focus) this.released = false;
+    else if (left) {
+      this.released = true;
+      this.findable = false;
+    }
+    this.rebuild();
+    if (aim === "home" && !shown.focus) {
+      this.tween = undefined;
+      this.fly(this.home());
+    } else this.go(aim);
+    this.draw();
+  }
+  private glide() {
+    if (!still() && this.last)
+      this.tween = { from: this.last.positions, start: performance.now() };
+  }
+
+  private rebuild() {
+    this.select();
+    this.lanes.clear();
+    this.layLanes(this.shown.recorded);
+    this.layLanes(this.selection?.own ?? []);
+  }
+  private select() {
+    const id = this.shown.focus ?? this.selection?.id;
+    if (!id || !this.byId.has(id)) {
+      this.selection = undefined;
+      this.released = false;
+      return;
+    }
+    // The light of the last selection keeps the lines it had.
+    const own = id === this.shown.focus ? this.shown.own : this.selection!.own;
+    const members = membersOf(this.graph, id, own);
+    const space = room(this.width, this.height - this.foot, members.length);
+    const k0 = this.fit() * (this.close === 1 ? 1.6 : 5);
+    const at = this.at(id, k0);
+    const places = split(members, space);
+    const net = surroundingNet(
+      this.graph.institutions.map((n) => n.id),
+      this.around(),
+      id,
+      places,
+      space,
+      this.sky.positions,
+      this.extent,
+    );
+    const extent = { ...this.spread };
+    for (const p of net.values()) {
+      extent.left = Math.min(extent.left, at.x + p.x / k0);
+      extent.right = Math.max(extent.right, at.x + p.x / k0);
+      extent.top = Math.min(extent.top, at.y + p.y / k0);
+      extent.bottom = Math.max(extent.bottom, at.y + p.y / k0);
+    }
+    const figures = new Map<string, Line[]>();
+    for (const line of own) {
+      if (!line.value) continue;
+      const other = line.source === id ? line.target : line.source;
+      figures.set(other, [...(figures.get(other) ?? []), line]);
+    }
+    this.selection = {
+      id,
+      own,
+      members: new Map(members.map((m) => [m.id, m])),
+      figures,
+      net,
+      extent,
+      k0,
+      roomy: this.roomFor(id, places, figures),
+      sides: this.freeSides(id, places),
+    };
+  }
+
+  /** The lines that lead from one to the next now, filters considered. */
+  private around() {
+    return neighborsOf({
+      institutions: this.graph.institutions,
+      relationships: this.shown.recorded,
+    });
+  }
+
+  private get sizes() {
+    return this.narrow ? { small: 28, large: 40 } : { small: 34, large: 48 };
+  }
+
+  private rowsAt(id: string, lines: Line[] = []): Row[] {
+    return this.degree(id)
+      ? lines.flatMap(rowsOf)
+      : loneNote.map((text) => ({ text }));
+  }
+  /** What a neighbor takes up with its name and figures under its symbol. */
+  private under(id: string, rows: Row[]): Extent {
+    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const { small } = this.sizes;
+    return {
+      half: Math.max(small / 2 + 1, this.widthOf(lines, rows) / 2),
+      top: small / 2 + 1,
+      bottom: small / 2 + 3 + textOf({ lines, rows }),
+    };
+  }
+  private widthOf(lines: string[], rows: Row[]) {
+    return (
+      Math.max(
+        ...lines.map((line) => this.text.measure(line)),
+        ...rows.map(({ text }) => this.text.measure(text, figureFont)),
+      ) + 4
+    );
+  }
+
+  /** How far one has to come closer for every neighbor to have its name. */
+  private roomFor(
+    id: string,
+    places: Map<string, Point>,
+    figures: Map<string, Line[]>,
+  ) {
+    const own = this.under(id, []);
+    const tall = own.bottom + 8;
+    const all = [
+      { x: 0, y: 0, half: own.half + 2, top: tall, bottom: tall },
+      ...[...places].map(([other, p]) => ({
+        ...p,
+        ...this.under(other, this.rowsAt(other, figures.get(other))),
+      })),
+    ];
+    let z = 1;
+    all.forEach((a, i) => {
+      for (const b of all.slice(i + 1)) {
+        const [up, low] = a.y < b.y ? [a, b] : [b, a];
+        z = Math.max(
+          z,
+          Math.min(
+            (a.half + b.half + 3) / Math.abs(a.x - b.x),
+            (up.bottom + low.top + 3) / (low.y - up.y),
+          ),
+        );
+      }
+    });
+    return Math.min(z, 12);
+  }
+
+  /** Where text of this size can stand beside a symbol. */
+  private spots(
+    { x, y }: Point,
+    radius: number,
+    w: number,
+    h: number,
+  ): [number, number, CanvasTextAlign][] {
+    const gap = radius + 3,
+      slant = radius * 0.6;
+    return [
+      [x + gap, y - h / 2, "left"],
+      [x - gap - w, y - h / 2, "right"],
+      [x - w / 2, y + gap, "center"],
+      [x - w / 2, y - gap - h, "center"],
+      [x + slant, y + slant, "left"],
+      [x - slant - w, y + slant, "right"],
+      [x + slant, y - slant - h, "left"],
+      [x - slant - w, y - slant - h, "right"],
+    ];
+  }
+
+  private freeSides(id: string, places: Map<string, Point>) {
+    const middle = { x: 0, y: 0 };
+    const lines = this.text.wrap(hyphenated(this.byId.get(id)!.short), 92);
+    const w = this.widthOf(lines, []),
+      h = textOf({ lines, rows: [] });
+    const passed = this.spots(middle, this.sizes.large / 2 + 4, w, h).map(
+      ([left, top]) => {
+        const box = { left, top, right: left + w, bottom: top + h };
+        return [...places.values()].filter((p) => crosses(middle, p, box))
+          .length;
+      },
+    );
+    return [2, 3, 0, 1, 4, 5, 6, 7].sort((a, b) => passed[a] - passed[b]);
+  }
+
+  /* Camera */
+
+  private limit(k: number) {
+    const ks = this.fit();
+    const { selection } = this;
+    return clamp(
+      k,
+      ks,
+      Math.max(
+        ks * Math.max(this.close === 1 ? 4 : 12, this.close * 2),
+        selection ? selection.k0 * Math.max(2.4, selection.roomy * 1.2) : 0,
+      ),
+    );
+  }
+
+  /** Zooms while what is at `from` comes to `to`. */
+  move(factor: number, from: Point, to = from) {
+    if (!this.width) return;
+    if (this.going) {
+      // Stopped on the way out: the selection is gone all the same.
+      this.glide();
+      this.going = false;
+      this.released = this.findable = true;
+    }
+    const { camera, active, selection } = this;
+    const ks = this.fit();
+    const k = this.limit(camera.k * factor);
+    const { mid } = this;
+    let x = camera.x + (from.x - mid.x) / camera.k - (to.x - mid.x) / k;
+    let y = camera.y + (from.y - mid.y) / camera.k - (to.y - mid.y) / k;
+    // What is under the finger stays there while the places part around it.
+    const parted = this.opened(k) - this.opened(camera.k);
+    if (parted && !active) {
+      const drift = this.drift(from);
+      x += drift.x * parted;
+      y += drift.y * parted;
+    }
+    const pull = (target: Point, t: number) => {
+      x = mix(x, target.x, t);
+      y = mix(y, target.y, t);
+    };
+    // Zooming out ends with the whole sky in the middle.
+    if (k < camera.k)
+      pull(
+        this.middle(),
+        clamp(Math.log(camera.k / k) / (Math.log(camera.k / ks) || 1)),
+      );
+    // Zooming in on the selection brings it back to the middle.
+    else if (
+      selection &&
+      (active || this.findable) &&
+      k > camera.k &&
+      camera.k < selection.k0
+    ) {
+      const focus = this.at(selection.id, k);
+      const near = Math.hypot(
+        (focus.x - camera.x) * camera.k + mid.x - to.x,
+        (focus.y - camera.y) * camera.k + mid.y - to.y,
+      );
+      if (near < 70)
+        pull(
+          focus,
+          clamp(Math.log(k / camera.k) / Math.log(selection.k0 / camera.k)),
+        );
+    }
+    const { left, right, top, bottom } = active
+      ? active.extent
+      : this.opened(k)
+        ? this.spread
+        : this.sky.box;
+    this.camera = { x: clamp(x, left, right), y: clamp(y, top, bottom), k };
+    this.flight = undefined;
+    // Zooming in exactly at the last selection opens it again.
+    if (
+      this.released &&
+      this.findable &&
+      selection &&
+      factor > 1 &&
+      k > ks * leaving
+    ) {
+      const focus = this.at(selection.id, k);
+      const off = Math.hypot(
+        (focus.x - this.camera.x) * k + mid.x - to.x,
+        (focus.y - this.camera.y) * k + mid.y - to.y,
+      );
+      if (off < 70 && this.light > 0.5) {
+        this.released = false;
+        this.report.focused(selection.id);
+      }
+    }
+    this.draw();
+  }
+  zoomBy(factor: number) {
+    this.move(factor, this.mid);
+  }
+
+  /** How the institutions at a point of the screen move as they part. */
+  private drift(on: Point): Point {
+    let x = 0,
+      y = 0,
+      total = 0;
+    for (const item of this.last?.items ?? []) {
+      const d = (item.x - on.x) ** 2 + (item.y - on.y) ** 2;
+      if (d > 120 ** 2) continue;
+      const weight = 1 / (d + 100) ** 1.5;
+      const apart = this.apart.get(item.id)!;
+      x += apart.x * weight;
+      y += apart.y * weight;
+      total += weight;
+    }
+    return total ? { x: x / total, y: y / total } : { x: 0, y: 0 };
+  }
+
+  private fly(to: Camera) {
+    const time = still() ? 1 : 1100;
+    this.flight = { from: this.camera, to, start: performance.now(), time };
+    this.draw();
+  }
+
+  /** Moves the camera on along its flight. */
+  private travel(now: number) {
+    if (!this.flight) return false;
+    const { from, to, start, time } = this.flight;
+    if (now - start >= time) {
+      this.camera = to;
+      this.flight = undefined;
+      return false;
+    }
+    const t = smooth((now - start) / time);
+    const k = from.k * (to.k / from.k) ** t;
+    // Move as if zooming about one fixed point.
+    const way =
+      Math.abs(from.k - to.k) < 1e-6
+        ? t
+        : (1 / k - 1 / from.k) / (1 / to.k - 1 / from.k);
+    this.camera = { x: mix(from.x, to.x, way), y: mix(from.y, to.y, way), k };
+    return true;
+  }
+
+  /* What is where */
+
+  /** What a tap at a point of the picture means. */
+  hit(p: Point): { institution: string } | { line: Line } | undefined {
+    const { last } = this;
+    if (!last) return;
+    for (const label of last.labels.values()) {
+      const i = label.rows.findIndex(
+        ({ line }, i) => line && holds(rowBox(label, i), p),
+      );
+      if (i >= 0) return { line: label.rows[i].line! };
+    }
+    const figure = last.figures.find((box) => holds(box, p));
+    if (figure) return figure;
+    let found: string | undefined;
+    let best = 20 ** 2;
+    for (const item of last.items) {
+      if (item.alpha < 0.2) continue;
+      const d = (item.x - p.x) ** 2 + (item.y - p.y) ** 2;
+      if (d < best) [best, found] = [d, item.id];
+    }
+    if (found) return { institution: found };
+    for (const [item, label] of last.labels)
+      if (holds(label, p)) return { institution: item.id };
+    let line: Line | undefined;
+    best = 14;
+    for (const { from, to, line: other, own } of last.open) {
+      // The lines of the selection come first.
+      const d = off(p, from, to) + (own ? 0 : 3);
+      if (d < best) [best, line] = [d, other];
+    }
+    return line && { line };
+  }
+
+  /** What a pointer on an institution tells, if the picture doesn't. */
+  hint(id: string): (Point & { text: string }) | undefined {
+    const item = this.last?.items.find((item) => item.id === id);
+    if (!item || this.last!.labels.has(item)) return;
+    const { short } = this.byId.get(id)!;
+    return {
+      x: item.x,
+      y: item.y,
+      text: this.degree(id) ? short : [short, ...loneNote].join(" "),
+    };
+  }
+
+  private scene({ items, symbols, labels, figures, open, camera }: Frame) {
+    const { active } = this;
+    const { small, large } = this.sizes;
+    const close =
+      this.graph.institutions.length <= 100 || camera.k >= this.fit() * 4;
+    const shown = items.filter(
+      (item) =>
+        labels.has(item) ||
+        symbols.has(item) ||
+        active?.members.has(item.id) ||
+        item.id === active?.id ||
+        (!active && close),
+    );
+    // The neighbors follow each other as they do on the circle.
+    const order = active ? [active.id, ...active.net.keys()] : [];
+    if (active) shown.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    const figureOf = new Map<Line, Rect>(figures.map((f) => [f.line, f]));
+    for (const label of labels.values())
+      label.rows.forEach(({ line }, i) => {
+        if (!line) return;
+        const box = rowBox(label, i),
+          known = figureOf.get(line);
+        figureOf.set(line, { ...box, top: known?.top ?? box.top });
+      });
+    const isOwn = (id: string) => id === active?.id || active?.members.has(id);
+    const lines: Drawn[] = [];
+    const set: Point[] = [];
+    for (const { line, own, from, to } of open) {
+      const box = figureOf.get(line);
+      if (!box) continue;
+      lines.push({ line, own, from, to, box, figure: true });
+      set.push(center(box));
+    }
+    // The other lines get a place to tap. Those of the selection choose first.
+    const bare = open
+      .filter(({ line }) => !figureOf.has(line))
+      .sort((a, b) => Number(b.own) - Number(a.own))
+      .flatMap((o) => {
+        const at = this.tapping(o, set);
+        if (!at) return [];
+        set.push(at);
+        return [{ ...o, at }];
+      });
+    // None reaches the middle of another.
+    for (const { at, ...o } of bare) {
+      const half = Math.max(1, Math.min(12, apart(at, set) - 1));
+      lines.push({ ...o, box: square(at, half), figure: false });
+    }
+    return {
+      focus: active?.id,
+      institutions: shown.map((item): Placed => {
+        const label = labels.get(item);
+        return {
+          id: item.id,
+          x: item.x,
+          y: item.y,
+          symbol: symbols.has(item),
+          size: symbols.has(item)
+            ? item.id === active?.id
+              ? large
+              : small
+            : 24,
+          pale: !!active && !isOwn(item.id) && item.clear < 0.5,
+          name: label && {
+            ...label,
+            bottom: label.top + label.lines.length * lineHeight.name,
+          },
+        };
+      }),
+      lines,
+      unnamed:
+        !!active &&
+        // Close enough for all, only the edge of the picture cuts names off.
+        camera.k < active.roomy * active.k0 * 0.999 &&
+        items.some((item) => active.members.has(item.id) && !labels.has(item)),
+      away: this.away,
+    };
+  }
+  /** Where a tap opens this line and nothing else, clear of the places set. */
+  private tapping({ line, from, to }: Open, set: Point[]) {
+    let best = 0;
+    let found: Point | undefined;
+    // From the middle outward to both ends.
+    for (let i = 0; i < 26 && best <= 13; i++) {
+      const t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.033;
+      const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
+      if (p.x < 0 || p.y < 0 || p.x > this.width || p.y > this.height) continue;
+      const room = apart(p, set);
+      if (room <= best) continue;
+      const hit = this.hit(p);
+      if (hit && "line" in hit && hit.line === line) [best, found] = [room, p];
+    }
+    return found;
+  }
+
+  /* Drawing */
+
+  draw() {
+    if (!this.width || this.frame) return;
+    if (this.quiet) this.report.moving();
+    this.quiet = false;
+    clearTimeout(this.resting);
+    this.frame = requestAnimationFrame(this.render);
+  }
+  private rest = () => {
+    this.quiet = true;
+    if (this.last) this.report.rest(this.scene(this.last));
+  };
+
+  private render = (now: number) => {
+    this.frame = 0;
+    const calm = still();
+    const step = calm ? 1 : clamp((now - this.drawnAt) / 130, 0.02, 1);
+    this.drawnAt = now;
+    let moving = this.travel(now);
+    const { camera, width, height } = this;
+    const ks = this.fit();
+
+    // Zoomed out, the focus is left and nothing is selected any more.
+    if (this.active && !this.tween && camera.k < ks * leaving) {
+      if (!this.going) this.report.focused(undefined);
+      this.going = false;
+      this.released = this.findable = true;
+    }
+    const { selection, active } = this;
+    const ease = (from: number, to: number) => {
+      if (from === to) return to;
+      moving = true;
+      return calm ? to : from + clamp(to - from, -step / 3, step / 3);
+    };
+    // The light of the last selection goes out once one looks elsewhere.
+    if (selection) {
+      const p = this.onScreen(this.at(selection.id, camera.k));
+      const elsewhere =
+        this.released &&
+        camera.k > ks * 2 &&
+        Math.hypot(p.x - this.mid.x, p.y - this.mid.y) >
+          Math.min(width, height) * 0.45;
+      this.light = ease(this.light, elsewhere ? 0 : 1);
+    } else this.light = 0;
+    this.focusing = ease(this.focusing, active ? 1 : 0);
+
+    const frame = this.compose(now);
+    if (this.tween) moving = true;
+    this.last = frame;
+    if (this.paint(frame, step)) moving = true;
+    if (moving) this.draw();
+    else this.resting = window.setTimeout(this.rest, 90);
+  };
+
+  private onScreen({ x, y }: Point): Point {
+    const { camera, mid } = this;
+    return {
+      x: (x - camera.x) * camera.k + mid.x,
+      y: (y - camera.y) * camera.k + mid.y,
+    };
+  }
+
+  /** Where everything stands in this frame, and what gets symbol and name. */
+  private compose(now: number): Frame {
+    const { camera, width, height, active } = this;
+    const ks = this.fit();
+    const small = Math.min(width, height);
+    const { mid } = this;
+
+    // How far the net has left the sky for its place around the selection.
+    let morph = 0,
+      z = 0,
+      explore = 0;
+    let focus: Point | undefined;
+    if (active) {
+      focus = this.onScreen(this.at(active.id, camera.k));
+      z = camera.k / active.k0;
+      const start = Math.log(ks * leaving);
+      const end = Math.log(Math.min(ks * 3, active.k0 * 0.95));
+      morph = smooth((Math.log(camera.k) - start) / (end - start));
+      // Away from the selection, what is in the middle gets told.
+      explore = Math.max(
+        smooth(
+          (Math.hypot(focus.x - mid.x, focus.y - mid.y) / small - 0.08) / 0.25,
+        ),
+        smooth((z - 1.3) / 0.7),
+      );
+    }
+
+    const positions = new Map<string, Point>();
+    for (const { id } of this.graph.institutions) {
+      const at = this.onScreen(this.at(id, camera.k));
+      if (active && focus && morph > 0) {
+        const to = active.net.get(id)!;
+        at.x = mix(at.x, focus.x + to.x * z, morph);
+        at.y = mix(at.y, focus.y + to.y * z, morph);
+      }
+      positions.set(id, at);
+    }
+    if (this.tween) {
+      const t = smooth((now - this.tween.start) / 650);
+      for (const [id, p] of positions) {
+        const from = this.tween.from.get(id);
+        if (!from) continue;
+        p.x = mix(from.x, p.x, t);
+        p.y = mix(from.y, p.y, t);
+      }
+      if (t >= 1) {
+        this.tween = undefined;
+        // On the way there, other sides had room.
+        for (const seen of this.seen.values()) seen.side = undefined;
+      }
+    }
+
+    // Close enough for all names, nothing in the picture stays pale.
+    const all = active
+      ? smooth((z / Math.max(1.6, active.roomy) - 0.85) / 0.15)
+      : 1;
+    const clear = new Map<string, number>();
+    const items: Item[] = [];
+    for (const { id } of this.graph.institutions) {
+      const p = positions.get(id)!;
+      let alpha = 1,
+        told = 1;
+      const member = active?.members.get(id);
+      if (active) {
+        const d = Math.hypot(p.x - mid.x, p.y - mid.y) / small;
+        told = explore * Math.max(all, 1 - smooth((d - 0.3) / 0.3));
+        if (id !== active.id && !member)
+          alpha = mix(1, mix(0.36, 1, told), morph);
+      }
+      clear.set(id, told);
+      const edge = 40;
+      if (
+        p.x < -edge ||
+        p.y < -edge ||
+        p.x > width + edge ||
+        p.y > height + edge
+      )
+        continue;
+      const rank =
+        id === active?.id
+          ? 1e9
+          : member
+            ? 2e6 + (member.share ?? -1) * 1000 + this.degree(id)
+            : this.degree(id) + told * 1000;
+      items.push({ id, alpha, rank, clear: told, ...p });
+    }
+
+    // What one has brought to the middle tells its shares, without a tap.
+    let hub: Item | undefined;
+    if (active ? morph > 0.9 && explore > 0.5 : camera.k > ks * 4) {
+      let best = 80;
+      for (const item of items) {
+        const d = Math.hypot(item.x - mid.x, item.y - mid.y);
+        if (item.id !== active?.id && d < best && this.degree(item.id) > 1)
+          [hub, best] = [item, d];
+      }
+    }
+    const shares = new Map<string, Line>();
+    if (hub) {
+      for (const line of this.shown.recorded) {
+        const { source, target, value } = line;
+        if (source !== hub.id && target !== hub.id) continue;
+        const other = source === hub.id ? target : source;
+        if (!value || other === active?.id || active?.members.has(other))
+          continue;
+        if (target === hub.id || !shares.has(other)) shares.set(other, line);
+      }
+      for (const item of items)
+        if (item === hub) item.rank = Math.max(item.rank, 9e5);
+        else if (shares.has(item.id)) item.rank = 8e5 + this.degree(item.id);
+    }
+    items.sort((a, b) => b.rank - a.rank || (a.id < b.id ? -1 : 1));
+
+    const { symbols, labels, names, taken } = this.letter(
+      items,
+      shares,
+      hub,
+      focus,
+      morph,
+      z,
+    );
+    const open = this.openLines(positions, clear, morph);
+    const written = new Set(
+      [...labels.values()].flatMap(({ rows }) => rows.map(({ line }) => line)),
+    );
+    const figures = this.figures(open, explore, taken, written);
+    return {
+      camera,
+      positions,
+      items,
+      symbols,
+      labels,
+      names,
+      figures,
+      open,
+      clear,
+      morph,
+    };
+  }
+
+  /** Gives out symbols and names: whoever has room, the important first. */
+  private letter(
+    items: Item[],
+    shares: Map<string, Line>,
+    hub: Item | undefined,
+    focus: Point | undefined,
+    morph: number,
+    z: number,
+  ) {
+    const { camera, width, height, active, narrow } = this;
+    const { small, large } = this.sizes;
+    const ks = this.fit();
+    const isOwn = (item: Item) =>
+      !!active && (item.id === active.id || active.members.has(item.id));
+    const radiusOf = (item: Item) =>
+      (item.id === active?.id ? large : small) / 2;
+
+    const cell = 48;
+    const key = (x: number, y: number) =>
+      Math.floor(x / cell) * 4096 + Math.floor(y / cell);
+    const grid = new Map<number, Item[]>();
+    for (const item of items)
+      if (item.alpha > 0.2) {
+        const k = key(item.x, item.y);
+        const list = grid.get(k);
+        if (list) list.push(item);
+        else grid.set(k, [item]);
+      }
+    const near = (
+      item: Item,
+      reach: number,
+      test: (other: Item) => boolean,
+    ) => {
+      for (let x = -1; x <= 1; x++)
+        for (let y = -1; y <= 1; y++)
+          for (const other of grid.get(
+            key(item.x + x * cell, item.y + y * cell),
+          ) ?? [])
+            if (
+              other !== item &&
+              Math.hypot(other.x - item.x, other.y - item.y) < reach &&
+              test(other)
+            )
+              return true;
+      return false;
+    };
+
+    const rowsFor = (item: Item): Row[] => {
+      const share = shares.get(item.id);
+      return this.rowsAt(
+        item.id,
+        active?.members.has(item.id)
+          ? active.figures.get(item.id)
+          : share && [share],
+      );
+    };
+    /** Close enough, each has its room under its symbol, whatever else is there. */
+    const certain = (item: Item) =>
+      active
+        ? morph === 1 &&
+          (isOwn(item) ? z >= active.roomy - 1e-6 : z >= 1 && item.clear > 0.5)
+        : camera.k >= ks * this.close * 0.999;
+    const own = items.filter(isOwn),
+      others = items.filter((item) => !isOwn(item));
+    const kept = new Map<Item, Rect>();
+    for (const item of items) {
+      if (!certain(item)) continue;
+      const { half, top, bottom } = this.under(item.id, rowsFor(item));
+      kept.set(item, {
+        left: item.x - half,
+        right: item.x + half,
+        top: item.y - top,
+        bottom: item.y + bottom,
+      });
+    }
+
+    const symbols = new Set<Item>();
+    const labels = new Map<Item, Label>();
+    const taken: Rect[] = [];
+    const names: Rect[] = [];
+    let middle: Item | undefined;
+    const symbol = (item: Item) => {
+      if (item.alpha <= 0.2) return false;
+      const own = isOwn(item);
+      // From afar the sky is stars alone.
+      if (!own && this.close > 1 && camera.k < ks * 1.3) return false;
+      // The selection is larger than the others.
+      if (
+        middle &&
+        Math.hypot(middle.x - item.x, middle.y - item.y) < (large + small) / 2
+      )
+        return false;
+      if (near(item, small + 2, (other) => symbols.has(other))) return false;
+      const box = square(item, radiusOf(item));
+      if (names.some((name) => overlaps(box, name))) return false;
+      // A star needs room around it, a neighbor of the selection only among
+      // symbols.
+      if (!own && near(item, small * 0.72, (o) => o.alpha >= item.alpha))
+        return false;
+      symbols.add(item);
+      if (item.id === active?.id) middle = item;
+      taken.push(square(item, radiusOf(item)));
+      return true;
+    };
+
+    // At first only the largest stars carry names, more with every step closer.
+    // Where some go without, a line below says so.
+    const floor = height - this.foot - (active && !own.every(certain) ? 20 : 2);
+    let spare = Math.round(((width * height) / 17000) * (camera.k / ks) ** 1.5);
+    /** Places the name where it covers nothing. */
+    const label = (item: Item, avoid: Rect[] = []) => {
+      const own = isOwn(item);
+      if (item.alpha < 0.5 || labels.has(item)) return;
+      const told = item === hub || shares.has(item.id);
+      const sure = kept.has(item);
+      // In the open sky a symbol never comes without its name.
+      const paired = !own && symbols.has(item) && (!active || sure);
+      if (!own && !told && !paired) {
+        // Around a selection, only what one looks at is told.
+        if (active && morph > 0.5 && item.clear < 0.5) return;
+        if (!symbols.has(item) && this.degree(item.id) < 6) return;
+        if (spare <= 0) return;
+      }
+      // Without its star a name would belong to nobody.
+      const star = square(item, 5);
+      if (!symbols.has(item) && !own && names.some((n) => overlaps(star, n)))
+        return;
+      // A neighbor shows its name even as a point, if the name finds room.
+      const chosen = item.id === active?.id;
+      const radius = symbols.has(item) ? radiusOf(item) + (chosen ? 4 : 0) : 5;
+      const rows = rowsFor(item);
+      const seen = this.seen.get(item.id);
+      const name = hyphenated(this.byId.get(item.id)!.short);
+      const wraps = own && !chosen && !narrow ? [150, 92] : [92];
+      for (const wrap of wraps) {
+        const lines = this.text.wrap(name, wrap);
+        const w = this.widthOf(lines, rows),
+          h = textOf({ lines, rows });
+        const spots = this.spots(item, radius, w, h);
+        let order = this.sidesFor(item, focus, morph, paired);
+        // Keep the side it has, so that names don't hop around while zooming.
+        const { side } = seen ?? {};
+        if (!paired && side !== undefined && seen!.label > 0.5)
+          order = [side, ...order.filter((i) => i !== side)];
+        if (sure && !order.includes(2)) order.push(2);
+        for (const i of order) {
+          const [left, top, align] = spots[i];
+          const box = { left, top, right: left + w, bottom: top + h };
+          if (left < 2 || top < 2 || box.right > width - 2) continue;
+          if (box.bottom > floor) continue;
+          if (taken.some((t) => overlaps(box, t))) continue;
+          if (avoid.some((t) => overlaps(box, t))) continue;
+          // Under its symbol its room is kept, elsewhere it leaves theirs to
+          // the others.
+          if (sure && (i !== 2 || wrap !== 92)) {
+            let covers = false;
+            for (const [other, room] of kept)
+              if (other !== item && !labels.has(other) && overlaps(box, room)) {
+                covers = true;
+                break;
+              }
+            if (covers) continue;
+          }
+          taken.push(box);
+          names.push(box);
+          if (!symbols.has(item)) taken.push(star);
+          labels.set(item, { ...box, lines, rows, align });
+          if (!own && !paired && !shares.has(item.id)) spare--;
+          if (seen) seen.side = i;
+          else this.seen.set(item.id, { symbol: 0, label: 0, side: i });
+          return;
+        }
+      }
+    };
+
+    // The most important neighbors first get both, symbol and name. A name
+    // rather turns a later neighbor into a point than go missing.
+    const sure = own.every((item) => kept.has(item));
+    const lead = own.slice(
+      0,
+      sure ? own.length : Math.round((width * height) / 20000),
+    );
+    if (sure) for (const item of own) symbol(item);
+    const points = own.map((o) => ({ o, box: square(o, 9) }));
+    const labelOwn = (item: Item) =>
+      label(
+        item,
+        points.flatMap(({ o, box }) => (o === item ? [] : [box])),
+      );
+    for (const item of lead) {
+      if (!sure) symbol(item);
+      labelOwn(item);
+    }
+    // Neighbors before the rest: nothing pale stands on their names.
+    for (const item of own.slice(lead.length)) symbol(item);
+    for (const item of own) labelOwn(item);
+    // The names of the largest stars leave each other's stars free.
+    const largest = active
+      ? []
+      : others.slice(0, 24).map((o) => ({ o, box: square(o, 5) }));
+    const labelOther = (item: Item) =>
+      label(
+        item,
+        largest.flatMap(({ o, box }) =>
+          o === item || symbols.has(o) ? [] : [box],
+        ),
+      );
+    for (const item of others) {
+      if (!symbol(item) || (active && !kept.has(item))) continue;
+      labelOther(item);
+      if (!labels.has(item) && !active && !kept.has(item)) {
+        symbols.delete(item);
+        taken.pop();
+      }
+    }
+    for (const item of others) labelOther(item);
+    return { symbols, labels, names, taken };
+  }
+
+  /** On which sides of its symbol a name looks for room, the best first. */
+  private sidesFor(
+    item: Item,
+    focus: Point | undefined,
+    morph: number,
+    paired: boolean,
+  ) {
+    const { active, narrow } = this;
+    if (active && focus && morph > 0.5) {
+      if (item.id === active.id) return active.sides;
+      if (active.members.has(item.id)) {
+        // Outward from the selection.
+        const dx = item.x - focus.x,
+          dy = item.y - focus.y;
+        if (Math.abs(dx) < (narrow ? 45 : 70))
+          return dy < 0 ? [3, 0, 1, 6, 7, 2] : [2, 0, 1, 4, 5, 3];
+        return dx > 0 ? [0, 2, 3, 4, 6, 1, 5, 7] : [1, 2, 3, 5, 7, 0, 4, 6];
+      }
+    }
+    // Under the symbol is where room is made for it.
+    return paired ? [2, 0, 1, 3] : [0, 1, 2, 3, 4, 5, 6, 7];
+  }
+
+  /** The lines that tell what they are and can be opened. */
+  private openLines(
+    positions: Map<string, Point>,
+    clear: Map<string, number>,
+    morph: number,
+  ): Open[] {
+    const { active, camera } = this;
+    const found: Open[] = [];
+    const add = (line: Line, own: boolean) => {
+      const [from, to] = this.ends(line, positions);
+      if (this.visible(from, to)) found.push({ line, own, from, to });
+    };
+    if (active) {
+      if (morph > 0.5) for (const line of active.own) add(line, true);
+      if (morph > 0.9)
+        for (const line of this.shown.recorded) {
+          const { source, target } = line;
+          if (source === active.id || target === active.id) continue;
+          if (
+            Math.max(clear.get(source)!, clear.get(target)!) > 0.5 ||
+            // Between two neighbors a line can be opened from the start.
+            (!this.shown.calculated &&
+              active.members.has(source) &&
+              active.members.has(target))
+          )
+            add(line, false);
+        }
+    } else if (this.close === 1 || camera.k >= this.fit() * 4)
+      for (const line of this.shown.recorded) add(line, true);
+    return found;
+  }
+
+  /** The figures on the lines in the middle of the picture. */
+  private figures(
+    open: Open[],
+    explore: number,
+    taken: Rect[],
+    written: Set<Line | undefined>,
+  ) {
+    const { width, height, active, mid } = this;
+    const found: Figure[] = [];
+    // Right after opening, only the selection tells its shares.
+    if (active && explore < 0.5) return found;
+    const few = this.close === 1;
+    const reach = few ? Infinity : Math.min(width, height) * 0.4;
+    for (const { line, own, from, to } of open) {
+      if ((active && own) || !line.value || written.has(line)) continue;
+      const text = rowsOf(line)
+        .map((row) => row.text)
+        .join(" ");
+      const w = this.text.measure(text, figureFont) + 6;
+      if (Math.hypot(from.x - to.x, from.y - to.y) < (few ? 60 : 90)) continue;
+      for (const t of [0.5, 0.4, 0.6, 0.3, 0.7]) {
+        const x = mix(from.x, to.x, t),
+          y = mix(from.y, to.y, t);
+        if (Math.hypot(x - mid.x, y - mid.y) > reach) continue;
+        const box = {
+          left: x - w / 2,
+          right: x + w / 2,
+          top: y - 7,
+          bottom: y + 7,
+        };
+        if (taken.some((t) => overlaps(box, t))) continue;
+        // Beside a line of the selection it would be taken for its share.
+        if (
+          active &&
+          open.some((o) => o.own && off({ x, y }, o.from, o.to) < w / 2)
+        )
+          continue;
+        taken.push(box);
+        found.push({ ...box, text, line });
+        break;
+      }
+      if (!few && found.length >= 10) break;
+    }
+    return found;
+  }
+
+  /** Lines between the same two run side by side. */
+  private lanes = new Map<Line, number>();
+  private layLanes(lines: Line[]) {
+    const pairs = new Map<string, Line[]>();
+    for (const line of lines) {
+      const pair = [line.source, line.target].sort().join(" ");
+      const list = pairs.get(pair);
+      if (list) list.push(line);
+      else pairs.set(pair, [line]);
+    }
+    for (const list of pairs.values())
+      if (list.length > 1)
+        list.forEach((line, i) => {
+          const lane = (i - (list.length - 1) / 2) * 7;
+          this.lanes.set(line, line.source < line.target ? lane : -lane);
+        });
+  }
+  private ends(line: Line, positions: Map<string, Point>): [Point, Point] {
+    const from = positions.get(line.source)!,
+      to = positions.get(line.target)!;
+    const lane = this.lanes.get(line);
+    if (!lane) return [from, to];
+    const d = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+    const x = (-(to.y - from.y) / d) * lane,
+      y = ((to.x - from.x) / d) * lane;
+    return [
+      { x: from.x + x, y: from.y + y },
+      { x: to.x + x, y: to.y + y },
+    ];
+  }
+  private visible(a: Point, b: Point) {
+    return (
+      Math.max(a.x, b.x) > 0 &&
+      Math.min(a.x, b.x) < this.width &&
+      Math.max(a.y, b.y) > 0 &&
+      Math.min(a.y, b.y) < this.height
+    );
+  }
+
+  /** Draws a frame and says whether something still fades in or out. */
+  private paint(frame: Frame, step: number) {
+    const { below, ctx, width, height, camera, sprites } = this;
+    const { items, symbols, labels, names, figures, morph } = frame;
+    let fading = false;
+    const fade = (from: number, to: number) => {
+      if (from === to) return to;
+      fading = true;
+      return from + clamp(to - from, -step, step);
+    };
+    for (const item of items) {
+      let state = this.seen.get(item.id);
+      if (!state) this.seen.set(item.id, (state = { symbol: 0, label: 0 }));
+      state.symbol = fade(state.symbol, symbols.has(item) ? 1 : 0);
+      state.label = fade(state.label, labels.has(item) ? 1 : 0);
+    }
+
+    for (const layer of [below, ctx]) {
+      layer.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+      layer.clearRect(0, 0, width, height);
+    }
+    this.lines(frame);
+    // No line runs through a name or a figure.
+    below.globalCompositeOperation = "destination-out";
+    below.fillStyle = "black";
+    const erase = (b: Rect, alpha: number) => {
+      below.globalAlpha = alpha;
+      below.beginPath();
+      below.roundRect(b.left, b.top, b.right - b.left, b.bottom - b.top, 4);
+      below.fill();
+    };
+    for (const [item, box] of labels)
+      erase(box, item.alpha * this.seen.get(item.id)!.label);
+    for (const box of figures) erase(box, 1);
+    if (!sprites) {
+      below.globalCompositeOperation = "source-over";
+      return fading;
+    }
+    // Clouds where the sky is dense, fading as one comes closer.
+    below.globalCompositeOperation = "destination-over";
+    const haze = (1 - morph) * (1 - this.opened(camera.k));
+    if (haze > 0.01)
+      for (const cloud of this.sky.glows) {
+        const p = this.onScreen(cloud);
+        const r = cloud.r * camera.k;
+        below.globalAlpha = cloud.alpha * haze;
+        below.drawImage(
+          sprites.clouds[cloud.warm ? 1 : 0],
+          p.x - r,
+          p.y - r,
+          2 * r,
+          2 * r,
+        );
+      }
+    // The net fades out at the top and bottom, as it goes on beyond.
+    below.globalCompositeOperation = "destination-out";
+    below.globalAlpha = 1;
+    const rim = 32;
+    for (const [edge, inner] of [
+      [0, rim],
+      [height, height - rim],
+    ]) {
+      const fade = below.createLinearGradient(0, edge, 0, inner);
+      fade.addColorStop(0, "black");
+      fade.addColorStop(1, "transparent");
+      below.fillStyle = fade;
+      below.fillRect(0, Math.min(edge, inner), width, rim);
+    }
+    below.globalCompositeOperation = "source-over";
+    for (let i = items.length - 1; i >= 0; i--)
+      this.star(items[i], sprites, morph, symbols.has(items[i]), names);
+
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    const write = (text: string, x: number, y: number, color: string) => {
+      ctx.strokeStyle = "#06070ce6";
+      ctx.lineWidth = 3.5;
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    };
+    for (const [item, box] of labels) {
+      ctx.globalAlpha = item.alpha * this.seen.get(item.id)!.label;
+      ctx.textAlign = box.align;
+      const x =
+        box.align === "left"
+          ? box.left + 2
+          : box.align === "right"
+            ? box.right - 2
+            : (box.left + box.right) / 2;
+      ctx.font = nameFont;
+      box.lines.forEach((line, i) =>
+        write(line, x, box.top + (i + 0.5) * lineHeight.name, "#fff"),
+      );
+      ctx.font = figureFont;
+      box.rows.forEach(({ text, line }, i) =>
+        write(
+          text,
+          x,
+          center(rowBox(box, i)).y,
+          line ? figureColors[line.kind] : "#a9b0c6",
+        ),
+      );
+    }
+    ctx.globalAlpha = 1;
+    ctx.font = figureFont;
+    ctx.textAlign = "center";
+    for (const figure of figures) {
+      const { x, y } = center(figure);
+      write(figure.text, x, y, figureColors[figure.line.kind]);
+    }
+    return fading;
+  }
+
+  private star(
+    item: Item,
+    sprites: Sprites,
+    morph: number,
+    full: boolean,
+    names: Rect[],
+  ) {
+    const { ctx, active, camera, width, height } = this;
+    const { small, large } = this.sizes;
+    const { x, y, id } = item;
+    // Nothing is cut off hard at the top and bottom.
+    const alpha = item.alpha * smooth((Math.min(y, height - y) + 10) / 24);
+    const { symbol } = this.seen.get(id)!;
+    const { kind } = this.byId.get(id)!;
+    const chosen = id === active?.id;
+    const own = chosen || !!active?.members.has(id);
+    const degree = this.degree(id);
+    // Those of the last selection stay a little brighter.
+    const lit =
+      this.released &&
+      (id === this.selection!.id || this.selection!.members.has(id))
+        ? this.light
+        : 0;
+    const dot = 1 - symbol;
+    // A point never stands on a name.
+    const covered = () => {
+      const box = square(item, 4);
+      return names.some((name) => overlaps(box, name));
+    };
+    if (dot > 0 && (own || !covered())) {
+      const r =
+        own && morph > 0.5 && !chosen
+          ? 7
+          : Math.min(14, 3 + 1.3 * Math.sqrt(degree)) *
+            clamp((camera.k / this.fit()) ** 0.3, 1, 1.8) *
+            clamp(width / 500, 0.95, 1.15) *
+            (this.graph.institutions.length > 900 ? 0.8 : 1) *
+            (1 + 0.5 * lit);
+      const light = sprites.stars.get(kind)!;
+      // The less connected shine less from afar.
+      ctx.globalAlpha = alpha * dot * (degree <= 1 && !own ? 0.75 : 1);
+      ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
+      if (lit > 0.01) {
+        ctx.globalAlpha = lit * dot * 0.8;
+        ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+    if (symbol > 0) {
+      const d = (chosen ? large : small) * glow * (0.6 + 0.4 * symbol);
+      ctx.globalAlpha = alpha * symbol;
+      ctx.drawImage(sprites.symbols.get(kind)!, x - d / 2, y - d / 2, d, d);
+    }
+    const ring = (radius: number, dash: number[]) => {
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    if (chosen) {
+      ctx.globalAlpha = 1;
+      ring((full ? large / 2 : 8) + 4, []);
+    } else if (active && id === this.shown.previous) {
+      ctx.globalAlpha = 0.6 * alpha;
+      ring((full ? small / 2 : 7) + 4, [3, 4]);
+    }
+  }
+
+  private lines({ positions, clear, morph }: Frame) {
+    const {
+      below: ctx,
+      width,
+      height,
+      camera,
+      focusing,
+      light,
+      selection,
+      active,
+    } = this;
+    const ks = this.fit();
+    const base = new Path2D(),
+      orbit = new Path2D(),
+      pale = new Path2D(),
+      faint = new Path2D(),
+      told = new Path2D();
+    // Between two neighbors a line keeps its color.
+    const among: [Line, Point, Point][] = [];
+    const focus = selection && positions.get(selection.id)!;
+    const clearing = Math.min(width, height) * 0.3;
+    for (const line of this.shown.recorded) {
+      const { source, target } = line;
+      // The lines of the selection are drawn on top.
+      if (selection && (source === selection.id || target === selection.id))
+        continue;
+      const [a, b] = this.ends(line, positions);
+      if (!this.visible(a, b)) continue;
+      if (
+        active &&
+        morph > 0.5 &&
+        !this.shown.calculated &&
+        active.members.has(source) &&
+        active.members.has(target)
+      ) {
+        among.push([line, a, b]);
+        continue;
+      }
+      const path =
+        !active || morph < 0.5
+          ? this.degree(source) === 1 || this.degree(target) === 1
+            ? orbit
+            : base
+          : Math.max(clear.get(source)!, clear.get(target)!) > 0.5
+            ? told
+            : // Lines through the middle would cross the names.
+              off(focus!, a, b) < clearing
+              ? faint
+              : pale;
+      path.moveTo(a.x, a.y);
+      path.lineTo(b.x, b.y);
+    }
+    const stroke = (path: Path2D, alpha: number) => {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#88baff";
+      ctx.lineWidth = 1;
+      ctx.stroke(path);
+    };
+    const near =
+      this.close === 1 ? 1 : smooth(Math.log(camera.k / ks) / Math.log(6));
+    // From afar the lines are so faint that the shape speaks.
+    stroke(base, mix(0.045, 0.3, near));
+    stroke(orbit, mix(0.13, 0.36, near));
+    stroke(pale, 0.13);
+    stroke(faint, 0.035);
+    stroke(told, 0.34);
+    ctx.globalAlpha = among.length > 12 ? 0.2 : 0.36;
+    for (const [line, a, b] of among) {
+      ctx.strokeStyle = relationshipColors[line.kind];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    if (!selection) return;
+
+    // The lines of the selection shine, and faintly still after leaving it.
+    const alpha = mix(0.65 * light, 0.85, focusing);
+    if (alpha < 0.02) return;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = mix(active ? 1.4 : 1.8, 1.2, morph);
+    const { small, large } = this.sizes;
+    for (const line of selection.own) {
+      const [from, to] = this.ends(line, positions);
+      if (!this.visible(from, to)) continue;
+      ctx.strokeStyle = relationshipColors[line.kind];
+      ctx.setLineDash(
+        line.style === "computed"
+          ? [6, 4]
+          : line.style === "unproven"
+            ? [1, 4]
+            : [],
+      );
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (active && morph > 0.5)
+        this.arrow(
+          from,
+          to,
+          (line.target === selection.id ? large / 2 + 5 : small / 2) + 2,
+        );
+    }
+  }
+  private arrow(from: Point, to: Point, clearance: number) {
+    const d = Math.hypot(to.x - from.x, to.y - from.y);
+    if (d < 70) return;
+    const { below: ctx } = this;
+    const ux = (to.x - from.x) / d,
+      uy = (to.y - from.y) / d;
+    const x = to.x - ux * clearance,
+      y = to.y - uy * clearance;
+    ctx.beginPath();
+    ctx.moveTo(x - ux * 7 - uy * 4, y - uy * 7 + ux * 4);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x - ux * 7 + uy * 4, y - uy * 7 - ux * 4);
+    ctx.stroke();
+  }
+}

@@ -200,10 +200,13 @@ export const sights = ["direct", "influence", "assets"] as const;
 export type Sight = (typeof sights)[number];
 /** Where a long name may break, instead of wherever the browser would. */
 export const hyphenated = (name: string) =>
-  name.replace(
-    "Sparkassenstützungsfonds",
-    "Sparkassen\u00adstützungs\u00adfonds",
-  );
+  name
+    .replace("Sparkassenstützungsfonds", "Sparkassen\u00adstützungs\u00adfonds")
+    .replace(
+      /(?<!\p{L})(\p{L}{7,})(gesellschaft|beteiligung(?:en)?|versicherung|sparkasse|mecklenburg|kammer)(?!\p{L})/gu,
+      (word, first, last) =>
+        word.length > 18 ? first + "\u00ad" + last : word,
+    );
 export const sightNames: Record<Sight, string> = {
   direct: "Unmittelbar",
   influence: "Einfluss",

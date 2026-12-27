@@ -51,7 +51,10 @@ export function direction(lands: string[]): Point | undefined {
 }
 
 /** Who is connected with whom, in both directions and in a fixed order. */
-export function neighborsOf(graph: Graph) {
+export function neighborsOf(graph: {
+  institutions: { id: string }[];
+  relationships: { source: string; target: string }[];
+}) {
   const linked = new Map(
     graph.institutions.map(({ id }) => [id, new Set<string>()]),
   );
@@ -84,7 +87,11 @@ function hash(text: string) {
 /** Between -1 and 1, mostly near 0. */
 const scatter = (text: string) => hash(text) + hash(text + "~") - 1;
 
-function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
+function systems(
+  graph: Graph,
+  neighbors: Map<string, Set<string>>,
+  aspect: number,
+) {
   const degree = (id: string) => neighbors.get(id)!.size;
   const moons = new Map<string, string[]>();
   const suns: string[] = [];
@@ -97,8 +104,15 @@ function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
   }
   return suns.sort().map((id): System => {
     const list = (moons.get(id) ?? []).sort();
+    // A few around a single one stand in a plain circle.
+    const plain = suns.length === 1 && list.length <= 12;
     // A loose cloud around the sun, denser towards it.
     const places = list.map((moon, i): Point => {
+      if (plain) {
+        const angle = ((i + 0.5) / list.length) * 2 * Math.PI;
+        const wide = Math.sqrt(aspect);
+        return { x: wide * Math.cos(angle), y: Math.sin(angle) / wide };
+      }
       const way = 0.55 * Math.sqrt(i + 1.2) * (1 + 0.45 * scatter(moon));
       const angle = i * golden + hash(id) * 6 + scatter(moon + "a");
       return { x: way * Math.cos(angle), y: way * Math.sin(angle) };
@@ -296,7 +310,7 @@ export function sky(
   seat: (id: string) => Point | undefined,
 ): Sky {
   const neighbors = neighborsOf(graph);
-  const all = systems(graph, neighbors);
+  const all = systems(graph, neighbors, aspect);
   // Who has no connection at all drifts at the edge.
   const list = all.filter((s) => s.degree > 0);
   const rms = list.length
@@ -320,7 +334,11 @@ export function sky(
   }
   // The clouds around the suns as large as there is space between them.
   const own = all.reduce((area, s) => area + s.r * s.r, 0);
-  const unit = Math.min(3, Math.sqrt((0.34 * 2.2 * rms * rms) / own));
+  // A single system has no space between.
+  const unit =
+    list.length === 1
+      ? 1
+      : Math.min(3, Math.sqrt((0.34 * 2.2 * rms * rms) / own));
   for (const s of all) {
     s.r *= unit;
     for (const p of s.places) {

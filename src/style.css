@@ -279,7 +279,51 @@ main {
   position: absolute;
   inset: 0;
 }
-.links {
+/* The map is drawn on a canvas. Above it lie unseen buttons wherever something
+   can be opened, for keyboards and screen readers. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.overlay button {
+  position: absolute;
+  display: block;
+  padding: 0;
+  color: transparent;
+  cursor: inherit;
+}
+.overlay .planet {
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.overlay .planet span {
+  position: absolute;
+  white-space: pre;
+  font:
+    500 12px/14px Plex,
+    Arial,
+    sans-serif;
+}
+.overlay .quote {
+  font:
+    400 11px/13px Plex,
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+.overlay button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+/* While the map moves, they do not follow it, and a tap goes by the picture. */
+.viewport[aria-busy="true"] .overlay button {
+  pointer-events: none;
+}
+.viewport[aria-busy="true"] .glint {
+  visibility: hidden;
+}
+.way .links {
   position: absolute;
   overflow: visible;
   pointer-events: none;
@@ -288,24 +332,21 @@ main {
   will-change: transform;
   contain: paint;
 }
-.edge {
+.way .edge {
   cursor: pointer;
   pointer-events: visiblePainted;
 }
-.edge,
-.quote {
+.way .edge,
+.way .quote {
   transition: opacity 0.25s;
 }
-.fade {
-  opacity: 0.36;
-}
-.planet,
-.quote {
+.way .planet,
+.way .quote {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 100%;
 }
-.planet {
+.way .planet {
   --tint: #c1c5ff;
   --soft: color-mix(in srgb, var(--tint) 35%, transparent);
   --haze: color-mix(in srgb, var(--tint) 15%, transparent);
@@ -326,11 +367,11 @@ main {
     box-shadow 0.3s,
     background-color 0.3s;
 }
-.planet svg {
+.way .planet svg {
   width: 42%;
   height: 42%;
 }
-.planet:before {
+.way .planet:before {
   content: "";
   position: absolute;
   inset: -6px;
@@ -339,7 +380,7 @@ main {
   opacity: 0.65;
   pointer-events: none;
 }
-.planet span {
+.way .planet span {
   position: absolute;
   width: max-content;
   max-width: var(--room);
@@ -352,15 +393,15 @@ main {
   letter-spacing: -0.2px;
   text-shadow: 0 1px 5px black;
 }
-.planet[aria-pressed="true"],
-.planet:hover {
+.way .planet[aria-pressed="true"],
+.way .planet:hover {
   box-shadow:
     inset 0 0 19px var(--soft),
     0 0 30px var(--soft),
     0 0 75px var(--soft);
   background-color: #1c223c;
 }
-.quote {
+.way .quote {
   font-size: 14px;
   line-height: 1.3;
   padding: 4px 10px;
@@ -370,20 +411,20 @@ main {
   background: #06101e;
   border: 1px solid color-mix(in srgb, var(--tint) 28%, transparent);
 }
-.quote:hover {
+.way .quote:hover {
   border-color: var(--tint);
 }
-.quote.unlabeled {
+.way .quote.unlabeled {
   width: 24px;
   height: 24px;
   padding: 0;
   background: transparent;
   border: none;
 }
-.quote.unlabeled:focus-visible {
+.way .quote.unlabeled:focus-visible {
   z-index: 3;
 }
-.quote.unlabeled:focus-visible::after {
+.way .quote.unlabeled:focus-visible::after {
   content: attr(aria-label);
   position: absolute;
   bottom: calc(100% + 6px);
@@ -397,90 +438,21 @@ main {
   color: var(--tint);
   pointer-events: none;
 }
-.core {
-  display: block;
-  position: relative;
-  border-radius: 50%;
-  width: 11px;
-  height: 11px;
-  background: #fff;
-  box-shadow:
-    0 0 4px 2px white,
-    0 0 10px 4px var(--tint),
-    0 0 28px 12px var(--soft),
-    0 0 65px 27px var(--haze);
-}
-.core:before,
-.core:after {
-  content: "";
-  position: absolute;
-  inset: 50% -255% auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #fff, transparent);
-}
-.core:after {
-  transform: rotate(90deg);
-}
-.space .previous:before {
-  border: 1px dashed var(--tint);
-  opacity: 1;
-}
-.space button[aria-pressed="true"] {
+.way .space button[aria-pressed="true"] {
   z-index: 2;
 }
-.space button[aria-pressed="true"]:before {
+.way .space button[aria-pressed="true"]:before {
   border: 2px solid var(--tint);
   opacity: 1;
 }
-.space .distant-node {
-  width: 24px;
-  height: 24px;
-  background: none;
-  box-shadow: none;
-  border: none;
-}
-.distant-node:before,
-.distant-node:after,
-.distant .glint {
-  display: none;
-}
-.distant-node .core {
-  transform: scale(calc(0.6 * var(--emphasis, 1)));
-}
-.distant-node:hover .core {
-  transform: scale(calc(0.85 * var(--emphasis, 1)));
-}
-.space .distant-node.planet > span.hub-label {
-  max-width: none;
-  white-space: nowrap;
-  font:
-    500 12px/16px Plex,
-    Arial,
-    sans-serif;
-  letter-spacing: 0;
-  text-shadow:
-    0 0 3px #030a16,
-    0 0 3px #030a16,
-    0 0 6px #030a16;
-  pointer-events: none;
-}
-/* A name may cover a small light, never the other way round. */
-.space .distant-node:has(.hub-label) {
-  z-index: 1;
-}
-/* A background symbol that would lie on a neighbor, its name or its figure. */
-.space .planet.aside {
-  visibility: hidden;
-}
-/* Many neighbors stand in columns or on several rings, see dense.ts. */
-.space .planet.listed:not([aria-pressed="true"]) {
+.way .space .planet.listed:not([aria-pressed="true"]) {
   height: 44px;
   box-shadow: inset 0 0 10px var(--soft);
 }
-.space .planet.listed:not([aria-pressed="true"]):before {
+.way .space .planet.listed:not([aria-pressed="true"]):before {
   display: none;
 }
-.space .planet.listed > span:not(.map-tooltip) {
+.way .space .planet.listed > span:not(.map-tooltip) {
   max-width: var(--room);
   font-size: 14px;
   line-height: 17px;
@@ -489,45 +461,45 @@ main {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-.space .planet.listed[aria-pressed="true"] > span {
+.way .space .planet.listed[aria-pressed="true"] > span {
   padding: 0 4px;
   border-radius: 8px;
   background: #06101ee6;
 }
-.space .quote.listed:not(.unlabeled) {
+.way .space .quote.listed:not(.unlabeled) {
   font-size: 12px;
   line-height: 15px;
   padding: 0 6px;
   z-index: 1;
 }
 @media (max-width: 880px) {
-  .space .planet.listed:not([aria-pressed="true"]) {
+  .way .space .planet.listed:not([aria-pressed="true"]) {
     height: 40px;
   }
-  .space .planet.listed > span:not(.map-tooltip) {
+  .way .space .planet.listed > span:not(.map-tooltip) {
     font-size: 12px;
     line-height: 14px;
   }
-  .space .quote.listed:not(.unlabeled) {
+  .way .space .quote.listed:not(.unlabeled) {
     font-size: 11px;
     line-height: 14px;
   }
 }
 @media (max-width: 540px) {
-  .space .planet.listed:not([aria-pressed="true"]) {
+  .way .space .planet.listed:not([aria-pressed="true"]) {
     height: 36px;
   }
 }
 @media (max-width: 360px) {
-  .space .planet.listed:not([aria-pressed="true"]) {
+  .way .space .planet.listed:not([aria-pressed="true"]) {
     height: 32px;
   }
-  .space .planet.listed > span:not(.map-tooltip) {
+  .way .space .planet.listed > span:not(.map-tooltip) {
     font-size: 11.5px;
   }
 }
 /* A tap on it opens its line, even where it lies under a name. */
-.space .quote.listed.unlabeled {
+.way .space .quote.listed.unlabeled {
   z-index: 3;
 }
 .dense-hint {
@@ -538,14 +510,6 @@ main {
   font-size: 12px;
   color: var(--muted);
   background: #030a16d9;
-  pointer-events: none;
-}
-.lone-caption {
-  position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--muted);
   pointer-events: none;
 }
 body:has(dialog[open]) {
@@ -706,7 +670,7 @@ details {
   .zoom button {
     padding: 8px;
   }
-  .planet span {
+  .way .planet span {
     font-size: 14px;
   }
 }
@@ -727,17 +691,17 @@ details {
   .resources {
     gap: 12px;
   }
-  .planet {
+  .way .planet {
     height: 48px;
   }
-  .planet span {
+  .way .planet span {
     max-width: 122px;
     font-size: 14px;
     text-shadow:
       0 0 3px #030a16,
       0 0 5px #030a16;
   }
-  .quote {
+  .way .quote {
     font-size: 13px;
     padding: 3px 7px;
   }
@@ -833,20 +797,16 @@ details {
   .date {
     gap: 5px;
   }
-  .planet {
+  .way .planet {
     height: 39px;
   }
-  .planet span {
+  .way .planet span {
     font-size: 12px;
   }
-  .planet:before {
+  .way .planet:before {
     inset: -4px;
   }
-  .planet .core {
-    width: 8px;
-    height: 8px;
-  }
-  .quote {
+  .way .quote {
     font-size: 11px;
     padding: 3px 5px;
   }
@@ -877,6 +837,16 @@ details {
   display: none;
   pointer-events: none;
 }
+.overlay .glint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: white;
+  opacity: 0;
+}
 @media (max-width: 760px) {
   /* The panel covers the whole screen: nothing to animate behind it. */
   body:has(dialog[open]) .glint {
@@ -889,14 +859,14 @@ details {
   }
 }
 @media (max-width: 360px) {
-  .planet {
+  .way .planet {
     height: 34px;
   }
-  .planet span {
+  .way .planet span {
     font-size: 11.5px;
   }
 
-  .quote {
+  .way .quote {
     padding: 3px 4px;
     font-size: 10px;
   }
@@ -905,6 +875,25 @@ details {
   .glint {
     display: block;
     animation: travel 8s linear infinite;
+  }
+  .overlay .glint {
+    animation-name: glide;
+  }
+  /* Nothing but moving a layer, so that no frame draws the map again. */
+  @keyframes glide {
+    0% {
+      transform: var(--line) translateX(0);
+      opacity: 0;
+    }
+    15%,
+    65% {
+      opacity: 0.85;
+    }
+    85%,
+    100% {
+      transform: var(--line) translateX(var(--length));
+      opacity: 0;
+    }
   }
   @keyframes travel {
     0% {
@@ -1008,17 +997,6 @@ details {
 .preview .release {
   width: 38px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .moving button {
-    transition:
-      left 0.35s ease,
-      top 0.35s ease,
-      opacity 0.2s;
-  }
-  .moving .edge path {
-    transition: d 0.35s ease;
-  }
-}
 @media (max-width: 760px) {
   .controls {
     min-height: 0;
@@ -1074,12 +1052,11 @@ details {
     color: var(--blue);
   }
 }
-.fade span {
-  display: none;
-}
 .viewport canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 @media (max-width: 760px) {
@@ -1110,6 +1087,12 @@ details {
 
 .map main {
   padding-bottom: 50px;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  /* Room for three lines of the legend and a note above them. */
+  .map main {
+    padding-bottom: 64px;
+  }
 }
 .date i,
 .legend i {
@@ -1468,35 +1451,6 @@ h2 .name {
   background: #06101e;
   color: #fff;
   pointer-events: none;
-}
-.planet .map-tooltip {
-  display: none;
-  left: calc(50% + var(--tooltip-shift, 0px));
-  right: auto;
-  top: auto;
-  bottom: calc(100% + 9px);
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 240px;
-  white-space: normal;
-  font-size: 13px;
-}
-.planet .map-tooltip[data-below="true"] {
-  top: calc(100% + 9px);
-  bottom: auto;
-}
-.planet:is(:hover, :focus-visible):has(.map-tooltip) {
-  opacity: 1;
-  z-index: 4;
-}
-.planet:is(:hover, :focus-visible) .map-tooltip {
-  display: block;
-}
-.light-tooltip {
-  transform: translate(-50%, calc(-100% - 9px));
-}
-.light-tooltip[data-below="true"] {
-  transform: translate(-50%, 9px);
 }
 @media (max-width: 760px) {
   /* No legend and zoom below the map. */

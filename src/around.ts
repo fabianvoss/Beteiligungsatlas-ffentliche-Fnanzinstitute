@@ -86,7 +86,6 @@ export function surroundingNet(
   }
 
   // Make room between them and keep the middle clear.
-  const free = ids.filter((id) => id !== focus && !members.has(id));
   const clear = (p: Point) => {
     const inside = Math.hypot(p.x / a, p.y / b);
     if (inside >= 1) return;
@@ -96,56 +95,65 @@ export function surroundingNet(
       p.y /= inside;
     }
   };
+  const list = ids.map((id) => ({
+    p: places.get(id)!,
+    up: parent.has(id) ? places.get(parent.get(id)!) : undefined,
+    length: 110 + Math.min(140, (weight.get(id) ?? 0) * 8),
+    held: id === focus || members.has(id),
+  }));
   const rounds = 90;
   for (let round = 0; round < rounds; round++) {
     const heat = 1 - round / rounds;
-    for (const id of free) {
-      const up = parent.get(id);
+    for (const { p, up, length: rest } of list) {
       if (!up) continue;
-      const p = places.get(id)!,
-        q = places.get(up)!;
-      const length = Math.hypot(p.x - q.x, p.y - q.y) || 1;
-      const rest = 110 + Math.min(140, (weight.get(id) ?? 0) * 8);
+      const length = Math.hypot(p.x - up.x, p.y - up.y) || 1;
       if (length <= rest) continue;
       const pull = ((length - rest) / length) * 0.12 * heat;
-      p.x += (q.x - p.x) * pull;
-      p.y += (q.y - p.y) * pull;
+      p.x += (up.x - p.x) * pull;
+      p.y += (up.y - p.y) * pull;
     }
-    const cells = new Map<number, string[]>();
-    for (const id of ids) {
-      const p = places.get(id)!;
+    const cells = new Map<number, typeof list>();
+    for (const b of list) {
+      const { p } = b;
       const column = Math.floor(p.x / spacing),
         row = Math.floor(p.y / spacing);
-      const moves = id !== focus && !members.has(id);
       for (let cx = column - 1; cx <= column + 1; cx++)
         for (let cy = row - 1; cy <= row + 1; cy++)
-          for (const other of cells.get(cx * 100003 + cy) ?? []) {
-            const q = places.get(other)!;
-            const still = other === focus || members.has(other);
-            if (!moves && still) continue;
+          for (const a of cells.get(cx * 100003 + cy) ?? []) {
+            if (a.held && b.held) continue;
+            const q = a.p;
             let x = p.x - q.x,
               y = p.y - q.y;
+            if (Math.abs(x) >= spacing || Math.abs(y) >= spacing) continue;
             let length = Math.hypot(x, y);
             if (length >= spacing) continue;
             if (!length) [x, y, length] = [0.7, 0.7, 1];
             const push =
-              ((spacing - length) / length) * (moves && !still ? 0.5 : 1);
-            if (moves) {
+              ((spacing - length) / length) * (a.held || b.held ? 1 : 0.5);
+            if (!b.held) {
               p.x += x * push;
               p.y += y * push;
             }
-            if (!still) {
+            if (!a.held) {
               q.x -= x * push;
               q.y -= y * push;
             }
           }
       const key = column * 100003 + row;
-      (cells.get(key) ?? cells.set(key, []).get(key)!).push(id);
+      (cells.get(key) ?? cells.set(key, []).get(key)!).push(b);
     }
-    for (const id of free) clear(places.get(id)!);
+    for (const { p, held } of list) if (!held) clear(p);
   }
   // Every one has room for its name. Around the neighbors more, theirs stand
   // beside them.
+  // They stand closer than that yet, so all of them first move outward.
+  for (const { p, held } of list) {
+    if (held) continue;
+    const inside = Math.hypot(p.x / a, p.y / b);
+    const scale = (1 + (inside - 1) * 1.6) / inside;
+    p.x *= scale;
+    p.y *= scale;
+  }
   const pinned = new Set([focus, ...members.keys()]);
   makeRoom(
     places,

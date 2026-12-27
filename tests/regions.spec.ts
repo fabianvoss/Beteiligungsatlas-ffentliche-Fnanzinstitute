@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { toggleFilters } from "./controls.ts";
+import { drawn } from "./map.ts";
 import { pathToFileURL } from "node:url";
 
 test("Netz und Länderübersicht bewahren die länderübergreifende Identität, Auswahl und Filter", async ({
@@ -83,13 +84,12 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
   const search = page.getByRole("searchbox");
   await search.fill("Helaba");
   await search.press("Enter");
-  const arrow = network.locator(".edge").filter({
-    has: page.locator("title", { hasText: /Land Hessen → Helaba/ }),
-  });
-  const stroke = arrow.locator("path[marker-end]");
-  const capitalColor = await stroke.getAttribute("stroke");
-  await expect(arrow.locator("title")).toHaveText(
-    "Land Hessen → Helaba · Trägerschaft und Kapitalbeteiligung",
+  const color = async () => (await drawn(page, "Land Hessen", "Helaba")).color;
+  const capitalColor = await color();
+  await expect(
+    network.getByRole("button", { name: /^Land Hessen → Helaba · / }),
+  ).toHaveAccessibleName(
+    /^Land Hessen → Helaba · Trägerschaft und Kapitalbeteiligung · .* %/,
   );
   await toggleFilters(page);
   const capital = page.getByRole("checkbox", {
@@ -108,11 +108,7 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig in
   });
   await expect(edge).toBeVisible();
   await expect(edge).toBeEmpty();
-  await expect(stroke).not.toHaveAttribute("stroke", capitalColor!);
-  await expect(edge).toHaveAttribute(
-    "title",
-    "Land Hessen → Helaba · Trägerschaft",
-  );
+  expect(await color()).not.toEqual(capitalColor);
   await page
     .getByRole("button", { name: "Länderübersicht", exact: true })
     .click();

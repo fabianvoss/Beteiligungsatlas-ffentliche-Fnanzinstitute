@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { wholeNet, zoom } from "./controls.ts";
+import { settled, wholeNet, zoom } from "./controls.ts";
 import { build } from "esbuild";
 import { mount } from "./render.ts";
 import type { Graph } from "../src/atlas.ts";
@@ -24,15 +24,19 @@ async function renderNetwork(
   });
 }
 
-// The hub's distance in pixels from the middle of the overview.
-async function hubOffset(page: Page, width: number, height: number) {
-  const [x, y] = await page.evaluate(
-    () => JSON.parse(document.body.dataset.hub!) as number[],
-  );
-  return {
-    x: x * Math.min(width / 2 - 196, 510),
-    y: y * Math.min(height * 0.385, 390),
-  };
+/** A star without a name in the open sky, which shows it under the mouse. */
+async function starNear(page: Page, x: number, y: number) {
+  await settled(page);
+  const hint = page.locator(".map-tooltip");
+  for (let i = 0; i < 400; i++) {
+    const [angle, off] = [i * 2.4, 6 * Math.sqrt(i)];
+    const at = { x: x + off * Math.cos(angle), y: y + off * Math.sin(angle) };
+    await page.mouse.move(at.x, at.y);
+    await settled(page);
+    const text = await hint.evaluateAll((all) => all[0]?.textContent);
+    if (text) return { ...at, name: text };
+  }
+  throw new Error("Kein Stern in der Nähe");
 }
 
 test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen", async ({
@@ -48,12 +52,11 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
   const node = (name: string) =>
     graph.getByRole("button", { name, exact: true });
   await expect(graph).toBeVisible();
-  await expect(graph.getByText("000-0")).not.toBeVisible();
+  await expect(graph.getByText(/^\d+-9$/)).toHaveCount(0);
   await page.screenshot({ path: info.outputPath("overview.png") });
   const camera = await graph.boundingBox();
   const x = camera!.width / 2,
     y = camera!.height / 2;
-  const hub = await hubOffset(page, camera!.width, camera!.height);
   await page.evaluate(() => {
     for (const type of ["wheel", "pointermove", "click"]) {
       document.addEventListener(
@@ -80,29 +83,35 @@ test("4.410 Institutionen in getrennten Teilnetzen mit gemeinsamen Beteiligungen
   await page.mouse.down();
   await page.mouse.move(x + 42, y + 32, { steps: 10 });
   await page.mouse.up();
-  // Zooming keeps the point under the mouse in place.
-  await page.mouse.move(x + 42 + hub.x, camera!.y + y + 32 + hub.y);
-  await page.mouse.wheel(0, -2150);
-  await expect(node("000-0")).toBeInViewport();
-  await expect(node("000-0")).toHaveAttribute("aria-pressed", "false");
+  // Zooming keeps the star under the mouse in place.
+  const net = "000";
+  await settled(page);
+  const hub = (await node(`${net}-0`).boundingBox())!;
+  await page.mouse.move(hub.x + hub.width / 2, hub.y + hub.height / 2);
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -500);
+  await settled(page);
+  await expect(node(`${net}-0`)).toBeInViewport();
+  await expect(node(`${net}-0`)).toHaveAttribute("aria-pressed", "false");
   await page.screenshot({ path: info.outputPath("zoom.png") });
-  for (const id of ["000-0", "000-1", "000-9", "000-2", "000-0"]) {
+  for (const n of [0, 1, 9, 2, 0]) {
+    const id = `${net}-${n}`;
+    await settled(page);
     await node(id).click();
     await expect(node(id)).toHaveAttribute("aria-pressed", "true");
     await expect(node(id)).toHaveCount(1);
     await node(id).hover();
-    if (id === "000-1") {
+    if (n === 1) {
+      await settled(page);
       await page.screenshot({ path: info.outputPath("shared.png") });
-      await expect(graph.getByRole("button", { name: /^000-1 →/ })).toHaveCount(
-        2,
-      );
-      await expect(graph.getByRole("button", { name: /→ 001-/ })).toHaveCount(
-        0,
-      );
+      const own = graph.locator(".quote:not(.beyond)");
+      await expect(own).toHaveCount(2);
+      for (const line of await own.all())
+        await expect(line).toHaveAccessibleName(new RegExp(`^${id} → ${net}-`));
     }
   }
   await wholeNet(page);
-  await expect(graph.getByText("000-0")).not.toBeVisible();
+  await settled(page);
+  await expect(graph.getByText(`${net}-1`)).toHaveCount(0);
   console.log(
     browser.version(),
     await page.evaluate(() =>
@@ -164,8 +173,9 @@ test("Die Gesamtansicht aus Lichtpunkten übernimmt die Schrift des Atlas, sobal
   const picture = () =>
     graph
       .locator("canvas")
+      .last()
       .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
-  await expect(graph.locator("canvas")).toBeVisible();
+  await settled(page);
   const fallback = await picture();
   deliver();
   await expect.poll(picture).not.toEqual(fallback);
@@ -197,10 +207,11 @@ test("Beim Fokuswechsel bleiben der vorige Nachbar und weitere Institutionen get
   const node = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await node("X").click();
+  await settled(page);
   await node("B").click();
   // E is two steps from X and may lie outside the focused picture.
   await zoom(page, "out");
-  await node("B").hover();
+  await settled(page);
   const previous = (await node("X").boundingBox())!;
   const other = (await node("E").boundingBox())!;
   expect(
@@ -223,95 +234,41 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
   const box = (await graph.boundingBox())!;
   const x = box.width / 2,
     y = box.height / 2;
-  const hub = await hubOffset(page, box.width, box.height);
-  const light = { x: x + 150 + hub.x, y: box.y + y + hub.y };
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + 150, y, { steps: 5 });
   await page.mouse.up();
-  const path = await page.evaluateHandle(() => ({
-    positions: new Promise<number[]>((resolve) => {
+  const light = await starNear(page, x + 150, box.y + y);
+  // Beyond the edge of the net.
+  await page.mouse.move(light.x, box.y + box.height + 20);
+  await expect(graph.locator(".map-tooltip")).toHaveCount(0);
+  await page.mouse.move(light.x, light.y);
+  await expect(graph.locator(".map-tooltip")).toHaveText(light.name);
+  // Counts the different pictures on the way.
+  const flight = await page.evaluateHandle(() => ({
+    frames: new Promise<number>((resolve) => {
       document.addEventListener(
         "click",
-        () => {
-          const samples: number[] = [];
-          const start = performance.now();
-          function read() {
-            const focus = document
-              .querySelector('[aria-pressed="true"]')
-              ?.getBoundingClientRect();
-            if (focus) samples.push(focus.x + focus.width / 2);
-            // Record until the focus has moved and come to rest. A fixed
-            // time would cut the movement short on a busy machine.
-            const recent = samples.slice(-10);
-            const rested =
-              recent.length === 10 &&
-              recent[0] !== samples[0] &&
-              recent.every((left) => left === recent[0]);
-            if (!rested && performance.now() - start < 5000)
-              requestAnimationFrame(read);
-            else resolve(samples);
+        async () => {
+          const net = document.querySelector(".viewport")!;
+          const canvas = net.querySelectorAll("canvas")[1];
+          const frame = () => new Promise(requestAnimationFrame);
+          const chosen = () => net.querySelector('[aria-pressed="true"]');
+          const seen = new Set<string>();
+          while (!chosen() || net.getAttribute("aria-busy") === "true") {
+            seen.add(canvas.toDataURL());
+            await frame();
           }
-          requestAnimationFrame(read);
+          resolve(seen.size);
         },
         { once: true, capture: true },
       );
     }),
   }));
-  await page.mouse.move(light.x, light.y);
-  await expect(graph.getByRole("tooltip")).toHaveText("000-0");
-  await page.mouse.move(light.x, 0);
-  await expect(graph.getByRole("tooltip")).toHaveCount(0);
-  await page.mouse.move(light.x, light.y);
-  await expect(graph.getByRole("tooltip")).toHaveText("000-0");
   await page.mouse.click(light.x, light.y);
-  await expect(
-    graph.getByRole("button", { name: "000-0", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  const samples = await path.evaluate((recording) => recording.positions);
-  expect(samples.some((left) => left > x + 5 && left < light.x - 1)).toBe(true);
-  expect(samples.at(-1)).toBeCloseTo(x, 0);
-});
-
-test("Verblasste Piktogramme zeigen beim Überfahren und Tastaturfokus ihren Namen", async ({
-  page,
-}, info) => {
-  test.skip(!!process.env.ATLAS_URL, "Nur lokale Testdaten");
-  await renderNetwork(page, {
-    institutions: [..."XABCD"].map((id) => ({ id, short: id, kind: "Land" })),
-    relationships: ["AX", "BX", "CX", "DX"].map(([source, target]) => ({
-      source,
-      target,
-      id: source + target,
-      bp: null,
-      kind: "Trägerschaft",
-      kinds: ["Trägerschaft"],
-    })),
-  });
-  const node = (name: string) =>
-    page.getByRole("button", { name, exact: true });
-  await node("A").click();
-  await zoom(page, "out");
-  await zoom(page, "out");
-  const dim = node("B");
-  await expect(dim).toHaveClass(/fade/);
-  await expect(dim.locator("svg")).toBeVisible();
-  const label = dim.locator(".map-tooltip");
-  await expect(label).not.toBeVisible();
-  if (info.project.use.hasTouch) {
-    await dim.tap();
-    await expect(dim).toHaveAttribute("aria-pressed", "true");
-    await expect(dim.getByText("B", { exact: true })).toBeVisible();
-  } else {
-    await dim.hover();
-    await expect(label).toBeVisible();
-    await expect(label).toHaveText("B");
-    await page.getByRole("button", { name: "Gesamtansicht" }).hover();
-    await expect(label).not.toBeVisible();
-    await page.keyboard.press("Tab");
-    await dim.focus();
-    await expect(label).toBeVisible();
-    await page.keyboard.press("Enter");
-    await expect(dim).toHaveAttribute("aria-pressed", "true");
-  }
+  const node = graph.getByRole("button", { name: light.name, exact: true });
+  await expect(node).toHaveAttribute("aria-pressed", "true");
+  expect(await flight.evaluate((path) => path.frames)).toBeGreaterThan(3);
+  const at = (await node.boundingBox())!;
+  expect(at.x + at.width / 2).toBeCloseTo(box.x + x, 0);
 });
