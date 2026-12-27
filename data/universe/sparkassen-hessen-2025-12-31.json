@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "checked": "2026-12-27",
-  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel SGVHT und Sitz in Hessen; Gegenprobe über die Mitgliedssparkassen im Jahresbericht 2025 des SGVHT.",
-  "sources": ["st-dsgv-rangliste-2025", "th-spk-liste"],
+  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel SGVHT und Sitz in Hessen. Gegenprobe: Mitgliedssparkassen im Jahresbericht 2025 des SGVHT (Stand 12.02.2026) und Strukturschaubild vom Januar 2026, beide mit 30 hessischen Sparkassen nach der Fusion von Darmstadt und Dieburg zum 01.01.2026.",
+  "sources": ["st-dsgv-rangliste-2025", "th-spk-liste", "th-sgvht-struktur"],
   "entries": [
     {
       "id": "frankfurter-sparkasse",

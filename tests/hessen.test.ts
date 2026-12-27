@@ -83,7 +83,7 @@ test("Verbandsanteile stehen nur, wo der Schlüssel Überschuss oder Vermögen v
     shares.filter((r) => r.target === "zv-marburg-biedenkopf").length,
     6,
   );
-  assert.equal(shares.length, 8);
+  assert.equal(shares.length, 6);
   const marburg = link("landkreis-marburg-biedenkopf", "zv-marburg-biedenkopf")
     .associationShare?.value;
   assert.equal(
@@ -96,12 +96,32 @@ test("Verbandsanteile stehen nur, wo der Schlüssel Überschuss oder Vermögen v
     ["stadt-kassel", "zv-kassel"],
     ["lahn-dill-kreis", "zv-dillenburg"],
     ["landkreis-darmstadt-dieburg", "zv-darmstadt-dieburg"],
+    // Named only in one member's report, without the statutes.
+    ["stadt-neu-isenburg", "zv-langen-seligenstadt"],
+    ["landkreis-offenbach", "zv-langen-seligenstadt"],
   ]) {
     const r = link(member, zv);
     assert.ok(r.kinds.includes("Mitgliedschaft"), r.id);
     assert.equal(r.associationShare, undefined, r.id);
     assert.ok(r.open, r.id);
   }
+});
+
+test("Die HTSD hält Anteile am Marktservice, ihre Quote bleibt im Konflikt offen", () => {
+  const stake = link("htsd", "sparkassen-marktservice");
+  assert.ok(stake.kinds.includes("Kapitalbeteiligung"));
+  assert.equal(stake.bp, null);
+  assert.ok(stake.quote?.conflict);
+  // The scheme of January 2026 is no proof for the Stichtag: no line, only a
+  // pending entry in the profile with the scheme as context.
+  const owner = atlas.relationship("sgvht-htsd");
+  assert.deepEqual(owner.kinds, []);
+  assert.equal(owner.bp, null);
+  assert.match(owner.open ?? "", /nicht belegt/);
+  assert.deepEqual(
+    atlas.profile("htsd").pending.map((r) => r.id),
+    ["sgvht-htsd"],
+  );
 });
 
 test("Sieben Sparkassen nennen ihren Anteil an SGVHT und HTSB zum Stichtag", () => {

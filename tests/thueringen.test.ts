@@ -127,12 +127,17 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
   assert.equal(link("thueringer-aufbaubank", "mbg-thueringen").bp, 520);
   assert.equal(link("helaba", "buergschaftsbank-thueringen").bp, 3150);
   assert.equal(link("helaba", "mbg-thueringen").bp, 3856);
-  // No source read names these two shares.
-  for (const source of ["buergschaftsbank-thueringen", "sv-leben"]) {
-    const r = link(source, "mbg-thueringen");
-    assert.equal(r.bp, null, r.id);
-    assert.match(r.open ?? "", /in keiner gelesenen Unterlage/);
-  }
+  // The Land Hessen report 2025 names the SV Leben share on the whole capital.
+  assert.equal(link("sv-leben", "mbg-thueringen").bp, 411);
+  // The Aufbaubank states its share on the capital without own shares.
+  assert.match(
+    link("thueringer-aufbaubank", "mbg-thueringen").note?.value ?? "",
+    /Nettokapital/,
+  );
+  // No source read names this share.
+  const unnamed = link("buergschaftsbank-thueringen", "mbg-thueringen");
+  assert.equal(unnamed.bp, null);
+  assert.match(unnamed.open ?? "", /in keiner gelesenen Unterlage/);
   assert.equal(link("sgvht", "sv-holding-stuttgart").bp, 3303);
   assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, 9999);
   // One company, one record: it lives in the Sachsen file.

@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-27",
-  "scope": "Sparkassen in Hessen mit Trägern, Frankfurter Sparkasse und Frankfurter Bankgesellschaft, WIBank, LBS Hessen-Thüringen, Bürgschaftsbank Hessen und MBG H, S-International Mittelhessen, Sparkassen-Marktservice",
+  "scope": "Sparkassen in Hessen mit Trägern, Frankfurter Sparkasse und Frankfurter Bankgesellschaft, WIBank, LBS Hessen-Thüringen, Bürgschaftsbank Hessen und MBG H, S-International Mittelhessen, Sparkassen-Marktservice mit HTSD",
   "gaps": "In Hessen sind die Anteile an zwölf Sparkassenzweckverbänden und elf Anteile am Zweckverband Langen-Seligenstadt, 24 Anteile der Sparkassen am SGVHT und acht Quoten an der S-International Mittelhessen nicht belegt.",
   "sources": [
     {
@@ -314,6 +314,17 @@
       "to": null
     },
     {
+      "id": "hs-langen-gb",
+      "title": "Geschäftsbericht 2025 der Sparkasse Langen-Seligenstadt",
+      "publisher": "Sparkasse Langen-Seligenstadt",
+      "url": "https://www.sls-direkt.de/content/dam/myif/spk-langen-seligenstadt/work/dokumente/pdf/ihre-sparkasse/ihre-sparkasse-vor-ort/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
       "id": "hs-gg-lb",
       "title": "Lagebericht 2025 der Kreissparkasse Groß-Gerau",
       "publisher": "Kreissparkasse Groß-Gerau",
@@ -450,7 +461,7 @@
       "title": "Satzung der Sparkasse Odenwaldkreis",
       "publisher": "Sparkasse Odenwaldkreis",
       "url": "https://www.sparkasse-odenwaldkreis.de/content/dam/myif/spk-odenwaldkreis/work/dokumente/pdf/Odenwald/Satzung.pdf",
-      "version": "2026-12-27",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-27",
       "from": null,
@@ -3926,19 +3937,13 @@
       ],
       "context": [
         {
-          "source": "helaba-he-beteiligungsbericht-2025",
-          "location": "S. 234 (PDF-S. 236)",
-          "extract": "Hessisch-Thüringische Sparkassen- 75.100,00 10,00",
-          "asOf": "2025-12-31"
-        },
-        {
           "source": "th-sgvht-struktur",
           "location": "PDF-S. 1",
           "extract": "(9,0 % HTSD, 9,0 % Helaba, 4,5 % Sparkassen in Hessen)",
           "asOf": "2026-01-31"
         }
       ],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Frankfurt am Main",
         "evidence": [
@@ -3950,6 +3955,28 @@
           }
         ]
       }
+    },
+    {
+      "id": "htsd",
+      "short": "HTSD",
+      "name": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "th-sgvht-struktur",
+          "location": "PDF-S. 1",
+          "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH (HTSD), Frankfurt am Main (100 % SGVHT)",
+          "asOf": "2026-01-31"
+        },
+        {
+          "source": "helaba-he-beteiligungsbericht-2025",
+          "location": "S. 234 (PDF-S. 236)",
+          "extract": "Hessisch-Thüringische Sparkassen- 75.100,00 10,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -5697,14 +5724,7 @@
       "id": "wetteraukreis-sparkasse-oberhessen",
       "source": "wetteraukreis",
       "target": "sparkasse-oberhessen",
-      "context": [
-        {
-          "source": "th-sgvht-struktur",
-          "location": "PDF-S. 1",
-          "extract": "27 kommunale Träger",
-          "asOf": "2026-01-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -5720,20 +5740,34 @@
           }
         ]
       },
-      "open": "Wie sich die Trägerschaft auf die beiden Träger verteilt, ist nicht belegt."
+      "open": "Wie sich die Trägerschaft auf die beiden Träger verteilt, ist nicht belegt.",
+      "note": {
+        "value": "Die Belege der Trägerschaft stammen aus dem Beteiligungsbericht 2023 des Wetteraukreises und dem Rechnungshofbericht mit Stand März 2018 und sind älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-wetterau-bb",
+            "location": "S. 251 (PDF-S. 257)",
+            "extract": "Der Wetteraukreis und der Vogelsbergkreis sind ihre Träger."
+          },
+          {
+            "source": "hs-rechnungshof",
+            "location": "S. 1 (PDF-S. 6) · Ansicht 1",
+            "extract": "Wetteraukreis2)"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "vogelsbergkreis-sparkasse-oberhessen",
       "source": "vogelsbergkreis",
       "target": "sparkasse-oberhessen",
-      "context": [
-        {
-          "source": "th-sgvht-struktur",
-          "location": "PDF-S. 1",
-          "extract": "27 kommunale Träger",
-          "asOf": "2026-01-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
@@ -5749,7 +5783,28 @@
           }
         ]
       },
-      "open": "Wie sich die Trägerschaft auf die beiden Träger verteilt, ist nicht belegt."
+      "open": "Wie sich die Trägerschaft auf die beiden Träger verteilt, ist nicht belegt.",
+      "note": {
+        "value": "Die Belege der Trägerschaft stammen aus dem Beteiligungsbericht 2023 des Wetteraukreises und dem Rechnungshofbericht mit Stand März 2018 und sind älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-wetterau-bb",
+            "location": "S. 251 (PDF-S. 257)",
+            "extract": "Der Wetteraukreis und der Vogelsbergkreis sind ihre Träger."
+          },
+          {
+            "source": "hs-rechnungshof",
+            "location": "S. 1 (PDF-S. 6) · Ansicht 1",
+            "extract": "Vogelsbergkreis2)"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-hanau-zv-hanau",
@@ -6151,13 +6206,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-dreieich-zv-langen-seligenstadt",
@@ -6168,13 +6240,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "gemeinde-egelsbach-zv-langen-seligenstadt",
@@ -6185,13 +6274,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "gemeinde-hainburg-zv-langen-seligenstadt",
@@ -6202,13 +6308,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-heusenstamm-zv-langen-seligenstadt",
@@ -6219,13 +6342,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-langen-zv-langen-seligenstadt",
@@ -6236,13 +6376,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "gemeinde-mainhausen-zv-langen-seligenstadt",
@@ -6253,13 +6410,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-muehlheim-am-main-zv-langen-seligenstadt",
@@ -6270,13 +6444,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-neu-isenburg-zv-langen-seligenstadt",
@@ -6287,26 +6478,20 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "associationShare": {
-        "value": 877,
-        "evidence": [
-          {
-            "source": "hs-neu-isenburg-bb",
-            "location": "S. 7 (PDF-S. 9)",
-            "extract": "Beteiligung: rd. 8,77 %, dies entspricht einem Anteil von 25.849.575 €",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "roundedShare": true,
       "note": {
-        "value": "Die Stadt nennt rund 8,77 % und rechnet damit ihren Anteil an der Sicherheitsrücklage aus. Der Schlüssel folgt der Einwohnerzahl.",
+        "value": "Der Beteiligungsbericht 2025 der Stadt nennt rund 8,77 % und für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Die Satzung liegt nicht vor, und nicht belegt ist, dass dieser Schlüssel Überschuss oder Vermögen verteilt. Er zählt deshalb nicht als Anteil am Zweckverband.",
         "evidence": [
           {
             "source": "hs-neu-isenburg-bb",
@@ -6321,7 +6506,8 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden."
     },
     {
       "id": "stadt-obertshausen-zv-langen-seligenstadt",
@@ -6332,13 +6518,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-rodgau-zv-langen-seligenstadt",
@@ -6349,13 +6552,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-seligenstadt-zv-langen-seligenstadt",
@@ -6366,13 +6586,30 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "open": "Die kreisangehörigen Mitglieder halten zusammen 70 %, verteilt nach der Einwohnerzahl. Der einzelne Anteil ist nicht belegt."
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für die kreisangehörigen Mitglieder zusammen 70 %, verteilt nach der Einwohnerzahl. Ein einzelner Anteil ist nicht belegt.",
+        "evidence": [
+          {
+            "source": "hs-neu-isenburg-bb",
+            "location": "S. 7 (PDF-S. 9)",
+            "extract": "Die Kreiskommunen halten eine Beteiligung an dem Sparkassenzweckverband von 70 %. Der städtische Anteil wird nach der Einwohnerzahl bemessen. Den restlichen Anteil von 30 % hält der Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-offenbach-zv-langen-seligenstadt",
@@ -6383,14 +6620,21 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
+            "source": "hs-langen-gb",
+            "location": "S. 18 (PDF-S. 19) · Sparkassenzweckverband",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt besteht aus den Gebietskörperschaften: Dietzenbach · Langen · Landkreis Offenbach · Dreieich · Mainhausen · Rodgau · Egelsbach · Mühlheim am Main · Seligenstadt · Hainburg · Neu-Isenburg · Heusenstamm · Obertshausen",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
             "extract": "Die Gebietskörperschaften Dietzenbach, Dreieich, Egelsbach, Hainburg, Heusenstamm, Langen, Mainhausen, Mühlheim am Main, Neu-Isenburg, Obertshausen, Rodgau, Seligenstadt und der Landkreis Offenbach bilden einen Zweckverband"
           }
         ]
       },
-      "associationShare": {
-        "value": 3000,
+      "open": "Der Anteil am Zweckverband ist nicht belegt; die Verbandssatzung wurde nicht gefunden.",
+      "note": {
+        "value": "Der Beteiligungsbericht 2025 der Stadt Neu-Isenburg nennt für den Kreis 30 %. Die Satzung liegt nicht vor, und nicht belegt ist, dass dieser Schlüssel Überschuss oder Vermögen verteilt. Er zählt deshalb nicht als Anteil am Zweckverband.",
         "evidence": [
           {
             "source": "hs-neu-isenburg-bb",
@@ -6409,6 +6653,12 @@
       "role": {
         "value": "Trägerschaft",
         "evidence": [
+          {
+            "source": "hs-langen-gb",
+            "location": "S. 2 (PDF-S. 3)",
+            "extract": "Der Sparkassenzweckverband Langen-Seligenstadt ist Träger der Sparkasse Langen-Seligenstadt.",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "hs-muehlheim-bb",
             "location": "S. 86 (PDF-S. 86)",
@@ -6507,7 +6757,23 @@
           }
         ]
       },
-      "soleHolder": true
+      "soleHolder": true,
+      "note": {
+        "value": "Der Beleg der Trägerschaft stammt aus einem Beteiligungsbericht für 2024 und ist älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-wf-bb",
+            "location": "S. 275 (PDF-S. 277)",
+            "extract": "Träger der Sparkasse ist der Landkreis Waldeck-Frankenberg."
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "werra-meissner-kreis-sparkasse-werra-meissner",
@@ -6560,7 +6826,23 @@
           }
         ]
       },
-      "soleHolder": true
+      "soleHolder": true,
+      "note": {
+        "value": "Die Satzung trägt kein Datum; dass ihr Wortlaut zum Stichtag galt, ist damit nicht belegt. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-odenwald-satzung",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Träger ist der Odenwaldkreis."
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-limburg-weilburg-kreissparkasse-weilburg",
@@ -6627,7 +6909,23 @@
           }
         ]
       },
-      "soleHolder": true
+      "soleHolder": true,
+      "note": {
+        "value": "Der Beleg der Trägerschaft stammt aus einem Beteiligungsbericht für 2024 und ist älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-mkk-bb",
+            "location": "S. 197 (PDF-S. 197) · Gesellschafter",
+            "extract": "Main-Kinzig-Kreis 100 84530000"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "main-kinzig-kreis-kreissparkasse-schluechtern",
@@ -6644,7 +6942,23 @@
           }
         ]
       },
-      "soleHolder": true
+      "soleHolder": true,
+      "note": {
+        "value": "Der Beleg der Trägerschaft stammt aus einem Beteiligungsbericht für 2024 und ist älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-mkk-bb",
+            "location": "S. 202 (PDF-S. 202) · Gesellschafter",
+            "extract": "Main-Kinzig-Kreis 100 36475510"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "schwalm-eder-kreis-kreissparkasse-schwalm-eder",
@@ -7799,7 +8113,23 @@
           }
         ]
       },
-      "soleHolder": true
+      "soleHolder": true,
+      "note": {
+        "value": "Der Beleg der Trägerschaft stammt aus einem Beteiligungsbericht für 2024 und ist älter als der Stichtag. Das Schaubild des SGVHT vom Januar 2026 zählt die Träger der hessischen Sparkassen nach Art; die Zahlen passen zu dieser Zuordnung.",
+        "evidence": [
+          {
+            "source": "hs-giessen-bb",
+            "location": "S. 73 (PDF-S. 73)",
+            "extract": "Der Verband ist der Träger der Sparkasse Gießen."
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "27 kommunale Träger",
+            "asOf": "2026-01-31"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-viernheim-zv-heppenheim",
@@ -8995,6 +9325,108 @@
       }
     },
     {
+      "id": "htsd-sparkassen-marktservice",
+      "source": "htsd",
+      "target": "sparkassen-marktservice",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 234 (PDF-S. 236)",
+            "extract": "Hessisch-Thüringische Sparkassen- 75.100,00 10,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 234 (PDF-S. 236)",
+            "extract": "Hessisch-Thüringische Sparkassen- 75.100,00 10,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 216 · PDF-S. 110",
+            "extract": "216 Sparkassen-Marktservice Beteiligungs GmbH & Co. KG, Frankfurt am Main 50,00 40,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "GmbH & Co. KG1 am Main 10,00 4.219 221",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "(9,0 % HTSD, 9,0 % Helaba, 4,5 % Sparkassen in Hessen)",
+            "asOf": "2026-01-31"
+          }
+        ],
+        "conflict": {
+          "question": "Welchen Anteil am Kommanditkapital hält die HTSD zum Stichtag?",
+          "checks": {
+            "entity": "Alle Quellen nennen die Sparkassen-Marktservice Beteiligungs GmbH & Co. KG.",
+            "asOf": "Landesbericht, Helaba-Bericht und Frankfurter Sparkasse gelten zum 31.12.2025, das Schaubild des SGVHT hat den Stand Januar 2026.",
+            "basis": "Das Land weist der HTSD 10 % zu. Nach der Anteilsliste der Helaba (50 %, davon 40 % unmittelbar) und dem Schaubild (9,0 von 22,5 % an der DSGF) sind es 40 %. Keine Quelle druckt diese 40 % für die HTSD.",
+            "rounding": "10 % und 40 % lassen sich nicht durch Rundung vereinbaren."
+          }
+        }
+      },
+      "note": {
+        "value": "Das Land nennt 10 % und für die Frankfurter Sparkasse 40 %. Die übrigen Quellen sprechen dafür, dass beide Zeilen vertauscht sind und die HTSD 40 % hält: Die Helaba hält 40 % unmittelbar und mit der Frankfurter Sparkasse 50 %, die Sparkasse Darmstadt 10 %. Weil keine Quelle die Quote der HTSD so nennt, bleibt sie offen.",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 234 (PDF-S. 236)",
+            "extract": "Hessisch-Thüringische Sparkassen- 75.100,00 10,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 216 · PDF-S. 110",
+            "extract": "216 Sparkassen-Marktservice Beteiligungs GmbH & Co. KG, Frankfurt am Main 50,00 40,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
+            "extract": "GmbH & Co. KG1 am Main 10,00 4.219 221",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "(9,0 % HTSD, 9,0 % Helaba, 4,5 % Sparkassen in Hessen)",
+            "asOf": "2026-01-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sgvht-htsd",
+      "source": "sgvht",
+      "target": "htsd",
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "context": [
+        {
+          "source": "th-sgvht-struktur",
+          "location": "PDF-S. 1",
+          "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH (HTSD), Frankfurt am Main (100 % SGVHT)",
+          "asOf": "2026-01-31"
+        }
+      ],
+      "open": "Das Schaubild des SGVHT vom Januar 2026 nennt „100 % SGVHT“. Eine Quelle zum Stichtag wurde nicht gefunden; Kapitalbeteiligung und Quote sind deshalb zum 31.12.2025 nicht belegt."
+    },
+    {
       "id": "frankfurter-sparkasse-neue-leben-pensionskasse",
       "source": "frankfurter-sparkasse",
       "target": "neue-leben-pensionskasse",
@@ -9278,7 +9710,8 @@
         "buergschaftsbank-hessen",
         "mbg-hessen",
         "s-international-mittelhessen",
-        "sparkassen-marktservice"
+        "sparkassen-marktservice",
+        "htsd"
       ]
     }
   ]
