@@ -165,8 +165,17 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
     "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu";
   await expect(paths).toContainText(note);
   await expect(result).not.toContainText(note);
-  await fromNet(page, "FIDES Alpha", "Helaba");
+  await fromNet(page, "FIDES Gamma", "NORD/LB");
   await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
+  // The Helaba and the SGVHT own shares in each other, by way of the
+  // Frankfurter Sparkasse. The open sum is explained instead.
+  await fromNet(page, "FIDES Alpha", "Helaba");
+  await expect(result).toContainText(
+    "Helaba, SGVHT und Frankfurter Sparkasse sind wechselseitig aneinander beteiligt",
+  );
+  await expect(result).toContainText(
+    "FIDES Alpha handelt für Sparkassenstützungsfonds als Treuhänder.",
+  );
   await expect(paths).toContainText(
     "Treuhandschaft für die Sparkassen-Regionalverbände",
   );
