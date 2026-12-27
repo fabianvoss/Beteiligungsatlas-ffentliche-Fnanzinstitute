@@ -135,9 +135,10 @@ for (const [width, height] of [
   test(`Der Datenstand ist auch mit einer Auswahl zu sehen, bei ${width} × ${height}`, async ({
     page,
   }) => {
-    test.skip(!!process.env.ATLAS_URL, "Nur am Bau");
     await page.setViewportSize({ width, height });
-    const url = pathToFileURL("dist/index.html");
+    const url = new URL(
+      process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+    );
     await page.goto(url.href);
     await choose(page, "SV Saar");
     const record = page.getByRole("button", { name: /Datenstand/ });
