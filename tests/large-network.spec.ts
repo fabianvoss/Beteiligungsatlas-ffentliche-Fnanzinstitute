@@ -245,26 +245,31 @@ test("Ein Klick auf einen Lichtpunkt führt fließend zum Fokus", async ({
   await page.mouse.move(light.x, light.y);
   await expect(graph.locator(".map-tooltip")).toHaveText(light.name);
   // Counts the different pictures on the way.
-  const flight = await page.evaluateHandle(() => ({
-    frames: new Promise<number>((resolve) => {
-      document.addEventListener(
-        "click",
-        async () => {
-          const net = document.querySelector(".viewport")!;
-          const canvas = net.querySelectorAll("canvas")[1];
-          const frame = () => new Promise(requestAnimationFrame);
-          const chosen = () => net.querySelector('[aria-pressed="true"]');
-          const seen = new Set<string>();
-          while (!chosen() || net.getAttribute("aria-busy") === "true") {
-            seen.add(canvas.toDataURL());
-            await frame();
-          }
-          resolve(seen.size);
-        },
-        { once: true, capture: true },
-      );
-    }),
-  }));
+  const flight = await page.evaluateHandle(() => {
+    const net = document.querySelector(".viewport")!;
+    const canvas = net.querySelectorAll("canvas")[1];
+    // Reading a canvas for the first time takes longer than the whole way.
+    canvas.toDataURL();
+    return {
+      frames: new Promise<number>((resolve) => {
+        // The map keeps the click for itself.
+        window.addEventListener(
+          "pointerup",
+          async () => {
+            const frame = () => new Promise(requestAnimationFrame);
+            const chosen = () => net.querySelector('[aria-pressed="true"]');
+            const seen = new Set<string>();
+            while (!chosen() || net.getAttribute("aria-busy") === "true") {
+              seen.add(canvas.toDataURL());
+              await frame();
+            }
+            resolve(seen.size);
+          },
+          { once: true, capture: true },
+        );
+      }),
+    };
+  });
   await page.mouse.click(light.x, light.y);
   const node = graph.getByRole("button", { name: light.name, exact: true });
   await expect(node).toHaveAttribute("aria-pressed", "true");

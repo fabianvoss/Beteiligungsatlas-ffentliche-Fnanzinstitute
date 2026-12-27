@@ -3,7 +3,7 @@
 // those they are connected with. So it can be explored by moving it.
 import type { Point } from "./layout.ts";
 import type { Room } from "./circle.ts";
-import { makeRoom, type Extent } from "./spread.ts";
+import { closePairs, makeRoom, type Extent } from "./spread.ts";
 
 /** Room between two institutions that are not neighbors of the selection. */
 const spacing = 66;
@@ -87,7 +87,7 @@ export function surroundingNet(
 
   // Make room between them and keep the middle clear.
   const clear = (p: Point) => {
-    const inside = Math.hypot(p.x / a, p.y / b);
+    const inside = Math.sqrt((p.x / a) ** 2 + (p.y / b) ** 2);
     if (inside >= 1) return;
     if (!inside) p.y = b;
     else {
@@ -112,45 +112,36 @@ export function surroundingNet(
       p.x += (up.x - p.x) * pull;
       p.y += (up.y - p.y) * pull;
     }
-    const cells = new Map<number, typeof list>();
-    for (const b of list) {
-      const { p } = b;
-      const column = Math.floor(p.x / spacing),
-        row = Math.floor(p.y / spacing);
-      for (let cx = column - 1; cx <= column + 1; cx++)
-        for (let cy = row - 1; cy <= row + 1; cy++)
-          for (const a of cells.get(cx * 100003 + cy) ?? []) {
-            if (a.held && b.held) continue;
-            const q = a.p;
-            let x = p.x - q.x,
-              y = p.y - q.y;
-            if (Math.abs(x) >= spacing || Math.abs(y) >= spacing) continue;
-            let length = Math.hypot(x, y);
-            if (length >= spacing) continue;
-            if (!length) [x, y, length] = [0.7, 0.7, 1];
-            const push =
-              ((spacing - length) / length) * (a.held || b.held ? 1 : 0.5);
-            if (!b.held) {
-              p.x += x * push;
-              p.y += y * push;
-            }
-            if (!a.held) {
-              q.x -= x * push;
-              q.y -= y * push;
-            }
-          }
-      const key = column * 100003 + row;
-      (cells.get(key) ?? cells.set(key, []).get(key)!).push(b);
-    }
+    closePairs(list, spacing, (a, b) => {
+      if (a.held && b.held) return;
+      const { p } = b,
+        q = a.p;
+      let x = p.x - q.x,
+        y = p.y - q.y;
+      let length = Math.sqrt(x * x + y * y);
+      if (length >= spacing) return;
+      if (!length) [x, y, length] = [0.7, 0.7, 1];
+      const push = ((spacing - length) / length) * (a.held || b.held ? 1 : 0.5);
+      if (!b.held) {
+        p.x += x * push;
+        p.y += y * push;
+      }
+      if (!a.held) {
+        q.x -= x * push;
+        q.y -= y * push;
+      }
+    });
     for (const { p, held } of list) if (!held) clear(p);
   }
   // Every one has room for its name. Around the neighbors more, theirs stand
   // beside them.
-  // They stand closer than that yet, so all of them first move outward.
+  // They stand closer than that yet, so all of them first move outward, the
+  // further the more there are.
+  const apart = Math.max(1.6, ids.length / 600);
   for (const { p, held } of list) {
     if (held) continue;
     const inside = Math.hypot(p.x / a, p.y / b);
-    const scale = (1 + (inside - 1) * 1.6) / inside;
+    const scale = (1 + (inside - 1) * apart) / inside;
     p.x *= scale;
     p.y *= scale;
   }

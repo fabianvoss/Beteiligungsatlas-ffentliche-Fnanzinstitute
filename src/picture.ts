@@ -853,13 +853,15 @@ export class Picture {
     const { small, large } = this.sizes;
     const close =
       this.graph.institutions.length <= 100 || camera.k >= this.fit() * 4;
+    const isOwn = (id: string) => id === active?.id || active?.members.has(id);
+    const inside = ({ x, y }: Point) =>
+      x >= 0 && y >= 0 && x <= this.width && y <= this.height;
     const shown = items.filter(
       (item) =>
         labels.has(item) ||
-        symbols.has(item) ||
-        active?.members.has(item.id) ||
-        item.id === active?.id ||
-        (!active && close),
+        isOwn(item.id) ||
+        // Of the others at the edge at least half is in the picture.
+        (inside(item) && (symbols.has(item) || (!active && close))),
     );
     // The neighbors follow each other as they do on the circle.
     const order = active ? [active.id, ...active.net.keys()] : [];
@@ -872,7 +874,6 @@ export class Picture {
           known = figureOf.get(line);
         figureOf.set(line, { ...box, top: known?.top ?? box.top });
       });
-    const isOwn = (id: string) => id === active?.id || active?.members.has(id);
     const lines: Drawn[] = [];
     const set: Point[] = [];
     for (const { line, own, from, to } of open) {
@@ -930,11 +931,24 @@ export class Picture {
   private tapping({ line, from, to }: Open, set: Point[]) {
     let best = 0;
     let found: Point | undefined;
-    // From the middle outward to both ends.
+    // The part of the line that is in the picture.
+    let start = 0.07,
+      end = 0.93;
+    for (const [a, b, size] of [
+      [from.x, to.x, this.width],
+      [from.y, to.y, this.height],
+    ]) {
+      if (a === b) continue;
+      const [t, u] = [(4 - a) / (b - a), (size - 4 - a) / (b - a)];
+      start = Math.max(start, Math.min(t, u));
+      end = Math.min(end, Math.max(t, u));
+    }
+    if (start > end) return;
+    // From its middle outward to both ends.
     for (let i = 0; i < 26 && best <= 13; i++) {
-      const t = 0.5 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.033;
+      const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / 26;
+      const t = mix(start, end, way);
       const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-      if (p.x < 0 || p.y < 0 || p.x > this.width || p.y > this.height) continue;
       const room = apart(p, set);
       if (room <= best) continue;
       const hit = this.hit(p);
@@ -1630,7 +1644,7 @@ export class Picture {
     const { small, large } = this.sizes;
     const { x, y, id } = item;
     // Nothing is cut off hard at the top and bottom.
-    const alpha = item.alpha * smooth((Math.min(y, height - y) + 10) / 24);
+    const alpha = item.alpha * smooth(Math.min(y, height - y) / 22);
     const { symbol } = this.seen.get(id)!;
     const { kind } = this.byId.get(id)!;
     const chosen = id === active?.id;

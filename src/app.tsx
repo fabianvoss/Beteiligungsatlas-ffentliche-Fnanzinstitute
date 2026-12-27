@@ -159,10 +159,19 @@ function Header({
   );
 }
 
-function CoverageButton({ select }: { select: Select }) {
+function CoverageButton({
+  select,
+  below,
+}: {
+  select: Select;
+  /** Beside the zoom, as the row above belongs to the selection. */
+  below?: boolean;
+}) {
   return (
     <button
-      className={"coverage" + (historical ? " historical" : "")}
+      className={
+        "coverage" + (historical ? " historical" : "") + (below ? " below" : "")
+      }
       title={
         (historical ? "Historischer Datenstand" : "Datenstand") +
         " und Abdeckung"
@@ -342,6 +351,7 @@ function App() {
                 holdings={shown?.net}
                 select={(id) => select({ kind: "relationship", id })}
               />
+              {current && <CoverageButton select={select} below />}
               {calculated && wayLine && (
                 <Way
                   key={wayLine.source + " " + wayLine.target}

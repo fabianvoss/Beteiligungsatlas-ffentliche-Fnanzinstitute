@@ -8,28 +8,47 @@ type Item = Extent & { p: Point; held: boolean };
 /** Pairs this much further apart than touching are watched as well. */
 const margin = 24;
 
-/** All pairs that touch or nearly do. */
-function near(list: Item[], cell: number) {
-  const pairs: [Item, Item][] = [];
-  const cells = new Map<number, Item[]>();
-  for (const b of list) {
+/** Calls `visit` for all pairs that stand in the same or in touching cells. */
+export function closePairs<T extends { p: Point }>(
+  list: T[],
+  cell: number,
+  visit: (a: T, b: T) => void,
+) {
+  const mask = 2 ** Math.ceil(Math.log2(list.length * 2 + 1)) - 1;
+  // The last one entered under each key, and the one before each.
+  const last = new Int32Array(mask + 1).fill(-1);
+  const before = new Int32Array(list.length);
+  const columns = new Int32Array(list.length);
+  const rows = new Int32Array(list.length);
+  const key = (cx: number, cy: number) => (cx * 7919 + cy * 104729) & mask;
+  for (let i = 0; i < list.length; i++) {
+    const b = list[i];
     const column = Math.floor(b.p.x / cell),
       row = Math.floor(b.p.y / cell);
     for (let cx = column - 1; cx <= column + 1; cx++)
       for (let cy = row - 1; cy <= row + 1; cy++)
-        for (const a of cells.get(cx * 100003 + cy) ?? []) {
-          if (a.held && b.held) continue;
-          const dy = b.p.y - a.p.y;
-          if (
-            Math.abs(b.p.x - a.p.x) < a.half + b.half + margin &&
-            Math.abs(dy) <
-              (dy < 0 ? b.bottom + a.top : a.bottom + b.top) + margin
-          )
-            pairs.push([a, b]);
-        }
-    const key = column * 100003 + row;
-    (cells.get(key) ?? cells.set(key, []).get(key)!).push(b);
+        for (let j = last[key(cx, cy)]; j >= 0; j = before[j])
+          if (columns[j] === cx && rows[j] === cy) visit(list[j], b);
+    const own = key(column, row);
+    columns[i] = column;
+    rows[i] = row;
+    before[i] = last[own];
+    last[own] = i;
   }
+}
+
+/** All pairs that touch or nearly do. */
+function near(list: Item[], cell: number) {
+  const pairs: [Item, Item][] = [];
+  closePairs(list, cell, (a, b) => {
+    if (a.held && b.held) return;
+    const dy = b.p.y - a.p.y;
+    if (
+      Math.abs(b.p.x - a.p.x) < a.half + b.half + margin &&
+      Math.abs(dy) < (dy < 0 ? b.bottom + a.top : a.bottom + b.top) + margin
+    )
+      pairs.push([a, b]);
+  });
   return pairs;
 }
 
