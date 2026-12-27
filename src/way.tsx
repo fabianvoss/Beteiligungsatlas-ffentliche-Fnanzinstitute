@@ -23,7 +23,7 @@ import { category, lineKind, relationshipColors } from "./symbols.ts";
 import { Edge, Markers, textWidth } from "./map.tsx";
 import { listen } from "./gestures.ts";
 import { layoutWay } from "./way-layout.ts";
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 import { Name, type Select } from "./links.tsx";
 import { ShareCalculation, brief } from "./share-view.tsx";
 import type { Calculated, TotalLine } from "./holdings.tsx";
@@ -186,7 +186,6 @@ function WayMap({
                 path={pathOf(line.points)}
                 title={line.title}
                 open={line.open}
-                className="recorded"
                 glint={-i * 1.37}
               />
             ))}

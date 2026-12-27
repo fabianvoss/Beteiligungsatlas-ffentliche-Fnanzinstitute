@@ -84,7 +84,6 @@ test("Eine neue Institution an anderer Stelle verschiebt keinen Kreis", () => {
 
 test("Auch berechnete Anteile zählen für die Reihenfolge", () => {
   const [line] = calculatedLines({
-    circle: { above: [], below: [] },
     lines: [
       {
         source: "ni",
@@ -157,4 +156,35 @@ test("Auch ohne Nachbarn steht die Auswahl allein in der Mitte", () => {
   assert.equal(net.size, 3);
   for (const { x, y } of net.values())
     assert.ok(Number.isFinite(x) && Number.isFinite(y));
+});
+
+test("Himmel und Umgebung stehen auch bei großen Beständen schnell", (t) => {
+  for (const [count, limit] of [
+    [532, 3000],
+    [1300, 8000],
+  ]) {
+    const more = grown(atlas.graph, count);
+    const start = performance.now();
+    const { positions, neighbors } = sky(more, 1.8, () => undefined);
+    const heaven = performance.now() - start;
+    // The copies are not in the atlas, whose names the lines carry.
+    const around = recordedLines(atlas.graph);
+    const id = "dsgv-oek";
+    const members = membersOf(more, id, around);
+    const space = room(393, 566, members.length);
+    surroundingNet(
+      more.institutions.map((n) => n.id),
+      neighbors,
+      id,
+      split(members, space),
+      space,
+      positions,
+      extent,
+    );
+    const all = performance.now() - start;
+    t.diagnostic(
+      `${count} Institutionen: Himmel ${Math.round(heaven)} ms, Umgebung ${Math.round(all - heaven)} ms`,
+    );
+    assert.ok(all < limit);
+  }
 });

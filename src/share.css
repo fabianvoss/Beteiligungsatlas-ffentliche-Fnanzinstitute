@@ -27,37 +27,6 @@
 .holdings p span {
   display: block;
 }
-.edge.computed .stroke {
-  stroke-dasharray: 9 6;
-  stroke-width: 1.7;
-  opacity: 0.95;
-}
-.edge.unproven .stroke {
-  stroke-dasharray: 0.1 6;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-.quote.calculated {
-  border-style: dashed;
-  border-color: var(--tint);
-}
-.quote span {
-  display: grid;
-  text-align: center;
-}
-.quote span + span {
-  margin-left: 8px;
-}
-.quote small {
-  font-size: 11px;
-  line-height: 1.25;
-  opacity: 0.85;
-}
-
-/* Room for the descenders above the border. */
-.space .quote.listed:not(.unlabeled):has(small) {
-  padding-bottom: 2px;
-}
 .legend .dashes {
   width: 22px;
   height: 0;
@@ -69,26 +38,6 @@
 }
 .legend .dots {
   border-top-style: dotted;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .edge.computed,
-  .edge.unproven,
-  .quote.calculated {
-    animation: appear 0.45s ease-out;
-  }
-}
-@media (max-width: 540px) {
-  .quote small {
-    font-size: 9.5px;
-  }
-  /* The narrowest column is 90 px wide, see columnCount. */
-  .space .quote.listed:not(.unlabeled):has(small) {
-    padding-inline: 3px;
-  }
-  .quote.listed small {
-    font-size: 9px;
-    line-height: 10px;
-  }
 }
 @media (max-width: 760px) {
   .holdings button {

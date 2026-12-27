@@ -1,7 +1,7 @@
 // The net around a selection: every institution stands exactly once, the
 // neighbors on the divided circle and all others outside of it, outward from
 // those they are connected with. So it can be explored by moving it.
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 import type { Room } from "./circle.ts";
 import { closePairs, makeRoom, type Extent } from "./spread.ts";
 

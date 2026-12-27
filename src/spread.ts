@@ -1,4 +1,4 @@
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 
 /** How far symbol and name reach from the middle of the symbol, in pixels. */
 export type Extent = { half: number; top: number; bottom: number };

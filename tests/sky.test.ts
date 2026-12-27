@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
-import type { Point } from "../src/layout.ts";
+import type { Point } from "../src/point.ts";
 import { direction, sky } from "../src/sky.ts";
 import { graph, reversed } from "./graphs.ts";
 

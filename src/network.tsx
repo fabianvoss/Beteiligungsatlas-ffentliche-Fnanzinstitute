@@ -11,7 +11,7 @@ import type { Graph } from "./atlas.ts";
 import { listen } from "./gestures.ts";
 import type { TotalNet } from "./holdings.tsx";
 import type { Navigation } from "./navigation.ts";
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 import { Picture, type Drawn, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
 import { categories } from "./symbols.ts";
@@ -254,10 +254,7 @@ export function Network({
             <button
               key={line.id}
               className={
-                "quote" +
-                (figure ? "" : " unlabeled") +
-                (line.style === "computed" ? " calculated" : "") +
-                (own ? "" : " beyond")
+                "quote" + (figure ? "" : " unlabeled") + (own ? "" : " beyond")
               }
               style={style(box)}
               aria-label={line.name}

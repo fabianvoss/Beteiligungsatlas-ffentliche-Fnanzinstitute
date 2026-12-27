@@ -2,7 +2,7 @@
 // from the connections, and the Land of its seat gently pulls it its way.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 
 /** A faint cloud where it is dense. */
 export type Glow = Point & {

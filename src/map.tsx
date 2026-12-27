@@ -1,4 +1,4 @@
-// Bausteine der Karte, aus denen das Netz und ein Weg darin bestehen.
+// Bausteine, aus denen ein Weg gezeichnet ist.
 import { relationshipKinds, type RelationshipKind } from "./atlas.ts";
 import { relationshipColors } from "./symbols.ts";
 
@@ -41,8 +41,6 @@ export function Edge({
   path,
   title,
   open,
-  className,
-  opacity = 0.72,
   glint,
 }: {
   set: string;
@@ -50,22 +48,19 @@ export function Edge({
   path: string;
   title: string;
   open: () => void;
-  className: string;
-  opacity?: number;
   /** How long after the others a light starts to travel along the line. */
   glint?: number;
 }) {
   return (
-    <g className={"edge " + className} onClick={open}>
+    <g className="edge" onClick={open}>
       <title>{title}</title>
       <path d={path} fill="none" stroke="transparent" strokeWidth="24" />
       <path
-        className="stroke"
         d={path}
         fill="none"
         stroke={relationshipColors[kind]}
         strokeWidth="1.1"
-        opacity={opacity}
+        opacity="0.72"
         markerEnd={`url(#${markerId(set, kind)})`}
       />
       {glint !== undefined && (

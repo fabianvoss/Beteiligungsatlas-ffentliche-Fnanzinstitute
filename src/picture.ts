@@ -4,7 +4,7 @@
 import { surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import { boxOf, direction, neighborsOf, sky, type Sky } from "./sky.ts";

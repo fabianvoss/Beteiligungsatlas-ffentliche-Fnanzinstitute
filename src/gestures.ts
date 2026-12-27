@@ -1,5 +1,5 @@
 // Moving, zooming and tapping a map with mouse, trackpad and fingers.
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 
 export type Gestures = {
   /** Zoom by a factor while what is at `from` comes to `to`, from the top left. */

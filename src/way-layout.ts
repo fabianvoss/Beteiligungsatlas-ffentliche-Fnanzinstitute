@@ -4,7 +4,7 @@
 // und Name stehen nur in den Stufen, Linien wechseln die Höhe nur dazwischen:
 // So kreuzt keine Linie einen Namen. Gemessen wird mit `measure`, damit die
 // Rechnung ohne Browser prüfbar ist.
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 
 export type WayBox = Point & { width: number; height: number };
 export type Measure = (text: string, size: number) => number;

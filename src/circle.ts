@@ -1,6 +1,6 @@
 // The divided circle around a selection. All measures are pixels around it, at
 // the zoom in which it opens.
-import type { Point } from "./layout.ts";
+import type { Point } from "./point.ts";
 
 /** Those of a sort stand together, in this order. */
 export const sorts = [
