@@ -5,6 +5,7 @@ import { loadSparkassenUniverse } from "../src/sparkassen.ts";
 import data from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+import hessen from "../data/universe/sparkassen-hessen-2025-12-31.json" with { type: "json" };
 
 const ownersOf = (id: string) =>
   atlas
@@ -12,7 +13,11 @@ const ownersOf = (id: string) =>
     .structure.rows.map((r) => r.source)
     .sort();
 
-const area = { association: "sgvht", region: "Thüringen" };
+const area = {
+  association: "sgvht",
+  region: "Thüringen",
+  elsewhere: hessen.entries.map(({ id }) => id),
+};
 const link = (source: string, target: string) => {
   const found = atlas.graph.relationships.find(
     (r) => r.source === source && r.target === target,
@@ -100,10 +105,11 @@ test("Anteile am SGVHT stehen nur, wo sie zum Stichtag belegt sind", () => {
   );
 });
 
-test("Fünf Sparkassen halten Anteile an der HTSB, die Helaba nur mittelbar", () => {
+test("Fünf Thüringer Sparkassen halten Anteile an der HTSB, die Helaba nur mittelbar", () => {
   assert.equal(link("sparkasse-mittelthueringen", "htsb").bp, 138);
   assert.equal(link("sparkasse-gera-greiz", "htsb").bp, 209);
-  assert.equal(ownersOf("htsb").length, 5);
+  const thueringen = new Set(universe.entries.map(({ id }) => id));
+  assert.equal(ownersOf("htsb").filter((id) => thueringen.has(id)).length, 5);
   assert.ok(!ownersOf("htsb").includes("helaba"));
 });
 

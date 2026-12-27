@@ -28,6 +28,8 @@ import sachsenAnhalt from "../data/sachsen-anhalt-2025-12-31.json" with { type: 
 import sachsenAnhaltUniverse from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import thueringen from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import thueringenUniverse from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+import hessen from "../data/hessen-2025-12-31.json" with { type: "json" };
+import hessenUniverse from "../data/universe/sparkassen-hessen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import sachsenUniverse from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
 import berlinerSparkasse from "../data/berliner-sparkasse-2025-12-31.json" with { type: "json" };
@@ -102,6 +104,7 @@ const versions = loadAtlasVersions([
       mecklenburgVorpommern,
       sachsenAnhalt,
       thueringen,
+      hessen,
       sachsen,
       {
         ...brandenburgBerlin,
@@ -177,6 +180,15 @@ if (thueringenUniverse !== null)
   loadSparkassenUniverse(versions.current, thueringenUniverse, {
     association: "sgvht",
     region: "Thüringen",
+    // The SGVHT spans two Länder. The fixture has no universe files.
+    elsewhere: hessenUniverse?.entries.flatMap((entry) => entry.id ?? []) ?? [],
+  });
+if (hessenUniverse !== null)
+  loadSparkassenUniverse(versions.current, hessenUniverse, {
+    association: "sgvht",
+    region: "Hessen",
+    elsewhere:
+      thueringenUniverse?.entries.flatMap((entry) => entry.id ?? []) ?? [],
   });
 if (saarlandUniverse !== null)
   loadSparkassenUniverse(versions.current, saarlandUniverse, {
