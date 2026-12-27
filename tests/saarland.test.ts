@@ -28,17 +28,18 @@ test("Sechs Sparkassen: Grundgesamtheit, unmittelbare Träger und Mitgliedschaft
   }
 });
 
-test("Zwei Sparkassenzweckverbände haben insgesamt fünf Mitglieder ohne belegte Anteile", () => {
-  for (const [member, zv] of [
-    ["regionalverband-saarbruecken", "zv-sparkasse-saarbruecken"],
-    ["stadt-saarbruecken", "zv-sparkasse-saarbruecken"],
-    ["stadt-voelklingen", "zv-sparkasse-saarbruecken"],
-    ["landkreis-neunkirchen", "zv-sparkasse-neunkirchen"],
-    ["stadt-neunkirchen", "zv-sparkasse-neunkirchen"],
-  ]) {
+test("Zwei Sparkassenzweckverbände haben fünf belegte Verbandsanteile", () => {
+  for (const [member, zv, numerator, denominator] of [
+    ["regionalverband-saarbruecken", "zv-sparkasse-saarbruecken", 187n, 400n],
+    ["stadt-saarbruecken", "zv-sparkasse-saarbruecken", 187n, 400n],
+    ["stadt-voelklingen", "zv-sparkasse-saarbruecken", 13n, 200n],
+    ["landkreis-neunkirchen", "zv-sparkasse-neunkirchen", 2n, 3n],
+    ["stadt-neunkirchen", "zv-sparkasse-neunkirchen", 1n, 3n],
+  ] as const) {
     const r = link(member, zv);
     assert.ok(r.kinds.includes("Mitgliedschaft"));
-    assert.equal(r.associationShare, undefined);
+    assert.equal(r.associationShare?.value?.numerator, numerator);
+    assert.equal(r.associationShare?.value?.denominator, denominator);
   }
   assert.equal(
     atlas.profile("sparkasse-saarbruecken").holders[0].source,
@@ -99,4 +100,39 @@ test("Gemeinsame Fördergesellschaften stehen mit belegten und offenen Kapitalan
       "Kapitalbeteiligung",
     ),
   );
+});
+
+test("Gemeinsame S-International Saar Pfalz und SWG: nur belegte Stichtagsquoten", () => {
+  assert.equal(link("saarlb", "s-international-saar-pfalz").bp, 3400);
+  assert.equal(link("helaba", "s-international-saar-pfalz").bp, 819);
+  assert.equal(link("ksk-kusel", "s-international-saar-pfalz").bp, 447);
+  assert.equal(
+    link("sparkasse-saarbruecken", "s-international-saar-pfalz").bp,
+    null,
+  );
+  assert.equal(link("saarlb", "swg-saarland").bp, 3000);
+  assert.equal(
+    atlas.graph.relationships.some(
+      (r) =>
+        r.source === "sparkasse-saarbruecken" && r.target === "swg-saarland",
+    ),
+    false,
+  );
+});
+
+test("qards: gemeinsame Verbundbeziehungen, keine undatierte Quote", () => {
+  for (const id of ["sparkassenfoerderungsgesellschaft-saar", "sgvsh", "osv"]) {
+    const r = link(id, "qards");
+    assert.ok(r.kinds.includes("Kapitalbeteiligung"));
+    assert.equal(r.bp, null);
+  }
+  assert.equal(
+    atlas.graph.relationships.some(
+      (r) =>
+        r.source === "svsaar" &&
+        r.target === "sparkassenfoerderungsgesellschaft-saar",
+    ),
+    false,
+  );
+  assert.ok(link("svb", "vkb").kinds.includes("Trägerschaft"));
 });

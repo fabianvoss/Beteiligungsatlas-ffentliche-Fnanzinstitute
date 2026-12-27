@@ -64,13 +64,14 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   const none = { above: [], below: [] };
   assert.deepEqual(capitalNet("B").skipped, none);
   assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
-  // A member without a recorded Verbandsanteil.
-  assert.deepEqual(atlas.capitalNet("ksk-kusel"), {
-    stakes: [],
-    skipped: none,
-    supported: [],
-    differs: false,
+  // Kusel has no through-chain but holds 4.47% of S-International Saar Pfalz.
+  const kusel = atlas.capitalNet("ksk-kusel");
+  assert.deepEqual(totals(kusel), {
+    "ksk-kusel > s-international-saar-pfalz": 447,
   });
+  assert.deepEqual(kusel.skipped, none);
+  assert.deepEqual(kusel.supported, []);
+  assert.equal(kusel.differs, false);
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {

@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-27",
   "scope": "Sparkassen, Träger und öffentliche Finanzinstitute im Saarland.",
-  "gaps": "Offen: Einzelanteile am SVSaar, Zweckverbandsanteile, vollständige Aktionärsstruktur der SIKB und VBG sowie Einzelquoten weiterer Verbundbeteiligungen.",
+  "gaps": "Offen: Einzelanteile am SVSaar, vollständige Aktionärsstruktur der SIKB und VBG sowie Einzelquoten weiterer Verbundbeteiligungen; Fortgeltung historischer Anteile und weitere Mitgesellschafter.",
   "sources": [
     {
       "id": "sl-dsgv-rangliste-2025",
@@ -212,6 +212,127 @@
       "retrieved": "2026-12-27",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sl-zv-sb-2016",
+      "title": "6. Änderungssatzung zur Satzung des Sparkassenzweckverbandes Saarbrücken",
+      "publisher": "Amtsblatt des Saarlandes",
+      "url": "https://www.amtsblatt.saarland.de/jportal/?quelle=jlink&docid=VB-SL-ABlII2016693-G&psml=bsverkslprod.psml&max=true",
+      "version": "2016-11-25",
+      "published": "2016-12-08",
+      "retrieved": "2026-12-27",
+      "from": "2017-01-01",
+      "to": null
+    },
+    {
+      "id": "sl-zv-nk-1993",
+      "title": "Satzung des Sparkassenzweckverbandes Neunkirchen",
+      "publisher": "Amtsblatt des Saarlandes",
+      "url": "https://www.amtsblatt.uni-saarland.de/hefte/1994/1994-006.pdf",
+      "version": "1993-12-13",
+      "published": "1994-02-04",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-zv-nk-2002",
+      "title": "Änderungssatzung zur Satzung des Sparkassenzweckverbandes Neunkirchen",
+      "publisher": "Amtsblatt des Saarlandes",
+      "url": "https://www.amtsblatt.saarland.de/jportal/?quelle=jlink&docid=VB-SL-ABl20022585-G&psml=bsverkslprod.psml&max=true",
+      "version": "2002-11-11",
+      "published": "2002-12-19",
+      "retrieved": "2026-12-27",
+      "from": "2005-07-19",
+      "to": null
+    },
+    {
+      "id": "sl-zv-nk-2006",
+      "title": "Zweite Änderungssatzung zur Satzung des Sparkassenzweckverbandes Neunkirchen",
+      "publisher": "Amtsblatt des Saarlandes",
+      "url": "https://www.amtsblatt.saarland.de/jportal/?quelle=jlink&docid=VB-SL-ABl20062205-G&psml=bsverkslprod.psml&max=true",
+      "version": "2006-12-06",
+      "published": "2006-12-21",
+      "retrieved": "2026-12-27",
+      "from": "2007-01-01",
+      "to": null
+    },
+    {
+      "id": "sl-zv-nk-2025",
+      "title": "Bekanntmachung des Beschlusses über die Feststellung des Jahresabschlusses 2024 des Sparkassenzweckverbandes Neunkirchen",
+      "publisher": "Amtsblatt des Saarlandes",
+      "url": "https://www.amtsblatt.saarland.de/jportal/?quelle=jlink&docid=VB-SL-ABlII2025977-G&psml=bsverkslprod.psml&max=true",
+      "version": null,
+      "published": "2025-12-18",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sip-gruendung",
+      "title": "S-International Saar Pfalz startet Geschäftsaktivitäten",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/presse/pressemitteilungen/artikel/s-international-saar-pfalz-startet-geschaeftsaktivitaeten-buendelung-der-expertisen-von-landesbanken-und-sparkassen-mit-klarem-fokus-auf-das-internationale-geschaeft-und-zins-und-waehrungsmanagement",
+      "version": "2023-11-16",
+      "published": "2023-11-17",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sip-saarlb",
+      "title": "S-International Saar Pfalz",
+      "publisher": "SaarLB",
+      "url": "https://saarlb.de/ueber-uns/s-international-saar-pfalz/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sikb-swg",
+      "title": "Allgemeine Informationen SWG",
+      "publisher": "Saarländische Investitionskreditbank AG",
+      "url": "https://www.sikb.de/allgemeineinformationen_swg",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sikb-off-2020",
+      "title": "Offenlegungsbericht 2020",
+      "publisher": "SIKB",
+      "url": "https://www.sikb.de/sites/default/files/SIKB/Zahlen%20Daten%20Fakten/SIKB_Offenlegungsbericht_2020.pdf",
+      "version": "2020-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-qards-ueber",
+      "title": "Über uns",
+      "publisher": "qards GmbH",
+      "url": "https://www.qards.de/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-qards-dkb-2024",
+      "title": "Fusion von Bayern Card-Services und PLUSCARD im Bereich Card Processing stärkt Kundenfokussierung",
+      "publisher": "Deutsche Kreditbank AG",
+      "url": "https://www.dkb.de/presse/pressemitteilungen/pm-240723",
+      "version": "2024-07-23",
+      "published": "2024-07-23",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -255,7 +376,13 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "sl-vk-stadt-2024",
+          "location": "PDF-S. 98",
+          "extract": "Satzung des Sparkassenzweckverbandes Saarbrücken in der Fassung der 6. Änderungssatzung vom 07.07.2016"
+        }
+      ],
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "seats": {
@@ -799,7 +926,13 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "sl-sikb-kbg",
+          "location": "Stammkapital",
+          "extract": "766.960,00 €"
+        }
+      ],
       "structure": "teilweise",
       "seats": {
         "value": "Saarbrücken",
@@ -821,13 +954,243 @@
       "identity": [
         {
           "source": "sl-sikb-gb-2025",
-          "location": "Lagebericht · PDF-S. 16",
-          "extract": "Bürgschaftsbank Saarland",
+          "location": "Lagebericht · PDF-S. 21",
+          "extract": "bestehen strategische Beteiligungen der SIKB an der Bürgschaftsbank Saarland GmbH",
           "asOf": "2025-12-31"
         }
       ],
       "context": [],
       "structure": "teilweise"
+    },
+    {
+      "id": "s-international-saar-pfalz",
+      "short": "S-International Saar Pfalz",
+      "name": "S-International Saar Pfalz GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 1,2 · 34 · 0,2 · 2024",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "sl-sip-gruendung",
+          "location": "Finanzgruppe Aktuell · Gründung und Geschäftsbeginn",
+          "extract": "Mit der Helaba und der SaarLB gehören zwei Landesbanken, so wie aktuell die Sparkasse Saarbrücken, Sparkasse Neunkirchen, Kreissparkasse St. Wendel und die Sparkasse Kaiserslautern zu den Gründungsgesellschaftern.",
+          "asOf": "2023-11-16"
+        },
+        {
+          "source": "sl-sip-saarlb",
+          "location": "Individuell. Kreativ. Lösungsorientiert.",
+          "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 1,2 · 34 · 0,2 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kaiserslautern",
+      "short": "Sparkasse Kaiserslautern",
+      "name": "Sparkasse Kaiserslautern",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 82 · PDF-S. 2",
+          "extract": "Sparkasse Kaiserslautern · Kaiserslautern · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kaiserslautern",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 82 · PDF-S. 2",
+            "extract": "Sparkasse Kaiserslautern · Kaiserslautern · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-donnersberg",
+      "short": "Sparkasse Donnersberg",
+      "name": "Sparkasse Donnersberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 277 · PDF-S. 7",
+          "extract": "Sparkasse Donnersberg · Rockenhausen · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Rockenhausen",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 277 · PDF-S. 7",
+            "extract": "Sparkasse Donnersberg · Rockenhausen · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-birkenfeld",
+      "short": "Kreissparkasse Birkenfeld",
+      "name": "Kreissparkasse Birkenfeld",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 249 · PDF-S. 6",
+          "extract": "Kreissparkasse Birkenfeld · Idar-Oberstein · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Idar-Oberstein",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 249 · PDF-S. 6",
+            "extract": "Kreissparkasse Birkenfeld · Idar-Oberstein · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swg-saarland",
+      "short": "SWG Saarland",
+      "name": "Saarländische Wagnisfinanzierungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "Saarländische Wagnisfinanzierungsgesellschaft mbH, Saarbrücken · 5,7 · 30 · 0,0 · 2024",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "sl-sikb-swg",
+          "location": "Gesellschafter",
+          "extract": "Saarländische Sparkassen"
+        },
+        {
+          "source": "sl-sikb-swg",
+          "location": "Stammkapital",
+          "extract": "9.857.340,00 €"
+        },
+        {
+          "source": "sl-sb-stadt-2024",
+          "location": "S. 191 (PDF-S. 193) · Beteiligungen",
+          "extract": "Saarländische Wagnisfinanzierungsgesellschaft mbH · 980,7 · 9,95",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "Saarländische Wagnisfinanzierungsgesellschaft mbH, Saarbrücken · 5,7 · 30 · 0,0 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkassenfoerderungsgesellschaft-saar",
+      "short": "Sparkassenförderung Saar",
+      "name": "Sparkassenförderungsgesellschaft Saar mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Sparkassenförderungsgesellschaft Saar mbH beteiligt mit 9,029 Prozent"
+        }
+      ],
+      "context": [
+        {
+          "source": "sl-kreis-nk-2024",
+          "location": "PDF-S. 131 · Beteiligungen",
+          "extract": "Sparkassenförderungsgesellschaft Saar mbH, Saarbrücken · 76,00 %",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "sl-sb-stadt-2024",
+          "location": "S. 191 (PDF-S. 193) · Beteiligungen",
+          "extract": "Sparkassenfördergesellschaft Saar mbH · 2,2 · 8,60",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "zu 9,029 Prozent die Sparkassenförderungsgesellschaft Saar mbH und zu jeweils 8,957 Prozent der Sparkassen- und Giroverband Schleswig-Holstein, der Ostdeutsche Sparkassenverband sowie die Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH.",
+          "asOf": "2024-07-23"
+        }
+      ],
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "qards",
+      "short": "qards",
+      "name": "qards GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "Anteilseigner der qards GmbH"
+        }
+      ],
+      "context": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "zu 9,029 Prozent die Sparkassenförderungsgesellschaft Saar mbH und zu jeweils 8,957 Prozent der Sparkassen- und Giroverband Schleswig-Holstein, der Ostdeutsche Sparkassenverband sowie die Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH.",
+          "asOf": "2024-07-23"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "sl-qards-dkb-2024",
+            "location": "Pressemitteilung · Sitz",
+            "extract": "Das frisch firmierte Unternehmen mit Sitz in Saarbrücken und einer Niederlassung in München"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1401,7 +1764,31 @@
           }
         ]
       },
-      "open": "Haftungsschlüssel 46,75 / 46,75 / 6,50 %; ein auf Überschuss oder Auflösungsvermögen anwendbarer Schlüssel zum Stichtag ist nicht belegt."
+      "associationShare": {
+        "value": 4675,
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 695 (PDF-S. 3)",
+            "extract": "Verbleibende Vermögenswerte werden an die Mitglieder in folgendem Verhältnis verteilt:"
+          },
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 696 (PDF-S. 4)",
+            "extract": "Regionalverband Saarbrücken 46,75 %"
+          }
+        ]
+      },
+      "note": {
+        "value": "Verteilung des Auflösungsvermögens nach § 11 Abs. 4 Satz 2; identischer Haftungsschlüssel nach § 2 Abs. 2, keine Kapitalquote.",
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 3 · S. 695 (PDF-S. 3)",
+            "extract": "Regionalverband Saarbrücken 46,75 %"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-saarbruecken-zv-sparkasse-saarbruecken",
@@ -1426,7 +1813,31 @@
           }
         ]
       },
-      "open": "Haftungsschlüssel 46,75 / 46,75 / 6,50 %; ein auf Überschuss oder Auflösungsvermögen anwendbarer Schlüssel zum Stichtag ist nicht belegt."
+      "associationShare": {
+        "value": 4675,
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 695 (PDF-S. 3)",
+            "extract": "Verbleibende Vermögenswerte werden an die Mitglieder in folgendem Verhältnis verteilt:"
+          },
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 696 (PDF-S. 4)",
+            "extract": "Landeshauptstadt Saarbrücken 46,75 %"
+          }
+        ]
+      },
+      "note": {
+        "value": "Verteilung des Auflösungsvermögens nach § 11 Abs. 4 Satz 2; identischer Haftungsschlüssel nach § 2 Abs. 2, keine Kapitalquote.",
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 3 · S. 695 (PDF-S. 3)",
+            "extract": "Landeshauptstadt Saarbrücken 46,75 %"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-voelklingen-zv-sparkasse-saarbruecken",
@@ -1451,7 +1862,31 @@
           }
         ]
       },
-      "open": "Haftungsschlüssel 46,75 / 46,75 / 6,50 %; ein auf Überschuss oder Auflösungsvermögen anwendbarer Schlüssel zum Stichtag ist nicht belegt."
+      "associationShare": {
+        "value": 650,
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 695 (PDF-S. 3)",
+            "extract": "Verbleibende Vermögenswerte werden an die Mitglieder in folgendem Verhältnis verteilt:"
+          },
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 8 · S. 696 (PDF-S. 4)",
+            "extract": "Mittelstadt Völklingen 6,50 %."
+          }
+        ]
+      },
+      "note": {
+        "value": "Verteilung des Auflösungsvermögens nach § 11 Abs. 4 Satz 2; identischer Haftungsschlüssel nach § 2 Abs. 2, keine Kapitalquote.",
+        "evidence": [
+          {
+            "source": "sl-zv-sb-2016",
+            "location": "Art. 1 Nr. 3 · S. 695 (PDF-S. 3)",
+            "extract": "Mittelstadt Völklingen 6,50 %."
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-neunkirchen-zv-sparkasse-neunkirchen",
@@ -1476,7 +1911,46 @@
           }
         ]
       },
-      "open": "Haftung und Besetzung 2:1, kein belegter Überschuss- oder Auflösungsvermögensschlüssel."
+      "associationShare": {
+        "value": "2/3",
+        "evidence": [
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 11 Abs. 4 · S. 117 (PDF-S. 13) (Transkription)",
+            "extract": "Das nach Erfüllung aller Verbindlichkeiten verbleibende Vermögen ist im Verhältnis zwei (Landkreis) zu eins (Stadt Neunkirchen) an die Verbandsmitglieder abzuführen."
+          },
+          {
+            "source": "sl-zv-nk-2006",
+            "location": "Art. 1 Nr. 1 · S. 2279 (PDF-S. 75)",
+            "extract": "die Verwendung des gemäß § 25 Abs. 3 SSpG an die Mitglieder des Zweckverbandes ausgeschütteten Teils des Bilanzgewinns der Sparkasse entsprechend dem in § 2 Abs. 2 bestimmten Verhältnis;"
+          },
+          {
+            "source": "sl-zv-nk-2002",
+            "location": "Art. I Nr. 2 · S. 2704 (PDF-S. 120)",
+            "extract": "§ 2 Abs. 2 wird gestrichen. § 2 Abs. 3 wird zu § 2 Abs. 2, § 2 Abs. 4 wird zu § 2 Abs. 3."
+          },
+          {
+            "source": "sl-zv-nk-2025",
+            "location": "S. 1024 (PDF-S. 48)",
+            "extract": "Aufgrund § 9 der Satzung des Sparkassenzweckverbandes Neunkirchen in der Fassung der Bekanntmachung vom 11. Dezember 2006"
+          },
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 2 Abs. 3 · S. 116 (PDF-S. 12) (Transkription)",
+            "extract": "Die Verbandsmitglieder haften dem Sparkassenzweckverband Neunkirchen für seine Verbindlichkeiten in dem Verhältnis zwei (Landkreis) zu eins (Kreisstadt)."
+          }
+        ]
+      },
+      "note": {
+        "value": "Schlüssel gilt für ausgeschütteten Bilanzgewinn und Auflösungsvermögen des Verbandes. Bei Errichtung neuer Sparkassen gilt für die Übertragung des Sparkassenvermögens der besondere historische Bilanzschlüssel nach § 11 Abs. 3.",
+        "evidence": [
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 11 Abs. 3 · S. 117 (PDF-S. 13) (Transkription)",
+            "extract": "Das nach Erfüllung der Verbindlichkeiten verbleibende Vermögen der Sparkasse Neunkirchen ist im Verhältnis der zum Zeitpunkt der Zusammenführung der beiden Sparkassen festgestellten Abschlußbilanzansätze auf die neuen Sparkassen zu übertragen."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-neunkirchen-zv-sparkasse-neunkirchen",
@@ -1501,7 +1975,46 @@
           }
         ]
       },
-      "open": "Haftung und Besetzung 2:1, kein belegter Überschuss- oder Auflösungsvermögensschlüssel."
+      "associationShare": {
+        "value": "1/3",
+        "evidence": [
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 11 Abs. 4 · S. 117 (PDF-S. 13) (Transkription)",
+            "extract": "Das nach Erfüllung aller Verbindlichkeiten verbleibende Vermögen ist im Verhältnis zwei (Landkreis) zu eins (Stadt Neunkirchen) an die Verbandsmitglieder abzuführen."
+          },
+          {
+            "source": "sl-zv-nk-2006",
+            "location": "Art. 1 Nr. 1 · S. 2279 (PDF-S. 75)",
+            "extract": "die Verwendung des gemäß § 25 Abs. 3 SSpG an die Mitglieder des Zweckverbandes ausgeschütteten Teils des Bilanzgewinns der Sparkasse entsprechend dem in § 2 Abs. 2 bestimmten Verhältnis;"
+          },
+          {
+            "source": "sl-zv-nk-2002",
+            "location": "Art. I Nr. 2 · S. 2704 (PDF-S. 120)",
+            "extract": "§ 2 Abs. 2 wird gestrichen. § 2 Abs. 3 wird zu § 2 Abs. 2, § 2 Abs. 4 wird zu § 2 Abs. 3."
+          },
+          {
+            "source": "sl-zv-nk-2025",
+            "location": "S. 1024 (PDF-S. 48)",
+            "extract": "Aufgrund § 9 der Satzung des Sparkassenzweckverbandes Neunkirchen in der Fassung der Bekanntmachung vom 11. Dezember 2006"
+          },
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 2 Abs. 3 · S. 116 (PDF-S. 12) (Transkription)",
+            "extract": "Die Verbandsmitglieder haften dem Sparkassenzweckverband Neunkirchen für seine Verbindlichkeiten in dem Verhältnis zwei (Landkreis) zu eins (Kreisstadt)."
+          }
+        ]
+      },
+      "note": {
+        "value": "Schlüssel gilt für ausgeschütteten Bilanzgewinn und Auflösungsvermögen des Verbandes. Bei Errichtung neuer Sparkassen gilt für die Übertragung des Sparkassenvermögens der besondere historische Bilanzschlüssel nach § 11 Abs. 3.",
+        "evidence": [
+          {
+            "source": "sl-zv-nk-1993",
+            "location": "§ 11 Abs. 3 · S. 117 (PDF-S. 13) (Transkription)",
+            "extract": "Das nach Erfüllung der Verbindlichkeiten verbleibende Vermögen der Sparkasse Neunkirchen ist im Verhältnis der zum Zeitpunkt der Zusammenführung der beiden Sparkassen festgestellten Abschlußbilanzansätze auf die neuen Sparkassen zu übertragen."
+          }
+        ]
+      }
     },
     {
       "id": "saarlb-lbs-saar",
@@ -1622,6 +2135,17 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-sf-sfcr-2025",
+            "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
+            "extract": "Sparkassenverband Bayern · Körperschaft des öffentlichen Rechts · Gewährträger",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -1645,7 +2169,14 @@
       "id": "sparkasse-saarbruecken-vbg",
       "source": "sparkasse-saarbruecken",
       "target": "vbg",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-sb-stadt-2024",
+          "location": "S. 191 (PDF-S. 193) · Beteiligungen",
+          "extract": "VBG Versicherungsbeteiligungs GmbH & Co KG · 6.087,6 · 0,61",
+          "asOf": "2024-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1785,7 +2316,14 @@
       "id": "svsaar-sparkassen-sikb-beteiligung",
       "source": "svsaar",
       "target": "sparkassen-sikb-beteiligung",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-kreis-nk-2024",
+          "location": "PDF-S. 131 · Beteiligungen",
+          "extract": "Sparkassen/SIKB Beteiligungsgesellschaft mbH, Saarbrücken · 20,00 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1802,7 +2340,14 @@
       "id": "sparkasse-saarbruecken-sparkassen-sikb-beteiligung",
       "source": "sparkasse-saarbruecken",
       "target": "sparkassen-sikb-beteiligung",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-sb-stadt-2024",
+          "location": "S. 191 (PDF-S. 193) · Beteiligungen",
+          "extract": "Sparkassen / SIKB Beteiligungsgesellschaft, Saarbrücken · 265,1 · 10,60",
+          "asOf": "2024-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1922,7 +2467,14 @@
       "id": "sikb-kbg-saarland",
       "source": "sikb",
       "target": "kbg-saarland",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-sikb-off-2020",
+          "location": "PDF-S. 44",
+          "extract": "Saarländischen Kapitalbeteiligungsgesellschaft mbH (Anteil 12,04 % am Stammkapital, Bilanzwert T€ 87)",
+          "asOf": "2020-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1939,7 +2491,14 @@
       "id": "sikb-buergschaftsbank-saarland",
       "source": "sikb",
       "target": "buergschaftsbank-saarland",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-sikb-off-2020",
+          "location": "PDF-S. 44",
+          "extract": "Bürgschaftsbank Saarland GmbH (Anteil 2,52 % am Stammkapital, Bilanzwert T€ 16)",
+          "asOf": "2020-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1947,6 +2506,12 @@
             "source": "sl-sikb-bbs",
             "location": "Gesellschafter aus dem Bereich der Kredit- und Versicherungswirtschaft",
             "extract": "Saarländische Investitionskreditbank AG"
+          },
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "Lagebericht · PDF-S. 21",
+            "extract": "bestehen strategische Beteiligungen der SIKB an der Bürgschaftsbank Saarland GmbH",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1956,7 +2521,14 @@
       "id": "svsaar-buergschaftsbank-saarland",
       "source": "svsaar",
       "target": "buergschaftsbank-saarland",
-      "context": [],
+      "context": [
+        {
+          "source": "sl-kreis-nk-2024",
+          "location": "PDF-S. 131 · Beteiligungen",
+          "extract": "Bürgschaftsbank Saarland GmbH, SB, Kreditgem. für Industrie, Handel u. freie Berufe · 10,70 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -1968,6 +2540,316 @@
         ]
       },
       "open": "Gesellschafterliste undatiert; Einzelquote zum Stichtag offen."
+    },
+    {
+      "id": "saarlb-s-international-saar-pfalz",
+      "source": "saarlb",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "quote": {
+        "value": 3400,
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 1,2 · 34 · 0,2 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "helaba-s-international-saar-pfalz",
+      "source": "helaba",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "quote": {
+        "value": 819,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anhang · Nr. 212 · PDF-S. 110",
+            "extract": "212 · S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 8,19 · 8,19 · 1,2 · 166 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ksk-kusel-s-international-saar-pfalz",
+      "source": "ksk-kusel",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "quote": {
+        "value": 447,
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "S. 11 (PDF-S. 15) · Beteiligungen",
+            "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 4,47 · 1.721 · 671",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-saarbruecken-s-international-saar-pfalz",
+      "source": "sparkasse-saarbruecken",
+      "target": "s-international-saar-pfalz",
+      "context": [
+        {
+          "source": "sl-sb-stadt-2024",
+          "location": "S. 191 (PDF-S. 193) · Beteiligungen",
+          "extract": "S-International Saar Pfalz GmbH & Co. KG · 349,9 · 20,59",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "sl-sip-gruendung",
+          "location": "Finanzgruppe Aktuell · Gründung und Geschäftsbeginn",
+          "extract": "Mit der Helaba und der SaarLB gehören zwei Landesbanken, so wie aktuell die Sparkasse Saarbrücken, Sparkasse Neunkirchen, Kreissparkasse St. Wendel und die Sparkasse Kaiserslautern zu den Gründungsgesellschaftern.",
+          "asOf": "2023-11-16"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "sparkasse-neunkirchen-s-international-saar-pfalz",
+      "source": "sparkasse-neunkirchen",
+      "target": "s-international-saar-pfalz",
+      "context": [
+        {
+          "source": "sl-sip-gruendung",
+          "location": "Finanzgruppe Aktuell · Gründung und Geschäftsbeginn",
+          "extract": "Mit der Helaba und der SaarLB gehören zwei Landesbanken, so wie aktuell die Sparkasse Saarbrücken, Sparkasse Neunkirchen, Kreissparkasse St. Wendel und die Sparkasse Kaiserslautern zu den Gründungsgesellschaftern.",
+          "asOf": "2023-11-16"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "kreissparkasse-st-wendel-s-international-saar-pfalz",
+      "source": "kreissparkasse-st-wendel",
+      "target": "s-international-saar-pfalz",
+      "context": [
+        {
+          "source": "sl-sip-gruendung",
+          "location": "Finanzgruppe Aktuell · Gründung und Geschäftsbeginn",
+          "extract": "Mit der Helaba und der SaarLB gehören zwei Landesbanken, so wie aktuell die Sparkasse Saarbrücken, Sparkasse Neunkirchen, Kreissparkasse St. Wendel und die Sparkasse Kaiserslautern zu den Gründungsgesellschaftern.",
+          "asOf": "2023-11-16"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "kreissparkasse-saarpfalz-s-international-saar-pfalz",
+      "source": "kreissparkasse-saarpfalz",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "sparkasse-kaiserslautern-s-international-saar-pfalz",
+      "source": "sparkasse-kaiserslautern",
+      "target": "s-international-saar-pfalz",
+      "context": [
+        {
+          "source": "sl-sip-gruendung",
+          "location": "Finanzgruppe Aktuell · Gründung und Geschäftsbeginn",
+          "extract": "Mit der Helaba und der SaarLB gehören zwei Landesbanken, so wie aktuell die Sparkasse Saarbrücken, Sparkasse Neunkirchen, Kreissparkasse St. Wendel und die Sparkasse Kaiserslautern zu den Gründungsgesellschaftern.",
+          "asOf": "2023-11-16"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "sparkasse-donnersberg-s-international-saar-pfalz",
+      "source": "sparkasse-donnersberg",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "kreissparkasse-birkenfeld-s-international-saar-pfalz",
+      "source": "kreissparkasse-birkenfeld",
+      "target": "s-international-saar-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+          }
+        ]
+      },
+      "open": "Gesellschafterliste der SaarLB undatiert; Einzelquote am Stichtag nicht belegt."
+    },
+    {
+      "id": "saarlb-swg-saarland",
+      "source": "saarlb",
+      "target": "swg-saarland",
+      "context": [],
+      "quote": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "Saarländische Wagnisfinanzierungsgesellschaft mbH, Saarbrücken · 5,7 · 30 · 0,0 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "sparkassenfoerderungsgesellschaft-saar-qards",
+      "source": "sparkassenfoerderungsgesellschaft-saar",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "zu 9,029 Prozent die Sparkassenförderungsgesellschaft Saar mbH und zu jeweils 8,957 Prozent der Sparkassen- und Giroverband Schleswig-Holstein, der Ostdeutsche Sparkassenverband sowie die Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH.",
+          "asOf": "2024-07-23"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Sparkassenförderungsgesellschaft Saar mbH beteiligt mit 9,029 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Sparkassenförderungsgesellschaft Saar mbH beteiligt mit 9,029 Prozent"
+          }
+        ]
+      },
+      "open": "Gründungsmitteilung 2024 und undatierte aktuelle Eigentümerstruktur stimmen überein. Kein gesonderter Quotenbeleg zum Stichtag; drei Nachkommastellen nicht auf Basispunkte umgerechnet."
+    },
+    {
+      "id": "sgvsh-qards",
+      "source": "sgvsh",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "zu 9,029 Prozent die Sparkassenförderungsgesellschaft Saar mbH und zu jeweils 8,957 Prozent der Sparkassen- und Giroverband Schleswig-Holstein, der Ostdeutsche Sparkassenverband sowie die Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH.",
+          "asOf": "2024-07-23"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Sparkassen- und Giroverband Schleswig-Holstein beteiligt mit 8,957 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Sparkassen- und Giroverband Schleswig-Holstein beteiligt mit 8,957 Prozent"
+          }
+        ]
+      },
+      "open": "Gründungsmitteilung 2024 und undatierte aktuelle Eigentümerstruktur stimmen überein. Kein gesonderter Quotenbeleg zum Stichtag; drei Nachkommastellen nicht auf Basispunkte umgerechnet."
+    },
+    {
+      "id": "osv-qards",
+      "source": "osv",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung · Anteilseigner",
+          "extract": "zu 9,029 Prozent die Sparkassenförderungsgesellschaft Saar mbH und zu jeweils 8,957 Prozent der Sparkassen- und Giroverband Schleswig-Holstein, der Ostdeutsche Sparkassenverband sowie die Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH.",
+          "asOf": "2024-07-23"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Ostdeutscher Sparkassenverband beteiligt mit 8,957 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Ostdeutscher Sparkassenverband beteiligt mit 8,957 Prozent"
+          }
+        ]
+      },
+      "open": "Gründungsmitteilung 2024 und undatierte aktuelle Eigentümerstruktur stimmen überein. Kein gesonderter Quotenbeleg zum Stichtag; drei Nachkommastellen nicht auf Basispunkte umgerechnet."
     }
   ],
   "coverage": [
@@ -1978,7 +2860,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-27",
       "universe": "Sechs Sparkassen zum 31.12.2025 mit Verbandskürzel SVSaar in DSGV-Rangliste 2025.",
-      "reason": "6 von 6 Sparkassen sind mit ihren unmittelbaren Trägern und der Mitgliedschaft im SVSaar erfasst. Zweckverbandsanteile und Einzelanteile am SVSaar sind offen.",
+      "reason": "6 von 6 Sparkassen mit unmittelbaren Trägern, fünf belegten Zweckverbandsanteilen und Mitgliedschaft im SVSaar erfasst. Einzelanteile am SVSaar offen.",
       "evidence": [
         {
           "source": "sl-svsaar-liste",
@@ -2014,7 +2896,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-27",
       "universe": "Förderbank SIKB, LBS Saar und SAARLAND Feuerversicherung AG; SaarLB und SVSaar sind bereits erfasst.",
-      "reason": "SIKB mit zwei belegten gerundeten Quoten, LBS Saar als unselbstständige Einrichtung, Feuerversicherung als Tochter der VKB; VBG und drei gemeinsame Fördergesellschaften sind teilweise erfasst. Weitere Kapitalquoten offen.",
+      "reason": "SIKB mit zwei belegten gerundeten Quoten, LBS Saar als unselbstständige Einrichtung, Feuerversicherung als Tochter der VKB; VBG und gemeinsame Förder-/Verbundgesellschaften (einschließlich S-International Saar Pfalz und SWG) teilweise erfasst. Weitere Kapitalquoten offen. qards und Sparkassenförderungsgesellschaft als gemeinsame Verbundfälle aufgenommen; Stichtagsanteile offen.",
       "evidence": [
         {
           "source": "sl-sikb-gb-2025",
@@ -2052,7 +2934,11 @@
         "vbg",
         "sparkassen-sikb-beteiligung",
         "kbg-saarland",
-        "buergschaftsbank-saarland"
+        "buergschaftsbank-saarland",
+        "s-international-saar-pfalz",
+        "swg-saarland",
+        "qards",
+        "sparkassenfoerderungsgesellschaft-saar"
       ]
     }
   ]
