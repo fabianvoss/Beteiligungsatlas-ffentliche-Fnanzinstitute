@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { phone, show, sightButton, toggleFilters } from "./controls.ts";
+import { phone, show, sightButton, toggleFilters, zoom } from "./controls.ts";
 
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
@@ -212,6 +212,11 @@ test("Die Treuhand steht nicht am Wert, aber im Namen der Linie, im Weg und im R
   for (const sight of ["Einfluss", "Vermögen"] as const) {
     await show(page, sight);
     const share = link(page, fund, "NORD/LB");
+    // So much stands behind the Helaba that a small phone first shows the
+    // wealth view without names and figures.
+    await expect(share).toBeAttached();
+    for (let i = 0; i < 3 && !(await share.textContent()); i++)
+      await zoom(page, "in");
     await expect(share).toHaveText("11,89 %");
     await expect(share).toHaveAccessibleName(/, über FIDES Gamma$/);
     const hint = page.locator(".holdings p");
