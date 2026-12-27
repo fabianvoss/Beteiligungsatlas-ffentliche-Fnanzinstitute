@@ -1,0 +1,1195 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-27",
+  "scope": "Sparkassen, Träger und öffentliche Finanzinstitute im Saarland.",
+  "gaps": "Offen: Einzelanteile am SVSaar, Zweckverbandsanteile, vollständige Aktionärsstruktur der SIKB und weitere Verbundbeteiligungen.",
+  "sources": [
+    {
+      "id": "sl-dsgv-rangliste-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://www.dsgv.de/api/download/7211/Sparkassenrangliste%202025%20f%C3%BCr%20DSGV.de.pdf?hash=Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sl-svsaar-liste",
+      "title": "Die saarländischen Sparkassen",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/sparkassen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-svsaar-fakten-2024",
+      "title": "Zahlen, Daten, Fakten 2024",
+      "publisher": "Sparkassenverband Saar",
+      "url": "https://www.svsaar.de/fileadmin/IF6/dateien/presse/svsaar_jahresbericht_zahlen_daten_fakten_2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Saarbrücken",
+      "url": "https://www.sparkasse-saarbruecken.de/content/dam/myif/spk-saarbruecken/work/dokumente/pdf/ihre-sparkasse/geschaeftsbericht-bilanz/Gesch%C3%A4ftsbericht%202025_Sparkasse%20Saarbr%C3%BCcken.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sl-nk-gb-2024",
+      "title": "Geschäftsbericht 2024",
+      "publisher": "Sparkasse Neunkirchen",
+      "url": "https://www.sparkasse-neunkirchen.de/content/dam/myif/spk-neunkirchen/work/dokumente/pdf/allgemein/Geschaeftsberichte/SPNK_Geschaeftsbericht_2024_A4_rgb_RZ2_web.pdf?stref=iconbox",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-mw-presse-2026",
+      "title": "Bilanzpressekonferenz zum Geschäftsjahr 2025",
+      "publisher": "Sparkasse Merzig-Wadern",
+      "url": "https://www.spkmw.de/content/dam/myif/spk-merzig-wadern/work/dokumente/pdf/pressecenter/20260325_Bilanzpressekonferenz_2026.pdf?n=true",
+      "version": "2026-03-24",
+      "published": "2026-03-24",
+      "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sl-sikb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Saarländische Investitionskreditbank AG",
+      "url": "https://sikb.de/sites/default/files/SIKB/Gesch%C3%A4ftsberichte/Gesch%C3%A4ftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sl-sf-sfcr-2025",
+      "title": "Bericht über Solvabilität und Finanzlage zum 31. Dezember 2025",
+      "publisher": "SAARLAND Feuerversicherung AG",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3Ad1999cd9-832e-4fd1-9f3f-ed3b411e4f03/SF-SFCR-2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-27",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "sparkasse-saarbruecken",
+      "short": "Sparkasse Saarbrücken",
+      "name": "Sparkasse Saarbrücken",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 46 · PDF-S. 2",
+          "extract": "Sparkasse Saarbrücken · Saarbrücken · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 46 · PDF-S. 2",
+            "extract": "Sparkasse Saarbrücken · Saarbrücken · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-saarbruecken",
+      "short": "Sparkassenzweckverband Saarbrücken",
+      "name": "Sparkassenzweckverband Saarbrücken",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sl-sb-gb-2025",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "kreissparkasse-saarlouis",
+      "short": "Kreissparkasse Saarlouis",
+      "name": "Kreissparkasse Saarlouis",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 110 · PDF-S. 3",
+          "extract": "Kreissparkasse Saarlouis · Saarlouis · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Saarlouis",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 110 · PDF-S. 3",
+            "extract": "Kreissparkasse Saarlouis · Saarlouis · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-saarlouis",
+      "short": "Landkreis Saarlouis",
+      "name": "Landkreis Saarlouis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-svsaar-fakten-2024",
+          "location": "S. 10 (PDF-S. 6) · Kreissparkasse Saarlouis",
+          "extract": "Träger: Landkreis Saarlouis,"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sparkasse-merzig-wadern",
+      "short": "Sparkasse Merzig-Wadern",
+      "name": "Sparkasse Merzig-Wadern",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 213 · PDF-S. 5",
+          "extract": "Sparkasse Merzig-Wadern · Merzig · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Merzig",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 213 · PDF-S. 5",
+            "extract": "Sparkasse Merzig-Wadern · Merzig · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-merzig-wadern",
+      "short": "Landkreis Merzig-Wadern",
+      "name": "Landkreis Merzig-Wadern",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-mw-presse-2026",
+          "location": "PDF-S. 6",
+          "extract": "ihren Träger, den Landkreis Merzig-Wadern",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "kreissparkasse-saarpfalz",
+      "short": "Kreissparkasse Saarpfalz",
+      "name": "Kreissparkasse Saarpfalz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 228 · PDF-S. 6",
+          "extract": "Kreissparkasse Saarpfalz · Homburg Saar · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Homburg",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 228 · PDF-S. 6",
+            "extract": "Kreissparkasse Saarpfalz · Homburg Saar · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saarpfalz-kreis",
+      "short": "Saarpfalz-Kreis",
+      "name": "Saarpfalz-Kreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-svsaar-fakten-2024",
+          "location": "S. 11 (PDF-S. 6) · Kreissparkasse Saarpfalz",
+          "extract": "Träger: Saarpfalz-Kreis,"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sparkasse-neunkirchen",
+      "short": "Sparkasse Neunkirchen",
+      "name": "Sparkasse Neunkirchen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 231 · PDF-S. 6",
+          "extract": "Sparkasse Neunkirchen · Neunkirchen Saar · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Neunkirchen",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 231 · PDF-S. 6",
+            "extract": "Sparkasse Neunkirchen · Neunkirchen Saar · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neunkirchen",
+      "short": "Sparkassenzweckverband Neunkirchen",
+      "name": "Sparkassenzweckverband Neunkirchen",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "sl-nk-gb-2024",
+          "location": "Lagebericht · PDF-S. 6",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "kreissparkasse-st-wendel",
+      "short": "Kreissparkasse St. Wendel",
+      "name": "Kreissparkasse St. Wendel",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "sl-dsgv-rangliste-2025",
+          "location": "Rang 276 · PDF-S. 7",
+          "extract": "Kreissparkasse St. Wendel · Sankt Wendel · SVSaar",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Sankt Wendel",
+        "evidence": [
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 276 · PDF-S. 7",
+            "extract": "Kreissparkasse St. Wendel · Sankt Wendel · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-st-wendel",
+      "short": "Landkreis St. Wendel",
+      "name": "Landkreis St. Wendel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-svsaar-fakten-2024",
+          "location": "S. 12 (PDF-S. 7) · Kreissparkasse St. Wendel",
+          "extract": "Träger: Landkreis St. Wendel,"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "regionalverband-saarbruecken",
+      "short": "Regionalverband Saarbrücken",
+      "name": "Regionalverband Saarbrücken",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-sb-gb-2025",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "stadt-saarbruecken",
+      "short": "Landeshauptstadt Saarbrücken",
+      "name": "Landeshauptstadt Saarbrücken",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-sb-gb-2025",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "stadt-voelklingen",
+      "short": "Mittelstadt Völklingen",
+      "name": "Mittelstadt Völklingen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-sb-gb-2025",
+          "location": "Lagebericht · PDF-S. 5",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "landkreis-neunkirchen",
+      "short": "Landkreis Neunkirchen",
+      "name": "Landkreis Neunkirchen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-nk-gb-2024",
+          "location": "Lagebericht · PDF-S. 6",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "stadt-neunkirchen",
+      "short": "Kreisstadt Neunkirchen",
+      "name": "Kreisstadt Neunkirchen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "sl-nk-gb-2024",
+          "location": "Lagebericht · PDF-S. 6",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "lbs-saar",
+      "short": "LBS Saar",
+      "name": "LBS Landesbausparkasse Saar",
+      "kind": "Unselbstständige Einheit",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "Lagebericht · PDF-S. 9",
+          "extract": "Die LBS ist organisatorisch als rechtlich unselbstständige Einrichtung in die SaarLB eingegliedert.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt"
+    },
+    {
+      "id": "sikb",
+      "short": "SIKB",
+      "name": "Saarländische Investitionskreditbank AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "Saarländische Investitionskreditbank AG, Saarbrücken",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "Saarländische Investitionskreditbank AG, Saarbrücken",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "775780200",
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "Anhang · PDF-S. 42",
+            "extract": "Erhöhung des Grundkapitals von EUR 5.265.000,00 um EUR 2.492.802,00 auf EUR 7.757.802,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "Anhang · PDF-S. 42",
+            "extract": "Erhöhung des Grundkapitals von EUR 5.265.000,00 um EUR 2.492.802,00 auf EUR 7.757.802,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saarland-feuerversicherung",
+      "short": "SAARLAND Feuerversicherung AG",
+      "name": "SAARLAND Feuerversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "sl-sf-sfcr-2025",
+          "location": "S. 3 (PDF-S. 6) · A.1.1",
+          "extract": "Die SAARLAND Feuerversicherung mit Sitz in Saarbrücken gehört zum Konzern Versicherungskammer",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "sl-sf-sfcr-2025",
+            "location": "S. 3 (PDF-S. 6) · A.1.1",
+            "extract": "Die SAARLAND Feuerversicherung mit Sitz in Saarbrücken gehört zum Konzern Versicherungskammer",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "zv-sparkasse-saarbruecken-sparkasse-saarbruecken",
+      "source": "zv-sparkasse-saarbruecken",
+      "target": "sparkasse-saarbruecken",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-sb-gb-2025",
+            "location": "Lagebericht · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-saarbruecken-svsaar",
+      "source": "sparkasse-saarbruecken",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 46 · PDF-S. 2",
+            "extract": "Sparkasse Saarbrücken · Saarbrücken · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "zv-sparkasse-saarbruecken-svsaar",
+      "source": "zv-sparkasse-saarbruecken",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-sb-gb-2025",
+            "location": "Lagebericht · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-saarlouis-kreissparkasse-saarlouis",
+      "source": "landkreis-saarlouis",
+      "target": "kreissparkasse-saarlouis",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 10 (PDF-S. 6) · Kreissparkasse Saarlouis",
+            "extract": "Träger: Landkreis Saarlouis,"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-saarlouis-svsaar",
+      "source": "kreissparkasse-saarlouis",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 110 · PDF-S. 3",
+            "extract": "Kreissparkasse Saarlouis · Saarlouis · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "landkreis-saarlouis-svsaar",
+      "source": "landkreis-saarlouis",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 10 (PDF-S. 6) · Kreissparkasse Saarlouis",
+            "extract": "Träger: Landkreis Saarlouis,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-merzig-wadern-sparkasse-merzig-wadern",
+      "source": "landkreis-merzig-wadern",
+      "target": "sparkasse-merzig-wadern",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-mw-presse-2026",
+            "location": "PDF-S. 6",
+            "extract": "ihren Träger, den Landkreis Merzig-Wadern",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-merzig-wadern-svsaar",
+      "source": "sparkasse-merzig-wadern",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 213 · PDF-S. 5",
+            "extract": "Sparkasse Merzig-Wadern · Merzig · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "landkreis-merzig-wadern-svsaar",
+      "source": "landkreis-merzig-wadern",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-mw-presse-2026",
+            "location": "PDF-S. 6",
+            "extract": "ihren Träger, den Landkreis Merzig-Wadern",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saarpfalz-kreis-kreissparkasse-saarpfalz",
+      "source": "saarpfalz-kreis",
+      "target": "kreissparkasse-saarpfalz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 11 (PDF-S. 6) · Kreissparkasse Saarpfalz",
+            "extract": "Träger: Saarpfalz-Kreis,"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-saarpfalz-svsaar",
+      "source": "kreissparkasse-saarpfalz",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 228 · PDF-S. 6",
+            "extract": "Kreissparkasse Saarpfalz · Homburg Saar · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "saarpfalz-kreis-svsaar",
+      "source": "saarpfalz-kreis",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 11 (PDF-S. 6) · Kreissparkasse Saarpfalz",
+            "extract": "Träger: Saarpfalz-Kreis,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neunkirchen-sparkasse-neunkirchen",
+      "source": "zv-sparkasse-neunkirchen",
+      "target": "sparkasse-neunkirchen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-nk-gb-2024",
+            "location": "Lagebericht · PDF-S. 6",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "sparkasse-neunkirchen-svsaar",
+      "source": "sparkasse-neunkirchen",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 231 · PDF-S. 6",
+            "extract": "Sparkasse Neunkirchen · Neunkirchen Saar · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "zv-sparkasse-neunkirchen-svsaar",
+      "source": "zv-sparkasse-neunkirchen",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-nk-gb-2024",
+            "location": "Lagebericht · PDF-S. 6",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-st-wendel-kreissparkasse-st-wendel",
+      "source": "landkreis-st-wendel",
+      "target": "kreissparkasse-st-wendel",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 12 (PDF-S. 7) · Kreissparkasse St. Wendel",
+            "extract": "Träger: Landkreis St. Wendel,"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "kreissparkasse-st-wendel-svsaar",
+      "source": "kreissparkasse-st-wendel",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-dsgv-rangliste-2025",
+            "location": "Rang 276 · PDF-S. 7",
+            "extract": "Kreissparkasse St. Wendel · Sankt Wendel · SVSaar",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 5 Abs. 2 · PDF-S. 4",
+            "extract": "Die Sparkassen sind am Stammkapital mit Einzelanteilen beteiligt"
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 offen."
+    },
+    {
+      "id": "landkreis-st-wendel-svsaar",
+      "source": "landkreis-st-wendel",
+      "target": "svsaar",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svsaar-satzung",
+            "location": "§ 3 Abs. 1 · PDF-S. 3",
+            "extract": "Alle im Verbandsgebiet bestehenden und neu entstehenden öffentlichen Sparkassen und ihre Träger sind Mitglieder des Verbandes."
+          },
+          {
+            "source": "sl-svsaar-fakten-2024",
+            "location": "S. 12 (PDF-S. 7) · Kreissparkasse St. Wendel",
+            "extract": "Träger: Landkreis St. Wendel,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regionalverband-saarbruecken-zv-sparkasse-saarbruecken",
+      "source": "regionalverband-saarbruecken",
+      "target": "zv-sparkasse-saarbruecken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sl-sb-gb-2025",
+            "location": "Lagebericht · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Zweckverbandsanteil zum Stichtag nicht belegt; keine Quote aus Haftung oder Stimmen abgeleitet."
+    },
+    {
+      "id": "stadt-saarbruecken-zv-sparkasse-saarbruecken",
+      "source": "stadt-saarbruecken",
+      "target": "zv-sparkasse-saarbruecken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sl-sb-gb-2025",
+            "location": "Lagebericht · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Zweckverbandsanteil zum Stichtag nicht belegt; keine Quote aus Haftung oder Stimmen abgeleitet."
+    },
+    {
+      "id": "stadt-voelklingen-zv-sparkasse-saarbruecken",
+      "source": "stadt-voelklingen",
+      "target": "zv-sparkasse-saarbruecken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sl-sb-gb-2025",
+            "location": "Lagebericht · PDF-S. 5",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Saarbrücken, der von dem Regionalverband Saarbrücken, der Landeshauptstadt Saarbrücken und der Mittelstadt Völklingen gebildet wird.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Zweckverbandsanteil zum Stichtag nicht belegt; keine Quote aus Haftung oder Stimmen abgeleitet."
+    },
+    {
+      "id": "landkreis-neunkirchen-zv-sparkasse-neunkirchen",
+      "source": "landkreis-neunkirchen",
+      "target": "zv-sparkasse-neunkirchen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sl-nk-gb-2024",
+            "location": "Lagebericht · PDF-S. 6",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+          }
+        ]
+      },
+      "open": "Zweckverbandsanteil zum Stichtag nicht belegt; keine Quote aus Haftung oder Stimmen abgeleitet."
+    },
+    {
+      "id": "stadt-neunkirchen-zv-sparkasse-neunkirchen",
+      "source": "stadt-neunkirchen",
+      "target": "zv-sparkasse-neunkirchen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "sl-nk-gb-2024",
+            "location": "Lagebericht · PDF-S. 6",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Neunkirchen, dessen Mitglieder der Landkreis Neunkirchen und die Kreisstadt Neunkirchen sind."
+          }
+        ]
+      },
+      "open": "Zweckverbandsanteil zum Stichtag nicht belegt; keine Quote aus Haftung oder Stimmen abgeleitet."
+    },
+    {
+      "id": "saarlb-lbs-saar",
+      "source": "saarlb",
+      "target": "lbs-saar",
+      "context": [],
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Lagebericht · PDF-S. 9",
+            "extract": "Die LBS ist organisatorisch als rechtlich unselbstständige Einrichtung in die SaarLB eingegliedert.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sl-sikb",
+      "source": "sl",
+      "target": "sikb",
+      "context": [],
+      "quote": {
+        "value": 6700,
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "Lagebericht · PDF-S. 16",
+            "extract": "Gunsten des Saarlandes führte, welches nun mit rd. 67 % (vorher: rd, 51 %) Anteilseigner der Bank ist.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "saarlb-sikb",
+      "source": "saarlb",
+      "target": "sikb",
+      "context": [],
+      "quote": {
+        "value": 1300,
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "Anteilbesitz · PDF-S. 93",
+            "extract": "Saarländische Investitionskreditbank AG, Saarbrücken · 70,5 · 13 · 0,5 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "vkb-saarland-feuerversicherung",
+      "source": "vkb",
+      "target": "saarland-feuerversicherung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sl-sf-sfcr-2025",
+            "location": "S. 3 (PDF-S. 6) · A.1.1",
+            "extract": "Alleinige Gesellschafterin des Unternehmens ist die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Saarland",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-27",
+      "universe": "Sechs Sparkassen zum 31.12.2025 mit Verbandskürzel SVSaar in DSGV-Rangliste 2025.",
+      "reason": "6 von 6 Sparkassen sind mit ihren unmittelbaren Trägern und der Mitgliedschaft im SVSaar erfasst. Zweckverbandsanteile und Einzelanteile am SVSaar sind offen.",
+      "evidence": [
+        {
+          "source": "sl-svsaar-liste",
+          "location": "Die saarländischen Sparkassen",
+          "extract": "Alle sechs öffentlich-rechtlichen Sparkassen im Saarland sind Mitglieder des Sparkassenverbands Saar."
+        }
+      ],
+      "institutions": [
+        "svsaar",
+        "sparkasse-saarbruecken",
+        "zv-sparkasse-saarbruecken",
+        "kreissparkasse-saarlouis",
+        "landkreis-saarlouis",
+        "sparkasse-merzig-wadern",
+        "landkreis-merzig-wadern",
+        "kreissparkasse-saarpfalz",
+        "saarpfalz-kreis",
+        "sparkasse-neunkirchen",
+        "zv-sparkasse-neunkirchen",
+        "kreissparkasse-st-wendel",
+        "landkreis-st-wendel",
+        "regionalverband-saarbruecken",
+        "stadt-saarbruecken",
+        "stadt-voelklingen",
+        "landkreis-neunkirchen",
+        "stadt-neunkirchen"
+      ]
+    },
+    {
+      "region": "Saarland",
+      "group": "Öffentliche Finanzinstitute",
+      "relationship": "Kapitalbeteiligung und organisatorische Zuordnung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-27",
+      "universe": "Förderbank SIKB, LBS Saar und SAARLAND Feuerversicherung AG; SaarLB und SVSaar sind bereits erfasst.",
+      "reason": "SIKB mit zwei belegten gerundeten Quoten, LBS Saar als unselbstständige Einrichtung und Feuerversicherung als Tochter der VKB. Weitere Anteilseigner und Verbundgesellschaften offen.",
+      "evidence": [
+        {
+          "source": "sl-sikb-gb-2025",
+          "location": "Anhang · PDF-S. 42",
+          "extract": "Erhöhung des Grundkapitals von EUR 5.265.000,00 um EUR 2.492.802,00 auf EUR 7.757.802,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sl-sikb-gb-2025",
+          "location": "Lagebericht · PDF-S. 16",
+          "extract": "Gunsten des Saarlandes führte, welches nun mit rd. 67 % (vorher: rd, 51 %) Anteilseigner der Bank ist.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "Lagebericht · PDF-S. 9",
+          "extract": "Die LBS ist organisatorisch als rechtlich unselbstständige Einrichtung in die SaarLB eingegliedert.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sl-sf-sfcr-2025",
+          "location": "S. 3 (PDF-S. 6) · A.1.1",
+          "extract": "Alleinige Gesellschafterin des Unternehmens ist die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "institutions": [
+        "sikb",
+        "lbs-saar",
+        "saarland-feuerversicherung",
+        "sl",
+        "saarlb",
+        "vkb"
+      ]
+    }
+  ]
+}

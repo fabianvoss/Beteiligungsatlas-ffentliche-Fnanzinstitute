@@ -1,0 +1,35 @@
+# Saarland
+
+Recherche zu [#127](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/127), Stichtag 31.12.2025, Abruf 27.12.2026. **Erfassungsstand; unabhängige Belegprüfung steht aus.**
+
+## Grundgesamtheit
+
+Die vollständige [DSGV-Rangliste 2025](https://www.dsgv.de/api/download/7211/Sparkassenrangliste%202025%20f%C3%BCr%20DSGV.de.pdf?hash=Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b) ergibt bei `pdftotext -layout` sechs Zeilen mit SVSaar (Ränge 46, 110, 213, 228, 231, 276). Gegenprobe: [Mitgliedsliste](https://www.svsaar.de/sparkassen) und [Jahresbericht 2025 des SVSaar](https://www.svsaar.de/fileadmin/IF6/dateien/presse/jahresbericht_2025_svsaar.pdf). Der Jahresbericht 2025 trägt irreführende PDF-Metadaten „Jahresbericht 2024“, der Inhalt betrifft 2025. [Verbandshistorie](https://www.svsaar.de/der-verband/historie/chronologischer-ueberblick): Fusionen bis 1994 (13 auf sieben); die Stadtsparkasse Völklingen ging zum 01.01.2017 in der Sparkasse Saarbrücken auf (siehe [Regionalverband, Sitzungsvorlage](https://snet.websvc.rvsbr.de/bi/vo0050.php?__kvonr=6607)). Keine siebte Sparkasse in der Rangliste 2025.
+
+| Sparkasse                 | Unmittelbarer Träger               |
+| ------------------------- | ---------------------------------- |
+| Sparkasse Saarbrücken     | Sparkassenzweckverband Saarbrücken |
+| Kreissparkasse Saarlouis  | Landkreis Saarlouis                |
+| Sparkasse Merzig-Wadern   | Landkreis Merzig-Wadern            |
+| Kreissparkasse Saarpfalz  | Saarpfalz-Kreis                    |
+| Sparkasse Neunkirchen     | Sparkassenzweckverband Neunkirchen |
+| Kreissparkasse St. Wendel | Landkreis St. Wendel               |
+
+Die [Verbandspublikation Zahlen, Daten, Fakten 2024](https://www.svsaar.de/fileadmin/IF6/dateien/presse/svsaar_jahresbericht_zahlen_daten_fakten_2024.pdf), PDF-S. 4–7, benennt alle sechs Träger und enthält bereits Personalwechsel Anfang 2025. Für Saarbrücken belegt der Lagebericht 2025 (PDF-S. 5) die Trägerschaft; für Merzig-Wadern die Bilanzpressekonferenz zum Geschäftsjahr 2025 (PDF-S. 6). Die vier übrigen Träger bedürfen bei der unabhängigen Prüfung noch einer Gegenprobe zum Stichtag; der Neunkirchener Lagebericht 2024 (PDF-S. 6) benennt beide Verbandsmitglieder.
+
+## Modellentscheidungen
+
+- Satzung des SVSaar vom 01.09.2024, § 3 Abs. 1: Mitgliedschaft sowohl der Sparkassen als auch der unmittelbaren Träger. § 5 Abs. 1–2: Stammkapital ausschließlich durch Sparkassen, daher Kapitalbeteiligung mit offener Quote, keine Verbandsanteile der Kommunen. Der Vorstand bestimmt den Bemessungsstichtag und deckelt Einzelanteile bei 34 %. Ranglisteneinlagen eignen sich nicht zur Ableitung. § 10 Abs. 6 betrifft Stimmrechte, keine zusätzliche Kapitalquote.
+- Zwei Sparkassenzweckverbände: ohne nachgewiesenen Schlüssel für Überschuss oder Auflösungsvermögen werden keine Verbandsanteile gerechnet. Der Regionalverband, die Landeshauptstadt Saarbrücken und die Mittelstadt Völklingen gehören zum ersten, der Landkreis und die Kreisstadt Neunkirchen zum zweiten.
+- SIKB: Förderbank als Aktiengesellschaft; Geschäftsbericht 2025, PDF-S. 16, rund 67 % des Landes nach Kapitalerhöhung Mitte 2025. PDF-S. 42 belegt Grundkapital 7.757.802 €. SaarLB-Anhang 2025 PDF-S. 93 nennt 13 % (Rundung auf volle Prozentpunkte, 2024 bezieht sich auf die Ergebnisangabe, nicht die Quote). Kein Kapitalbetrag aus Quote abgeleitet.
+- LBS Saar ist nach SaarLB-Lagebericht 2025 S. 9 rechtlich unselbstständig.
+- SAARLAND Feuerversicherung AG: SFCR 2025 S. 3 nennt VKB als alleinige Gesellschafterin; keine zusätzliche SAARLAND-Lebensversicherung aus einer bloßen Marke erzeugt. Die [Verbandsbroschüre 2024](https://www.svsaar.de/fileadmin/IF6/dateien/presse/svsaar_jahresbericht_zahlen_daten_fakten_2024.pdf), PDF-S. 8, beschreibt Vertrieb von Lebensversicherungsprodukten der Versicherungskammer unter der Marke SAARLAND.
+
+## Offene Punkte und tatsächliche Suchorte
+
+- SVSaar-Einzelanteile: [Satzung](https://www.svsaar.de/fileadmin/IF6/dateien/verband/Satzung_SVSaar_01.09.24.pdf), § 5, keine veröffentlichten Einzelquoten dort. [Sparkasse Saarbrücken JA 2025](https://www.sparkasse-saarbruecken.de/content/dam/myif/spk-saarbruecken/work/dokumente/pdf/ihre-sparkasse/geschaeftsbericht-bilanz/Gesch%C3%A4ftsbericht%202025_Sparkasse%20Saarbr%C3%BCcken.pdf?n=true), Anhang S. 41: nur Erwerbsgesellschaft ausgewiesen, restlicher Anteilsbesitz untergeordnet. [Sparkasse Neunkirchen JA 2024](https://www.sparkasse-neunkirchen.de/content/dam/myif/spk-neunkirchen/work/dokumente/pdf/allgemein/Geschaeftsberichte/SPNK_Geschaeftsbericht_2024_A4_rgb_RZ2_web.pdf?stref=iconbox), S. 57: mehrere Einzelbeteiligungen, keine SVSaar-Quote im Text. 2025-Berichte der übrigen Sparkassen, Ratsinformationssysteme und Amtsblätter sowie Seitenbilder der Anteilsbesitzlisten noch zu prüfen.
+- Saarbrücken: [Städtischer Beteiligungsbericht](https://www.sbserver2.saarbruecken.de/media/download-6644c2bf12799), S. 174, nennt intern vereinbarte Haftungsanteile; [Sitzungsvorlage des Regionalverbands](https://snet.websvc.rvsbr.de/bi/vo0050.php?__kvonr=6607) nennt Sitzverteilung gemäß § 4. Kein Beleg für Überschuss- oder Vermögensverteilung in den zugänglichen Auszügen; Satzung und Beteiligungsberichte der drei Mitglieder zum Stichtag noch vollständig zu prüfen.
+- Neunkirchen: [Beteiligungsbericht Landkreis 2023](https://www.landkreis-neunkirchen.de/fileadmin/user_upload/Wirtschaft_Arbeit_Finanzen/Fakten_und_Zahlen/Beteiligungsbericht_2023.pdf), PDF-S. 22–23, nennt Besetzungsrelation zwei zu eins, keine Kapitalquote. Verbandsordnung, Amtsblatt und Berichte der Stadt Neunkirchen noch vollständig zu prüfen.
+- SIKB: Einzelaktionäre außer Land und SaarLB fehlen. Geschäftsbericht 2025 S. 16, 42 belegt die Kapitalerhöhung und die Land-Quote; [Organe der Bank](https://www.sikb.de/organe-der-bank) nennt nur die übrige Bankenlandschaft (33 %). Beteiligungsbericht des Landes und weitere Aktionäre der Bank noch am Stichtag abgleichen.
+- VKB-Gruppenstruktur: SFCR 2025 S. 4 nennt VBG Versicherungsbeteiligungsgesellschaft, SVSaar und sechs Saar-Sparkassen. Direktdownload des SFCR antwortet mit HTTP 403; über Websuche zugänglicher Originalauszug belegt die alleinige Gesellschafterin. Die VBG und ihre Kapitalstruktur sind noch nicht erfasst; Abstimmung mit Bayern/Rheinland-Pfalz und Bildprüfung erforderlich.
+- SIKB und SaarLB weisen weitere gemeinsame Gesellschaften aus: SIKB-Geschäftsbericht 2025 S. 47 (Sparkassen/SIKB-Beteiligungsgesellschaft, MI Mittelstands-Invest, Saar Invest, Saarup-Venture), SaarLB S. 93 (S-International Saar Pfalz, Saarländische Kapitalbeteiligungsgesellschaft, Saarländische Wagnisfinanzierungsgesellschaft). Bürgschaftsbank Saarland [Gesellschafterliste](https://www.sikb.de/bbs_gesellschafter), Sparkassen/SIKB-Beteiligungsgesellschaft [Gesellschaftsseite](https://www.sikb.de/allgemeineinformationen_sbeteiligung). Diese Kandidaten sind noch nach Aufnahmekriterien, Stichtag und direkten Haltern zu prüfen; Datenaufnahme in dieser Zwischenfassung offen. Operative Immobilien-/Vertriebsgesellschaften nicht allein aufgrund der Bezeichnung übernehmen.
