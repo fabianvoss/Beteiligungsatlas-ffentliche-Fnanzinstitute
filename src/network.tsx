@@ -122,6 +122,7 @@ export function Network({
     const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });
     const stop = listen(el, {
       move: (factor, from, to) => drawn.move(factor, inside(from), inside(to)),
+      hold: (held) => drawn.hold(held),
       press(at, target) {
         const hit = drawn.hit(inside(at));
         if (hit)

@@ -220,6 +220,7 @@ export class Picture {
   private gone = false;
   private graph: Graph;
   private byId: Map<string, Institution>;
+  private ids: string[];
   private sky!: Sky;
   private aspect = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
@@ -250,6 +251,7 @@ export class Picture {
   private drawnAt = 0;
   private resting = 0;
   private quiet = true;
+  private held = false;
   private sprites?: Sprites;
   private text = new Lettering();
 
@@ -272,6 +274,7 @@ export class Picture {
     this.ctx = above.getContext("2d")!;
     this.graph = graph;
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
+    this.ids = [...this.byId.keys()].sort();
     // WebKit neither loads a font for a canvas nor reports one that is there.
     for (const font of [nameFont, figureFont])
       if (!document.fonts.check(font))
@@ -406,10 +409,9 @@ export class Picture {
   }
 
   /** Where an institution stands in the sky at this zoom. */
-  private at(id: string, k: number): Point {
+  private at(id: string, k: number, w = this.opened(k)): Point {
     const p = this.sky.positions.get(id)!,
-      d = this.apart.get(id)!,
-      w = this.opened(k);
+      d = this.apart.get(id)!;
     return { x: p.x + d.x * w, y: p.y + d.y * w };
   }
 
@@ -995,7 +997,14 @@ export class Picture {
     clearTimeout(this.resting);
     this.frame = requestAnimationFrame(this.render);
   }
+  /** While it is dragged, a pause is no rest: it goes on in a moment. */
+  hold(held: boolean) {
+    if (held === this.held) return;
+    this.held = held;
+    if (!held) this.draw();
+  }
   private rest = () => {
+    if (this.held) return;
     this.quiet = true;
     if (this.last) this.report.rest(this.scene(this.last));
   };
@@ -1077,8 +1086,9 @@ export class Picture {
     }
 
     const positions = new Map<string, Point>();
-    for (const { id } of this.graph.institutions) {
-      const at = this.onScreen(this.at(id, camera.k));
+    const opened = this.opened(camera.k);
+    for (const id of this.ids) {
+      const at = this.onScreen(this.at(id, camera.k, opened));
       if (active && focus && morph > 0) {
         const to = active.net.get(id)!;
         at.x = mix(at.x, focus.x + to.x * z, morph);
@@ -1105,9 +1115,10 @@ export class Picture {
     const all = active
       ? smooth((z / Math.max(1.6, active.roomy) - 0.85) / 0.15)
       : 1;
+    // Without a selection, nothing is pale.
     const clear = new Map<string, number>();
     const items: Item[] = [];
-    for (const { id } of this.graph.institutions) {
+    for (const id of this.ids) {
       const p = positions.get(id)!;
       let alpha = 1,
         told = 1;
@@ -1117,8 +1128,8 @@ export class Picture {
         told = explore * Math.max(all, 1 - smooth((d - 0.3) / 0.3));
         if (id !== active.id && !member)
           alpha = mix(1, mix(0.36, 1, told), morph);
+        clear.set(id, told);
       }
-      clear.set(id, told);
       const edge = 40;
       if (
         p.x < -edge ||
@@ -1160,7 +1171,8 @@ export class Picture {
         if (item === hub) item.rank = Math.max(item.rank, 9e5);
         else if (shares.has(item.id)) item.rank = 8e5 + this.degree(item.id);
     }
-    items.sort((a, b) => b.rank - a.rank || (a.id < b.id ? -1 : 1));
+    // Those of the same rank stay in the order of their ids.
+    items.sort((a, b) => b.rank - a.rank);
 
     const { symbols, labels, names, taken } = this.letter(
       items,
@@ -1209,19 +1221,25 @@ export class Picture {
     const cell = 48;
     const key = (x: number, y: number) =>
       Math.floor(x / cell) * 4096 + Math.floor(y / cell);
-    const grid = new Map<number, Item[]>();
-    for (const item of items)
-      if (item.alpha > 0.2) {
-        const k = key(item.x, item.y);
-        const list = grid.get(k);
-        if (list) list.push(item);
-        else grid.set(k, [item]);
-      }
+    let grid: Map<number, Item[]> | undefined;
+    const cells = () => {
+      const cells = new Map<number, Item[]>();
+      for (const item of items)
+        if (item.alpha > 0.2) {
+          const k = key(item.x, item.y);
+          const list = cells.get(k);
+          if (list) list.push(item);
+          else cells.set(k, [item]);
+        }
+      return cells;
+    };
     const near = (
       item: Item,
       reach: number,
       test: (other: Item) => boolean,
     ) => {
+      // From afar nobody asks.
+      grid ??= cells();
       for (let x = -1; x <= 1; x++)
         for (let y = -1; y <= 1; y++)
           for (const other of grid.get(
@@ -1303,7 +1321,7 @@ export class Picture {
     const floor = height - this.foot - (active && !own.every(certain) ? 20 : 2);
     let spare = Math.round(((width * height) / 17000) * (camera.k / ks) ** 1.5);
     /** Places the name where it covers nothing. */
-    const label = (item: Item, avoid: Rect[] = []) => {
+    const label = (item: Item, leave: () => Rect[]) => {
       const own = isOwn(item);
       if (item.alpha < 0.5 || labels.has(item)) return;
       const told = item === hub || shares.has(item.id);
@@ -1326,6 +1344,7 @@ export class Picture {
       const rows = rowsFor(item);
       const seen = this.seen.get(item.id);
       const name = hyphenated(this.byId.get(item.id)!.short);
+      const avoid = leave();
       const wraps = own && !chosen && !narrow ? [150, 92] : [92];
       for (const wrap of wraps) {
         const lines = this.text.wrap(name, wrap);
@@ -1378,8 +1397,7 @@ export class Picture {
     if (sure) for (const item of own) symbol(item);
     const points = own.map((o) => ({ o, box: square(o, 9) }));
     const labelOwn = (item: Item) =>
-      label(
-        item,
+      label(item, () =>
         points.flatMap(({ o, box }) => (o === item ? [] : [box])),
       );
     for (const item of lead) {
@@ -1426,8 +1444,7 @@ export class Picture {
       ? []
       : others.slice(0, 24).map((o) => ({ o, box: square(o, 5) }));
     const labelOther = (item: Item) =>
-      label(
-        item,
+      label(item, () =>
         largest.flatMap(({ o, box }) =>
           o === item || symbols.has(o) ? [] : [box],
         ),
@@ -1653,8 +1670,10 @@ export class Picture {
       below.fillRect(0, Math.min(edge, inner), width, rim);
     }
     below.globalCompositeOperation = "source-over";
+    // Coming closer, the stars grow a little.
+    const swell = clamp((camera.k / this.fit()) ** 0.3, 1, 1.8);
     for (let i = items.length - 1; i >= 0; i--)
-      this.star(items[i], sprites, morph, symbols.has(items[i]), names);
+      this.star(items[i], sprites, morph, symbols.has(items[i]), names, swell);
 
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
@@ -1704,8 +1723,9 @@ export class Picture {
     morph: number,
     full: boolean,
     names: Rect[],
+    swell: number,
   ) {
-    const { ctx, active, camera, width, height } = this;
+    const { ctx, active, width, height } = this;
     const { small, large } = this.sizes;
     const { x, y, id } = item;
     // Nothing is cut off hard at the top and bottom.
@@ -1732,7 +1752,7 @@ export class Picture {
         own && morph > 0.5 && !chosen
           ? 7
           : Math.min(14, 3 + 1.3 * Math.sqrt(degree)) *
-            clamp((camera.k / this.fit()) ** 0.3, 1, 1.8) *
+            swell *
             clamp(width / 500, 0.95, 1.15) *
             (this.graph.institutions.length > 900 ? 0.8 : 1) *
             (1 + 0.5 * lit);

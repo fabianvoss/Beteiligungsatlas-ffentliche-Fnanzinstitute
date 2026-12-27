@@ -10,6 +10,8 @@ export type Gestures = {
    * Without it, clicks reach their buttons as usual.
    */
   press?: (at: Point, target: Element) => (() => void) | undefined;
+  /** Fingers or the mouse drag the map, or have let go of it. */
+  hold?: (held: boolean) => void;
   /** A pointer passes over, or leaves. */
   hover?: (at: Point | undefined) => void;
 };
@@ -19,7 +21,7 @@ const slack = { mouse: 4, touch: 8 };
 
 export function listen(
   el: HTMLElement,
-  { move, press, hover }: Gestures,
+  { move, press, hold, hover }: Gestures,
 ): () => void {
   const pointers = new Map<number, Point>();
   /** The press that the next click belongs to. */
@@ -67,6 +69,7 @@ export function listen(
       return;
     if (!pressed!.dragged) el.setPointerCapture(e.pointerId);
     pressed!.dragged = true;
+    hold?.(true);
     const from = middle();
     pointers.set(e.pointerId, next);
     const to = middle();
@@ -77,7 +80,7 @@ export function listen(
     );
   };
   const up = (e: PointerEvent) => {
-    pointers.delete(e.pointerId);
+    if (pointers.delete(e.pointerId) && !pointers.size) hold?.(false);
   };
   const leave = () => hover?.(undefined);
   const wheel = (e: WheelEvent) => {

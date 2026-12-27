@@ -53,6 +53,25 @@ test("Ziehen und Zoomen mit zwei Fingern öffnen nichts", async ({ page }) => {
   await expect(chosen).toContainText("Helaba");
 });
 
+test("Beim Ziehen kommt das Netz erst mit dem Loslassen zur Ruhe", async ({
+  page,
+}) => {
+  const { net, x, y } = await openHelaba(page);
+  await expect(net).toHaveAttribute("aria-busy", "false");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 40, y, { steps: 3 });
+  // A pause longer than it takes the net to come to rest.
+  await page.waitForTimeout(400);
+  await expect(net).toHaveAttribute("aria-busy", "true");
+  await page.mouse.up();
+  await expect(net).toHaveAttribute("aria-busy", "false");
+  // What can be tapped has come along.
+  const line = net.getByRole("button", { name: /^Land Hessen → Helaba/ });
+  const box = (await line.boundingBox())!;
+  expect(Math.abs(box.x + box.width / 2 - x - 40)).toBeLessThan(12);
+});
+
 type Spot = { x: number; y: number };
 declare global {
   interface Window {
