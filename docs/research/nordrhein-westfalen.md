@@ -1,6 +1,6 @@
 # Nordrhein-Westfalen zum 31.12.2025
 
-Stand der Recherche 26.12.2026. [Ticket #32](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/32). Die Grundgesamtheit umfasst beide Verbandsgebiete. Im ersten Paket sind die Träger im Rheinland erfasst. Die Recherche zu Westfalen-Lippe folgt.
+Stand der Recherche 27.12.2026. [Ticket #32](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/32). Die Grundgesamtheit umfasst beide Verbandsgebiete. Die Träger sind für alle 70 Sparkassen erfasst. Bei sechs Trägerschaften ist die Fortgeltung am Stichtag offen.
 
 ## Grundgesamtheit
 
@@ -111,9 +111,11 @@ Alle 70 DSGV-Ränge sind eindeutig. Für das Rheinland stimmen die datierte Verb
 
 Der Atlas folgt den unmittelbaren Trägern. Wo eine Stadt oder ein Kreis allein die Sparkasse trägt, führt der Weg direkt zur Sparkasse. Bei einem Sparkassenzweckverband sind die Mitglieder und die Regeln für den Jahresüberschuss maßgeblich. Eine reine Stimmenverteilung reicht für einen Verbandsanteil nicht aus. Die [Aufnahmeregel für Verbandsanteile](../adr/0006-verbandsanteile-in-beteiligungsketten.md) gilt auch für die Schlüssel bei der Auflösung.
 
-Die Satzungen beider Regionalverbände belegen die Kapitalbeteiligung der Mitgliedssparkassen. § 3 des [RSGV](https://www.rsgv.de/fileadmin/rsgv/dateien/ueber_uns/rechtliche_grundlagen/2024_01_08_Satzung_RSGV_2024.pdf#page=7) knüpft die Einzelanteile an anrechnungsfähige Verbindlichkeiten. § 3 des [SVWL](https://www.svwl.eu/fileadmin/content/mediathek/rechtsgrundlagen/SVWL_Satzung_2025.pdf#page=6) verwendet Bilanzsummen zu einem vom Verbandsverwaltungsrat bestimmten Stichtag mit Abrundung. Die Rangliste liefert daher keine Kapitalquoten. Die Werte aus den Jahresabschlüssen stehen im Atlas in Basispunkten. Bei vier Nachkommastellen bleibt der veröffentlichte Wert im Vermerk erhalten.
+Die Satzungen beider Regionalverbände belegen die Kapitalbeteiligung der Mitgliedssparkassen. § 3 des [RSGV](https://www.rsgv.de/fileadmin/rsgv/dateien/ueber_uns/rechtliche_grundlagen/2024_01_08_Satzung_RSGV_2024.pdf#page=7) knüpft die Einzelanteile an anrechnungsfähige Verbindlichkeiten. § 3 des [SVWL](https://www.svwl.eu/fileadmin/content/mediathek/rechtsgrundlagen/SVWL_Satzung_2025.pdf#page=6) verwendet Bilanzsummen zu einem vom Verbandsverwaltungsrat bestimmten Stichtag mit Abrundung. Die Rangliste liefert daher keine Kapitalquoten. Die Werte aus den Jahresabschlüssen stehen im Atlas in Basispunkten. Bei mehr als zwei Nachkommastellen bleibt der veröffentlichte Wert im Vermerk erhalten.
 
 ## Rheinland, Träger und offene Punkte
+
+Die Stadtsparkasse Düsseldorf hält 8,2 % am Stammkapital des RSGV, die Stadtsparkasse Essen 5,4 %. Die Jahresabschlüsse 2025 weisen die Quoten im Anhang zu Aktiva 7 aus. Der Jahresbezug 2024 betrifft die Spalte Eigenkapital. [Düsseldorf, S. 13 (PDF-S. 17)](https://www.sskduesseldorf.de/content/dam/myif/ssk-duesseldorf/work/dokumente/pdf/jahresberichte/2026/Jahresabschluss-2025.pdf?n=true#page=17) · [Essen, PDF-S. 47](https://www.sparkasse-essen.de/content/dam/myif/spk-essen/work/dokumente/pdf/ihre-sparkasse/reports-und-berichte/Spk_Essen_2025_Web.pdf?stref=iconbox#page=47)
 
 ### Rheinland, DSGV-Ränge 3 bis 55
 
@@ -126,7 +128,7 @@ Stichtag 31.12.2025.
 - Sparkasse Aachen. Die Sparkasse nennt den Zweckverband ausdrücklich als Träger im Bericht 2016. Die Änderungsbekanntmachung 2024 streicht den historischen Verweis auf den Kreis Aachen aus § 2. Die Tagesordnung 2025 nennt den Verband und den Sparkassenabschluss. Die am 19.12.2025 beschlossene Satzung benennt den Träger in § 2 und ersetzt nach § 8 am 01.01.2026 die Fassung vom 01.07.2024. Diese Vorfassung bleibt offen. Die StädteRegion nennt in der Beteiligungsübersicht zum 31.12.2023 einen Anteil von 50 %. Die Verteilungsregel und die Anteile 2025 bleiben offen. [Bericht 2016](https://www.sparkasse-aachen.de/content/dam/myif/spk-aachen/work/dokumente/pdf/allgemein/ihre-sparkasse/jahresberichte/2016_bericht_gesellschaft.pdf) · [Änderung 2024](https://epflicht.ulb.uni-bonn.de/download/pdf/762933) · [Bekanntmachung 2025](https://www.staedteregion-aachen.de/fileadmin/user_upload/A_70/A70.2/Immissionsschutz-Dateien/Amtliche-Bekanntmachungen-1525.pdf) · [Satzung 2026](https://www.sparkasse-aachen.de/content/dam/myif/spk-aachen/work/dokumente/pdf/allgemein/Satzung/2026.01.01_Satzung%20Sparkasse%20Aachen.pdf?n=true) · [StädteRegion, Beteiligungsberichte](https://www.staedteregion-aachen.de/de/navigation/aemter/wirtschaftliche-beteiligungen-zentrales-controlling-und-foerdermittelmanagement-a-80/wirtschaftliche-beteiligungen/beteiligungsberichte) · [Stadt Aachen, Organigramm 2024](https://serviceportal.aachen.de/de/suche/-/vr-bis-detail/dokument/8436834/download?_19_WAR_vrportlet_priv_r_p_action=vr-bis-detail-dienstleistung-show) · [StädteRegion, Jahresabschluss 2024](https://www.staedteregion-aachen.de/fileadmin/user_upload/A_20/Anhang_und_Lagebericht_mit_Anlagen_2024_neu.pdf)
 - Sparkasse Krefeld. Stadt Willich gehört laut § 1 zum Verband. § 5 weist 20, 17 und 3 von 40 Vertretern aus. §§ 14 und 17 regeln die Verteilung bei Auflösung. Der Kreis Viersen veröffentlicht den entsprechenden Prozentsatz je Mitglied. [Satzung](https://service.krefeld.de/system/files/2024-05/8.21-verbandssatzung_des_sparkassenzweckverbandes_der_stadt_krefeld_und_dem_kreis_vierse.pdf) · [Kreis Viersen, Kreistag 27.03.2025, PDF-S. 127](https://kis.kreis-viersen.de/sdnetrim/UGhVM0hpd2NXNFdFcExjZeLxyXyPs89qnivuOn0twts2aWiVUjptmFMXJ8tKwtrSOaKBQ6IA4xK2qpNV_lpagQ/Gesamtes_Sitzungspaket.pdf#page=127)
 - Sparkasse Neuss. Die Verbandssatzung vom 07.07.2025 nennt in § 1 Abs. 3 vier Quoten und in §§ 14 und 16 die Verwendung bei Ausschüttung und Auflösung. Das genaue Bekanntmachungsdatum bleibt offen. [Satzung](https://www.kaarst.de/fileadmin/02_Verwaltung_Buergerservice_Politik/Verwaltung/Ortsrecht/81.000.pdf)
-- Sparkasse Duisburg. § 13 Abs. 1 der Verbandssatzung ordnet den Jahresüberschuss zu, § 16 Abs. 2 die Verteilung bei Auflösung. § 19 nennt den Tag nach Bekanntmachung, die Schlussnotiz abweichend den 25.09.2025. Beide Daten liegen vor dem Stichtag. [Amtsblatt Nr. 39](https://www-brduesseldorf-nrw-de.prod-drupal.nrw.de/system/files/media/document/2025-09/amtsblatt_2025_nr_39_beilage_289.pdf)
+- Sparkasse Duisburg. § 13 Abs. 1 der Verbandssatzung ordnet den Jahresüberschuss zu, § 16 Abs. 2 die Verteilung bei Auflösung. § 19 nennt den Tag nach Bekanntmachung, die Schlussnotiz abweichend den 25.09.2025. Beide Daten liegen vor dem Stichtag. [Amtsblatt Nr. 39](https://www.brd.nrw.de/system/files/media/document/2025-09/amtsblatt_2025_nr_39_beilage_289.pdf)
 
 ### RSGV
 
@@ -151,7 +153,7 @@ Sparkassenzweckverband Kreis Düren – Stadt Düren, Sitz Düren. § 13 Abs. 2 
 - Kreis Düren · 60 % [§ 1 Abs. 1 und 3, S. 218 (PDF-S. 2)](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/amtsblatt_2023_26.pdf)
 - Stadt Düren · 40 % [§ 1 Abs. 1 und 3, S. 218 (PDF-S. 2)](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/amtsblatt_2023_26.pdf)
 
-[Amtsblatt für den Regierungsbezirk Köln Nr. 26, Ziffer 287, § 13 Abs. 2, S. 220 (PDF-S. 4)](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/amtsblatt_2023_26.pdf) · [Beteiligungsbericht 2023, Darstellung der Beteiligungsverhältnisse, S. 93 (PDF-S. 93)](https://www.dueren.de/assets/userfiles/pdfbereich_verwaltunundpolitik/finanzen/Beteiligungsbericht_2023.pdf) · [Jahresabschluss und Lagebericht 2025, Lagebericht, PDF-S. 2](https://www.sparkasse-dueren.de/content/dam/myif/spk-dueren/work/dokumente/pdf/allgemein/Jahresabschluss%20und%20Lagebericht%202025.pdf?n=true) · [Jahresabschluss und Lagebericht 2025, Anhang, Aktiva 7 – Beteiligungen, PDF-S. 56](https://www.sparkasse-dueren.de/content/dam/myif/spk-dueren/work/dokumente/pdf/allgemein/Jahresabschluss%20und%20Lagebericht%202025.pdf?n=true)
+[Amtsblatt für den Regierungsbezirk Köln Nr. 26, Ziffer 287, § 13 Abs. 2, S. 220 (PDF-S. 4)](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/amtsblatt_2023_26.pdf) · [Beteiligungsbericht 2023, Darstellung der Beteiligungsverhältnisse, S. 93 (PDF-S. 93)](https://www.dueren.de/assets/userfiles/pdfbereich_verwaltunundpolitik/finanzen/Beteiligungsbericht_2023.pdf) · [Jahresabschluss und Lagebericht 2025, Lagebericht, PDF-S. 2](https://www.sparkasse-dueren.de/content/dam/myif/spk-dueren/work/dokumente/pdf/allgemein/Jahresabschluss%20und%20Lagebericht%202025.pdf?n=true) · [Jahresabschluss und Lagebericht 2025, Anhang, Aktiva 7 – Beteiligungen, S. 7 (PDF-S. 56)](https://www.sparkasse-dueren.de/content/dam/myif/spk-dueren/work/dokumente/pdf/allgemein/Jahresabschluss%20und%20Lagebericht%202025.pdf?n=true)
 
 ### 116 · Sparkasse Leverkusen
 
@@ -210,18 +212,18 @@ Sparkassenzweckverband Wesel-Dinslaken, Sitz Wesel. Die Satzung vom 01.09.2025 v
 
 ### 152 · Sparkasse Rhein-Maas
 
-Sparkassenzweckverband Rhein-Maas, Sitz Kleve. § 15 Abs. 1 verteilt den Jahresüberschuss nach § 1 Abs. 2. Leistungen aus der stillen Einlage weist er nach Steuern ausschließlich dem Kreis Kleve zu. [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 3 Abs. 1, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+Sparkassenzweckverband Rhein-Maas, Sitz Kleve. § 15 Abs. 1 verteilt den Jahresüberschuss nach § 1 Abs. 2. Leistungen aus der stillen Einlage weist er nach Steuern ausschließlich dem Kreis Kleve zu. [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 3 Abs. 1, PDF-S. 4](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
 
-- Kreis Kleve · 44,08 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Stadt Emmerich am Rhein · 11,66 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Stadt Goch · 5,76 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Wallfahrtsstadt Kevelaer · 4,53 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Stadt Kleve · 18,5 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Stadt Rees · 1,31 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Stadt Straelen · 12,1 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
-- Gemeinde Weeze · 2,06 % [§ 1 Abs. 2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Kreis Kleve · 44,08 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Stadt Emmerich am Rhein · 11,66 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Stadt Goch · 5,76 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Wallfahrtsstadt Kevelaer · 4,53 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Stadt Kleve · 18,5 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Stadt Rees · 1,31 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Stadt Straelen · 12,1 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+- Gemeinde Weeze · 2,06 % [§ 1 Abs. 2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
 
-[Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 2 Abs. 1–2, PDF-S. 2](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf) · [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 15 Abs. 1, PDF-S. 7](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf) · [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 15 Abs. 1, PDF-S. 8](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
+[Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 2 Abs. 1–2, PDF-S. 3](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf) · [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 15 Abs. 1, PDF-S. 8](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf) · [Amtsblatt Nr. 44, Sonderbeilage Ziffer 327, Satzung des Sparkassenzweckverbandes Rhein-Maas, § 15 Abs. 1, PDF-S. 9](https://www.brd.nrw.de/system/files/media/document/2025-10/amtsblatt_2025_nr_44_beilage_327.pdf)
 
 ### Offene Angaben und Suchorte
 
@@ -260,3 +262,232 @@ Die Suche nach „Trägerzweckverband“ und „Kundeneinlagen“ in den veröff
 ### Zweckverband Gummersbach
 
 Im [Satzungsentwurf vom 01.10.2018](https://www.presse-service.de/data.aspx/medien/194622P.pdf#page=22) steht bei der Stadt Wiehl „15,0 %“. Die [Bekanntmachung des Oberbergischen Kreises vom 03.12.2018](https://www.obk.de/obk/aktuelles/bekanntmachungen/archiv/18-40-006523/index.shtml.de) gibt in § 1 Abs. 2 die Werte für drei Mitglieder mit Prozentzeichen und für Wiehl mit „15,0“ an. Der [frühere Link](https://www.obk.de/cms200/aktuelles/oeffentliche_bekanntmachungen/artikel/2018-12-03_oeb.shtml) lieferte beim Direktabruf HTTP 404.
+
+## Westfalen-Lippe, Träger und offene Punkte
+
+### Westfalen-Lippe, DSGV-Ränge 15 bis 107
+
+Die 14 Sparkassen haben jeweils einen unmittelbaren Träger. Bochum und Bielefeld werden von den beiden Städten getragen. Bei zwölf Sparkassen ist ein Sparkassenzweckverband Träger. Acht Verbandssatzungen regeln die Verteilung des zugeführten Jahresüberschusses mit festen Anteilen. Der Verband für Paderborn-Detmold-Höxter kombiniert einen festen Schlüssel mit einem einlagenabhängigen Schlüssel.
+
+- Sparkasse Münsterland Ost. Sparkassenzweckverband der Stadt Münster, des Kreises Warendorf sowie der Städte und Gemeinden Ahlen, Beckum, Beelen, Drensteinfurt, Ennigerloh, Everswinkel, Oelde, Ostbevern, Sassenberg, Sendenhorst, Telgte, Wadersloh und Warendorf. [§ 2, S. 209 (PDF-S. 9)](https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/13_medien/amtsblatt/240712_Amtsblatt_14.pdf) · [§ 13 Abs. 1, S. 420 (PDF-S. 4)](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_43_44_2025.pdf) · [SVWL 8,05 %](https://www.sparkasse-muensterland-ost.de/content/dam/myif/sk-muensterland-ost/work/dokumente/pdf/ihre-sparkasse/geschaeftsberichte/SK_MSLO_Gesch%C3%A4ftsbericht_2025.pdf?n=true)
+- Sparkasse Dortmund. Sparkassenzweckverband der Städte Dortmund und Schwerte. [§ 2, PDF-S. 1](https://www.sparkasse-dortmund.de/content/dam/myif/spk-dortmund/work/dokumente/pdf/ihre-sparkasse/satzung-sparkasse-dortmund.pdf?n=true) · [§ 13 Abs. 1, S. 487 (PDF-S. 3)](https://www.bra.nrw.de/system/files/media/document/file/2025_44_amtsblatt_bezirksregierung_arnsberg_abo.pdf)
+- Sparkasse Paderborn-Detmold-Höxter. Sparkassenzweckverband der Kreise Höxter, Lippe und Paderborn und der Städte Barntrup, Blomberg, Delbrück, Detmold, Höxter, Horn-Bad Meinberg, Lage, Marsberg, Paderborn und Warburg. § 1 Abs. 1 nennt die Sparkasse Paderborn-Detmold-Höxter (Lippische Spar- und Leihekasse) mit Sitz in Detmold und Paderborn. § 13 Abs. 1 teilt den Überschuss im Verhältnis 80 : 17 : 3. Die erste Gruppe erhält 80 %. Davon erhält Blomberg 4,5 %, also 3,6 % des Gesamtbetrags. Die übrigen 76,4 % gehen je zur Hälfte an die Gruppen Paderborn und Lippe. Für die Gruppe Paderborn gilt der Schlüssel 9,5 : 1 und für Kreis und Stadt Paderborn zusätzlich 3 : 2. Die Gruppe Lippe verteilt 38,2 % nach Einlagen am Geschäftsjahresende. Die zweite Gruppe erhält 17 % im Verhältnis 9 : 2 : 1. Delbrück erhält 3 %. Die festen Anteile wurden aus den Schlüsseln berechnet und auf fünf Nachkommastellen gerundet. [§ 2, S. 8 (PDF-S. 8)](https://www.kreis-paderborn.de/kreis_paderborn-wAssets/docs/verwaltung/amtsblatt/2022/Amtsblatt-51-vom-12.10.2022-Mittwoch.pdf) · [§ 13 Abs. 1, S. 211 (PDF-S. 3)](https://www.bezreg-detmold.nrw.de/system/files/media/document/file/1.12_amtsblatt_2022_nr_43.pdf)
+- Sparkasse Westmünsterland. Sparkassenzweckverband Westmünsterland - Sparkassenzweckverband der Kreise Borken und Coesfeld und der Städte Coesfeld, Dülmen, Vreden, Gronau, Isselburg, Stadtlohn, Haltern am See und Billerbeck. § 1 Abs. 1 nennt die Sitze Ahaus und Dülmen. [§ 2, PDF-S. 1](https://haltern.gremien.info/documents.php?document_type_id=13&id=69&json=1&platform=ris&submission_attachment_id=20231005100084%7C20230510130951-0.pdf%7C) · [§ 12 Abs. 1, S. 251 (PDF-S. 3)](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_32_2025_0.pdf) · [SVWL 5,55 %](https://www.sparkasse-westmuensterland.de/content/dam/myif/spk-westmuensterland/work/dokumente/pdf/allgemein/2025_Gesch%C3%A4ftsbericht.pdf?n=true)
+- Sparkasse Bochum. Stadt Bochum. [§ 2, PDF-S. 1](https://www.bochum.de/C125830C0042AB74/vwContentByKey/N26R26UC692HGILDE/%24file/sparkassen_satzung.pdf)
+- Kreissparkasse Steinfurt. Sparkassenzweckverband des Kreises Steinfurt und der Städte und Gemeinden Altenberge, Emsdetten, Greven, Hörstel, Hopsten, Horstmar, Ibbenbüren, Ladbergen, Laer, Lienen, Lotte, Metelen, Mettingen, Neuenkirchen, Nordwalde, Ochtrup, Recke, Saerbeck, Steinfurt, Tecklenburg, Westerkappeln und Wettringen. Die Satzung für die Fusion ab 01.01.2026 nennt zusätzlich Lengerich (Westf.). Die dort genannten Anteile gelten erst ab 2026. [Abschnitt 1, PDF-S. 3](https://www.ksk-steinfurt.de/content/dam/myif/ksk-steinfurt/work/dokumente/pdf/geschaeftsberichte/geschaeftsbericht_2024.pdf?n=true)
+- Sparkasse Bielefeld. Stadt Bielefeld. [§ 2, PDF-S. 1](https://www.bielefeld.de/sites/default/files/dokumente/1_12.pdf)
+- Sparkasse Vest Recklinghausen. Sparkassenzweckverband des Kreises Recklinghausen und der Städte Castrop-Rauxel, Datteln, Dorsten, Herten, Marl, Oer-Erkenschwick, Recklinghausen und Waltrop. § 10 Abs. 2 verteilt den zugeführten Betrag nach festen Anteilen. § 12 Abs. 3 verweist bei Auflösung auf § 11, dessen Haftungsregel auf sich selbst verweist. Die Stadt Marl bestätigt den Anteil von 10,7 % für Castrop-Rauxel. Die Bekanntmachung nennt den Folgetag als Beginn der Änderungen. § 16 nennt für die Satzung den Tag der Bekanntmachung. [§ 2 und § 3 Abs. 1, S. 377 (PDF-S. 1)](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_38_2025.pdf) · [§ 10 Abs. 2, S. 379 (PDF-S. 3)](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_38_2025.pdf)
+- Sparkasse Herford. Sparkassenzweckverband des Kreises Herford und der Städte Bünde, Herford, Löhne und Vlotho. Die Satzung bezeichnet das Institut als Sparkasse im Kreis Herford. [S. 25 (PDF-S. 25)](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/allgemein/Offenlegungsbericht_2025_Sparkasse%20Herford.pdf)
+- Sparkasse an Volme und Ruhr. Sparkassenzweckverband der Städte Hagen, Halver, Herdecke und Lüdenscheid sowie der Gemeinden Herscheid und Schalksmühle. Die Satzung nennt die Kurzbezeichnung „Sparkasse an Volme und Ruhr“. § 13 Abs. 1 verteilt den Jahresüberschuss nach den aufgeführten Quoten. [§ 2, S. 3 (PDF-S. 3)](https://www.spkvr.de/content/dam/myif/skhahe/work/dokumente/pdf/preise-leistungen/Satzung%20Sparkasse%20an%20Volme%20und%20Ruhr.pdf?n=true) · [§ 13 Abs. 1, S. 490 (PDF-S. 6)](https://www.bra.nrw.de/system/files/media/document/file/2025_44_amtsblatt_bezirksregierung_arnsberg_abo.pdf)
+- Kreissparkasse Halle-Wiedenbrück. Sparkassenzweckverband des Kreises Gütersloh und der Stadt Rheda-Wiedenbrück. [§ 2, PDF-S. 2](https://www.kreis-guetersloh.de/themen/tiere-lebensmittel/schlachttier-und-fleischuntersuchung/schlachttier-und-fleischuntersuchung/amtsblatt-nr-878-vom-11-03-2024-1.pdf?cid=1hir) · [§ 14 Nr. 1, S. 7 (PDF-S. 7)](https://www.rheda-wiedenbrueck.de/serviceportal/ortsrecht/6.5.1-satzung-sparkassenzweckverband.pdf?cid=r9b) · [SVWL 2,02 %](https://www.kskhwd.de/content/dam/myif/ksk-wiedenbrueck/work/dokumente/pdf/allgemein/jahresabschluss_2025_kskhwd.pdf?n=true)
+- Sparkasse Hellweg-Lippe. Zweckverband der Sparkasse Hellweg-Lippe - Sparkassenzweckverband der Städte Lippstadt, Soest, Werl, Erwitte, Warstein und Rüthen und der Gemeinden Anröchte, Bad Sassendorf, Ense, Lippetal, Möhnesee, Welver und Wickede (Ruhr). Die 13 Anteile nach § 13 Abs. 1 ergeben zusammen 100,00001 %. Die Rundungsdifferenz bleibt erhalten. [§ 2, PDF-S. 1](https://www.sparkasse-hellweg-lippe.de/content/dam/myif/spk-soestwerl/work/dokumente/pdf/soest/Satzung%20Spk_Hellweg-Lippe.pdf?stref=iconbox) · [§ 13 Abs. 1, S. 9 (PDF-S. 9)](https://www.soest.de/fileadmin/user_upload/Dokumente/Politik_und_Verwaltung/Bekanntmachungen_und_Satzungen/20250731_Satzung_Zweckverband_Hellweg-Lippe_gezeichnet_Version.pdf)
+- Sparkasse Mitten im Sauerland. Sparkassenzweckverband des Hochsauerlandkreises, der Städte Arnsberg, Brilon, Hallenberg, Medebach, Meschede, Olsberg, Schmallenberg, Sundern und Winterberg und der Gemeinden Bestwig, Eslohe (Sauerland) und Finnentrop. Die beiden eingegliederten Sparkassenzweckverbände gelten seit 01.01.2025 als aufgelöst. § 13 Abs. 1 legt den Verteilungsschlüssel für den Jahresüberschuss fest. [§ 1 Abs. 3 und § 2 Abs. 1, S. 485 (PDF-S. 5)](https://www.bra.nrw.de/system/files/media/document/file/2024_ausgabe_46_amtsblatt_bezirksregierung_arnsberg_abo.pdf) · [§ 13 Abs. 1, S. 487 (PDF-S. 6)](https://www.bra.nrw.de/system/files/media/document/file/2024_ausgabe_46_amtsblatt_bezirksregierung_arnsberg_abo.pdf)
+- Sparkasse Siegen. Sparkassenzweckverband der Städte Siegen, Freudenberg, Hilchenbach, Kreuztal, Netphen und der Gemeinde Wilnsdorf. [§ 2, PDF-S. 2](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/satzung-sparkasse-siegen.pdf?n=true) · [SVWL 3,01 %](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/lagebericht.pdf?n=true)
+
+### Offene Verbandsanteile
+
+- Paderborn-Detmold-Höxter. Die Anteile des Kreises Lippe und der Städte Barntrup, Detmold, Horn-Bad Meinberg und Lage hängen von den Gesamteinlagen im früheren Geschäftsgebiet der Sparkasse Detmold zum Geschäftsjahresende ab. Die Einzelwerte für 2025 bleiben offen. Der Kreis Höxter nennt für 2024 einen Kapitalanteil von 12,75 % und einen Stimmrechtsanteil von 12,82 %. § 13 Abs. 1 ergibt für den Kreis 17 % × 9/12. [Verbandssatzung, § 13](https://www.bezreg-detmold.nrw.de/system/files/media/document/file/1.12_amtsblatt_2022_nr_43.pdf) · [Kreis Höxter, Beteiligungsbericht 2024, Abschnitt 16.4](https://www.kreis-hoexter.de/media/www.kreis-hoexter.de/org/med_2716/19534_2024_beteiligungsbericht.pdf) · [Verbandsversammlung 17.06.2026](https://www.kreis-hoexter.de/media/www.kreis-hoexter.de/org/med_2740/20500_2026_06_17_tagesordnung_zweckverband.pdf) · [Publikationen der Sparkasse](https://www.sparkasse-pdh.de/de/home/ihre-sparkasse/publikationen---zahlen.html)
+- Steinfurt. Das Amtsblatt des Kreises nennt am 26.11.2025 die Mitglieder der Verbandsversammlung vom 07.07.2025. Die neue Satzung mit Lengerich gilt ab 01.01.2026. Die Suche nach der vorherigen Fassung im Amtsblatt der Bezirksregierung Münster führte zur Ausgabe 12/2021 und zur Bekanntmachung von 2025. Die Anteile zum Stichtag bleiben offen. [Kreis Steinfurt, Nr. 70/2025](https://www.kreis-steinfurt.de/kv_steinfurt/Aktuelles/Amtsblatt/2025/Amtsblatt%2070-2025.pdf) · [Amtsblatt Münster Nr. 12/2021](https://www.bezreg-muenster.de/zentralablage/dokumente/service/amtsblaetter/amtsblaetter_2021/amtsblatt_12_2021.pdf) · [Amtsblatt Münster Nr. 32/2025, Ziffer 165](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_32_2025_0.pdf) · [Geschäftsbericht 2024](https://www.ksk-steinfurt.de/content/dam/myif/ksk-steinfurt/work/dokumente/pdf/geschaeftsberichte/geschaeftsbericht_2024.pdf?n=true) · [Fusion](https://www.ksk-steinfurt.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/fusion.html)
+- Herford. Die Satzung der Sparkasse nennt Kreis und Städte. Die Sparkasse bestätigt die Zusammensetzung 2024 und den Träger im Offenlegungsbericht 2025. Die Suche nach der Verteilungsregel führte zu älteren Berichten aus Bünde und Vlotho. [Satzung](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/vertragsbedingungen/satzung-sparkasse-herford.pdf?n=true) · [Sparkasse Herford, 28.05.2024](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/Pressecenter/Zweckverband_Mai_2024.pdf) · [Offenlegung 2025](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/allgemein/Offenlegungsbericht_2025_Sparkasse%20Herford.pdf) · [Bünde 2013](https://www.buende.de/PDF/Gesamtabschluss_2013_inklusive_Beteiligungsbericht.PDF?Ext=PDF&ObjID=342&ObjLa=1&ObjSvrID=2619&WTR=1&_ts=1517825438) · [Vlotho 2018](https://www.vlotho.de/PDF/Beteiligungsbericht_2018.PDF?Ext=PDF&ObjID=3779&ObjLa=1&ObjSvrID=3136&WTR=1&_ts=1643368825)
+- Siegen. Die Satzung vom 01.11.2025 und der Lagebericht 2025 nennen die sechs Mitglieder. Die Suche nach der Verteilungsregel in den Veröffentlichungen der Bezirksregierung Arnsberg und der Stadt Siegen ergab keinen aktuellen Schlüssel. [Satzung](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/satzung-sparkasse-siegen.pdf?n=true) · [Lagebericht 2025](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/lagebericht.pdf?n=true) · [Beteiligungsbericht Siegen 2019, Direktabruf HTTP 404](https://www.siegen.de/fileadmin/user_upload/Dokumente/RathausUndPolitik/HaushaltUndFinanzen/BeteiligungsberichtSiegenZum31122019.pdf) · [Gemeindeprüfungsanstalt NRW, Bericht 2021](https://gpanrw.de/sites/default/files/2023-02/Stadt_Siegen_Gesamtbericht_2021.pdf)
+
+### Offene Kapitalquoten am SVWL
+
+Für zehn Institute bleiben die Einzelanteile zum 31.12.2025 offen. Die Suche nach Jahresabschlüssen und Geschäftsberichten 2025 führte zu den folgenden Fundstellen.
+
+- Dortmund und Paderborn-Detmold-Höxter. [Investor Relations](https://www.sparkasse-dortmund.de/de/home/ihre-sparkasse/investor-relations.html?n=true&stref=hnav) · [Jahresabschluss 2024 Dortmund](https://www.sparkasse-dortmund.de/content/dam/myif/spk-dortmund/work/dokumente/pdf/allgemein/jahresabschluss-2024.pdf) · [Publikationen Paderborn-Detmold-Höxter](https://www.sparkasse-pdh.de/de/home/ihre-sparkasse/publikationen---zahlen.html) · [Geschäftsbericht 2024](https://www.sparkasse-pdh.de/content/dam/myif/spk-paderborn-detmold/work/dokumente/pdf/allgemein/geschaeftsbericht_2024.pdf?n=true)
+- Bochum und Bielefeld. [Sparkasse Bochum, Satzung](https://www.sparkasse-bochum.de/content/dam/myif/spk-bochum/work/dokumente/pdf/allgemein/Satzung%20der%20Sparkasse%20Bochum.pdf?stref=iconbox) · [Stadt Bochum, Jahresabschlüsse](https://www.bochum.de/Amt-fuer-Finanzsteuerung/Dienstleistungen-und-Infos/Jahresabschluesse) · [Sparkasse Bielefeld, Offenlegung](https://www.sparkasse-bielefeld.de/de/home/ihre-sparkasse/Offenlegungsbericht.html?n=true) · [Geschäftsbericht 2024](https://www.sparkasse-bielefeld.de/content/dam/myif/sk-bielefeld/work/dokumente/pdf/geschaeftsberichte/Geschaeftsbericht_2024.pdf?n=true)
+- Steinfurt, Vest Recklinghausen und Herford. [Geschäftsberichte Steinfurt](https://www.ksk-steinfurt.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/portrait/geschaeftsberichte.html?n=true) · [Geschäftsbericht 2024](https://www.ksk-steinfurt.de/content/dam/myif/ksk-steinfurt/work/dokumente/pdf/geschaeftsberichte/geschaeftsbericht_2024.pdf?n=true) · [Vest Recklinghausen, Jahresberichte](https://www.sparkasse-re.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/jahresberichte-und-offenlegungsbericht.html?n=true) · [Onlinebericht 2025](https://www.sparkasse-re.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/jahresberichte-und-offenlegungsbericht/jahresbericht_digital2025.html) · [Herford, Offenlegung 2025](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/allgemein/Offenlegungsbericht_2025_Sparkasse%20Herford.pdf)
+- An Volme und Ruhr, Hellweg-Lippe und Mitten im Sauerland. Die Suche nach dem Jahresabschluss 2025 auf den Seiten der Institute führte zu Kontaktseiten, allgemeinen Geschäftsbedingungen und Satzungen. [An Volme und Ruhr](https://www.spkvr.de/de/home/ihre-sparkasse/vermoegensmanagement/kontakt.html?n=true) · [Hellweg-Lippe](https://www.sparkasse-hellweg-lippe.de/content/dam/myif/spk-soestwerl/work/dokumente/pdf/vertragsbedingungen/AGB.pdf) · [Mitten im Sauerland](https://www.sparkasse-mitten-im-sauerland.de/de/home/kontakt.html) · [Hochsauerlandkreis, Haushaltsplan 2025](https://www.hochsauerlandkreis.de/fileadmin/user_upload/Stabstelle_Landrat/FD_04/Haushaltsbuecher/2025_Endgueltig/Anlage_7_Anlage_Haushaltsbuch_Beteiligungen2025_171224.pdf)
+
+### Westfalen-Lippe, DSGV-Ränge 137 bis 272, 31.12.2025
+
+#### 137 Sparkasse Lemgo
+
+Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo · [Beteiligungsbericht 2022](https://www.lemgo.de/fileadmin/user_upload/fotos/Beteiligungen/Beteiligungsbericht_2022.pdf) · Abschnitt 3.5.14, PDF-S. 80
+
+Kreis Lippe, Stadt Bad Salzuflen, Alte Hansestadt Lemgo
+
+Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.
+
+Die [Stadt Bad Salzuflen](https://www.staatsbad-salzuflen.de/action/download?id=%7B73adc253-ad3d-7625-0570-323b27fc2100%7D) nennt für 2019–2021 je 1/3 nach § 12 der Satzung. Der Bericht aus Lemgo nennt für 2022 je 33,33 %. Die Fortgeltung zum Stichtag ist offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 139 Sparkasse Gelsenkirchen
+
+Stadt Gelsenkirchen · [Amtsblatt der Stadt Gelsenkirchen Nr. 2, Satzung Stadt-Sparkasse Gelsenkirchen vom 06.01.2016](https://www.gelsenkirchen.de/de/_meta/aktuelles/artikel/anhang/951-amtsbl02.pdf) · § 2, S. 23 (PDF-S. 12)
+
+§ 1 Abs. 2 erlaubt die Kurzbezeichnung Sparkasse Gelsenkirchen.
+
+SVWL 3.16 % · [Jahresabschluss und Lagebericht 2025](https://www.sparkasse-gelsenkirchen.de/content/dam/myif/sk-gelsenkirchen/work/dokumente/pdf/spk-ge/jahresabschluss_und_lagebericht_2025.pdf?stref=textbox) · Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL), PDF-S. 68
+
+#### 140 Kreis- und Stadtsparkasse Unna-Kamen
+
+Sparkassenzweckverband des Kreises Unna, der Kreisstadt Unna, der Stadt Kamen, der Stadt Fröndenberg und der Gemeinde Holzwickede · [Lagebericht 2025](https://www.sparkasse-unnakamen.de/content/dam/myif/spk-unna-kamen/work/dokumente/ihre-sparkasse/JA-Bericht_2025.pdf?stref=iconbox) · Abschnitt 1, PDF-S. 2
+
+Kreis Unna 14.9 %, Kreisstadt Unna 44.7 %, Stadt Kamen 17.5 %, Stadt Fröndenberg 8 %, Gemeinde Holzwickede 14.9 %
+
+Kurzbezeichnung Sparkasse UnnaKamen.
+
+SVWL 1.81 % · [Jahresabschlussbericht 2025](https://www.sparkasse-unnakamen.de/content/dam/myif/spk-unna-kamen/work/dokumente/ihre-sparkasse/JA-Bericht_2025.pdf?stref=iconbox) · Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL), PDF-S. 44
+
+#### 145 Sparkasse Gütersloh-Rietberg-Versmold
+
+Sparkassenzweckverband der Städte Gütersloh, Rietberg und Versmold sowie des Kreises Gütersloh · [Jahresbericht 2025](https://www.sparkasse-guetersloh-rietberg-versmold.de/content/dam/myif/sk-guetersloh-rietberg/work/dokumente/pdf/berichte/Jahresbericht%202025.pdf?n=true) · Lagebericht 2025, Abschnitt 1, PDF-S. 5
+
+Stadt Gütersloh 57.8 %, Stadt Rietberg 12.75 %, Stadt Versmold 15 %, Kreis Gütersloh 14.45 %
+
+Die Satzung gilt laut § 19 ab 31.08.2022. § 13 Abs. 1 regelt die Zuteilung des Jahresüberschusses, § 16 Abs. 2 die Verteilung bei Auflösung. Die Stadt Gütersloh bestätigt den Schlüssel im Beteiligungsbericht 2024 für das Geschäftsjahr 2023.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+[Stadt Gütersloh, Beteiligungsbericht 2024, S. 150](https://www.guetersloh.de/de-wAssets/docs/fachbereich-20-finanzen/beteiligungsberichte/Beteiligungsbericht-2024.pdf#page=151)
+
+#### 156 Sparkasse Minden-Lübbecke
+
+Sparkassenzweckverband des Kreises Minden-Lübbecke und der Städte Minden und Petershagen · [Jahresbericht 2025](https://www.sparkasse-minden-luebbecke.de/content/dam/myif/sk-minden-luebbecke/work/dokumente/pdf/preise-leistungen/jahresbericht2025.pdf?n=true) · Lagebericht, S. 6 (PDF-S. 9)
+
+Kreis Minden-Lübbecke, Stadt Minden, Stadt Petershagen
+
+Die [Stadt Minden](https://www.minden.de/rathaus-service-zukunft/organisation-recht-und-finanzen/staedtische-beteiligungen/) nennt 49 % für den Kreis, 42 % für Minden und 9 % für Petershagen. Der [Haushaltsplan 2025](https://www.minden.de/dokumente/praesentationen-konzepte-berichte/haushaltsplan-2025.pdf?cid=1b47&sds=1#page=657) nennt 42 % für Minden. Bezugsregel und SVWL-Kapitalquote offen.
+
+#### 190 Sparkasse an Ennepe und Ruhr
+
+Sparkassenzweckverband der Städte Gevelsberg, Ennepetal, Wetter (Ruhr) und Breckerfeld · [Satzung der Sparkasse an Ennepe und Ruhr - Zweckverbandssparkasse der Städte Gevelsberg, Ennepetal, Wetter (Ruhr) und Breckerfeld vom 01.01.2022](https://www.sparkasse-en.de/content/dam/myif/sparkasse-gw/work/dokumente/035/pdf/allgemein/20220101_satzung-der-sparkasse-an-ennepe-und-ruhr.pdf?n=true) · § 2, PDF-S. 1
+
+Stadt Gevelsberg, Stadt Ennepetal, Stadt Wetter (Ruhr), Stadt Breckerfeld
+
+Der [Gevelsberger Beteiligungsbericht](https://www.gevelsberg.de/media/custom/3061_201_1.PDF?1570519166=#page=12) betrifft die frühere Sparkasse Gevelsberg-Wetter. Das [Amtsblatt 36/2021](https://www.bra.nrw.de/system/files/media/document/file/36_AB_2021.pdf#page=9) kündigt den Zusammenschluss zum 01.01.2022 an. Verbandsanteile und SVWL-Kapitalquote offen.
+
+#### 195 Sparkasse Witten
+
+Stadt Witten · [Geschäftsbericht 2022](https://www.sparkasse-witten.de/content/dam/myif/sk-witten/work/dokumente/pdf/Geschaeftsberichte/Geschaeftsbericht2022.pdf) · Lagebericht, PDF-S. 2
+
+Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 203 Sparkasse an der Lippe
+
+Sparkassenzweckverband der Städte Lünen, Selm und Werne · [Satzung für die Sparkasse an der Lippe](https://www.werne.de/de-wAssets/docs/rathaus/politik/ortsrecht/Sonstige/V02-Satzung-Sparkasse-an-der-Lippe.pdf) · § 2, PDF-S. 1
+
+Stadt Lünen, Stadt Selm, Stadt Werne
+
+Die [Satzung 2026](https://www.kreis-unna.de/PDF/Amtsblatt_Nr_17.PDF?Ext=PDF&ObjID=11806&ObjLa=1&ObjSvrID=3674&WTR=1&_ts=1775810212) setzt den Schlüssel 55,04 %, 9,71 %, 35,25 % in § 13 fest. Inkrafttreten laut § 20 am 05.01.2026. Für den Stichtag bleiben die Verbandsanteile offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+Der [Lüner Satzungsentwurf](https://luenen.ratsinfomanagement.net/sdnetrim/UGhVM0hpd2NXNFdFcExjZTCluyQNMnBdQHoqthVber5wBojlLEoVtJb5l26fau_F/Anlage_2_-_Satzung_des_Sparkassenzweckverbandes_der_Staedte_Luenen-_Selm_und_Werne.pdf#page=4) nennt dasselbe Verhältnis, § 20 enthält einen Platzhalter für das Inkrafttreten.
+
+#### 212 Sparkasse Hamm
+
+Stadt Hamm · [Entwurf des Jahresabschlusses 2024](https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Amt_fuer_Finanzen_und_Controlling/Jahresabschluss/Anhang_Lagebericht_2024.pdf) · Anhang, S. 61 (PDF-S. 63)
+
+Der Bericht belegt die Trägerschaft für 2024. Die Fortgeltung am 31.12.2025 ist offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 229 Herner Sparkasse
+
+Stadt Herne · [Satzung für die Herner Sparkasse](https://www.herne.de/PDF/Ortsrecht/8-Verwaltung-f%C3%BCr-Wirtschaft-und-Verkehr/8_01.pdf) · § 2, PDF-S. 1
+
+SVWL 1.41 % · [Geschäftsbericht 2025](https://www.herner-sparkasse.de/content/dam/myif/herner-spk/work/dokumente/pdf/Eigene-Dokumente/HSP_GB2025.pdf) · Anhang zum 31.12.2025, S. 57 (PDF-S. 56)
+
+#### 238 Vereinigte Sparkasse im Märkischen Kreis
+
+Sparkassenzweckverband der Städte Altena, Balve, Neuenrade, Plettenberg und Werdohl sowie der Gemeinde Nachrodt-Wiblingwerde · [Lagebericht 2025](https://www.spk-mk.de/content/dam/myif/vsk-maerkischen-kreis/work/dokumente/pdf/allgemein/Lagebericht_2025.pdf?stref=iconbox) · Grundlagen der Geschäftstätigkeit, PDF-S. 4
+
+Stadt Altena, Stadt Balve, Stadt Neuenrade, Stadt Plettenberg, Stadt Werdohl, Gemeinde Nachrodt-Wiblingwerde
+
+[Verbandssatzung § 12](https://www.nachrodt-wiblingwerde.de/city_info/display/dokument/show.cfm?id=419257&region_id=447) regelt die Verteilung der Jahresüberschüsse nach Gesamteinlagen. Die festen Verbandsanteile bleiben offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 239 Sparkasse Iserlohn
+
+Stadt Iserlohn · [Satzung für die Sparkasse der Stadt Iserlohn](https://www.iserlohn.de/fileadmin/user_upload/Bilder/Politik/Satzung_Spk._NEU_2022.pdf) · § 2, PDF-S. 1
+
+§ 1 Abs. 2 erlaubt die Kurzbezeichnung Sparkasse Iserlohn.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 269 Sparkasse Bad Oeynhausen - Porta Westfalica
+
+Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica · [Gesamtabschluss der Stadt Bad Oeynhausen zum 31.12.2018](https://www.badoeynhausen.de/fileadmin/user_upload/Stadt/Rathaus_Service_Politik/Haushalt_Finanzen/Plaene_Bilanzen/Gesamtabschluss_2018.pdf) · S. 7 (PDF-S. 10)
+
+Stadt Bad Oeynhausen, Stadt Porta Westfalica
+
+Der Bericht belegt die Trägerschaft für 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.
+
+Der Gesamtabschluss 2018 nennt in Abschnitt 14 den Schlüssel 63 % und 37 % für die Verteilung des Jahresüberschusses nach § 13. Das [Kreisblatt 2017](https://www.bezreg-detmold.nrw.de/system/files/media/document/file/5.54_wasserschutzgebiete_tabelle_nammen_-_371814.pdf) enthält in der abrufbaren Fassung nur den Beginn von § 1. Fortgeltung zum Stichtag offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+#### 272 Stadtsparkasse Rheine
+
+Stadt Rheine · [Überörtliche Prüfung der Stadt Rheine 2017](https://gpanrw.de/media/1506411833_stadt_rheine_gesamtbericht_2017.pdf) · Finanzen, S. 32 (PDF-S. 48)
+
+Fusion mit der Kreissparkasse Steinfurt zum 01.08.2026. Der Bericht belegt die Trägerschaft für 2017. Die Fortgeltung am 31.12.2025 ist offen.
+
+SVWL-Kapitalquote zum 31.12.2025 offen.
+
+Die [Kreissparkasse Steinfurt](https://www.ksk-steinfurt.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/fusion.html) bestätigt die spätere Fusion.
+
+### Westfalen-Lippe, DSGV-Ränge 278 bis 340
+
+Die 15 Institute haben jeweils einen unmittelbaren Träger. Die Trägerbelege für Lengerich und die Mitgliedskommunen in Wittgenstein bedürfen weiterer Prüfung. Die fünf belegten SVWL-Kapitalquoten beziehen sich auf das Stammkapital zum 31.12.2025. Die Stellenzahl entspricht dem Druck im Anhang.
+
+| Rang | Sparkasse                                     | Träger                                                                                                                                                                                                                                                               | Anteil am SVWL                                                                                                                                                                           | Nachkommastellen |
+| ---- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 278  | Stadtsparkasse Bocholt                        | [Stadt Bocholt](https://www.stadtsparkasse-bocholt.de/content/dam/myif/ssk-bocholt/work/dokumente/pdf/sskbocholt/Satzung_Stadtsparkasse_Bocholt.pdf?stref=iconbox)                                                                                                   | [0,72 %](https://www.stadtsparkasse-bocholt.de/content/dam/myif/ssk-bocholt/work/dokumente/pdf/allgemein/Jahresabschluss_2025_inkl._Lagebericht_und_Best%C3%A4tigungsvermerk.pdf?n=true) | 2                |
+| 279  | Stadtsparkasse Bottrop                        | [Stadt Bottrop](https://www.bottrop.de/rathaus/bekanntmachungen/2020/2020-074.php)                                                                                                                                                                                   | offen                                                                                                                                                                                    | –                |
+| 280  | Sparkasse Schwelm-Sprockhövel                 | [Sparkassenzweckverband der Städte Schwelm und Sprockhövel](https://www.schwelm.de/fileadmin/user_upload/public/docs/bekanntmachungen/2025.07.16_Satzung_Zweckverband_inkl._1._AndSatzung_vom_16.07.2025.pdf)                                                        | offen                                                                                                                                                                                    | –                |
+| 287  | Sparkasse Märkisches Sauerland Hemer - Menden | [Sparkassenzweckverband der Städte Hemer und Menden](https://www.menden.de/fileadmin/user_upload/Buergerservice_Rathaus/Ortsrecht/Wirtschaftliche_Betaetigung/3.07_Satzung_des_Sparkassenzweckverbandes_der_Staedte_Hemer_und_Menden.pdf)                            | offen                                                                                                                                                                                    | –                |
+| 291  | Sparkasse Olpe-Drolshagen-Wenden              | [Sparkassenzweckverband der Städte Olpe, Drolshagen und der Gemeinde Wenden](https://www.sparkasse-olpe.de/content/dam/myif/spk-olpe-drolshagen-wenden/work/dokumente/pdf/preise-leistungen/Sparkassensatzung.pdf?n=true)                                            | offen                                                                                                                                                                                    | –                |
+| 295  | Sparkasse Attendorn Lennestadt Kirchhundem    | [Sparkassenzweckverband der Städte Attendorn und Lennestadt sowie der Gemeinde Kirchhundem](https://www.sparkasse-alk.de/content/dam/myif/spk-attendorn-lennestadt-kirchhunden/work/dokumente/pdf/allgemein/Jahresabschluss%202025%20inkl.%20Lagebericht.pdf?n=true) | [0,91 %](https://www.sparkasse-alk.de/content/dam/myif/spk-attendorn-lennestadt-kirchhunden/work/dokumente/pdf/allgemein/Jahresabschluss%202025%20inkl.%20Lagebericht.pdf?n=true)        | 2                |
+| 305  | Sparkasse Hattingen                           | [Stadt Hattingen](https://www.hattingen.de/stadt_hattingen/Downloads/Ortsrecht/Wirtschaft/810-Sparkasse-Hattingen.pdf)                                                                                                                                               | [0,94368 %](https://www.sparkasse-hattingen.de/content/dam/myif/sk-hattingen/work/dokumente/pdf/allgemein/geschaeftsbericht_2025.pdf?n=true)                                             | 5                |
+| 308  | Sparkasse Wittgenstein                        | [Sparkassenzweckverband Wittgenstein](https://www.sparkasse-wittgenstein.de/content/dam/myif/spk-wittgenstein/work/dokumente/pdf/preise-leistungen/Satzung_Sparkasse%20Wittgenstein_2014_06_20.pdf?n=true)                                                           | offen                                                                                                                                                                                    | –                |
+| 312  | Stadtsparkasse Gladbeck                       | [Stadt Gladbeck](https://gladbeck.gremien.info/api.php?document_type_id=13&id=69&submission_attachment_id=261706100323%7C20260618143129-0.pdf%7C)                                                                                                                    | [0,68 %](https://gladbeck.gremien.info/api.php?document_type_id=13&id=69&submission_attachment_id=261706100323%7C20260618143129-0.pdf%7C)                                                | 2                |
+| 317  | Sparkasse Kierspe-Meinerzhagen                | [Sparkassenzweckverband Kierspe-Meinerzhagen](https://www.kierspe.de/de-wAssets/docs/rathaus/ortsrecht/sparkassenzweckverband/8-3-Satzung-fuer-die-Sparkasse-Kierspe-Meinerzhagen.pdf)                                                                               | offen                                                                                                                                                                                    | –                |
+| 318  | Sparkasse Burbach-Neunkirchen                 | [Sparkassenzweckverband der Gemeinden Burbach und Neunkirchen](https://www.sparkasse-burbach-neunkirchen.de/content/dam/myif/sk-burbach-neunkirchen/work/dokumente/pdf/allgemein/Lagebericht_2025.pdf?n=true)                                                        | offen                                                                                                                                                                                    | –                |
+| 330  | Sparkasse Bergkamen-Bönen                     | [Sparkassenzweckverband Bergkamen-Bönen](https://www.bergkamen.de/files/bk/pdf/ortsrecht/wirtschaft-verkehr/SatzungdesSparkassenzweckverbandes.pdf)                                                                                                                  | offen                                                                                                                                                                                    | –                |
+| 332  | Stadtsparkasse Rahden                         | [Stadt Rahden](https://www.stadtsparkasse-rahden.de/content/dam/myif/ssk-rahden/work/dokumente/pdf/Verschiedenes/Satzung_SSK_Rahden.pdf?n=true)                                                                                                                      | offen                                                                                                                                                                                    | –                |
+| 334  | Stadtsparkasse Lengerich                      | [Stadt Lengerich](https://www.stadtsparkasse-lengerich.de/content/dam/myif/ssk-lengerich/work/dokumente/pdf/allgemein/offenlegungsbericht-2020.pdf?n=true)                                                                                                           | offen                                                                                                                                                                                    | –                |
+| 340  | Sparkasse Geseke                              | [Stadt Geseke](https://www.geseke.de/fileadmin/user_upload/Bekanntmachungen/2025/2025_11_25_OEB_2025_Satzung_der_Sparkasse_Geseke.pdf)                                                                                                                               | [0,21 %](https://www.sparkasse-geseke.de/content/dam/myif/sk-geseke/work/dokumente/pdf/PublikationenundZahlen/Lagebericht%20und%20Jahresabschluss%202025.pdf?n=true)                     | 2                |
+
+#### Verbandsanteile
+
+- Schwelm und Sprockhövel erhalten seit dem Geschäftsjahr 2022 68 % und 32 %. § 13 Abs. 1 der Satzung in der Fassung vom 16.07.2025 nennt für 2021 noch 100 % und 0 %. § 16 Abs. 2 verweist auf § 13. [Verbandssatzung](https://www.schwelm.de/fileadmin/user_upload/public/docs/bekanntmachungen/2025.07.16_Satzung_Zweckverband_inkl._1._AndSatzung_vom_16.07.2025.pdf) · [Beteiligungsbericht Schwelm 2024, S. 64](https://www.schwelm.de/fileadmin/user_upload/FB3_Finanzen/docs/Beteiligungsbericht_2024.pdf)
+- Hemer und Menden erhalten 77 % und 23 % nach § 13 Abs. 1 und § 16 Abs. 2. Die Zahl der Vertreter in § 4 ergibt einen anderen Schlüssel. [Verbandssatzung](https://www.menden.de/fileadmin/user_upload/Buergerservice_Rathaus/Ortsrecht/Wirtschaftliche_Betaetigung/3.07_Satzung_des_Sparkassenzweckverbandes_der_Staedte_Hemer_und_Menden.pdf)
+- Attendorn, Lennestadt und Kirchhundem erhalten 11/22, 7/22 und 4/22. Der Druck nennt 50,0 %, 31,8 % und 18,2 %. Die Brüche sind maßgeblich. Die 1992er Satzung nennt die Sparkasse Südsauerland. Der Lagebericht 2025 belegt die heutige Trägerschaft. Die Gemeinde Kirchhundem liefert unter derselben URL im Webindex die Fassung von 1992 und beim Direktabruf die Neufassung vom Januar 2026. § 13 und § 16 der Neufassung bestätigen dieselben Brüche. Die Bekanntmachung vom 22.01.2026 liegt nach dem Stichtag. Der Download beim Kreis Olpe war im Webwerkzeug nicht abrufbar. [Verbandssatzung](https://www.kirchhundem.de/PDF/Satzung_des_Sparkassenzweckverbandes.PDF?Ext=PDF&ObjID=529&ObjLa=1&ObjSvrID=4085&WTR=1&_ts=1756816349) · [Bekanntmachung Kreis Olpe](https://kreis-olpe.de/Kreisverwaltung/Mitteilungen/%C3%96ffentliche-Bekanntmachung-Neufassung-der-Satzung-des-Sparkassenzweckverbandes-der-St%C3%A4dte-Attendorn-und-Lennestadt-sowie-der-Gemeinde-Kirchhundem.php?FID=3125.51786.1&ModID=255) · [Lagebericht 2025](https://www.sparkasse-alk.de/content/dam/myif/spk-attendorn-lennestadt-kirchhunden/work/dokumente/pdf/allgemein/Jahresabschluss%202025%20inkl.%20Lagebericht.pdf?n=true)
+- Kierspe und Meinerzhagen erhalten je die Hälfte gemäß § 14 Abs. 1 und § 17 Abs. 2. Die Sparkassensatzung nennt beide Städte als Sitz. Der Zweckverband hat seinen Sitz in Meinerzhagen. [Verbandssatzung](https://www.kierspe.de/de-wAssets/docs/rathaus/ortsrecht/sparkassenzweckverband/8-4-Satzung-fuer-den-Sparkassenzweckverband.pdf)
+- Burbach und Neunkirchen verteilen den Jahresüberschuss nach den Einlagen ohne Kreditinstitute gemäß § 12 Nr. 1. Bei Auflösung gilt über § 14 Nr. 2 der hälftige Haftungsschlüssel aus § 2 Nr. 4. Die beiden Bezugsregeln sind getrennt belegt. Ein einheitlicher Verbandsanteil bleibt offen. Die Bekanntmachung in der Mitteilung der Gemeinde Neunkirchen vom 06.12.2025 enthält die Satzung auf PDF-S. 7. [Verbandssatzung](https://hellerthaler-zeitung.de/wp-content/PDF/2025-12-06/ausgabe_neunkirchen.pdf)
+- Bergkamen und Bönen verteilen Überschüsse sowie Forderungen und Verbindlichkeiten bei Auflösung nach den Einlagen aus ihren Gebieten gemäß § 2 Abs. 4, § 13 Abs. 1 und § 16 Abs. 2. Die Zahlen je Gebiet bleiben offen. Der Webindex lieferte die Satzung, der Direktabruf meldete einen Zertifikatsfehler. [Verbandssatzung](https://www.bergkamen.de/files/bk/pdf/ortsrecht/wirtschaft-verkehr/SatzungdesSparkassenzweckverbandes.pdf)
+- Olpe, Drolshagen und Wenden sind nach § 2 der Sparkassensatzung beteiligt. Der Jahresabschluss Wenden 2024 nennt den Zweckverband. Die Suche nach der Verbandssatzung in den Veröffentlichungen der Stadt Olpe und der Bezirksregierung Arnsberg ergab keinen Verteilungsschlüssel. [Sparkassensatzung](https://www.sparkasse-olpe.de/content/dam/myif/spk-olpe-drolshagen-wenden/work/dokumente/pdf/preise-leistungen/Sparkassensatzung.pdf?n=true) · [Jahresabschluss Wenden 2024](https://www.wenden.de/fileadmin/user_upload/Dokumente/Redaktion/Fachdienst_20/Sonstiges/Jahresabschluss_2024.pdf) · [Amtsblatt Arnsberg 20/2018](https://www.bra.nrw.de/system/files/media/document/file/abl_20_18.pdf)
+- Wittgenstein. Die Sparkassensatzung nennt den Zweckverband als Träger. Erndtebrück weist für 2018 fünf von 24 Stimmen aus. Die Websuche bei Bad Berleburg, Bad Laasphe und Erndtebrück sowie in den Amtsblättern Arnsberg ergab keinen Stichtagsbeleg für die gesamte Mitgliederliste oder die Bezugsregel. [Sparkassensatzung](https://www.sparkasse-wittgenstein.de/content/dam/myif/spk-wittgenstein/work/dokumente/pdf/preise-leistungen/Satzung_Sparkasse%20Wittgenstein_2014_06_20.pdf?n=true) · [Gesamtabschluss Erndtebrück 2018, PDF-S. 8](https://erndtebrueck.de/wp-content/uploads/2025/06/Gesamtabschluss_2018.pdf) · [Amtsblatt Arnsberg 22/2022](https://www.bra.nrw.de/system/files/media/document/file/22_ab_2022.pdf)
+
+#### Offene Kapitalquoten und weitere Suchorte
+
+Die Suche nach Jahresabschlüssen 2025 und den Angaben zum Stammkapital ergab für die folgenden Institute noch keinen Beleg. Die Links führen zu den geprüften Veröffentlichungen oder Angebotsseiten. Die Suche in Ratsinformationssystemen, Amtsblättern und den kommunalen Beteiligungsberichten ist für diese Fälle noch unvollständig.
+
+- Stadtsparkasse Bottrop. [Preise und Hinweise](https://www.sparkasse-bottrop.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sparkasse-bottrop.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Der [städtische Abschlussentwurf 2025](https://www.bottrop.de/downloads/downloads/Jahresabschluss_2025_Entwurf.pdf) nennt Erträge. Im Ratsinformationssystem lag der [Sparkassenabschluss 2023](https://ratsinfo-bottrop.de/sdnetrim/UGhVM0hpd2NXNFdFcExjZeKPxtAlYlWkZdwDxETiJ_oV_EanZEu9MXvpR997ZOu0/0392_2024_Sparkasse_Bottrop_Jahresabschluss_und_Lagebericht_2023.pdf.pdf) vor.
+- Sparkasse Schwelm-Sprockhövel. [Preise und Hinweise](https://www.spken.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.spken.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Veröffentlichungen nennen den Offenlegungsbericht 2025.
+- Sparkasse Märkisches Sauerland Hemer - Menden. [Preise und Hinweise](https://www.sms-hm.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sms-hm.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Veröffentlichungen nennen den Offenlegungsbericht 2025.
+- Sparkasse Olpe-Drolshagen-Wenden. [Preise und Hinweise](https://www.sparkasse-olpe.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sparkasse-olpe.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Veröffentlichungen enthalten die Sparkassensatzung.
+- Sparkasse Wittgenstein. [Preise und Hinweise](https://www.sparkasse-wittgenstein.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sparkasse-wittgenstein.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Veröffentlichungen enthalten die Sparkassensatzung.
+- Sparkasse Kierspe-Meinerzhagen. [Preise und Hinweise](https://www.sparkasse-kierspe-meinerzhagen.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sparkasse-kierspe-meinerzhagen.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die beiden Sparkassenseiten lieferten einen Abruffehler.
+- Sparkasse Burbach-Neunkirchen. [Preise und Hinweise](https://www.sparkasse-burbach-neunkirchen.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.sparkasse-burbach-neunkirchen.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Der [Lagebericht 2025](https://www.sparkasse-burbach-neunkirchen.de/content/dam/myif/sk-burbach-neunkirchen/work/dokumente/pdf/allgemein/Lagebericht_2025.pdf?n=true) enthält die Trägerschaft. Der Anhang zum Jahresabschluss fehlt dort.
+- Sparkasse Bergkamen-Bönen. [Preise und Hinweise](https://www.spk-bergkamen-boenen.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.spk-bergkamen-boenen.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Veröffentlichungen nennen den Offenlegungsbericht 2025.
+- Stadtsparkasse Rahden. [Preise und Hinweise](https://www.stadtsparkasse-rahden.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.stadtsparkasse-rahden.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Angebotsseite führt den Jahresabschluss 2024.
+- Stadtsparkasse Lengerich. [Preise und Hinweise](https://www.ksk-steinfurt.de/de/home/toolbar/preise-und-hinweise.html) · [Sparkasse vor Ort](https://www.ksk-steinfurt.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort.html). Die Stadt Lengerich ist im [Offenlegungsbericht 2020](https://www.stadtsparkasse-lengerich.de/content/dam/myif/ssk-lengerich/work/dokumente/pdf/allgemein/offenlegungsbericht-2020.pdf?n=true) als Träger genannt. Der Webindex lieferte PDF-S. 6, der Direktabruf HTTP 404. Der [Bilanzanhang 2023](https://www.stadtsparkasse-lengerich.de/content/dam/myif/ssk-lengerich/work/dokumente/pdf/allgemein/bilanzanhang-2023.pdf?n=true) enthält eine ältere Quote. Der [Kreis Steinfurt](https://www.kreis-steinfurt.de/kv_steinfurt/Aktuelles/Amtsblatt/2025/Amtsblatt%2070-2025.pdf) veröffentlicht die Satzung des Nachfolgeinstituts. Die Fusion erfolgte zum 01.01.2026.
+
+### Belegprüfung und Stichtag
+
+Für Aachen nennt der [Haushaltsentwurf der StädteRegion 2026, PDF-S. 81](https://www.staedteregion-aachen.de/fileadmin/user_upload/A_20/Dateien/Haushaltsentwurf_2026/HH_Entwurf_2026_Band_I.pdf#page=81) die hälftige Zuordnung des Bilanzgewinns und eine Vereinbarung zur Weiterleitung. Der Verbandsanteil bleibt offen. Der [Beteiligungsbericht Gummersbach 2021, PDF-S. 72](https://www.gummersbach.de/_Resources/Persistent/4/3/6/5/4365db6feabc1db7aebb50c57e59ea53c7f3ae0a/Beteiligungsbericht%202021-Gesamtdokument.pdf#page=72) nennt Einwohnerzahlen. Maßgeblich für die erfassten Verbandsanteile sind die Quoten in der [Verbandssatzung](https://www.obk.de/obk/aktuelles/bekanntmachungen/archiv/18-40-006523/index.shtml.de).
+
+Für die Sparkasse Paderborn-Detmold-Höxter erfasst der Atlas die festen Anteile als exakte Brüche. Die Gruppe Lippe verteilt 38,2 % nach Einlagen. Die fünf Einzelwerte dieser Gruppe bleiben offen. Für die Sparkasse Hellweg-Lippe bleiben die fünf Nachkommastellen in den Vermerken sichtbar. Die Rundung in der Anzeige ändert die veröffentlichten Werte nicht.
+
+### Mitgliedskommunen in Wittgenstein
+
+Der [Gesamtabschluss der Gemeinde Erndtebrück 2018, Nr. 8, S. 4 (PDF-S. 52)](https://erndtebrueck.de/wp-content/uploads/2025/06/Gesamtabschluss_2018.pdf#page=52) nennt die Städte Bad Berleburg und Bad Laasphe sowie die Gemeinde Erndtebrück. Die Zusammensetzung am Stichtag bleibt offen.
