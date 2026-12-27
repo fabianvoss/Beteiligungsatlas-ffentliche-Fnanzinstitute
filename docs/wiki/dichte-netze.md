@@ -1,6 +1,6 @@
 # Dichte Netze
 
-Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#viele-nachbarn), die Maße stehen in `src/dense.ts`.
+Den aktuellen Stand beschreibt [Karte und Profile](../karte-und-profile.md#anordnung). _Spalten, Ringe und `src/dense.ts` sind seit #102 abgelöst, die Einträge dazu überholt._ Die Erfahrungen zum Messen gelten weiter.
 
 ## 2026-12-24: Spalten statt vollem Ring (#74)
 
@@ -51,3 +51,7 @@ Zurückgestellt sind eine Darstellung dichter Nachbarschaften, die Teil des Netz
 - **2026-12-25** (#102): Die Umsetzung der neuen Karte in der Hauptanwendung übernimmt auf Anregung des Projektinhabers das große Modell, abweichend von der Regel aus [Arbeitsweise](arbeitsweise.md). Gründe: Sie ersetzt Anordnung, Zoom und Zeichnung zugleich und berührt viele Tests. Entwürfe baut weiter das mittlere Modell.
 - **2026-12-25** (#119, `aa35a8d`): Der dritte Entwurf ordnete das Netz beim Schieben um die Institution in der Bildmitte neu. Der Projektinhaber lehnte das ab: Es springt ständig, auch bei kleinen Bewegungen. Das Netz soll sich beim Schieben und Zoomen weiter fließend anpassen wie im zweiten Entwurf, aber nur eine neue Auswahl darf es um eine andere Institution ordnen. Für die Umsetzung gilt der zweite Entwurf (`dd4c772`) mit dem Himmel aus Verbindungen und Sitz.
 - **2026-12-25** (#102, #119): Der Projektinhaber gab die Umsetzung der neuen Karte im Atlas auf Grundlage des zweiten Entwurfs frei.
+- **2026-12-27** (#102): Die neue Karte ist umgesetzt. Himmel, Auswahl und Umgebung sind ein Bild mit einer Kamera auf zwei Canvas-Ebenen. Darüber liegen unsichtbare Schaltflächen für Tastatur und Vorleseprogramme, die nur in Ruhe aktualisiert werden. Tipps gehen über das Bild, nicht über diese Schaltflächen. Damit gelöst: #86, #114, #81 und #54.
+- **2026-12-27** (#102): Regel zu Sitzen: Das Land einer Institution kommt nur aus belegten Orten (`data/sitze-2025-12-31.json`). Ein neuer Ort in `seats` braucht dort einen Eintrag, sonst schlägt die Bestandsprüfung fehl. Die CI prüft den PR zusammen mit `main`, neue Daten dort können also einen offenen PR rot machen. Fehlende Sitze ergänzt [#124](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/124).
+- **2026-12-27** (#102): Lesbarkeit prüft `tests/all-nets.spec.ts` über alle Institutionen und Ansichten. Knappe Stellen findet vor der CI eine Messung in Chromium mit den Maßen des iPhone-Projekts (393 × 659, dreifache Pixeldichte) und mit um 0,3 bis 1,2 % gestreckter oder gestauchter Schriftbreite. So fielen lokal dieselben Fehler auf wie in WebKit.
+- **2026-12-27** (#102): Der Browser rundet Trefferflächen auf ganze Pixel. Felder, die sich nicht verdecken sollen, brauchen 2 px Abstand.
