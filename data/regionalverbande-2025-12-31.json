@@ -76,7 +76,7 @@
       "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/Home/Dateien/Verband/Verbandstruktur/200101-satzung-svrp-von-2019.pdf",
       "version": "2019-12-17",
       "published": null,
-      "retrieved": "2026-12-28",
+      "retrieved": "2026-12-21",
       "from": null,
       "to": null
     },
@@ -356,7 +356,10 @@
       ],
       "structure": "vollständig",
       "context": [],
-      "aliases": ["Landesbank Berlin Holding AG", "LBBH"],
+      "aliases": [
+        "Landesbank Berlin Holding AG",
+        "LBBH"
+      ],
       "form": {
         "value": "Aktiengesellschaft",
         "evidence": [
@@ -1393,7 +1396,9 @@
           "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
         }
       ],
-      "institutions": ["bsk1818"]
+      "institutions": [
+        "bsk1818"
+      ]
     },
     {
       "region": "Berlin",
@@ -1423,7 +1428,9 @@
           "asOf": "2025-12-31"
         }
       ],
-      "institutions": ["bsk1818"]
+      "institutions": [
+        "bsk1818"
+      ]
     },
     {
       "region": "Bundesweit",
