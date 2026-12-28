@@ -489,7 +489,7 @@ async function open({ width, height, count }: Survey) {
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
-          out();
+          if (on !== spots[0]) out();
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)

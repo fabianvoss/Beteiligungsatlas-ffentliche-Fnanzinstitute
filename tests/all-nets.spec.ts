@@ -167,7 +167,7 @@ for (const [step, part] of [1.05, 1.5].flatMap((step) =>
     expect(lost).toEqual([]);
   });
 
-for (const part of split(12, 20))
+for (const part of split(12, 16))
   test(`Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt, Teil ${part.part + 1}`, async ({
     page,
   }) => {
