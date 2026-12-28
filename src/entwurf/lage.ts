@@ -14,7 +14,13 @@ import type { Point, Rect } from "../point.ts";
 import { boxOf, direction, neighborsOf, sky } from "../sky.ts";
 import { makeRoom, type Extent } from "../spread.ts";
 
-export type Cloud = Point & { r: number; alpha: number; color: string };
+export type Cloud = Point & {
+  r: number;
+  alpha: number;
+  color: string;
+  /** Bleibt als Hauch auch aus der Nähe: hält eine Konstellation zusammen. */
+  stays?: boolean;
+};
 
 export type Layout = {
   positions: Map<string, Point>;
@@ -283,7 +289,7 @@ function settle(
   for (const s of list) {
     const x = s.x / wide,
       y = s.y * wide;
-    const angle = 0.55 * (Math.hypot(x, y) / far);
+    const angle = 0.9 * (Math.hypot(x, y) / far);
     s.x = (x * Math.cos(angle) - y * Math.sin(angle)) * wide;
     s.y = (x * Math.sin(angle) + y * Math.cos(angle)) / wide;
   }
@@ -336,9 +342,32 @@ export function constellations(
     radius.set(s.id, s.r);
     for (const [id, p] of s.members)
       positions.set(id, { x: s.x + p.x, y: s.y + p.y });
-    if (s.members.size >= 4) {
-      clouds.push({ x: s.x, y: s.y, r: s.r * 1.25, alpha: 0.5, color: "" });
-      clouds[clouds.length - 1].color = color(s.id);
+    if (s.members.size >= 4)
+      clouds.push({
+        x: s.x,
+        y: s.y,
+        r: s.r * 1.25,
+        alpha: 0.5,
+        color: color(s.id),
+        stays: true,
+      });
+  }
+  // Nebelstraßen, wo viele Linien zwei Konstellationen verbinden.
+  for (const { a, b, w } of ties) {
+    if (w < 2) continue;
+    const from = list[a],
+      to = list[b];
+    const length = Math.hypot(to.x - from.x, to.y - from.y);
+    const steps = Math.floor(length / 260);
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps;
+      clouds.push({
+        x: from.x + (to.x - from.x) * t,
+        y: from.y + (to.y - from.y) * t,
+        r: 600 + 40 * Math.min(w, 8),
+        alpha: Math.min(0.09, 0.02 + 0.006 * w),
+        color: cool,
+      });
     }
   }
   // Wer keine Verbindung hat, treibt am Rand in Richtung seines Sitzes.

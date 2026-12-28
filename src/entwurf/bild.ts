@@ -5,8 +5,8 @@ import type { Graph, Institution } from "../atlas.ts";
 import { Lettering, lineHeight, nameFont, figureFont } from "../lettering.ts";
 import { hyphenated } from "../model.ts";
 import type { Point, Rect } from "../point.ts";
-import { closePairs } from "../spread.ts";
 import { glow, type Sprites } from "../sprites.tsx";
+import { recordedLines } from "../surroundings.ts";
 import { categories, lineKind, relationshipColors } from "../symbols.ts";
 import { hubDegree, type Layout } from "./lage.ts";
 
@@ -35,6 +35,7 @@ type Edge = {
   source: Node;
   target: Node;
   color: string;
+  value?: string;
   /** Gehört in B zum Bild der Konstellation. */
   tree: boolean;
 };
@@ -166,6 +167,7 @@ export class Sky {
       }
       node.above = near;
     }
+    const values = new Map(recordedLines(graph).map((l) => [l.id, l.value]));
     this.edges = graph.relationships.map((r) => {
       const source = this.byId.get(r.source)!,
         target = this.byId.get(r.target)!;
@@ -173,6 +175,7 @@ export class Sky {
         source,
         target,
         color: relationshipColors[lineKind(r)],
+        value: values.get(r.id),
         tree:
           layout.parent.get(r.source) === r.target ||
           layout.parent.get(r.target) === r.source,
@@ -363,6 +366,7 @@ export class Sky {
   private letter(list: Node[], k: number, keepSides: boolean) {
     const z = k / this.fit();
     const taken = new Grid();
+    const written = new Grid();
     const boxes = new Map<Node, Rect>();
     for (const node of list) {
       node.label = undefined;
@@ -387,16 +391,57 @@ export class Sky {
       const { side } = node;
       if (keepSides && side !== undefined)
         order = [side, ...order.filter((i) => i !== side)];
-      for (const i of order) {
-        const [left, top, align] = spots[i];
-        const box = { left, top, right: left + w, bottom: top + h };
-        if (taken.hits(box, boxes.get(node))) continue;
-        taken.add(box);
-        node.label = { ...box, lines, align, big };
-        node.side = i;
-        break;
+      // Eine Konstellation hat immer ihren Namen: findet er keinen freien
+      // Platz, steht er über den Symbolen ihrer Mitglieder, nie über Namen.
+      for (const free of node.hub ? [taken, written] : [taken]) {
+        for (const i of order) {
+          const [left, top, align] = spots[i];
+          const box = { left, top, right: left + w, bottom: top + h };
+          if (free.hits(box, boxes.get(node))) continue;
+          taken.add(box);
+          written.add(box);
+          node.label = { ...box, lines, align, big };
+          node.side = i;
+          break;
+        }
+        if (node.label) break;
       }
     }
+  }
+
+  /** Die Anteile an den Linien in der Bildmitte, wo sie nichts verdecken. */
+  private shares(shown: Node[]) {
+    const found: { x: number; y: number; text: string; color: string }[] = [];
+    if (this.zoom < 4) return found;
+    const { width, height } = this;
+    const taken = new Grid();
+    for (const node of shown) {
+      if (node.label) taken.add(node.label);
+      if (node.d > 9) taken.add(square(node, node.d / 2));
+    }
+    const reach = Math.min(width, height) * 0.4;
+    for (const { source, target, value, color } of this.edges) {
+      if (!value) continue;
+      if (Math.hypot(source.x - target.x, source.y - target.y) < 90) continue;
+      const w = this.text.measure(value, figureFont) + 6;
+      for (const t of [0.5, 0.4, 0.6, 0.3, 0.7]) {
+        const x = mix(source.x, target.x, t),
+          y = mix(source.y, target.y, t);
+        if (Math.hypot(x - width / 2, y - height / 2) > reach) continue;
+        const box = {
+          left: x - w / 2,
+          right: x + w / 2,
+          top: y - 7,
+          bottom: y + 7,
+        };
+        if (taken.hits(box)) continue;
+        taken.add(box);
+        found.push({ x, y, text: value, color });
+        break;
+      }
+      if (found.length >= 10) break;
+    }
+    return found;
   }
 
   /** Ab diesem Maßstab hat jede Institution Symbol und Namen. */
@@ -578,6 +623,7 @@ export class Sky {
         n.y < height + margin,
     );
     this.letter(shown, k, k < this.close * 0.98);
+    const figures = this.shares(shown);
     this.edgeNames(shown);
 
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
@@ -589,8 +635,7 @@ export class Sky {
       const p = this.onScreen(cloud);
       const r = cloud.r * k;
       const alpha = cloud.alpha * (1 - smooth(Math.log(z / 1.5) / Math.log(5)));
-      // In B bleibt ein Hauch, der die Konstellation zusammenhält.
-      const faint = b ? Math.max(alpha, cloud.r * k < 4000 ? 0.1 : 0) : alpha;
+      const faint = cloud.stays ? Math.max(alpha, 0.09) : alpha;
       if (faint < 0.01) continue;
       if (p.x + r < 0 || p.y + r < 0 || p.x - r > width || p.y - r > height)
         continue;
@@ -662,6 +707,7 @@ export class Sky {
     }
     ctx.font = figureFont;
     ctx.textAlign = "center";
+    for (const { x, y, text, color } of figures) write(text, x, y, color);
     for (const chip of this.chips) {
       ctx.beginPath();
       ctx.roundRect(
