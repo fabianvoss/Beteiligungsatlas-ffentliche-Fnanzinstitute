@@ -37,8 +37,10 @@ jobs:
           path: dist
 
   # The browser tests of this job and of `iphone` are split the same way, into
-  # four parts: all-nets.spec.ts, by far the slowest file, in two, and all other
+  # six parts: all-nets.spec.ts, by far the slowest file, in four, and all other
   # files in two. A new file lands in the latter without being named here.
+  # all-nets.spec.ts gets more tests, each as short, as the atlas grows. When
+  # its parts take too long, give it more of them.
   # Playwright deals out whole files by their number of tests, except where a
   # file runs its tests in parallel, as all-nets.spec.ts does.
   browser:
@@ -52,7 +54,10 @@ jobs:
       fail-fast: false
       matrix:
         files: [all-nets, rest]
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
+        exclude:
+          - { files: rest, shard: 3 }
+          - { files: rest, shard: 4 }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -62,7 +67,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/2 --reporter=list
+      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 4 || 2 }} --reporter=list
         env:
           FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -88,7 +93,10 @@ jobs:
       fail-fast: false
       matrix:
         files: [all-nets, rest]
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
+        exclude:
+          - { files: rest, shard: 3 }
+          - { files: rest, shard: 4 }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -98,7 +106,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --reporter=list
+      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 4 || 2 }} --workers=1 --reporter=list
         env:
           FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
           WEBKIT: "1"

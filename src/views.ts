@@ -75,6 +75,14 @@ export type NetView = {
 };
 
 const unique = <T>(list: T[]) => [...new Set(list)];
+/** Works out each answer only once, because dense nets ask thousands of times. */
+function remembered<T>(answer: (id: string) => T) {
+  const known = new Map<string, T>();
+  return (id: string) => {
+    if (!known.has(id)) known.set(id, answer(id));
+    return known.get(id)!;
+  };
+}
 const proven = (shares: Share[]) =>
   sum(shares.filter((s) => s.state === "berechnet"));
 
@@ -162,6 +170,8 @@ export function netViews(core: ShareCore) {
     });
   }
 
+  const knownHolders = remembered(holdersOf);
+
   /** How the shares in one institution are attributed to those above it. */
   function attribution(end: string, seenFromEnd: boolean) {
     /**
@@ -169,12 +179,12 @@ export function netViews(core: ShareCore) {
      * shares in the Verband itself are, if it stands at the end.
      */
     const above = (at: string) =>
-      core.isRegional(at) && at !== end ? [] : holdersOf(at);
-    const ancestors = (at: string) => {
+      core.isRegional(at) && at !== end ? [] : knownHolders(at);
+    const ancestors = remembered((at) => {
       const ids = new Set([at]);
       for (const one of ids) for (const h of above(one)) ids.add(h.source);
       return ids;
-    };
+    });
     /** More than half, with what the controlled ones hold as well. */
     function controlled(who: string, among: Set<string>) {
       const held = new Set([who]);
@@ -194,19 +204,26 @@ export function netViews(core: ShareCore) {
       }
       return held;
     }
+    const reaches = remembered((at) =>
+      remembered((who) => controlled(who, ancestors(at))),
+    );
+    /** What `who` controls among all that stand above `at`, and `at` itself. */
+    const reach = (who: string, at: string) => reaches(at)(who);
+    /** Who else controls an institution. */
+    const masters = remembered((at) =>
+      [...ancestors(at)].filter((a) => a !== at && reach(a, at).has(at)),
+    );
     /** Who a direct holder's share counts for: whoever controls it and is not controlled. */
     function top(holder: string) {
-      const all = ancestors(holder);
-      const reach = new Map([...all].map((a) => [a, controlled(a, all)]));
-      const masters = [...all].filter(
-        // Nobody holds shares in itself.
-        (a) => a !== holder && a !== end && reach.get(a)!.has(holder),
-      );
+      const all = [...ancestors(holder)];
+      // Nobody holds shares in itself.
+      const rulers = masters(holder).filter((a) => a !== end);
       // In a circle of control nobody stands above the others.
-      if (masters.some((a) => reach.get(holder)!.has(a))) return holder;
-      const tops = masters.filter((a) =>
-        [...all].every(
-          (other) => !reach.get(other)!.has(a) || reach.get(a)!.has(other),
+      if (rulers.some((a) => reach(holder, holder).has(a))) return holder;
+      const tops = rulers.filter((a) =>
+        all.every(
+          (other) =>
+            !reach(other, holder).has(a) || reach(a, holder).has(other),
         ),
       );
       return tops.toSorted()[0] ?? holder;
@@ -240,15 +257,11 @@ export function netViews(core: ShareCore) {
     /** Whether somebody else controls this institution, so that nothing unknown moves it. */
     const taken = (at: string, from: string) => {
       if (at === end && seenFromEnd) return false;
-      const all = ancestors(at);
-      return [...all].some(
-        (other) =>
-          other !== at && other !== from && controlled(other, all).has(at),
-      );
+      return masters(at).some((other) => other !== from);
     };
     /** The institutions below `owner` on the way to a holder, the holder included. */
     function chain(owner: string, holder: string) {
-      const held = controlled(owner, ancestors(holder));
+      const held = reach(owner, holder);
       return [...ancestors(holder)].filter((a) => a !== owner && held.has(a));
     }
     function line(
@@ -269,7 +282,7 @@ export function netViews(core: ShareCore) {
         ),
       );
       const open = openWays(source, end);
-      const held = controlled(source, ancestors(end));
+      const held = reach(source, end);
       const stepOf = (h: Holder, to: string): WayStep => ({
         from: h.source,
         to,
@@ -329,7 +342,7 @@ export function netViews(core: ShareCore) {
         },
       };
     }
-    return { above, ancestors, controlled, top, chain, line };
+    return { above, reach, top, chain, line };
   }
 
   function influenceNet(id: string): NetView {
@@ -363,11 +376,8 @@ export function netViews(core: ShareCore) {
     const skippedBelow: string[] = [];
     for (const target of reached) {
       if (target === id) continue;
-      const { above, ancestors, controlled, chain, line } = attribution(
-        target,
-        false,
-      );
-      const held = controlled(id, ancestors(target));
+      const { above, reach, chain, line } = attribution(target, false);
+      const held = reach(id, target);
       const parts = above(target)
         .filter((row) => !row.trustee && held.has(row.source))
         .map((row) => ({
