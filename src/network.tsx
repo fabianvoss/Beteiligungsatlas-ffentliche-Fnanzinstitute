@@ -114,7 +114,10 @@ export function Network({
     navigation.openWay(line);
   }
   useEffect(() => {
-    if (way || !opener.current) return;
+    // A net that is on its way again may still show what came to rest before,
+    // such as the way that has just closed.
+    const moving = viewport.current!.getAttribute("aria-busy") === "true";
+    if (way || moving || !opener.current) return;
     const { label, focus: before } = opener.current;
     // Someone on the way was chosen, and "Zurück" still leads to it.
     if (focus !== before && history.some((stop) => stop.way)) return;
