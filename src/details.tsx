@@ -6,7 +6,6 @@ import {
   Coins,
   Database,
   Info,
-  ListTree,
   MapPin,
   MoveRight,
   SlidersHorizontal,
@@ -40,7 +39,7 @@ import {
 import { useNarrow, usePhone } from "./phone.ts";
 import { Skip } from "./skip.tsx";
 import { Proof } from "./evidence.tsx";
-import { OverviewTotals } from "./regional-view.tsx";
+import { Countries, OverviewTotals } from "./coverage.tsx";
 import { Association } from "./association.tsx";
 import { Capital } from "./capital.tsx";
 import { IndirectShares, ShareCalculation } from "./share-view.tsx";
@@ -436,11 +435,6 @@ function Help() {
           <li>
             <Info size={18} /> Profil öffnen
           </li>
-          {!historical && (
-            <li>
-              <ListTree size={18} /> Länderübersicht
-            </li>
-          )}
           <li>
             <SlidersHorizontal size={18} /> Beziehungen filtern
           </li>
@@ -483,16 +477,6 @@ function Help() {
         Maus über einem Pfeil erscheint ein Hinweis. Wähle eine Linie oder eine
         Quote für die einzelnen Rollen und Nachweise.
       </p>
-      {!historical && (
-        <>
-          <h3>Länderübersicht</h3>
-          <p>
-            Wechsle vom Netz zur hierarchischen Übersicht der Länder. Fokus und
-            Beziehungsfilter bleiben erhalten. Die regionalen Zuständigkeiten
-            und der Abdeckungsstatus sind bei den jeweiligen Ländern erläutert.
-          </p>
-        </>
-      )}
       <h3>Einfluss und Vermögen</h3>
       <p>
         Manche Anteile laufen über andere, etwa über eine Holding, einen
@@ -514,8 +498,10 @@ function Help() {
       <p>
         <strong>{sightNames.assets}</strong> fragt, wem welcher Teil rechnerisch
         zuzurechnen ist. Entlang einer Kette werden die Anteile multipliziert.
-        Wer nachweislich alleiniger Träger ist, zählt mit 100 %.{" "}
-        {sightNotes.assets} Besonderheiten stehen im Profil, wo sie belegt sind.
+        Wer nachweislich alleiniger Träger ist, zählt mit 100 %. Hält eine
+        Institution über eine wechselseitige Beteiligung Anteile an sich selbst,
+        verteilen sie sich auf die übrigen Eigentümer. {sightNotes.assets}{" "}
+        Besonderheiten stehen im Profil, wo sie belegt sind.
       </p>
       <p>
         In beiden Ansichten zählt eine belegte Treuhand beim Treugeber. Den
@@ -575,7 +561,12 @@ function Coverage({ select }: { select: Select }) {
           <dd>{atlas.graph.relationships.length}</dd>
         </div>
       </dl>
-      {regionalOverview && <OverviewTotals overview={regionalOverview} />}
+      {regionalOverview && (
+        <>
+          <OverviewTotals overview={regionalOverview} />
+          <Countries overview={regionalOverview} select={select} />
+        </>
+      )}
       <h3>Stand der Recherche</h3>
       <p>{atlas.gaps}</p>
       {atlas.coverage.map((row) => (

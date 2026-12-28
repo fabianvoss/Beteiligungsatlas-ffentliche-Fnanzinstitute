@@ -195,6 +195,7 @@ export function Network({
     };
     const stop = listen(el, {
       move: (factor, from, to) => drawn.move(factor, inside(from), inside(to)),
+      turn: (factor, on) => drawn.zoomBy(factor, inside(on)),
       hold: (held) => drawn.hold(held),
       press(at, target) {
         if (covers(at)) return () => {};

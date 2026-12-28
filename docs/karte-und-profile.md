@@ -10,13 +10,13 @@ Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschrift
 
 Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
 
-Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
+Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
 
 ### Am Rechner
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
@@ -25,7 +25,7 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
@@ -59,7 +59,14 @@ Alle übrigen Institutionen stehen von Anfang an blass um die Auswahl, jede gena
 
 ### Herauszoomen
 
-Weit genug herausgezoomt fließt das Netz in den immer gleichen Himmel, und die Auswahl ist aufgehoben. Die zuletzt gewählte Institution und ihre Verbindungen leuchten dort noch etwas heller. Wer genau dort wieder herangeht, hat sie wieder ausgewählt. Geht man an anderer Stelle heran, erlischt das Licht.
+Beim Herauszoomen gleiten alle Institutionen an ihren Platz im immer gleichen Himmel. Für den Fokus und den [Weg](#weg) gilt dieselbe Regel:
+
+- **Licht.** Im Himmel leuchten die Institutionen und Linien der Auswahl nur noch etwas heller. Kurz vor der ganzen Ansicht ist sie aufgehoben.
+- **Anderswo heran.** Stehen die Institutionen schon an ihrem Platz im Himmel, löst Herangehen an anderer Stelle die Auswahl, auch wenn nicht ganz herausgezoomt war. Was unter dem Finger oder der Maus liegt, bleibt dort, und die Karte zeigt dort das normale Netz.
+- **An der Auswahl heran.** Wer an der ausgewählten Institution herangeht, hat die Auswahl wieder, beim Weg den ganzen Weg. An den übrigen Institutionen des Wegs gilt das nicht, soweit sie im Himmel deutlich getrennt davon stehen.
+- **Kleine Bewegungen.** Ein wenig heraus und wieder heran löst nichts, solange das Netz noch nicht in den Himmel übergegangen ist. Schieben löst nie etwas.
+
+„Zurück“ führt auch danach wieder zur Auswahl. Mausrad und Knöpfe zoomen gleitend, zwei Finger unmittelbar.
 
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
@@ -71,6 +78,7 @@ Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den ber
 
 - **Einfluss.** Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll. Das Land Niedersachsen steht so mit 58,11 % an der NORD/LB, die Brandkasse Hannover mit 90 % an der Öffentlichen Leben Oldenburg. Das gilt auch für Anteile an Regionalverbänden: Der Landkreis Osnabrück steht mit den 2,44 % seiner beiden Kreissparkassen am SVN.
 - **Vermögen.** Die Anteile werden durchgerechnet, bei der Öffentlichen Leben Oldenburg 72 % für die Brandkasse Hannover.
+- **Wechselseitige Beteiligungen.** „Vermögen“ rechnet einen Kreis zu Ende: Was eine Institution über andere an sich selbst hält, verteilt sich im Verhältnis der Anteile auf die übrigen Eigentümer. Die Helaba hält so 7,77 % an sich selbst, das Land Hessen steht deshalb mit 32,61 % statt 30,07 % an ihr. Ein Eigentümer im Kreis, dort der SGVHT, steht ohne den Teil, der zur Institution zurückführt. Alle Eigentümer ergeben so zusammen 100 %, wenn kein Anteil fehlt. „Mindestens“ steht am Kreis nur, wo ein Anteil nicht belegt oder nicht eindeutig zuzurechnen ist. Ein Kreis ohne bekannten Eigentümer außerhalb bleibt „offen“. Die Regeln stehen in [ADR-0011](adr/0011-wechselseitige-beteiligungen.md).
 - **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Ist ein Regionalverband gewählt, bleiben seine unmittelbaren Halter stehen.
 - **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
 - **Treuhand.** Der Anteil steht beim Treugeber, auch wenn dieser ein Sammelknoten ist wie der Sparkassenstützungsfonds. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil bei ihm. An der Zahl steht kein Vermerk, die Linie behält Farbe und Strichart der Treuhand. Weg, Rechenweg und der zugängliche Name der Linie nennen den Treuhänder.
@@ -87,23 +95,21 @@ In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Inst
 - **Reihenfolge.** Jeder Schritt führt am Handy nach unten und am Rechner nach rechts, auch in verzweigten Wegen. Linien laufen kurz und kreuzen sich nur, wo es nicht anders geht.
 - **Schritte.** Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht. Eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Ein Tipp auf Linie oder Zahl öffnet die Beziehung.
 - **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Fehlen von weitem Namen oder Zahlen, sagt das ein Hinweis, und Herangehen zeigt sie. Schieben ordnet nichts neu und wählt nichts.
-- **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
+- **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Führt der Weg über einen Kreis, sagt ein Satz darüber, welchen Anteil eine Institution an sich selbst hält. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
 - **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
-- **Verlassen.** Ganz herausgezoomt löst sich der Weg im Himmel auf, seine Institutionen und Linien leuchten dort noch etwas heller. Wer an einer von ihnen wieder herangeht, hat ihn zurück, auch nach „Gesamtansicht“. Eine andere Ansicht schließt den Weg.
+- **Verlassen.** Der Weg löst sich beim [Herauszoomen](#herauszoomen) wie der Fokus. Zurück kommt er, wo man an der ausgewählten Institution herangeht, auch nach „Gesamtansicht“, und mit „Zurück“. Eine andere Ansicht schließt den Weg.
 
 `tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/picture.ts` (Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
 
-„Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+„Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Bei einem Eigentümer im Kreis nennt der Rechenweg zuerst die Zahl im Netz und warum sie unter seiner Quote liegt. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 
 Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter dem Weg einige Schritte, stellt sich der Rest neu auf. Nimmt er den Weg ganz aus dem Netz, schließt dieser sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
-## Länderübersicht
+## Datenstand und Abdeckung
 
-„Länderübersicht“ öffnet die hierarchische Ansicht mit allen 16 Ländern. Ein Ländername oder ein Institutionskürzel fokussiert die Institution. Der Pfeil am Eintrag öffnet das zugehörige Profil. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländergruppen dieselbe Kennung. Fundstellen erläutern die regionale Zuordnung. Belegte Beziehungen der Auswahl stehen oberhalb der Gruppen und berücksichtigen die gewählten Beziehungsfilter.
+„Datenstand und Abdeckung“ zeigt Recherchestand, erfassten Bestand, die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen und die Abdeckung je Land. Der Berliner Sonderfall zählt als Regionalverbandsfunktion.
 
-„Netz“ stellt das Beziehungsnetz mit demselben Fokus, Kartenausschnitt und Filter wieder her. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar.
-
-Unter jedem Land lässt sich der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart öffnen. „Datenstand“ zeigt zusätzlich die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen. Der Berliner Sonderfall zählt als Regionalverbandsfunktion und ist über dieselbe BSK-Identität erschlossen.
+Jedes der 16 Länder lässt sich einzeln aufklappen. Zugeklappt stehen dort die Zahlen der Abdeckungsstände und gegebenenfalls „Landesbankzuständigkeit offen“. Aufgeklappt folgen der Zugang zum Profil des Landes, die zugeordneten Institutionen mit Rolle, Abdeckungsstatus und Fundstellen der Zuordnung und der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart mit Prüfbereich, Erläuterung und Nachweisen. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländern dieselbe Kennung. Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar. Code: `src/coverage.tsx`.
 
 ## Im Profil
 
@@ -119,7 +125,8 @@ Die Berechnung öffnet sich über den Rechenweg in „Vermögen“ oder aus der 
 
 - **Verbandsanteil und alleinige Trägerschaft.** Beide sind genau, auch wenn ein Verband Brüche wie 7/18 festlegt. Profil und Rechenweg nennen dann den Bruch und den gerundeten Prozentwert, die Linie nur Prozent. Eine Trägerschaft zählt nur mit 100 %, wenn die Belege einen einzigen Träger nennen und am Ziel keine Kapitalbeteiligung erfasst ist. Mehrere Träger ohne Quoten ergeben keinen Prozentwert. Ist an einem Ziel Kapital erfasst, zählt allein das Kapital. Das steht dann auch bei der Trägerschaft und im Ergebnis. Fehlt ein Verbandsanteil, bleibt das Ergebnis offen und nennt die Lücke.
 - **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis. Widerspricht er den belegten Einzelanteilen, ersetzt er sie nicht. Das Ergebnis und das Profil nennen den Widerspruch.
-- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt zur Beteiligung oder zur Bezugsgröße, eine ungeklärte Überschneidung oder eine wechselseitige Beteiligung lässt die Gesamtsumme offen. Das Ergebnis nennt den Grund, der belegte Teil steht als Mindestwert im Vordergrund. Der betroffene Schritt ist im Rechenweg farbig als „Offene Stelle“ hervorgehoben. „Im Rechenweg zeigen“ springt dorthin. Sind mehrere Beteiligungen nicht belegt, führt jeder Name zu seinem Schritt. Unabhängige Pfade behalten ihre Beträge und Nachweise.
+- **Offene Gesamtsumme.** Eine offene Quote, eine nicht belegte Beteiligung, ein Quellenkonflikt zur Beteiligung oder zur Bezugsgröße, eine ungeklärte Überschneidung oder eine wechselseitige Beteiligung, die sich wegen eines solchen Anteils nicht zu Ende rechnen lässt, lässt die Gesamtsumme offen. Das Ergebnis nennt den Grund, der belegte Teil steht als Mindestwert im Vordergrund. Der betroffene Schritt ist im Rechenweg farbig als „Offene Stelle“ hervorgehoben. „Im Rechenweg zeigen“ springt dorthin. Sind mehrere Beteiligungen nicht belegt, führt jeder Name zu seinem Schritt. Unabhängige Pfade behalten ihre Beträge und Nachweise.
+- **Wechselseitige Beteiligung.** Der Pfad steht einmal, geteilt durch das, was ohne den Eigenanteil übrig bleibt: „30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %“. Ein Satz nennt den Eigenanteil. Der unmittelbare Anteil bleibt die Quote, das Übrige zählt als mittelbar. Gesucht ist hier, was der Beteiligte an anderen hält. Steht er selbst im Kreis, gibt es darin deshalb keinen Weg zurück zu ihm, und es bleibt bei seinen Quoten.
 - **Zugerechnete Anteile.** Eine veröffentlichte Quote kann Anteile anderer enthalten, die dem Beteiligten nur zugerechnet sind, etwa SVBW an der LBBW. Das Ergebnis heißt dann „Gesamt, einschließlich zugerechneter Anteile“, der unmittelbare Anteil ist „nicht gesondert veröffentlicht“. Listen und daraus berechnete Ergebnisse tragen denselben Hinweis. Für Institutionen, die am Halter der Quote beteiligt sind, bleibt die Gesamtsumme offen.
 - **Quoten von ungeklärtem Umfang.** Bei manchen Quoten ist nicht belegt, ob sie mittelbare Anteile schon enthalten, etwa bei L-Bank und LBBW an der BWK. Gibt es keinen weiteren Pfad, gilt die Quote. Andernfalls bleibt die Gesamtsumme offen. Als Mindestwert zählt entweder die Quote oder das, was die Pfade daneben belegen, je nachdem, was höher ist. L-Bank an der BWK ergibt so mindestens 10,00 %.
 - **Gerundete Quoten.** Liegt für eine Beteiligung nur eine veröffentlichte Prozentzahl vor, ist das Ergebnis nur so genau wie diese Angabe. In einer Formel steht „≈“ statt „=“, sobald gerundet wird. Beträgt die Unschärfe mehr als 0,05 Prozentpunkte, nennt das Ergebnis die Spanne. Hält ein Beteiligter allein das gesamte, vollständig erfasste Kapital, steht dort genau „100 %“. Eine Summe über 100 % aus gerundeten Quoten wird erklärt.

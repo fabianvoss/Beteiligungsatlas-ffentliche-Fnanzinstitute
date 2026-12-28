@@ -115,6 +115,59 @@ function combine(shares: Share[], apply: typeof add): Share {
 export const sum = (shares: Share[]) =>
   shares.length ? combine(shares, add) : unrecorded;
 const product = (shares: Share[]) => combine(shares, multiply);
+const minus = (a: Ratio, b: Ratio) =>
+  add([a, { numerator: -b.numerator, denominator: b.denominator }]);
+const over = (a: Ratio, b: Ratio) =>
+  reduce(a.numerator * b.denominator, a.denominator * b.numerator);
+/** What is left of the whole. */
+const rest = (share: Share) =>
+  share.state === "berechnet"
+    ? calculated(
+        minus(whole, share.value),
+        minus(whole, share.max),
+        minus(whole, share.min),
+      )
+    : open;
+/** What the shares of all others grow by if this part belongs to nobody but the circle. */
+const growth = (own: Share) =>
+  own.state === "berechnet"
+    ? calculated(
+        over(whole, minus(whole, own.value)),
+        over(whole, minus(whole, own.min)),
+        over(whole, minus(whole, own.max)),
+      )
+    : open;
+const nothing = calculated(none);
+const wholly = calculated(whole);
+
+/**
+ * How much of the first institution comes back to it, following the shares up
+ * without end. Each other one is taken out in turn and its holders put in its
+ * place. Null if a circle has nobody outside, so that the chain never ends.
+ */
+function returning(ids: string[], held: Map<string, Ratio>) {
+  const at = new Map(held);
+  const part = (target: string, source: string) =>
+    at.get(target + " " + source) ?? none;
+  const [first, ...others] = ids;
+  const left = new Set(ids);
+  for (const id of others) {
+    const out = minus(whole, part(id, id));
+    if (out.numerator <= 0n) return null;
+    left.delete(id);
+    for (const target of left)
+      for (const source of left)
+        at.set(
+          target + " " + source,
+          add([
+            part(target, source),
+            over(multiply([part(target, id), part(id, source)]), out),
+          ]),
+        );
+  }
+  const own = part(first, first);
+  return greater(whole, own) ? own : null;
+}
 
 /** Why a total cannot be stated. */
 export type OpenReason =
@@ -128,7 +181,33 @@ export type OpenReason =
         | "Überschneidung";
       connection: string;
     }
+  /** Only where the circle cannot be worked out to the end. */
   | { reason: "Kreis"; institutions: string[]; connections: string[] };
+
+/** The part of an institution that it holds in itself, by way of a circle. */
+export type OwnPart = {
+  at: string;
+  /** Who stands between, from the institution down to itself. */
+  through: string[];
+  share: Share;
+  /** Whom the path has passed before, so that ways over them count there. */
+  except: string[];
+  /** Whether more than the stated part is possible. */
+  open: boolean;
+};
+
+/** Whether a circle changes anything, given what is proven. */
+export const hasOwn = ({ share }: OwnPart) =>
+  share.state === "berechnet" && share.value.numerator > 0n;
+
+/** The same answer again without working it out twice. */
+function remember<T>(find: (id: string) => T) {
+  const known = new Map<string, T>();
+  return (id: string) => {
+    if (!known.has(id)) known.set(id, find(id));
+    return known.get(id)!;
+  };
+}
 
 /** More institutional connections than these are announced, not listed. */
 const connectionLimit = 10;
@@ -218,7 +297,72 @@ export function capitalShares(
       ? "zusammengefasste Quote"
       : null;
   }
-  function path(chain: Connection[]) {
+  /** Everybody in a circle with this institution, itself included. */
+  const circleOf = remember((id) => {
+    const down = reach(id, below);
+    return new Set([...reach(id, above)].filter((other) => down.has(other)));
+  });
+  /** Whether a quote may already include another way of its holder, over the given institution if any. */
+  const mayRepeat = (r: Connection, over?: string) =>
+    !!combined(r) &&
+    stakes.some((other) => {
+      if (other === r || other.source !== r.source) return false;
+      const reached = reach(other.target, below, r.source);
+      return (
+        reached.has(r.target) &&
+        (!over ||
+          (reached.has(over) && reach(over, below, r.source).has(r.target)))
+      );
+    });
+  /**
+   * What an institution holds in itself, not counting the ways over those left
+   * out. A share that is unknown or may be counted twice adds nothing, so what
+   * is stated is the least.
+   */
+  function ownPart(
+    at: string,
+    source: string,
+    passed: string[],
+  ): OwnPart | null {
+    const circle = new Set(circleOf(at));
+    const except = passed.filter((id) => circle.delete(id));
+    circle.delete(source);
+    if (circle.size < 2) return null;
+    const within = (next: typeof above) => (id: string) =>
+      next(id).filter((other) => circle.has(other));
+    const up = reach(at, within(above));
+    const ids = [...reach(at, within(below))].filter((id) => up.has(id));
+    if (ids.length < 2) return null;
+    const among = stakes.filter(
+      (r) => ids.includes(r.source) && ids.includes(r.target),
+    );
+    const isCertain = (r: Connection) => !openReason(r, true) && !mayRepeat(r);
+    const certain = among.filter(isCertain);
+    const back = (bound: "value" | "min" | "max") =>
+      returning(
+        ids,
+        new Map(
+          certain.map((r) => [
+            r.target + " " + r.source,
+            measure(r).share[bound as "value"] ?? none,
+          ]),
+        ),
+      );
+    const [value, min, max] = [back("value"), back("min"), back("max")];
+    const settled = value && min && max;
+    return {
+      at,
+      through: ids.slice(1),
+      except,
+      share: settled ? calculated(value, min, max) : nothing,
+      open: !settled || certain.length < among.length,
+    };
+  }
+  function path(
+    chain: Connection[],
+    /** A quote may include some of the ways already, so what circles add is left out. */
+    repeated = false,
+  ) {
     const steps = chain.map((r, i) => {
       const reason = openReason(r, i > 0);
       const conflicted = reason === "Quellenkonflikt";
@@ -232,14 +376,44 @@ export function capitalShares(
         reason: reason && { reason, connection: r.id },
       };
     });
+    /**
+     * Going up from the target, each circle is worked out where the path first
+     * meets it. The ways back over those already passed are counted there.
+     */
+    const own = chain.flatMap((r, i) => {
+      const part = ownPart(
+        r.target,
+        chain[0].source,
+        chain.slice(i + 1).map((later) => later.target),
+      );
+      if (!part) return [];
+      return repeated ? { ...part, share: nothing, open: true } : part;
+    });
+    /** The product of the steps alone. */
+    const plain =
+      steps.some((s) => s.reason) ||
+      chain.slice(1).some((r) => mayRepeat(r, chain[0].source))
+        ? open
+        : product(steps.map((s) => s.share));
     return {
       steps,
-      share: steps.some((s) => s.reason)
-        ? open
-        : product(steps.map((s) => s.share)),
+      own,
+      plain,
+      share: own.length
+        ? product([plain, ...own.map((o) => growth(o.share))])
+        : plain,
     };
   }
   type Path = ReturnType<typeof path>;
+  /** What the circles add to the product of the steps. */
+  function surplus({ share, plain }: Path) {
+    if (share.state !== "berechnet" || plain.state !== "berechnet") return open;
+    return calculated(
+      minus(share.value, plain.value),
+      minus(share.min, plain.min),
+      minus(share.max, plain.max),
+    );
+  }
   const attributed = (p: Path) =>
     p.steps.some((s) => s.combined === "zugerechnete Anteile");
   type Step = Path["steps"][number];
@@ -496,10 +670,14 @@ export function capitalShares(
     }));
   }
   function calculate(source: string, target: string, visited: string[] = []) {
-    const recorded = chains(source, target)
-      .sort((a, b) => a.length - b.length)
-      .map(path);
-    const circular = circles(source, target);
+    const ways = chains(source, target).sort((a, b) => a.length - b.length);
+    const repeated = ways.some((chain) => chain.some((r) => mayRepeat(r)));
+    const recorded = ways.map((chain) => path(chain, repeated));
+    const mutual = circles(source, target);
+    const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
+    const circular = mutual.filter(
+      (ids) => repeated || openParts.some((o) => ids.includes(o.at)),
+    );
     const passed = recorded.flatMap((p) => p.steps);
     /** Where the circle opens on the way to the target, or else where the target itself is part of it. */
     const turning = new Set(
@@ -513,7 +691,10 @@ export function capitalShares(
     const overlaps = overlapping(recorded);
     const dropped = uncounted(overlaps);
     const groups =
-      !recorded.length || circular.length || visited.includes(target)
+      !recorded.length ||
+      circular.length ||
+      isCircular(target) ||
+      visited.includes(target)
         ? []
         : summaries(source, target, recorded, !overlaps.length, [
             ...visited,
@@ -537,8 +718,8 @@ export function capitalShares(
     }));
     const counted = paths.filter((p) => p.counted);
     const unclear = new Set(overlaps.flatMap((o) => o.through));
-    const shares = (list: Path[]) =>
-      list.map((p) => (unclear.has(p) ? open : p.share));
+    const shares = (list: Path[], of: (p: Path) => Share) =>
+      list.map((p) => (unclear.has(p) ? open : of(p)));
     const direct = recorded.filter((p) => p.steps.length === 1);
     const indirect = recorded.filter((p) => p.steps.length > 1);
     const parts = [
@@ -555,8 +736,19 @@ export function capitalShares(
       source,
       target,
       /** An attributed quote does not tell how much of it is held directly. */
-      direct: direct.some(attributed) ? open : sum(shares(direct)),
-      indirect: circular.length ? open : sum(shares(indirect)),
+      direct: direct.some(attributed)
+        ? open
+        : sum(shares(direct, (p) => p.plain)),
+      /** Also what comes to a direct holder over a circle. */
+      indirect: circular.length
+        ? open
+        : sum([
+            ...shares(indirect, (p) => p.share),
+            ...shares(
+              direct.filter((p) => p.own.length),
+              surplus,
+            ),
+          ]),
       total: circular.length || overlaps.length ? open : sum(parts),
       /** The proven part of the total. */
       known: sum(parts.filter((s) => s.state === "berechnet")),
@@ -587,7 +779,7 @@ export function capitalShares(
     };
   }
   /** All that counts here is known, even though no Kapitalstruktur is recorded. */
-  function settled(id: string) {
+  function isSettled(id: string) {
     const { kind, association, stakes } = profile(id);
     return (
       kind === "Kommune" ||
@@ -616,7 +808,7 @@ export function capitalShares(
       /** Institutions whose own holders may still hide further paths. */
       incomplete: [...upstream(target, source)].filter(
         (id) =>
-          !settled(id) &&
+          !isSettled(id) &&
           ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),
       ),
       institutional: {
@@ -632,8 +824,7 @@ export function capitalShares(
       .map((r) => r.target)
       .filter((trustee) => reach(trustee, below).has(target));
 
-  const isCircular = (id: string) =>
-    above(id).some((holder) => upstream(holder).has(id));
+  const isCircular = (id: string) => circleOf(id).size > 1;
   const isRegional = (id: string) => {
     const { kind, type } = profile(id);
     return kind === "Verband" && type !== "Sparkassenzweckverband";
@@ -699,6 +890,113 @@ export function capitalShares(
     reached.delete(id);
     return [...reached];
   }
+  /** What institutions on these paths hold in themselves, each named once. */
+  const firstOwn = (paths: Path[]) => [
+    ...new Map(
+      paths
+        .filter((p) => p.share.state === "berechnet")
+        .flatMap((p) => p.own)
+        .filter((o) => !o.except.length && hasOwn(o))
+        .map((o) => [o.at, o]),
+    ).values(),
+  ];
+  /**
+   * The owners of an institution, together never more than the whole. What it
+   * holds in itself comes back over owners in the same circle. That part is
+   * nobody's: It leaves their shares, and all grow in proportion.
+   */
+  function ownersOf(id: string, shares: ReturnType<typeof calculate>[]) {
+    const circle = circleOf(id);
+    const backs = new Map(
+      shares
+        .filter((s) => circle.has(s.source))
+        .map((s) => {
+          const back = calculate(id, s.source);
+          if (!back.attributed) return [s.source, back];
+          /** Attributed shares belong to others, so they do not surely come back. */
+          const certain = back.paths
+            .filter((p) => p.counted && !attributed(p))
+            .map((p) => p.share)
+            .filter((share) => share.state === "berechnet");
+          return [s.source, { known: sum(certain), total: open }];
+        }),
+    );
+    /** From these shares, not from the circle: So all of them add up to the whole. */
+    const own = sum(
+      shares.flatMap((s) => {
+        const back = backs.get(s.source);
+        return back?.known.state === "berechnet" &&
+          s.known.state === "berechnet"
+          ? [product([s.known, back.known])]
+          : [];
+      }),
+    );
+    if (!backs.size)
+      return shares.map((share) => ({
+        share,
+        own: [] as OwnPart[],
+        deducted: false,
+        isOpen: false,
+      }));
+    /** Nobody outside the circle is known to own anything. */
+    const closed =
+      own.state === "berechnet" &&
+      (!greater(whole, own.value) || !greater(whole, own.max));
+    const grown = own.state === "berechnet" && !closed ? growth(own) : wholly;
+    /** If only the range of a rounded quote reaches the whole, nothing is said. */
+    const part: OwnPart[] =
+      own.state === "berechnet" &&
+      own.value.numerator > 0n &&
+      (!closed || !greater(whole, own.value))
+        ? [
+            {
+              at: id,
+              through: [...reach(id, below)].filter(
+                (other) => other !== id && circle.has(other),
+              ),
+              share: closed ? wholly : own,
+              except: [],
+              open:
+                !closed &&
+                [...backs.values()].some(
+                  (back) => back.total.state !== "berechnet",
+                ),
+            },
+          ]
+        : [];
+    return shares.map((share) => {
+      const back = backs.get(share.source);
+      const isOpen = !!back && (closed || back.total.state !== "berechnet");
+      /** Of an owner in the circle only what does not come back. */
+      const kept = !back
+        ? wholly
+        : closed
+          ? unrecorded
+          : isOpen
+            ? outside(share.source, id)
+            : rest(back.total);
+      const settle = (s: Share) =>
+        s.state !== "berechnet"
+          ? s
+          : kept.state === "berechnet"
+            ? product([s, kept, grown])
+            : kept;
+      const [total, known] = [share.total, share.known].map(settle);
+      return {
+        share: { ...share, total: isOpen ? unsettled : total, known },
+        own: part,
+        deducted: !!back && part.length > 0,
+        isOpen,
+      };
+    });
+  }
+  /** What is certain to belong to others than this institution. */
+  const outside = (id: string, other: string) =>
+    sum(
+      holdings(id)
+        .filter((r) => !openReason(r, true) && !upstream(r.source).has(other))
+        .map((r) => measure(r).share),
+    );
   /**
    * An institution between the owners at the end of the chain and all that it holds.
    * Links between them are skipped, their part remains in the shares.
@@ -710,21 +1008,28 @@ export function capitalShares(
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
-      paths.some((p) => p.steps.length > 1);
+      paths.some((p) => p.steps.length > 1 || p.own.length > 0);
+    const divided = ownersOf(
+      id,
+      [...last].map((source) => upwards.calculate(source, id)),
+    );
     const stakes = [
-      ...[...last].map((source) => {
-        const share = upwards.calculate(source, id);
+      ...divided.map(({ share, own, deducted, isOpen }) => {
+        const { source } = share;
         const all = calculate(source, id);
         return {
           source,
           target: id,
           share,
-          indirect: isIndirect(share),
+          own,
+          deducted,
+          indirect: isIndirect(share) || own.length > 0,
           /** The holder has more or unsettled shares behind other ends. */
           partial:
-            share.total.state === "berechnet" &&
-            (all.paths.length > share.paths.length ||
-              all.total.state === "offen"),
+            isOpen ||
+            (share.total.state === "berechnet" &&
+              (all.paths.length > share.paths.length ||
+                all.total.state === "offen")),
           /** The ends that stand for the rest. */
           elsewhere: [
             ...new Set(
@@ -746,6 +1051,8 @@ export function capitalShares(
             source: id,
             target,
             share,
+            own: firstOwn(share.paths),
+            deducted: false,
             indirect: isIndirect(share),
             partial: false,
             elsewhere: [] as string[],
@@ -781,7 +1088,7 @@ export function capitalShares(
     trustees,
     calculate,
     capitalNet,
-    wholeShare: calculated(whole),
+    wholeShare: wholly,
     sponsorships: connections.filter((r) =>
       r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
     ),

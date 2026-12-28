@@ -376,8 +376,6 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await expect(toggle).toHaveCount(1);
   await choose("Land Niedersachsen");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
-  await page.getByRole("button", { name: "Länderübersicht" }).click();
-  await expect(toggle).toHaveCount(0);
 
   const historical = new URL(url);
   historical.searchParams.set("datenstand", "nordlb-2025-12-31");

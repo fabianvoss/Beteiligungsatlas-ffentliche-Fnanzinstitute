@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
+import { snapshotOf } from "./example.ts";
+import { renderAtlas } from "./render.ts";
 import { pathToFileURL } from "node:url";
 import {
   onWay,
@@ -272,6 +274,62 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
   await link(page, "SVBW", "LBBW").click();
   await expect(wayResult(page)).toBeVisible();
   await expect(wayResult(page)).not.toContainText("ohne den Teil");
+});
+
+test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
+  page,
+}) => {
+  const own =
+    "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
+  const panel = page.getByRole("dialog");
+  await open(page, "Helaba");
+  await show(page, "Vermögen");
+  await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
+  await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
+  await expect(wayResult(page)).toContainText(
+    `${own}, das erhöht den Anteil der übrigen Eigentümer.`,
+  );
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+  await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+
+  // An owner in the circle has less than its quote, the calculation says why.
+  await link(page, "SGVHT", "Helaba").dispatchEvent("click");
+  const deducted = `${own}, dieser Teil zählt bei SGVHT nicht mit und verteilt sich auf alle Eigentümer.`;
+  await expect(wayResult(page)).toContainText("Gesamtanteil45,79 %");
+  await expect(wayResult(page)).toContainText(deducted);
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+  await expect(panel).toContainText(`Im Netz um Helaba: 45,79 %. ${deducted}`);
+  await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
+
+  // This way passes two institutions of the same circle. One sentence is enough.
+  await page.keyboard.press("Escape");
+  await open(page, "Land Hessen");
+  await show(page, "Vermögen");
+  await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
+  await expect(wayResult(page)).toContainText(own);
+  await expect(wayResult(page)).not.toContainText("SGVHT hält");
+});
+
+test("Ein Kreis ohne Eigentümer außerhalb bleibt offen und nennt den Grund", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  await renderAtlas(
+    page,
+    snapshotOf([
+      ["Holding", "Bank", "100/100"],
+      ["Bank", "Holding", "100/100"],
+    ]),
+  );
+  await open(page, "Bank");
+  await show(page, "Vermögen");
+  await link(page, "Holding", "Bank").first().dispatchEvent("click");
+  await expect(wayResult(page)).toContainText("offen");
+  await expect(wayResult(page)).toContainText(
+    "Bank hält über Holding 100 % an sich selbst, außerhalb davon ist kein Eigentümer bekannt.",
+  );
 });
 
 test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den Stimmen", async ({

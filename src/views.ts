@@ -8,6 +8,7 @@ import {
   sum,
   unsettled,
   type CapitalNet,
+  type OwnPart,
   type Share,
   type ShareCore,
 } from "./shares.ts";
@@ -54,6 +55,10 @@ export type ViewStake = {
   principals: string[];
   /** Ends that stand for the rest of the holder's share. */
   elsewhere: string[];
+  /** What institutions on the way hold in themselves by way of circles. */
+  own: OwnPart[];
+  /** Whether that part runs over the source and is taken off its share. */
+  deducted: boolean;
   /** The way down from the source to the target. */
   steps: WayStep[];
   /** Only by influence. */
@@ -285,6 +290,8 @@ export function netViews(core: ShareCore) {
         via,
         principals: principalsOf(source),
         elsewhere: [],
+        own: [],
+        deducted: false,
         steps: distinct([
           ...links.map((h) => stepOf(h, h.at)),
           ...parts.map((p) => stepOf(p.row, end)),
@@ -398,6 +405,8 @@ export function netViews(core: ShareCore) {
     trustee?: string;
     partial: boolean;
     elsewhere: string[];
+    own: OwnPart[];
+    deducted: boolean;
     kinds: RelationshipKind[];
   };
   function merge(
@@ -412,7 +421,13 @@ export function netViews(core: ShareCore) {
     const partial = rest.length > 0 || parts.some((p) => p.partial);
     const paths = shares.flatMap((s) => s.paths);
     const via = unique(parts.flatMap((p) => (p.trustee ? [p.trustee] : [])));
-    const indirect = via.length > 0 || paths.some((p) => p.steps.length > 1);
+    const own = [
+      ...new Map(
+        parts.flatMap((p) => p.own).map((o): [string, OwnPart] => [o.at, o]),
+      ).values(),
+    ];
+    const indirect =
+      via.length > 0 || own.length > 0 || paths.some((p) => p.steps.length > 1);
     return {
       source,
       target,
@@ -429,6 +444,8 @@ export function netViews(core: ShareCore) {
       via,
       principals: principalsOf(source),
       elsewhere: unique([...parts.flatMap((p) => p.elsewhere), ...rest]),
+      own,
+      deducted: parts.some((p) => p.deducted),
       steps: distinct([
         ...via.map((trustee) => ({
           from: source,
@@ -471,6 +488,8 @@ export function netViews(core: ShareCore) {
               trustee: principal && s.source,
               partial: s.partial,
               elsewhere: s.elsewhere,
+              own: s.own,
+              deducted: s.deducted,
               kinds: kindsOf(s.share),
             },
           ];
@@ -492,6 +511,8 @@ export function netViews(core: ShareCore) {
                 trustee,
                 partial: false,
                 elsewhere: [],
+                own: s.own,
+                deducted: s.deducted,
                 kinds: kindsOf(s.share),
               },
             ]),
