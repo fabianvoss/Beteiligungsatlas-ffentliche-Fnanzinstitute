@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { atlas, regionalOverview } from "../src/model.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import { evidence, example } from "./example.ts";
+import nrwData from "../data/nordrhein-westfalen-2025-12-31.json" with { type: "json" };
 import { loadSparkassenUniverse } from "../src/sparkassen.ts";
 import rheinland from "../data/universe/sparkassen-nordrhein-westfalen-rsgv-2025-12-31.json" with { type: "json" };
 import westfalen from "../data/universe/sparkassen-nordrhein-westfalen-svwl-2025-12-31.json" with { type: "json" };
@@ -25,15 +26,6 @@ const areas = [
 test("Die beiden Verbandsgebiete decken 70 verschiedene Sparkassen in NRW ab", () => {
   const ranks = new Set<number>();
   const ids = new Set<string>();
-  const open = new Map([
-    ["sparkasse-lemgo", "zv-sparkasse-lemgo"],
-    [
-      "sparkasse-bad-oeynhausen-porta-westfalica",
-      "zv-sparkasse-bad-oeynhausen-porta-westfalica",
-    ],
-    ["stadtsparkasse-rheine", "stadt-rheine"],
-    ["stadtsparkasse-lengerich", "stadt-lengerich"],
-  ]);
   let confirmed = 0;
   const nrw = regionalOverview!.regions.find((r) => r.id === "nw")!;
   for (const { association, region, universe, count } of areas) {
@@ -61,29 +53,11 @@ test("Die beiden Verbandsgebiete decken 70 verschiedene Sparkassen in NRW ab", (
       const memberProofs = membership.roles.find(
         (role) => role.value === "Mitgliedschaft",
       )!.evidence;
-      let holderProofs;
-      if (open.has(profile.id)) {
-        assert.equal(profile.holders.length, 0, entry.name);
-        const pending = profile.pending.find(
-          (r) => r.target === profile.id && r.source === open.get(profile.id),
-        );
-        assert.ok(pending?.open, entry.name);
-        assert.equal(pending.role?.declared, "Trägerschaft", entry.name);
-        assert.equal(pending.role.value, null, entry.name);
-        assert.deepEqual(pending.role.evidence, [], entry.name);
-        holderProofs = pending.context;
-        assert.ok(
-          holderProofs.some((item) => item.asOf),
-          entry.name,
-        );
-        open.delete(profile.id);
-      } else {
-        assert.equal(profile.holders.length, 1, entry.name);
-        holderProofs = profile.holders[0].roles.find(
-          (role) => role.value === "Trägerschaft",
-        )!.evidence;
-        confirmed++;
-      }
+      assert.equal(profile.holders.length, 1, entry.name);
+      const holderProofs = profile.holders[0].roles.find(
+        (role) => role.value === "Trägerschaft",
+      )!.evidence;
+      confirmed++;
       assert.ok(memberProofs.length && holderProofs.length, entry.name);
       for (const item of [...memberProofs, ...holderProofs]) {
         assert.ok(item.location && item.extract, entry.name);
@@ -93,11 +67,10 @@ test("Die beiden Verbandsgebiete decken 70 verschiedene Sparkassen in NRW ab", (
   }
   assert.equal(ranks.size, 70);
   assert.equal(ids.size, 70);
-  assert.equal(confirmed, 66);
-  assert.equal(open.size, 0);
+  assert.equal(confirmed, 70);
 });
 
-test("Eine offene Mitgliedschaft und undatierte Hinweise ersetzen keinen Trägerbeleg", () => {
+test("Auch datierte offene Trägerschaften ersetzen keinen belegten Träger im Grundgesamtheitsabgleich", () => {
   const universe = {
     asOf: example.asOf,
     checked: example.updated,
@@ -148,7 +121,7 @@ test("Eine offene Mitgliedschaft und undatierte Hinweise ersetzen keinen Träger
       universe,
       area,
     );
-  assert.equal(check("Trägerschaft", "2024-12-31").found, 1);
+  assert.throws(() => check("Trägerschaft", "2024-12-31"), /Bank A/);
   assert.throws(() => check("Mitgliedschaft", "2024-12-31"), /Bank A/);
   assert.throws(() => check("Trägerschaft"), /Bank A/);
 });
@@ -185,4 +158,117 @@ test("Für Paderborn und Höxter gelten die festen Brüche, die Verteilung in Li
     atlas.profile("sparkasse-paderborn-detmold-hoexter").seats?.value,
     "Detmold und Paderborn",
   );
+});
+
+test("Die belegte Stimmenverteilung verhindert nur bei Einfluss die Zurechnung der Zweckverbandsanteile", () => {
+  for (const [member, association, bank, bp] of [
+    [
+      "stadt-gummersbach",
+      "zv-sparkasse-gummersbach",
+      "sparkasse-gummersbach",
+      5090,
+    ],
+    [
+      "stadt-luenen",
+      "zv-sparkasse-an-der-lippe",
+      "sparkasse-an-der-lippe",
+      5504,
+    ],
+  ] as const) {
+    const relation = atlas.relationship(member + "-" + association);
+    assert.equal(relation.noVotingMajority?.value, true);
+    assert.ok(relation.noVotingMajority.evidence.length >= 2);
+    const influence = atlas.influenceNet(bank);
+    assert.ok(
+      influence.stakes.some(
+        (s) =>
+          s.source === association && s.target === bank && s.total.bp === 10000,
+      ),
+    );
+    assert.ok(
+      !influence.stakes.some((s) => s.source === member && s.target === bank),
+    );
+    const outgoing = atlas.influenceNet(member);
+    assert.ok(
+      outgoing.stakes.some(
+        (s) =>
+          s.target === association && s.source === member && s.total.bp === bp,
+      ),
+    );
+    assert.ok(
+      !outgoing.stakes.some((s) => s.target === bank && s.source === member),
+    );
+    assert.equal(atlas.capitalShare(member, bank).total.bp, bp);
+  }
+});
+
+test("Alle 352 NRW-Institutionen haben je einen belegten Sitz und eine Länderzuordnung", () => {
+  const counts = { Bank: 70, Verband: 42, Kommune: 240 };
+  for (const [kind, count] of Object.entries(counts)) {
+    const institutions = nrwData.institutions.filter((i) => i.kind === kind);
+    assert.equal(institutions.length, count);
+    for (const i of institutions) {
+      const profile = atlas.profile(i.id);
+      assert.ok(profile.seats?.value && profile.seats.evidence.length, i.id);
+      assert.ok(
+        profile.lands.length && profile.lands.every((l) => l === "nw"),
+        i.id,
+      );
+    }
+  }
+});
+
+test("Die ergänzende Belegprüfung schließt die vier Trägerschaftslücken und belegt weitere feste Anteile", () => {
+  for (const [holder, bank] of [
+    ["zv-sparkasse-lemgo", "sparkasse-lemgo"],
+    [
+      "zv-sparkasse-bad-oeynhausen-porta-westfalica",
+      "sparkasse-bad-oeynhausen-porta-westfalica",
+    ],
+    ["stadt-rheine", "stadtsparkasse-rheine"],
+    ["stadt-lengerich", "stadtsparkasse-lengerich"],
+  ]) {
+    const relation = atlas.relationship(holder + "-" + bank);
+    assert.ok(
+      relation.soleHolder &&
+        relation.roles.some(
+          (r) => r.value === "Trägerschaft" && r.evidence.length,
+        ),
+    );
+  }
+  for (const [member, target, bp] of [
+    ["sparkasse-krefeld", "rsgv", 521],
+    ["sparkasse-muelheim-an-der-ruhr", "rsgv", 164],
+    ["stadtsparkasse-haan-rheinl", "rsgv", 33],
+    ["stadtsparkasse-langenfeld-rhld", "rsgv", 90],
+    ["stadtsparkasse-rheine", "svwl", 76],
+  ] as const)
+    assert.equal(atlas.relationship(member + "-" + target).bp, bp);
+  for (const [member, target, bp] of [
+    ["stadt-aachen", "zv-sparkasse-aachen", 5000],
+    ["staedteregion-aachen", "zv-sparkasse-aachen", 5000],
+    [
+      "stadt-bad-oeynhausen",
+      "zv-sparkasse-bad-oeynhausen-porta-westfalica",
+      6300,
+    ],
+    [
+      "stadt-porta-westfalica",
+      "zv-sparkasse-bad-oeynhausen-porta-westfalica",
+      3700,
+    ],
+    ["kreis-minden-luebbecke", "zv-sparkasse-minden-luebbecke", 4900],
+    ["stadt-minden", "zv-sparkasse-minden-luebbecke", 4200],
+    ["stadt-petershagen", "zv-sparkasse-minden-luebbecke", 900],
+  ] as const)
+    assert.equal(atlas.relationship(member + "-" + target).associationBp, bp);
+  for (const member of [
+    "stadt-bad-berleburg",
+    "stadt-bad-laasphe",
+    "gemeinde-erndtebrueck",
+  ]) {
+    const relation = atlas.relationship(member + "-zv-sparkasse-wittgenstein");
+    assert.ok(relation.kinds.includes("Mitgliedschaft"));
+    assert.equal(relation.associationBp, null);
+  }
 });

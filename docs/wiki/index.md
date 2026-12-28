@@ -27,7 +27,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Recherche
 
-- [Nordrhein-Westfalen](../research/nordrhein-westfalen.md): Abgleich von 70 Sparkassen, Träger und offene Verbandsanteile (#32, 27.12.2026)
+- [Nordrhein-Westfalen](../research/nordrhein-westfalen.md): Abgleich von 70 Sparkassen, unmittelbare Träger, 352 belegte Sitze und offene Verbandsanteile (#32, 28.12.2026)
 - [Saarland](../research/saarland.md): sechs Sparkassen, SIKB, LBS Saar, SAARLAND Feuerversicherung und offene Anteile (#127)
 
 - [FIDES und Sicherungssystem](../research/sicherungssystem-fides.md): Rechtsnatur, Träger, Fonds, Treugeber und gewählte Darstellung (#11, ADR-0008)

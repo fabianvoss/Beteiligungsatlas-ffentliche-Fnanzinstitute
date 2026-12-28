@@ -223,7 +223,11 @@ export function layoutWay(
   const links = edges.map((e) => [index.get(e.from)!, index.get(e.to)!]);
   const wide = Math.max(...nodes.map((node) => node.width));
   /** From one level to the next: a line is long enough for its figure. */
-  const step = down ? 84 : Math.max(124, wide + 24);
+  const figureWidth = Math.max(0, ...edges.map((e) => e.figure ?? 0));
+  const diameter = Math.max(...nodes.map((node) => node.radius * 2));
+  const step = down
+    ? 84
+    : Math.max(124, wide + 24, figureWidth + diameter + 24);
   const grid = down ? 13 : 11;
   /** Beside its symbol on an upright screen, below it on a wide one. */
   const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];

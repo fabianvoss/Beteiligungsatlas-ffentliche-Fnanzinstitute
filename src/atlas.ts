@@ -49,7 +49,7 @@ const conflict = z.strictObject({
   }),
 });
 export type SourceConflict = z.output<typeof conflict>;
-function factInput<T>(value: z.ZodType<T>) {
+function fact<T>(value: z.ZodType<T>) {
   return z
     .strictObject({ value, evidence, conflict: conflict.optional() })
     .refine(
@@ -58,20 +58,11 @@ function factInput<T>(value: z.ZodType<T>) {
         new Set(f.evidence.map((e) => JSON.stringify([e.source, e.location])))
           .size >= 2,
       "Ein Quellenkonflikt benötigt mindestens zwei Fundstellen",
-    );
-}
-function provenValue<T>(f: {
-  value: T;
-  evidence: Evidence;
-  conflict?: SourceConflict;
-}) {
-  return f.evidence.length && !f.conflict ? f.value : null;
-}
-function fact<T>(value: z.ZodType<T>) {
-  return factInput(value).transform((f) => ({
-    ...f,
-    value: provenValue(f),
-  }));
+    )
+    .transform((f) => ({
+      ...f,
+      value: f.evidence.length && !f.conflict ? f.value : null,
+    }));
 }
 const money = fact(
   z
@@ -116,12 +107,6 @@ const role = z.enum([
   "Komplementärstellung",
 ]);
 export type InstitutionalRole = z.infer<typeof role>;
-// Keep the declared role for open questions. Only a proven role enters the network.
-const roleFact = factInput(role).transform((f) => ({
-  ...f,
-  declared: f.value,
-  value: provenValue(f),
-}));
 export const relationshipKinds = [
   ...role.options,
   "Kapitalbeteiligung",
@@ -152,8 +137,8 @@ const relationship = z
     id: text,
     source: text,
     target: text,
-    role: roleFact.optional(),
-    roles: z.array(roleFact).default([]),
+    role: fact(role).optional(),
+    roles: z.array(fact(role)).default([]),
     capitalParticipation: fact(z.literal(true)).optional(),
     capital: money.optional(),
     quote: fact(z.int().min(0).max(10000)).optional(),
@@ -170,6 +155,8 @@ const relationship = z
     associationShare: fact(associationShare.nullable()).optional(),
     /** The source prints the Verbandsanteil rounded to the given quotePrecision. */
     roundedShare: z.literal(true).optional(),
+    /** A documented financial majority in a Sparkassenzweckverband without a majority of votes (ADR-0009). */
+    noVotingMajority: fact(z.literal(true)).optional(),
     /** The evidence of the Trägerschaft names this holder as the only one. */
     soleHolder: z.literal(true).optional(),
     note: fact(text).optional(),
@@ -319,6 +306,21 @@ function validate(data: Snapshot) {
       )
     )
       throw Error("Verbandsanteil ohne Mitgliedschaft: " + r.id);
+    if (r.noVotingMajority) {
+      const share = r.associationShare?.value;
+      if (
+        !share ||
+        share.numerator * 2n <= share.denominator ||
+        !r.roles.some((role) => role.value === "Mitgliedschaft") ||
+        !institutions.some(
+          (i) => i.id === r.target && i.type === "Sparkassenzweckverband",
+        )
+      )
+        throw Error(
+          "Stimmenmehrheitsausnahme ohne belegten Mehrheitsanteil am Sparkassenzweckverband: " +
+            r.id,
+        );
+    }
     if (r.soleHolder) {
       if (units.has(r.target))
         throw Error("Unselbstständige Einheit mit alleinigem Träger: " + r.id);
@@ -386,6 +388,7 @@ function validate(data: Snapshot) {
       r.quote,
       r.combined,
       r.associationShare,
+      r.noVotingMajority,
     ])
       checkFact(value);
     check(r.note?.evidence, true);

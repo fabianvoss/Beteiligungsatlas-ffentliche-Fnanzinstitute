@@ -38,6 +38,39 @@
       ]
     },
     {
+      "id": "Ahlen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3252",
+          "extract": "05 · 5 · 70 · 0004 · 004 · Ahlen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Altena",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3487",
+          "extract": "05 · 9 · 62 · 0004 · 004 · Altena, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Altenberge",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3203",
+          "extract": "05 · 5 · 66 · 0004 · 004 · Altenberge"
+        }
+      ]
+    },
+    {
       "id": "Altenburg",
       "land": "th",
       "evidence": [
@@ -56,6 +89,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14100",
           "extract": "14 · 5 · 21 · 0020 · 020 · Annaberg-Buchholz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Anröchte",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3556",
+          "extract": "05 · 9 · 74 · 0004 · 004 · Anröchte"
+        }
+      ]
+    },
+    {
+      "id": "Arnsberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3462",
+          "extract": "05 · 9 · 58 · 0004 · 004 · Arnsberg, Stadt"
         }
       ]
     },
@@ -115,6 +170,17 @@
       ]
     },
     {
+      "id": "Bad Laasphe",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3545",
+          "extract": "05 · 9 · 70 · 0028 · 028 · Bad Laasphe, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Oeynhausen",
       "land": "nw",
       "evidence": [
@@ -148,6 +214,50 @@
       ]
     },
     {
+      "id": "Bad Salzuflen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3352",
+          "extract": "05 · 7 · 66 · 0008 · 008 · Bad Salzuflen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Sassendorf",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3558",
+          "extract": "05 · 9 · 74 · 0008 · 008 · Bad Sassendorf"
+        }
+      ]
+    },
+    {
+      "id": "Balve",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3489",
+          "extract": "05 · 9 · 62 · 0008 · 008 · Balve, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Barntrup",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3354",
+          "extract": "05 · 7 · 66 · 0012 · 012 · Barntrup, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Barsinghausen",
       "land": "ni",
       "evidence": [
@@ -170,6 +280,28 @@
       ]
     },
     {
+      "id": "Beckum",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3254",
+          "extract": "05 · 5 · 70 · 0008 · 008 · Beckum, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Beelen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3256",
+          "extract": "05 · 5 · 70 · 0012 · 012 · Beelen"
+        }
+      ]
+    },
+    {
       "id": "Bensheim",
       "land": "he",
       "evidence": [
@@ -181,6 +313,28 @@
       ]
     },
     {
+      "id": "Bergheim",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2968",
+          "extract": "05 · 3 · 62 · 0008 · 008 · Bergheim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bergisch Gladbach",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3058",
+          "extract": "05 · 3 · 78 · 0004 · 004 · Bergisch Gladbach, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bergkamen",
       "land": "nw",
       "evidence": [
@@ -188,6 +342,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3585",
           "extract": "05 · 9 · 78 · 0004 · 004 · Bergkamen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bergneustadt",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3031",
+          "extract": "05 · 3 · 74 · 0004 · 004 · Bergneustadt, Stadt"
         }
       ]
     },
@@ -214,6 +379,17 @@
       ]
     },
     {
+      "id": "Bestwig",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3464",
+          "extract": "05 · 9 · 58 · 0008 · 008 · Bestwig"
+        }
+      ]
+    },
+    {
       "id": "Bielefeld",
       "land": "nw",
       "evidence": [
@@ -225,6 +401,17 @@
       ]
     },
     {
+      "id": "Billerbeck",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3161",
+          "extract": "05 · 5 · 58 · 0008 · 008 · Billerbeck, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bitterfeld-Wolfen",
       "land": "st",
       "evidence": [
@@ -232,6 +419,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14869",
           "extract": "15 · 0 · 82 · 0015 · 015 · Bitterfeld-Wolfen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Blomberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3356",
+          "extract": "05 · 7 · 66 · 0016 · 016 · Blomberg, Stadt"
         }
       ]
     },
@@ -280,6 +478,17 @@
       ]
     },
     {
+      "id": "Borken",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3128",
+          "extract": "05 · 5 · 54 · 0012 · 012 · Borken, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Borken (Hessen)",
       "land": "he",
       "evidence": [
@@ -324,6 +533,17 @@
       ]
     },
     {
+      "id": "Breckerfeld",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3443",
+          "extract": "05 · 9 · 54 · 0004 · 004 · Breckerfeld, Hansestadt"
+        }
+      ]
+    },
+    {
       "id": "Bremen",
       "land": "hb",
       "evidence": [
@@ -342,6 +562,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2752",
           "extract": "04 · 0 · 12 · 0000 · 000 · Bremerhaven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Brilon",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3466",
+          "extract": "05 · 9 · 58 · 0012 · 012 · Brilon, Stadt"
         }
       ]
     },
@@ -368,6 +599,17 @@
       ]
     },
     {
+      "id": "Bönen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3587",
+          "extract": "05 · 9 · 78 · 0008 · 008 · Bönen"
+        }
+      ]
+    },
+    {
       "id": "Bückeburg",
       "land": "ni",
       "evidence": [
@@ -379,6 +621,28 @@
       ]
     },
     {
+      "id": "Bünde",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3310",
+          "extract": "05 · 7 · 58 · 0004 · 004 · Bünde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Castrop-Rauxel",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3182",
+          "extract": "05 · 5 · 62 · 0004 · 004 · Castrop-Rauxel, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Chemnitz",
       "land": "sn",
       "evidence": [
@@ -386,6 +650,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14095",
           "extract": "14 · 5 · 11 · 0000 · 000 · Chemnitz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Coesfeld",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3163",
+          "extract": "05 · 5 · 58 · 0012 · 012 · Coesfeld, Stadt"
         }
       ]
     },
@@ -423,6 +698,28 @@
       ]
     },
     {
+      "id": "Datteln",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3184",
+          "extract": "05 · 5 · 62 · 0008 · 008 · Datteln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Delbrück",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3414",
+          "extract": "05 · 7 · 74 · 0020 · 020 · Delbrück, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Dessau-Roßlau",
       "land": "st",
       "evidence": [
@@ -456,6 +753,28 @@
       ]
     },
     {
+      "id": "Dinslaken",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2879",
+          "extract": "05 · 1 · 70 · 0008 · 008 · Dinslaken, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Dorsten",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3186",
+          "extract": "05 · 5 · 62 · 0012 · 012 · Dorsten, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Dortmund",
       "land": "nw",
       "evidence": [
@@ -467,6 +786,17 @@
       ]
     },
     {
+      "id": "Drensteinfurt",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3258",
+          "extract": "05 · 5 · 70 · 0016 · 016 · Drensteinfurt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Dresden",
       "land": "sn",
       "evidence": [
@@ -474,6 +804,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14422",
           "extract": "14 · 6 · 12 · 0000 · 000 · Dresden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Drolshagen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3520",
+          "extract": "05 · 9 · 66 · 0008 · 008 · Drolshagen, Stadt"
         }
       ]
     },
@@ -599,6 +940,61 @@
       ]
     },
     {
+      "id": "Emmerich am Rhein",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2789",
+          "extract": "05 · 1 · 54 · 0008 · 008 · Emmerich am Rhein, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Emsdetten",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3205",
+          "extract": "05 · 5 · 66 · 0008 · 008 · Emsdetten, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ennepetal",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3445",
+          "extract": "05 · 9 · 54 · 0008 · 008 · Ennepetal, Stadt der Kluterthöhle"
+        }
+      ]
+    },
+    {
+      "id": "Ennigerloh",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3260",
+          "extract": "05 · 5 · 70 · 0020 · 020 · Ennigerloh, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ense",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3560",
+          "extract": "05 · 9 · 74 · 0012 · 012 · Ense"
+        }
+      ]
+    },
+    {
       "id": "Erbach",
       "land": "he",
       "evidence": [
@@ -632,6 +1028,28 @@
       ]
     },
     {
+      "id": "Erndtebrück",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3537",
+          "extract": "05 · 9 · 70 · 0012 · 012 · Erndtebrück"
+        }
+      ]
+    },
+    {
+      "id": "Erwitte",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3562",
+          "extract": "05 · 9 · 74 · 0016 · 016 · Erwitte, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Eschwege",
       "land": "he",
       "evidence": [
@@ -639,6 +1057,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4455",
           "extract": "06 · 6 · 36 · 0003 · 003 · Eschwege, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Eslohe (Sauerland)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3468",
+          "extract": "05 · 9 · 58 · 0016 · 016 · Eslohe (Sauerland)"
         }
       ]
     },
@@ -672,6 +1101,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 451",
           "extract": "01 · 0 · 55 · 0012 · 012 · Eutin, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Everswinkel",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3262",
+          "extract": "05 · 5 · 70 · 0024 · 024 · Everswinkel"
+        }
+      ]
+    },
+    {
+      "id": "Finnentrop",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3522",
+          "extract": "05 · 9 · 66 · 0012 · 012 · Finnentrop"
         }
       ]
     },
@@ -731,6 +1182,17 @@
       ]
     },
     {
+      "id": "Freudenberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3539",
+          "extract": "05 · 9 · 70 · 0016 · 016 · Freudenberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Friedberg",
       "land": "he",
       "evidence": [
@@ -738,6 +1200,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3957",
           "extract": "06 · 4 · 40 · 0008 · 008 · Friedberg (Hessen), Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Fröndenberg/Ruhr",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3589",
+          "extract": "05 · 9 · 78 · 0012 · 012 · Fröndenberg/Ruhr, Stadt"
         }
       ]
     },
@@ -782,6 +1255,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15196",
           "extract": "16 · 0 · 52 · 0000 · 000 · Gera, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Geseke",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3564",
+          "extract": "05 · 9 · 74 · 0020 · 020 · Geseke, Stadt"
         }
       ]
     },
@@ -841,6 +1325,17 @@
       ]
     },
     {
+      "id": "Goch",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2793",
+          "extract": "05 · 1 · 54 · 0016 · 016 · Goch, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Gotha",
       "land": "th",
       "evidence": [
@@ -874,6 +1369,17 @@
       ]
     },
     {
+      "id": "Greven",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3207",
+          "extract": "05 · 5 · 66 · 0012 · 012 · Greven, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Grimma",
       "land": "sn",
       "evidence": [
@@ -881,6 +1387,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14741",
           "extract": "14 · 7 · 29 · 0160 · 160 · Grimma, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gronau (Westf.)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3132",
+          "extract": "05 · 5 · 54 · 0020 · 020 · Gronau (Westf.), Stadt"
         }
       ]
     },
@@ -984,6 +1501,39 @@
       ]
     },
     {
+      "id": "Hallenberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3470",
+          "extract": "05 · 9 · 58 · 0020 · 020 · Hallenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Haltern am See",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3190",
+          "extract": "05 · 5 · 62 · 0016 · 016 · Haltern am See, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Halver",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3491",
+          "extract": "05 · 9 · 62 · 0012 · 012 · Halver, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hamburg",
       "land": "hh",
       "evidence": [
@@ -1028,6 +1578,17 @@
       ]
     },
     {
+      "id": "Hamminkeln",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2881",
+          "extract": "05 · 1 · 70 · 0012 · 012 · Hamminkeln, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hanau",
       "land": "he",
       "evidence": [
@@ -1050,6 +1611,17 @@
       ]
     },
     {
+      "id": "Hattingen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3449",
+          "extract": "05 · 9 · 54 · 0016 · 016 · Hattingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hattingen Ruhr",
       "land": "nw",
       "evidence": [
@@ -1068,6 +1640,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 24",
           "extract": "01 · 0 · 51 · 0044 · 044 · Heide, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heiligenhaus",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2824",
+          "extract": "05 · 1 · 58 · 0012 · 012 · Heiligenhaus, Stadt"
         }
       ]
     },
@@ -1105,6 +1688,17 @@
       ]
     },
     {
+      "id": "Herdecke",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3451",
+          "extract": "05 · 9 · 54 · 0020 · 020 · Herdecke, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Herford",
       "land": "nw",
       "evidence": [
@@ -1127,6 +1721,39 @@
       ]
     },
     {
+      "id": "Herscheid",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3495",
+          "extract": "05 · 9 · 62 · 0020 · 020 · Herscheid"
+        }
+      ]
+    },
+    {
+      "id": "Herten",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3192",
+          "extract": "05 · 5 · 62 · 0020 · 020 · Herten, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hilchenbach",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3541",
+          "extract": "05 · 9 · 70 · 0020 · 020 · Hilchenbach, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hildburghausen",
       "land": "th",
       "evidence": [
@@ -1134,6 +1761,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15568",
           "extract": "16 · 0 · 69 · 0024 · 024 · Hildburghausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hilden",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2826",
+          "extract": "05 · 1 · 58 · 0016 · 016 · Hilden, Stadt"
         }
       ]
     },
@@ -1149,6 +1787,17 @@
       ]
     },
     {
+      "id": "Holzwickede",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3591",
+          "extract": "05 · 9 · 78 · 0016 · 016 · Holzwickede"
+        }
+      ]
+    },
+    {
       "id": "Homburg",
       "land": "sl",
       "evidence": [
@@ -1160,6 +1809,39 @@
       ]
     },
     {
+      "id": "Hopsten",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3211",
+          "extract": "05 · 5 · 66 · 0020 · 020 · Hopsten"
+        }
+      ]
+    },
+    {
+      "id": "Horn-Bad Meinberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3364",
+          "extract": "05 · 7 · 66 · 0032 · 032 · Horn-Bad Meinberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Horstmar",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3213",
+          "extract": "05 · 5 · 66 · 0024 · 024 · Horstmar, Stadt der Burgmannshöfe"
+        }
+      ]
+    },
+    {
       "id": "Husum",
       "land": "sh",
       "evidence": [
@@ -1167,6 +1849,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 298",
           "extract": "01 · 0 · 54 · 0056 · 056 · Husum, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hörstel",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3209",
+          "extract": "05 · 5 · 66 · 0016 · 016 · Hörstel, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Höxter",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3337",
+          "extract": "05 · 7 · 62 · 0020 · 020 · Höxter, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hünxe",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2883",
+          "extract": "05 · 1 · 70 · 0016 · 016 · Hünxe"
         }
       ]
     },
@@ -1215,6 +1930,17 @@
       ]
     },
     {
+      "id": "Isselburg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3138",
+          "extract": "05 · 5 · 54 · 0032 · 032 · Isselburg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Itzehoe",
       "land": "sh",
       "evidence": [
@@ -1237,6 +1963,17 @@
       ]
     },
     {
+      "id": "Kaarst",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2847",
+          "extract": "05 · 1 · 62 · 0016 · 016 · Kaarst, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kaiserslautern",
       "land": "rp",
       "evidence": [
@@ -1244,6 +1981,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6266",
           "extract": "07 · 3 · 12 · 0000 · 000 · Kaiserslautern, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kamen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3593",
+          "extract": "05 · 9 · 78 · 0020 · 020 · Kamen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kamp-Lintfort",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2885",
+          "extract": "05 · 1 · 70 · 0020 · 020 · Kamp-Lintfort, Stadt"
         }
       ]
     },
@@ -1270,6 +2029,17 @@
       ]
     },
     {
+      "id": "Kevelaer",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2801",
+          "extract": "05 · 1 · 54 · 0032 · 032 · Kevelaer, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kiel",
       "land": "sh",
       "evidence": [
@@ -1288,6 +2058,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3499",
           "extract": "05 · 9 · 62 · 0028 · 028 · Kierspe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kirchhundem",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3524",
+          "extract": "05 · 9 · 66 · 0016 · 016 · Kirchhundem"
         }
       ]
     },
@@ -1314,6 +2095,17 @@
       ]
     },
     {
+      "id": "Korschenbroich",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2849",
+          "extract": "05 · 1 · 62 · 0020 · 020 · Korschenbroich, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Krefeld",
       "land": "nw",
       "evidence": [
@@ -1321,6 +2113,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2766",
           "extract": "05 · 1 · 14 · 0000 · 000 · Krefeld, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kreuztal",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3543",
+          "extract": "05 · 9 · 70 · 0024 · 024 · Kreuztal, Stadt"
         }
       ]
     },
@@ -1336,7 +2139,51 @@
       ]
     },
     {
+      "id": "Ladbergen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3217",
+          "extract": "05 · 5 · 66 · 0032 · 032 · Ladbergen"
+        }
+      ]
+    },
+    {
+      "id": "Laer",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3219",
+          "extract": "05 · 5 · 66 · 0036 · 036 · Laer"
+        }
+      ]
+    },
+    {
+      "id": "Lage",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3368",
+          "extract": "05 · 7 · 66 · 0040 · 040 · Lage, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Langenfeld",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2828",
+          "extract": "05 · 1 · 58 · 0020 · 020 · Langenfeld (Rheinland), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Langenfeld (Rheinland)",
       "land": "nw",
       "evidence": [
         {
@@ -1413,6 +2260,17 @@
       ]
     },
     {
+      "id": "Lennestadt",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3526",
+          "extract": "05 · 9 · 66 · 0020 · 020 · Lennestadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Leverkusen",
       "land": "nw",
       "evidence": [
@@ -1420,6 +2278,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2911",
           "extract": "05 · 3 · 16 · 0000 · 000 · Leverkusen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lienen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3223",
+          "extract": "05 · 5 · 66 · 0044 · 044 · Lienen"
         }
       ]
     },
@@ -1435,6 +2304,17 @@
       ]
     },
     {
+      "id": "Lippetal",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3566",
+          "extract": "05 · 9 · 74 · 0024 · 024 · Lippetal"
+        }
+      ]
+    },
+    {
       "id": "Lippstadt",
       "land": "nw",
       "evidence": [
@@ -1442,6 +2322,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3568",
           "extract": "05 · 9 · 74 · 0028 · 028 · Lippstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lotte",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3225",
+          "extract": "05 · 5 · 66 · 0048 · 048 · Lotte"
         }
       ]
     },
@@ -1468,6 +2359,17 @@
       ]
     },
     {
+      "id": "Löhne",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3320",
+          "extract": "05 · 7 · 58 · 0024 · 024 · Löhne, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Lübeck",
       "land": "sh",
       "evidence": [
@@ -1475,6 +2377,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 16",
           "extract": "01 · 0 · 03 · 0000 · 000 · Lübeck, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Lüdenscheid",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3501",
+          "extract": "05 · 9 · 62 · 0032 · 032 · Lüdenscheid, Stadt"
         }
       ]
     },
@@ -1545,6 +2458,39 @@
       ]
     },
     {
+      "id": "Marl",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3194",
+          "extract": "05 · 5 · 62 · 0024 · 024 · Marl, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Marsberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3472",
+          "extract": "05 · 9 · 58 · 0024 · 024 · Marsberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Medebach",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3474",
+          "extract": "05 · 9 · 58 · 0028 · 028 · Medebach, Hansestadt"
+        }
+      ]
+    },
+    {
       "id": "Meinerzhagen",
       "land": "nw",
       "evidence": [
@@ -1589,6 +2535,17 @@
       ]
     },
     {
+      "id": "Menden (Sauerland)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3505",
+          "extract": "05 · 9 · 62 · 0040 · 040 · Menden (Sauerland), Stadt"
+        }
+      ]
+    },
+    {
       "id": "Meppen",
       "land": "ni",
       "evidence": [
@@ -1622,6 +2579,39 @@
       ]
     },
     {
+      "id": "Metelen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3227",
+          "extract": "05 · 5 · 66 · 0052 · 052 · Metelen"
+        }
+      ]
+    },
+    {
+      "id": "Mettingen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3229",
+          "extract": "05 · 5 · 66 · 0056 · 056 · Mettingen"
+        }
+      ]
+    },
+    {
+      "id": "Mettmann",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2830",
+          "extract": "05 · 1 · 58 · 0024 · 024 · Mettmann, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Minden",
       "land": "nw",
       "evidence": [
@@ -1640,6 +2630,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2887",
           "extract": "05 · 1 · 70 · 0024 · 024 · Moers, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Möhnesee",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3570",
+          "extract": "05 · 9 · 74 · 0032 · 032 · Möhnesee"
         }
       ]
     },
@@ -1710,6 +2711,28 @@
       ]
     },
     {
+      "id": "Nachrodt-Wiblingwerde",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3507",
+          "extract": "05 · 9 · 62 · 0044 · 044 · Nachrodt-Wiblingwerde"
+        }
+      ]
+    },
+    {
+      "id": "Netphen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3547",
+          "extract": "05 · 9 · 70 · 0032 · 032 · Netphen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Neubrandenburg",
       "land": "mv",
       "evidence": [
@@ -1721,6 +2744,28 @@
       ]
     },
     {
+      "id": "Neuenkirchen (Kreis Steinfurt)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3231",
+          "extract": "05 · 5 · 66 · 0060 · 060 · Neuenkirchen"
+        }
+      ]
+    },
+    {
+      "id": "Neuenrade",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3509",
+          "extract": "05 · 9 · 62 · 0048 · 048 · Neuenrade, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Neuhardenberg",
       "land": "bb",
       "evidence": [
@@ -1728,6 +2773,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12859",
           "extract": "12 · 0 · 64 · 5412 · 340 · Neuhardenberg"
+        }
+      ]
+    },
+    {
+      "id": "Neukirchen-Vluyn",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2889",
+          "extract": "05 · 1 · 70 · 0028 · 028 · Neukirchen-Vluyn, Stadt"
         }
       ]
     },
@@ -1750,6 +2806,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12544",
           "extract": "10 · 0 · 43 · 0114 · 114 · Neunkirchen, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Neunkirchen (Kreis Siegen-Wittgenstein)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3549",
+          "extract": "05 · 9 · 70 · 0036 · 036 · Neunkirchen"
         }
       ]
     },
@@ -1831,6 +2898,17 @@
       ]
     },
     {
+      "id": "Nordwalde",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3233",
+          "extract": "05 · 5 · 66 · 0064 · 064 · Nordwalde"
+        }
+      ]
+    },
+    {
       "id": "Northeim",
       "land": "ni",
       "evidence": [
@@ -1842,6 +2920,17 @@
       ]
     },
     {
+      "id": "Nümbrecht",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3045",
+          "extract": "05 · 3 · 74 · 0032 · 032 · Nümbrecht"
+        }
+      ]
+    },
+    {
       "id": "Oberhausen",
       "land": "nw",
       "evidence": [
@@ -1849,6 +2938,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2775",
           "extract": "05 · 1 · 19 · 0000 · 000 · Oberhausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ochtrup",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3235",
+          "extract": "05 · 5 · 66 · 0068 · 068 · Ochtrup, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oelde",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3264",
+          "extract": "05 · 5 · 70 · 0028 · 028 · Oelde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oer-Erkenschwick",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3196",
+          "extract": "05 · 5 · 62 · 0028 · 028 · Oer-Erkenschwick, Stadt"
         }
       ]
     },
@@ -1886,6 +3008,17 @@
       ]
     },
     {
+      "id": "Olpe",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3528",
+          "extract": "05 · 9 · 66 · 0024 · 024 · Olpe, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Olpe / Biggesee",
       "land": "nw",
       "evidence": [
@@ -1893,6 +3026,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3528",
           "extract": "05 · 9 · 66 · 0024 · 024 · Olpe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Olsberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3478",
+          "extract": "05 · 9 · 58 · 0036 · 036 · Olsberg, Stadt"
         }
       ]
     },
@@ -1915,6 +3059,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2350",
           "extract": "03 · 4 · 04 · 0000 · 000 · Osnabrück, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ostbevern",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3266",
+          "extract": "05 · 5 · 70 · 0032 · 032 · Ostbevern"
         }
       ]
     },
@@ -1963,6 +3118,17 @@
       ]
     },
     {
+      "id": "Petershagen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3395",
+          "extract": "05 · 7 · 70 · 0028 · 028 · Petershagen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Plauen",
       "land": "sn",
       "evidence": [
@@ -1981,6 +3147,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3511",
           "extract": "05 · 9 · 62 · 0052 · 052 · Plettenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Porta Westfalica",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3397",
+          "extract": "05 · 7 · 70 · 0032 · 032 · Porta Westfalica, Stadt"
         }
       ]
     },
@@ -2029,6 +3206,28 @@
       ]
     },
     {
+      "id": "Ratingen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2834",
+          "extract": "05 · 1 · 58 · 0028 · 028 · Ratingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Recke",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3237",
+          "extract": "05 · 5 · 66 · 0072 · 072 · Recke"
+        }
+      ]
+    },
+    {
       "id": "Recklinghausen",
       "land": "nw",
       "evidence": [
@@ -2036,6 +3235,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3198",
           "extract": "05 · 5 · 62 · 0032 · 032 · Recklinghausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rees",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2807",
+          "extract": "05 · 1 · 54 · 0044 · 044 · Rees, Stadt"
         }
       ]
     },
@@ -2073,6 +3283,17 @@
       ]
     },
     {
+      "id": "Rheinberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2891",
+          "extract": "05 · 1 · 70 · 0032 · 032 · Rheinberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Rheine",
       "land": "nw",
       "evidence": [
@@ -2091,6 +3312,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14640",
           "extract": "14 · 6 · 27 · 0230 · 230 · Riesa, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rietberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3297",
+          "extract": "05 · 7 · 54 · 0032 · 032 · Rietberg, Stadt"
         }
       ]
     },
@@ -2139,6 +3371,17 @@
       ]
     },
     {
+      "id": "Rüthen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3572",
+          "extract": "05 · 9 · 74 · 0036 · 036 · Rüthen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Saalfeld",
       "land": "th",
       "evidence": [
@@ -2172,6 +3415,17 @@
       ]
     },
     {
+      "id": "Saerbeck",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3241",
+          "extract": "05 · 5 · 66 · 0080 · 080 · Saerbeck, NRW-Klimakommune"
+        }
+      ]
+    },
+    {
       "id": "Salzwedel",
       "land": "st",
       "evidence": [
@@ -2183,6 +3437,28 @@
       ]
     },
     {
+      "id": "Sassenberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3268",
+          "extract": "05 · 5 · 70 · 0036 · 036 · Sassenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schalksmühle",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3513",
+          "extract": "05 · 9 · 62 · 0056 · 056 · Schalksmühle"
+        }
+      ]
+    },
+    {
       "id": "Scheeßel",
       "land": "ni",
       "evidence": [
@@ -2190,6 +3466,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2133",
           "extract": "03 · 3 · 57 · 0041 · 041 · Scheeßel"
+        }
+      ]
+    },
+    {
+      "id": "Schermbeck",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2893",
+          "extract": "05 · 1 · 70 · 0036 · 036 · Schermbeck"
         }
       ]
     },
@@ -2227,6 +3514,17 @@
       ]
     },
     {
+      "id": "Schmallenberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3480",
+          "extract": "05 · 9 · 58 · 0040 · 040 · Schmallenberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schwedt/Oder",
       "land": "bb",
       "evidence": [
@@ -2260,6 +3558,17 @@
       ]
     },
     {
+      "id": "Schwerte",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3597",
+          "extract": "05 · 9 · 78 · 0028 · 028 · Schwerte, Hansestadt an der Ruhr"
+        }
+      ]
+    },
+    {
       "id": "Seligenstadt",
       "land": "he",
       "evidence": [
@@ -2267,6 +3576,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3905",
           "extract": "06 · 4 · 38 · 0013 · 013 · Seligenstadt, Einhardstadt"
+        }
+      ]
+    },
+    {
+      "id": "Selm",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3599",
+          "extract": "05 · 9 · 78 · 0032 · 032 · Selm, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sendenhorst",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3270",
+          "extract": "05 · 5 · 70 · 0040 · 040 · Sendenhorst, Stadt"
         }
       ]
     },
@@ -2282,6 +3613,17 @@
       ]
     },
     {
+      "id": "Siegburg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3103",
+          "extract": "05 · 3 · 82 · 0060 · 060 · Siegburg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Siegen",
       "land": "nw",
       "evidence": [
@@ -2289,6 +3631,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3551",
           "extract": "05 · 9 · 70 · 0040 · 040 · Siegen, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Soest",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3574",
+          "extract": "05 · 9 · 74 · 0040 · 040 · Soest, Stadt"
         }
       ]
     },
@@ -2337,6 +3690,17 @@
       ]
     },
     {
+      "id": "Sprockhövel",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3455",
+          "extract": "05 · 9 · 54 · 0028 · 028 · Sprockhövel, Stadt"
+        }
+      ]
+    },
+    {
       "id": "St. Wendel",
       "land": "sl",
       "evidence": [
@@ -2359,6 +3723,17 @@
       ]
     },
     {
+      "id": "Stadtlohn",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3150",
+          "extract": "05 · 5 · 54 · 0056 · 056 · Stadtlohn, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Staßfurt",
       "land": "st",
       "evidence": [
@@ -2370,6 +3745,17 @@
       ]
     },
     {
+      "id": "Steinfurt",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3243",
+          "extract": "05 · 5 · 66 · 0084 · 084 · Steinfurt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Stendal",
       "land": "st",
       "evidence": [
@@ -2377,6 +3763,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15144",
           "extract": "15 · 0 · 90 · 0535 · 535 · Stendal, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Straelen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2811",
+          "extract": "05 · 1 · 54 · 0052 · 052 · Straelen, Stadt"
         }
       ]
     },
@@ -2403,6 +3800,17 @@
       ]
     },
     {
+      "id": "Sundern (Sauerland)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3482",
+          "extract": "05 · 9 · 58 · 0044 · 044 · Sundern (Sauerland), Stadt"
+        }
+      ]
+    },
+    {
       "id": "Syke",
       "land": "ni",
       "evidence": [
@@ -2421,6 +3829,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2502",
           "extract": "03 · 4 · 54 · 5407 · 047 · Sögel"
+        }
+      ]
+    },
+    {
+      "id": "Tecklenburg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3245",
+          "extract": "05 · 5 · 66 · 0088 · 088 · Tecklenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Telgte",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3272",
+          "extract": "05 · 5 · 70 · 0044 · 044 · Telgte, Stadt"
         }
       ]
     },
@@ -2480,6 +3910,72 @@
       ]
     },
     {
+      "id": "Versmold",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3305",
+          "extract": "05 · 7 · 54 · 0048 · 048 · Versmold, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Viersen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2872",
+          "extract": "05 · 1 · 66 · 0032 · 032 · Viersen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vlotho",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3326",
+          "extract": "05 · 7 · 58 · 0036 · 036 · Vlotho, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Voerde (Niederrhein)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2897",
+          "extract": "05 · 1 · 70 · 0044 · 044 · Voerde (Niederrhein), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vreden",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3156",
+          "extract": "05 · 5 · 54 · 0068 · 068 · Vreden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wadersloh",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3274",
+          "extract": "05 · 5 · 70 · 0048 · 048 · Wadersloh"
+        }
+      ]
+    },
+    {
       "id": "Walsrode",
       "land": "ni",
       "evidence": [
@@ -2487,6 +3983,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2212",
           "extract": "03 · 3 · 58 · 0024 · 024 · Walsrode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Waltrop",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3200",
+          "extract": "05 · 5 · 62 · 0036 · 036 · Waltrop, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Warburg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3345",
+          "extract": "05 · 7 · 62 · 0036 · 036 · Warburg, Hansestadt"
         }
       ]
     },
@@ -2502,6 +4020,28 @@
       ]
     },
     {
+      "id": "Warendorf",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3276",
+          "extract": "05 · 5 · 70 · 0052 · 052 · Warendorf, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Warstein",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3576",
+          "extract": "05 · 9 · 74 · 0044 · 044 · Warstein, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Wedel",
       "land": "sh",
       "evidence": [
@@ -2509,6 +4049,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 525",
           "extract": "01 · 0 · 56 · 0050 · 050 · Wedel, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Weeze",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2817",
+          "extract": "05 · 1 · 54 · 0064 · 064 · Weeze"
         }
       ]
     },
@@ -2524,6 +4075,50 @@
       ]
     },
     {
+      "id": "Welver",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3578",
+          "extract": "05 · 9 · 74 · 0048 · 048 · Welver"
+        }
+      ]
+    },
+    {
+      "id": "Wenden",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3530",
+          "extract": "05 · 9 · 66 · 0028 · 028 · Wenden"
+        }
+      ]
+    },
+    {
+      "id": "Werdohl",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3515",
+          "extract": "05 · 9 · 62 · 0060 · 060 · Werdohl, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Werl",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3580",
+          "extract": "05 · 9 · 74 · 0052 · 052 · Werl, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Wermelskirchen",
       "land": "nw",
       "evidence": [
@@ -2531,6 +4126,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3072",
           "extract": "05 · 3 · 78 · 0032 · 032 · Wermelskirchen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Werne",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3603",
+          "extract": "05 · 9 · 78 · 0040 · 040 · Werne, Stadt"
         }
       ]
     },
@@ -2557,6 +4163,39 @@
       ]
     },
     {
+      "id": "Westerkappeln",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3247",
+          "extract": "05 · 5 · 66 · 0092 · 092 · Westerkappeln"
+        }
+      ]
+    },
+    {
+      "id": "Wetter (Ruhr)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3457",
+          "extract": "05 · 9 · 54 · 0032 · 032 · Wetter (Ruhr), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wettringen",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3249",
+          "extract": "05 · 5 · 66 · 0096 · 096 · Wettringen"
+        }
+      ]
+    },
+    {
       "id": "Wetzlar",
       "land": "he",
       "evidence": [
@@ -2564,6 +4203,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4076",
           "extract": "06 · 5 · 32 · 0023 · 023 · Wetzlar, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wickede (Ruhr)",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3582",
+          "extract": "05 · 9 · 74 · 0056 · 056 · Wickede (Ruhr)"
+        }
+      ]
+    },
+    {
+      "id": "Wiehl",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3053",
+          "extract": "05 · 3 · 74 · 0048 · 048 · Wiehl, Stadt"
         }
       ]
     },
@@ -2590,6 +4251,28 @@
       ]
     },
     {
+      "id": "Willich",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2874",
+          "extract": "05 · 1 · 66 · 0036 · 036 · Willich, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wilnsdorf",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3553",
+          "extract": "05 · 9 · 70 · 0044 · 044 · Wilnsdorf"
+        }
+      ]
+    },
+    {
       "id": "Winsen (Luhe)",
       "land": "ni",
       "evidence": [
@@ -2597,6 +4280,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1973",
           "extract": "03 · 3 · 53 · 0040 · 040 · Winsen (Luhe), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Winterberg",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3484",
+          "extract": "05 · 9 · 58 · 0048 · 048 · Winterberg, Stadt"
         }
       ]
     },
