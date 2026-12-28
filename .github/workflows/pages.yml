@@ -18,10 +18,8 @@ jobs:
   # Together the jobs run what `pnpm test` runs, and the iPhone on top. A step
   # added to that script needs its place here.
   check:
-    # The same Ubuntu release as the cloud sessions, for the same browser
-    # builds, FreeType and system fonts. Move both together.
     runs-on: ubuntu-24.04
-    # Usually 1 minute.
+    # Usually 1 to 2 minutes.
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -45,9 +43,11 @@ jobs:
   # file runs its tests in parallel, as all-nets.spec.ts does.
   browser:
     name: browser (${{ matrix.files }}, ${{ matrix.shard }})
+    # The same Ubuntu release as the cloud sessions, for the same browser
+    # builds, FreeType and system fonts. Move both together.
     runs-on: ubuntu-24.04
-    # A slow package mirror has stretched a run by 19 minutes.
-    timeout-minutes: 30
+    # Usually 3 to 6 minutes. A slow package mirror has stretched a run by 19.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -82,6 +82,7 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       # The runner's user, who owns the checkout and the home directory.
       options: --user 1001
+    # Usually 3 to 8 minutes.
     timeout-minutes: 15
     strategy:
       fail-fast: false
