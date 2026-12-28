@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–3 (1 und 2 geprüft; 3 erfasst)",
+  "scope": "Bayern – Teilpakete 1–3 geprüft und eingearbeitet",
   "gaps": "34 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
@@ -384,6 +384,17 @@
       "publisher": "Sparkasse Deggendorf",
       "url": "https://www.sparkassedeggendorf.de/content/dam/myif/sk-deggendorf/work/dokumente/regional/pdf/allgemein/Gesch%C3%A4ftsbericht_2024_A.pdf?stref=iconbox",
       "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-deg-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Deggendorf",
+      "url": "https://www.sparkassedeggendorf.de/content/dam/myif/sk-deggendorf/work/dokumente/regional/pdf/allgemein/Gesch%C3%A4ftsbericht_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -2881,7 +2892,7 @@
       "identity": [
         {
           "source": "by-bgl-zv",
-          "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+          "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 1)",
           "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
         }
       ],
@@ -2891,7 +2902,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 2 Abs. 2 · S. 65 (PDF-S. 2)",
+            "location": "§ 2 Abs. 2 · S. 65 (PDF-S. 1)",
             "extract": "Er hat seinen Sitz in Bad Reichenhall."
           }
         ]
@@ -2906,7 +2917,7 @@
       "identity": [
         {
           "source": "by-bgl-zv",
-          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
           "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
         }
       ],
@@ -2931,7 +2942,7 @@
       "identity": [
         {
           "source": "by-bgl-zv",
-          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
           "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
         }
       ],
@@ -2956,7 +2967,7 @@
       "identity": [
         {
           "source": "by-bgl-zv",
-          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
           "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
         }
       ],
@@ -2981,7 +2992,7 @@
       "identity": [
         {
           "source": "by-bgl-zv",
-          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
           "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
         }
       ],
@@ -3426,7 +3437,13 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "by-deg-2025",
+          "location": "PDF-S. 31",
+          "extract": "Sitz: Deggendorf, Osterhofen, Plattling"
+        }
+      ],
       "structure": "nicht erfasst",
       "seats": {
         "value": "Deggendorf",
@@ -3459,7 +3476,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -3474,7 +3491,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -3499,7 +3516,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -3524,7 +3541,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -3549,7 +3566,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -3574,7 +3591,7 @@
       "structure": "nicht erfasst",
       "identity": [
         {
-          "source": "by-deg-2024",
+          "source": "by-deg-2025",
           "location": "PDF-S. 31",
           "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
         }
@@ -6092,7 +6109,7 @@
         "evidence": [
           {
             "source": "by-bay-zv",
-            "location": "S. 993 (PDF-S. 7)",
+            "location": "§ 11 Abs. 2 · S. 993 (PDF-S. 7)",
             "extract": "55 v.H. an den Landkreis Bayreuth und an die Stadt Pegnitz gemeinsam (hiervon entfallen auf den Landkreis Bayreuth 75 v.H. und auf die Stadt Pegnitz 25 v.H.);"
           }
         ]
@@ -6118,7 +6135,7 @@
         "evidence": [
           {
             "source": "by-bay-zv",
-            "location": "S. 993 (PDF-S. 7)",
+            "location": "§ 11 Abs. 2 · S. 993 (PDF-S. 7)",
             "extract": "45 v.H. an die kreisfreie Stadt Bayreuth."
           }
         ]
@@ -6144,7 +6161,7 @@
         "evidence": [
           {
             "source": "by-bay-zv",
-            "location": "S. 993 (PDF-S. 7)",
+            "location": "§ 11 Abs. 2 · S. 993 (PDF-S. 7)",
             "extract": "55 v.H. an den Landkreis Bayreuth und an die Stadt Pegnitz gemeinsam (hiervon entfallen auf den Landkreis Bayreuth 75 v.H. und auf die Stadt Pegnitz 25 v.H.);"
           }
         ]
@@ -6183,7 +6200,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 1)",
             "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
           }
         ]
@@ -6200,7 +6217,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 1)",
             "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
           },
           {
@@ -6221,7 +6238,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
             "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
           }
         ]
@@ -6231,7 +6248,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 3)",
             "extract": "Landkreis Berchtesgadener Land · 76 %"
           }
         ]
@@ -6247,7 +6264,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
             "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
           }
         ]
@@ -6257,7 +6274,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 3)",
             "extract": "Stadt Freilassing · 11 %"
           }
         ]
@@ -6273,7 +6290,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
             "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
           }
         ]
@@ -6283,7 +6300,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 3)",
             "extract": "Stadt Laufen · 8 %"
           }
         ]
@@ -6299,7 +6316,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 1)",
             "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
           }
         ]
@@ -6309,7 +6326,7 @@
         "evidence": [
           {
             "source": "by-bgl-zv",
-            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 3)",
             "extract": "Markt Teisendorf · 5 %"
           }
         ]
@@ -6761,7 +6778,7 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6778,7 +6795,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           },
@@ -6799,7 +6816,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6820,7 +6837,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6841,7 +6858,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6862,7 +6879,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6883,7 +6900,7 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "by-deg-2024",
+            "source": "by-deg-2025",
             "location": "PDF-S. 31",
             "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
           }
@@ -6904,7 +6921,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "21 von 55 Sparkassen erfasst, davon 14 geprüft und eingearbeitet; 48 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "21 von 55 Sparkassen geprüft und eingearbeitet; 48 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
