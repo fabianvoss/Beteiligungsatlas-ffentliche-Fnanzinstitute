@@ -1,6 +1,7 @@
 import { build } from "esbuild";
 import { expect, test, type Page } from "@playwright/test";
-import type { View } from "./all-nets.tsx";
+import { atlas } from "../src/model.ts";
+import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -33,25 +34,32 @@ const institutions = (page: Page) =>
     screen(page),
   );
 
-const views: [string, View, number][] = [
-  ["Unmittelbar", "direct", 4],
-  ["Einfluss", "influence", 3],
-  ["Vermögen", "assets", 3],
-];
-for (const [name, view, parts] of views)
-  for (let part = 0; part < parts; part++)
-    test(`Jede Auswahl ist lesbar und zu bedienen: ${name}, Teil ${part + 1}`, async ({
+/**
+ * Deals out every so many-th institution to tests of about so many each. With
+ * more institutions there are more tests, and none of them takes much longer.
+ */
+function split(every: number, each: number): Part[] {
+  const { length } = atlas.graph.institutions;
+  const parts = Math.ceil(length / every / each);
+  return Array.from({ length: parts }, (_, part) => ({ every, parts, part }));
+}
+
+const views = [
+  ["Unmittelbar", "direct", 40],
+  ["Einfluss", "influence", 80],
+  ["Vermögen", "assets", 80],
+] as const;
+for (const [name, view, each] of views)
+  for (const part of split(1, each))
+    test(`Jede Auswahl ist lesbar und zu bedienen: ${name}, Teil ${part.part + 1}`, async ({
       page,
     }) => {
       const flaws = await page.evaluate(
-        async ([size, view, part, parts]) => {
+        async ([size, view, part]) => {
           const map = await window.openMap(size);
-          return map.nets(
-            map.ids.filter((_, i) => i % parts === part),
-            view,
-          );
+          return map.nets(map.some(part), view);
         },
-        [screen(page), view, part, parts] as const,
+        [screen(page), view, part] as const,
       );
       expect(flaws).toEqual([]);
     });
@@ -62,24 +70,20 @@ const wayScreen = (page: Page) =>
 /** So much of it the result covers, and with a sentence above it. */
 const result = (page: Page) =>
   phone(page) ? { foot: 103, sentence: 34 } : { foot: 79, sentence: 19 };
-for (const [name, view, parts] of [
-  ["Einfluss", "influence", 10],
-  ["Vermögen", "assets", 10],
+for (const [name, view, each] of [
+  ["Einfluss", "influence", 100],
+  ["Vermögen", "assets", 75],
 ] as const)
-  for (let part = 0; part < parts; part++)
-    test(`Jeder Weg steht vollständig und lesbar in der Karte: ${name}, Teil ${part + 1}`, async ({
+  for (const part of split(1, each))
+    test(`Jeder Weg steht vollständig und lesbar in der Karte: ${name}, Teil ${part.part + 1}`, async ({
       page,
     }) => {
       const { count, found } = await page.evaluate(
-        async ([size, view, part, parts, result]) => {
+        async ([size, view, part, result]) => {
           const map = await window.openMap(size);
-          return map.ways(
-            map.ids.filter((_, i) => i % parts === part),
-            view,
-            result,
-          );
+          return map.ways(map.some(part), view, result);
         },
-        [wayScreen(page), view, part, parts, result(page)] as const,
+        [wayScreen(page), view, part, result(page)] as const,
       );
       expect(count).toBeGreaterThan(100);
       expect(found).toEqual([]);
@@ -110,20 +114,20 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 const chapters = [
   ...views.map(([name, view]) => [name, view, false] as const),
   ["Vermögen, mit Bewegung", "assets", true] as const,
-].flatMap((chapter) => [0, 1, 2].map((part) => [...chapter, part] as const));
+].flatMap((chapter) =>
+  split(6, chapter[1] === "direct" ? 12 : 24).map(
+    (part) => [...chapter, part] as const,
+  ),
+);
 for (const [name, view, motion, part] of chapters)
-  test(`Zurück zeigt genau das Bild von vorher: ${name}, Teil ${part + 1}`, async ({
+  test(`Zurück zeigt genau das Bild von vorher: ${name}, Teil ${part.part + 1}`, async ({
     page,
   }) => {
     if (motion) await page.emulateMedia({ reducedMotion: "no-preference" });
     const { count, found } = await page.evaluate(
       async ([size, view, foot, part]) => {
         const map = await window.openMap(size);
-        return map.returned(
-          map.ids.filter((_, i) => i % 18 === part * 6),
-          view,
-          foot,
-        );
+        return map.returned(map.some(part), view, foot);
       },
       [wayScreen(page), view, result(page).foot, part] as const,
     );
@@ -131,35 +135,31 @@ for (const [name, view, motion, part] of chapters)
     expect(found).toEqual([]);
   });
 
-test("Ins ganze Netz zurück zeigt den Himmel vom Öffnen, ob der Rechner schnell zeichnet oder langsam", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  const found = await page.evaluate(async (size) => {
-    const map = await window.openMap(size);
-    return map.left(
-      map.ids.filter((_, i) => i % 60 === 0),
-      [16, 90, 400],
+for (const part of split(60, 5))
+  test(`Ins ganze Netz zurück zeigt den Himmel vom Öffnen, ob der Rechner schnell zeichnet oder langsam, Teil ${part.part + 1}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const found = await page.evaluate(
+      async ([size, part]) => {
+        const map = await window.openMap(size);
+        return map.left(map.some(part), [16, 90, 400]);
+      },
+      [screen(page), part] as const,
     );
-  }, screen(page));
-  expect(found).toEqual([]);
-});
+    expect(found).toEqual([]);
+  });
 
 for (const [step, part] of [1.05, 1.5].flatMap((step) =>
-  [0, 1, 2, 3].map((part) => [step, part] as const),
+  split(6, 40).map((part) => [step, part] as const),
 ))
-  test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part + 1}`, async ({
+  test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part.part + 1}`, async ({
     page,
   }) => {
     const { count, lost } = await page.evaluate(
       async ([size, step, foot, part]) => {
         const map = await window.openMap(size);
-        return map.regained(
-          map.ids.filter((_, i) => i % 24 === part * 6),
-          "assets",
-          foot,
-          step,
-        );
+        return map.regained(map.some(part), "assets", foot, step);
       },
       [wayScreen(page), step, result(page).foot, part] as const,
     );
@@ -167,31 +167,36 @@ for (const [step, part] of [1.05, 1.5].flatMap((step) =>
     expect(lost).toEqual([]);
   });
 
-test("Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt", async ({
-  page,
-}) => {
-  const { count, wrong } = await page.evaluate(async (size) => {
-    const map = await window.openMap(size);
-    return map.dragged(
-      map.ids.filter((_, i) => i % 12 === 0),
-      "assets",
+for (const part of split(12, 16))
+  test(`Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt, Teil ${part.part + 1}`, async ({
+    page,
+  }) => {
+    const { count, wrong } = await page.evaluate(
+      async ([size, part]) => {
+        const map = await window.openMap(size);
+        return map.dragged(map.some(part), "assets");
+      },
+      [screen(page), part] as const,
     );
-  }, screen(page));
-  expect(wrong).toEqual([]);
-  expect(count.back).toBeGreaterThan(5);
-  expect(count.away).toBeGreaterThan(5);
-});
+    expect(wrong).toEqual([]);
+    expect(count.back).toBeGreaterThan(5);
+    expect(count.away).toBeGreaterThan(5);
+  });
 
-test("In einer anderen Ansicht zurück stehen die Namen wie dort üblich", async ({
-  page,
-}) => {
-  const { count, found } = await page.evaluate(async (size) => {
-    const map = await window.openMap(size);
-    return map.switched(map.ids.filter((_, i) => i % 12 === 0));
-  }, screen(page));
-  expect(count).toBeGreaterThan(10);
-  expect(found).toEqual([]);
-});
+for (const part of split(12, 36))
+  test(`In einer anderen Ansicht zurück stehen die Namen wie dort üblich, Teil ${part.part + 1}`, async ({
+    page,
+  }) => {
+    const { count, found } = await page.evaluate(
+      async ([size, part]) => {
+        const map = await window.openMap(size);
+        return map.switched(map.some(part));
+      },
+      [screen(page), part] as const,
+    );
+    expect(count).toBeGreaterThan(10);
+    expect(found).toEqual([]);
+  });
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
@@ -242,36 +247,51 @@ for (const count of [undefined, 1500]) {
   });
 }
 
-test("Beim Heranzoomen wird kein Zeichen wieder zum Stern", async ({
-  page,
-}) => {
-  const found = await page.evaluate(async (size) => {
-    const map = await window.openMap(size);
-    return map.shrunk(map.ids.filter((_, i) => i % 40 === 0));
-  }, screen(page));
-  expect(found).toEqual([]);
-});
+for (const part of split(40, 12))
+  test(`Beim Heranzoomen wird kein Zeichen wieder zum Stern, Teil ${part.part + 1}`, async ({
+    page,
+  }) => {
+    const found = await page.evaluate(
+      async ([size, part]) => {
+        const map = await window.openMap(size);
+        return map.shrunk(map.some(part));
+      },
+      [screen(page), part] as const,
+    );
+    expect(found).toEqual([]);
+  });
 
-test("Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen", async ({
-  page,
-}) => {
-  const { count, nameless } = await page.evaluate(
-    async (size) => (await window.openMap(size)).hubs(),
-    screen(page),
-  );
-  expect(count).toBeGreaterThan(150);
-  expect(nameless.length / count, nameless.join(", ")).toBeLessThan(0.05);
-});
+for (const [stock, count, part, parts] of [
+  ["", undefined, 0, 1],
+  [", auch wenn es 2.000 Institutionen sind, Teil 1", 2000, 0, 3],
+  [", auch wenn es 2.000 Institutionen sind, Teil 2", 2000, 1, 3],
+  [", auch wenn es 2.000 Institutionen sind, Teil 3", 2000, 2, 3],
+] as const)
+  test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
+    page,
+  }) => {
+    const { count: symbols, nameless } = await page.evaluate(
+      async ([size, part, parts]) =>
+        (await window.openMap(size)).hubs(part, parts),
+      [{ ...screen(page), count }, part, parts] as const,
+    );
+    expect(symbols).toBeGreaterThan(150);
+    expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
+  });
 
-test("Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da", async ({
-  page,
-}) => {
-  const found = await page.evaluate(async (size) => {
-    const map = await window.openMap(size);
-    return map.nameless(map.ids.filter((_, i) => i % 9 === 0));
-  }, screen(page));
-  expect(found).toEqual([]);
-});
+for (const part of split(9, 24))
+  test(`Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da, Teil ${part.part + 1}`, async ({
+    page,
+  }) => {
+    const found = await page.evaluate(
+      async ([size, part]) => {
+        const map = await window.openMap(size);
+        return map.nameless(map.some(part));
+      },
+      [screen(page), part] as const,
+    );
+    expect(found).toEqual([]);
+  });
 
 test("Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen", async ({
   page,

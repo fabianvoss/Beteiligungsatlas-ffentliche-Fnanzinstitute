@@ -39,10 +39,12 @@ export const hubDegree = 8;
 /** Growing beyond this size a star turns into a symbol, and here it is one. */
 export const symbolFrom = 9;
 export const symbolFull = 17;
+/** So far from its middle a hub takes up room while it is a star. */
+export const hubStar = 5;
 /** So much larger is the symbol of a hub. */
 const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */
-const most = 8;
+const most = 16;
 
 /** The diameter of a symbol where there is room for it. */
 export const fullSize = (degree: number, small: number) =>
@@ -89,39 +91,63 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
     const zoom = step ** i,
       k = zoom * fit;
     grow(stars, zoom, k, small);
-    // Others wait to grow until there is room beside the name of a hub.
-    const taken: Rect[] = [];
-    const symbols = hubs.flatMap((hub): [Star, Rect][] =>
-      hub.size > symbolFrom ? [[hub, square(at(hub, k), hub.size / 2)]] : [],
-    );
-    const named = hubs.map((hub) => {
-      if (hub.size < symbolFull) return;
-      const { width, height } = name(hub.id);
-      const all = spots(at(hub, k), hub.size / 2, width, height);
-      for (const side of new Set([sideOf.get(hub)!, ...sides])) {
-        const [left, top] = all[side];
-        const box = { left, top, right: left + width, bottom: top + height };
-        if (taken.some((t) => overlaps(box, t))) continue;
-        if (symbols.some(([o, symbol]) => o !== hub && overlaps(box, symbol)))
-          continue;
-        taken.push(box);
-        sideOf.set(hub, side);
-        return side;
-      }
-    });
+    // Next to a more important one that grows faster, a star would shrink
+    // again. It rather waits.
     const after = steps.at(-1)?.sizes;
-    const sizes = stars.map((star, j) => {
-      let { size } = star;
-      if (size && star.degree < hubDegree) {
-        const x = star.x * k,
-          y = star.y * k;
-        for (const box of taken) size = Math.min(size, room(x, y, box));
+    if (after)
+      stars.forEach((star, j) => (star.size = Math.min(star.size, after[j])));
+    // Others wait to grow until there is room beside the name of a hub. A less
+    // important hub does so as well, or the more important one goes nameless.
+    const taken = new Boxes();
+    const symbols = new Boxes();
+    const waits = (star: Star) => {
+      const p = at(star, k);
+      // Names further away leave it all the room it wants.
+      for (const { box } of taken.near(square(p, star.size / 2 + 1)))
+        star.size = Math.min(star.size, room(p.x, p.y, box));
+    };
+    const boxes = new Boxes(
+      hubs.map((hub) => square(at(hub, k), hub.size / 2)),
+    );
+    // No name covers a hub, not even while that is a star.
+    const points = new Boxes(hubs.map((hub) => square(at(hub, k), hubStar)));
+    const named = hubs.map((hub, j) => {
+      if (hub.size) waits(hub);
+      let side: number | undefined;
+      if (hub.size >= symbolFull) {
+        const { width, height } = name(hub.id);
+        const all = spots(at(hub, k), hub.size / 2, width, height);
+        const boxOf = (side: number) => {
+          const [left, top] = all[side];
+          return { left, top, right: left + width, bottom: top + height };
+        };
+        const free = [...new Set([sideOf.get(hub)!, ...sides])].filter(
+          (side) => {
+            const box = boxOf(side);
+            return (
+              !taken.covered(box) &&
+              !symbols.covered(box) &&
+              !points.covered(box, (i) => i !== j)
+            );
+          },
+        );
+        // Best where it covers none of the hubs to come either.
+        side =
+          free.find((side) => !boxes.covered(boxOf(side), (i) => i > j)) ??
+          free[0];
+        // Where it is too narrow for its name, a hub stays a star.
+        if (side === undefined) hub.size = Math.min(hub.size, symbolFrom);
+        else {
+          taken.add(boxOf(side));
+          sideOf.set(hub, side);
+        }
       }
-      // Next to a more important one that grows faster, a star would shrink
-      // again. It rather waits as well.
-      return Math.min(size, after?.[j] ?? Infinity);
+      if (hub.size > symbolFrom) symbols.add(square(at(hub, k), hub.size / 2));
+      return side;
     });
-    steps.push({ sizes, named });
+    for (const star of stars)
+      if (star.size && star.degree < hubDegree) waits(star);
+    steps.push({ sizes: stars.map((star) => star.size), named });
   }
   steps.reverse();
   // Where the name of a hub no longer stands in the way, none jumps up at once.
@@ -135,10 +161,47 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       high = steps[Math.ceil(t)];
     stars.forEach((star, j) => {
       star.size = mix(low.sizes[j], high.sizes[j], t % 1);
-      star.side = low.named[j];
+      // About to become a symbol, it stands where its name will have room.
+      star.side = low.named[j] ?? high.named[j];
     });
   };
 }
+
+/** Boxes by where they are, so that only those nearby are looked at. */
+class Boxes {
+  private cells = new Map<number, { box: Rect; i: number }[]>();
+  private count = 0;
+  constructor(boxes: Rect[] = []) {
+    for (const box of boxes) this.add(box);
+  }
+  add(box: Rect) {
+    const entry = { box, i: this.count++ };
+    for (const cell of cellsOf(box)) {
+      const there = this.cells.get(cell);
+      if (there) there.push(entry);
+      else this.cells.set(cell, [entry]);
+    }
+  }
+  /** Those that can touch this box, some of them more than once. */
+  near(box: Rect) {
+    return cellsOf(box).flatMap((cell) => this.cells.get(cell) ?? []);
+  }
+  /** Whether one overlaps this box, among those that count. */
+  covered(box: Rect, counts: (i: number) => boolean = () => true) {
+    return cellsOf(box).some((cell) =>
+      this.cells.get(cell)?.some((o) => counts(o.i) && overlaps(box, o.box)),
+    );
+  }
+}
+function cellsOf({ left, right, top, bottom }: Rect) {
+  const size = 100;
+  const cells: number[] = [];
+  for (let x = Math.floor(left / size); x <= right / size; x++)
+    for (let y = Math.floor(top / size); y <= bottom / size; y++)
+      cells.push(x * 1e6 + y);
+  return cells;
+}
+
 const at = ({ x, y }: Point, k: number) => ({ x: x * k, y: y * k });
 /** The diameter of a symbol that still has room beside a name. */
 function room(x: number, y: number, box: Rect) {
@@ -173,7 +236,9 @@ function nearest(a: Star, stars: Star[], start: number, end: number) {
   const sorted = () => near.sort((p, q) => p.apart - q.apart).slice(0, most);
   for (let j = start; j < end; j++) {
     const star = stars[j];
-    const apart = Math.hypot(a.x - star.x, a.y - star.y);
+    const x = a.x - star.x,
+      y = a.y - star.y;
+    const apart = Math.sqrt(x * x + y * y);
     if (apart >= reach) continue;
     near.push({ star, apart });
     if (near.length < 2 * most) continue;

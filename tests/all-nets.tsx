@@ -16,6 +16,8 @@ import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
 export type View = "direct" | "influence" | "assets";
+/** Every so many-th institution, dealt out to so many parts, and which part this is. */
+export type Part = { every: number; parts: number; part: number };
 export type Survey = {
   width: number;
   height: number;
@@ -158,8 +160,18 @@ async function open({ width, height, count }: Survey) {
   /** Wherever a star can be hit. In a crowd it is no button. */
   function starOf(id: string, apart = 3) {
     const all: Point[] = [];
+    const { items, labels } = picture["last"]!;
+    const item = items.find((item) => item.id === id);
+    if (!item) return all;
+    // Only close to it, further than `Picture.hit` reaches, or on its name.
+    const name = labels.get(item);
+    const left = Math.min(item.x - 24, name?.left ?? Infinity),
+      right = Math.max(item.x + 24, name?.right ?? 0),
+      top = Math.min(item.y - 24, name?.top ?? Infinity),
+      bottom = Math.max(item.y + 24, name?.bottom ?? 0);
     for (let y = 0; y < height; y += apart)
       for (let x = 0; x < width; x += apart) {
+        if (x < left || x > right || y < top || y > bottom) continue;
         const hit = picture.hit({ x, y });
         if (hit && "institution" in hit && hit.institution === id)
           all.push({ x, y });
@@ -169,6 +181,11 @@ async function open({ width, height, count }: Survey) {
 
   return {
     ids: full.institutions.map((n) => n.id),
+    /** The institutions that one part of a check looks at. */
+    some: ({ every, parts, part }: Part) =>
+      full.institutions
+        .map((n) => n.id)
+        .filter((_, i) => i % (every * parts) === every * part),
     /** Every net of these institutions in a view. */
     nets(ids: string[], view: View) {
       const found: string[] = [];
@@ -483,7 +500,7 @@ async function open({ width, height, count }: Survey) {
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
-          out();
+          if (on !== spots[0]) out();
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
@@ -701,14 +718,17 @@ async function open({ width, height, count }: Survey) {
       return found;
     },
     /**
-     * Zooms in the open sky at every hub. Tells how many hubs have a symbol on
-     * the way, well within the picture, and which of them have no name there.
+     * Zooms in the open sky at every hub, or at those of one part. Tells how
+     * many hubs have a symbol on the way, well within the picture, and which of
+     * them have no name there.
      */
-    hubs() {
+    hubs(part = 0, parts = 1) {
       const nameless: string[] = [];
       let count = 0;
-      for (const { id } of full.institutions) {
-        if (picture["degree"](id) < hubDegree) continue;
+      const all = full.institutions.filter(
+        ({ id }) => picture["degree"](id) >= hubDegree,
+      );
+      for (const { id } of all.filter((_, i) => i % parts === part)) {
         rest(() => picture.show({ recorded, own: [] }, "home"));
         const on = { ...picture["last"]!.positions.get(id)! };
         for (let i = 0; i < 8; i++) {
