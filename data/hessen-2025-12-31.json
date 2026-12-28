@@ -598,6 +598,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "giessen-stadt-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Universitätsstadt Gießen",
+      "url": "https://www.giessen.de/media/custom/2874_13718_1.PDF?1770303228",
+      "version": "2025-10-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -3952,6 +3963,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gießen",
+        "evidence": [
+          {
+            "source": "giessen-stadt-beteiligungsbericht-2024",
+            "location": "Sparkassenzweckverband Gießen · PDF-S. 127",
+            "extract": "Sparkassenzweckverband Gießen Johannesstraße 3 35390 Gießen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },

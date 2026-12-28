@@ -289,6 +289,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "goerlitz-kreis-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Landkreises Görlitz (Stand: 31. Dezember 2025)",
+      "publisher": "Landkreis Görlitz",
+      "url": "https://publikationen.kreis-goerlitz.de/document/download/63033496/e2ad5-22cef-04867-68746-6a667-ae0fb-79126-6911f",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "vogtlandkreis-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Vogtlandkreises 2025",
+      "publisher": "Vogtlandkreis",
+      "url": "https://www.vogtlandkreis.de/media/custom/3434_7670_1.PDF?1797230780",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1059,6 +1081,16 @@
           "asOf": "2022-12-31"
         }
       ],
+      "seats": {
+        "value": "Zittau",
+        "evidence": [
+          {
+            "source": "goerlitz-kreis-beteiligungsbericht-2025",
+            "location": "Sparkassenzweckverband · PDF-S. 225",
+            "extract": "Sparkassenzweckverband Sparkasse Oberlausitz- Niederschlesien […] Frauenstraße 21 […] 02763 Zittau"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
@@ -1082,6 +1114,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "vogtlandkreis-beteiligungsbericht-2025",
+            "location": "13.4.1 Beteiligungsübersicht · PDF-S. 157",
+            "extract": "Zweckverband für die Sparkasse Vogtland Anschrift: Komturhof 2 08527 Plauen"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },

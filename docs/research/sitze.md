@@ -18,11 +18,12 @@ Stand 28.12.2026, Tickets #102, #33 und #124. Daten: `data/sitze-2025-12-31.json
 
 ## Übrige Institutionen (#124)
 
-- Eine Anschrift im Impressum, in einem Beteiligungsbericht oder in einem Behördenverzeichnis unter dem Namen der Institution zählt als Sitz. Eine Anschrift mit „c/o“ und die Anschrift der Sparkasse oder des Trägers zählen nicht.
+- Nennt eine amtliche oder eigene Quelle die Anschrift unter dem Namen der Institution selbst, etwa im Impressum, in einem Beteiligungsbericht oder in einem Behördenverzeichnis, zählt der Ort als Sitz, auch wenn die Sparkasse im selben Haus sitzt. Eine Anschrift mit „c/o“, eine bloße Vertretung (etwa eine Kanzlei) und Angaben, die nur die Sparkasse oder den Träger nennen, zählen nicht.
 - Der Sitz des Sparkassenzweckverbandes Darmstadt und Dieburg stammt aus dem Entwurf der Verbandssatzung vom 11.12.2024, den der Bestand schon als Quelle führt.
 - Der Sitz des Zweckverbandes Sparkasse Vorpommern stammt aus der Anlage zur Beschlussvorlage, deren Kopfzeile sie als Entwurfsstand ausweist.
 - Der Sitz des Zweckverbandes Sparkasse Kreis Plön stammt aus dem Beteiligungsbericht 2017.
-
+- Die Sitze der Bürgschaftsbank Saarland und der Sparkassenförderungsgesellschaft Saar stammen aus einem Beteiligungsbericht von 2023, der Sitz der MBG Sachsen-Anhalt aus dem Beteiligungsbericht 2021. Beide Stände liegen vor dem Stichtag.
+- Impressum-Belege geben den Stand des Abrufs am 28.12.2026 wieder, nicht den Stichtag.
 - Der Sitz der Sparkassenstiftung Bremerhaven stammt aus dem Gesetzentwurf des Senats (Drucksache 15/1405). Die Bürgerschaft (Landtag) hat ihn laut Plenarprotokoll 15/76 in zweiter Lesung beschlossen. Gesetz und Satzung im Transparenzportal Bremen antworten mit 403.
 
 ## Belegprüfung (28.12.2026)
@@ -32,7 +33,7 @@ Stand 28.12.2026, Tickets #102, #33 und #124. Daten: `data/sitze-2025-12-31.json
 - MBG Berlin-Brandenburg: Potsdam statt Berlin. Das Impressum nennt den Sitz der Gesellschaft; die Anschrift in Berlin aus dem Geschäftsbericht ist einer von zwei Standorten.
 - Berlin Hyp: Der Beleg nannte die frühere Berlin Hyp AG. Jetzt belegt die Anschrift im Impressum der Anstalt. Dasselbe Impressum schreibt von der „unselbstständige[n] Anstalt der Landesbank Baden-Württemberg nach deutschem Recht mit Sitz in Stuttgart“; der Satz lässt sich auch auf die Berlin Hyp beziehen. Das Statut der Berlin Hyp war nicht abrufbar (502).
 
-## Offene Sitze (35)
+## Offene Sitze (32)
 
 Gesucht wurde in den Quellen des Bestands und im Web, Stand 28.12.2026.
 
@@ -41,15 +42,12 @@ Gesucht wurde in den Quellen des Bestands und im Web, Stand 28.12.2026.
 | Sicherungssystem, Sparkassenstützungsfonds, Sicherungsreserve der Landesbanken, Sondervermögen Berlin | Satzungen und Berichte des Bestands nennen keinen eigenen Sitz der Einheit.                                                                                                                                                |
 | ZV Mittelbrandenburgische Sparkasse                                                                   | Amtsblatt für Brandenburg 30/2009, 34/2009, 7/2025 und Amtsblatt Potsdam 18/2009: kein Sitz. „Auf einen Blick 2025“ des OSV: nur Anschrift der Sparkasse.                                                                  |
 | ZV Taunus, Hanau, Wetzlar, Dillenburg, Heppenheim, Laubach-Hungen                                     | Websuche nach Satzung und Bekanntmachung ohne Treffer mit Sitz; Sparkassenangaben nennen nur die Sparkasse. Zu Wetzlar und Dillenburg nennen die Beteiligungsberichte des Lahn-Dill-Kreises 2020 und 2025 keine Anschrift. |
-| ZV Gießen                                                                                             | Die Beteiligungsberichte der Universitätsstadt Gießen 2024 und des Landkreises Gießen 2022 nennen unter dem Zweckverband Johannesstraße 3 in Gießen, die Anschrift der Sparkasse.                                          |
 | ZV Langen-Seligenstadt                                                                                | Geschäftsbericht 2025 der Sparkasse nennt den Zweckverband ohne eigene Anschrift.                                                                                                                                          |
 | ZV OstseeSparkasse Rostock                                                                            | Bekanntmachungen auf rathaus.rostock.de und im Städtischen Anzeiger nennen nur den Tagungsort bei der Sparkasse, keine Verbandssatzung. Eine Kopie der Satzung bei einem Dokumentenportal zählt nicht als Quelle.          |
-| ZV Mecklenburg-Nordwest                                                                               | Keine Verbandssatzung gefunden.                                                                                                                                                                                            |
-| ZV Oberlausitz-Niederschlesien                                                                        | Der Beteiligungsbericht des Landkreises Görlitz nennt unter dem Zweckverband Frauenstraße 21 in Zittau, die Anschrift der Sparkasse. Keine Verbandssatzung gefunden.                                                       |
+| ZV Mecklenburg-Nordwest                                                                               | Keine Verbandssatzung gefunden; die Kreistagsvorlage 012/01/2019 nennt keine Anschrift.                                                                                                                                    |
 | ZV Elbtal-Westlausitz                                                                                 | Keine Verbandssatzung gefunden; der Beteiligungsbericht 2023 des Landkreises Sächsische Schweiz-Osterzgebirge nennt keinen Sitz.                                                                                           |
-| ZV Vogtland                                                                                           | Haushaltssatzung 2024/2025 im Amtsblatt des Vogtlandkreises: kein Sitz.                                                                                                                                                    |
 | ZV Magdeburg                                                                                          | Verbandssatzung bei lkjl.de und Amtsblatt des Landesverwaltungsamts 3/2021: Verbindung abgebrochen (laut Suchmaschine mit Sitzklausel, nicht geprüft). Amtsblatt Magdeburg 22/2022: kein Sitz.                             |
-| ZV Oldenburg, Stade-Altes Land                                                                        | Keine Verbandsordnung gefunden.                                                                                                                                                                                            |
+| ZV Oldenburg, Stade-Altes Land                                                                        | Keine Verbandsordnung gefunden; der Beteiligungsbericht des Landkreises Ammerland antwortet mit „Kein Zugriff“.                                                                                                            |
 | ZV Garding/St. Peter-Ording                                                                           | amt-eiderstedt.de bricht die Verbindung ab.                                                                                                                                                                                |
 | ZV Rendsburg-Eckernförde                                                                              | Kreisblatt 30/2024 und Beteiligungsbericht Kronshagen 2024: kein Sitz.                                                                                                                                                     |
 | ZV Westholstein, Meldorf, Schenefeld, Mittelholstein, Hohenwestedt                                    | Beteiligungsberichte des Bestands und Websuche: keine Anschrift und keine Satzung.                                                                                                                                         |
