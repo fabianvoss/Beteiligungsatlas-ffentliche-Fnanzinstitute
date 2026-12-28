@@ -11,6 +11,7 @@ const seat = (id: string) => direction(atlas.landsOf(id));
 const stocks = [
   ["heute", atlas.graph],
   ["1.500 Institutionen", grown(atlas.graph, 1500)],
+  ["2.000 Institutionen", grown(atlas.graph, 2000)],
 ] as const;
 const screens = [
   ["hoch", 0.75, 28],

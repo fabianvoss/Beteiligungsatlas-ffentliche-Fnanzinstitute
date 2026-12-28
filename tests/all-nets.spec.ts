@@ -261,16 +261,23 @@ for (const part of split(40, 12))
     expect(found).toEqual([]);
   });
 
-test("Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen", async ({
-  page,
-}) => {
-  const { count, nameless } = await page.evaluate(
-    async (size) => (await window.openMap(size)).hubs(),
-    screen(page),
-  );
-  expect(count).toBeGreaterThan(150);
-  expect(nameless.length / count, nameless.join(", ")).toBeLessThan(0.05);
-});
+for (const [stock, count, part, parts] of [
+  ["", undefined, 0, 1],
+  [", auch wenn es 2.000 Institutionen sind, Teil 1", 2000, 0, 3],
+  [", auch wenn es 2.000 Institutionen sind, Teil 2", 2000, 1, 3],
+  [", auch wenn es 2.000 Institutionen sind, Teil 3", 2000, 2, 3],
+] as const)
+  test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
+    page,
+  }) => {
+    const { count: symbols, nameless } = await page.evaluate(
+      async ([size, part, parts]) =>
+        (await window.openMap(size)).hubs(part, parts),
+      [{ ...screen(page), count }, part, parts] as const,
+    );
+    expect(symbols).toBeGreaterThan(150);
+    expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
+  });
 
 for (const part of split(9, 24))
   test(`Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da, Teil ${part.part + 1}`, async ({

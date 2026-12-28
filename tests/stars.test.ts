@@ -18,6 +18,7 @@ const zooms = Array.from({ length: 120 }, (_, i) => 1.035 ** i);
 for (const [stock, net] of [
   ["heute", atlas.graph],
   ["1.500 Institutionen", grown(atlas.graph, 1500)],
+  ["2.000 Institutionen", grown(atlas.graph, 2000)],
 ] as const)
   for (const [format, aspect, width, small] of [
     ["hoch", 0.75, 365, 28],
@@ -63,7 +64,7 @@ for (const [stock, net] of [
       // Close up, all of them have room.
       const hubs = stars.filter((s) => s.degree >= hubDegree);
       const full = hubs.filter((s) => s.size >= symbolFull);
-      assert.ok(full.length > hubs.length * 0.9, `${full.length}`);
+      assert.equal(full.length, hubs.length);
     });
 
     test(`Sterne wachsen stufenlos, Knotenpunkte zuerst: ${stock}, ${format}`, () => {

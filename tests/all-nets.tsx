@@ -163,7 +163,7 @@ async function open({ width, height, count }: Survey) {
     const { items, labels } = picture["last"]!;
     const item = items.find((item) => item.id === id);
     if (!item) return all;
-    // Only close to it, or on its name.
+    // Only close to it, further than `Picture.hit` reaches, or on its name.
     const name = labels.get(item);
     const left = Math.min(item.x - 24, name?.left ?? Infinity),
       right = Math.max(item.x + 24, name?.right ?? 0),
@@ -181,6 +181,7 @@ async function open({ width, height, count }: Survey) {
 
   return {
     ids: full.institutions.map((n) => n.id),
+    /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>
       full.institutions
         .map((n) => n.id)
@@ -717,14 +718,17 @@ async function open({ width, height, count }: Survey) {
       return found;
     },
     /**
-     * Zooms in the open sky at every hub. Tells how many hubs have a symbol on
-     * the way, well within the picture, and which of them have no name there.
+     * Zooms in the open sky at every hub, or at those of one part. Tells how
+     * many hubs have a symbol on the way, well within the picture, and which of
+     * them have no name there.
      */
-    hubs() {
+    hubs(part = 0, parts = 1) {
       const nameless: string[] = [];
       let count = 0;
-      for (const { id } of full.institutions) {
-        if (picture["degree"](id) < hubDegree) continue;
+      const all = full.institutions.filter(
+        ({ id }) => picture["degree"](id) >= hubDegree,
+      );
+      for (const { id } of all.filter((_, i) => i % parts === part)) {
         rest(() => picture.show({ recorded, own: [] }, "home"));
         const on = { ...picture["last"]!.positions.get(id)! };
         for (let i = 0; i < 8; i++) {
