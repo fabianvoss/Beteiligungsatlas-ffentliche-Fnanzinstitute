@@ -404,6 +404,38 @@ test("Escape schließt erst das Blatt, dann den Weg", async ({ page }) => {
   await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
 });
 
+test("Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam", async ({
+  page,
+}) => {
+  await open(page, oldenburg);
+  await show(page, "Einfluss");
+  const share = figure(page, "Brandkasse Hannover");
+  await share.focus();
+  await page.keyboard.press("Enter");
+  await settled(page);
+  // Escape between the net coming to rest and the page drawing that: the way
+  // closes while its last picture is still to come.
+  await net(page).evaluate(
+    (el) =>
+      new Promise<void>((done) => {
+        new MutationObserver((_, observer) => {
+          if (el.getAttribute("aria-busy") !== "false") return;
+          observer.disconnect();
+          document.body.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+          );
+          done();
+        }).observe(el, { attributeFilter: ["aria-busy"] });
+        // Draws the way once more, so that it comes to rest again.
+        document
+          .querySelector<HTMLElement>('[aria-label="Vergrößern"]')!
+          .click();
+      }),
+  );
+  await expect(way(page)).toHaveCount(0);
+  await expect(share).toBeFocused();
+});
+
 test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", async ({
   page,
 }) => {

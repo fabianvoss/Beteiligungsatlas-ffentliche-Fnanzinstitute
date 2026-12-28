@@ -1,6 +1,14 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { choose, fingers, phone, settled, show } from "./controls.ts";
+import {
+  choose,
+  fingers,
+  freeze,
+  phone,
+  settled,
+  show,
+  installClock,
+} from "./controls.ts";
 import { collisions } from "./map.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -56,15 +64,18 @@ test("Ziehen und Zoomen mit zwei Fingern öffnen nichts", async ({ page }) => {
 test("Beim Ziehen kommt das Netz erst mit dem Loslassen zur Ruhe", async ({
   page,
 }) => {
+  await installClock(page);
   const { net, x, y } = await openHelaba(page);
   await expect(net).toHaveAttribute("aria-busy", "false");
+  await freeze(page);
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + 40, y, { steps: 3 });
   // A pause longer than it takes the net to come to rest.
-  await page.waitForTimeout(400);
+  await page.clock.runFor(400);
   await expect(net).toHaveAttribute("aria-busy", "true");
   await page.mouse.up();
+  await page.clock.resume();
   await expect(net).toHaveAttribute("aria-busy", "false");
   // What can be tapped has come along.
   const line = net.getByRole("button", { name: /^Land Hessen → Helaba/ });
