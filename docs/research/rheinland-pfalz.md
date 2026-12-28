@@ -171,3 +171,11 @@ Alle fünf DSGV-Ranglisten-Einträge, Träger und Mitgliedschaften, zwölf Zweck
 Der tatsächliche Abruf des Westerwald-Sieg-Abschlusses 2025 endet bei Fox-Captcha-Sicherheitsabfrage „Ich bin ein Mensch“, nicht gelöst. Bei den übrigen beiden nur Trefferlisten geprüft. Gezielte amtliche und kommunale Nachsuche; keine vollständige Ausgabe-für-Ausgabe-Prüfung aller Amtsblätter. Drei regionale Quoten und vier Vorderpfalz-Zweckverbandsanteile bleiben offen, keine Schätzung.
 
 Paket 4 fachlich abgenommen und eingearbeitet. Alle 20 unmittelbaren Trägerschaften und Mitgliedschaften, 27 feste Zweckverbandsanteile, acht SVRP-Einzelanteile. Keine Teilaktivierung. Nächster Schritt Paket 5 (ISB, Bürgschaftsbank, MBG), danach Gesamtabnahme.
+
+## Paket 5: Förderinstitute (Erfassungszwischenstand)
+
+- ISB: [ISBLG § 1 Abs. 1–3, PDF-S. 2](https://isb.rlp.de/fileadmin/user_upload/ISB_Gesetz.pdf#page=2) belegt Rechtsform, Träger Land und Sitz Mainz. [Geschäftsbericht 2025, S. 14 (PDF-S. 14)](https://isb.rlp.de/fileadmin/Geschaeftsberichte/2025/ISB_GB_2025.pdf#page=14) bestätigt den Förderauftrag. Der Anteilsbesitz der Einzelbank steht auf S. 51 (PDF-S. 51), der Konzern auf S. 72 (PDF-S. 72). ISB hält 36,37 % an der Bürgschaftsbank, 29,41 % an der MBG, 30,00 % an der S-IFG und 20,00 % an FöServ (Gründung 2025). Weitere gemeinsame Unternehmen und Abgrenzung anhand der Aufnahmebedingungen folgen.
+- Bürgschaftsbank: [Jahresabschluss 2025, Anhang S. 10 (PDF-S. 33)](https://rlp.ermoeglicher.de/media/documents/Jahresabschluss_2025.pdf#page=33) enthält 25 Gesellschafter, darunter ISB 3.766.999 EUR (36,37 %), SVRP 2.201.730 EUR (21,26 %), MBG 161.565 EUR (1,56 %). Gesamtkapital 10.357.643 EUR. Die Liste wird nach Aufnahmekriterien abgegrenzt; keine Gleichsetzung von Rückgarantie, Geschäftsbesorgung oder Kapital.
+- MBG: [Gesellschafterübersicht der Gesellschaft](https://mbg-rlp.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/) nennt ISB, DZ BANK, Commerzbank, Deutsche Bank, UniCredit und SVRP. Die altersbezogenen Quoten sind noch weiter zu recherchieren.
+
+Zwischenstand noch nicht aktiviert; zweite Hälfte des Pakets und unabhängige Prüfung folgen.
