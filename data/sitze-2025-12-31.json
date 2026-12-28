@@ -71,6 +71,17 @@
       ]
     },
     {
+      "id": "Aichach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11965, Satzart 60",
+          "extract": "09771113 · Aichach, St"
+        }
+      ]
+    },
+    {
       "id": "Allendorf (Eder)",
       "land": "he",
       "evidence": [
@@ -137,6 +148,17 @@
       ]
     },
     {
+      "id": "Altötting",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8627, Satzart 40",
+          "extract": "09171 · Altötting · Altötting"
+        }
+      ]
+    },
+    {
       "id": "Alzey",
       "land": "rp",
       "evidence": [
@@ -144,6 +166,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6295, Satzart 60",
           "extract": "07331003 · Alzey, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Amberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10062, Satzart 40",
+          "extract": "09371 · Amberg-Sulzbach · Amberg"
         }
       ]
     },
@@ -166,6 +199,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3556",
           "extract": "05 · 9 · 74 · 0004 · 004 · Anröchte"
+        }
+      ]
+    },
+    {
+      "id": "Ansbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10933, Satzart 40",
+          "extract": "09571 · Ansbach · Ansbach"
         }
       ]
     },
@@ -199,6 +243,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15609",
           "extract": "16 · 0 · 70 · 0004 · 004 · Arnstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Aschaffenburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11347, Satzart 40",
+          "extract": "09671 · Aschaffenburg · Aschaffenburg"
         }
       ]
     },
@@ -335,6 +390,17 @@
       ]
     },
     {
+      "id": "Bad Kissingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11419, Satzart 40",
+          "extract": "09672 · Bad Kissingen · Bad Kissingen"
+        }
+      ]
+    },
+    {
       "id": "Bad Kreuznach",
       "land": "rp",
       "evidence": [
@@ -386,6 +452,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 4500, Satzart 60",
           "extract": "07131007 · Bad Neuenahr-Ahrweiler, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Neustadt an der Saale",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11487, Satzart 40",
+          "extract": "09673 · Rhön-Grabfeld · Bad Neustadt a.d.Saale"
         }
       ]
     },
@@ -1380,6 +1457,17 @@
       ]
     },
     {
+      "id": "Dinkelsbühl",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10981, Satzart 60",
+          "extract": "09571136 · Dinkelsbühl, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Dinslaken",
       "land": "nw",
       "evidence": [
@@ -1904,6 +1992,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4001",
           "extract": "06 · 5 · 31 · 0004 · 004 · Fernwald"
+        }
+      ]
+    },
+    {
+      "id": "Feuchtwangen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10985, Satzart 60",
+          "extract": "09571145 · Feuchtwangen, St"
         }
       ]
     },
@@ -2784,6 +2883,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2824",
           "extract": "05 · 1 · 58 · 0012 · 012 · Heiligenhaus, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heilsbronn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10990, Satzart 60",
+          "extract": "09571165 · Heilsbronn, St"
         }
       ]
     },
@@ -4394,6 +4504,17 @@
       ]
     },
     {
+      "id": "Miltenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11638, Satzart 40",
+          "extract": "09676 · Miltenberg · Miltenberg"
+        }
+      ]
+    },
+    {
       "id": "Minden",
       "land": "nw",
       "evidence": [
@@ -4654,6 +4775,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13257",
           "extract": "13 · 0 · 71 · 0107 · 107 · Neubrandenburg, Vier-Tore-Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuburg an der Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9269, Satzart 60",
+          "extract": "09185149 · Neuburg a.d.Donau, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Neuendettelsau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11000, Satzart 60",
+          "extract": "09571180 · Neuendettelsau"
         }
       ]
     },
@@ -5098,6 +5241,17 @@
       ]
     },
     {
+      "id": "Ostheim vor der Rhön",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11528, Satzart 60",
+          "extract": "09673153 · Ostheim v.d.Rhön, St"
+        }
+      ]
+    },
+    {
       "id": "Ottweiler",
       "land": "sl",
       "evidence": [
@@ -5296,6 +5450,17 @@
       ]
     },
     {
+      "id": "Pöttmes",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11978, Satzart 60",
+          "extract": "09771156 · Pöttmes, M"
+        }
+      ]
+    },
+    {
       "id": "Preetz",
       "land": "sh",
       "evidence": [
@@ -5358,6 +5523,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3401",
           "extract": "05 · 7 · 70 · 0040 · 040 · Rahden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rain",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12426, Satzart 60",
+          "extract": "09779201 · Rain, St"
         }
       ]
     },
@@ -5648,6 +5824,17 @@
       ]
     },
     {
+      "id": "Rothenburg ob der Tauber",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11007, Satzart 60",
+          "extract": "09571193 · Rothenburg ob der Tauber, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Rüthen",
       "land": "nw",
       "evidence": [
@@ -5842,6 +6029,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3480",
           "extract": "05 · 9 · 58 · 0040 · 040 · Schmallenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schrobenhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9273, Satzart 60",
+          "extract": "09185158 · Schrobenhausen, St"
         }
       ]
     },
@@ -6319,6 +6517,17 @@
       ]
     },
     {
+      "id": "Sulzbach-Rosenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10109, Satzart 60",
+          "extract": "09371151 · Sulzbach-Rosenberg, St"
+        }
+      ]
+    },
+    {
       "id": "Sundern (Sauerland)",
       "land": "nw",
       "evidence": [
@@ -6726,6 +6935,17 @@
       ]
     },
     {
+      "id": "Wassertrüdingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11015, Satzart 60",
+          "extract": "09571214 · Wassertrüdingen, St"
+        }
+      ]
+    },
+    {
       "id": "Wedel",
       "land": "sh",
       "evidence": [
@@ -7019,6 +7239,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3553",
           "extract": "05 · 9 · 70 · 0044 · 044 · Wilnsdorf"
+        }
+      ]
+    },
+    {
+      "id": "Windsbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11023, Satzart 60",
+          "extract": "09571226 · Windsbach, St"
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpaket 1 (erfasst, unabhängig geprüft und eingearbeitet)",
-  "gaps": "48 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1 und 2 (Paket 1 geprüft und eingearbeitet, Paket 2 erfasst)",
+  "gaps": "41 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -198,6 +198,127 @@
       "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/23_161107.pdf",
       "version": "2007-07-27",
       "published": "2007-11-16",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-altb-fusion",
+      "title": "Amtsblatt 12b/2024 – Genehmigung der Zweckverbandssatzung",
+      "publisher": "Landkreis Aichach-Friedberg",
+      "url": "https://lra-aic-fdb.de/wp-content/uploads/2024/12/Amtsblatt-12b-2024Jahrg.-79-Nr.-12b.pdf",
+      "version": "2024-11-04",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-altm-zv",
+      "title": "Verbandssatzung Sparkasse Altötting-Mühldorf",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/amtliche_bekanntmachung/amtsblatt/13_030709.pdf",
+      "version": "2009-03-30",
+      "published": "2009-07-03",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-amb-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Amberg-Sulzbach",
+      "publisher": "Stadt Amberg",
+      "url": "https://amberg.de/fileadmin/Stadtrecht/Zweckverband_Sparkasse.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-ans-zv",
+      "title": "Satzung des Zweckverband Kreis- und Stadtsparkasse Ansbach",
+      "publisher": "Regierung von Mittelfranken",
+      "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl08_2016.pdf",
+      "version": "2016-08-02",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-ans-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Ansbach",
+      "url": "https://www.sparkasse-ansbach.de/content/dam/myif/vskslk-ansbach/work/dokumente/regional/pdf/allgemein/jahresabschluss_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-abmil-zv",
+      "title": "Satzung des Zweckverband Sparkasse Aschaffenburg Miltenberg",
+      "publisher": "Regierung von Unterfranken",
+      "url": "https://www.regierung.unterfranken.bayern.de/mam/Bekanntmachungen/amtsblatt/ausgabe_22_seiten_147-158.pdf",
+      "version": "2023-09-20",
+      "published": "2023-11-27",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-kg-2021",
+      "title": "Nichtfinanzieller Bericht der Sparkasse Bad Kissingen Berichtsjahr 2021",
+      "publisher": "Sparkasse Bad Kissingen",
+      "url": "https://www.spk-kg.de/content/dam/myif/sk-bad-kissingen/work/dokumente/ihre-sparkasse/nachhaltigkeit/2031_N-Bericht_2021.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bn-zv",
+      "title": "Satzung zur Änderung und Neufassung des Zweckverbands Sparkasse Bad Neustadt a. d. Saale",
+      "publisher": "Regierung von Unterfranken",
+      "url": "https://www.regierung.unterfranken.bayern.de/mam/Bekanntmachungen/amtsblatt/2021/ausgabe_4_seiten_17-24.pdf",
+      "version": "2020-12-15",
+      "published": "2021-02-22",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-abmil-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Aschaffenburg Miltenberg",
+      "url": "https://www.s-abmil.de/content/dam/myif/spk-aschaffenburg/work/dokumente/pdf/geschaeftsbericht/jahresabschluss_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-altb-rain-2024",
+      "title": "Amtsblatt Nr. 52/2024 – Fusionsbeschluss und Genehmigung",
+      "publisher": "Stadt Rain",
+      "url": "https://rain.de/asset/download/rain/aktuelles/amtsblatt/2024/amtsblatt-nr-52.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-kg-2023",
+      "title": "Nichtfinanzieller Bericht der Sparkasse Bad Kissingen Berichtsjahr 2023",
+      "publisher": "Sparkasse Bad Kissingen",
+      "url": "https://www.spk-kg.de/content/dam/myif/sk-bad-kissingen/work/dokumente/ihre-sparkasse/nachhaltigkeit/2034_N-Bericht%202023.pdf?n=true",
+      "version": null,
+      "published": null,
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
@@ -1149,6 +1270,1068 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
             "extract": "09777129 · Füssen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-altbayern",
+      "short": "Sparkasse Altbayern",
+      "name": "Sparkasse Altbayern",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 164 · PDF-S. 4",
+          "extract": "Sparkasse Altbayern · Aichach · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Aichach",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 164 · PDF-S. 4",
+            "extract": "Sparkasse Altbayern · Aichach · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-altbayern",
+      "short": "Zweckverband Sparkasse Altbayern",
+      "name": "Zweckverband Sparkasse Altbayern",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "Änderung und Neufassung der Zweckverbandssatzung – künftig: „Zweckverband Sparkasse Altbayern“"
+        },
+        {
+          "source": "by-altb-rain-2024",
+          "location": "PDF-S. 7",
+          "extract": "dass der Zweckverband Sparkasse Aichach-Schrobenhausen-Pöttmes Trägerzweckverband des Fusionsinstituts wird."
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "stadt-aichach",
+      "short": "Stadt Aichach",
+      "name": "Stadt Aichach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "des Stadtrats der Stadt Aichach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aichach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11965, Satzart 60",
+            "extract": "09771113 · Aichach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-poettmes",
+      "short": "Markt Pöttmes",
+      "name": "Markt Pöttmes",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "des Marktgemeinderats des Marktes Pöttmes"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pöttmes",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11978, Satzart 60",
+            "extract": "09771156 · Pöttmes, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schrobenhausen",
+      "short": "Stadt Schrobenhausen",
+      "name": "Stadt Schrobenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "des Stadtrats der Stadt Schrobenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schrobenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9273, Satzart 60",
+            "extract": "09185158 · Schrobenhausen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rain",
+      "short": "Stadt Rain",
+      "name": "Stadt Rain",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "des Stadtrats der Stadt Rain"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rain",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12426, Satzart 60",
+            "extract": "09779201 · Rain, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neuburg-an-der-donau",
+      "short": "Stadt Neuburg an der Donau",
+      "name": "Stadt Neuburg an der Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altb-fusion",
+          "location": "PDF-S. 2",
+          "extract": "des Stadtrats der Großen Kreisstadt Neuburg a. d. Donau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neuburg an der Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9269, Satzart 60",
+            "extract": "09185149 · Neuburg a.d.Donau, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-altoetting-muehldorf",
+      "short": "Sparkasse Altötting-Mühldorf",
+      "name": "Sparkasse Altötting-Mühldorf",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 146 · PDF-S. 4",
+          "extract": "Sparkasse Altötting-Mühldorf · Mühldorf/Inn · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mühldorf am Inn",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 146 · PDF-S. 4",
+            "extract": "Sparkasse Altötting-Mühldorf · Mühldorf/Inn · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-altoetting-muehldorf",
+      "short": "Zweckverband Sparkasse Altötting-Mühldorf",
+      "name": "Zweckverband Sparkasse Altötting-Mühldorf",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altm-zv",
+          "location": "§ 1 · S. 101 (PDF-S. 1)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Altötting-Burghausen mit der Kreissparkasse Mühldorf a. Inn umgebildeten Sparkasse."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühldorf am Inn",
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 2 Abs. 2 · S. 101 (PDF-S. 1)",
+            "extract": "Er hat seinen Sitz in Mühldorf a. Inn und Altötting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-altoetting",
+      "short": "Landkreis Altötting",
+      "name": "Landkreis Altötting",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-altm-zv",
+          "location": "§ 1 · S. 101 (PDF-S. 1)",
+          "extract": "Altötting."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Altötting",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8627, Satzart 40",
+            "extract": "09171 · Altötting · Altötting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-amberg-sulzbach",
+      "short": "Sparkasse Amberg-Sulzbach",
+      "name": "Sparkasse Amberg-Sulzbach",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 217 · PDF-S. 5",
+          "extract": "Sparkasse Amberg-Sulzbach · Amberg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Amberg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 217 · PDF-S. 5",
+            "extract": "Sparkasse Amberg-Sulzbach · Amberg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-amberg-sulzbach",
+      "short": "Zweckverband Sparkasse Amberg-Sulzbach",
+      "name": "Zweckverband Sparkasse Amberg-Sulzbach",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-amb-zv",
+          "location": "§ 1 · PDF-S. 2",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die aus der Vereinigung der früheren Stadt- und Kreissparkasse Sulzbach-Rosenberg und der früheren Stadtsparkasse Amberg mit der bisherigen Kreissparkasse Amberg gebildete Sparkasse Amberg-Sulzbach."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Amberg",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in der kreisfreien Stadt Amberg und in der Stadt Sulzbach-Rosenberg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-amberg-sulzbach",
+      "short": "Landkreis Amberg-Sulzbach",
+      "name": "Landkreis Amberg-Sulzbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-amb-zv",
+          "location": "§ 1 · PDF-S. 2",
+          "extract": "der Landkreis Amberg-Sulzbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Amberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10062, Satzart 40",
+            "extract": "09371 · Amberg-Sulzbach · Amberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-amberg",
+      "short": "Stadt Amberg",
+      "name": "Stadt Amberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-amb-zv",
+          "location": "§ 1 · PDF-S. 2",
+          "extract": "die kreisfreie Stadt Amberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Amberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10055, Satzart 60",
+            "extract": "09361000 · Amberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-sulzbach-rosenberg",
+      "short": "Stadt Sulzbach-Rosenberg",
+      "name": "Stadt Sulzbach-Rosenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-amb-zv",
+          "location": "§ 1 · PDF-S. 2",
+          "extract": "die Stadt Sulzbach-Rosenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sulzbach-Rosenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10109, Satzart 60",
+            "extract": "09371151 · Sulzbach-Rosenberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ansbach",
+      "short": "Sparkasse Ansbach",
+      "name": "Sparkasse Ansbach",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 74 · PDF-S. 2",
+          "extract": "Sparkasse Ansbach · Ansbach · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ansbach",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 74 · PDF-S. 2",
+            "extract": "Sparkasse Ansbach · Ansbach · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-ansbach",
+      "short": "Zweckverband Kreis- und Stadtsparkasse Ansbach",
+      "name": "Zweckverband Kreis- und Stadtsparkasse Ansbach",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Dinkelsbühl und der Stadt- und Kreissparkasse Rothenburg ob der Tauber mit der Vereinigte Sparkassen Stadt und Landkreis Ansbach umgebildeten Sparkasse Ansbach."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ansbach",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 2 Abs. 2 · S. 119 (PDF-S. 5)",
+            "extract": "Er hat seinen Sitz in Ansbach, Feuchtwangen, Rothenburg ob der Tauber, Dinkelsbühl, Wassertrüdingen und Heilsbronn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ansbach",
+      "short": "Landkreis Ansbach",
+      "name": "Landkreis Ansbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "der Landkreis Ansbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ansbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10933, Satzart 40",
+            "extract": "09571 · Ansbach · Ansbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ansbach",
+      "short": "Stadt Ansbach",
+      "name": "Stadt Ansbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Stadt Ansbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ansbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10920, Satzart 60",
+            "extract": "09561000 · Ansbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-feuchtwangen",
+      "short": "Stadt Feuchtwangen",
+      "name": "Stadt Feuchtwangen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Stadt Feuchtwangen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Feuchtwangen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10985, Satzart 60",
+            "extract": "09571145 · Feuchtwangen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rothenburg-ob-der-tauber",
+      "short": "Stadt Rothenburg ob der Tauber",
+      "name": "Stadt Rothenburg ob der Tauber",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Große Kreisstadt Rothenburg ob der Tauber"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rothenburg ob der Tauber",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11007, Satzart 60",
+            "extract": "09571193 · Rothenburg ob der Tauber, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dinkelsbuehl",
+      "short": "Stadt Dinkelsbühl",
+      "name": "Stadt Dinkelsbühl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Große Kreisstadt Dinkelsbühl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dinkelsbühl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10981, Satzart 60",
+            "extract": "09571136 · Dinkelsbühl, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wassertruedingen",
+      "short": "Stadt Wassertrüdingen",
+      "name": "Stadt Wassertrüdingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Stadt Wassertrüdingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wassertrüdingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11015, Satzart 60",
+            "extract": "09571214 · Wassertrüdingen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-heilsbronn",
+      "short": "Stadt Heilsbronn",
+      "name": "Stadt Heilsbronn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Stadt Heilsbronn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heilsbronn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10990, Satzart 60",
+            "extract": "09571165 · Heilsbronn, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-windsbach",
+      "short": "Stadt Windsbach",
+      "name": "Stadt Windsbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Stadt Windsbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Windsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11023, Satzart 60",
+            "extract": "09571226 · Windsbach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neuendettelsau",
+      "short": "Gemeinde Neuendettelsau",
+      "name": "Gemeinde Neuendettelsau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ans-zv",
+          "location": "§ 1 · S. 119 (PDF-S. 5)",
+          "extract": "die Gemeinde Neuendettelsau."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neuendettelsau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11000, Satzart 60",
+            "extract": "09571180 · Neuendettelsau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg",
+      "short": "Sparkasse Aschaffenburg Miltenberg",
+      "name": "Sparkasse Aschaffenburg Miltenberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 47 · PDF-S. 2",
+          "extract": "Sparkasse Aschaffenburg Miltenberg · Aschaffenburg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Aschaffenburg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 47 · PDF-S. 2",
+            "extract": "Sparkasse Aschaffenburg Miltenberg · Aschaffenburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 1",
+            "extract": "Sitz · Aschaffenburg und Miltenberg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-aschaffenburg-miltenberg",
+      "short": "Zweckverband Sparkasse Aschaffenburg Miltenberg",
+      "name": "Zweckverband Sparkasse Aschaffenburg Miltenberg",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-abmil-zv",
+          "location": "§ 1 · S. 153 (PDF-S. 7)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Miltenberg-Obernburg mit der Sparkasse Aschaffenburg-Alzenau umgebildeten Sparkasse Aschaffenburg Miltenberg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aschaffenburg",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 2 Abs. 2 · S. 153 (PDF-S. 7)",
+            "extract": "Er hat seinen Sitz in der kreisfreien Stadt Aschaffenburg und in der Stadt Miltenberg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-aschaffenburg",
+      "short": "Landkreis Aschaffenburg",
+      "name": "Landkreis Aschaffenburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-abmil-zv",
+          "location": "§ 1 · S. 153 (PDF-S. 7)",
+          "extract": "der Landkreis Aschaffenburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aschaffenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11347, Satzart 40",
+            "extract": "09671 · Aschaffenburg · Aschaffenburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-miltenberg",
+      "short": "Landkreis Miltenberg",
+      "name": "Landkreis Miltenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-abmil-zv",
+          "location": "§ 1 · S. 153 (PDF-S. 7)",
+          "extract": "der Landkreis Miltenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Miltenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11638, Satzart 40",
+            "extract": "09676 · Miltenberg · Miltenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-aschaffenburg",
+      "short": "Stadt Aschaffenburg",
+      "name": "Stadt Aschaffenburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-abmil-zv",
+          "location": "§ 1 · S. 153 (PDF-S. 7)",
+          "extract": "die kreisfreie Stadt Aschaffenburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aschaffenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11340, Satzart 60",
+            "extract": "09661000 · Aschaffenburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bad-kissingen",
+      "short": "Sparkasse Bad Kissingen",
+      "name": "Sparkasse Bad Kissingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 252 · PDF-S. 6",
+          "extract": "Sparkasse Bad Kissingen · Bad Kissingen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Kissingen",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 252 · PDF-S. 6",
+            "extract": "Sparkasse Bad Kissingen · Bad Kissingen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-bad-kissingen",
+      "short": "Zweckverband Sparkasse Bad Kissingen",
+      "name": "Zweckverband Sparkasse Bad Kissingen",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kg-2021",
+          "location": "PDF-S. 8",
+          "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Bad Kissingen, dem als Mitglieder der Landkreis Bad Kissingen und die Stadt Bad Kissingen angehören."
+        },
+        {
+          "source": "by-kg-2023",
+          "location": "PDF-S. 6",
+          "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Bad Kissingen, dem als Mitglieder der Landkreis Bad Kissingen und die Stadt Bad Kissingen angehören."
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "landkreis-bad-kissingen",
+      "short": "Landkreis Bad Kissingen",
+      "name": "Landkreis Bad Kissingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kg-2021",
+          "location": "PDF-S. 8",
+          "extract": "der Landkreis Bad Kissingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Kissingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11419, Satzart 40",
+            "extract": "09672 · Bad Kissingen · Bad Kissingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-kissingen",
+      "short": "Stadt Bad Kissingen",
+      "name": "Stadt Bad Kissingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kg-2021",
+          "location": "PDF-S. 8",
+          "extract": "die Stadt Bad Kissingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Kissingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11452, Satzart 60",
+            "extract": "09672114 · Bad Kissingen, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bad-neustadt",
+      "short": "Sparkasse Bad Neustadt a.d. Saale",
+      "name": "Sparkasse Bad Neustadt a.d. Saale",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 260 · PDF-S. 6",
+          "extract": "Sparkasse Bad Neustadt a.d. Saale · Bad Neustadt a.d.Saale · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Neustadt an der Saale",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 260 · PDF-S. 6",
+            "extract": "Sparkasse Bad Neustadt a.d. Saale · Bad Neustadt a.d.Saale · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-bad-neustadt",
+      "short": "Zweckverband Sparkasse Bad Neustadt a. d. Saale",
+      "name": "Zweckverband Sparkasse Bad Neustadt a. d. Saale",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bn-zv",
+          "location": "§ 1 · S. 19 (PDF-S. 3)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bad Neustadt a. d. Saale."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Neustadt an der Saale",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 2 Abs. 2 · S. 19 (PDF-S. 3)",
+            "extract": "Er hat seinen Sitz in Bad Neustadt a. d. Saale."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rhoen-grabfeld",
+      "short": "Landkreis Rhön-Grabfeld",
+      "name": "Landkreis Rhön-Grabfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bn-zv",
+          "location": "§ 1 · S. 19 (PDF-S. 3)",
+          "extract": "der Landkreis Rhön-Grabfeld"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Neustadt an der Saale",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11487, Satzart 40",
+            "extract": "09673 · Rhön-Grabfeld · Bad Neustadt a.d.Saale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ostheim-vor-der-rhoen",
+      "short": "Stadt Ostheim vor der Rhön",
+      "name": "Stadt Ostheim vor der Rhön",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bn-zv",
+          "location": "§ 1 · S. 19 (PDF-S. 3)",
+          "extract": "die Stadt Ostheim v. d. Rhön"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ostheim vor der Rhön",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11528, Satzart 60",
+            "extract": "09673153 · Ostheim v.d.Rhön, St"
           }
         ]
       }
@@ -2125,6 +3308,1167 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-altbayern-mitglied-svb",
+      "source": "sparkasse-altbayern",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 164 · PDF-S. 4",
+            "extract": "Sparkasse Altbayern · Aichach · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine belegte Gesamtquote. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-altbayern-sparkasse-altbayern",
+      "source": "zv-sparkasse-altbayern",
+      "target": "sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "Änderung und Neufassung der Zweckverbandssatzung – künftig: „Zweckverband Sparkasse Altbayern“"
+          },
+          {
+            "source": "by-altb-rain-2024",
+            "location": "PDF-S. 7",
+            "extract": "dass der Zweckverband Sparkasse Aichach-Schrobenhausen-Pöttmes Trägerzweckverband des Fusionsinstituts wird."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-altbayern-mitglied-svb",
+      "source": "zv-sparkasse-altbayern",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "Änderung und Neufassung der Zweckverbandssatzung – künftig: „Zweckverband Sparkasse Altbayern“"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-aichach-mitglied-zv-sparkasse-altbayern",
+      "source": "stadt-aichach",
+      "target": "zv-sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Aichach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Aichach"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "markt-poettmes-mitglied-zv-sparkasse-altbayern",
+      "source": "markt-poettmes",
+      "target": "zv-sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Marktgemeinderats des Marktes Pöttmes"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Marktgemeinderats des Marktes Pöttmes"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-schrobenhausen-mitglied-zv-sparkasse-altbayern",
+      "source": "stadt-schrobenhausen",
+      "target": "zv-sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Schrobenhausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Schrobenhausen"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-rain-mitglied-zv-sparkasse-altbayern",
+      "source": "stadt-rain",
+      "target": "zv-sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Rain"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Stadt Rain"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-neuburg-an-der-donau-mitglied-zv-sparkasse-altbayern",
+      "source": "stadt-neuburg-an-der-donau",
+      "target": "zv-sparkasse-altbayern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Großen Kreisstadt Neuburg a. d. Donau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-altb-fusion",
+            "location": "PDF-S. 2",
+            "extract": "des Stadtrats der Großen Kreisstadt Neuburg a. d. Donau"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-altoetting-muehldorf-mitglied-svb",
+      "source": "sparkasse-altoetting-muehldorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 146 · PDF-S. 4",
+            "extract": "Sparkasse Altötting-Mühldorf · Mühldorf/Inn · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine belegte Gesamtquote. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-altoetting-muehldorf-sparkasse-altoetting-muehldorf",
+      "source": "zv-sparkasse-altoetting-muehldorf",
+      "target": "sparkasse-altoetting-muehldorf",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 1 · S. 101 (PDF-S. 1)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Altötting-Burghausen mit der Kreissparkasse Mühldorf a. Inn umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-wasser-2025",
+            "location": "PDF-S. 56",
+            "extract": "Mitglieder des Zweckverbandes sind die Landkreise Mühldorf a. Inn und Altötting."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-altoetting-muehldorf-mitglied-svb",
+      "source": "zv-sparkasse-altoetting-muehldorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 1 · S. 101 (PDF-S. 1)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Altötting-Burghausen mit der Kreissparkasse Mühldorf a. Inn umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-muehldorf-am-inn-mitglied-zv-sparkasse-altoetting-muehldorf",
+      "source": "landkreis-muehldorf-am-inn",
+      "target": "zv-sparkasse-altoetting-muehldorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 1 · S. 101 (PDF-S. 1)",
+            "extract": "Mühldorf a. Inn"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 12 Abs. 2 · S. 104 (PDF-S. 4)",
+            "extract": "Landkreis Mühldorf a. Inn · 50 v. H."
+          },
+          {
+            "source": "by-wasser-2025",
+            "location": "PDF-S. 56",
+            "extract": "Landkreis Mühldorf a. Inn · 50 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-altoetting-mitglied-zv-sparkasse-altoetting-muehldorf",
+      "source": "landkreis-altoetting",
+      "target": "zv-sparkasse-altoetting-muehldorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 1 · S. 101 (PDF-S. 1)",
+            "extract": "Altötting."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-altm-zv",
+            "location": "§ 12 Abs. 2 · S. 104 (PDF-S. 4)",
+            "extract": "Landkreis Altötting · 50 v. H."
+          },
+          {
+            "source": "by-wasser-2025",
+            "location": "PDF-S. 56",
+            "extract": "Landkreis Altötting · 50 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-amberg-sulzbach-mitglied-svb",
+      "source": "sparkasse-amberg-sulzbach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 217 · PDF-S. 5",
+            "extract": "Sparkasse Amberg-Sulzbach · Amberg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine belegte Gesamtquote. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-amberg-sulzbach-sparkasse-amberg-sulzbach",
+      "source": "zv-sparkasse-amberg-sulzbach",
+      "target": "sparkasse-amberg-sulzbach",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 1 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die aus der Vereinigung der früheren Stadt- und Kreissparkasse Sulzbach-Rosenberg und der früheren Stadtsparkasse Amberg mit der bisherigen Kreissparkasse Amberg gebildete Sparkasse Amberg-Sulzbach."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-amberg-sulzbach-mitglied-svb",
+      "source": "zv-sparkasse-amberg-sulzbach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 1 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die aus der Vereinigung der früheren Stadt- und Kreissparkasse Sulzbach-Rosenberg und der früheren Stadtsparkasse Amberg mit der bisherigen Kreissparkasse Amberg gebildete Sparkasse Amberg-Sulzbach."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-amberg-sulzbach-mitglied-zv-sparkasse-amberg-sulzbach",
+      "source": "landkreis-amberg-sulzbach",
+      "target": "zv-sparkasse-amberg-sulzbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 1 · PDF-S. 2",
+            "extract": "der Landkreis Amberg-Sulzbach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5170,
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 10 Abs. 2 · PDF-S. 8",
+            "extract": "Landkreis Amberg-Sulzbach · 51,7 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-amberg-mitglied-zv-sparkasse-amberg-sulzbach",
+      "source": "stadt-amberg",
+      "target": "zv-sparkasse-amberg-sulzbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 1 · PDF-S. 2",
+            "extract": "die kreisfreie Stadt Amberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3400,
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 10 Abs. 2 · PDF-S. 8",
+            "extract": "kreisfreie Stadt Amberg · 34,0 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-sulzbach-rosenberg-mitglied-zv-sparkasse-amberg-sulzbach",
+      "source": "stadt-sulzbach-rosenberg",
+      "target": "zv-sparkasse-amberg-sulzbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 1 · PDF-S. 2",
+            "extract": "die Stadt Sulzbach-Rosenberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1430,
+        "evidence": [
+          {
+            "source": "by-amb-zv",
+            "location": "§ 10 Abs. 2 · PDF-S. 8",
+            "extract": "Stadt Sulzbach-Rosenberg · 14,3 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ansbach-mitglied-svb",
+      "source": "sparkasse-ansbach",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-ans-2025",
+          "location": "S. 8 (PDF-S. 12)",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,1",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-ans-2025",
+          "location": "S. 8 (PDF-S. 12)",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 2,7",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 74 · PDF-S. 2",
+            "extract": "Sparkasse Ansbach · Ansbach · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "2,1 % Stammkapital I und 2,7 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+    },
+    {
+      "id": "zv-sparkasse-ansbach-sparkasse-ansbach",
+      "source": "zv-sparkasse-ansbach",
+      "target": "sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Dinkelsbühl und der Stadt- und Kreissparkasse Rothenburg ob der Tauber mit der Vereinigte Sparkassen Stadt und Landkreis Ansbach umgebildeten Sparkasse Ansbach."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-ansbach-mitglied-svb",
+      "source": "zv-sparkasse-ansbach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Dinkelsbühl und der Stadt- und Kreissparkasse Rothenburg ob der Tauber mit der Vereinigte Sparkassen Stadt und Landkreis Ansbach umgebildeten Sparkasse Ansbach."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ansbach-mitglied-zv-sparkasse-ansbach",
+      "source": "landkreis-ansbach",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "der Landkreis Ansbach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3579,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "der Landkreis Ansbach · 35,79 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ansbach-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-ansbach",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Stadt Ansbach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3333,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Stadt Ansbach · 33,33 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-feuchtwangen-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-feuchtwangen",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Stadt Feuchtwangen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 876,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Stadt Feuchtwangen · 8,76 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rothenburg-ob-der-tauber-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-rothenburg-ob-der-tauber",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Große Kreisstadt Rothenburg ob der Tauber"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 712,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Große Kreisstadt Rothenburg ob der Tauber · 7,12 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dinkelsbuehl-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-dinkelsbuehl",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Große Kreisstadt Dinkelsbühl"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 376,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Große Kreisstadt Dinkelsbühl · 3,76 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wassertruedingen-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-wassertruedingen",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Stadt Wassertrüdingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 365,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Stadt Wassertrüdingen · 3,65 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-heilsbronn-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-heilsbronn",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Stadt Heilsbronn"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 253,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Stadt Heilsbronn · 2,53 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-windsbach-mitglied-zv-sparkasse-ansbach",
+      "source": "stadt-windsbach",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Stadt Windsbach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 253,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Stadt Windsbach · 2,53 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neuendettelsau-mitglied-zv-sparkasse-ansbach",
+      "source": "gemeinde-neuendettelsau",
+      "target": "zv-sparkasse-ansbach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 1 · S. 119 (PDF-S. 5)",
+            "extract": "die Gemeinde Neuendettelsau."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 253,
+        "evidence": [
+          {
+            "source": "by-ans-zv",
+            "location": "§ 11 Abs. 2 · S. 122 (PDF-S. 8)",
+            "extract": "die Gemeinde Neuendettelsau · 2,53 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg-mitglied-svb",
+      "source": "sparkasse-aschaffenburg-miltenberg",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-abmil-2025",
+          "location": "S. 8 (PDF-S. 12)",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,53",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-abmil-2025",
+          "location": "S. 8 (PDF-S. 12)",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,17",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 47 · PDF-S. 2",
+            "extract": "Sparkasse Aschaffenburg Miltenberg · Aschaffenburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "2,53 % Stammkapital I und 3,17 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+    },
+    {
+      "id": "zv-sparkasse-aschaffenburg-miltenberg-sparkasse-aschaffenburg-miltenberg",
+      "source": "zv-sparkasse-aschaffenburg-miltenberg",
+      "target": "sparkasse-aschaffenburg-miltenberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 1 · S. 153 (PDF-S. 7)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Miltenberg-Obernburg mit der Sparkasse Aschaffenburg-Alzenau umgebildeten Sparkasse Aschaffenburg Miltenberg."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-aschaffenburg-miltenberg-mitglied-svb",
+      "source": "zv-sparkasse-aschaffenburg-miltenberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 1 · S. 153 (PDF-S. 7)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Miltenberg-Obernburg mit der Sparkasse Aschaffenburg-Alzenau umgebildeten Sparkasse Aschaffenburg Miltenberg."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-aschaffenburg-mitglied-zv-sparkasse-aschaffenburg-miltenberg",
+      "source": "landkreis-aschaffenburg",
+      "target": "zv-sparkasse-aschaffenburg-miltenberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 1 · S. 153 (PDF-S. 7)",
+            "extract": "der Landkreis Aschaffenburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4242,
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 11 Abs. 2 · S. 155 (PDF-S. 9)",
+            "extract": "der Landkreis Aschaffenburg · 42,42 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-miltenberg-mitglied-zv-sparkasse-aschaffenburg-miltenberg",
+      "source": "landkreis-miltenberg",
+      "target": "zv-sparkasse-aschaffenburg-miltenberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 1 · S. 153 (PDF-S. 7)",
+            "extract": "der Landkreis Miltenberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2930,
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 11 Abs. 2 · S. 155 (PDF-S. 9)",
+            "extract": "der Landkreis Miltenberg · 29,30 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-aschaffenburg-mitglied-zv-sparkasse-aschaffenburg-miltenberg",
+      "source": "stadt-aschaffenburg",
+      "target": "zv-sparkasse-aschaffenburg-miltenberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 1 · S. 153 (PDF-S. 7)",
+            "extract": "die kreisfreie Stadt Aschaffenburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2828,
+        "evidence": [
+          {
+            "source": "by-abmil-zv",
+            "location": "§ 11 Abs. 2 · S. 155 (PDF-S. 9)",
+            "extract": "die kreisfreie Stadt Aschaffenburg · 28,28 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bad-kissingen-mitglied-svb",
+      "source": "sparkasse-bad-kissingen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 252 · PDF-S. 6",
+            "extract": "Sparkasse Bad Kissingen · Bad Kissingen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine belegte Gesamtquote. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-bad-kissingen-sparkasse-bad-kissingen",
+      "source": "zv-sparkasse-bad-kissingen",
+      "target": "sparkasse-bad-kissingen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Bad Kissingen, dem als Mitglieder der Landkreis Bad Kissingen und die Stadt Bad Kissingen angehören."
+          },
+          {
+            "source": "by-kg-2023",
+            "location": "PDF-S. 6",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Bad Kissingen, dem als Mitglieder der Landkreis Bad Kissingen und die Stadt Bad Kissingen angehören."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-bad-kissingen-mitglied-svb",
+      "source": "zv-sparkasse-bad-kissingen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Bad Kissingen, dem als Mitglieder der Landkreis Bad Kissingen und die Stadt Bad Kissingen angehören."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-kissingen-mitglied-zv-sparkasse-bad-kissingen",
+      "source": "landkreis-bad-kissingen",
+      "target": "zv-sparkasse-bad-kissingen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "der Landkreis Bad Kissingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "der Landkreis Bad Kissingen"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-bad-kissingen-mitglied-zv-sparkasse-bad-kissingen",
+      "source": "stadt-bad-kissingen",
+      "target": "zv-sparkasse-bad-kissingen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "die Stadt Bad Kissingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": [
+          {
+            "source": "by-kg-2021",
+            "location": "PDF-S. 8",
+            "extract": "die Stadt Bad Kissingen"
+          }
+        ]
+      },
+      "open": "Aktueller Gewinn- oder Vermögensschlüssel nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-bad-neustadt-mitglied-svb",
+      "source": "sparkasse-bad-neustadt",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 260 · PDF-S. 6",
+            "extract": "Sparkasse Bad Neustadt a.d. Saale · Bad Neustadt a.d.Saale · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine belegte Gesamtquote. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-bad-neustadt-sparkasse-bad-neustadt",
+      "source": "zv-sparkasse-bad-neustadt",
+      "target": "sparkasse-bad-neustadt",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 1 · S. 19 (PDF-S. 3)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bad Neustadt a. d. Saale."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-bad-neustadt-mitglied-svb",
+      "source": "zv-sparkasse-bad-neustadt",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 1 · S. 19 (PDF-S. 3)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bad Neustadt a. d. Saale."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rhoen-grabfeld-mitglied-zv-sparkasse-bad-neustadt",
+      "source": "landkreis-rhoen-grabfeld",
+      "target": "zv-sparkasse-bad-neustadt",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 1 · S. 19 (PDF-S. 3)",
+            "extract": "der Landkreis Rhön-Grabfeld"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": "14/15",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 11 Abs. 2 · S. 21 (PDF-S. 5)",
+            "extract": "Landkreis Rhön-Grabfeld · 14/15 (i. W. Vierzehn fünfzehntel)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ostheim-vor-der-rhoen-mitglied-zv-sparkasse-bad-neustadt",
+      "source": "stadt-ostheim-vor-der-rhoen",
+      "target": "zv-sparkasse-bad-neustadt",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 1 · S. 19 (PDF-S. 3)",
+            "extract": "die Stadt Ostheim v. d. Rhön"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": "1/15",
+        "evidence": [
+          {
+            "source": "by-bn-zv",
+            "location": "§ 11 Abs. 2 · S. 21 (PDF-S. 5)",
+            "extract": "Stadt Ostheim v. d. Rhön · 1/15 (i. W. Ein fünfzehntel)"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -2135,7 +4479,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "7 von 55 Sparkassen erfasst, unabhängig geprüft und eingearbeitet; 14 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "14 von 55 Sparkassen erfasst, davon sieben geprüft und eingearbeitet; 33 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -2170,7 +4514,46 @@
         "stadt-kempten",
         "stadt-kaufbeuren",
         "stadt-immenstadt",
-        "stadt-fuessen"
+        "stadt-fuessen",
+        "sparkasse-altbayern",
+        "zv-sparkasse-altbayern",
+        "stadt-aichach",
+        "markt-poettmes",
+        "stadt-schrobenhausen",
+        "stadt-rain",
+        "stadt-neuburg-an-der-donau",
+        "sparkasse-altoetting-muehldorf",
+        "zv-sparkasse-altoetting-muehldorf",
+        "landkreis-altoetting",
+        "sparkasse-amberg-sulzbach",
+        "zv-sparkasse-amberg-sulzbach",
+        "landkreis-amberg-sulzbach",
+        "stadt-amberg",
+        "stadt-sulzbach-rosenberg",
+        "sparkasse-ansbach",
+        "zv-sparkasse-ansbach",
+        "landkreis-ansbach",
+        "stadt-ansbach",
+        "stadt-feuchtwangen",
+        "stadt-rothenburg-ob-der-tauber",
+        "stadt-dinkelsbuehl",
+        "stadt-wassertruedingen",
+        "stadt-heilsbronn",
+        "stadt-windsbach",
+        "gemeinde-neuendettelsau",
+        "sparkasse-aschaffenburg-miltenberg",
+        "zv-sparkasse-aschaffenburg-miltenberg",
+        "landkreis-aschaffenburg",
+        "landkreis-miltenberg",
+        "stadt-aschaffenburg",
+        "sparkasse-bad-kissingen",
+        "zv-sparkasse-bad-kissingen",
+        "landkreis-bad-kissingen",
+        "stadt-bad-kissingen",
+        "sparkasse-bad-neustadt",
+        "zv-sparkasse-bad-neustadt",
+        "landkreis-rhoen-grabfeld",
+        "stadt-ostheim-vor-der-rhoen"
       ],
       "evidence": [
         {
