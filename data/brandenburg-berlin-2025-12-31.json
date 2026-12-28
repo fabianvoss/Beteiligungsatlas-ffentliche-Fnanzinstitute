@@ -311,6 +311,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "mbg-bb-impressum",
+      "title": "Impressum",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH",
+      "url": "https://www.mbg-bb.de/impressum/",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1768,12 +1779,12 @@
       ],
       "context": [],
       "seats": {
-        "value": "Berlin",
+        "value": "Potsdam",
         "evidence": [
           {
-            "source": "mbg-bb-gb-2025",
-            "location": "Impressum · PDF-S. 10",
-            "extract": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH Franklinstraße 6 10587 Berlin"
+            "source": "mbg-bb-impressum",
+            "location": "Impressum · Registereintrag",
+            "extract": "Sitz der Gesellschaft: Potsdam Registergericht: Amtsgericht Potsdam, HRB 5971"
           }
         ]
       },

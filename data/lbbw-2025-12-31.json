@@ -189,6 +189,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "berlin-hyp-impressum",
+      "title": "Impressum",
+      "publisher": "Berlin Hyp",
+      "url": "https://www.berlinhyp.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -528,9 +539,9 @@
         "value": "Berlin",
         "evidence": [
           {
-            "source": "lbbw-hgb2025",
-            "location": "Mandate in Aufsichtsgremien · S. 51 (PDF-S. 51)",
-            "extract": "Berlin Hyp AG, Berlin"
+            "source": "berlin-hyp-impressum",
+            "location": "Impressum · Anschrift",
+            "extract": "Berlin Hyp, Unselbstständige Anstalt der Landesbank Baden-Württemberg Budapester Str. 1 10787 Berlin"
           }
         ]
       },

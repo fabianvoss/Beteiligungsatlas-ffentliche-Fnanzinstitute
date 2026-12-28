@@ -1139,6 +1139,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bremen-drs-15-1405",
+      "title": "Drucksache 15/1405 · Mitteilung des Senats mit Gesetzentwurf zur Errichtung der Sparkassenstiftung Bremerhaven",
+      "publisher": "Bremische Bürgerschaft",
+      "url": "https://www.bremische-buergerschaft.de/dokumente/wp15/land/drucksache/D15L1405.pdf",
+      "version": "2003-03-11",
+      "published": "2003-03-11",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -5826,6 +5837,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bremerhaven",
+        "evidence": [
+          {
+            "source": "bremen-drs-15-1405",
+            "location": "Art. 3 § 2 Abs. 2 · PDF-S. 4",
+            "extract": "Die Stiftung hat ihren Sitz in Bremerhaven."
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
