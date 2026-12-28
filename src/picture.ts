@@ -37,6 +37,8 @@ export type Place = Point & {
 /** An institution one zooms at, and how far off the fingers it may stand. */
 type Grip = { id: string; within: number };
 type Texts = {
+  /** Of what selection, for around another one they stand elsewhere. */
+  of: string;
   /** On which sides of their symbols the names stood. */
   sides: Map<string, number>;
   /** How far along the lines of a way its figures stood, by line id. */
@@ -598,20 +600,28 @@ export class Picture {
 
   private go(aim: Aim) {
     if (aim === "here" && this.camera.k) return;
-    this.flight = undefined;
+    this.flight = this.grip = undefined;
     if (typeof aim === "object" && aim.upright === this.aspect < 1) {
       this.camera = {
         x: aim.x,
         y: aim.y,
         k: this.limit(aim.zoom * this.fit()),
       };
-      this.settleTexts(aim.texts);
-      if (this.tween) this.tween.texts = aim.texts;
+      const texts = aim.texts?.of === this.content ? aim.texts : undefined;
+      this.settleTexts(texts);
+      if (this.tween) this.tween.texts = texts;
     } else this.camera = this.active ? this.detail() : this.home();
     this.aimAnew();
     this.zooming = undefined;
   }
 
+  /** What is selected, with all lines that are its own. */
+  private get content() {
+    const { active } = this;
+    return [active?.id, wording(active?.own), wording(active?.way?.lines)].join(
+      " ",
+    );
+  }
   /** Where the camera and the texts stand, to come back to it. */
   place(): Place {
     const { x, y, k } = this.camera;
@@ -623,7 +633,7 @@ export class Picture {
       y,
       zoom: k / this.fit(),
       upright: this.aspect < 1,
-      texts: { sides, slots: new Map(this.slots) },
+      texts: { of: this.content, sides, slots: new Map(this.slots) },
     };
   }
   /** Lets the names look for their sides anew, or all texts stand as told. */
@@ -1016,6 +1026,8 @@ export class Picture {
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
     this.zooming = undefined;
+    // Dragged, something else can lie under the fingers.
+    if (factor === 1) this.grip = undefined;
     this.zoom(factor, from, to);
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
@@ -1211,7 +1223,7 @@ export class Picture {
   }
 
   private fly(to: Camera) {
-    this.zooming = undefined;
+    this.zooming = this.grip = undefined;
     this.aimAnew(to.k / this.fit());
     const time = still() ? 1 : 1100;
     this.flight = {

@@ -161,6 +161,32 @@ for (const [step, part] of [1.05, 1.5].flatMap((step) =>
     expect(lost).toEqual([]);
   });
 
+test("Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt", async ({
+  page,
+}) => {
+  const { count, wrong } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.dragged(
+      map.ids.filter((_, i) => i % 12 === 0),
+      "assets",
+    );
+  }, screen(page));
+  expect(wrong).toEqual([]);
+  expect(count.back).toBeGreaterThan(5);
+  expect(count.away).toBeGreaterThan(5);
+});
+
+test("In einer anderen Ansicht zurück stehen die Namen wie dort üblich", async ({
+  page,
+}) => {
+  const { count, found } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.switched(map.ids.filter((_, i) => i % 12 === 0));
+  }, screen(page));
+  expect(count).toBeGreaterThan(10);
+  expect(found).toEqual([]);
+});
+
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }) => {
