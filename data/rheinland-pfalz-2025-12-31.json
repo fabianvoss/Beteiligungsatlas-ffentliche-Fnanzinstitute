@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Rheinland-Pfalz – Zwischenstand Paket 5 von 5; nicht veröffentlicht",
-  "gaps": "Zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt. Förderinstitute erfasst; restliche Gesellschafterquoten und einzelne Sitz-/Beteiligungsketten offen, unabhängige Prüfung folgt.",
+  "scope": "Rheinland-Pfalz – alle fünf Recherchepakete unabhängig geprüft und eingearbeitet",
+  "gaps": "Zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt. Förderinstitute erfasst; restliche Gesellschafterquoten und einzelne Sitz-/Beteiligungsketten offen.",
   "sources": [
     {
       "id": "rp-dsgv-2025",
@@ -460,7 +460,7 @@
       "title": "Landesgesetz über die Investitions- und Strukturbank Rheinland-Pfalz (ISBLG)",
       "publisher": "Land Rheinland-Pfalz (veröffentlicht durch ISB)",
       "url": "https://isb.rlp.de/fileadmin/user_upload/ISB_Gesetz.pdf",
-      "version": "2017-04-01",
+      "version": "2025-12-30",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -553,6 +553,28 @@
       "retrieved": "2026-12-28",
       "from": "2024-12-31",
       "to": "2024-12-31"
+    },
+    {
+      "id": "rp-bmf-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Bundes 2025",
+      "publisher": "Bundesministerium der Finanzen",
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/beteiligungsbericht-des-bundes-2025.pdf?__blob=publicationFile&v=5",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "rp-bmf-beteiligungsliste-2025",
+      "title": "Liste der mit dem Bund verbundenen Unternehmen",
+      "publisher": "Bundesministerium der Finanzen",
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Bundesvermoegen/Privatisierungs_und_Beteiligungspolitik/Beteiligungspolitik/Beteiligungsberichte/liste-mit-bund-verbundene-unternehmen-download.pdf?__blob=publicationFile&v=8",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -2992,7 +3014,23 @@
           "asOf": "2025-12-31"
         }
       ],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Bonn",
+        "evidence": [
+          {
+            "source": "rp-bmf-beteiligungsliste-2025",
+            "location": "PDF-S. 12",
+            "extract": "Bonn",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "rp-bmf-beteiligungsbericht-2025",
+            "location": "PDF-S. 88",
+            "extract": "Bonn"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-trier-beteiligungsgesellschaft",
@@ -5836,7 +5874,7 @@
       "context": [
         {
           "source": "rp-svrp-kompass-2025",
-          "location": "S. 86 (PDF-S. 87) · Beteiligungsstruktur",
+          "location": "S. 87 · Beteiligungsstruktur",
           "extract": "70 % Sparkassenverband Rheinland-Pfalz",
           "asOf": "2024-12-31"
         }
@@ -6073,10 +6111,26 @@
             "source": "rp-isb-gesellschaften",
             "location": "Gesellschafterstruktur der VMU:",
             "extract": "Kreissparkasse Mayen"
+          },
+          {
+            "source": "rp-may-2025",
+            "location": "PDF-S. 14 · Anteilsbesitz",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 6,5",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+      "quote": {
+        "value": 650,
+        "evidence": [
+          {
+            "source": "rp-may-2025",
+            "location": "PDF-S. 14 · Anteilsbesitz",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 6,5",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "nassauische-sparkasse-vc-mittelrhein",
@@ -6107,10 +6161,26 @@
             "source": "rp-isb-gesellschaften",
             "location": "Gesellschafterstruktur der VMU:",
             "extract": "Sparkasse Koblenz"
+          },
+          {
+            "source": "rp-ko-2025",
+            "location": "PDF-S. 8 · Beteiligungen",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft · 21,0 · Ja · -",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+      "quote": {
+        "value": 2100,
+        "evidence": [
+          {
+            "source": "rp-ko-2025",
+            "location": "PDF-S. 8 · Beteiligungen",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft · 21,0 · Ja · -",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-mittelmosel-vc-mittelrhein",
@@ -6324,7 +6394,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–4 unabhängig geprüft und eingearbeitet; Förderinstitute stehen noch aus.",
+      "reason": "20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–4 unabhängig geprüft und eingearbeitet; 12 regionale und 13 Zweckverbandsanteile offen.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
@@ -6421,7 +6491,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "ISB, Bürgschaftsbank Rheinland-Pfalz, MBG und relevante gemeinsame Gesellschaften",
-      "reason": "Erfassung Paket 5; unabhängige Prüfung und Einarbeitung ausstehend; Einzelquoten weiterer Gesellschafter und einzelne Verbindungen offen.",
+      "reason": "Paket 5 unabhängig geprüft und eingearbeitet; Einzelquoten weiterer Gesellschafter und einzelne Verbindungen offen.",
       "institutions": [
         "isb-rheinland-pfalz",
         "buergschaftsbank-rheinland-pfalz",
