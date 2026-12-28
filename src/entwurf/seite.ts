@@ -31,7 +31,6 @@ root.innerHTML = `
   </div>
   <div class="quick">
     ${quick.map((id) => `<button data-go="${id}">${byId.get(id)!.short}</button>`).join("")}
-    <button id="targets" aria-pressed="false">Ziele am Rand</button>
   </div>
 </header>
 <main>
@@ -83,16 +82,6 @@ const picture = new Picture(below, above, graph, {
 });
 
 /** Die Fläche, die die Knöpfe verdecken. */
-const covered = () =>
-  [find(".zoom"), leave]
-    .filter((el) => !el.hidden)
-    .map((el) => ({
-      left: el.offsetLeft,
-      top: el.offsetTop,
-      right: el.offsetLeft + el.offsetWidth,
-      bottom: el.offsetTop + el.offsetHeight,
-    }));
-
 function current() {
   if (version === "heute") return;
   let sky = skies[version];
@@ -107,7 +96,7 @@ function current() {
               .map((i) => parseInt(hex.slice(i, i + 2), 16))
               .join(", ");
           });
-    sky = skies[version] = new Sky(fixed, graph, layout, sprites, covered);
+    sky = skies[version] = new Sky(fixed, graph, layout, sprites);
   }
   const { width, height } = size();
   if (sky.width !== width || sky.height !== height)
@@ -123,7 +112,6 @@ function update() {
   today.style.visibility = showToday ? "visible" : "hidden";
   fixed.style.visibility = showToday ? "hidden" : "visible";
   leave.hidden = !selected;
-  find<HTMLButtonElement>("#targets").disabled = version === "heute";
   for (const button of root.querySelectorAll<HTMLElement>("[data-version]"))
     button.setAttribute(
       "aria-pressed",
@@ -236,17 +224,6 @@ for (const button of root.querySelectorAll<HTMLElement>("[data-version]"))
   };
 for (const button of root.querySelectorAll<HTMLElement>("[data-go]"))
   button.onclick = () => go(button.dataset.go!);
-find<HTMLButtonElement>("#targets").onclick = (e) => {
-  const on = !(skies.a?.targets || skies.b?.targets);
-  (e.currentTarget as HTMLElement).setAttribute("aria-pressed", String(on));
-  targets = on;
-  apply();
-};
-let targets = false;
-function apply() {
-  for (const sky of Object.values(skies)) sky.targets = targets;
-  current()?.draw();
-}
 const zoomBy = (factor: number) => {
   const sky = selected ? undefined : current();
   if (sky) sky.zoomBy(factor);
@@ -281,10 +258,8 @@ listen(main, {
     }
     const fixed = sky();
     if (fixed) {
-      const hit = fixed.hit(at);
-      if (!hit) return;
-      return () =>
-        "target" in hit ? fixed.follow(hit.target) : select(hit.institution);
+      const id = fixed.hit(at);
+      return id ? () => select(id) : undefined;
     }
     const hit = picture.hit(at);
     if (hit && "institution" in hit) return () => select(hit.institution);
@@ -300,7 +275,6 @@ new ResizeObserver(() => {
     delete skies.b;
   }
   picture.resize(width, height, ratio(), 0);
-  apply();
   update();
 }).observe(main);
 
@@ -312,7 +286,6 @@ Promise.all([loadSprites(), document.fonts.load("500 12px Plex")]).then(
     upright = width < height;
     picture.show({ recorded, own: [] }, "home");
     picture.resize(width, height, ratio(), 0);
-    apply();
     update();
     root.dataset.ready = "true";
   },

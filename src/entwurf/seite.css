@@ -64,9 +64,6 @@ button[aria-pressed="true"] {
   border-color: #c1c5ff;
   color: #06070c;
 }
-button:disabled {
-  opacity: 0.4;
-}
 [hidden] {
   display: none;
 }

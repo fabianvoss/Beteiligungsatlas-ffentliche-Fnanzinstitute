@@ -39,7 +39,6 @@ type Edge = {
   /** Gehört in B zum Bild der Konstellation. */
   tree: boolean;
 };
-type Chip = Rect & { from: Node; to: Node; text: string };
 
 const clamp = (v: number, low = 0, high = 1) =>
   Math.max(low, Math.min(high, v));
@@ -104,8 +103,6 @@ class Grid {
 
 export class Sky {
   camera: Camera = { x: 0, y: 0, k: 0 };
-  /** Namen der Ziele am Rand. */
-  targets = false;
   width = 0;
   height = 0;
   /** So viele Pixel pro Einheit, dass alles Symbol und Namen hat. */
@@ -115,7 +112,6 @@ export class Sky {
   private byId: Map<string, Node>;
   private edges: Edge[];
   private text = new Lettering();
-  private chips: Chip[] = [];
   /** Der Nebel ist unscharf: er wird klein gezeichnet und vergrößert. */
   private mist = document.createElement("canvas");
   private frame = 0;
@@ -126,7 +122,6 @@ export class Sky {
     dip: number;
     start: number;
     time: number;
-    line?: Chip;
   };
   private ctx: CanvasRenderingContext2D;
 
@@ -136,7 +131,6 @@ export class Sky {
     readonly layout: Layout,
     private sprites: Sprites,
     /** Stellen, die von Knöpfen verdeckt sind. */
-    private covered: () => Rect[],
   ) {
     this.ctx = canvas.getContext("2d")!;
     const degree = new Map<string, Set<string>>(
@@ -297,7 +291,7 @@ export class Sky {
   }
 
   /** Gleitet über die Punkte zum Ziel, auf langen Strecken etwas weiter weg. */
-  fly(path: Point[], k = this.camera.k, line?: Chip) {
+  fly(path: Point[], k = this.camera.k) {
     k = this.limit(k);
     const points = [{ x: this.camera.x, y: this.camera.y }, ...path];
     let length = 0;
@@ -316,7 +310,6 @@ export class Sky {
       time: matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 1
         : clamp(500 + 260 * screens, 700, 2000),
-      line,
     };
     this.draw();
   }
@@ -516,91 +509,9 @@ export class Sky {
     return high;
   }
 
-  /** Die Stelle, an der die Strecke von innen nach außen den Rand kreuzt. */
-  private exit(a: Point, b: Point, r: Rect) {
-    let t = 1;
-    if (b.x > r.right) t = Math.min(t, (r.right - a.x) / (b.x - a.x));
-    if (b.x < r.left) t = Math.min(t, (r.left - a.x) / (b.x - a.x));
-    if (b.y > r.bottom) t = Math.min(t, (r.bottom - a.y) / (b.y - a.y));
-    if (b.y < r.top) t = Math.min(t, (r.top - a.y) / (b.y - a.y));
-    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) };
-  }
-
-  private edgeNames(shown: Node[]) {
-    this.chips = [];
-    if (!this.targets || this.zoom < 1.8 || this.flight) return;
-    const { width, height } = this;
-    const view = { left: 0, top: 0, right: width, bottom: height };
-    const taken = new Grid();
-    for (const box of this.covered()) taken.add(box);
-    for (const node of shown) {
-      if (node.label) taken.add(node.label);
-      if (node.d > 9 && holds(view, node)) taken.add(square(node, node.d / 2));
-    }
-    const inner = { left: 2, top: 2, right: width - 2, bottom: height - 2 };
-    // Deutlich ist eine Linie von einer benannten Institution im Bild.
-    const found = this.edges.flatMap((edge) =>
-      [
-        [edge.source, edge.target],
-        [edge.target, edge.source],
-      ].flatMap(([from, to]) => {
-        const b = this.onScreen(to.p);
-        return from.label && holds(view, from) && !holds(view, b)
-          ? [{ from, to, b, edge }]
-          : [];
-      }),
-    );
-    // Wichtige Ziele zuerst, bei gleichen die kürzere Linie.
-    const rank = new Map(this.nodes.map((n, i) => [n, i]));
-    const length = (f: (typeof found)[number]) =>
-      Math.hypot(f.b.x - f.from.x, f.b.y - f.from.y);
-    found.sort(
-      (a, b) =>
-        Number(b.edge.tree) - Number(a.edge.tree) ||
-        rank.get(a.to)! - rank.get(b.to)! ||
-        length(a) - length(b),
-    );
-    const most = width <= 760 ? 7 : 12;
-    const told = new Set<Node>();
-    for (const { from, to, b } of found) {
-      if (this.chips.length >= most) break;
-      if (told.has(to)) continue;
-      let text = to.name;
-      if (text.length > 24) text = text.slice(0, 23).trimEnd() + "…";
-      const w = this.text.measure(text, figureFont) + 16,
-        h = 20;
-      const at = this.exit(from, b, {
-        left: w / 2 + 3,
-        top: h / 2 + 3,
-        right: width - w / 2 - 3,
-        bottom: height - h / 2 - 3,
-      });
-      const box = {
-        left: at.x - w / 2,
-        right: at.x + w / 2,
-        top: at.y - h / 2,
-        bottom: at.y + h / 2,
-      };
-      // Nur dort, wo die Linie wirklich den Rand erreicht.
-      if (!overlaps(box, inner) || taken.hits(box)) continue;
-      const edge = Math.min(
-        box.left,
-        box.top,
-        width - box.right,
-        height - box.bottom,
-      );
-      if (edge > 6) continue;
-      taken.add(box);
-      told.add(to);
-      this.chips.push({ ...box, from, to, text });
-    }
-  }
-
   /* Antippen */
 
-  hit(p: Point): { institution: string } | { target: Chip } | undefined {
-    const chip = this.chips.find((c) => holds(c, p));
-    if (chip) return { target: chip };
+  hit(p: Point): string | undefined {
     let best = 22 ** 2;
     let found: Node | undefined;
     for (const node of this.nodes) {
@@ -608,22 +519,8 @@ export class Sky {
       if (d < best) [best, found] = [d, node];
     }
     found ??= this.nodes.find((n) => n.label && holds(n.label, p));
-    return found && { institution: found.id };
+    return found?.id;
   }
-  /** Gleitet an der Linie entlang zum Ziel, ohne auszuwählen. */
-  follow(chip: Chip) {
-    const { from, to } = chip;
-    const a = from.p,
-      b = to.p;
-    const x = b.x - a.x,
-      y = b.y - a.y;
-    const t = clamp(
-      ((this.camera.x - a.x) * x + (this.camera.y - a.y) * y) /
-        (x * x + y * y || 1),
-    );
-    this.fly([{ x: a.x + x * t, y: a.y + y * t }, b], this.camera.k, chip);
-  }
-
   /* Zeichnen */
 
   draw() {
@@ -653,7 +550,6 @@ export class Sky {
     );
     this.letter(shown, k, k < this.close * 0.98);
     const figures = this.shares(shown);
-    this.edgeNames(shown);
 
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -746,27 +642,6 @@ export class Sky {
     ctx.font = figureFont;
     ctx.textAlign = "center";
     for (const { x, y, text, color } of figures) write(text, x, y, color);
-    for (const chip of this.chips) {
-      ctx.beginPath();
-      ctx.roundRect(
-        chip.left,
-        chip.top,
-        chip.right - chip.left,
-        chip.bottom - chip.top,
-        10,
-      );
-      ctx.fillStyle = "#161a2cf2";
-      ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = categories[chip.to.kind].color + "a0";
-      ctx.stroke();
-      ctx.fillStyle = "#f6f6fc";
-      ctx.fillText(
-        chip.text,
-        (chip.left + chip.right) / 2,
-        (chip.top + chip.bottom) / 2 + 0.5,
-      );
-    }
     this.canvas.dataset.busy = String(!!this.flight);
     if (this.flight) this.draw();
   };
@@ -815,18 +690,6 @@ export class Sky {
       ctx.strokeStyle = key.slice(0, 7);
       ctx.stroke(path);
     }
-    const line = this.flight?.line;
-    if (line) {
-      const a = this.onScreen(line.from.p),
-        z = this.onScreen(line.to.p);
-      ctx.globalAlpha = 0.9;
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = categories[line.to.kind].color;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(z.x, z.y);
-      ctx.stroke();
-    }
     ctx.globalAlpha = 1;
   }
 
@@ -839,11 +702,6 @@ export class Sky {
       inside: all.length,
       symbols: all.filter((n) => n.d > 17).length,
       names: all.filter((n) => n.label).length,
-      chips: this.chips.map((c) => ({
-        text: c.text,
-        x: (c.left + c.right) / 2,
-        y: (c.top + c.bottom) / 2,
-      })),
     };
   }
 }
