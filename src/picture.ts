@@ -85,8 +85,8 @@ export type Scene = {
 /** A way as it stands around the focus, in pixels at zoom 1. */
 type Way = {
   lines: Line[];
-  /** The same lines are recorded too, but are drawn once. */
-  pairs: Set<string>;
+  /** The recorded lines between the same two: drawn once, as part of it. */
+  told: Set<Line>;
   sides: Map<string, Side>;
   box: Rect;
   middle: Point;
@@ -750,7 +750,11 @@ export class Picture {
     );
     return {
       lines,
-      pairs: new Set(lines.map((l) => l.source + " " + l.target)),
+      told: new Set(
+        this.shown.recorded.filter(({ source, target }) =>
+          lines.some((l) => l.source === source && l.target === target),
+        ),
+      ),
       sides: new Map([...places].map(([id, p]) => [id, p.side])),
       box: {
         left: box.left - x,
@@ -1973,9 +1977,7 @@ export class Picture {
 
   /** Whether the lines of the selection already tell this one. */
   private isOwn(line: Line, { id, way }: Selection) {
-    return way
-      ? way.pairs.has(line.source + " " + line.target)
-      : touches(line, id);
+    return way ? way.told.has(line) : touches(line, id);
   }
 
   /** Lines between the same two run side by side. */
