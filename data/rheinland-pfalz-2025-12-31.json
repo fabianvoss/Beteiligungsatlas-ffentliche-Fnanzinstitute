@@ -105,11 +105,11 @@
     },
     {
       "id": "rp-rhh-vo-2022",
-      "title": "Verbandsordnung des Zweckverbandes Rheinhessen Sparkasse, Amtsblatt Nr. 01/2022",
-      "publisher": "Landeshauptstadt Mainz",
-      "url": "https://www-aufbau.mainz.de/medien/internet/downloads/amtsblatt-2022/Amtsblatt-01_2022_07.01.2022.pdf",
+      "title": "Verbandsordnung des Zweckverbandes Rheinhessen Sparkasse, Sonderamtsblatt Nr. 60/2021",
+      "publisher": "Stadt Worms",
+      "url": "https://www.worms.de/neu-de-wAssets/docs/zukunft-gestalten/stadtverwaltung/amtsblatt/2021/Amtsblatt-60_2021-Sonderamtsblatt.pdf",
       "version": "2022-01-01",
-      "published": null,
+      "published": "2021-12-23",
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
@@ -523,6 +523,12 @@
         "value": "Mainz",
         "evidence": [
           {
+            "source": "rp-rhh-2025",
+            "location": "Titelblatt · PDF-S. 1",
+            "extract": "Sitz Mainz",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "rp-rhh-satzung-entwurf",
             "location": "§ 1 Abs. 2 · PDF-S. 1",
             "extract": "Die Sparkasse hat ihren Sitz in Mainz"
@@ -629,7 +635,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
           "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
         }
       ],
@@ -654,7 +660,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
           "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
         }
       ],
@@ -679,7 +685,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
           "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
         }
       ],
@@ -704,7 +710,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
           "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
         }
       ],
@@ -729,7 +735,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
@@ -754,7 +760,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
@@ -779,7 +785,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
@@ -804,7 +810,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
@@ -917,7 +923,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 2 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 2 · S. 11 (PDF-S. 10)",
             "extract": "Er hat seinen Sitz in Mainz."
           }
         ]
@@ -942,7 +948,7 @@
       "identity": [
         {
           "source": "rp-rhh-vo-2022",
-          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
@@ -1718,7 +1724,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
             "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
           }
         ]
@@ -1728,7 +1734,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Stadt Mainz · 28,20 %"
           }
         ]
@@ -1739,7 +1745,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Stadt Mainz · 28,20 %"
           }
         ]
@@ -1755,7 +1761,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
             "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
           }
         ]
@@ -1765,7 +1771,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Stadt Worms · 17,67 %"
           }
         ]
@@ -1776,7 +1782,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Stadt Worms · 17,67 %"
           }
         ]
@@ -1792,7 +1798,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
             "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
           }
         ]
@@ -1802,7 +1808,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Landkreis Alzey-Worms · 17,67 %"
           }
         ]
@@ -1813,7 +1819,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Landkreis Alzey-Worms · 17,67 %"
           }
         ]
@@ -1829,7 +1835,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
             "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
           }
         ]
@@ -1839,7 +1845,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Landkreis Mainz-Bingen · 18,80 %"
           }
         ]
@@ -1850,7 +1856,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Landkreis Mainz-Bingen · 18,80 %"
           }
         ]
@@ -1866,7 +1872,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 1 · S. 11 (PDF-S. 10)",
             "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
           }
         ]
@@ -1876,7 +1882,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Sparkassenzweckverband Mittelzentrum-Ried · 17,67 %"
           }
         ]
@@ -1887,7 +1893,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 2 Abs. 3 · S. 12 (PDF-S. 11)",
             "extract": "Sparkassenzweckverband Mittelzentrum-Ried · 17,67 %"
           }
         ]
@@ -1903,7 +1909,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
             "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
           }
         ]
@@ -1920,7 +1926,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
             "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
           }
         ]
@@ -1937,7 +1943,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
             "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
           }
         ]
@@ -1954,7 +1960,7 @@
         "evidence": [
           {
             "source": "rp-rhh-vo-2022",
-            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "location": "§ 1 Abs. 3 · S. 11 (PDF-S. 10)",
             "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
           }
         ]
@@ -2048,7 +2054,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 10 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 4 belegte Einzelanteile. Paket 1 geprüft und eingearbeitet; Paket 2 erfasst, unabhängige Prüfung ausstehend.",
+      "reason": "Zwischenstand: 10 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 4 belegte Einzelanteile. Pakete 1 und 2 unabhängig geprüft und eingearbeitet.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
