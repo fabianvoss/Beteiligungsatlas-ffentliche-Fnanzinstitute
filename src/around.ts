@@ -3,7 +3,13 @@
 // those they are connected with. So it can be explored by moving it.
 import { off, type Point, type Rect } from "./point.ts";
 import type { Room } from "./circle.ts";
-import { closePairs, makeRoom, type Extent } from "./spread.ts";
+import {
+  closePairs,
+  keepAll,
+  makeRoom,
+  spotsOf,
+  type Extent,
+} from "./spread.ts";
 
 /** Room between two institutions that are not neighbors of the selection. */
 const spacing = 66;
@@ -95,56 +101,62 @@ export function surroundingNet(
       p.y /= inside;
     }
   };
-  const list = ids.map((id) => ({
-    p: places.get(id)!,
-    up: parent.has(id) ? places.get(parent.get(id)!) : undefined,
-    length: 110 + Math.min(140, (weight.get(id) ?? 0) * 8),
-    held: id === focus || members.has(id),
-  }));
+  const points = ids.map((id) => places.get(id)!);
+  const held = Uint8Array.from(ids, (id) =>
+    id === focus || members.has(id) ? 1 : 0,
+  );
+  // Who is held to whom, by their places in the list, and how loosely.
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const ties = ids.flatMap((id, i) => {
+    const up = parent.get(id);
+    if (up === undefined) return [];
+    const length = 110 + Math.min(140, (weight.get(id) ?? 0) * 8);
+    return [{ i, up: index.get(up)!, rest: length }];
+  });
+  const spots = spotsOf(points);
+  const { x, y } = spots;
+  const part = (a: number, b: number) => {
+    if (held[a] && held[b]) return;
+    let dx = x[b] - x[a],
+      dy = y[b] - y[a];
+    let length = Math.sqrt(dx * dx + dy * dy);
+    if (length >= spacing) return;
+    if (!length) [dx, dy, length] = [0.7, 0.7, 1];
+    const push = ((spacing - length) / length) * (held[a] || held[b] ? 1 : 0.5);
+    if (!held[b]) {
+      x[b] += dx * push;
+      y[b] += dy * push;
+    }
+    if (!held[a]) {
+      x[a] -= dx * push;
+      y[a] -= dy * push;
+    }
+  };
   const rounds = 90;
   for (let round = 0; round < rounds; round++) {
     const heat = 1 - round / rounds;
-    for (const { p, up, length: rest } of list) {
-      if (!up) continue;
-      const length = Math.hypot(p.x - up.x, p.y - up.y) || 1;
+    for (const { i, up, rest } of ties) {
+      const length = Math.hypot(x[i] - x[up], y[i] - y[up]) || 1;
       if (length <= rest) continue;
       const pull = ((length - rest) / length) * 0.12 * heat;
-      p.x += (up.x - p.x) * pull;
-      p.y += (up.y - p.y) * pull;
+      x[i] += (x[up] - x[i]) * pull;
+      y[i] += (y[up] - y[i]) * pull;
     }
-    closePairs(list, spacing, (a, b) => {
-      if (a.held && b.held) return;
-      const { p } = b,
-        q = a.p;
-      let x = p.x - q.x,
-        y = p.y - q.y;
-      let length = Math.sqrt(x * x + y * y);
-      if (length >= spacing) return;
-      if (!length) [x, y, length] = [0.7, 0.7, 1];
-      const push = ((spacing - length) / length) * (a.held || b.held ? 1 : 0.5);
-      if (!b.held) {
-        p.x += x * push;
-        p.y += y * push;
-      }
-      if (!a.held) {
-        q.x -= x * push;
-        q.y -= y * push;
-      }
-    });
-    for (const { p, held } of list) if (!held) clear(p);
+    closePairs(spots, spacing, part);
+    keepAll({ x, y, held }, clear);
   }
   // Every one has room for its name. Around the neighbors more, theirs stand
   // beside them.
   // They stand closer than that yet, so all of them first move outward, the
   // further the more there are.
   const apart = Math.max(1.6, ids.length / 600);
-  for (const { p, held } of list) {
-    if (held) continue;
-    const inside = Math.hypot(p.x / a, p.y / b);
+  points.forEach((p, i) => {
+    if (held[i]) return;
+    const inside = Math.hypot(x[i] / a, y[i] / b);
     const scale = (1 + (inside - 1) * apart) / inside;
-    p.x *= scale;
-    p.y *= scale;
-  }
+    p.x = x[i] * scale;
+    p.y = y[i] * scale;
+  });
   const pinned = new Set([focus, ...members.keys()]);
   makeRoom(
     places,

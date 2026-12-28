@@ -111,8 +111,10 @@ const symbolsFrom = (a: Node, b: Node, apart: number) =>
 
 /** From which scale on two have room beside each other, each on one side. */
 function between(a: Node, i: number, b: Node, j: number) {
+  const x = a.p.x - b.p.x,
+    y = a.p.y - b.p.y;
   return Math.max(
-    symbolsFrom(a, b, Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y)),
+    symbolsFrom(a, b, Math.sqrt(x * x + y * y)),
     clearFrom(a.p, a.names[i], b.p, b.names[j]),
     clearFrom(a.p, a.names[i], b.p, b.symbol),
     clearFrom(a.p, a.symbol, b.p, b.names[j]),
@@ -189,7 +191,9 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
   nodes.forEach((a, i) => {
     for (let j = 0; j < i; j++) {
       const b = nodes[j];
-      const apart = Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y);
+      const x = a.p.x - b.p.x,
+        y = a.p.y - b.p.y;
+      const apart = Math.sqrt(x * x + y * y);
       k = Math.max(k, symbolsFrom(a, b, apart + 2 * aside));
     }
   });
@@ -222,10 +226,13 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
     const before = new Map(moved);
     const from = a.side;
     for (const i of a.sides) {
-      const inWay = a.near.filter(
-        (b) => meet(a, b, limit) && between(a, i, b, b.side) >= limit,
-      );
-      if (inWay.length > deep || inWay.some((b) => moved.has(b))) continue;
+      const inWay: Node[] = [];
+      const free = a.near.every((b) => {
+        if (!meet(a, b, limit) || between(a, i, b, b.side) < limit) return true;
+        inWay.push(b);
+        return inWay.length <= deep && !moved.has(b);
+      });
+      if (!free) continue;
       a.side = i;
       moved.set(a, from);
       if (inWay.every((b) => !moved.has(b) && place(b, limit, moved, deep - 1)))

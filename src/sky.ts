@@ -192,7 +192,7 @@ function arrange(
     fx = new Float64Array(n),
     fy = new Float64Array(n);
   // Mass grows with what a system holds together.
-  const mass = list.map((s) => 1 + s.degree * 0.5);
+  const mass = Float64Array.from(list, (s) => 1 + s.degree * 0.5);
   list.forEach((s, i) => {
     // Members of a group start together.
     const g = group.get(s.id)!;
@@ -209,16 +209,24 @@ function arrange(
   for (let round = 0; round < rounds; round++) {
     fx.fill(0);
     fy.fill(0);
-    for (let i = 0; i < n; i++)
+    for (let i = 0; i < n; i++) {
+      const xi = x[i],
+        yi = y[i],
+        heavy = 0.16 * mass[i];
+      let sx = fx[i],
+        sy = fy[i];
       for (let j = i + 1; j < n; j++) {
-        const dx = x[i] - x[j],
-          dy = y[i] - y[j];
-        const f = (0.16 * mass[i] * mass[j]) / (dx * dx + dy * dy + 0.05);
-        fx[i] += dx * f;
-        fy[i] += dy * f;
+        const dx = xi - x[j],
+          dy = yi - y[j];
+        const f = (heavy * mass[j]) / (dx * dx + dy * dy + 0.05);
+        sx += dx * f;
+        sy += dy * f;
         fx[j] -= dx * f;
         fy[j] -= dy * f;
       }
+      fx[i] = sx;
+      fy[i] = sy;
+    }
     for (const { i, j, w } of links) {
       const dx = x[j] - x[i],
         dy = y[j] - y[i];
