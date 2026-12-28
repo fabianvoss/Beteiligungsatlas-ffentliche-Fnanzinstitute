@@ -42,7 +42,7 @@ export const symbolFull = 17;
 /** So much larger is the symbol of a hub. */
 const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */
-const most = 8;
+const most = 16;
 
 /** The diameter of a symbol where there is room for it. */
 export const fullSize = (degree: number, small: number) =>
@@ -89,39 +89,55 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
     const zoom = step ** i,
       k = zoom * fit;
     grow(stars, zoom, k, small);
-    // Others wait to grow until there is room beside the name of a hub.
-    const taken: Rect[] = [];
-    const symbols = hubs.flatMap((hub): [Star, Rect][] =>
-      hub.size > symbolFrom ? [[hub, square(at(hub, k), hub.size / 2)]] : [],
-    );
-    const named = hubs.map((hub) => {
-      if (hub.size < symbolFull) return;
-      const { width, height } = name(hub.id);
-      const all = spots(at(hub, k), hub.size / 2, width, height);
-      for (const side of new Set([sideOf.get(hub)!, ...sides])) {
-        const [left, top] = all[side];
-        const box = { left, top, right: left + width, bottom: top + height };
-        if (taken.some((t) => overlaps(box, t))) continue;
-        if (symbols.some(([o, symbol]) => o !== hub && overlaps(box, symbol)))
-          continue;
-        taken.push(box);
-        sideOf.set(hub, side);
-        return side;
-      }
-    });
+    // Next to a more important one that grows faster, a star would shrink
+    // again. It rather waits.
     const after = steps.at(-1)?.sizes;
-    const sizes = stars.map((star, j) => {
-      let { size } = star;
-      if (size && star.degree < hubDegree) {
-        const x = star.x * k,
-          y = star.y * k;
-        for (const box of taken) size = Math.min(size, room(x, y, box));
+    if (after)
+      stars.forEach((star, j) => (star.size = Math.min(star.size, after[j])));
+    // Others wait to grow until there is room beside the name of a hub. A less
+    // important hub does so as well, or the more important one goes nameless.
+    const taken: Rect[] = [];
+    const symbols: Rect[] = [];
+    const waits = (star: Star) => {
+      const { x, y } = at(star, k);
+      for (const box of taken) star.size = Math.min(star.size, room(x, y, box));
+    };
+    const boxes = hubs.map((hub) => square(at(hub, k), hub.size / 2));
+    const named = hubs.map((hub, j) => {
+      if (hub.size) waits(hub);
+      let side: number | undefined;
+      if (hub.size >= symbolFull) {
+        const { width, height } = name(hub.id);
+        const all = spots(at(hub, k), hub.size / 2, width, height);
+        const boxOf = (side: number) => {
+          const [left, top] = all[side];
+          return { left, top, right: left + width, bottom: top + height };
+        };
+        const free = [...new Set([sideOf.get(hub)!, ...sides])].filter(
+          (side) => {
+            const box = boxOf(side);
+            return ![...taken, ...symbols].some((t) => overlaps(box, t));
+          },
+        );
+        // Best where it covers none of the hubs to come either.
+        side =
+          free.find((side) => {
+            const box = boxOf(side);
+            return !boxes.some((o, i) => i > j && overlaps(box, o));
+          }) ?? free[0];
+        // Where it is too narrow for its name, a hub stays a star.
+        if (side === undefined) hub.size = Math.min(hub.size, symbolFrom);
+        else {
+          taken.push(boxOf(side));
+          sideOf.set(hub, side);
+        }
       }
-      // Next to a more important one that grows faster, a star would shrink
-      // again. It rather waits as well.
-      return Math.min(size, after?.[j] ?? Infinity);
+      if (hub.size > symbolFrom) symbols.push(square(at(hub, k), hub.size / 2));
+      return side;
     });
-    steps.push({ sizes, named });
+    for (const star of stars)
+      if (star.size && star.degree < hubDegree) waits(star);
+    steps.push({ sizes: stars.map((star) => star.size), named });
   }
   steps.reverse();
   // Where the name of a hub no longer stands in the way, none jumps up at once.
@@ -135,7 +151,8 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       high = steps[Math.ceil(t)];
     stars.forEach((star, j) => {
       star.size = mix(low.sizes[j], high.sizes[j], t % 1);
-      star.side = low.named[j];
+      // About to become a symbol, it stands where its name will have room.
+      star.side = low.named[j] ?? high.named[j];
     });
   };
 }
