@@ -1532,6 +1532,17 @@
       "retrieved": "2026-12-28",
       "from": "2026-01-01",
       "to": "2026-01-01"
+    },
+    {
+      "id": "nw-ksk-koeln-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Kreissparkasse Köln",
+      "url": "https://www.ksk-koeln.de/content/dam/myif/kskkoeln/work/dokumente/pdf/allgemein/Jahresabschluss-2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -9885,7 +9896,21 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "quote": {
+        "value": 1568,
+        "evidence": [
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Anhang, Aktiva 7 und 8, S. 73 (PDF-S. 73)",
+            "extract": "Name der Gesellschaft · Anteil am Kapital (%) […] Rheinischer Sparkassen- und Giroverband, Düsseldorf · 15,68"
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, S. 49 (PDF-S. 49)",
+            "extract": "Die Höhe der Vorsorge orientiert sich an der Beteiligungsquote der Sparkasse am RSGV zum Zeitpunkt der Übernahme der indirekten Verpflichtung im Jahr 2009 (rund 15,65 %). Zum Bilanzstichtag beträgt die Beteiligungsquote rund 15,68 %."
+          }
+        ]
+      }
     },
     {
       "id": "rhein-erft-kreis-zv-kreissparkasse-koeln",
@@ -9899,6 +9924,11 @@
             "source": "nw-quelle-10",
             "location": "Träger der Emittentin, S. 38 (PDF-S. 38)",
             "extract": "Der Zweckverband für die Kreissparkasse Köln ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Köln. Mitglieder des Zweckverbandes sind die vier Trägerkreise Rhein-Erft-Kreis, Rhein-Sieg-Kreis, Rheinisch-Bergischer Kreis sowie der Oberbergische Kreis."
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, Grundlagen der Geschäftstätigkeit, S. 3 (PDF-S. 3)",
+            "extract": "Als Zweckverbandssparkasse ist sie getragen vom Rhein-Erft-Kreis, dem Rhein-Sieg-Kreis, dem Rheinisch-Bergischen Kreis und dem Oberbergischen Kreis, die – zum Zweckverband vereinigt – den Träger der Sparkasse bilden."
           }
         ]
       },
@@ -9931,6 +9961,11 @@
             "source": "nw-quelle-10",
             "location": "Träger der Emittentin, S. 38 (PDF-S. 38)",
             "extract": "Der Zweckverband für die Kreissparkasse Köln ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Köln. Mitglieder des Zweckverbandes sind die vier Trägerkreise Rhein-Erft-Kreis, Rhein-Sieg-Kreis, Rheinisch-Bergischer Kreis sowie der Oberbergische Kreis."
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, Grundlagen der Geschäftstätigkeit, S. 3 (PDF-S. 3)",
+            "extract": "Als Zweckverbandssparkasse ist sie getragen vom Rhein-Erft-Kreis, dem Rhein-Sieg-Kreis, dem Rheinisch-Bergischen Kreis und dem Oberbergischen Kreis, die – zum Zweckverband vereinigt – den Träger der Sparkasse bilden."
           }
         ]
       },
@@ -9963,6 +9998,11 @@
             "source": "nw-quelle-10",
             "location": "Träger der Emittentin, S. 38 (PDF-S. 38)",
             "extract": "Der Zweckverband für die Kreissparkasse Köln ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Köln. Mitglieder des Zweckverbandes sind die vier Trägerkreise Rhein-Erft-Kreis, Rhein-Sieg-Kreis, Rheinisch-Bergischer Kreis sowie der Oberbergische Kreis."
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, Grundlagen der Geschäftstätigkeit, S. 3 (PDF-S. 3)",
+            "extract": "Als Zweckverbandssparkasse ist sie getragen vom Rhein-Erft-Kreis, dem Rhein-Sieg-Kreis, dem Rheinisch-Bergischen Kreis und dem Oberbergischen Kreis, die – zum Zweckverband vereinigt – den Träger der Sparkasse bilden."
           }
         ]
       },
@@ -9995,6 +10035,11 @@
             "source": "nw-quelle-10",
             "location": "Träger der Emittentin, S. 38 (PDF-S. 38)",
             "extract": "Der Zweckverband für die Kreissparkasse Köln ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Köln. Mitglieder des Zweckverbandes sind die vier Trägerkreise Rhein-Erft-Kreis, Rhein-Sieg-Kreis, Rheinisch-Bergischer Kreis sowie der Oberbergische Kreis."
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, Grundlagen der Geschäftstätigkeit, S. 3 (PDF-S. 3)",
+            "extract": "Als Zweckverbandssparkasse ist sie getragen vom Rhein-Erft-Kreis, dem Rhein-Sieg-Kreis, dem Rheinisch-Bergischen Kreis und dem Oberbergischen Kreis, die – zum Zweckverband vereinigt – den Träger der Sparkasse bilden."
           }
         ]
       },
@@ -10027,6 +10072,11 @@
             "source": "nw-quelle-8",
             "location": "§ 2 · PDF-S. 1",
             "extract": "Träger der Sparkasse ist der Zweckverband für die Kreissparkasse Köln."
+          },
+          {
+            "source": "nw-ksk-koeln-2025",
+            "location": "Lagebericht, Grundlagen der Geschäftstätigkeit, S. 3 (PDF-S. 3)",
+            "extract": "Als Zweckverbandssparkasse ist sie getragen vom Rhein-Erft-Kreis, dem Rhein-Sieg-Kreis, dem Rheinisch-Bergischen Kreis und dem Oberbergischen Kreis, die – zum Zweckverband vereinigt – den Träger der Sparkasse bilden."
           }
         ]
       },

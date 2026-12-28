@@ -156,6 +156,7 @@ test("Eine offene Mitgliedschaft und undatierte Hinweise ersetzen keinen Träger
 test("Einzelanteile sind vom jeweiligen Stammkapital und vom Verbandsanteil getrennt", () => {
   const capital = (bank: string, association: string) =>
     atlas.relationship(bank + "-" + association);
+  assert.equal(capital("kreissparkasse-koeln", "rsgv").bp, 1568);
   assert.equal(capital("sparkasse-koelnbonn", "rsgv").bp, 1553);
   assert.equal(capital("sparkasse-essen", "rsgv").bp, 540);
   assert.equal(capital("sparkasse-muensterland-ost", "svwl").bp, 805);
