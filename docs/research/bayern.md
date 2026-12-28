@@ -182,3 +182,10 @@ Alle 31 einschlägigen GV100AD-Kreis-/Gemeindezeilen, darunter 24 neue Orte, am 
 16 Gewinnanteile Tölz/Bamberg/Dachau/Deggendorf, sechs SVB-Klassenwerte und drei Verbandssitze bleiben offen. Unternehmensregister-Trefferlisten nicht vollständig unabhängig live abgleichbar; keine lückenlose Negativsuche oder Registerprüfung behauptet. Keine Sicherheitsabfrage gelöst oder umgangen. Kapitalklassen weiterhin getrennt, keine Schätzung.
 
 Paket 3 unabhängig geprüft und eingearbeitet. Nächster Schritt: Paket 4 (Forchheim, Freising Moosburg, Freyung-Grafenau, Fürstenfeldbruck, Fürth, Hochfranken, Sparkasse im Landkreis Cham).
+
+## Paket 4 – gesicherte erste Fundstellen
+
+- Freising Moosburg: [Satzung 2022](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2022/15_270522.pdf) PDF-S. 2 Mitglieder Landkreis Freising, Städte Freising und Moosburg a.d. Isar, zwei Verbandssitze. [Änderung 2023](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2023/20_040823.pdf) PDF-S. 3 § 11 Abs. 2 Gewinn 50,00/34,45/15,55. Direkt geladen.
+- Fürstenfeldbruck: [Verbandssatzung](https://www.fuerstenfeldbruck.de/ffb/web.nsf/gfx/DD450B6866713861C125770500377B27/%24file/680%20Satzung%20des%20Zweckverbands%20Kreis-%20und%20Stadtsparkasse%20FFB.pdf) direkt geladen, Mitglieder Landkreis und Stadt, § 11 Abs. 2 50/50.
+- Cham: [Amtsblatt 2011](https://regierung.oberpfalz.bayern.de/mam/service/landes_regionalplanung/regionalplan_region_regensburg_11_aenderung_regionalplan_vierte_verordnung.pdf) § 11 Abs. 2 Gewinn 75/14/11, drei Mitglieder und Sitz Cham.
+- Hochfranken: [Amtsblatt 2009](https://www.regierung.oberfranken.bayern.de/mam/service/amtliche_veroeffentlichungen/oberfraenkisches_amtsblatt/ofr_amtsblatt_2009_08.pdf) direkt geladen, 21 Mitglieder und Gewinnverteilung. Weitere Recherche läuft; keine Teilaktivierung.
