@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Rheinland-Pfalz – Zwischenstand Paket 3 von 5; nicht veröffentlicht",
-  "gaps": "5 Sparkassen und Förderinstitute stehen noch aus; neun Einzelquoten, vier Mittelzentrum-Ried-Anteile und fünf ZV-Anteile Neuwied/Rhein-Nahe offen. Neuwied ZV-Sitz nicht direkt belegt.",
+  "scope": "Rheinland-Pfalz – Zwischenstand Paket 4 von 5; nicht veröffentlicht",
+  "gaps": "Förderinstitute stehen noch aus; zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt.",
   "sources": [
     {
       "id": "rp-dsgv-2025",
@@ -318,6 +318,138 @@
       "publisher": "Landkreis Mainz-Bingen",
       "url": "https://www.mainz-bingen.de/default-wAssets/docs/Verwaltung/Bekanntmachungen/2024/Tagesordnungen/oeffBekm-KT-30.08.2024.pdf",
       "version": "2024-08-30",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-sp-vo",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Südpfalz in der Fassung vom 01.01.2021",
+      "publisher": "Verbandsgemeinde Kandel / ADD",
+      "url": "https://www.vg-kandel.de/vg_kandel/News/Amtsblatt/2020/2020KW-50.pdf",
+      "version": "2021-01-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-sp-2025",
+      "title": "Jahresabschluss zum 31. Dezember 2025 (Kurzfassung)",
+      "publisher": "Sparkasse Südpfalz",
+      "url": "https://www.sparkasse-suedpfalz.de/content/dam/myif/spk-suedliche-weinstrasse-landau/work/dokumente/suew/jahresbericht.pdf?stref=textbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-sw-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Südwestpfalz",
+      "url": "https://www.sparkasse-suedwestpfalz.de/content/dam/myif/spk-suedwestpfalz/work/dokumente/pdf/geschaeftsberichte/Gesch%C3%A4ftsbericht%202025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-sw-vo",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Südwestpfalz",
+      "publisher": "Landkreis Südwestpfalz",
+      "url": "https://www.lksuedwestpfalz.de/pdf/kreishandbuch/904.pdf?cid=hg",
+      "version": "2005-07-19",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-tr-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Trier",
+      "url": "https://www.sparkasse-trier.de/content/dam/myif/spk-trier/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsbericht%202025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-tr-vo",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Trier vom 11.05.1994 in der Fassung der I. Änderung vom 19.07.2005",
+      "publisher": "Landkreis Trier-Saarburg",
+      "url": "https://trier-saarburg.de/wp-content/uploads/2021/08/7.3_Verbandsordnung_Sparkasse.pdf",
+      "version": "2005-07-19",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-vp-2025",
+      "title": "Geschäftsbericht 2025 (gekürzter Jahresabschluss)",
+      "publisher": "Sparkasse Vorderpfalz",
+      "url": "https://www.sparkasse-vorderpfalz.de/content/dam/myif/spk-vorderpfalz/work/dokumente/pdf/geschaeftsbericht/GB2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-vp-2013",
+      "title": "Teilniederschrift der Sitzung des Stadtrates Speyer 04.06.2013",
+      "publisher": "Stadt Speyer",
+      "url": "https://buergerinfo.speyer.de/getfile.php?id=21961&type=do",
+      "version": "2013-06-04",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-vp-2024",
+      "title": "Pressemitteilung 01.07.2024",
+      "publisher": "Sparkasse Vorderpfalz",
+      "url": "https://www.sparkasse-vorderpfalz.de/de/home/ihre-sparkasse/pressecenter/details.html?news=z5vuug2vqs",
+      "version": "2024-07-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ww-vo",
+      "title": "Verbandsordnung des Sparkassenzweckverbandes Westerwald-Sieg vom 13. Januar 2015",
+      "publisher": "Landkreis Altenkirchen",
+      "url": "https://kreis-altenkirchen.de/media/custom/2154_278_1.PDF?1487322436=",
+      "version": "2015-01-13",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ww-satz-2015",
+      "title": "Satzung des Sparkassenzweckverbandes Westerwald-Sieg für die Sparkasse Westerwald-Sieg vom 26.03.2015",
+      "publisher": "Landkreis Altenkirchen",
+      "url": "https://www.kreis-altenkirchen.de/media/custom/2154_232_1.PDF?1487322683=",
+      "version": "2015-03-26",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ww-kreis-2025",
+      "title": "Beteiligungsbericht 2025",
+      "publisher": "Landkreis Altenkirchen",
+      "url": "https://www.kreis-altenkirchen.de/media/custom/2333_5306_1.PDF?1765881294=",
+      "version": "2025",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -1721,6 +1853,697 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 4705, Satzart 60",
             "extract": "07133006 · Bad Kreuznach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-suedpfalz",
+      "short": "Sparkasse Südpfalz",
+      "name": "Sparkasse Südpfalz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 84 · PDF-S. 2",
+          "extract": "Sparkasse Südpfalz · Landau · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Landau in der Pfalz",
+        "evidence": [
+          {
+            "source": "rp-sp-2025",
+            "location": "PDF-S. 1",
+            "extract": "Sitz Landau i. d. Pfalz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-suedpfalz",
+      "short": "Zweckverband Sparkasse Südpfalz",
+      "name": "Zweckverband Sparkasse Südpfalz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 2 Abs. 1 · PDF-S. 10",
+          "extract": "Der Verband ist Träger der Sparkasse Südpfalz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Landau in der Pfalz",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 10",
+            "extract": "Er hat seinen Sitz in Landau in der Pfalz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-suedliche-weinstrasse",
+      "short": "Landkreis Südliche Weinstraße",
+      "name": "Landkreis Südliche Weinstraße",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Landau in der Pfalz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6705, Satzart 40",
+            "extract": "07337 · Südliche Weinstraße · Landau in der Pfalz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-germersheim",
+      "short": "Landkreis Germersheim",
+      "name": "Landkreis Germersheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Germersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6506, Satzart 40",
+            "extract": "07334 · Germersheim · Germersheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landau-in-der-pfalz",
+      "short": "Stadt Landau in der Pfalz",
+      "name": "Stadt Landau in der Pfalz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Landau in der Pfalz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6263, Satzart 60",
+            "extract": "07313000 · Landau in der Pfalz, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kandel",
+      "short": "Stadt Kandel",
+      "name": "Stadt Kandel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kandel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6525, Satzart 60",
+            "extract": "07334004 · Kandel, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-germersheim",
+      "short": "Stadt Germersheim",
+      "name": "Stadt Germersheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Germersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6520, Satzart 60",
+            "extract": "07334007 · Germersheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-edenkoben",
+      "short": "Stadt Edenkoben",
+      "name": "Stadt Edenkoben",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sp-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 10",
+          "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Edenkoben",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6728, Satzart 60",
+            "extract": "07337003 · Edenkoben, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-suedwestpfalz",
+      "short": "Sparkasse Südwestpfalz",
+      "name": "Sparkasse Südwestpfalz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 177 · PDF-S. 5",
+          "extract": "Sparkasse Südwestpfalz · Pirmasens · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Pirmasens",
+        "evidence": [
+          {
+            "source": "rp-sw-2025",
+            "location": "PDF-S. 3",
+            "extract": "Sitz Pirmasens",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-suedwestpfalz",
+      "short": "Zweckverband Sparkasse Südwestpfalz",
+      "name": "Zweckverband Sparkasse Südwestpfalz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-sw-vo",
+          "location": "§ 2 Abs. 1 · PDF-S. 2",
+          "extract": "Der Verband ist Träger der Sparkasse Südwestpfalz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Pirmasens",
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Pirmasens."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-suedwestpfalz",
+      "short": "Landkreis Südwestpfalz",
+      "name": "Landkreis Südwestpfalz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sw-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Südwestpfalz und die Stadt Zweibrücken bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Pirmasens",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6898, Satzart 40",
+            "extract": "07340 · Südwestpfalz · Pirmasens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zweibruecken",
+      "short": "Stadt Zweibrücken",
+      "name": "Stadt Zweibrücken",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-sw-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Südwestpfalz und die Stadt Zweibrücken bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Zweibrücken",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6284, Satzart 60",
+            "extract": "07320000 · Zweibrücken, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-trier",
+      "short": "Sparkasse Trier",
+      "name": "Sparkasse Trier",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 83 · PDF-S. 2",
+          "extract": "Sparkasse Trier · Trier · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 83 · PDF-S. 2",
+            "extract": "Sparkasse Trier · Trier · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-trier",
+      "short": "Zweckverband Sparkasse Trier",
+      "name": "Zweckverband Sparkasse Trier",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-tr-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Zweckverband ist Träger der Sparkasse Trier."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in Trier."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-trier-saarburg",
+      "short": "Landkreis Trier-Saarburg",
+      "name": "Landkreis Trier-Saarburg",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-tr-vo",
+          "location": "§ 2 · PDF-S. 2",
+          "extract": "Mitglieder des Zweckverbandes sind der Landkreis Trier-Saarburg und die Stadt Trier."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6143, Satzart 40",
+            "extract": "07235 · Trier-Saarburg · Trier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-trier",
+      "short": "Stadt Trier",
+      "name": "Stadt Trier",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-tr-vo",
+          "location": "§ 2 · PDF-S. 2",
+          "extract": "Mitglieder des Zweckverbandes sind der Landkreis Trier-Saarburg und die Stadt Trier."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5675, Satzart 60",
+            "extract": "07211000 · Trier, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorderpfalz",
+      "short": "Sparkasse Vorderpfalz",
+      "name": "Sparkasse Vorderpfalz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 72 · PDF-S. 2",
+          "extract": "Sparkasse Vorderpfalz · Ludwigshafen a. Rh. · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ludwigshafen am Rhein",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 72 · PDF-S. 2",
+            "extract": "Sparkasse Vorderpfalz · Ludwigshafen a. Rh. · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-vorderpfalz",
+      "short": "Zweckverband Sparkasse Vorderpfalz",
+      "name": "Zweckverband Sparkasse Vorderpfalz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-vp-2025",
+          "location": "PDF-S. 3",
+          "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Vorderpfalz“, dem die Städte Ludwigshafen a. Rh., Speyer und Schifferstadt sowie der Rhein-Pfalz-Kreis angehören.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Ludwigshafen am Rhein",
+        "evidence": [
+          {
+            "source": "rp-vp-2025",
+            "location": "PDF-S. 3",
+            "extract": "Der Sparkassenzweckverband ist eine Körperschaft des öffentlichen Rechts mit Sitz in Ludwigshafen a. Rh.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rhein-pfalz-kreis",
+      "short": "Rhein-Pfalz-Kreis",
+      "name": "Rhein-Pfalz-Kreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-vp-2024",
+          "location": "Pressemitteilung 01.07.2024",
+          "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ludwigshafen am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6788, Satzart 40",
+            "extract": "07338 · Rhein-Pfalz-Kreis · Ludwigshafen am Rhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ludwigshafen-am-rhein",
+      "short": "Stadt Ludwigshafen am Rhein",
+      "name": "Stadt Ludwigshafen am Rhein",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-vp-2024",
+          "location": "Pressemitteilung 01.07.2024",
+          "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ludwigshafen am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6266, Satzart 60",
+            "extract": "07314000 · Ludwigshafen am Rhein, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schifferstadt",
+      "short": "Stadt Schifferstadt",
+      "name": "Stadt Schifferstadt",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-vp-2024",
+          "location": "Pressemitteilung 01.07.2024",
+          "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Schifferstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6822, Satzart 60",
+            "extract": "07338025 · Schifferstadt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-speyer",
+      "short": "Stadt Speyer",
+      "name": "Stadt Speyer",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-vp-2024",
+          "location": "Pressemitteilung 01.07.2024",
+          "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Speyer",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6278, Satzart 60",
+            "extract": "07318000 · Speyer, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-westerwald-sieg",
+      "short": "Sparkasse Westerwald-Sieg",
+      "name": "Sparkasse Westerwald-Sieg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 121 · PDF-S. 3",
+          "extract": "Sparkasse Westerwald-Sieg · Bad Marienberg · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Marienberg",
+        "evidence": [
+          {
+            "source": "rp-ww-satz-2015",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Die Sparkasse hat ihren Sitz in Bad Marienberg"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-westerwald-sieg",
+      "short": "Sparkassenzweckverband Westerwald-Sieg",
+      "name": "Sparkassenzweckverband Westerwald-Sieg",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-ww-vo",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Der Verband ist Träger der Sparkasse Westerwald-Sieg"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Bad Marienberg",
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Bad Marienberg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-altenkirchen",
+      "short": "Landkreis Altenkirchen",
+      "name": "Landkreis Altenkirchen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-ww-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Altenkirchen und der Westerwaldkreis bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Altenkirchen (Westerwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4568, Satzart 40",
+            "extract": "07132 · Altenkirchen (Westerwald) · Altenkirchen (Ww)"
           }
         ]
       }
@@ -3448,6 +4271,839 @@
         ]
       },
       "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-suedpfalz-mitglied-svrp",
+      "source": "sparkasse-suedpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 84 · PDF-S. 2",
+            "extract": "Sparkasse Südpfalz · Landau · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-suedpfalz-sparkasse-suedpfalz",
+      "source": "zv-sparkasse-suedpfalz",
+      "target": "sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 10",
+            "extract": "Der Verband ist Träger der Sparkasse Südpfalz."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-suedpfalz-svrp",
+      "source": "zv-sparkasse-suedpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 10",
+            "extract": "Der Verband ist Träger der Sparkasse Südpfalz."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-suedliche-weinstrasse-zv-sparkasse-suedpfalz",
+      "source": "landkreis-suedliche-weinstrasse",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3840,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Landkreis Südliche Weinstraße: 38,4 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-germersheim-zv-sparkasse-suedpfalz",
+      "source": "landkreis-germersheim",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2480,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Landkreis Germersheim: 24,8 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landau-in-der-pfalz-zv-sparkasse-suedpfalz",
+      "source": "stadt-landau-in-der-pfalz",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1680,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Landau in der Pfalz: 16,8 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kandel-zv-sparkasse-suedpfalz",
+      "source": "stadt-kandel",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 920,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Kandel: 9,2 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-germersheim-zv-sparkasse-suedpfalz",
+      "source": "stadt-germersheim",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 600,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Germersheim: 6,0 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-edenkoben-zv-sparkasse-suedpfalz",
+      "source": "stadt-edenkoben",
+      "target": "zv-sparkasse-suedpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 10",
+            "extract": "Der Landkreis Südliche Weinstraße, der Landkreis Germersheim sowie die Städte Landau i. d. Pfalz, Kandel, Germersheim und Edenkoben bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 480,
+        "evidence": [
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Edenkoben: 4,8 %"
+          },
+          {
+            "source": "rp-sp-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-suedwestpfalz-mitglied-svrp",
+      "source": "sparkasse-suedwestpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 177 · PDF-S. 5",
+            "extract": "Sparkasse Südwestpfalz · Pirmasens · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 470,
+        "evidence": [
+          {
+            "source": "rp-sw-2025",
+            "location": "S. 13 (PDF-S. 19)",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 4,7 · - · -",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "zv-sparkasse-suedwestpfalz-sparkasse-suedwestpfalz",
+      "source": "zv-sparkasse-suedwestpfalz",
+      "target": "sparkasse-suedwestpfalz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Südwestpfalz."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-suedwestpfalz-svrp",
+      "source": "zv-sparkasse-suedwestpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Südwestpfalz."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-suedwestpfalz-zv-sparkasse-suedwestpfalz",
+      "source": "landkreis-suedwestpfalz",
+      "target": "zv-sparkasse-suedwestpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Südwestpfalz und die Stadt Zweibrücken bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 8300,
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Landkreis Südwestpfalz · 83 %"
+          },
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 5",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zweibruecken-zv-sparkasse-suedwestpfalz",
+      "source": "stadt-zweibruecken",
+      "target": "zv-sparkasse-suedwestpfalz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Südwestpfalz und die Stadt Zweibrücken bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1700,
+        "evidence": [
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Stadt Zweibrücken · 17 %"
+          },
+          {
+            "source": "rp-sw-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 5",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Verbandes (§ 2 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-trier-mitglied-svrp",
+      "source": "sparkasse-trier",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 83 · PDF-S. 2",
+            "extract": "Sparkasse Trier · Trier · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 662,
+        "evidence": [
+          {
+            "source": "rp-tr-2025",
+            "location": "PDF-S. 49",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 6,62 · - · -",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "zv-sparkasse-trier-sparkasse-trier",
+      "source": "zv-sparkasse-trier",
+      "target": "sparkasse-trier",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Zweckverband ist Träger der Sparkasse Trier."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-trier-svrp",
+      "source": "zv-sparkasse-trier",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Zweckverband ist Träger der Sparkasse Trier."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-trier-saarburg-zv-sparkasse-trier",
+      "source": "landkreis-trier-saarburg",
+      "target": "zv-sparkasse-trier",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 2 · PDF-S. 2",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Trier-Saarburg und die Stadt Trier."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5600,
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Landkreis Trier-Saarburg zu 56 %"
+          },
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 10 Abs. 2 · PDF-S. 5",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Zweckverbandes (§ 1 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-trier-zv-sparkasse-trier",
+      "source": "stadt-trier",
+      "target": "zv-sparkasse-trier",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 2 · PDF-S. 2",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Trier-Saarburg und die Stadt Trier."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4400,
+        "evidence": [
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Stadt Trier zu 44 %"
+          },
+          {
+            "source": "rp-tr-vo",
+            "location": "§ 10 Abs. 2 · PDF-S. 5",
+            "extract": "Für die Verteilung von Überschüssen der Zweckverbandssparkasse gilt die Ausgleichspflicht der Verbandsmitglieder für die Verbindlichkeiten des Zweckverbandes (§ 1 Abs. 2) entsprechend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorderpfalz-mitglied-svrp",
+      "source": "sparkasse-vorderpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 72 · PDF-S. 2",
+            "extract": "Sparkasse Vorderpfalz · Ludwigshafen a. Rh. · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-vorderpfalz-sparkasse-vorderpfalz",
+      "source": "zv-sparkasse-vorderpfalz",
+      "target": "sparkasse-vorderpfalz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Vorderpfalz“, dem die Städte Ludwigshafen a. Rh., Speyer und Schifferstadt sowie der Rhein-Pfalz-Kreis angehören.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-vorderpfalz-svrp",
+      "source": "zv-sparkasse-vorderpfalz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Vorderpfalz“, dem die Städte Ludwigshafen a. Rh., Speyer und Schifferstadt sowie der Rhein-Pfalz-Kreis angehören.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rhein-pfalz-kreis-zv-sparkasse-vorderpfalz",
+      "source": "rhein-pfalz-kreis",
+      "target": "zv-sparkasse-vorderpfalz",
+      "context": [
+        {
+          "source": "rp-vp-2013",
+          "location": "S. 3 (PDF-S. 4), TOP 1 lit. c",
+          "extract": "29,8 % Rhein-Pfalz-Kreis"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2024",
+            "location": "Pressemitteilung 01.07.2024",
+            "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+          }
+        ]
+      },
+      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+    },
+    {
+      "id": "stadt-ludwigshafen-am-rhein-zv-sparkasse-vorderpfalz",
+      "source": "stadt-ludwigshafen-am-rhein",
+      "target": "zv-sparkasse-vorderpfalz",
+      "context": [
+        {
+          "source": "rp-vp-2013",
+          "location": "S. 3 (PDF-S. 4), TOP 1 lit. c",
+          "extract": "46,9 % Stadt Ludwigshafen am Rhein"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2024",
+            "location": "Pressemitteilung 01.07.2024",
+            "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+          }
+        ]
+      },
+      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+    },
+    {
+      "id": "stadt-schifferstadt-zv-sparkasse-vorderpfalz",
+      "source": "stadt-schifferstadt",
+      "target": "zv-sparkasse-vorderpfalz",
+      "context": [
+        {
+          "source": "rp-vp-2013",
+          "location": "S. 3 (PDF-S. 4), TOP 1 lit. c",
+          "extract": "5,9 % Stadt Schifferstadt"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2024",
+            "location": "Pressemitteilung 01.07.2024",
+            "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+          }
+        ]
+      },
+      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+    },
+    {
+      "id": "stadt-speyer-zv-sparkasse-vorderpfalz",
+      "source": "stadt-speyer",
+      "target": "zv-sparkasse-vorderpfalz",
+      "context": [
+        {
+          "source": "rp-vp-2013",
+          "location": "S. 3 (PDF-S. 4), TOP 1 lit. c",
+          "extract": "17,4 % Stadt Speyer"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vp-2024",
+            "location": "Pressemitteilung 01.07.2024",
+            "extract": "Träger der Sparkasse ist der Zweckverband bestehend aus den Städten Ludwigshafen, Speyer, Schifferstadt und dem Rhein-Pfalz-Kreis."
+          }
+        ]
+      },
+      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+    },
+    {
+      "id": "sparkasse-westerwald-sieg-mitglied-svrp",
+      "source": "sparkasse-westerwald-sieg",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 121 · PDF-S. 3",
+            "extract": "Sparkasse Westerwald-Sieg · Bad Marienberg · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-westerwald-sieg-sparkasse-westerwald-sieg",
+      "source": "zv-sparkasse-westerwald-sieg",
+      "target": "sparkasse-westerwald-sieg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Der Verband ist Träger der Sparkasse Westerwald-Sieg"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-westerwald-sieg-svrp",
+      "source": "zv-sparkasse-westerwald-sieg",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Der Verband ist Träger der Sparkasse Westerwald-Sieg"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-altenkirchen-zv-sparkasse-westerwald-sieg",
+      "source": "landkreis-altenkirchen",
+      "target": "zv-sparkasse-westerwald-sieg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Altenkirchen und der Westerwaldkreis bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 5",
+            "extract": "Soweit Überschüsse der Sparkasse abgeführt werden, sind sie zwischen den Verbandsmitgliedern je zur Hälfte zu teilen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "westerwaldkreis-zv-sparkasse-westerwald-sieg",
+      "source": "westerwaldkreis",
+      "target": "zv-sparkasse-westerwald-sieg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Altenkirchen und der Westerwaldkreis bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 11 Abs. 2 · PDF-S. 5",
+            "extract": "Soweit Überschüsse der Sparkasse abgeführt werden, sind sie zwischen den Verbandsmitgliedern je zur Hälfte zu teilen."
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -3458,7 +5114,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 15 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 6 belegte Einzelanteile. Pakete 1–3 unabhängig geprüft und eingearbeitet.",
+      "reason": "Zwischenstand: 20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–3 unabhängig geprüft und eingearbeitet; Paket 4 erfasst, Belegprüfung ausstehend.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
@@ -3511,7 +5167,33 @@
         "sparkasse-rhein-nahe",
         "zv-sparkasse-rhein-nahe",
         "landkreis-bad-kreuznach",
-        "stadt-bad-kreuznach"
+        "stadt-bad-kreuznach",
+        "sparkasse-suedpfalz",
+        "zv-sparkasse-suedpfalz",
+        "landkreis-suedliche-weinstrasse",
+        "landkreis-germersheim",
+        "stadt-landau-in-der-pfalz",
+        "stadt-kandel",
+        "stadt-germersheim",
+        "stadt-edenkoben",
+        "sparkasse-suedwestpfalz",
+        "zv-sparkasse-suedwestpfalz",
+        "landkreis-suedwestpfalz",
+        "stadt-zweibruecken",
+        "sparkasse-trier",
+        "zv-sparkasse-trier",
+        "landkreis-trier-saarburg",
+        "stadt-trier",
+        "sparkasse-vorderpfalz",
+        "zv-sparkasse-vorderpfalz",
+        "rhein-pfalz-kreis",
+        "stadt-ludwigshafen-am-rhein",
+        "stadt-schifferstadt",
+        "stadt-speyer",
+        "sparkasse-westerwald-sieg",
+        "zv-sparkasse-westerwald-sieg",
+        "landkreis-altenkirchen",
+        "westerwaldkreis"
       ],
       "evidence": [
         {

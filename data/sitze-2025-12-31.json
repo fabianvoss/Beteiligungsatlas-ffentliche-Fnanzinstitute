@@ -126,6 +126,17 @@
       ]
     },
     {
+      "id": "Altenkirchen (Westerwald)",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4568, Satzart 40",
+          "extract": "07132 · Altenkirchen (Westerwald) · Altenkirchen (Ww)"
+        }
+      ]
+    },
+    {
       "id": "Alzey",
       "land": "rp",
       "evidence": [
@@ -353,6 +364,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1520",
           "extract": "03 · 1 · 59 · 0003 · 003 · Bad Lauterberg im Harz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Marienberg",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5560, Satzart 60",
+          "extract": "07143001 · Bad Marienberg (Westerwald), Stadt"
         }
       ]
     },
@@ -1523,6 +1545,17 @@
       ]
     },
     {
+      "id": "Edenkoben",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6728, Satzart 60",
+          "extract": "07337003 · Edenkoben, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Egelsbach",
       "land": "he",
       "evidence": [
@@ -2047,6 +2080,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15196",
           "extract": "16 · 0 · 52 · 0000 · 000 · Gera, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Germersheim",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6506, Satzart 40",
+          "extract": "07334 · Germersheim · Germersheim"
         }
       ]
     },
@@ -3228,6 +3272,17 @@
       ]
     },
     {
+      "id": "Kandel",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6525, Satzart 60",
+          "extract": "07334004 · Kandel, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Karlsruhe",
       "land": "bw",
       "evidence": [
@@ -3455,6 +3510,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 3648, Satzart 60",
           "extract": "06431013 · Lampertheim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Landau in der Pfalz",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6263, Satzart 60",
+          "extract": "07313000 · Landau in der Pfalz, Stadt"
         }
       ]
     },
@@ -3818,6 +3884,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13178",
           "extract": "12 · 0 · 72 · 0232 · 232 · Luckenwalde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ludwigshafen am Rhein",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6788, Satzart 40",
+          "extract": "07338 · Rhein-Pfalz-Kreis · Ludwigshafen am Rhein"
         }
       ]
     },
@@ -4977,6 +5054,17 @@
       ]
     },
     {
+      "id": "Pirmasens",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6898, Satzart 40",
+          "extract": "07340 · Südwestpfalz · Pirmasens"
+        }
+      ]
+    },
+    {
       "id": "Pirna",
       "land": "sn",
       "evidence": [
@@ -5538,6 +5626,17 @@
       ]
     },
     {
+      "id": "Schifferstadt",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6822, Satzart 60",
+          "extract": "07338025 · Schifferstadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schleiz",
       "land": "th",
       "evidence": [
@@ -5824,6 +5923,17 @@
       ]
     },
     {
+      "id": "Speyer",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6278, Satzart 60",
+          "extract": "07318000 · Speyer, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Sprockhövel",
       "land": "nw",
       "evidence": [
@@ -6106,6 +6216,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14831",
           "extract": "14 · 7 · 30 · 5311 · 310 · Torgau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Trier",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6143, Satzart 40",
+          "extract": "07235 · Trier-Saarburg · Trier"
         }
       ]
     },
@@ -6832,6 +6953,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14552",
           "extract": "14 · 6 · 26 · 0610 · 610 · Zittau, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Zweibrücken",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6284, Satzart 60",
+          "extract": "07320000 · Zweibrücken, Stadt"
         }
       ]
     },
