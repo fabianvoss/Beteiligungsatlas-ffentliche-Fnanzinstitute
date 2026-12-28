@@ -362,8 +362,14 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   const { choose, toggle, figure } = parts(page);
   await choose("BayernLB");
   await show(page, "Vermögen");
+  // Kusel now also owns 2.86 % of the SVRP and thereby holds indirect stakes.
+  await choose("Kreissparkasse Kusel");
+  await expect(toggle).toHaveCount(1);
+  await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
+  await expect(figure("Kreissparkasse Kusel", "SVRP")).toHaveAccessibleName(
+    /2,86 %/,
+  );
   for (const name of [
-    "Kreissparkasse Kusel",
     "IB.SH",
     "Provinzial Leben Hannover",
     "Sparkasse Emden",
