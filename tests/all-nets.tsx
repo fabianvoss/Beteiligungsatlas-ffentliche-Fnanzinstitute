@@ -452,7 +452,7 @@ async function open({ width, height, count }: Survey) {
             );
         }
       }
-      return { wrong, count: whole.size, grown };
+      return { wrong, count: whole.size };
     },
     /** How far the lines around one institution differ once another was chosen. */
     trace(name: string, chosen: string) {

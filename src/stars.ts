@@ -13,6 +13,9 @@ export type Star = Point & {
 
 /** From so many connections on, an institution is a hub. */
 export const hubDegree = 8;
+/** Growing beyond this size a star turns into a symbol, and here it is one. */
+export const symbolFrom = 9;
+export const symbolFull = 17;
 /** So much larger is the symbol of a hub. */
 const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */

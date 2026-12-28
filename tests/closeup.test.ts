@@ -4,6 +4,7 @@ import { closeUp, spots, type Body } from "../src/closeup.ts";
 import { atlas } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
+import { fullSize } from "../src/stars.ts";
 import { graph, grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -57,10 +58,7 @@ for (const [stock, net] of stocks)
       const bodies = new Map(
         net.institutions.map((n) => [
           n.id,
-          bodyOf(
-            n.short,
-            (size + (whole.neighbors.get(n.id)!.size > 7 ? 6 : 0)) / 2,
-          ),
+          bodyOf(n.short, fullSize(whole.neighbors.get(n.id)!.size, size) / 2),
         ]),
       );
       const { k, sides } = closeUp(positions, bodies);
@@ -96,7 +94,7 @@ for (const [stock, net] of stocks)
       const { left, right, top, bottom } = boxOf(positions);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
       const fit = Math.min(width / (right - left), height / (bottom - top));
-      const most = 45 * Math.sqrt(net.institutions.length / 741);
+      const most = 1.65 * Math.sqrt(net.institutions.length);
       assert.ok(k / fit < most, `${k / fit}-fach`);
     });
   }

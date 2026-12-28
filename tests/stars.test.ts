@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
-import { byWeight, grow, hubDegree } from "../src/stars.ts";
+import { byWeight, grow, hubDegree, symbolFrom } from "../src/stars.ts";
 import { grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -27,7 +27,7 @@ for (const [stock, net] of [
     test(`Kein Zeichen ragt beim Wachsen in ein anderes: ${stock}, ${format}`, () => {
       for (const zoom of zooms) {
         grow(stars, zoom, zoom * fit, small);
-        const symbols = stars.filter((s) => s.size > 9);
+        const symbols = stars.filter((s) => s.size > symbolFrom);
         symbols.forEach((a, i) => {
           for (const b of symbols.slice(i + 1)) {
             const apart = Math.hypot(a.x - b.x, a.y - b.y) * zoom * fit;
