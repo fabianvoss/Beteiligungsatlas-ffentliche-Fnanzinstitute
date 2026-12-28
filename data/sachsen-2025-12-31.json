@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Sachsen mit Trägern, Sachsen-Finanzgruppe, Sparkassen-Versicherung Sachsen, Sächsische Aufbaubank, Bürgschaftsbank und MBG",
   "gaps": "In Sachsen sind die Anteile an Zweckverbänden, Sachsen-Finanzgruppe, OSV und Beteiligungsgesellschaft der Sparkassen nur teilweise belegt.",
   "sources": [
@@ -265,6 +265,50 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-chemnitz-amtsblatt-2021",
+      "title": "Amtsblatt des Landkreises Zwickau 02/2021: Sparkassenzweckverband Chemnitz, Bekanntgabe",
+      "publisher": "Landkreis Zwickau",
+      "url": "https://www.landkreis-zwickau.de/download/presse/02amtsblatt_februar_2021.pdf",
+      "version": "2021-02-19",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "goerlitz-kreis-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Landkreises Görlitz (Stand: 31. Dezember 2025)",
+      "publisher": "Landkreis Görlitz",
+      "url": "https://publikationen.kreis-goerlitz.de/document/download/63033496/e2ad5-22cef-04867-68746-6a667-ae0fb-79126-6911f",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "vogtlandkreis-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Vogtlandkreises 2025",
+      "publisher": "Vogtlandkreis",
+      "url": "https://www.vogtlandkreis.de/media/custom/3434_7670_1.PDF?1797230780",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
       "from": null,
       "to": null
     }
@@ -645,6 +689,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bautzen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14417, Satzart 40",
+            "extract": "14625 · Bautzen · Bautzen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -660,6 +714,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Annaberg-Buchholz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14090, Satzart 40",
+            "extract": "14521 · Erzgebirgskreis · Annaberg-Buchholz"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -675,6 +739,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Freiberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14196, Satzart 40",
+            "extract": "14522 · Mittelsachsen · Freiberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -690,6 +764,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meißen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14600, Satzart 40",
+            "extract": "14627 · Meißen · Meißen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -705,6 +789,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Borna",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14717, Satzart 40",
+            "extract": "14729 · Leipzig · Borna"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -720,6 +814,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leipzig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14716, Satzart 60",
+            "extract": "147130000000 · Leipzig, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -735,6 +839,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Torgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14774, Satzart 40",
+            "extract": "14730 · Nordsachsen · Torgau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -750,6 +864,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14089, Satzart 60",
+            "extract": "145110000000 · Chemnitz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -765,6 +889,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Zwickau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14356, Satzart 40",
+            "extract": "14524 · Zwickau · Zwickau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -780,6 +914,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Zwickau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14412, Satzart 60",
+            "extract": "145243300330 · Zwickau, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -795,6 +939,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Görlitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14518, Satzart 40",
+            "extract": "14626 · Görlitz · Görlitz"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -810,6 +964,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Görlitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14555, Satzart 60",
+            "extract": "146261100110 · Görlitz, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -826,6 +990,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14293, Satzart 40",
+            "extract": "14523 · Vogtlandkreis · Plauen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -842,6 +1016,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14343, Satzart 60",
+            "extract": "145233200320 · Plauen, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -864,6 +1048,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "zv-chemnitz-amtsblatt-2021",
+            "location": "Überschrift der Bekanntgabe · PDF-S. 2",
+            "extract": "SPARKASSENZWECKVERBAND CHEMNITZ MIT SITZ IN CHEMNITZ"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
@@ -887,6 +1081,16 @@
           "asOf": "2022-12-31"
         }
       ],
+      "seats": {
+        "value": "Zittau",
+        "evidence": [
+          {
+            "source": "goerlitz-kreis-beteiligungsbericht-2025",
+            "location": "Sparkassenzweckverband · PDF-S. 225",
+            "extract": "Sparkassenzweckverband Sparkasse Oberlausitz- Niederschlesien […] Frauenstraße 21 […] 02763 Zittau"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
@@ -910,6 +1114,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "vogtlandkreis-beteiligungsbericht-2025",
+            "location": "13.4.1 Beteiligungsübersicht · PDF-S. 157",
+            "extract": "Zweckverband für die Sparkasse Vogtland Anschrift: Komturhof 2 08527 Plauen"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },
@@ -952,6 +1166,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Pirna",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14654, Satzart 40",
+            "extract": "14628 · Sächsische Schweiz-Osterzgebirge · Pirna"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -968,6 +1192,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hoyerswerda / Wojerecy",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14481, Satzart 60",
+            "extract": "146252400240 · Hoyerswerda / Wojerecy, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -984,6 +1218,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14416, Satzart 60",
+            "extract": "146120000000 · Dresden, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

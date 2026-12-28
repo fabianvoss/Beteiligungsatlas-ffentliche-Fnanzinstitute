@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "scope": "Kapitalstruktur der HanBG",
   "gaps": "Weitere eigene Beteiligungen der HanBG sind noch nicht erfasst.",
   "sources": [
@@ -31,6 +31,16 @@
           "extract": "HanBG"
         }
       ],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "B. Struktur der Gesellschaft · PDF-S. 4",
+            "extract": "Der Sitz der Gesellschaft liegt in Hannover."
+          }
+        ]
+      },
       "structure": "vollständig",
       "capital": {
         "value": "31597800000",

@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "scope": "BSK 1818 AG und regionale Sparkassenverbände",
   "sources": [
     {
@@ -231,6 +231,17 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-22",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ksk-kusel-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Kusel",
+      "url": "https://www.ksk-kusel.de/de/home/toolbar/impressum.html",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
       "from": null,
       "to": null
     }
@@ -786,6 +797,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Kusel",
+        "evidence": [
+          {
+            "source": "ksk-kusel-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Herausgeber: Kreissparkasse Kusel Anstalt des öffentlichen Rechts Gartenstraße 4 66869 Kusel"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "context": [],
       "aliases": [],
