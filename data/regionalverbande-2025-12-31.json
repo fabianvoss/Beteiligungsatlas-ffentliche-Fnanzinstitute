@@ -356,10 +356,7 @@
       ],
       "structure": "vollständig",
       "context": [],
-      "aliases": [
-        "Landesbank Berlin Holding AG",
-        "LBBH"
-      ],
+      "aliases": ["Landesbank Berlin Holding AG", "LBBH"],
       "form": {
         "value": "Aktiengesellschaft",
         "evidence": [
@@ -1396,9 +1393,7 @@
           "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
         }
       ],
-      "institutions": [
-        "bsk1818"
-      ]
+      "institutions": ["bsk1818"]
     },
     {
       "region": "Berlin",
@@ -1428,9 +1423,7 @@
           "asOf": "2025-12-31"
         }
       ],
-      "institutions": [
-        "bsk1818"
-      ]
+      "institutions": ["bsk1818"]
     },
     {
       "region": "Bundesweit",
