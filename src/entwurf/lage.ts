@@ -166,9 +166,9 @@ function extentOf(graph: Graph, text: Lettering) {
     const lines = text.wrap(hyphenated(short.get(id)!), 92);
     const wide = Math.max(...lines.map((l) => text.measure(l)));
     return {
-      half: Math.max(20, (wide + 10) / 2),
-      top: 22,
-      bottom: 24 + lines.length * lineHeight.name,
+      half: Math.max(18, (wide + 2) / 2),
+      top: 17,
+      bottom: 19 + lines.length * lineHeight.name,
     };
   };
 }
@@ -194,7 +194,7 @@ function island(
   );
   const turn = hash(id) * 6;
   direct.forEach((m, i) => {
-    const way = 82 * Math.sqrt(i + 1.3) * (0.88 + 0.24 * hash(m + "r"));
+    const way = 60 * Math.sqrt(i + 1.3) * (0.88 + 0.24 * hash(m + "r"));
     const angle = turn + i * golden + (hash(m) - 0.5) * 0.5;
     places.set(m, {
       x: way * Math.cos(angle) * 1.2,
@@ -207,7 +207,7 @@ function island(
     const out = Math.atan2(at.y, at.x);
     (children.get(m) ?? []).forEach((c, i, all) => {
       const angle = out + (i - (all.length - 1) / 2) * 0.7;
-      const way = 85 + 30 * Math.floor(i / 5);
+      const way = 66 + 30 * Math.floor(i / 5);
       places.set(c, {
         x: at.x + way * Math.cos(angle) * 1.2,
         y: at.y + way * Math.sin(angle) * 0.85,

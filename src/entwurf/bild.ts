@@ -60,6 +60,25 @@ const holds = (b: Rect, { x, y }: Point) =>
   x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
 const bigFont = "600 13px Plex, Arial, sans-serif";
 
+/** Ein Nebel je Farbe, einmal gezeichnet: ein Verlauf je Bild ist zu teuer. */
+const hazes = new Map<string, HTMLCanvasElement>();
+function haze(color: string) {
+  let canvas = hazes.get(color);
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext("2d")!;
+    const fill = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    fill.addColorStop(0, `rgba(${color}, 0.55)`);
+    fill.addColorStop(0.45, `rgba(${color}, 0.2)`);
+    fill.addColorStop(1, `rgba(${color}, 0)`);
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, 0, 128, 128);
+    hazes.set(color, canvas);
+  }
+  return canvas;
+}
+
 /** Rechtecke nach Feldern, um Überdeckungen schnell zu finden. */
 class Grid {
   private cells = new Map<number, Rect[]>();
@@ -97,6 +116,8 @@ export class Sky {
   private edges: Edge[];
   private text = new Lettering();
   private chips: Chip[] = [];
+  /** Der Nebel ist unscharf: er wird klein gezeichnet und vergrößert. */
+  private mist = document.createElement("canvas");
   private frame = 0;
   private flight?: {
     path: Point[];
@@ -190,6 +211,8 @@ export class Sky {
     this.ratio = ratio;
     this.canvas.width = Math.round(width * ratio);
     this.canvas.height = Math.round(height * ratio);
+    this.mist.width = Math.ceil(width / 6);
+    this.mist.height = Math.ceil(height / 6);
     this.close = this.closest();
     if (before) this.camera.k = before * this.fit();
     else this.camera = this.home();
@@ -409,6 +432,10 @@ export class Sky {
     }
   }
 
+  private inView({ x, y }: Point) {
+    return x >= 0 && y >= 0 && x <= this.width && y <= this.height;
+  }
+
   /** Die Anteile an den Linien in der Bildmitte, wo sie nichts verdecken. */
   private shares(shown: Node[]) {
     const found: { x: number; y: number; text: string; color: string }[] = [];
@@ -423,6 +450,8 @@ export class Sky {
     for (const { source, target, value, color } of this.edges) {
       if (!value) continue;
       if (Math.hypot(source.x - target.x, source.y - target.y) < 90) continue;
+      // Ohne eines seiner Enden sagt ein Anteil nichts.
+      if (!this.inView(source) && !this.inView(target)) continue;
       const w = this.text.measure(value, figureFont) + 6;
       for (const t of [0.5, 0.4, 0.6, 0.3, 0.7]) {
         const x = mix(source.x, target.x, t),
@@ -631,6 +660,17 @@ export class Sky {
     const b = layout.head.size > 0;
     /** 0 von weitem, 1 nah. */
     const near = smooth(Math.log(z) / Math.log(7));
+    const mist = this.mist.getContext("2d")!;
+    mist.setTransform(1, 0, 0, 1, 0, 0);
+    mist.clearRect(0, 0, this.mist.width, this.mist.height);
+    mist.setTransform(
+      this.mist.width / width,
+      0,
+      0,
+      this.mist.height / height,
+      0,
+      0,
+    );
     for (const cloud of layout.clouds) {
       const p = this.onScreen(cloud);
       const r = cloud.r * k;
@@ -639,13 +679,11 @@ export class Sky {
       if (faint < 0.01) continue;
       if (p.x + r < 0 || p.y + r < 0 || p.x - r > width || p.y - r > height)
         continue;
-      const fill = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      fill.addColorStop(0, `rgba(${cloud.color}, ${0.55 * faint})`);
-      fill.addColorStop(0.45, `rgba(${cloud.color}, ${0.2 * faint})`);
-      fill.addColorStop(1, `rgba(${cloud.color}, 0)`);
-      ctx.fillStyle = fill;
-      ctx.fillRect(p.x - r, p.y - r, 2 * r, 2 * r);
+      mist.globalAlpha = faint;
+      mist.drawImage(haze(cloud.color), p.x - r, p.y - r, 2 * r, 2 * r);
     }
+
+    ctx.drawImage(this.mist, 0, 0, width, height);
 
     this.lines(near, b);
 
