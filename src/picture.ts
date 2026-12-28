@@ -24,8 +24,26 @@ import {
 
 type Camera = Point & { k: number };
 
-/** A camera independent of the screen: the zoom counts from the whole sky. */
-export type Place = Point & { zoom: number; upright: boolean };
+/**
+ * What to come back to: a camera independent of the screen, whose zoom counts
+ * from the whole sky, and where the texts stood.
+ */
+export type Place = Point & {
+  zoom: number;
+  upright: boolean;
+  /** They keep their places while one zooms, so the camera alone won't do. */
+  texts?: Texts;
+};
+/** An institution one zooms at, and how far off the fingers it may stand. */
+type Grip = { id: string; within: number };
+type Texts = {
+  /** Of what selection, for around another one they stand elsewhere. */
+  of: string;
+  /** On which sides of their symbols the names stood. */
+  sides: Map<string, number>;
+  /** How far along the lines of a way its figures stood, by line id. */
+  slots: Map<string, number>;
+};
 
 /** What the picture shows. */
 type Shown = {
@@ -320,8 +338,8 @@ export class Picture {
   private turned = 0;
   /** What a step of the wheel or a button has still left to zoom, and where. */
   private zooming?: { left: number; on: Point; then: number };
-  /** The institution that stays under the fingers while one zooms, and where. */
-  private grip?: { id: string; at: Point; closer: boolean };
+  /** What stays under the fingers while one zooms, and where they are. */
+  private grip?: Grip & { at: Point; closer: boolean };
   /** On the way out to the whole sky. */
   private going = false;
   /** 1 while the net stands around the selection, 0 once it is a mere light. */
@@ -329,8 +347,8 @@ export class Picture {
   /** How bright the light of the last selection still is. */
   private light = 0;
   private seen = new Map<string, Seen>();
-  /** Where on the lines of the way the figures stand. */
-  private slots = new Map<Line, number>();
+  /** How far along the lines of the way the figures stand, by line id. */
+  private slots = new Map<string, number>();
   /** Every way that was arranged, by all that its arrangement depends on. */
   private ways = new Map<string, WayLayout>();
   /** The net around the last selection, also while a way stands in it. */
@@ -341,8 +359,19 @@ export class Picture {
     net: Map<string, Point>;
   };
   private last?: Frame;
-  private tween?: { from: Map<string, Point>; start: number };
-  private flight?: { from: Camera; to: Camera; start: number; time: number };
+  private tween?: {
+    from: Map<string, Point>;
+    start: number;
+    /** Where the texts are to stand again at the end. */
+    texts?: Texts;
+  };
+  private flight?: {
+    from: Camera;
+    to: Camera;
+    start: number;
+    time: number;
+    texts: Texts;
+  };
   private frame = 0;
   private drawnAt = 0;
   private resting = 0;
@@ -415,10 +444,25 @@ export class Picture {
     }
     const { aspect } = this;
     this.arrange();
+    const slots = new Map(this.slots);
     this.rebuild();
-    if (before && aspect === this.aspect && !anew)
-      this.camera.k *= this.fit() / before;
-    else this.go(before ? "opening" : this.aim);
+    if (before && aspect === this.aspect && !anew) {
+      const by = this.fit() / before;
+      this.camera.k *= by;
+      // The figures stay where they stand, too.
+      this.slots = slots;
+      if (this.flight) {
+        const { from } = this.flight;
+        const to = this.home();
+        const texts = this.textsAt(to);
+        this.flight = {
+          ...this.flight,
+          from: { ...from, k: from.k * by },
+          to,
+          texts,
+        };
+      }
+    } else this.go(before ? "opening" : this.aim);
     this.draw();
   }
 
@@ -571,22 +615,52 @@ export class Picture {
 
   private go(aim: Aim) {
     if (aim === "here" && this.camera.k) return;
-    this.flight = undefined;
-    if (typeof aim === "object" && aim.upright === this.aspect < 1)
+    this.flight = this.grip = undefined;
+    if (typeof aim === "object" && aim.upright === this.aspect < 1) {
       this.camera = {
         x: aim.x,
         y: aim.y,
         k: this.limit(aim.zoom * this.fit()),
       };
-    else this.camera = this.active ? this.detail() : this.home();
+      const texts = aim.texts?.of === this.content ? aim.texts : undefined;
+      this.settleTexts(texts);
+      if (this.tween) this.tween.texts = texts;
+    } else this.camera = this.active ? this.detail() : this.home();
     this.aimAnew();
     this.zooming = undefined;
   }
 
-  /** Where the camera stands, to come back to it. */
+  /** What is selected, with all lines that are its own. */
+  private get content() {
+    const { active } = this;
+    return [active?.id, wording(active?.own), wording(active?.way?.lines)].join(
+      " ",
+    );
+  }
+  /** Where the camera and the texts stand, to come back to it. */
   place(): Place {
     const { x, y, k } = this.camera;
-    return { x, y, zoom: k / this.fit(), upright: this.aspect < 1 };
+    const sides = new Map<string, number>();
+    for (const [id, { side }] of this.seen)
+      if (side !== undefined) sides.set(id, side);
+    return {
+      x,
+      y,
+      zoom: k / this.fit(),
+      upright: this.aspect < 1,
+      texts: { of: this.content, sides, slots: new Map(this.slots) },
+    };
+  }
+  /** Lets the names look for their sides anew, or all texts stand as told. */
+  private settleTexts(texts?: Texts) {
+    for (const seen of this.seen.values()) seen.side = undefined;
+    if (!texts) return;
+    for (const [id, side] of texts.sides) {
+      const seen = this.seen.get(id);
+      if (seen) seen.side = side;
+      else this.seen.set(id, { symbol: 0, label: 0, side });
+    }
+    this.slots = new Map(texts.slots);
   }
   /** Whether the picture was moved or zoomed since it opened. */
   get away() {
@@ -626,7 +700,7 @@ export class Picture {
     if (aim === "here" && this.camera.k)
       this.camera.y += (this.mid.y - mid.y) / this.camera.k;
     if (known) return this.draw();
-    for (const seen of this.seen.values()) seen.side = undefined;
+    this.settleTexts();
     this.glide();
     if (left && aim === "home") {
       // The net folds back into the sky on the way out.
@@ -967,6 +1041,8 @@ export class Picture {
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
     this.zooming = undefined;
+    // Dragged, something else can lie under the fingers.
+    if (factor === 1) this.grip = undefined;
     this.zoom(factor, from, to);
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
@@ -1018,11 +1094,11 @@ export class Picture {
       // as told by one institution. The net folds into the sky and comes back
       // out of it around the selection.
       const closer = k > camera.k;
-      const id =
+      const { id, within } =
         this.active && (!closer || this.aimed?.selection)
-          ? this.active.id
+          ? { id: this.active.id, within: reach }
           : this.gripped(from, closer, before.stand);
-      this.grip = { id, at: to, closer };
+      this.grip = { id, within, at: to, closer };
       const a = before.stand(id),
         b = this.standing({ x, y, k }).stand(id);
       x += (b.x - to.x) / k - (a.x - from.x) / camera.k;
@@ -1119,60 +1195,86 @@ export class Picture {
     this.aimed = { at, selection: false };
   }
   /**
-   * Whether a point of the screen is at the selection, and not at another one
-   * that stands clearly apart.
+   * Whether a point of the screen is at the selection. Another one that hardly
+   * stands apart from it cannot be told from it.
    */
   private isAt(on: Point) {
     const { stand } = this.standing(this.camera);
-    const at = stand(this.selection!.id);
+    const { id } = this.selection!;
+    const grip = this.gripped(on, true, stand);
+    if (grip.id === id) return gap(stand(id), on) < grip.within;
     // A finger is less exact than a mouse.
     const apart = this.narrow ? 30 : 16;
-    return (
-      gap(at, on) < reach &&
-      this.ids.every((id) => {
-        const other = stand(id);
-        return gap(other, on) >= gap(at, on) || gap(other, at) < apart;
-      })
-    );
+    return gap(stand(id), on) < reach && gap(stand(id), stand(grip.id)) < apart;
   }
   /**
-   * The institution closest to a point of the screen. In a crowd it stays the
-   * same one while the fingers stay and don't turn back, or the picture would
-   * slip away.
+   * The institution at a point of the screen: the one that would be hit there,
+   * or else the closest. It stays the same one while the fingers stay and don't
+   * turn back, though others may come closer. Otherwise the picture would slip
+   * away, or something else open than what one aimed at.
    */
-  private gripped(on: Point, closer: boolean, stand: Standing["stand"]) {
+  private gripped(on: Point, closer: boolean, stand: Standing["stand"]): Grip {
     const { grip } = this;
     const far = (id: string) => gap(stand(id), on);
     if (
       grip?.closer === closer &&
       gap(grip.at, on) < 10 &&
-      far(grip.id) < reach
+      far(grip.id) < grip.within
     )
-      return grip.id;
+      return grip;
+    const hit = this.hit(on);
+    if (hit && "institution" in hit) {
+      const id = hit.institution;
+      // Its name can stand well beside it, and further so from close up.
+      return { id, within: Math.max(reach, 2 * far(id)) };
+    }
     let best = Infinity,
-      found = this.ids[0];
+      closest = this.ids[0];
     for (const id of this.ids) {
       const d = far(id);
-      if (d < best) [best, found] = [d, id];
+      if (d < best) [best, closest] = [d, id];
     }
-    return found;
+    return { id: closest, within: reach };
   }
 
   private fly(to: Camera) {
-    this.zooming = undefined;
+    this.zooming = this.grip = undefined;
     this.aimAnew(to.k / this.fit());
     const time = still() ? 1 : 1100;
-    this.flight = { from: this.camera, to, start: performance.now(), time };
+    this.flight = {
+      from: this.camera,
+      to,
+      start: performance.now(),
+      time,
+      texts: this.textsAt(to),
+    };
     this.draw();
+  }
+  /** Where the texts stand in the sky when it opens there. */
+  private textsAt(camera: Camera): Texts {
+    const { released, focusing, tween, seen, slots } = this;
+    const now = { released, focusing, tween, seen, slots, camera: this.camera };
+    this.released = true;
+    this.focusing = 0;
+    this.tween = undefined;
+    this.seen = new Map();
+    this.slots = new Map();
+    this.camera = camera;
+    this.compose(0);
+    const { texts } = this.place();
+    Object.assign(this, now);
+    return texts!;
   }
 
   /** Moves the camera on along its flight. */
   private travel(now: number) {
     if (!this.flight) return false;
-    const { from, to, start, time } = this.flight;
+    const { from, to, start, time, texts } = this.flight;
     if (now - start >= time) {
       this.camera = to;
       this.flight = undefined;
+      // What had room on the way depends on how often it was drawn.
+      this.settleTexts(texts);
       return false;
     }
     const t = smooth((now - start) / time);
@@ -1545,6 +1647,7 @@ export class Picture {
 
     const positions = new Map(this.ids.map((id) => [id, stand(id)]));
     if (this.tween) {
+      const { texts } = this.tween;
       const t = smooth((now - this.tween.start) / 650);
       for (const [id, p] of positions) {
         const from = this.tween.from.get(id);
@@ -1552,10 +1655,10 @@ export class Picture {
         p.x = mix(from.x, p.x, t);
         p.y = mix(from.y, p.y, t);
       }
+      // On the way there, other places had room.
       if (t >= 1) {
         this.tween = undefined;
-        // On the way there, other sides had room.
-        for (const seen of this.seen.values()) seen.side = undefined;
+        this.settleTexts(texts);
       }
     }
 
@@ -1820,9 +1923,11 @@ export class Picture {
         const spots = this.spots(item, radius, w, h);
         let order = this.sidesFor(item, focus, morph, paired);
         // Keep the side it has, so that names don't hop around while zooming.
-        const { side } = seen ?? {};
-        if (!paired && side !== undefined && seen!.label > 0.5)
-          order = [side, ...order.filter((i) => i !== side)];
+        // On the move it rather takes the one it will have in the end.
+        const end = (this.flight ?? this.tween)?.texts?.sides.get(item.id);
+        for (const side of [seen?.side, end])
+          if (!paired && side !== undefined)
+            order = [side, ...order.filter((i) => i !== side)];
         if (sure && !order.includes(2)) order.push(2);
         // On the way a name belongs where nothing passes it.
         if (beside !== undefined)
@@ -1953,7 +2058,12 @@ export class Picture {
     const told = way
       .filter(({ line }) => line.value)
       .sort((a, b) => length(a) - length(b));
-    let places = this.stepPlaces(told, way, taken, this.slots);
+    let places = this.stepPlaces(
+      told,
+      way,
+      taken,
+      this.tween?.texts?.slots ?? this.slots,
+    );
     for (const order of [told, [...told].reverse()]) {
       if (places.size === told.length) break;
       const anew = this.stepPlaces(order, way, taken);
@@ -1961,7 +2071,7 @@ export class Picture {
     }
     const found: Figure[] = [];
     for (const [line, { t, box }] of places) {
-      this.slots.set(line, t);
+      this.slots.set(line.id, t);
       taken.push(box);
       if (
         box.left >= 2 &&
@@ -1978,7 +2088,7 @@ export class Picture {
     told: Open[],
     way: Open[],
     taken: Rect[],
-    slots?: Map<Line, number>,
+    slots?: Map<string, number>,
   ) {
     const places = new Map<Line, { t: number; box: Rect }>();
     for (const step of told) {
@@ -1991,7 +2101,7 @@ export class Picture {
           !taken.some((t) => overlaps(box, t)) &&
           ![...places.values()].some((p) => overlaps(box, p.box)) &&
           !way.some((o) => o !== step && within(o.from, o.to, box)),
-        slots?.get(line),
+        slots?.get(line.id),
       );
       if (place) places.set(line, place);
     }
@@ -2163,6 +2273,7 @@ export class Picture {
       if (!state) this.seen.set(item.id, (state = { symbol: 0, label: 0 }));
       state.symbol = fade(state.symbol, symbols.has(item) ? 1 : 0);
       state.label = fade(state.label, labels.has(item) ? 1 : 0);
+      if (!state.label) state.side = undefined;
     }
 
     for (const layer of [below, ctx]) {
