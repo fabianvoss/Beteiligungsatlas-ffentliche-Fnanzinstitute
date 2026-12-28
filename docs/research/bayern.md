@@ -236,3 +236,12 @@ Alle sieben Ranglisteneinträge und 22 Gewinnanteile am Original bestätigt: Ing
 - Systematische GV100AD-Nachprüfung: amtliches ZIP `GV100AD_31122025` und Datensatzbeschreibung, Satzart 60 EF3U1–4, Position 11–18 (1-basiert): AGS korrekt als `row[10:18]` auslesen; EF4 (Gemeindeverbandskennung) separat Position 19–22. Bei älteren bewusst zwölfstelligen Rohcode-Auszügen den tatsächlichen Originalwert `row[10:22]` erhalten. Alle Belege anhand der zitierten Zeile, Satzart und Namen geprüft: 974 Belege insgesamt, 26 bayerische institutionelle und 24 bayerische globale Zahlen-Auszüge berichtigt; 13 Rheinland-Pfalz-Zahlen-Auszüge im Vorgänger #158 bereits berichtigt. Keine Orts-, ID-, Zeilen- oder Beziehungsänderung. Nach Korrektur alle 974 Auszüge ohne Abweichung. Für neue Pakete den achtstelligen AGS stets direkt aus EF3 übernehmen.
 
 35 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 110 Gewinnanteile und 135 neue Ortsbelege. Nächster Schritt: Paket 6 (Mittelfranken-Süd, Neu-Ulm-Illertissen, Neumarkt-Parsberg, Niederbayern Mitte, Nordschwaben, Nürnberg, Oberland). Keine Teilaktivierung.
+
+## Paket 6 – erste Primärquellen
+
+- Mittelfranken-Süd: [amtliche Verbandssatzung 2025](https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/mfrabl_8_2025.pdf), direkt geladen, § 1 Mitgliedschaft der 14 Kommunen nach Fusion Gunzenhausen; § 11 Abs. 2 Gewinnschlüssel.
+- Neu-Ulm-Illertissen: [Originalabschluss 2025](https://www.sparkasse-neu-ulm-illertissen.de/content/dam/myif/spk-neu-ulm-illertissen/work/dokumente/pdf/allgemein/Jahresabschluss.pdf?n=true), direkt geladen, vier Mitglieder, SVB I 1,2 %, II 1,9 % getrennt (PDF-S. 12).
+- Nürnberg: [amtliche Verbandssatzung 2023](https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/rabl_2023_09.pdf), direkt geladen, sechs Mitglieder und Gewinnschlüssel § 11 Abs. 2.
+- Niederbayern Mitte: [amtliche Verbandssatzung 2007](https://regierung.niederbayern.bayern.de/mam/service/veroeffentlichungen/amtsblatt/rabl_rnb_2007_04.pdf), direkt geladen, sechs Mitglieder und § 12 Abs. 2 Gewinnverteilung.
+
+Weitere Erfassung läuft; keine Teilaktivierung.
