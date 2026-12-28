@@ -1809,28 +1809,25 @@ export class Picture {
   }
 
   /**
-   * The figures of a way, on their lines and clear of everything. Those with
-   * the least choice come first.
+   * The figures of a way, on their lines and clear of everything. They stay
+   * where they stood, also while the picture moves. Only when one finds no
+   * place so, all of them look for one anew.
    */
   private stepFigures(way: Open[], taken: Rect[], floor: number) {
-    const found: Figure[] = [];
     const length = ({ from, to }: Open) =>
       Math.hypot(from.x - to.x, from.y - to.y);
-    for (const step of [...way].sort((a, b) => length(a) - length(b))) {
-      const { line, from, to } = step;
-      if (!line.value) continue;
-      const place = figurePlace(
-        from,
-        to,
-        this.figureWidth(line),
-        (box) =>
-          !taken.some((t) => overlaps(box, t)) &&
-          !way.some((o) => o !== step && within(o.from, o.to, box)),
-        // It stays where it stood, also while the picture moves.
-        this.slots.get(line),
-      );
-      if (!place) continue;
-      const { t, box } = place;
+    // Those with the least choice come first.
+    const told = way
+      .filter(({ line }) => line.value)
+      .sort((a, b) => length(a) - length(b));
+    let places = this.stepPlaces(told, way, taken, this.slots);
+    for (const order of [told, [...told].reverse()]) {
+      if (places.size === told.length) break;
+      const anew = this.stepPlaces(order, way, taken);
+      if (anew.size > places.size) places = anew;
+    }
+    const found: Figure[] = [];
+    for (const [line, { t, box }] of places) {
       this.slots.set(line, t);
       taken.push(box);
       if (
@@ -1842,6 +1839,30 @@ export class Picture {
         found.push({ ...box, text: textFor(line), line });
     }
     return found;
+  }
+  /** Where they stand on their lines, the first ones as they like. */
+  private stepPlaces(
+    told: Open[],
+    way: Open[],
+    taken: Rect[],
+    slots?: Map<Line, number>,
+  ) {
+    const places = new Map<Line, { t: number; box: Rect }>();
+    for (const step of told) {
+      const { line, from, to } = step;
+      const place = figurePlace(
+        from,
+        to,
+        this.figureWidth(line),
+        (box) =>
+          !taken.some((t) => overlaps(box, t)) &&
+          ![...places.values()].some((p) => overlaps(box, p.box)) &&
+          !way.some((o) => o !== step && within(o.from, o.to, box)),
+        slots?.get(line),
+      );
+      if (place) places.set(line, place);
+    }
+    return places;
   }
 
   /** On which sides of its symbol a name looks for room, the best first. */

@@ -4,11 +4,13 @@ import {
   recordedLines,
   calculatedLines,
   stepLines,
+  touches,
 } from "../src/surroundings.ts";
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
 import type { Point, Rect } from "../src/point.ts";
+import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
@@ -223,6 +225,30 @@ async function open({ width, height, count }: Survey) {
             }
           };
           complete();
+          /** No step runs through the name or the figure of another. */
+          const free = () => {
+            const steps = scene.lines.filter((l) => l.own);
+            const texts = [
+              ...scene.institutions.flatMap(({ id, name }) =>
+                name && all.has(id)
+                  ? [{ what: short.get(id)!, box: name, ends: [id] }]
+                  : [],
+              ),
+              ...steps.flatMap(({ line, figure, box }) =>
+                figure ? [{ what: line.name, box, line }] : [],
+              ),
+            ];
+            for (const { line, from, to } of steps)
+              for (const { what, box, ...of } of texts) {
+                const own =
+                  "line" in of
+                    ? of.line === line
+                    : of.ends.some((id) => touches(line, id));
+                if (!own && within(from, to, box))
+                  found.push(`${at}${line.name} durch ${what}`);
+              }
+          };
+          free();
           found.push(...flaws(foot).map((flaw) => at + flaw));
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
@@ -240,6 +266,7 @@ async function open({ width, height, count }: Survey) {
           for (const { line, from, to, figure, own } of scene.lines)
             if (own && line.value && !figure && near(from) && near(to))
               found.push(at + "nah: " + line.name + " ohne Zahl");
+          free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
         }
       }

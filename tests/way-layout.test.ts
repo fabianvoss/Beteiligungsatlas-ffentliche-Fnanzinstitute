@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, hyphenated, stepFigure } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
-import { layoutWay, type WayLayout } from "../src/way-layout.ts";
+import { layoutWay } from "../src/way-layout.ts";
 import type { WayStep } from "../src/views.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
@@ -257,7 +257,7 @@ function allWays() {
 test("Jeder Weg des Bestands steht vollständig, geordnet und frei auf der Karte", () => {
   const ways = allWays();
   assert.ok(ways.size > 5000);
-  const known = new Map<string, WayLayout>();
+  const known = new Set<string>();
   let crossed = 0;
   for (const [what, { steps: recorded, target }] of ways) {
     const steps = recorded.map((step) => ({
@@ -268,12 +268,12 @@ test("Jeder Weg des Bestands steht vollständig, geordnet und frei auf der Karte
     // The same steps are arranged alike, whoever stands in the middle.
     const key = JSON.stringify(steps);
     if (known.has(key)) continue;
+    known.add(key);
     for (const [name, screen] of Object.entries(screens)) {
       const at = `${what}, ${name}: `;
       const way = arrange(steps, screen, (id) =>
         hyphenated(atlas.profile(id).short),
       );
-      known.set(key, way);
       assert.deepEqual(
         [...way.places.keys()].sort(),
         idsOf(steps).sort(),

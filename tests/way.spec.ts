@@ -6,7 +6,6 @@ import {
   show,
   sightButton,
   wayResult as way,
-  wholeNet,
   zoom,
 } from "./controls.ts";
 
@@ -259,7 +258,8 @@ test("Auch nach der Gesamtansicht holt Heranzoomen an einer seiner Institutionen
   page,
 }) => {
   await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
-  await wholeNet(page);
+  // The same as "Gesamtansicht", which a phone only offers without a choice.
+  await page.getByRole("button", { name: /zur Startansicht$/ }).click();
   await settled(page);
   await expect(way(page)).toHaveCount(0);
   // From afar the stars are no buttons, but the pointer tells their names.
