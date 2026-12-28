@@ -1,6 +1,6 @@
-// Gruppen aus den Verbindungen: Wer untereinander stärker verbunden ist als mit
-// dem Rest, gehört zusammen (Modularität, in fester Reihenfolge, also immer
-// dasselbe Ergebnis).
+// Groups from the connections alone: who is linked more closely among
+// themselves than with the rest belongs together (modularity). The order is
+// fixed, so the same data always yields the same groups.
 type Weights = Map<number, number>;
 
 /** One level of moving nodes to the group of a neighbor while that gains. */

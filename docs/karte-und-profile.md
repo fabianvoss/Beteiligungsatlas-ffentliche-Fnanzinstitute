@@ -6,17 +6,20 @@ Diese Festlegungen beschreiben die Bereinigung des ersten NORD/LB-Durchlaufs. Di
 
 Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom, Hilfe und ein dezenter Zugang zum Datenstand. Die bisherige Fußzeile und die globale Quellenliste entfallen. Die Hilfe erklärt die Bedienung unabhängig vom aktuellen Datenbestand.
 
-Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Lichtpunkte und verblasste Piktogramme zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung. Bei einzeln dargestellten Institutionen zeigt auch der Tastaturfokus den Namen. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
+Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Sterne und Symbole zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung, bei den einzeln anwählbaren auch beim Tastaturfokus. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
-Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte, nun inmitten des ganzen Netzes und so nah, dass Symbole und die meisten Namen Platz haben. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt.
+Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
+
+Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
 
 ### Am Rechner
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 1050 px Breite stehen die Schalter dort ohne Beschriftung.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Unter dem Netz stehen Legende und Zoom in einer Leiste. Mit Auswahl nennt die Legende nur die Arten, die im Bild vorkommen.
+- Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
+- Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
 
 ### Auf dem Handy
 
@@ -27,27 +30,36 @@ Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
 - Die Legende steht in der Hilfe unter „Farben und Zeichen“.
+- Der Hinweis auf den historischen Datenstand hat eine eigene Zeile unter dem Netz.
 - Das Suchfeld hat 16 px Schrift, weil ein iPhone sonst beim Antippen in die Seite zoomt.
 
 ## Anordnung
 
-Das Netz ordnet sich allein nach den erfassten und eingeblendeten Verbindungen: Verbundene Institutionen ziehen sich an, alle anderen stoßen sich ab. So entstehen Knäuel mit Abstand dazwischen. Weder eine Institution noch eine Institutionsart wird bevorzugt, und derselbe Bestand ergibt immer dieselbe Anordnung. Institutionen ohne erfasste Beziehung stehen gesammelt unter dem Netz mit der Überschrift „Noch ohne erfasste Beziehungen“. Sie verändern den Maßstab der Gesamtansicht nicht.
+Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Himmel), `src/spread.ts` (Platz aus der Nähe), `src/circle.ts` (Auswahl), `src/around.ts` (Umgebung), `src/surroundings.ts` (Linien und Nachbarn je Ansicht), `src/picture.ts` (Kamera und Zeichnung).
 
-Aus der Ferne erscheinen Institutionen als Lichtpunkte. Ab drei Verbindungen leuchten sie größer und tragen, soweit Platz ist, ihren Namen. Aus der Nähe sind alle Symbole gleich groß. Symbole und Namen aller Institutionen erscheinen erst, wenn sie auch zwischen die engsten Nachbarn passen, in kleinen Netzen also schon in der Gesamtansicht. Ohne Auswahl entfallen Namen und Prozentwerte, die etwas überdecken würden. Vorrang haben die zuletzt gewählte Institution, dann die mit den meisten Verbindungen, zuletzt die Prozentwerte. Vergrößern schafft Platz für weitere.
+### Himmel
 
-Im Fokus stehen die direkten Nachbarn auf einem Ring um die Auswahl, bei sehr vielen anders (siehe unten). Bei drei oder mehr Nachbarn rücken alle anderen Institutionen aus diesem Ring hinaus, sonst nur jene, die ein Symbol oder einen Namen verdecken würden.
+Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen, auch wenn ein Filter sie ausblendet: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Ohne belegten Sitz folgt die Lage allein den Verbindungen. Derselbe Bestand ergibt immer dasselbe Bild.
 
-### Viele Nachbarn
+Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 
-Ein Ring mit Namen und Prozentzahlen wird bei vielen Nachbarn unlesbar. Ab 9 Nachbarn bis 880 px Kartenbreite und ab 15 darüber gilt das Netz als dicht, in „Einfluss“ und „Vermögen“ schon ab 7 und 11. Dort hat jeder Nachbar eine Zahl, und Linien zwischen Nachbarn gibt es nicht.
+Beim Herangehen wird jeder Stern für sich zum Symbol, sobald um ihn herum Platz ist, große Knotenpunkte zuerst. Gedrängte Stellen gehen dabei weiter auseinander als leere. Ganz nah hat jede Institution im Bild Symbol und Namen, ohne dass sich etwas überdeckt, auch bei 1.300 Institutionen. Prozentzahlen erscheinen an der Institution in der Bildmitte. Kleine Netze wie der historische Bestand zeigen Symbole und Namen von Anfang an.
 
-- **Spalten.** Die Nachbarn stehen links und rechts der Auswahl, Träger und Kapitalgeber oben, darunter die übrigen, jeweils nach Art und Name. Jedes Symbol weist zur Mitte, Name und Prozentzahl stehen außen daneben. Die Prozentzahl gehört damit zur Institution und nicht auf die Linie. Am Rechner sind es bis zu drei Spalten je Seite, am Handy eine. Die Linien verlaufen waagerecht zum Nachbarn, ohne eine andere Karte zu kreuzen.
-- **Ringe.** Passen die Namen auch in Spalten nicht, stehen die Symbole allein auf mehreren Ringen. Namen und Zahlen erscheinen, wo Platz ist, beim Vergrößern also mehr. Ein Hinweis unter dem Netz nennt das und das Profil.
-- In dichten Netzen gibt es nur Linien zur Auswahl. Alle anderen Institutionen und die Linien der Nachbarn untereinander sind ausgeblendet.
+### Auswahl
 
-Ein fokussiertes Netz zeigt zunächst nur die Nachbarn und die Linien zwischen ihnen. Erst beim Verkleinern erscheinen die übrigen Institutionen blass im Hintergrund. In dichten Netzen bleiben sie ausgeblendet, bis so weit verkleinert ist, dass das ganze Netz als Lichtpunkte erscheint. Ein Hintergrundsymbol weicht, wenn es auf einem Nachbarn, Namen oder Wert läge. Zahlen und die Antippstellen von Linien ohne Zahl rücken auf ihrer Linie, wenn sie sonst verdeckt wären.
+Um die Auswahl stehen ihre Nachbarn auf einem geteilten Kreis, Eigentümer oben, Beteiligungen unten. Beide Hälften haben für jede Art der Institution einen Abschnitt, darin geht es nach Anteil und Name. Die Reihenfolge hängt nur von diesen Angaben ab. Neue Daten an anderer Stelle ändern sie also nicht. Bei vielen Nachbarn hat der Kreis mehrere Reihen. Das gilt in „Unmittelbar“, „Einfluss“ und „Vermögen“ gleich.
 
-Namen stehen neben, über oder unter ihrem Symbol. Läge dort eine Prozentzahl, ein anderes Symbol, ein anderer Name oder der Bildrand, weicht der Name auf einen freien Platz aus. Prozentzahlen haben dabei Vorrang.
+Der Anteil steht unter dem Namen des Nachbarn, sonst auf der Linie. Reicht der Platz nicht, bekommen die höchsten Anteile zuerst ihren Namen. Herangehen zeigt die übrigen, ein Hinweis unter dem Netz sagt das und nennt das Profil. Jede Linie lässt sich auch ohne sichtbare Zahl öffnen und nennt Vorleseprogrammen ihren Wert.
+
+Namen stehen neben, über oder unter ihrem Symbol, wo Platz ist. Kein Name ragt aus dem Bild, keine Linie läuft durch einen Namen oder eine Zahl. `tests/all-nets.spec.ts` prüft das für jede Institution in allen Ansichten bei Handy- und Laptopgröße.
+
+### Umgebung
+
+Alle übrigen Institutionen stehen von Anfang an blass um die Auswahl, jede genau einmal und nie auf Namen oder Zahlen. Was durch Verschieben oder Herangehen in die Mitte kommt, wird deutlich und zeigt Symbol, Namen und Anteile. Das Netz passt sich dabei fließend an, ordnet sich aber nie um eine andere Institution. Das geschieht nur mit einer neuen Auswahl durch Tipp oder Suche.
+
+### Herauszoomen
+
+Weit genug herausgezoomt fließt das Netz in den immer gleichen Himmel, und die Auswahl ist aufgehoben. Die zuletzt gewählte Institution und ihre Verbindungen leuchten dort noch etwas heller. Wer genau dort wieder herangeht, hat sie wieder ausgewählt. Geht man an anderer Stelle heran, erlischt das Licht.
 
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
@@ -62,19 +74,28 @@ Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den ber
 - **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Ist ein Regionalverband gewählt, bleiben seine unmittelbaren Halter stehen.
 - **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
 - **Treuhand.** Der Anteil steht beim Treugeber, auch wenn dieser ein Sammelknoten ist wie der Sparkassenstützungsfonds. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil bei ihm. An der Zahl steht kein Vermerk, die Linie behält Farbe und Strichart der Treuhand. Weg, Rechenweg und der zugängliche Name der Linie nennen den Treuhänder.
-- **Linien.** Es gibt nur Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
+- **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht beim Hinweis „Ohne Mitgliedschaften gerechnet.“
 
-Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
+Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Nur wenn „Zurück“ zu einem Weg führt, steht wieder die Ansicht, aus der er stammt. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
 
 ### Weg
 
-In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: ein Stück der Karte, nur mit den Institutionen und Pfeilen dieses Wegs. Symbole, Farben und Namen sind die der Karte. Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht; eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Die obere Institution steht am Handy oben und am Rechner links; lange oder verzweigte Wege dürfen anders liegen, die Pfeile zeigen die Richtung. Darunter stehen das Ergebnis für dieses Paar und „Rechenweg“ oder „Beziehung“. Ein Tipp auf eine Zahl oder Linie öffnet die Beziehung dieses Schritts, ein Tipp auf eine Institution wählt sie wie auf der Karte. Nichts ist abgeschnitten oder verdeckt; nur ein Weg, der in keiner Anordnung ins Bild passt, lässt sich verschieben und vergrößern.
+In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution den Weg in der Karte. Sie fährt so weit heraus, dass der ganze Weg zu sehen ist. Seine Institutionen gleiten in die Reihenfolge der Schritte und leuchten, das übrige Netz bleibt blass dahinter und macht dem Weg Platz.
 
-Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+- **Reihenfolge.** Jeder Schritt führt am Handy nach unten und am Rechner nach rechts, auch in verzweigten Wegen. Linien laufen kurz und kreuzen sich nur, wo es nicht anders geht.
+- **Schritte.** Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht. Eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Ein Tipp auf Linie oder Zahl öffnet die Beziehung.
+- **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Fehlen von weitem Namen oder Zahlen, sagt das ein Hinweis, und Herangehen zeigt sie. Schieben ordnet nichts neu und wählt nichts.
+- **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
+- **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
+- **Verlassen.** Ganz herausgezoomt löst sich der Weg im Himmel auf, seine Institutionen und Linien leuchten dort noch etwas heller. Wer an einer von ihnen wieder herangeht, hat ihn zurück, auch nach „Gesamtansicht“. Eine andere Ansicht schließt den Weg.
 
-Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter den Weg aus dem Netz, schließt er sich, und „Zurück“ führt gleich zum vorigen Schritt.
+`tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/picture.ts` (Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
+
+„Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+
+Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter dem Weg einige Schritte, stellt sich der Rest neu auf. Nimmt er den Weg ganz aus dem Netz, schließt dieser sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
 ## Länderübersicht
 

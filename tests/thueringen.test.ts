@@ -5,6 +5,7 @@ import { loadSparkassenUniverse } from "../src/sparkassen.ts";
 import data from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
+import hessen from "../data/universe/sparkassen-hessen-2025-12-31.json" with { type: "json" };
 
 const ownersOf = (id: string) =>
   atlas
@@ -12,7 +13,11 @@ const ownersOf = (id: string) =>
     .structure.rows.map((r) => r.source)
     .sort();
 
-const area = { association: "sgvht", region: "Thüringen" };
+const area = {
+  association: "sgvht",
+  region: "Thüringen",
+  elsewhere: hessen.entries.map(({ id }) => id),
+};
 const link = (source: string, target: string) => {
   const found = atlas.graph.relationships.find(
     (r) => r.source === source && r.target === target,
@@ -100,10 +105,11 @@ test("Anteile am SGVHT stehen nur, wo sie zum Stichtag belegt sind", () => {
   );
 });
 
-test("Fünf Sparkassen halten Anteile an der HTSB, die Helaba nur mittelbar", () => {
+test("Fünf Thüringer Sparkassen halten Anteile an der HTSB, die Helaba nur mittelbar", () => {
   assert.equal(link("sparkasse-mittelthueringen", "htsb").bp, 138);
   assert.equal(link("sparkasse-gera-greiz", "htsb").bp, 209);
-  assert.equal(ownersOf("htsb").length, 5);
+  const thueringen = new Set(universe.entries.map(({ id }) => id));
+  assert.equal(ownersOf("htsb").filter((id) => thueringen.has(id)).length, 5);
   assert.ok(!ownersOf("htsb").includes("helaba"));
 });
 
@@ -121,12 +127,17 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
   assert.equal(link("thueringer-aufbaubank", "mbg-thueringen").bp, 520);
   assert.equal(link("helaba", "buergschaftsbank-thueringen").bp, 3150);
   assert.equal(link("helaba", "mbg-thueringen").bp, 3856);
-  // No source read names these two shares.
-  for (const source of ["buergschaftsbank-thueringen", "sv-leben"]) {
-    const r = link(source, "mbg-thueringen");
-    assert.equal(r.bp, null, r.id);
-    assert.match(r.open ?? "", /in keiner gelesenen Unterlage/);
-  }
+  // The Land Hessen report 2025 names the SV Leben share on the whole capital.
+  assert.equal(link("sv-leben", "mbg-thueringen").bp, 411);
+  // The Aufbaubank states its share on the capital without own shares.
+  assert.match(
+    link("thueringer-aufbaubank", "mbg-thueringen").note?.value ?? "",
+    /Nettokapital/,
+  );
+  // No source read names this share.
+  const unnamed = link("buergschaftsbank-thueringen", "mbg-thueringen");
+  assert.equal(unnamed.bp, null);
+  assert.match(unnamed.open ?? "", /in keiner gelesenen Unterlage/);
   assert.equal(link("sgvht", "sv-holding-stuttgart").bp, 3303);
   assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, 9999);
   // One company, one record: it lives in the Sachsen file.

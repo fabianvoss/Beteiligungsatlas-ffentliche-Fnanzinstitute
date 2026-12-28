@@ -37,7 +37,7 @@ import {
   sightNames,
   sightNotes,
 } from "./model.ts";
-import { usePhone } from "./phone.ts";
+import { useNarrow, usePhone } from "./phone.ts";
 import { Skip } from "./skip.tsx";
 import { Proof } from "./evidence.tsx";
 import { OverviewTotals } from "./regional-view.tsx";
@@ -388,6 +388,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
 
 function Help() {
   const phone = usePhone();
+  const narrow = useNarrow();
   return (
     <>
       <CircleHelp className="badge" size={50} />
@@ -407,17 +408,21 @@ function Help() {
         zeigen wieder alle Institutionen.
       </p>
       <p>
-        Um eine gewählte Institution zeigt das Netz nur ihre Nachbarn.
-        Verkleinern blendet die übrigen Institutionen blass ein. Bei vielen
-        Verbindungen stehen die Institutionen in Spalten neben der gewählten,
-        die Prozentzahl unter dem Namen. Sind es zu viele für alle Namen, stehen
-        sie auf Ringen: Vergrößern zeigt mehr Namen, das Profil alle
-        Verbindungen. In Spalten und auf Ringen bleiben die übrigen
-        Institutionen ausgeblendet, erst weit verkleinert erscheint das ganze
-        Netz als Lichtpunkte.
+        In der Gesamtansicht sind alle Institutionen als Lichter zu sehen. Je
+        mehr Verbindungen, desto heller. Aus der Nähe werden daraus Zeichen mit
+        Namen.
+      </p>
+      <p>
+        Um eine gewählte Institution stehen ihre Nachbarn, nach Art und Anteil
+        geordnet. Bei vielen Nachbarn bekommen die höchsten Anteile zuerst einen
+        Namen, Vergrößern zeigt die übrigen. Alle anderen Institutionen stehen
+        blass darum herum. Folge den Linien durch Verschieben: Was in die Mitte
+        kommt, wird deutlich und zeigt Namen und Anteile. Weit herausgezoomt
+        führt das Netz in die Gesamtansicht zurück. Dort leuchtet die letzte
+        Auswahl noch etwas heller.
       </p>
       <h3>Farben und Zeichen</h3>
-      {phone && (
+      {narrow && (
         <ul className="key">
           <li>
             <Skip size={18} /> Ansicht: {sightNames.direct}
@@ -440,7 +445,8 @@ function Help() {
             <SlidersHorizontal size={18} /> Beziehungen filtern
           </li>
           <li>
-            <Database size={18} /> Datenstand, in der Gesamtansicht
+            <Database size={18} /> Datenstand
+            {phone && ", in der Gesamtansicht"}
           </li>
         </ul>
       )}
@@ -526,10 +532,11 @@ function Help() {
       </p>
       <p>
         Tippe auf eine Linie, eine Prozentzahl oder die Institution an ihrem
-        Ende: Statt des Netzes steht dort der Weg von oben nach unten. „Zurück“
-        führt ins Netz, „Rechenweg“ zeigt die Rechnung mit den Nachweisen. Die
-        Rechnung nach Vermögen lässt sich auch im Profil unter „Mittelbare
-        Beteiligungen“ öffnen.
+        Ende: Der ganze Weg ordnet sich in der Reihenfolge seiner Schritte, das
+        übrige Netz steht blass dahinter. Eine Institution des Wegs öffnet ihr
+        Netz, „Zurück“ führt wieder zum Weg und von dort ins Netz, „Rechenweg“
+        zeigt die Rechnung mit den Nachweisen. Die Rechnung nach Vermögen lässt
+        sich auch im Profil unter „Mittelbare Beteiligungen“ öffnen.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>

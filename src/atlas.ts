@@ -189,6 +189,13 @@ const coverage = z
     }),
   )
   .default([]);
+/** A place that institutions name as their seat, and the Land it belongs to. */
+const place = z.strictObject({
+  /** As it stands in `seats`. */
+  id: text,
+  land: text,
+  evidence,
+});
 const schema = z.strictObject({
   version: z.literal(2),
   asOf: date,
@@ -199,6 +206,7 @@ const schema = z.strictObject({
   institutions: z.array(institution),
   relationships: z.array(relationship),
   groups: z.array(group).default([]),
+  places: z.array(place).default([]),
   coverage,
 });
 type Snapshot = z.output<typeof schema>;
@@ -213,11 +221,13 @@ function validate(data: Snapshot) {
     institutions,
     relationships,
     groups,
+    places,
     sources,
     asOf,
     updated,
     coverage,
   } = data;
+  unique(places.map((p) => p.id));
   unique(
     coverage.map((c) => JSON.stringify([c.region, c.group, c.relationship])),
   );
@@ -370,6 +380,12 @@ function validate(data: Snapshot) {
     check(g.breakdown);
     checkFact(g.published);
   }
+  for (const p of places) {
+    if (!p.evidence.length) throw Error("Ort ohne Beleg: " + p.id);
+    if (!institutions.some((i) => i.id === p.land && i.kind === "Land"))
+      throw Error("Unbekanntes Land: " + p.id);
+    check(p.evidence);
+  }
   for (const row of coverage) check(row.evidence, true);
 }
 
@@ -416,6 +432,7 @@ export type Institution = {
   id: string;
   short: string;
   kind: z.infer<typeof institution>["kind"];
+  type?: z.infer<typeof institution>["type"];
 };
 export type Relationship = {
   id: string;
@@ -699,6 +716,7 @@ export function loadAtlas(input: unknown) {
     name: i.identity.length ? i.name : null,
   }));
   const byId = new Map(institutions.map((i) => [i.id, i]));
+  const landOf = new Map(data.places.map((p) => [p.id, p.land]));
   const connections = data.relationships.map((r) =>
     resolve(r, byId.get(r.target)!),
   );
@@ -736,6 +754,13 @@ export function loadAtlas(input: unknown) {
         i.id,
         {
           ...i,
+          /** The Land of each recorded seat. A Land lies in itself. */
+          lands:
+            i.kind === "Land"
+              ? [i.id]
+              : (i.seats?.value?.split(/, | und /) ?? []).flatMap(
+                  (seat) => landOf.get(seat) ?? [],
+                ),
           holders,
           investments: sent.filter((r) =>
             r.kinds.includes("Kapitalbeteiligung"),
@@ -801,6 +826,8 @@ export function loadAtlas(input: unknown) {
     if (!value) throw Error("Unbekannte Beziehung: " + id);
     return value;
   }
+  /** The Länder of its seat, none if there is no evidence for it. */
+  const landsOf = (id: string) => profiles.get(id)?.lands ?? [];
   const { asOf, updated, scope, gaps, sources, coverage } = data;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
     capitalShares(connections, profile);
@@ -819,6 +846,7 @@ export function loadAtlas(input: unknown) {
     coverage,
     graph,
     profile,
+    landsOf,
     relationship,
     search,
     capitalShare,
@@ -873,6 +901,7 @@ const rawSnapshot = z.strictObject({
   institutions: rawRecords,
   relationships: rawRecords,
   groups: rawRecords.default([]),
+  places: rawRecords.default([]),
   coverage,
 });
 const fragmentSchema = rawSnapshot.partial();
@@ -914,6 +943,7 @@ export function composeSnapshot(base: unknown, ...fragments: unknown[]) {
       "institutions",
       "relationships",
       "groups",
+      "places",
     ] as const)
       result[key] = mergeRecords(result[key], fragment[key] ?? []);
     unique(

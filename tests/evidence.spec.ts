@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { choose } from "./controls.ts";
+import { collisions } from "./map.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
 test("Abdeckung und historischer NORD/LB-Fall sind offline nachvollziehbar", async ({
@@ -122,3 +124,55 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
   await expect(panel.getByText("S. 1 · Testkonflikt")).toBeVisible();
   await expect(panel.getByText(/§ 3 Abs. 1/).first()).toBeVisible();
 });
+
+for (const [width, height] of [
+  [393, 663],
+  [761, 600],
+  [1100, 700],
+  [1264, 585],
+  [2560, 1300],
+])
+  test(`Der Datenstand ist auch mit einer Auswahl zu sehen, bei ${width} × ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    const url = new URL(
+      process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+    );
+    await page.goto(url.href);
+    await choose(page, "SV Saar");
+    const record = page.getByRole("button", { name: /Datenstand/ });
+    const zoom = page.getByRole("button", { name: "Verkleinern" });
+    const legend = page.locator(".legend > span");
+    /** Nothing at the lower edge covers anything else there. */
+    const apart = async () => {
+      const boxes = await Promise.all(
+        [record, zoom, ...(await legend.all())].map((el) => el.boundingBox()),
+      );
+      const [first, ...others] = boxes.map((box) => box!);
+      for (const other of others)
+        expect(
+          first.x >= other.x + other.width ||
+            other.x >= first.x + first.width ||
+            first.y >= other.y + other.height ||
+            other.y >= first.y + first.height,
+        ).toBe(true);
+      expect(first.y + first.height).toBeLessThanOrEqual(height);
+    };
+    if (width > 760) {
+      for (let sight = 0; sight < 3; sight++) {
+        await apart();
+        await page.locator(".holdings button").click();
+      }
+      await record.click();
+      await expect(page.getByRole("dialog")).toContainText("Abdeckung");
+    }
+    // The old record warns on every screen.
+    url.searchParams.set("datenstand", "nordlb-2025-12-31");
+    await page.goto(url.href);
+    await choose(page, "NORD/LB");
+    await expect(record).toBeVisible();
+    await expect(record).toContainText("Historischer Datenstand");
+    await expect(page.getByText("Historischer Datenstand")).toBeVisible();
+    expect(await collisions(page)).toEqual([]);
+  });

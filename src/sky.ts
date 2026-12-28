@@ -1,13 +1,11 @@
-// Der Sternenhimmel als Galaxie. Keine vorgegebene Form: Die Lage folgt aus
-// den Verbindungen, zusätzlich zieht das Land des Sitzes sanft in seine
-// Richtung. Derselbe Bestand ergibt dasselbe Bild.
-import type { Graph } from "../atlas.ts";
-import { layout, type Point } from "../layout.ts";
-import { groups } from "./gruppen.ts";
-import { seatOf } from "./sitz.ts";
+// The sky of all institutions. No shape is given: where each one stands follows
+// from the connections, and the Land of its seat gently pulls it its way.
+import type { Graph } from "./atlas.ts";
+import { groups } from "./groups.ts";
+import type { Point, Rect } from "./point.ts";
 
 /** A faint cloud where it is dense. */
-export type Glow = Point & {
+type Cloud = Point & {
   r: number;
   alpha: number;
   warm?: boolean;
@@ -17,18 +15,63 @@ export type Glow = Point & {
 export type Sky = {
   positions: Map<string, Point>;
   neighbors: Map<string, Set<string>>;
-  glows: Glow[];
-  box: { left: number; right: number; top: number; bottom: number };
+  clouds: Cloud[];
+  box: Rect;
 };
 
 const golden = 2.39996;
+
+/** Longitude and latitude of roughly the middle of each Land. */
+const middles: Record<string, [number, number]> = {
+  sh: [9.7, 54.2],
+  hh: [10, 53.55],
+  hb: [8.8, 53.1],
+  ni: [9.2, 52.7],
+  mv: [12.5, 53.8],
+  be: [13.4, 52.55],
+  bb: [13.8, 52.1],
+  st: [11.7, 51.9],
+  sn: [13.4, 51],
+  th: [11, 50.9],
+  he: [9, 50.6],
+  nw: [7.5, 51.5],
+  rp: [7.4, 49.9],
+  sl: [7, 49.35],
+  bw: [9, 48.6],
+  by: [11.5, 48.9],
+};
+/** The direction in which these Länder lie from the middle of the country. */
+export function direction(lands: string[]): Point | undefined {
+  const known = lands.flatMap((id) => (middles[id] ? [middles[id]] : []));
+  if (!known.length) return;
+  const mean = (i: 0 | 1) =>
+    known.reduce((sum, at) => sum + at[i], 0) / known.length;
+  // A degree of longitude is shorter here than one of latitude.
+  return { x: (mean(0) - 10.2) * 0.63, y: 51.3 - mean(1) };
+}
+
+/** Who is connected with whom, in both directions and in a fixed order. */
+export function neighborsOf(graph: {
+  institutions: { id: string }[];
+  relationships: { source: string; target: string }[];
+}) {
+  const linked = new Map(
+    graph.institutions.map(({ id }) => [id, new Set<string>()]),
+  );
+  for (const { source, target } of graph.relationships) {
+    linked.get(source)!.add(target);
+    linked.get(target)!.add(source);
+  }
+  return new Map(
+    [...linked].map(([id, others]) => [id, new Set([...others].sort())]),
+  );
+}
 
 /** A sun with what orbits it. */
 type System = Point & {
   id: string;
   r: number;
   degree: number;
-  population: number;
   moons: string[];
   places: Point[];
 };
@@ -44,7 +87,11 @@ function hash(text: string) {
 /** Between -1 and 1, mostly near 0. */
 const scatter = (text: string) => hash(text) + hash(text + "~") - 1;
 
-function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
+function systems(
+  graph: Graph,
+  neighbors: Map<string, Set<string>>,
+  aspect: number,
+) {
   const degree = (id: string) => neighbors.get(id)!.size;
   const moons = new Map<string, string[]>();
   const suns: string[] = [];
@@ -57,8 +104,15 @@ function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
   }
   return suns.sort().map((id): System => {
     const list = (moons.get(id) ?? []).sort();
+    // A few around a single one stand in a plain circle.
+    const plain = suns.length === 1 && list.length <= 12;
     // A loose cloud around the sun, denser towards it.
     const places = list.map((moon, i): Point => {
+      if (plain) {
+        const angle = ((i + 0.5) / list.length) * 2 * Math.PI;
+        const wide = Math.sqrt(aspect);
+        return { x: wide * Math.cos(angle), y: Math.sin(angle) / wide };
+      }
       const way = 0.55 * Math.sqrt(i + 1.2) * (1 + 0.45 * scatter(moon));
       const angle = i * golden + hash(id) * 6 + scatter(moon + "a");
       return { x: way * Math.cos(angle), y: way * Math.sin(angle) };
@@ -70,7 +124,6 @@ function systems(graph: Graph, neighbors: Map<string, Set<string>>) {
       y: 0,
       r: outer + 0.1,
       degree: degree(id),
-      population: 1 + list.length,
       moons: list,
       places,
     };
@@ -205,11 +258,11 @@ function arrange(
     s.x = x[i] * pull;
     s.y = y[i] * pull;
   });
-  return { rms, group };
+  return rms;
 }
 
 /** Mist where the stars crowd. */
-function mist(positions: Map<string, Point>, radius: number): Glow[] {
+function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   const points = [...positions.values()];
   const counted = points
     .map((p) => ({
@@ -217,14 +270,14 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
       n: points.filter((o) => Math.hypot(o.x - p.x, o.y - p.y) < radius).length,
     }))
     .sort((a, b) => b.n - a.n);
-  const most = counted[0].n;
-  const glows: Glow[] = [];
+  const most = counted[0]?.n;
+  const clouds: Cloud[] = [];
   for (const { p, n } of counted) {
     if (n < 4) break;
-    if (glows.some((g) => Math.hypot(g.x - p.x, g.y - p.y) < radius * 0.8))
+    if (clouds.some((g) => Math.hypot(g.x - p.x, g.y - p.y) < radius * 0.8))
       continue;
     const dense = n / most;
-    glows.push({
+    clouds.push({
       x: p.x,
       y: p.y,
       r: radius * (1.4 + dense),
@@ -235,11 +288,13 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
   // A wide faint veil joins the crowds into one body.
   for (const { p, n } of counted) {
     if (
-      glows.some((g) => g.wide && Math.hypot(g.x - p.x, g.y - p.y) < radius * 3)
+      clouds.some(
+        (g) => g.wide && Math.hypot(g.x - p.x, g.y - p.y) < radius * 3,
+      )
     )
       continue;
     if (n < 3) break;
-    glows.push({
+    clouds.push({
       x: p.x,
       y: p.y,
       r: radius * 5.5,
@@ -247,23 +302,30 @@ function mist(positions: Map<string, Point>, radius: number): Glow[] {
       wide: true,
     });
   }
-  return glows;
+  return clouds;
 }
 
-export function sky(graph: Graph, aspect: number): Sky {
-  const { neighbors } = layout(graph);
-  const all = systems(graph, neighbors);
+/** `seat` gives the direction in which an institution has its seat. */
+export function sky(
+  graph: Graph,
+  aspect: number,
+  seat: (id: string) => Point | undefined,
+): Sky {
+  const neighbors = neighborsOf(graph);
+  const all = systems(graph, neighbors, aspect);
   // Who has no connection at all drifts at the edge.
   const list = all.filter((s) => s.degree > 0);
-  const { rms } = arrange(
-    list,
-    neighbors,
-    list.map((s) => seatOf(s.id)),
-  );
+  const rms = list.length
+    ? arrange(
+        list,
+        neighbors,
+        list.map((s) => seat(s.id)),
+      )
+    : Math.sqrt(all.length);
   const upright = aspect < 1;
   // Stretched a little, to use the screen.
-  const wide = Math.max(...list.map((s) => Math.abs(s.x))),
-    high = Math.max(...list.map((s) => Math.abs(s.y)));
+  const wide = Math.max(0.1, ...list.map((s) => Math.abs(s.x))),
+    high = Math.max(0.1, ...list.map((s) => Math.abs(s.y)));
   const stretch = Math.min(
     1.45,
     Math.max(0.8, Math.sqrt((aspect * high) / wide)),
@@ -273,8 +335,12 @@ export function sky(graph: Graph, aspect: number): Sky {
     s.y /= stretch;
   }
   // The clouds around the suns as large as there is space between them.
-  const own = list.reduce((area, s) => area + s.r * s.r, 0);
-  const unit = Math.min(3, Math.sqrt((0.34 * 2.2 * rms * rms) / own));
+  const own = all.reduce((area, s) => area + s.r * s.r, 0);
+  // A single system has no space between.
+  const unit =
+    list.length === 1
+      ? 1
+      : Math.min(3, Math.sqrt((0.34 * 2.2 * rms * rms) / own));
   for (const s of all) {
     s.r *= unit;
     for (const p of s.places) {
@@ -284,9 +350,9 @@ export function sky(graph: Graph, aspect: number): Sky {
   }
   relax(list, 0.45 * unit, 80);
   for (const loose of all.filter((s) => !s.degree)) {
-    const seat = seatOf(loose.id);
-    const angle = seat
-      ? Math.atan2(seat.y, seat.x) + 0.5 * scatter(loose.id)
+    const at = seat(loose.id);
+    const angle = at
+      ? Math.atan2(at.y, at.x) + 0.5 * scatter(loose.id)
       : hash(loose.id) * 2 * Math.PI;
     const way = rms * (1.05 + 0.45 * hash(loose.id + "w"));
     loose.x = way * Math.cos(angle) * (upright ? 0.75 : 1.3);
@@ -302,7 +368,7 @@ export function sky(graph: Graph, aspect: number): Sky {
   return {
     positions,
     neighbors,
-    glows: mist(positions, rms * 0.16),
+    clouds: mist(positions, rms * 0.16),
     box: boxOf(positions),
   };
 }
@@ -316,38 +382,4 @@ export function boxOf(positions: Map<string, Point>) {
     top: Math.min(...ys),
     bottom: Math.max(...ys),
   };
-}
-
-/** The real institutions and invented ones on top, to see how the sky grows. */
-export function inflate(graph: Graph, to = 1300): Graph {
-  const institutions = [...graph.institutions];
-  const relationships = [...graph.relationships];
-  let number = 0;
-  for (let copy = 1; institutions.length < to; copy++) {
-    const ids = new Set(
-      graph.institutions
-        .slice(0, to - institutions.length)
-        .map((n) => n.id + " " + copy),
-    );
-    for (const n of graph.institutions)
-      if (ids.has(n.id + " " + copy))
-        institutions.push({
-          id: n.id + " " + copy,
-          kind: n.kind,
-          short: "Erfunden " + ++number,
-        });
-    graph.relationships.forEach((r, i) => {
-      const source = r.source + " " + copy,
-        target = r.target + " " + copy;
-      if (!ids.has(source) || !ids.has(target)) return;
-      relationships.push({
-        ...r,
-        id: r.id + " " + copy,
-        source,
-        // A few lead into the real net.
-        target: i % 23 ? target : r.target,
-      });
-    });
-  }
-  return { institutions, relationships };
 }

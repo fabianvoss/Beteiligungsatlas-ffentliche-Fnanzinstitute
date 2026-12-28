@@ -17,9 +17,9 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Darstellung
 
-- [Dichte Netze](dichte-netze.md): wann das fokussierte Netz Spalten oder Ringe statt eines Rings zeigt und wie das geprüft wird (#74)
+- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), und wie Lesbarkeit geprüft wird
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
-- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und ruhigerer Hintergrund um die Auswahl
+- [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und wie sich die Karte beim Zoomen verhält
 
 ## Fachlogik
 
@@ -28,12 +28,14 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 ## Recherche
 
 - [Nordrhein-Westfalen](../research/nordrhein-westfalen.md): Abgleich von 70 Sparkassen, Träger und offene Verbandsanteile (#32, 27.12.2026)
+- [Saarland](../research/saarland.md): sechs Sparkassen, SIKB, LBS Saar, SAARLAND Feuerversicherung und offene Anteile (#127)
 
 - [FIDES und Sicherungssystem](../research/sicherungssystem-fides.md): Rechtsnatur, Träger, Fonds, Treugeber und gewählte Darstellung (#11, ADR-0008)
 - [Referenzfall Sparkasse Aurich-Norden](../research/sparkassen-niedersachsen-referenzfall.md): Quellenarten, Aufwand je Sparkasse und Grundgesamtheit für #30
 - [NBank](../research/nbank.md): Quellen, frühere Verbindung zur NORD/LB und Abgrenzung der Beteiligungen für #49
 - [Sachsen-Anhalt](../research/sachsen-anhalt.md): zwölf Sparkassen, Investitionsbank, Aufnahmefälle und offene Anteile (#89, #42)
 - [Thüringen](../research/thueringen.md): 16 Sparkassen, Thüringer Aufbaubank, SV SparkassenVersicherung und offene Anteile (#99)
+- [Hessen](../research/hessen.md): 31 Sparkassen, 14 Zweckverbände, WIBank, Töchter der Helaba, wechselseitige Beteiligung von Helaba und SGVHT, offene Anteile (#33)
 - [Sachsen](../research/sachsen.md): zwölf Sparkassen, Sachsen-Finanzgruppe, Sparkassen-Versicherung, SAB und offene Anteile (#98)
 - [Brandenburg und Berlin](../research/brandenburg-berlin.md): elf Sparkassen, ILB, IBB, Feuersozietät, Aufnahmefälle und offene Anteile (#31)
 - [Eigentümer hinter der Berliner Sparkasse](../research/berliner-sparkasse.md): Sondervermögen Berlin beim DSGV ö. K., Anteile am ö. K., veröffentlichte Unterbeteiligungen, offene Quoten (#109, ADR-0010)
@@ -44,3 +46,4 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 - [NORD/LB und HanBG](../research/nordlb-hanbg.md): erfasste und ausgelassene Beteiligungen und die Auslegung des ersten Aufnahmekriteriums für #50
 - [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
+- [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte (#102)

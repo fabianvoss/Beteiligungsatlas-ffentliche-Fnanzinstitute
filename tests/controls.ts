@@ -46,16 +46,30 @@ export async function fingers(page: Page, net: Locator, y: number) {
 
 const steps = { in: 1.25, out: 0.8 };
 
-/** One step of the zoom: a button on a wide screen, two fingers on a phone. */
-export async function zoom(page: Page, direction: keyof typeof steps) {
+/**
+ * One step of the zoom: a button on a wide screen, two fingers on a phone. Toward
+ * a place in the net it takes the mouse wheel instead of the button.
+ */
+export async function zoom(
+  page: Page,
+  direction: keyof typeof steps,
+  place?: { x: number; y: number },
+) {
   if (!phone(page)) {
+    if (place) {
+      await page.mouse.move(place.x, place.y);
+      return page.mouse.wheel(0, direction === "in" ? -100 : 100);
+    }
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
     return page.getByRole("button", { name }).click();
   }
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const box = (await net.boundingBox())!;
-  const x = box.x + box.width / 2;
-  const touch = await fingers(page, net, box.y + box.height / 2);
+  const { x, y } = place ?? {
+    x: box.x + box.width / 2,
+    y: box.y + box.height / 2,
+  };
+  const touch = await fingers(page, net, y);
   const apart = 100 * steps[direction];
   await touch("touchStart", x - 100, x + 100);
   await touch("touchMove", x - apart, x + apart);
@@ -74,25 +88,24 @@ export const toggleFilters = (page: Page) =>
   page.getByTitle("Beziehungen filtern").click();
 
 /**
- * Waits until the net has come to rest. The class "moving" stays on the net
- * afterwards, so only the movements themselves tell.
+ * Waits until the net has come to rest. A movement may start only with the frame
+ * after the click.
  */
 export const settled = (page: Page) =>
-  page.locator(".space").evaluate(async (space) => {
+  page.locator(".viewport").evaluate(async (net) => {
     const frame = () => new Promise(requestAnimationFrame);
-    // What moves without end, such as the dots on a line, does not count.
-    const moving = () =>
-      space
-        .getAnimations({ subtree: true })
-        .some(
-          (a) =>
-            a.playState === "running" &&
-            a.effect!.getComputedTiming().endTime !== Infinity,
-        );
-    // A movement may start only with the frame after the click.
-    for (let still = 0; still < 2; still = moving() ? 0 : still + 1)
+    for (let still = 0; still < 3; still++) {
       await frame();
+      if (net.getAttribute("aria-busy") === "true") still = -1;
+    }
   });
+
+/** Chooses an institution by its name and waits until its net stands. */
+export async function choose(page: Page, name: string) {
+  await page.getByRole("searchbox").fill(name);
+  await page.getByRole("searchbox").press("Enter");
+  await settled(page);
+}
 
 /** The one button that steps through the views of the net. */
 export const sightButton = (page: Page) =>
@@ -109,6 +122,7 @@ export async function show(
     await button.click();
   }
   await expect(button).toHaveAccessibleName(wanted);
+  await settled(page);
 }
 
 /** From a figure in a calculated view over the way to its calculation. */
@@ -125,3 +139,11 @@ export async function backToNet(page: Page) {
     .click();
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
 }
+
+/** What the way comes to, below it on the map, with the button to its calculation. */
+export const wayResult = (page: Page) =>
+  page.getByRole("region", { name: /^Weg von / });
+
+/** The institutions of the way on the map. All others stand pale behind it. */
+export const onWay = (page: Page) =>
+  page.locator(".viewport button.planet:not(.fade)");

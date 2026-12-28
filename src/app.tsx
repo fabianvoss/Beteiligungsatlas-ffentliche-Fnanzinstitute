@@ -1,11 +1,4 @@
-import {
-  useState,
-  useRef,
-  useCallback,
-  useEffect,
-  useMemo,
-  type ReactNode,
-} from "react";
+import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
 import {
   CalendarDays,
   ArrowLeft,
@@ -35,7 +28,7 @@ import {
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { Regions } from "./regional-view.tsx";
 import { SightButton, sightNets } from "./holdings.tsx";
-import { Way } from "./way.tsx";
+import { WayResult } from "./way.tsx";
 
 const { graph } = atlas;
 function Header({
@@ -159,10 +152,19 @@ function Header({
   );
 }
 
-function CoverageButton({ select }: { select: Select }) {
+function CoverageButton({
+  select,
+  below,
+}: {
+  select: Select;
+  /** Beside the zoom, as the row above belongs to the selection. */
+  below?: boolean;
+}) {
   return (
     <button
-      className={"coverage" + (historical ? " historical" : "")}
+      className={
+        "coverage" + (historical ? " historical" : "") + (below ? " below" : "")
+      }
       title={
         (historical ? "Historischer Datenstand" : "Datenstand") +
         " und Abdeckung"
@@ -180,6 +182,8 @@ function CoverageButton({ select }: { select: Select }) {
 
 function App() {
   const phone = usePhone();
+  /** A phone keeps a line below the net for this warning. */
+  const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
   const [view, setView] = useState<"network" | "regions">("network");
@@ -187,14 +191,22 @@ function App() {
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
-  const previous = navigation.history.at(-1)?.focus;
+  const last = navigation.history.at(-1);
+  const previous =
+    last?.focus &&
+    (last.way
+      ? "zum Weg"
+      : last.focus === navigation.view.focus
+        ? "zum Netz"
+        : "zu " + atlas.profile(last.focus).short);
   const { focus } = navigation.view;
   const { hiddenKinds } = filters;
   const nets = useMemo(
     () => (focus ? sightNets(focus, hiddenKinds) : undefined),
     [focus, hiddenKinds],
   );
-  const { sight, way } = navigation;
+  const { sight } = navigation;
+  const { way } = navigation.view;
   /** The calculated view shown, if the focus has one and it is chosen. */
   const calculated = sight === "direct" || !nets ? undefined : sight;
   const shown = calculated && nets![calculated];
@@ -203,24 +215,14 @@ function App() {
     shown?.net.lines.find(
       (l) => l.source === way.source && l.target === way.target,
     );
-  const { openWay } = navigation;
-  const closeWay = useCallback(() => openWay(undefined), [openWay]);
+  const result = useRef<HTMLElement>(null);
   // A filter can take the way out of the net. Then "Zurück" must not lead back
   // from it.
   const lost = !!way && !wayLine;
+  const { back } = navigation;
   useEffect(() => {
-    if (lost) closeWay();
-  }, [lost, closeWay]);
-  const joining = useMemo(
-    () =>
-      nets
-        ? [nets.influence, nets.assets].flatMap(({ net }) => [
-            ...net.circle.above,
-            ...net.circle.below,
-          ])
-        : [],
-    [nets],
-  );
+    if (lost) back();
+  }, [lost]);
   const other = view === "network" ? "regions" : "network";
   /** One button that leads to the other view. */
   const viewButton = regionalOverview && (
@@ -272,10 +274,7 @@ function App() {
                     className="back"
                     onClick={navigation.back}
                     aria-label="Zurück"
-                    title={
-                      "Zurück" +
-                      (previous ? " zu " + atlas.profile(previous).short : "")
-                    }
+                    title={"Zurück" + (previous ? " " + previous : "")}
                   >
                     <ArrowLeft size={18} />
                   </button>
@@ -332,7 +331,7 @@ function App() {
                 </div>
               )}
             </div>
-            {!current && <CoverageButton select={select} />}
+            {!warned && !current && <CoverageButton select={select} />}
           </div>
           {view === "regions" && regionalOverview ? (
             <Regions
@@ -343,24 +342,15 @@ function App() {
               select={select}
             />
           ) : (
-            // The net stays beneath the way, so zoom and focus are kept.
             <div className="net-area">
-              <Network
-                graph={filters.graph}
-                navigation={navigation}
-                holdings={shown?.net}
-                joining={joining}
-                select={(id) => select({ kind: "relationship", id })}
-              />
+              {/* Before the map, so that Tab leads on into the way. */}
               {calculated && wayLine && (
-                <Way
+                <WayResult
                   key={wayLine.source + " " + wayLine.target}
                   sight={calculated}
                   line={wayLine}
-                  focused={focus!}
-                  select={select}
-                  focus={navigation.focus}
-                  close={closeWay}
+                  ref={result}
+                  close={back}
                   open={() => {
                     const { stake, recorded } = wayLine;
                     if (stake)
@@ -369,6 +359,16 @@ function App() {
                   }}
                 />
               )}
+              <Network
+                full={graph}
+                graph={filters.graph}
+                navigation={navigation}
+                holdings={shown?.net}
+                way={wayLine}
+                result={result}
+                select={(id) => select({ kind: "relationship", id })}
+              />
+              {(warned || current) && <CoverageButton select={select} below />}
             </div>
           )}
         </main>

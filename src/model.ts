@@ -31,15 +31,20 @@ import thueringenUniverse from "../data/universe/sparkassen-thueringen-2025-12-3
 import nordrheinWestfalen from "../data/nordrhein-westfalen-2025-12-31.json" with { type: "json" };
 import rheinlandUniverse from "../data/universe/sparkassen-nordrhein-westfalen-rsgv-2025-12-31.json" with { type: "json" };
 import westfalenUniverse from "../data/universe/sparkassen-nordrhein-westfalen-svwl-2025-12-31.json" with { type: "json" };
+import hessen from "../data/hessen-2025-12-31.json" with { type: "json" };
+import hessenUniverse from "../data/universe/sparkassen-hessen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import sachsenUniverse from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
 import berlinerSparkasse from "../data/berliner-sparkasse-2025-12-31.json" with { type: "json" };
 import brandenburgBerlin from "../data/brandenburg-berlin-2025-12-31.json" with { type: "json" };
 import brandenburgUniverse from "../data/universe/sparkassen-brandenburg-2025-12-31.json" with { type: "json" };
 import sparkassenUniverse from "../data/universe/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
+import sitze from "../data/sitze-2025-12-31.json" with { type: "json" };
 import laender from "../data/laender-2025-12-31.json" with { type: "json" };
 import laenderUniverse from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import instituteUniverse from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
+import saarland from "../data/saarland-2025-12-31.json" with { type: "json" };
+import saarlandUniverse from "../data/universe/sparkassen-saarland-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
@@ -87,7 +92,13 @@ const versions = loadAtlasVersions([
         }),
       },
       bayernlb,
-      saarlb,
+      {
+        ...saarlb,
+        institutions: saarlb.institutions?.map((i) =>
+          i.id === "svsaar" ? { ...i, structure: "teilweise" } : i,
+        ),
+      },
+      saarland,
       regionalverbande,
       laender,
       sparkassenNiedersachsen,
@@ -100,10 +111,17 @@ const versions = loadAtlasVersions([
       mecklenburgVorpommern,
       sachsenAnhalt,
       thueringen,
+      hessen,
       sachsen,
-      brandenburgBerlin,
+      {
+        ...brandenburgBerlin,
+        institutions: brandenburgBerlin.institutions?.map((i) =>
+          i.id === "vkb" ? { ...i, structure: "vollständig" } : i,
+        ),
+      },
       berlinerSparkasse,
       nordrheinWestfalen,
+      sitze,
     ),
   },
 ]);
@@ -171,6 +189,20 @@ if (thueringenUniverse !== null)
   loadSparkassenUniverse(versions.current, thueringenUniverse, {
     association: "sgvht",
     region: "Thüringen",
+    // The SGVHT spans two Länder. The fixture has no universe files.
+    elsewhere: hessenUniverse?.entries.flatMap((entry) => entry.id ?? []) ?? [],
+  });
+if (hessenUniverse !== null)
+  loadSparkassenUniverse(versions.current, hessenUniverse, {
+    association: "sgvht",
+    region: "Hessen",
+    elsewhere:
+      thueringenUniverse?.entries.flatMap((entry) => entry.id ?? []) ?? [],
+  });
+if (saarlandUniverse !== null)
+  loadSparkassenUniverse(versions.current, saarlandUniverse, {
+    association: "svsaar",
+    region: "Saarland",
   });
 if (rheinlandUniverse !== null)
   loadSparkassenUniverse(versions.current, rheinlandUniverse, {
@@ -215,10 +247,13 @@ export const sights = ["direct", "influence", "assets"] as const;
 export type Sight = (typeof sights)[number];
 /** Where a long name may break, instead of wherever the browser would. */
 export const hyphenated = (name: string) =>
-  name.replace(
-    "Sparkassenstützungsfonds",
-    "Sparkassen\u00adstützungs\u00adfonds",
-  );
+  name
+    .replace("Sparkassenstützungsfonds", "Sparkassen\u00adstützungs\u00adfonds")
+    .replace(
+      /(?<!\p{L})(\p{L}{7,})(gesellschaft|beteiligung(?:en)?|versicherung|sparkasse|mecklenburg|kammer)(?!\p{L})/gu,
+      (word, first, last) =>
+        word.length > 18 ? first + "\u00ad" + last : word,
+    );
 export const sightNames: Record<Sight, string> = {
   direct: "Unmittelbar",
   influence: "Einfluss",
