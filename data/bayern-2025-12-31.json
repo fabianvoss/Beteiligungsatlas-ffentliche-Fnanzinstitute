@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Bayern – Sparkassenpakete 1–8 geprüft, Förderinstitute Paket 9 erfasst",
+  "scope": "Bayern – Sparkassenpakete 1–8 und Förderinstitute Paket 9 unabhängig geprüft",
   "gaps": "BayernLB-Töchter und VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
@@ -978,6 +978,17 @@
       "publisher": "BayBG Bayerische Beteiligungsgesellschaft mbH",
       "url": "https://baybg.com/de/ueber-uns/gesellschafter/",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-lfa-satzung-2025",
+      "title": "Satzung der LfA Förderbank Bayern in der Fassung vom 18.03.2025",
+      "publisher": "LfA Förderbank Bayern",
+      "url": "https://www.lfa.de/website/downloads/gesetz_satzung/LfA_Gesetz_und_Satzung.pdf",
+      "version": "2025-03-18",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -11120,6 +11131,11 @@
           "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
           "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-lfa-satzung-2025",
+          "location": "S. 19 (PDF-S. 10), § 1 Abs. 2",
+          "extract": "Die LfA Förderbank Bayern (im Folgenden Bank genannt) ist ein Kreditinstitut des Freistaates Bayern. Sie ist eine rechtsfähige Anstalt des öffentlichen Rechts mit dem Sitz in München."
         }
       ],
       "context": [],
@@ -11231,7 +11247,7 @@
         }
       ],
       "context": [],
-      "structure": "vollständig",
+      "structure": "teilweise",
       "seats": {
         "value": "München",
         "evidence": [
@@ -11516,6 +11532,12 @@
           "source": "by-bbb-gremien",
           "location": "Gesellschafter",
           "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern"
+        },
+        {
+          "source": "by-svb-2025",
+          "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+          "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [
@@ -11525,7 +11547,7 @@
           "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks GmbH (KGG Handwerk)"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "form": {
         "value": "Gesellschaft mit beschränkter Haftung",
         "evidence": [
@@ -11533,6 +11555,28 @@
             "source": "by-bbb-2018",
             "location": "S. 13 (PDF-S. 13)",
             "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks GmbH (KGG Handwerk)"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "10000000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -22139,6 +22183,11 @@
             "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
             "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-lfa-satzung-2025",
+            "location": "S. 19 (PDF-S. 10), § 1 Abs. 2",
+            "extract": "Gewährträger der Bank ist der Freistaat Bayern."
           }
         ]
       },
@@ -22310,7 +22359,14 @@
       "id": "kgg-handel-bayern-buergschaftsbank-bayern",
       "source": "kgg-handel-bayern",
       "target": "buergschaftsbank-bayern",
-      "context": [],
+      "context": [
+        {
+          "source": "by-bbb-gremien",
+          "location": "Gesellschafter",
+          "extract": "KGG-Handel hält 43,00 % am Stammkapital der Bürgschaftsbank Bayern",
+          "asOf": null
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -22321,22 +22377,20 @@
           }
         ]
       },
-      "quote": {
-        "value": 4300,
-        "evidence": [
-          {
-            "source": "by-bbb-gremien",
-            "location": "Gesellschafter",
-            "extract": "KGG-Handel hält 43,00 % am Stammkapital der Bürgschaftsbank Bayern"
-          }
-        ]
-      }
+      "open": "Einzelquote zum 31.12.2025 offen; aktuelle undatierte Liste nennt 43,0 %, ohne datierten Stichtagsnachweis."
     },
     {
       "id": "kgg-handwerk-bayern-buergschaftsbank-bayern",
       "source": "kgg-handwerk-bayern",
       "target": "buergschaftsbank-bayern",
-      "context": [],
+      "context": [
+        {
+          "source": "by-bbb-gremien",
+          "location": "Gesellschafter",
+          "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern",
+          "asOf": null
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -22347,22 +22401,20 @@
           }
         ]
       },
-      "quote": {
-        "value": 3300,
-        "evidence": [
-          {
-            "source": "by-bbb-gremien",
-            "location": "Gesellschafter",
-            "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern"
-          }
-        ]
-      }
+      "open": "Einzelquote zum 31.12.2025 offen; aktuelle undatierte Liste nennt 33,0 %, ohne datierten Stichtagsnachweis."
     },
     {
       "id": "kgg-hoga-bayern-buergschaftsbank-bayern",
       "source": "kgg-hoga-bayern",
       "target": "buergschaftsbank-bayern",
-      "context": [],
+      "context": [
+        {
+          "source": "by-bbb-gremien",
+          "location": "Gesellschafter",
+          "extract": "KGG HoGa hält 21,50 % am Stammkapital der Bürgschaftsbank Bayern",
+          "asOf": null
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -22373,22 +22425,20 @@
           }
         ]
       },
-      "quote": {
-        "value": 2150,
-        "evidence": [
-          {
-            "source": "by-bbb-gremien",
-            "location": "Gesellschafter",
-            "extract": "KGG HoGa hält 21,50 % am Stammkapital der Bürgschaftsbank Bayern"
-          }
-        ]
-      }
+      "open": "Einzelquote zum 31.12.2025 offen; aktuelle undatierte Liste nennt 21,5 %, ohne datierten Stichtagsnachweis."
     },
     {
       "id": "kgg-gartenbau-bayern-buergschaftsbank-bayern",
       "source": "kgg-gartenbau-bayern",
       "target": "buergschaftsbank-bayern",
-      "context": [],
+      "context": [
+        {
+          "source": "by-bbb-gremien",
+          "location": "Gesellschafter",
+          "extract": "KGG Gartenbau hält 2,50 % am Stammkapital der Bürgschaftsbank Bayern",
+          "asOf": null
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -22399,16 +22449,7 @@
           }
         ]
       },
-      "quote": {
-        "value": 250,
-        "evidence": [
-          {
-            "source": "by-bbb-gremien",
-            "location": "Gesellschafter",
-            "extract": "KGG Gartenbau hält 2,50 % am Stammkapital der Bürgschaftsbank Bayern"
-          }
-        ]
-      }
+      "open": "Einzelquote zum 31.12.2025 offen; aktuelle undatierte Liste nennt 2,5 %, ohne datierten Stichtagsnachweis."
     },
     {
       "id": "lfa-foerderbank-bayern-baybg",
@@ -22588,6 +22629,35 @@
         ]
       },
       "open": "Einzelquote zum 31.12.2025 offen."
+    },
+    {
+      "id": "svb-kgg-handwerk-bayern",
+      "source": "svb",
+      "target": "kgg-handwerk-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     }
   ],
   "coverage": [
@@ -22997,7 +23067,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "LfA, BayernLabo, Bürgschaftsbank, BayBG und qualifizierende Zwischengesellschaften",
-      "reason": "Förderinstitute erfasst; BayBG/BGG/KGG nur belegte Anteile, nicht belegte Einzelwerte offen. Vier KGG als unmittelbare BBB-Gesellschafter nach aktueller offizieller Liste.",
+      "reason": "Förderinstitute unabhängig geprüft; vier KGG als unmittelbare BBB-Gesellschafter nach aktueller offizieller Liste und historischer Struktur, undatierte Quoten nur Kontext, Stichtagseinzelwerte offen. Weitere nicht belegte Einzelwerte offen.",
       "institutions": [
         "lfa-foerderbank-bayern",
         "bayernlabo",
