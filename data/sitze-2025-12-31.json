@@ -7692,6 +7692,424 @@
           "extract": "06 · 4 · 31 · 0022 · 022 · Zwingenberg, Stadt"
         }
       ]
+    },
+    {
+      "id": "Ammerndorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11104, Satzart 60",
+          "extract": "09573111 · Ammerndorf, M"
+        }
+      ]
+    },
+    {
+      "id": "Arzberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10896, Satzart 60",
+          "extract": "09479112 · Arzberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Bad Weißenstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10910, Satzart 60",
+          "extract": "09479166 · Bad Weißenstadt, St"
+        }
+      ]
+    },
+    {
+      "id": "Cadolzburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11105, Satzart 60",
+          "extract": "09573114 · Cadolzburg, M"
+        }
+      ]
+    },
+    {
+      "id": "Cham",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10150, Satzart 60",
+          "extract": "09372116 · Cham, St"
+        }
+      ]
+    },
+    {
+      "id": "Forchheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10698, Satzart 60",
+          "extract": "09474126 · Forchheim, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Freyung",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9646, Satzart 60",
+          "extract": "09272118 · Freyung, St"
+        }
+      ]
+    },
+    {
+      "id": "Furth im Wald",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10154, Satzart 60",
+          "extract": "09372126 · Furth im Wald, St"
+        }
+      ]
+    },
+    {
+      "id": "Fürstenfeldbruck",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8986, Satzart 60",
+          "extract": "09179121 · Fürstenfeldbruck, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Fürth (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10926, Satzart 60",
+          "extract": "09563000 · Fürth"
+        }
+      ]
+    },
+    {
+      "id": "Grafenau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9648, Satzart 60",
+          "extract": "09272120 · Grafenau, St"
+        }
+      ]
+    },
+    {
+      "id": "Großhabersdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11106, Satzart 60",
+          "extract": "09573115 · Großhabersdorf"
+        }
+      ]
+    },
+    {
+      "id": "Helmbrechts",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10753, Satzart 60",
+          "extract": "09475136 · Helmbrechts, St"
+        }
+      ]
+    },
+    {
+      "id": "Hof",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10474, Satzart 60",
+          "extract": "09464000 · Hof"
+        }
+      ]
+    },
+    {
+      "id": "Hohenberg a.d.Eger",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10898, Satzart 60",
+          "extract": "09479127 · Hohenberg a.d.Eger, St"
+        }
+      ]
+    },
+    {
+      "id": "Kirchenlamitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10899, Satzart 60",
+          "extract": "09479129 · Kirchenlamitz, St"
+        }
+      ]
+    },
+    {
+      "id": "Langenzenn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11107, Satzart 60",
+          "extract": "09573120 · Langenzenn, St"
+        }
+      ]
+    },
+    {
+      "id": "Lichtenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10758, Satzart 60",
+          "extract": "09475146 · Lichtenberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Marktleuthen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10900, Satzart 60",
+          "extract": "09479135 · Marktleuthen, St"
+        }
+      ]
+    },
+    {
+      "id": "Marktredwitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10901, Satzart 60",
+          "extract": "09479136 · Marktredwitz, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Moosburg a.d.Isar",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8958, Satzart 60",
+          "extract": "09178143 · Moosburg a.d.Isar, St"
+        }
+      ]
+    },
+    {
+      "id": "Münchberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10759, Satzart 60",
+          "extract": "09475154 · Münchberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Naila",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10760, Satzart 60",
+          "extract": "09475156 · Naila, St"
+        }
+      ]
+    },
+    {
+      "id": "Oberkotzau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10761, Satzart 60",
+          "extract": "09475158 · Oberkotzau, M"
+        }
+      ]
+    },
+    {
+      "id": "Rehau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10763, Satzart 60",
+          "extract": "09475162 · Rehau, St"
+        }
+      ]
+    },
+    {
+      "id": "Roding",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10168, Satzart 60",
+          "extract": "09372153 · Roding, St"
+        }
+      ]
+    },
+    {
+      "id": "Roßtal",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11111, Satzart 60",
+          "extract": "09573125 · Roßtal, M"
+        }
+      ]
+    },
+    {
+      "id": "Schwarzenbach a.d.Saale",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10765, Satzart 60",
+          "extract": "09475168 · Schwarzenbach a.d.Saale, St"
+        }
+      ]
+    },
+    {
+      "id": "Schönwald",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10905, Satzart 60",
+          "extract": "09479150 · Schönwald, St"
+        }
+      ]
+    },
+    {
+      "id": "Selb",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10906, Satzart 60",
+          "extract": "09479152 · Selb, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Selbitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10767, Satzart 60",
+          "extract": "09475171 · Selbitz, St"
+        }
+      ]
+    },
+    {
+      "id": "Seukendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11112, Satzart 60",
+          "extract": "09573126 · Seukendorf"
+        }
+      ]
+    },
+    {
+      "id": "Stein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11113, Satzart 60",
+          "extract": "09573127 · Stein, St"
+        }
+      ]
+    },
+    {
+      "id": "Thiersheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10907, Satzart 60",
+          "extract": "09479158 · Thiersheim, M"
+        }
+      ]
+    },
+    {
+      "id": "Waldkirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9668, Satzart 60",
+          "extract": "09272151 · Waldkirchen, St"
+        }
+      ]
+    },
+    {
+      "id": "Wilhermsdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11116, Satzart 60",
+          "extract": "09573133 · Wilhermsdorf, M"
+        }
+      ]
+    },
+    {
+      "id": "Wunsiedel",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10911, Satzart 60",
+          "extract": "09479169 · Wunsiedel, St"
+        }
+      ]
+    },
+    {
+      "id": "Zirndorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11091, Satzart 40",
+          "extract": "09573 · Fürth · Zirndorf"
+        }
+      ]
     }
   ]
 }

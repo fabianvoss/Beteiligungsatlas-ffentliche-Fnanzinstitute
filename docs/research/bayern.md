@@ -29,13 +29,13 @@
 | 3     |  167 | Sparkasse Coburg-Lichtenfels                                | Coburg                  |      4 | geprüft |
 | 3     |  125 | Sparkasse Dachau                                            | Dachau                  |      3 | geprüft |
 | 3     |  180 | Sparkasse Deggendorf                                        | Deggendorf              |      5 | geprüft |
-| 4     |  214 | Sparkasse Forchheim                                         | Forchheim               |      5 | offen   |
-| 4     |  179 | Sparkasse Freising Moosburg                                 | Freising                |      5 | offen   |
-| 4     |  310 | Sparkasse Freyung-Grafenau                                  | Freyung                 |      8 | offen   |
-| 4     |  104 | Sparkasse Fürstenfeldbruck                                  | Fürstenfeldbruck        |      3 | offen   |
-| 4     |  120 | Sparkasse Fürth                                             | Fürth                   |      3 | offen   |
-| 4     |  128 | Sparkasse Hochfranken                                       | Selb                    |      3 | offen   |
-| 4     |  211 | Sparkasse im Landkreis Cham                                 | Cham                    |      5 | offen   |
+| 4     |  214 | Sparkasse Forchheim                                         | Forchheim               |      5 | erfasst |
+| 4     |  179 | Sparkasse Freising Moosburg                                 | Freising                |      5 | erfasst |
+| 4     |  310 | Sparkasse Freyung-Grafenau                                  | Freyung                 |      8 | erfasst |
+| 4     |  104 | Sparkasse Fürstenfeldbruck                                  | Fürstenfeldbruck        |      3 | erfasst |
+| 4     |  120 | Sparkasse Fürth                                             | Fürth                   |      3 | erfasst |
+| 4     |  128 | Sparkasse Hochfranken                                       | Selb                    |      3 | erfasst |
+| 4     |  211 | Sparkasse im Landkreis Cham                                 | Cham                    |      5 | erfasst |
 | 5     |  222 | Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim         | Neustadt/Aisch          |      6 | offen   |
 | 5     |  186 | Sparkasse im Landkreis Schwandorf                           | Schwandorf              |      5 | offen   |
 | 5     |   56 | Sparkasse Ingolstadt Eichstätt                              | Ingolstadt              |      2 | offen   |
@@ -189,3 +189,11 @@ Paket 3 unabhängig geprüft und eingearbeitet. Nächster Schritt: Paket 4 (Forc
 - Fürstenfeldbruck: [Verbandssatzung](https://www.fuerstenfeldbruck.de/ffb/web.nsf/gfx/DD450B6866713861C125770500377B27/%24file/680%20Satzung%20des%20Zweckverbands%20Kreis-%20und%20Stadtsparkasse%20FFB.pdf) direkt geladen, Mitglieder Landkreis und Stadt, § 11 Abs. 2 50/50.
 - Cham: [Amtsblatt 2011](https://regierung.oberpfalz.bayern.de/mam/service/landes_regionalplanung/regionalplan_region_regensburg_11_aenderung_regionalplan_vierte_verordnung.pdf) § 11 Abs. 2 Gewinn 75/14/11, drei Mitglieder und Sitz Cham.
 - Hochfranken: [Amtsblatt 2009](https://www.regierung.oberfranken.bayern.de/mam/service/amtliche_veroeffentlichungen/oberfraenkisches_amtsblatt/ofr_amtsblatt_2009_08.pdf) direkt geladen, 21 Mitglieder und Gewinnverteilung. Weitere Recherche läuft; keine Teilaktivierung.
+
+### Paket 4 – Erfassungsstand und offene Punkte
+
+28 von 55 Sparkassen erfasst. Sieben neue unmittelbare Träger, 29 zusätzliche Gewinnanteile: Freising Moosburg 50/34,45/15,55, Fürstenfeldbruck 50/50, Hochfranken 21 Anteile 2009, Cham 75/14/11. 17 Anteile Forchheim (2), Freyung-Grafenau (4) und Fürth (11) offen; historische Landtagsantwort 2017 PDF-S. 5 nennt Werte, nicht als 2025er Gewinnrechte übernommen. Forchheim städtischer Beteiligungsbericht 2025 [amtlicher Index](https://www.forchheim.de/fileadmin/user_upload/Rathaus_und_Service/Stadtverwaltung/St%C3%A4dtische_Beteiligungen/Beteiligungsbericht_der_Stadt_Forchheim_2025.pdf) direkter Abruf 404; Bankjahresabschluss 2020 amtlich indexiert und aktuelle [Landkreis-Seite](https://www.lra-fo.de/index.php?FID=3688.73.1&ModID=7&object=tx%7C3688.73.1) bestätigen Zweckverband. Freyung-Grafenau [Amtsblatt 2008](https://www.regierung.niederbayern.bayern.de/mam/service/veroeffentlichungen/amtsblatt/rabl_rnb_2008_17.pdf#page=5) ändert § 9, verweist auf 2003er Satzung; vier Träger durch Landtag und indexierten 2024er Abschluss bestätigt, aktueller Originalbeleg offen. Fürth amtliche Bank-Satzung [PDF-S. 2](https://www.fuerth.de/fileadmin/redaktion/01-Rathaus/Ortsrecht/100_1_satzung_der_sparkasse_fuerth.pdf#page=2) Original-Suchindex, direkter Abruf HTTP 403, alle 11 Mitglieder; Gewinn-/Vermögensschlüssel nicht abschließend belegt. ZV-Sitze Forchheim, Freyung-Grafenau, Fürth offen. Fürth (Bayern) ist vom hessischen Fürth in globaler Sitzdatei getrennt; Bad Weißenstadt im GV100AD 31.12.2025, Satzung 2009 nennt Weißenstadt. Hochfranken gesetzliche Sitze Hof/Marktredwitz/Selb; kartiert Selb; Freising Moosburg zwei Sitze, kartiert Freising.
+
+Fürstenfeldbruck [Jahresabschluss 2025](https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf?n=true) PDF-S. 1 bestätigt aktuelle Trägerschaft; PDF-S. 38 I 1,7 %, II 1,4 % separat, ferner #28 Deka Erwerbsgesellschaft 0,4 %, Deutsche Sparkassen Leasing 0,2 %, LBS Beteiligungsgesellschaft 1,7 %, VBG 1,6 %, Erwerbsgesellschaft S-Finanzgruppe 0,3 % als Recherchehinweise. Keine Zusammenfassung der Klassenquoten nach #161. Andere sechs 2025er Klassenquoten nach gezielter Suche auf Bankseiten/amtlichen Satzungen noch offen; Fürth 2022er Nachhaltigkeitsbericht enthält nur historische Werte, nicht übertragen. Weitere unabhängige Prüfung der Originale, tatsächliche Register-/RIS-/Amtsblatt- und Beteiligungsberichte (insbesondere neuere Satzungsfassungen und offener Gewinnschlüssel) erforderlich; keine lückenlose Negativsuche behauptet, keine Sicherheitsabfrage umgangen.
+
+Nächster Schritt: unabhängige Belegprüfung Paket 4, dann frische Einarbeitung, Paket 5. Keine Aktivierung des unvollständigen Landesdatensatzes.

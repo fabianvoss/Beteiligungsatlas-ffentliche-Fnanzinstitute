@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–3 geprüft und eingearbeitet",
-  "gaps": "34 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–3 geprüft, Teilpaket 4 erfasst",
+  "gaps": "27 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -399,6 +399,83 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "by-fre-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Freising Moosburg a.d. Isar",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2022/15_270522.pdf",
+      "version": "2022-04-27",
+      "published": "2022-05-27",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-fre-zv-2023",
+      "title": "Satzung zur Änderung der Satzung des Zweckverbandes Sparkasse Freising Moosburg a.d. Isar",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2023/20_040823.pdf",
+      "version": null,
+      "published": "2023-08-04",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ffb-zv",
+      "title": "Satzung des Zweckverbandes der Kreis- und Stadtsparkasse Fürstenfeldbruck",
+      "publisher": "Stadt Fürstenfeldbruck",
+      "url": "https://www.fuerstenfeldbruck.de/ffb/web.nsf/gfx/DD450B6866713861C125770500377B27/%24file/680%20Satzung%20des%20Zweckverbands%20Kreis-%20und%20Stadtsparkasse%20FFB.pdf",
+      "version": "2009-06-17",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ffb-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Fürstenfeldbruck",
+      "url": "https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
+    },
+    {
+      "id": "by-fuerth-satzung",
+      "title": "Satzung der Sparkasse Fürth",
+      "publisher": "Stadt Fürth",
+      "url": "https://www.fuerth.de/fileadmin/redaktion/01-Rathaus/Ortsrecht/100_1_satzung_der_sparkasse_fuerth.pdf",
+      "version": "2015-04-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-hoch-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Hochfranken",
+      "publisher": "Regierung von Oberfranken",
+      "url": "https://www.regierung.oberfranken.bayern.de/mam/service/amtliche_veroeffentlichungen/oberfraenkisches_amtsblatt/ofr_amtsblatt_2009_08.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-cham-zv",
+      "title": "Satzung des Zweckverbands Sparkasse im Landkreis Cham",
+      "publisher": "Regierung der Oberpfalz",
+      "url": "https://regierung.oberpfalz.bayern.de/mam/service/landes_regionalplanung/regionalplan_region_regensburg_11_aenderung_regionalplan_vierte_verordnung.pdf",
+      "version": "2011-06-06",
+      "published": "2011-07-21",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -3604,6 +3681,1542 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 9608, Satzart 60",
             "extract": "09271146 · Plattling, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-forchheim",
+      "short": "Sparkasse Forchheim",
+      "name": "Sparkasse Forchheim",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 214 · PDF-S. 5",
+          "extract": "Sparkasse Forchheim · Forchheim · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Forchheim",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 214 · PDF-S. 5",
+            "extract": "Sparkasse Forchheim · Forchheim · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-forchheim",
+      "short": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
+      "name": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-forchheim",
+      "short": "Stadt Forchheim",
+      "name": "Stadt Forchheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Große Kreisstadt Forchheim (45,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Forchheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10698, Satzart 60",
+            "extract": "09474126 · Forchheim, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-forchheim",
+      "short": "Landkreis Forchheim",
+      "name": "Landkreis Forchheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Landkreis Forchheim (55,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Forchheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10673, Satzart 40",
+            "extract": "09474 · Forchheim · Forchheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-freising-moosburg",
+      "short": "Sparkasse Freising Moosburg",
+      "name": "Sparkasse Freising Moosburg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 179 · PDF-S. 5",
+          "extract": "Sparkasse Freising Moosburg · Freising · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freising",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 179 · PDF-S. 5",
+            "extract": "Sparkasse Freising Moosburg · Freising · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-freising-moosburg",
+      "short": "Zweckverband Sparkasse Freising Moosburg a.d. Isar",
+      "name": "Zweckverband Sparkasse Freising Moosburg a.d. Isar",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fre-zv",
+          "location": "S. 180 (PDF-S. 2)",
+          "extract": "Trägerschaft der durch die Vereinigung der Stadt- und Kreissparkasse Moosburg a.d. Isar mit der Sparkasse Freising umgebildeten Sparkasse Freising Moosburg"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Freising",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "§ 2 Abs. 2 · S. 180 (PDF-S. 2)",
+            "extract": "Er hat seinen Sitz in den Städten Freising und Moosburg a.d. Isar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freising",
+      "short": "Stadt Freising",
+      "name": "Stadt Freising",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fre-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Freising"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freising",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8947, Satzart 60",
+            "extract": "09178124 · Freising, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-moosburg-an-der-isar",
+      "short": "Stadt Moosburg a.d.Isar",
+      "name": "Stadt Moosburg a.d.Isar",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fre-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Moosburg a.d. Isar."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Moosburg a.d.Isar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8958, Satzart 60",
+            "extract": "09178143 · Moosburg a.d.Isar, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-freyung-grafenau",
+      "short": "Sparkasse Freyung-Grafenau",
+      "name": "Sparkasse Freyung-Grafenau",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 310 · PDF-S. 8",
+          "extract": "Sparkasse Freyung-Grafenau · Freyung · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freyung",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 310 · PDF-S. 8",
+            "extract": "Sparkasse Freyung-Grafenau · Freyung · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-freyung-grafenau",
+      "short": "Zweckverband Sparkasse Freyung-Grafenau",
+      "name": "Zweckverband Sparkasse Freyung-Grafenau",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Zweckverband Sparkasse Freyung-Grafenau"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-freyung-grafenau",
+      "short": "Landkreis Freyung-Grafenau",
+      "name": "Landkreis Freyung-Grafenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Landkreis Freyung-Grafenau (62,50 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freyung",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9614, Satzart 40",
+            "extract": "09272 · Freyung-Grafenau · Freyung"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freyung",
+      "short": "Stadt Freyung",
+      "name": "Stadt Freyung",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Stadt Freyung (12,50 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freyung",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9646, Satzart 60",
+            "extract": "09272118 · Freyung, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-grafenau",
+      "short": "Stadt Grafenau",
+      "name": "Stadt Grafenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Stadt Grafenau (12,50 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Grafenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9648, Satzart 60",
+            "extract": "09272120 · Grafenau, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waldkirchen",
+      "short": "Stadt Waldkirchen",
+      "name": "Stadt Waldkirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Stadt Waldkirchen (12,50 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9668, Satzart 60",
+            "extract": "09272151 · Waldkirchen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-fuerstenfeldbruck",
+      "short": "Sparkasse Fürstenfeldbruck",
+      "name": "Sparkasse Fürstenfeldbruck",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 104 · PDF-S. 3",
+          "extract": "Sparkasse Fürstenfeldbruck · Fürstenfeldbruck · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fürstenfeldbruck",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 104 · PDF-S. 3",
+            "extract": "Sparkasse Fürstenfeldbruck · Fürstenfeldbruck · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-fuerstenfeldbruck",
+      "short": "Zweckverband Kreis- und Stadtsparkasse Fürstenfeldbruck",
+      "name": "Zweckverband Kreis- und Stadtsparkasse Fürstenfeldbruck",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ffb-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Fürstenfeldbruck."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Fürstenfeldbruck",
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Fürstenfeldbruck."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-fuerstenfeldbruck",
+      "short": "Landkreis Fürstenfeldbruck",
+      "name": "Landkreis Fürstenfeldbruck",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ffb-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Fürstenfeldbruck"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fürstenfeldbruck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8965, Satzart 40",
+            "extract": "09179 · Fürstenfeldbruck · Fürstenfeldbruck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-fuerstenfeldbruck",
+      "short": "Stadt Fürstenfeldbruck",
+      "name": "Stadt Fürstenfeldbruck",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ffb-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Stadt Fürstenfeldbruck"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fürstenfeldbruck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8986, Satzart 60",
+            "extract": "09179121 · Fürstenfeldbruck, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-fuerth",
+      "short": "Sparkasse Fürth",
+      "name": "Sparkasse Fürth",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 120 · PDF-S. 3",
+          "extract": "Sparkasse Fürth · Fürth · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fürth (Bayern)",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 120 · PDF-S. 3",
+            "extract": "Sparkasse Fürth · Fürth · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-fuerth",
+      "short": "Zweckverband Sparkasse Fürth",
+      "name": "Zweckverband Sparkasse Fürth",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Fürth dem als Mitglieder"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "markt-ammerndorf",
+      "short": "Markt Ammerndorf",
+      "name": "Markt Ammerndorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "der Markt Ammerndorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ammerndorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11104, Satzart 60",
+            "extract": "09573111 · Ammerndorf, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-cadolzburg",
+      "short": "Markt Cadolzburg",
+      "name": "Markt Cadolzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "der Markt Cadolzburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Cadolzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11105, Satzart 60",
+            "extract": "09573114 · Cadolzburg, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-fuerth",
+      "short": "Landkreis Fürth",
+      "name": "Landkreis Fürth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "der Landkreis Fürth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zirndorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11091, Satzart 40",
+            "extract": "09573 · Fürth · Zirndorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-fuerth",
+      "short": "Stadt Fürth",
+      "name": "Stadt Fürth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die kreisfreie Stadt Fürth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fürth (Bayern)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10926, Satzart 60",
+            "extract": "09563000 · Fürth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-grosshabersdorf",
+      "short": "Gemeinde Großhabersdorf",
+      "name": "Gemeinde Großhabersdorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die Gemeinde Großhabersdorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Großhabersdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11106, Satzart 60",
+            "extract": "09573115 · Großhabersdorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-langenzenn",
+      "short": "Stadt Langenzenn",
+      "name": "Stadt Langenzenn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die Stadt Langenzenn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Langenzenn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11107, Satzart 60",
+            "extract": "09573120 · Langenzenn, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-rosstal",
+      "short": "Markt Roßtal",
+      "name": "Markt Roßtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "der Markt Roßtal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Roßtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11111, Satzart 60",
+            "extract": "09573125 · Roßtal, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-seukendorf",
+      "short": "Gemeinde Seukendorf",
+      "name": "Gemeinde Seukendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die Gemeinde Seukendorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Seukendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11112, Satzart 60",
+            "extract": "09573126 · Seukendorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-stein",
+      "short": "Stadt Stein",
+      "name": "Stadt Stein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die Stadt Stein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11113, Satzart 60",
+            "extract": "09573127 · Stein, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-wilhermsdorf",
+      "short": "Markt Wilhermsdorf",
+      "name": "Markt Wilhermsdorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "der Markt Wilhermsdorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wilhermsdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11116, Satzart 60",
+            "extract": "09573133 · Wilhermsdorf, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zirndorf",
+      "short": "Stadt Zirndorf",
+      "name": "Stadt Zirndorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-fuerth-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "die Stadt Zirndorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zirndorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11117, Satzart 60",
+            "extract": "09573134 · Zirndorf, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hochfranken",
+      "short": "Sparkasse Hochfranken",
+      "name": "Sparkasse Hochfranken",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 128 · PDF-S. 3",
+          "extract": "Sparkasse Hochfranken · Selb · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Selb",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 128 · PDF-S. 3",
+            "extract": "Sparkasse Hochfranken · Selb · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-hochfranken",
+      "short": "Zweckverband Sparkasse Hochfranken",
+      "name": "Zweckverband Sparkasse Hochfranken",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 2 · S. 98 (PDF-S. 4)",
+          "extract": "Aufgabe des Zweckverbands ist die Trägerschaft für die durch die Vereinigung der Kreis- und Stadtsparkasse Hof mit der Sparkasse Fichtelgebirge umgebildete Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Selb",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 2 Abs. 2 · S. 98 (PDF-S. 4)",
+            "extract": "Er hat seinen Sitz in Hof, Marktredwitz und Selb."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hof",
+      "short": "Stadt Hof",
+      "name": "Stadt Hof",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 97 (PDF-S. 3)",
+          "extract": "die Kreisfreie Stadt Hof"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hof",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10474, Satzart 60",
+            "extract": "09464000 · Hof"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hof",
+      "short": "Landkreis Hof",
+      "name": "Landkreis Hof",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 97 (PDF-S. 3)",
+          "extract": "der Landkreis Hof"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hof",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10722, Satzart 40",
+            "extract": "09475 · Hof · Hof"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-muenchberg",
+      "short": "Stadt Münchberg",
+      "name": "Stadt Münchberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Münchberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Münchberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10759, Satzart 60",
+            "extract": "09475154 · Münchberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-helmbrechts",
+      "short": "Stadt Helmbrechts",
+      "name": "Stadt Helmbrechts",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Helmbrechts"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Helmbrechts",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10753, Satzart 60",
+            "extract": "09475136 · Helmbrechts, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwarzenbach-a-d-saale",
+      "short": "Stadt Schwarzenbach a.d.Saale",
+      "name": "Stadt Schwarzenbach a.d.Saale",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Schwarzenbach a.d. Saale"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwarzenbach a.d.Saale",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10765, Satzart 60",
+            "extract": "09475168 · Schwarzenbach a.d.Saale, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-naila",
+      "short": "Stadt Naila",
+      "name": "Stadt Naila",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Naila"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Naila",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10760, Satzart 60",
+            "extract": "09475156 · Naila, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-selbitz",
+      "short": "Stadt Selbitz",
+      "name": "Stadt Selbitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Selbitz"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Selbitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10767, Satzart 60",
+            "extract": "09475171 · Selbitz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-oberkotzau",
+      "short": "Markt Oberkotzau",
+      "name": "Markt Oberkotzau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "der Markt Oberkotzau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberkotzau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10761, Satzart 60",
+            "extract": "09475158 · Oberkotzau, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lichtenberg",
+      "short": "Stadt Lichtenberg",
+      "name": "Stadt Lichtenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Lichtenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lichtenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10758, Satzart 60",
+            "extract": "09475146 · Lichtenberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-selb",
+      "short": "Stadt Selb",
+      "name": "Stadt Selb",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Große Kreisstadt Selb"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Selb",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10906, Satzart 60",
+            "extract": "09479152 · Selb, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-marktredwitz",
+      "short": "Stadt Marktredwitz",
+      "name": "Stadt Marktredwitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Große Kreisstadt Marktredwitz"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Marktredwitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10901, Satzart 60",
+            "extract": "09479136 · Marktredwitz, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wunsiedel",
+      "short": "Stadt Wunsiedel",
+      "name": "Stadt Wunsiedel",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Wunsiedel"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wunsiedel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10911, Satzart 60",
+            "extract": "09479169 · Wunsiedel, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wunsiedel-i-fichtelgebirge",
+      "short": "Landkreis Wunsiedel i.Fichtelgebirge",
+      "name": "Landkreis Wunsiedel i.Fichtelgebirge",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "der Landkreis Wunsiedel i. Fichtelgebirge"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wunsiedel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10877, Satzart 40",
+            "extract": "09479 · Wunsiedel i.Fichtelgebirge · Wunsiedel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rehau",
+      "short": "Stadt Rehau",
+      "name": "Stadt Rehau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Rehau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rehau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10763, Satzart 60",
+            "extract": "09475162 · Rehau, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-arzberg",
+      "short": "Stadt Arzberg",
+      "name": "Stadt Arzberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Arzberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Arzberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10896, Satzart 60",
+            "extract": "09479112 · Arzberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schoenwald",
+      "short": "Stadt Schönwald",
+      "name": "Stadt Schönwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Schönwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10905, Satzart 60",
+            "extract": "09479150 · Schönwald, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kirchenlamitz",
+      "short": "Stadt Kirchenlamitz",
+      "name": "Stadt Kirchenlamitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Kirchenlamitz"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kirchenlamitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10899, Satzart 60",
+            "extract": "09479129 · Kirchenlamitz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-marktleuthen",
+      "short": "Stadt Marktleuthen",
+      "name": "Stadt Marktleuthen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Marktleuthen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Marktleuthen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10900, Satzart 60",
+            "extract": "09479135 · Marktleuthen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-weissenstadt",
+      "short": "Stadt Bad Weißenstadt",
+      "name": "Stadt Bad Weißenstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Weißenstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Weißenstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10910, Satzart 60",
+            "extract": "09479166 · Bad Weißenstadt, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hohenberg-a-d-eger",
+      "short": "Stadt Hohenberg a.d.Eger",
+      "name": "Stadt Hohenberg a.d.Eger",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "die Stadt Hohenberg a.d. Eger"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hohenberg a.d.Eger",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10898, Satzart 60",
+            "extract": "09479127 · Hohenberg a.d.Eger, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-thiersheim",
+      "short": "Markt Thiersheim",
+      "name": "Markt Thiersheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-hoch-zv",
+          "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+          "extract": "der Markt Thiersheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Thiersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10907, Satzart 60",
+            "extract": "09479158 · Thiersheim, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-im-landkreis-cham",
+      "short": "Sparkasse im Landkreis Cham",
+      "name": "Sparkasse im Landkreis Cham",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 211 · PDF-S. 5",
+          "extract": "Sparkasse im Landkreis Cham · Cham · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Cham",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 211 · PDF-S. 5",
+            "extract": "Sparkasse im Landkreis Cham · Cham · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-cham",
+      "short": "Zweckverband Sparkasse im Landkreis Cham",
+      "name": "Zweckverband Sparkasse im Landkreis Cham",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-cham-zv",
+          "location": "§ 1 Abs. 2 · S. 113 (PDF-S. 5)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse im Landkreis Cham."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Cham",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 2 Abs. 2 · S. 113 (PDF-S. 5)",
+            "extract": "Er hat seinen Sitz in Cham."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-cham",
+      "short": "Landkreis Cham",
+      "name": "Landkreis Cham",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-cham-zv",
+          "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+          "extract": "der Landkreis Cham"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Cham",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10114, Satzart 40",
+            "extract": "09372 · Cham · Cham"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-furth-im-wald",
+      "short": "Stadt Furth im Wald",
+      "name": "Stadt Furth im Wald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-cham-zv",
+          "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+          "extract": "die Stadt Furth im Wald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Furth im Wald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10154, Satzart 60",
+            "extract": "09372126 · Furth im Wald, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roding",
+      "short": "Stadt Roding",
+      "name": "Stadt Roding",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-cham-zv",
+          "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+          "extract": "die Stadt Roding"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Roding",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10168, Satzart 60",
+            "extract": "09372153 · Roding, St"
           }
         ]
       }
@@ -6911,6 +8524,1557 @@
         "evidence": []
       },
       "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-forchheim-mitglied-svb",
+      "source": "sparkasse-forchheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 214 · PDF-S. 5",
+            "extract": "Sparkasse Forchheim · Forchheim · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-forchheim-sparkasse-forchheim",
+      "source": "zv-sparkasse-forchheim",
+      "target": "sparkasse-forchheim",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-forchheim-mitglied-svb",
+      "source": "zv-sparkasse-forchheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-forchheim-mitglied-zv-sparkasse-forchheim",
+      "source": "stadt-forchheim",
+      "target": "zv-sparkasse-forchheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Große Kreisstadt Forchheim (45,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-forchheim-mitglied-zv-sparkasse-forchheim",
+      "source": "landkreis-forchheim",
+      "target": "zv-sparkasse-forchheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Landkreis Forchheim (55,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-freising-moosburg-mitglied-svb",
+      "source": "sparkasse-freising-moosburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 179 · PDF-S. 5",
+            "extract": "Sparkasse Freising Moosburg · Freising · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-freising-moosburg-sparkasse-freising-moosburg",
+      "source": "zv-sparkasse-freising-moosburg",
+      "target": "sparkasse-freising-moosburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "S. 180 (PDF-S. 2)",
+            "extract": "Trägerschaft der durch die Vereinigung der Stadt- und Kreissparkasse Moosburg a.d. Isar mit der Sparkasse Freising umgebildeten Sparkasse Freising Moosburg"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-freising-moosburg-mitglied-svb",
+      "source": "zv-sparkasse-freising-moosburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "S. 180 (PDF-S. 2)",
+            "extract": "Trägerschaft der durch die Vereinigung der Stadt- und Kreissparkasse Moosburg a.d. Isar mit der Sparkasse Freising umgebildeten Sparkasse Freising Moosburg"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-freising-mitglied-zv-sparkasse-freising-moosburg",
+      "source": "landkreis-freising",
+      "target": "zv-sparkasse-freising-moosburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Freising"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-fre-zv-2023",
+            "location": "§ 11 Abs. 2 · PDF-S. 3",
+            "extract": "der Landkreis Freising · 50,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freising-mitglied-zv-sparkasse-freising-moosburg",
+      "source": "stadt-freising",
+      "target": "zv-sparkasse-freising-moosburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Freising"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3445,
+        "evidence": [
+          {
+            "source": "by-fre-zv-2023",
+            "location": "§ 11 Abs. 2 · PDF-S. 3",
+            "extract": "die Stadt Freising · 34,45 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-moosburg-an-der-isar-mitglied-zv-sparkasse-freising-moosburg",
+      "source": "stadt-moosburg-an-der-isar",
+      "target": "zv-sparkasse-freising-moosburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fre-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Moosburg a.d. Isar."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1555,
+        "evidence": [
+          {
+            "source": "by-fre-zv-2023",
+            "location": "§ 11 Abs. 2 · PDF-S. 3",
+            "extract": "die Stadt Moosburg a. d. Isar · 15,55 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-freyung-grafenau-mitglied-svb",
+      "source": "sparkasse-freyung-grafenau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 310 · PDF-S. 8",
+            "extract": "Sparkasse Freyung-Grafenau · Freyung · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-freyung-grafenau-sparkasse-freyung-grafenau",
+      "source": "zv-sparkasse-freyung-grafenau",
+      "target": "sparkasse-freyung-grafenau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Sparkasse Freyung-Grafenau"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-freyung-grafenau-mitglied-svb",
+      "source": "zv-sparkasse-freyung-grafenau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Sparkasse Freyung-Grafenau"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-freyung-grafenau-mitglied-zv-sparkasse-freyung-grafenau",
+      "source": "landkreis-freyung-grafenau",
+      "target": "zv-sparkasse-freyung-grafenau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Landkreis Freyung-Grafenau (62,50 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-freyung-mitglied-zv-sparkasse-freyung-grafenau",
+      "source": "stadt-freyung",
+      "target": "zv-sparkasse-freyung-grafenau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Stadt Freyung (12,50 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-grafenau-mitglied-zv-sparkasse-freyung-grafenau",
+      "source": "stadt-grafenau",
+      "target": "zv-sparkasse-freyung-grafenau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Stadt Grafenau (12,50 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-waldkirchen-mitglied-zv-sparkasse-freyung-grafenau",
+      "source": "stadt-waldkirchen",
+      "target": "zv-sparkasse-freyung-grafenau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Stadt Waldkirchen (12,50 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-fuerstenfeldbruck-mitglied-svb",
+      "source": "sparkasse-fuerstenfeldbruck",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-ffb-2025",
+          "location": "PDF-S. 38",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,7",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-ffb-2025",
+          "location": "PDF-S. 38",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,4",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 104 · PDF-S. 3",
+            "extract": "Sparkasse Fürstenfeldbruck · Fürstenfeldbruck · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+    },
+    {
+      "id": "zv-sparkasse-fuerstenfeldbruck-sparkasse-fuerstenfeldbruck",
+      "source": "zv-sparkasse-fuerstenfeldbruck",
+      "target": "sparkasse-fuerstenfeldbruck",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Fürstenfeldbruck."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-fuerstenfeldbruck-mitglied-svb",
+      "source": "zv-sparkasse-fuerstenfeldbruck",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Fürstenfeldbruck."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-fuerstenfeldbruck-mitglied-zv-sparkasse-fuerstenfeldbruck",
+      "source": "landkreis-fuerstenfeldbruck",
+      "target": "zv-sparkasse-fuerstenfeldbruck",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Fürstenfeldbruck"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Fürstenfeldbruck · 50 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-fuerstenfeldbruck-mitglied-zv-sparkasse-fuerstenfeldbruck",
+      "source": "stadt-fuerstenfeldbruck",
+      "target": "zv-sparkasse-fuerstenfeldbruck",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Stadt Fürstenfeldbruck"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-ffb-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Fürstenfeldbruck · 50 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-fuerth-mitglied-svb",
+      "source": "sparkasse-fuerth",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 120 · PDF-S. 3",
+            "extract": "Sparkasse Fürth · Fürth · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-fuerth-sparkasse-fuerth",
+      "source": "zv-sparkasse-fuerth",
+      "target": "sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Fürth dem als Mitglieder"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-fuerth-mitglied-svb",
+      "source": "zv-sparkasse-fuerth",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Fürth dem als Mitglieder"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-ammerndorf-mitglied-zv-sparkasse-fuerth",
+      "source": "markt-ammerndorf",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "der Markt Ammerndorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-cadolzburg-mitglied-zv-sparkasse-fuerth",
+      "source": "markt-cadolzburg",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "der Markt Cadolzburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-fuerth-mitglied-zv-sparkasse-fuerth",
+      "source": "landkreis-fuerth",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "der Landkreis Fürth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-fuerth-mitglied-zv-sparkasse-fuerth",
+      "source": "stadt-fuerth",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die kreisfreie Stadt Fürth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-grosshabersdorf-mitglied-zv-sparkasse-fuerth",
+      "source": "gemeinde-grosshabersdorf",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die Gemeinde Großhabersdorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-langenzenn-mitglied-zv-sparkasse-fuerth",
+      "source": "stadt-langenzenn",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die Stadt Langenzenn"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-rosstal-mitglied-zv-sparkasse-fuerth",
+      "source": "markt-rosstal",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "der Markt Roßtal"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-seukendorf-mitglied-zv-sparkasse-fuerth",
+      "source": "gemeinde-seukendorf",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die Gemeinde Seukendorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-stein-mitglied-zv-sparkasse-fuerth",
+      "source": "stadt-stein",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die Stadt Stein"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-wilhermsdorf-mitglied-zv-sparkasse-fuerth",
+      "source": "markt-wilhermsdorf",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "der Markt Wilhermsdorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-zirndorf-mitglied-zv-sparkasse-fuerth",
+      "source": "stadt-zirndorf",
+      "target": "zv-sparkasse-fuerth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-fuerth-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "die Stadt Zirndorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-hochfranken-mitglied-svb",
+      "source": "sparkasse-hochfranken",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 128 · PDF-S. 3",
+            "extract": "Sparkasse Hochfranken · Selb · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-hochfranken-sparkasse-hochfranken",
+      "source": "zv-sparkasse-hochfranken",
+      "target": "sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 2 · S. 98 (PDF-S. 4)",
+            "extract": "Aufgabe des Zweckverbands ist die Trägerschaft für die durch die Vereinigung der Kreis- und Stadtsparkasse Hof mit der Sparkasse Fichtelgebirge umgebildete Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-hochfranken-mitglied-svb",
+      "source": "zv-sparkasse-hochfranken",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 2 · S. 98 (PDF-S. 4)",
+            "extract": "Aufgabe des Zweckverbands ist die Trägerschaft für die durch die Vereinigung der Kreis- und Stadtsparkasse Hof mit der Sparkasse Fichtelgebirge umgebildete Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hof-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-hof",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 97 (PDF-S. 3)",
+            "extract": "die Kreisfreie Stadt Hof"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1730,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Kreisfreie Stadt Hof · 17,3 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hof-mitglied-zv-sparkasse-hochfranken",
+      "source": "landkreis-hof",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 97 (PDF-S. 3)",
+            "extract": "der Landkreis Hof"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1700,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Landkreis Hof · 17,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-muenchberg-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-muenchberg",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Münchberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 410,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Münchberg · 4,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-helmbrechts-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-helmbrechts",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Helmbrechts"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 370,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Helmbrechts · 3,7 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwarzenbach-a-d-saale-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-schwarzenbach-a-d-saale",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Schwarzenbach a.d. Saale"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 320,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Schwarzenbach a.d. Saale · 3,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-naila-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-naila",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Naila"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Naila · 2,5 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-selbitz-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-selbitz",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Selbitz"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 190,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Selbitz · 1,9 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-oberkotzau-mitglied-zv-sparkasse-hochfranken",
+      "source": "markt-oberkotzau",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "der Markt Oberkotzau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 120,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Markt Oberkotzau · 1,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lichtenberg-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-lichtenberg",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Lichtenberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 100,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Lichtenberg · 1,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-selb-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-selb",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Große Kreisstadt Selb"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 870,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Große Kreisstadt Selb · 8,7 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-marktredwitz-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-marktredwitz",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Große Kreisstadt Marktredwitz"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 810,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Große Kreisstadt Marktredwitz · 8,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wunsiedel-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-wunsiedel",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Wunsiedel"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 650,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Wunsiedel · 6,5 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wunsiedel-i-fichtelgebirge-mitglied-zv-sparkasse-hochfranken",
+      "source": "landkreis-wunsiedel-i-fichtelgebirge",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "der Landkreis Wunsiedel i. Fichtelgebirge"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 520,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Landkreis Wunsiedel i. Fichtelgebirge · 5,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rehau-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-rehau",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Rehau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Rehau · 5,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-arzberg-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-arzberg",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Arzberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 330,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Arzberg · 3,3 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schoenwald-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-schoenwald",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Schönwald"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 260,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Schönwald · 2,6 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kirchenlamitz-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-kirchenlamitz",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Kirchenlamitz"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 220,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Kirchenlamitz · 2,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-marktleuthen-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-marktleuthen",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Marktleuthen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 220,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Marktleuthen · 2,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-weissenstadt-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-bad-weissenstadt",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Weißenstadt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 210,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Weißenstadt · 2,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hohenberg-a-d-eger-mitglied-zv-sparkasse-hochfranken",
+      "source": "stadt-hohenberg-a-d-eger",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "die Stadt Hohenberg a.d. Eger"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 110,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Stadt Hohenberg a.d. Eger · 1,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-thiersheim-mitglied-zv-sparkasse-hochfranken",
+      "source": "markt-thiersheim",
+      "target": "zv-sparkasse-hochfranken",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 1 Abs. 1 · S. 98 (PDF-S. 4)",
+            "extract": "der Markt Thiersheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 110,
+        "evidence": [
+          {
+            "source": "by-hoch-zv",
+            "location": "§ 12 Abs. 2 · S. 101 (PDF-S. 7)",
+            "extract": "Markt Thiersheim · 1,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-im-landkreis-cham-mitglied-svb",
+      "source": "sparkasse-im-landkreis-cham",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 211 · PDF-S. 5",
+            "extract": "Sparkasse im Landkreis Cham · Cham · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-cham-sparkasse-im-landkreis-cham",
+      "source": "zv-sparkasse-im-landkreis-cham",
+      "target": "sparkasse-im-landkreis-cham",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 1 Abs. 2 · S. 113 (PDF-S. 5)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse im Landkreis Cham."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-cham-mitglied-svb",
+      "source": "zv-sparkasse-im-landkreis-cham",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 1 Abs. 2 · S. 113 (PDF-S. 5)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse im Landkreis Cham."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-cham-mitglied-zv-sparkasse-im-landkreis-cham",
+      "source": "landkreis-cham",
+      "target": "zv-sparkasse-im-landkreis-cham",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+            "extract": "der Landkreis Cham"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 7500,
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 11 Abs. 2 · S. 116 (PDF-S. 8)",
+            "extract": "Landkreis Cham · 75 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-furth-im-wald-mitglied-zv-sparkasse-im-landkreis-cham",
+      "source": "stadt-furth-im-wald",
+      "target": "zv-sparkasse-im-landkreis-cham",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+            "extract": "die Stadt Furth im Wald"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1400,
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 11 Abs. 2 · S. 116 (PDF-S. 8)",
+            "extract": "Stadt Furth im Wald · 14 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roding-mitglied-zv-sparkasse-im-landkreis-cham",
+      "source": "stadt-roding",
+      "target": "zv-sparkasse-im-landkreis-cham",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 1 Abs. 1 · S. 113 (PDF-S. 5)",
+            "extract": "die Stadt Roding"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1100,
+        "evidence": [
+          {
+            "source": "by-cham-zv",
+            "location": "§ 11 Abs. 2 · S. 116 (PDF-S. 8)",
+            "extract": "Stadt Roding · 11 %"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -6921,7 +10085,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "21 von 55 Sparkassen geprüft und eingearbeitet; 48 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "28 von 55 Sparkassen erfasst, davon 21 geprüft und eingearbeitet; 77 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -7040,7 +10204,66 @@
         "stadt-deggendorf",
         "markt-hengersberg",
         "stadt-osterhofen",
-        "stadt-plattling"
+        "stadt-plattling",
+        "sparkasse-forchheim",
+        "zv-sparkasse-forchheim",
+        "stadt-forchheim",
+        "landkreis-forchheim",
+        "sparkasse-freising-moosburg",
+        "zv-sparkasse-freising-moosburg",
+        "stadt-freising",
+        "stadt-moosburg-an-der-isar",
+        "sparkasse-freyung-grafenau",
+        "zv-sparkasse-freyung-grafenau",
+        "landkreis-freyung-grafenau",
+        "stadt-freyung",
+        "stadt-grafenau",
+        "stadt-waldkirchen",
+        "sparkasse-fuerstenfeldbruck",
+        "zv-sparkasse-fuerstenfeldbruck",
+        "landkreis-fuerstenfeldbruck",
+        "stadt-fuerstenfeldbruck",
+        "sparkasse-fuerth",
+        "zv-sparkasse-fuerth",
+        "markt-ammerndorf",
+        "markt-cadolzburg",
+        "landkreis-fuerth",
+        "stadt-fuerth",
+        "gemeinde-grosshabersdorf",
+        "stadt-langenzenn",
+        "markt-rosstal",
+        "gemeinde-seukendorf",
+        "stadt-stein",
+        "markt-wilhermsdorf",
+        "stadt-zirndorf",
+        "sparkasse-hochfranken",
+        "zv-sparkasse-hochfranken",
+        "stadt-hof",
+        "landkreis-hof",
+        "stadt-muenchberg",
+        "stadt-helmbrechts",
+        "stadt-schwarzenbach-a-d-saale",
+        "stadt-naila",
+        "stadt-selbitz",
+        "markt-oberkotzau",
+        "stadt-lichtenberg",
+        "stadt-selb",
+        "stadt-marktredwitz",
+        "stadt-wunsiedel",
+        "landkreis-wunsiedel-i-fichtelgebirge",
+        "stadt-rehau",
+        "stadt-arzberg",
+        "stadt-schoenwald",
+        "stadt-kirchenlamitz",
+        "stadt-marktleuthen",
+        "stadt-bad-weissenstadt",
+        "stadt-hohenberg-a-d-eger",
+        "markt-thiersheim",
+        "sparkasse-im-landkreis-cham",
+        "zv-sparkasse-im-landkreis-cham",
+        "landkreis-cham",
+        "stadt-furth-im-wald",
+        "stadt-roding"
       ],
       "evidence": [
         {
