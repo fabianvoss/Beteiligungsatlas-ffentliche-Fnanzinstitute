@@ -210,3 +210,12 @@ Alle sieben DSGV-Ranglisten-Einträge und sämtliche 102 bayerischen GV100AD-Bel
 Sechs Gewinnanteile (Forchheim 2, Freyung-Grafenau 4) und beide Verbandssitze bleiben offen. Fünf übrige SVB-Klassenwerte nach neuer gezielter Suche offen, Register nicht vollständig live geprüft; keine lückenlose Negativsuche oder Amtsblatt-/RIS-Auswertung, keine Sicherheitsabfrage gelöst oder umgangen. Klassen I/II bleiben getrennte Kontextwerte (#161).
 
 Damit 28 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 88 Gewinnanteile und 102 neue Ortsbelege. Nächster Schritt: Paket 5 (Neustadt/Aisch-Bad Windsheim, Schwandorf, Ingolstadt Eichstätt, Kulmbach-Kronach, Landsberg-Dießen, Landshut, Mainfranken Würzburg). Keine Teilaktivierung.
+
+### Paket 5 – Recherchezwischenstand
+
+- Ingolstadt Eichstätt: [amtliche Satzung](https://www.ingolstadt.de/output/download.php?fid=465.1316.1.PDF), vom 10.11.2016 in Fassung 23.07.2020, direkt geprüft. § 1 nennt Stadt Ingolstadt, Landkreis Eichstätt, Stadt Eichstätt und Landkreis Pfaffenhofen a.d.Ilm; § 2 Doppelsitz Eichstätt und Ingolstadt. § 11 Abs. 2 Gewinnschlüssel 56,43/26,81/9,24/7,52 %.
+- Mainfranken Würzburg: [amtliche Verbandssatzung](https://www.wuerzburg.de/m_10839_dl), direkt geprüft; acht Mitglieder, Sitz Würzburg, § 11 Abs. 2 Gewinnschlüssel 48,2/17,6/12,0/7,4/5,4/4,4/4,0/1,0 %. [Beteiligungsbericht 2024](https://www.wuerzburg.de/media/www.wuerzburg.de/org/med_405492/597377_beteiligungsbericht_2024.pdf#page=177) als aktuelle Bestätigung weiter zu prüfen.
+- Neustadt/Aisch-Bad Windsheim und Schwandorf: amtliche [Landtagsantwort 2017](https://www.bayern.landtag.de/www/ElanTextAblage_WP17/Drucksachen/Schriftliche%20Anfragen/17_0015162.pdf), direkt geprüft; Mitglieder PDF-S. 8/9. Anteile erst bei belegtem Gewinnbezugsrecht übernehmen.
+- Landshut: [offizielle Trägerangaben](https://www.sparkasse-landshut.de/de/home/ihre-sparkasse/traeger-der-sparkasse-landshut.html?n=true) bestätigen auch den Zweckverband Rottenburg als Zwischenstufe mit vier Mitgliedern.
+
+Erfassung und weitere Primärquellenprüfung laufen; noch keine Datenaktivierung.
