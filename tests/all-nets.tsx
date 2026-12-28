@@ -382,8 +382,16 @@ async function open({ width, height, count }: Survey) {
         const place = picture.place();
         const other = ids[(ids.indexOf(id) + 1) % ids.length];
         const own = recorded.filter((line) => touches(line, other));
-        rest(() => picture.show({ recorded, focus: other, own }, "home"));
-        rest(() => picture.show(chosen(), place));
+        // The other net can have more or less above it, so the map changes its
+        // height, and changes it back right after coming back.
+        rest(() => {
+          picture.show({ recorded, focus: other, own }, "home");
+          picture.resize(width, height + 6, 1);
+        });
+        rest(() => {
+          picture.show(chosen(), place);
+          picture.resize(width, height, 1);
+        });
         count++;
         if (!same(before, [scene.institutions, scene.lines]))
           found.push(short.get(id)!);
@@ -401,8 +409,14 @@ async function open({ width, height, count }: Survey) {
       for (const id of ids)
         for (pace of paces) {
           const own = recorded.filter((line) => touches(line, id));
-          rest(() => picture.show({ recorded, focus: id, own }, "home"));
-          rest(() => picture.show({ recorded, own: [] }, "home"));
+          rest(() => {
+            picture.show({ recorded, focus: id, own }, "home");
+            picture.resize(width, height + 6, 1);
+          });
+          rest(() => {
+            picture.show({ recorded, own: [] }, "home");
+            picture.resize(width, height, 1);
+          });
           if (!same(before, scene.institutions))
             found.push(`${short.get(id)}, ${pace} ms`);
         }

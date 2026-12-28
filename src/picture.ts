@@ -444,10 +444,25 @@ export class Picture {
     }
     const { aspect } = this;
     this.arrange();
+    const slots = new Map(this.slots);
     this.rebuild();
-    if (before && aspect === this.aspect && !anew)
-      this.camera.k *= this.fit() / before;
-    else this.go(before ? "opening" : this.aim);
+    if (before && aspect === this.aspect && !anew) {
+      const by = this.fit() / before;
+      this.camera.k *= by;
+      // The figures stay where they stand, too.
+      this.slots = slots;
+      if (this.flight) {
+        const { from } = this.flight;
+        const to = this.home();
+        const texts = this.textsAt(to);
+        this.flight = {
+          ...this.flight,
+          from: { ...from, k: from.k * by },
+          to,
+          texts,
+        };
+      }
+    } else this.go(before ? "opening" : this.aim);
     this.draw();
   }
 
