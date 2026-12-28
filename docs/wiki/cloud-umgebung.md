@@ -39,5 +39,6 @@
 
 - **2026-12-27** ([#122](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/122)): Der CI-Job `iphone` läuft im Image `mcr.microsoft.com/playwright:v<Version>-noble`, das WebKit und Systempakete mitbringt. Regel: Wer Playwright anhebt, ändert in `pages.yml` Tag und Digest mit; sonst scheitert `scripts/check-playwright-image.ts`. Den Digest nennt der Kopf `docker-content-digest` von `https://mcr.microsoft.com/v2/playwright/manifests/v<Version>-noble` (mit `Accept: application/vnd.oci.image.index.v1+json`). Actions stehen auf Commit-SHAs. Der Job `test` bleibt auf `ubuntu-24.04`: Das Image hat andere Systemschriften als der Runner und die Cloud-Sitzungen, und er lädt nur 23 MB vom Spiegel. In der Cloud-Sitzung ließ sich `dockerd` starten und das Image laden.
 - **2026-12-27** (#102): WebKit lädt eine Schrift nicht, nur weil ein Canvas sie nennt, und meldet kein `loadingdone`. Schriften für ein Canvas mit `document.fonts.load` laden und danach neu messen.
+- **2026-12-28** (Retro zu #146): Regel: lokal läuft nur ein voller Browserlauf zugleich, WebKit nicht parallel dazu. Bei parallelen Läufen stießen vier Tests an das Zeitlimit, vermutlich durch die Last, und solche Ausfälle sehen aus wie echte Leistungsfehler.
 
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
