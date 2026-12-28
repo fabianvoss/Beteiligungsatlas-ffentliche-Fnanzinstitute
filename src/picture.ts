@@ -317,6 +317,8 @@ export class Picture {
   private ids: string[];
   private sky!: Sky;
   private aspect = 0;
+  /** How far down the page the picture begins. */
+  private top = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
   private shown: Shown = { recorded: [], own: [] };
   private aim: Aim = "home";
@@ -429,9 +431,21 @@ export class Picture {
     this.draw();
   }
 
-  /** The screen in pixels, and how many of its own make up one of them. */
-  resize(width: number, height: number, ratio: number, foot = this.foot) {
+  /**
+   * The screen in pixels, how many of its own make up one of them, and how far
+   * down the page it begins.
+   */
+  resize(
+    width: number,
+    height: number,
+    ratio: number,
+    foot = this.foot,
+    top = this.top,
+  ) {
     if (!width || !height) return;
+    const raised = this.top - top;
+    const { mid } = this;
+    this.top = top;
     const before = this.width && this.fit();
     // A way is arranged anew for the screen, so it opens anew as well.
     const anew = !!this.active?.way && !this.away;
@@ -446,9 +460,21 @@ export class Picture {
     const { aspect } = this;
     this.arrange();
     this.rebuild();
-    if (before && aspect === this.aspect && !anew)
+    if (before && aspect === this.aspect && !anew) {
       this.camera.k *= this.fit() / before;
-    else this.go(before ? "opening" : this.aim);
+      // Without a selection the head of the page is lower. What is under the
+      // finger stays there all the same.
+      if (raised && !this.active && !this.flight) {
+        const { camera } = this;
+        const home = this.home();
+        const free = Math.max(
+          (this.height / 2) * (1 / home.k - 1 / camera.k),
+          Math.abs(camera.y - home.y),
+        );
+        const y = camera.y + (this.mid.y - mid.y - raised) / camera.k;
+        camera.y = clamp(y, home.y - free, home.y + free);
+      }
+    } else this.go(before ? "opening" : this.aim);
     this.draw();
   }
 
