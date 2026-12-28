@@ -10,13 +10,13 @@ Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschrift
 
 Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
 
-Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf, dieses auch aus der Länderübersicht. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
+Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
 
 ### Am Rechner
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
@@ -25,7 +25,7 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Wechsel zwischen Netz und Länderübersicht, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
@@ -98,13 +98,11 @@ In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Inst
 
 Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter dem Weg einige Schritte, stellt sich der Rest neu auf. Nimmt er den Weg ganz aus dem Netz, schließt dieser sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
-## Länderübersicht
+## Datenstand und Abdeckung
 
-„Länderübersicht“ öffnet die hierarchische Ansicht mit allen 16 Ländern. Ein Ländername oder ein Institutionskürzel fokussiert die Institution. Der Pfeil am Eintrag öffnet das zugehörige Profil. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländergruppen dieselbe Kennung. Fundstellen erläutern die regionale Zuordnung. Belegte Beziehungen der Auswahl stehen oberhalb der Gruppen und berücksichtigen die gewählten Beziehungsfilter.
+„Datenstand und Abdeckung“ zeigt Recherchestand, erfassten Bestand, die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen und die Abdeckung je Land. Der Berliner Sonderfall zählt als Regionalverbandsfunktion.
 
-„Netz“ stellt das Beziehungsnetz mit demselben Fokus, Kartenausschnitt und Filter wieder her. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar.
-
-Unter jedem Land lässt sich der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart öffnen. „Datenstand“ zeigt zusätzlich die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen. Der Berliner Sonderfall zählt als Regionalverbandsfunktion und ist über dieselbe BSK-Identität erschlossen.
+Jedes der 16 Länder lässt sich einzeln aufklappen. Zugeklappt stehen dort die Zahlen der Abdeckungsstände und gegebenenfalls „Landesbankzuständigkeit offen“. Aufgeklappt folgen der Zugang zum Profil des Landes, die zugeordneten Institutionen mit Rolle, Abdeckungsstatus und Fundstellen der Zuordnung und der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart mit Prüfbereich, Erläuterung und Nachweisen. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländern dieselbe Kennung. Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar. Code: `src/coverage.tsx`.
 
 ## Im Profil
 
