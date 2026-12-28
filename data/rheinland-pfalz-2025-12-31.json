@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Rheinland-Pfalz – Zwischenstand Paket 4 von 5; nicht veröffentlicht",
-  "gaps": "Förderinstitute stehen noch aus; zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt.",
+  "scope": "Rheinland-Pfalz – Zwischenstand Paket 5 von 5; nicht veröffentlicht",
+  "gaps": "Zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt. Förderinstitute erfasst; restliche Gesellschafterquoten und einzelne Sitz-/Beteiligungsketten offen, unabhängige Prüfung folgt.",
   "sources": [
     {
       "id": "rp-dsgv-2025",
@@ -454,6 +454,105 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "rp-isb-gesetz",
+      "title": "Landesgesetz über die Investitions- und Strukturbank Rheinland-Pfalz (ISBLG)",
+      "publisher": "Land Rheinland-Pfalz (veröffentlicht durch ISB)",
+      "url": "https://isb.rlp.de/fileadmin/user_upload/ISB_Gesetz.pdf",
+      "version": "2017-04-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-isb-2025",
+      "title": "ISB Geschäftsbericht 2025",
+      "publisher": "Investitions- und Strukturbank Rheinland-Pfalz",
+      "url": "https://isb.rlp.de/fileadmin/Geschaeftsberichte/2025/ISB_GB_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-bb-2025",
+      "title": "Jahresabschluss 2025 Bürgschaftsbank Rheinland-Pfalz GmbH",
+      "publisher": "Bürgschaftsbank Rheinland-Pfalz GmbH",
+      "url": "https://rlp.ermoeglicher.de/media/documents/Jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-mbg-impressum",
+      "title": "Impressum",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH",
+      "url": "https://mbg-rlp.ermoeglicher.de/de/rechtliches/impressum/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-mbg-gesellschafter",
+      "title": "Gremien & Organe",
+      "publisher": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH",
+      "url": "https://mbg-rlp.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-isb-gesellschaften",
+      "title": "Wer wir sind – Beteiligungsgesellschaften",
+      "publisher": "Investitions- und Strukturbank Rheinland-Pfalz",
+      "url": "https://isb.rlp.de/die-isb-1.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-land-2026",
+      "title": "Beteiligungsbericht 2026 Rheinland-Pfalz",
+      "publisher": "Land Rheinland-Pfalz",
+      "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/1109-19.pdf",
+      "version": "2026",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-kfw-tbg-2025",
+      "title": "EMFA-Report 2025",
+      "publisher": "KfW",
+      "url": "https://www.kfw.de/%C3%9Cber-die-KfW/Berichtsportal/Berichterstattung-2025/EMFA-2025/",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-svrp-kompass-2025",
+      "title": "Sparkassen-Kompass Rheinland-Pfalz 2025/2026",
+      "publisher": "Sparkassenverband Rheinland-Pfalz",
+      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/relaunch/Dateien/Newsroom/Publikationen/SK_Kompass_WEB.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2024-12-31",
+      "to": "2024-12-31"
     }
   ],
   "institutions": [
@@ -2544,6 +2643,386 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 4568, Satzart 40",
             "extract": "07132 · Altenkirchen (Westerwald) · Altenkirchen (Ww)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "isb-rheinland-pfalz",
+      "short": "ISB",
+      "name": "Investitions- und Strukturbank Rheinland-Pfalz (ISB)",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 14 (PDF-S. 14) · Grundlagen des Konzerns",
+          "extract": "Die Investitions- und Strukturbank Rheinland-Pfalz (ISB) ist die Förderbank des Landes Rheinland-Pfalz in der Rechtsform einer Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-isb-gesetz",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesetz",
+            "location": "§ 1 Abs. 3 · PDF-S. 2",
+            "extract": "Sitz der ISB ist Mainz."
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderinstitut des Landes Rheinland-Pfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 14 (PDF-S. 14) · Grundlagen des Konzerns",
+            "extract": "Die Investitions- und Strukturbank Rheinland-Pfalz (ISB) ist die Förderbank des Landes Rheinland-Pfalz in der Rechtsform einer Anstalt des öffentlichen Rechts.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-rheinland-pfalz",
+      "short": "Bürgschaftsbank Rheinland-Pfalz",
+      "name": "Bürgschaftsbank Rheinland-Pfalz GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-bb-2025",
+          "location": "Anhang S. 2 (PDF-S. 25)",
+          "extract": "Die Bürgschaftsbank Rheinland-Pfalz GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 2 (PDF-S. 25)",
+            "extract": "Bürgschaftsbank Rheinland-Pfalz GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 2 (PDF-S. 25)",
+            "extract": "Die Bürgschaftsbank Rheinland-Pfalz GmbH mit Sitz in Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1035764300",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Gesamt · 10.357.643,00 · 100,00%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-rheinland-pfalz",
+      "short": "MBG Rheinland-Pfalz",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-ifg",
+      "short": "S-IFG",
+      "name": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG)",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG), Mainz · 30,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-land-2026",
+          "location": "S. 191",
+          "extract": "Sitz: Budenheim"
+        }
+      ],
+      "structure": "teilweise"
+    },
+    {
+      "id": "vc-rhein-neckar",
+      "short": "VC RN",
+      "name": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-suedpfalz",
+      "short": "VcS",
+      "name": "VcS Venture-Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "VcS Venture-Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH, Landau in der Pfalz · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Landau in der Pfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcS Venture-Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH, Landau in der Pfalz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-vorderpfalz",
+      "short": "VcV",
+      "name": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Ludwigshafen am Rhein",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-mittelrhein",
+      "short": "VMU",
+      "name": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-region-trier",
+      "short": "VRT",
+      "name": "VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH, Trier · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH, Trier · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fib-rheinland-pfalz",
+      "short": "FIB",
+      "name": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 72 (PDF-S. 72) · Konzernanteilbesitz",
+          "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 76,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tbg-technologie-beteiligung",
+      "short": "tbg",
+      "name": "tbg Technologie-Beteiligungs-Gesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-isb-gesellschaften",
+          "location": "Gesellschafterstruktur der FIB:",
+          "extract": "tbg Technologie-Beteiligungs-Gesellschaft mbH"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-kfw-tbg-2025",
+          "location": "EMFA-Report 2025",
+          "extract": "tbg-Technologie-Beteiligungs-Gesellschaft mbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise"
+    },
+    {
+      "id": "sparkasse-trier-beteiligungsgesellschaft",
+      "short": "Sparkasse Trier Beteiligungsgesellschaft",
+      "name": "Sparkasse Trier Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "rp-tr-2025",
+          "location": "S. 59 (PDF-S. 59) · Bestätigungsvermerk",
+          "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-isb-gesellschaften",
+          "location": "Gesellschafterstruktur der VRT:",
+          "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-tr-2025",
+            "location": "S. 59 (PDF-S. 59) · Bestätigungsvermerk",
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
+            "asOf": "2024-12-31"
           }
         ]
       }
@@ -5114,6 +5593,727 @@
           }
         ]
       }
+    },
+    {
+      "id": "rp-isb-rheinland-pfalz",
+      "source": "rp",
+      "target": "isb-rheinland-pfalz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-isb-gesetz",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Träger der ISB ist das Land."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "isb-rheinland-pfalz-buergschaftsbank-rheinland-pfalz",
+      "source": "isb-rheinland-pfalz",
+      "target": "buergschaftsbank-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB), Mainz · 3.766.999,00 · 36,37%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 3637,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB), Mainz · 3.766.999,00 · 36,37%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "376699900",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB), Mainz · 3.766.999,00 · 36,37%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-buergschaftsbank-rheinland-pfalz",
+      "source": "svrp",
+      "target": "buergschaftsbank-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 2.201.730,00 · 21,26%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2126,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 2.201.730,00 · 21,26%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "220173000",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 2.201.730,00 · 21,26%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-rheinland-pfalz-buergschaftsbank-rheinland-pfalz",
+      "source": "mbg-rheinland-pfalz",
+      "target": "buergschaftsbank-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 161.565,00 · 1,56%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 156,
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 161.565,00 · 1,56%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "16156500",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 161.565,00 · 1,56%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "isb-rheinland-pfalz-mbg-rheinland-pfalz",
+      "source": "isb-rheinland-pfalz",
+      "target": "mbg-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2941,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-mbg-rheinland-pfalz",
+      "source": "svrp",
+      "target": "mbg-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-mbg-gesellschafter",
+            "location": "Gesellschafter",
+            "extract": "Sparkassenverband Rheinland-Pfalz"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-servicegesellschaft-foerderbanken",
+      "source": "isb-rheinland-pfalz",
+      "target": "servicegesellschaft-foerderbanken",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FöServ Servicegesellschaft für Förderbanken mbH, Mainz · 20,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FöServ Servicegesellschaft für Förderbanken mbH, Mainz · 20,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "isb-rheinland-pfalz-s-ifg",
+      "source": "isb-rheinland-pfalz",
+      "target": "s-ifg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG), Mainz · 30,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG), Mainz · 30,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-s-ifg",
+      "source": "svrp",
+      "target": "s-ifg",
+      "context": [
+        {
+          "source": "rp-svrp-kompass-2025",
+          "location": "S. 86 (PDF-S. 87) · Beteiligungsstruktur",
+          "extract": "70 % Sparkassenverband Rheinland-Pfalz",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der S-IFG:",
+            "extract": "Sparkassenverband Rheinland-Pfalz (SVRP)"
+          }
+        ]
+      },
+      "open": "70 % im Kompass zum 31.12.2024, zwei Gesellschafter aktuell genannt und ISB zum 31.12.2025 30,00 %; 2025er Einzelquote des SVRP nicht unmittelbar bestätigt."
+    },
+    {
+      "id": "isb-rheinland-pfalz-vc-rhein-neckar",
+      "source": "isb-rheinland-pfalz",
+      "target": "vc-rhein-neckar",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorderpfalz-vc-rhein-neckar",
+      "source": "sparkasse-vorderpfalz",
+      "target": "vc-rhein-neckar",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VC RN:",
+            "extract": "Sparkasse Vorderpfalz"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-vc-suedpfalz",
+      "source": "isb-rheinland-pfalz",
+      "target": "vc-suedpfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcS Venture-Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH, Landau in der Pfalz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcS Venture-Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH, Landau in der Pfalz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-suedpfalz-vc-suedpfalz",
+      "source": "sparkasse-suedpfalz",
+      "target": "vc-suedpfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VcS:",
+            "extract": "Sparkasse Südpfalz"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-vc-vorderpfalz",
+      "source": "isb-rheinland-pfalz",
+      "target": "vc-vorderpfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-haardt-vc-vorderpfalz",
+      "source": "sparkasse-rhein-haardt",
+      "target": "vc-vorderpfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-rh-2025",
+            "location": "S. 11 (PDF-S. 15) · Anteile an verbundenen Unternehmen und Beteiligungen",
+            "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 9,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 990,
+        "evidence": [
+          {
+            "source": "rp-rh-2025",
+            "location": "S. 11 (PDF-S. 15) · Anteile an verbundenen Unternehmen und Beteiligungen",
+            "extract": "VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH, Ludwigshafen am Rhein · 9,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-vorderpfalz-vc-vorderpfalz",
+      "source": "sparkasse-vorderpfalz",
+      "target": "vc-vorderpfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VcV:",
+            "extract": "Sparkasse Vorderpfalz"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-vc-mittelrhein",
+      "source": "isb-rheinland-pfalz",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ahrweiler-vc-mittelrhein",
+      "source": "kreissparkasse-ahrweiler",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Kreissparkasse Ahrweiler"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "kreissparkasse-mayen-vc-mittelrhein",
+      "source": "kreissparkasse-mayen",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Kreissparkasse Mayen"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "nassauische-sparkasse-vc-mittelrhein",
+      "source": "nassauische-sparkasse",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Nassauische Sparkasse"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-koblenz-vc-mittelrhein",
+      "source": "sparkasse-koblenz",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Sparkasse Koblenz"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-mittelmosel-vc-mittelrhein",
+      "source": "sparkasse-mittelmosel",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Sparkasse Mittelmosel-Eifel"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-neuwied-vc-mittelrhein",
+      "source": "sparkasse-neuwied",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Sparkasse Neuwied"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-westerwald-sieg-vc-mittelrhein",
+      "source": "sparkasse-westerwald-sieg",
+      "target": "vc-mittelrhein",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VMU:",
+            "extract": "Sparkasse Westerwald-Sieg"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-vc-region-trier",
+      "source": "isb-rheinland-pfalz",
+      "target": "vc-region-trier",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH, Trier · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH, Trier · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-bitburg-pruem-vc-region-trier",
+      "source": "kreissparkasse-bitburg-pruem",
+      "target": "vc-region-trier",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VRT:",
+            "extract": "Kreissparkasse Bitburg-Prüm"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "kreissparkasse-vulkaneifel-vc-region-trier",
+      "source": "kreissparkasse-vulkaneifel",
+      "target": "vc-region-trier",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VRT:",
+            "extract": "Kreissparkasse Vulkaneifel"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-mittelmosel-vc-region-trier",
+      "source": "sparkasse-mittelmosel",
+      "target": "vc-region-trier",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VRT:",
+            "extract": "Sparkasse Mittelmosel – Eifel Mosel Hunsrück"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "isb-rheinland-pfalz-fib-rheinland-pfalz",
+      "source": "isb-rheinland-pfalz",
+      "target": "fib-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Einzelabschluss 50,00 %, Konzernabschluss 76,00 %; 76 % nicht zusätzlich erfasst.",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+            "extract": "FIB Fonds für Innovation und Beschäftigung Rheinland-Pfalz Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tbg-technologie-beteiligung-fib-rheinland-pfalz",
+      "source": "tbg-technologie-beteiligung",
+      "target": "fib-rheinland-pfalz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der FIB:",
+            "extract": "tbg Technologie-Beteiligungs-Gesellschaft mbH"
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-trier-beteiligungsgesellschaft-vc-region-trier",
+      "source": "sparkasse-trier-beteiligungsgesellschaft",
+      "target": "vc-region-trier",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VRT:",
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH"
+          }
+        ]
+      },
+      "open": "Aktuelle Beteiligung belegt; Einzelquote zum 31.12.2025 offen."
     }
   ],
   "coverage": [
@@ -5210,6 +6410,49 @@
           "source": "rp-dsgv-2025",
           "location": "PDF-S. 5, Rang 189",
           "extract": "Kreissparkasse Ahrweiler · Bad Neuenahr-Ahrweiler · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "group": "Öffentliche Förderinstitute und Verbundgesellschaften",
+      "relationship": "Trägerschaft und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-28",
+      "universe": "ISB, Bürgschaftsbank Rheinland-Pfalz, MBG und relevante gemeinsame Gesellschaften",
+      "reason": "Erfassung Paket 5; unabhängige Prüfung und Einarbeitung ausstehend; Einzelquoten weiterer Gesellschafter und einzelne Verbindungen offen.",
+      "institutions": [
+        "isb-rheinland-pfalz",
+        "buergschaftsbank-rheinland-pfalz",
+        "mbg-rheinland-pfalz",
+        "s-ifg",
+        "vc-rhein-neckar",
+        "vc-suedpfalz",
+        "vc-vorderpfalz",
+        "vc-mittelrhein",
+        "vc-region-trier",
+        "fib-rheinland-pfalz",
+        "tbg-technologie-beteiligung",
+        "sparkasse-trier-beteiligungsgesellschaft"
+      ],
+      "evidence": [
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 14 (PDF-S. 14) · Grundlagen des Konzerns",
+          "extract": "Die Investitions- und Strukturbank Rheinland-Pfalz (ISB) ist die Förderbank des Landes Rheinland-Pfalz in der Rechtsform einer Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH, Mainz · 29,41",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "rp-bb-2025",
+          "location": "Anhang S. 10 (PDF-S. 33) · Gesellschafter",
+          "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB), Mainz · 3.766.999,00 · 36,37%",
           "asOf": "2025-12-31"
         }
       ]
