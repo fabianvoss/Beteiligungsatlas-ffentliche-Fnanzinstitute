@@ -929,6 +929,22 @@
       ]
     },
     {
+      "id": "Biberach an der Riß",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8459, Satzart 60",
+          "extract": "08426021 · Biberach an der Riß, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8439, Satzart 40",
+          "extract": "08426 · Biberach · Biberach an der Riß"
+        }
+      ]
+    },
+    {
       "id": "Biblis",
       "land": "he",
       "evidence": [
@@ -1387,6 +1403,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2234",
           "extract": "03 · 3 · 59 · 0010 · 010 · Buxtehude, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Böblingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7015, Satzart 60",
+          "extract": "08115003 · Böblingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6996, Satzart 40",
+          "extract": "08115 · Böblingen · Böblingen"
         }
       ]
     },
@@ -2370,6 +2402,22 @@
       ]
     },
     {
+      "id": "Esslingen am Neckar",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7069, Satzart 60",
+          "extract": "08116019 · Esslingen am Neckar, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7039, Satzart 40",
+          "extract": "08116 · Esslingen · Esslingen am Neckar"
+        }
+      ]
+    },
+    {
       "id": "Euskirchen",
       "land": "nw",
       "evidence": [
@@ -2586,6 +2634,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3539",
           "extract": "05 · 9 · 70 · 0016 · 016 · Freudenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Freudenstadt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7831, Satzart 60",
+          "extract": "08237028 · Freudenstadt, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7818, Satzart 40",
+          "extract": "08237 · Freudenstadt · Freudenstadt"
         }
       ]
     },

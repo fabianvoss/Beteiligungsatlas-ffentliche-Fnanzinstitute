@@ -1,64 +1,84 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Grundgesamtheit abgeglichen; Erfassung der ersten Gruppe läuft.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Paket 1 erfasst (7/50), unabhängige Prüfung und Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
-[DSGV-Rangliste 2025](https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf): 50 Einträge mit Kürzel SVBW. Das [SVBW-Mitgliederverzeichnis](https://www.sv-bw.de/sparkassen-finanzgruppe/sparkassen-in-baden-wuerttemberg), die [Verbandspresse 2025/26](https://www.sv-bw.de/presse/pressemitteilungen/sparkassen-in-baden-wuerttemberg-staerken-ihr-kerngeschaeft-mit-digitalen-services-und-beratung) und [Landesinnenministerium](https://im.baden-wuerttemberg.de/de/land-kommunen/starke-kommunen/sparkassen) nennen ebenfalls 50. Die [Verbandskarte 30.06.2025](https://www.sv-bw.de/fileadmin/verband/dateien/presse/pressemitteilungen/2026/jahres-pk-2026/Sparkassen_Landkarte_A4.pdf) erklärt die BW-Bank als Sparkassenaufgabenträger in Stuttgart, keine separate Sparkasse. Die Namens-/Fusionsprüfung erfolgt je Paket. Geplante Zusammenschlüsse nach 2025 nicht vorziehen.
+[DSGV-Rangliste 2025](https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf): 50 Einträge mit Kürzel SVBW. Das [SVBW-Mitgliederverzeichnis](https://www.sv-bw.de/sparkassen-finanzgruppe/sparkassen-in-baden-wuerttemberg), die [Verbandspresse 2025/26](https://www.sv-bw.de/presse/pressemitteilungen/sparkassen-in-baden-wuerttemberg-staerken-ihr-kerngeschaeft-mit-digitalen-services-und-beratung) und [Landesinnenministerium](https://im.baden-wuerttemberg.de/de/land-kommunen/starke-kommunen/sparkassen) nennen ebenfalls 50. Die [Verbandskarte 30.06.2025](https://www.sv-bw.de/fileadmin/verband/dateien/presse/pressemitteilungen/2026/jahres-pk-2026/Sparkassen_Landkarte_A4.pdf) erklärt die BW-Bank als Sparkassenaufgabenträger in Stuttgart, keine separate Sparkasse. Die 50 Institutsüberschriften der aktuell abgerufenen offiziellen SVBW-Liste am 29.12.2026 einzeln mit allen 50 DSGV-Zeilen abgeglichen; lediglich Namensvarianten (Hegau-Bodensee, abgekürzte/missgeschriebene Hohenzollerische Landesbank, Pfullendorf-Messkirch). Keine zusätzliche oder fehlende Sparkasse. Zwei für den 1.1.2027 vorgesehene Fusionen (nicht auf 2025 vorziehen): [Offenburg/Ortenau und Kinzigtal zur Sparkasse Ortenau](https://www.sparkasse-kinzigtal.de/content/dam/myif/sk-haslach-zell/work/dokumente/Presse-center/2026_10_07_PM_SPK_Fusionsbeschluss.pdf?n=true), [Lörrach-Rheinfelden und Markgräflerland zur Sparkasse Dreiländereck](https://www.sparkasse-loerrach.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/information-zur-fusion.html), beide rechtliche Fusion 01.01.2027.
 
-| Paket | Rang | Institut | Sitz laut Rangliste | PDF-S. | Status |
-| --- | ---: | --- | --- | ---: | --- |
-| 1 | 261 | Bezirkssparkasse Reichenau | Reichenau | 6 | offen |
-| 1 | 132 | Hegau-Bodensee | Singen | 3 | offen |
-| 1 | 243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen | 6 | offen |
-| 1 | 58 | Kreissparkasse Biberach | Biberach/Riss | 2 | offen |
-| 1 | 26 | Kreissparkasse Böblingen | Böblingen | 1 | offen |
-| 1 | 21 | Kreissparkasse Esslingen-Nürtingen | Esslingen | 1 | offen |
-| 1 | 220 | Kreissparkasse Freudenstadt | Freudenstadt | 5 | offen |
-| 2 | 64 | Kreissparkasse Göppingen | Göppingen | 2 | offen |
-| 2 | 205 | Kreissparkasse Heidenheim | Heidenheim | 5 | offen |
-| 2 | 17 | Kreissparkasse Heilbronn | Heilbronn/N. | 1 | offen |
-| 2 | 18 | Kreissparkasse Ludwigsburg | Ludwigsburg | 1 | offen |
-| 2 | 60 | Kreissparkasse Ostalb | Aalen | 2 | offen |
-| 2 | 77 | Kreissparkasse Ravensburg | Ravensburg | 2 | offen |
-| 2 | 67 | Kreissparkasse Reutlingen | Reutlingen | 2 | offen |
-| 3 | 151 | Kreissparkasse Rottweil | Rottweil/N. | 4 | offen |
-| 3 | 113 | Kreissparkasse Tuttlingen | Tuttlingen | 3 | offen |
-| 3 | 59 | Kreissparkasse Tübingen | Tübingen | 2 | offen |
-| 3 | 30 | Kreissparkasse Waiblingen | Waiblingen | 1 | offen |
-| 3 | 219 | Sparkasse Baden-Baden Gaggenau | Baden-Baden | 5 | offen |
-| 3 | 91 | Sparkasse Bodensee | Friedrichshafen | 3 | offen |
-| 3 | 329 | Sparkasse Bonndorf-Stühlingen | Bonndorf | 8 | offen |
-| 4 | 301 | Sparkasse Bühl | Bühl | 7 | offen |
-| 4 | 290 | Sparkasse Engen-Gottmadingen | Engen | 7 | offen |
-| 4 | 39 | Sparkasse Freiburg-Nördlicher Breisgau | Freiburg i. Br. | 1 | offen |
-| 4 | 283 | Sparkasse Hanauerland | Kehl | 7 | offen |
-| 4 | 40 | Sparkasse Heidelberg | Heidelberg | 1 | offen |
-| 4 | 138 | Sparkasse Hochrhein | Waldshut-Tiengen | 4 | offen |
-| 4 | 285 | Sparkasse Hochschwarzwald | Titisee-Neustadt | 7 | offen |
-| 5 | 184 | Sparkasse Hohenlohekreis | Künzelsau | 5 | offen |
-| 5 | 25 | Sparkasse Karlsruhe | Karlsruhe | 1 | offen |
-| 5 | 256 | Sparkasse Kinzigtal | Haslach i. K. | 6 | offen |
-| 5 | 100 | Sparkasse Kraichgau | Bruchsal | 3 | offen |
-| 5 | 149 | Sparkasse Lörrach-Rheinfelden | Lörrach | 4 | offen |
-| 5 | 157 | Sparkasse Markgräflerland | Müllheim | 4 | offen |
-| 5 | 165 | Sparkasse Neckartal-Odenwald | Mosbach | 4 | offen |
-| 6 | 86 | Sparkasse Offenburg/Ortenau | Offenburg | 2 | offen |
-| 6 | 8 | Sparkasse Pforzheim Calw | Pforzheim | 1 | offen |
-| 6 | 311 | Sparkasse Pfullendorf-Messkirch | Pfullendorf | 8 | offen |
-| 6 | 232 | Sparkasse Rastatt-Gernsbach | Rastatt | 6 | offen |
-| 6 | 81 | Sparkasse Rhein Neckar Nord | Mannheim | 2 | offen |
-| 6 | 299 | Sparkasse Salem-Heiligenberg | Salem | 7 | offen |
-| 6 | 105 | Sparkasse Schwarzwald-Baar | Villingen-Schwenningen | 3 | offen |
-| 7 | 114 | Sparkasse Schwäbisch Hall - Crailsheim | Schwäbisch Hall | 3 | offen |
-| 7 | 326 | Sparkasse St. Blasien | St. Blasien | 8 | offen |
-| 7 | 267 | Sparkasse Staufen-Breisach | Staufen i. Br. | 7 | offen |
-| 7 | 148 | Sparkasse Tauberfranken | Tauberbischofsheim | 4 | offen |
-| 7 | 54 | Sparkasse Ulm | Ulm | 2 | offen |
-| 7 | 292 | Sparkasse Wiesental | Schopfheim | 7 | offen |
-| 7 | 327 | Sparkasse Wolfach | Wolfach | 8 | offen |
-| 8 | 129 | Sparkasse Zollernalb | Balingen | 3 | offen |
+| Paket | Rang | Institut                                          | Sitz laut Rangliste    | PDF-S. | Status                 |
+| ----- | ---: | ------------------------------------------------- | ---------------------- | -----: | ---------------------- |
+| 1     |  261 | Bezirkssparkasse Reichenau                        | Reichenau              |      6 | erfasst, Prüfung offen |
+| 1     |  132 | Hegau-Bodensee                                    | Singen                 |      3 | erfasst, Prüfung offen |
+| 1     |  243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen            |      6 | erfasst, Prüfung offen |
+| 1     |   58 | Kreissparkasse Biberach                           | Biberach/Riss          |      2 | erfasst, Prüfung offen |
+| 1     |   26 | Kreissparkasse Böblingen                          | Böblingen              |      1 | erfasst, Prüfung offen |
+| 1     |   21 | Kreissparkasse Esslingen-Nürtingen                | Esslingen              |      1 | erfasst, Prüfung offen |
+| 1     |  220 | Kreissparkasse Freudenstadt                       | Freudenstadt           |      5 | erfasst, Prüfung offen |
+| 2     |   64 | Kreissparkasse Göppingen                          | Göppingen              |      2 | offen                  |
+| 2     |  205 | Kreissparkasse Heidenheim                         | Heidenheim             |      5 | offen                  |
+| 2     |   17 | Kreissparkasse Heilbronn                          | Heilbronn/N.           |      1 | offen                  |
+| 2     |   18 | Kreissparkasse Ludwigsburg                        | Ludwigsburg            |      1 | offen                  |
+| 2     |   60 | Kreissparkasse Ostalb                             | Aalen                  |      2 | offen                  |
+| 2     |   77 | Kreissparkasse Ravensburg                         | Ravensburg             |      2 | offen                  |
+| 2     |   67 | Kreissparkasse Reutlingen                         | Reutlingen             |      2 | offen                  |
+| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | offen                  |
+| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | offen                  |
+| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | offen                  |
+| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | offen                  |
+| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | offen                  |
+| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | offen                  |
+| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | offen                  |
+| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | offen                  |
+| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | offen                  |
+| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | offen                  |
+| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | offen                  |
+| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | offen                  |
+| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | offen                  |
+| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | offen                  |
+| 5     |  184 | Sparkasse Hohenlohekreis                          | Künzelsau              |      5 | offen                  |
+| 5     |   25 | Sparkasse Karlsruhe                               | Karlsruhe              |      1 | offen                  |
+| 5     |  256 | Sparkasse Kinzigtal                               | Haslach i. K.          |      6 | offen                  |
+| 5     |  100 | Sparkasse Kraichgau                               | Bruchsal               |      3 | offen                  |
+| 5     |  149 | Sparkasse Lörrach-Rheinfelden                     | Lörrach                |      4 | offen                  |
+| 5     |  157 | Sparkasse Markgräflerland                         | Müllheim               |      4 | offen                  |
+| 5     |  165 | Sparkasse Neckartal-Odenwald                      | Mosbach                |      4 | offen                  |
+| 6     |   86 | Sparkasse Offenburg/Ortenau                       | Offenburg              |      2 | offen                  |
+| 6     |    8 | Sparkasse Pforzheim Calw                          | Pforzheim              |      1 | offen                  |
+| 6     |  311 | Sparkasse Pfullendorf-Messkirch                   | Pfullendorf            |      8 | offen                  |
+| 6     |  232 | Sparkasse Rastatt-Gernsbach                       | Rastatt                |      6 | offen                  |
+| 6     |   81 | Sparkasse Rhein Neckar Nord                       | Mannheim               |      2 | offen                  |
+| 6     |  299 | Sparkasse Salem-Heiligenberg                      | Salem                  |      7 | offen                  |
+| 6     |  105 | Sparkasse Schwarzwald-Baar                        | Villingen-Schwenningen |      3 | offen                  |
+| 7     |  114 | Sparkasse Schwäbisch Hall - Crailsheim            | Schwäbisch Hall        |      3 | offen                  |
+| 7     |  326 | Sparkasse St. Blasien                             | St. Blasien            |      8 | offen                  |
+| 7     |  267 | Sparkasse Staufen-Breisach                        | Staufen i. Br.         |      7 | offen                  |
+| 7     |  148 | Sparkasse Tauberfranken                           | Tauberbischofsheim     |      4 | offen                  |
+| 7     |   54 | Sparkasse Ulm                                     | Ulm                    |      2 | offen                  |
+| 7     |  292 | Sparkasse Wiesental                               | Schopfheim             |      7 | offen                  |
+| 7     |  327 | Sparkasse Wolfach                                 | Wolfach                |      8 | offen                  |
+| 8     |  129 | Sparkasse Zollernalb                              | Balingen               |      3 | offen                  |
 
 ## Folgepakete
 
 Acht serielle Sparkassenblöcke (7/7/7/7/7/7/7/1). Danach Bürgschaftsbank/MBG und L-Bank-Abgleich, LBBW-Mehrheitstöchter laut Anteilsbesitz 2025 (BW-Bank und Berlin Hyp bereits erfasste unselbstständige Einheiten), SV SparkassenVersicherung (bestehend, weitere Träger/Belege). Keine Aktivierung unvollständiger Landesdaten; erst unabhängige Prüfung und Einarbeitung je Block.
+
+## Paket 1 – sieben Institute, direkte Träger
+
+- [SVBW-Satzung 21.07.2020](https://www.sv-bw.de/fileadmin/verband/dateien/publikationen/rechtliche-grundlagen/SVBW_Satzung_21-07-2020-22.07.2020-SEBINGER.PDF), PDF-S. 5, § 2: Sparkassen und ihre Träger sind Mitglieder. § 3 Abs. 2: Stammkapitalanteile bei der Verschmelzung der Verbände zum 1.1.2001 festgeschrieben; spätere Stammkapitalausstattungen können je Kapitalart unterschiedliche Bemessungsstichtage haben. Die Anlage (PDF-S. 23 ff.) ist folglich kein allgemeiner 2025er Kapitalschlüssel. § 5 Abs. 1 und 2 (PDF-S. 6): Stammkapitalausstattung und Ausschüttungen an Mitgliedssparkassen. Direkt publizierte 2025er Kapitalanteile werden mit der publizierten Genauigkeit (zwei Dezimalstellen) erfasst; keine separate Aufschlüsselung je Kapitalart aus diesen Zahlen ableitbar. Kein Kapitalanteil der bloß kommunalen Verbandsmitglieder.
+- [§ 31 Abs. 6 SpG BW](https://www.landesrecht-bw.de/bsbw/?docId=jlr-NNLBW00007BDENN00000000054&query=JURISLINK%3A%22SparkG+BW+%C2%A7+31%22): Bei mehreren unmittelbaren Trägern bestimmt die Sparkassensatzung den Schlüssel möglicher Überschussabführung. Weder Verwaltungsratsmandate noch eine Einwohnerquote belegen Kapital-/Ausschüttungsansprüche. Keine künstliche Zwischenebene Zweckverband. Bei einem tatsächlich allein genannten Träger wird nur die Alleinträgerschaft, nicht ein Kapitalbetrag, erfasst.
+- **Reichenau**: [Impressum](https://www.spk-reichenau.de/de/home/toolbar/impressum.html?n=true&stref=footer) AöR/Reichenau. Die [freie Wiedergabe des Jahresabschlusses 2024](https://handelsregister.ai/de/o/bezirkssparkasse-reichenau-3ab4eeb6b2e54b8f9b122d88cfc2efb8), Lagebericht Abschnitt 1, und [zweite Wiedergabe](https://fusionbase.com/de/data/organization/3ab4eeb6b2e54b8f9b122d88cfc2efb8/Bezirkssparkasse%20Reichenau) nennen Gemeinden Allensbach und Reichenau als direkte Träger; das [amtliche Mitteilungsblatt Allensbach 15.10.2021](https://www.gemeinde-allensbach.de/fileadmin/Dateien/Website/Dateien/Mitteilungsblatt/2021/Nr._41_vom_15.10.2021.pdf), PDF-S. 11, bestätigt mehrere Trägergemeinden. Die 2020er Satzungsänderung des § 2 ist in [öffentlicher Registerwiedergabe](https://www.companyhouse.de/Bezirkssparkasse-Reichenau-Reichenau) dokumentiert. Die Bankseite [Offenlegungsbericht 2024](https://www.spk-reichenau.de/content/dam/myif/spk-reichenau/work/download/de/Offenlegungsbericht%20CRR%202024.pdf?n=true) enthält keinen Trägerschlüssel oder Verbandsanteil. [Allensbach Beteiligungsbericht](https://ratsinfo.allensbach.de/bi/getfile.asp?id=16572&type=do) betrifft privatrechtliche Beteiligungen, dort die Sparkasse in anderer Funktion. Gemeinde-Reichenau-Wirtschaftsverzeichnis, Amtsblatt/RIS-Suchindex, Jahresabschluss/Unternehmensregister-Suche und Bank-Preis-/Hinweisseite ohne aktuelle frei abrufbare Trägersatzung oder 2025er Anhang; Registerindex meldet zwar Veröffentlichung 20.08.2026, stellt in offenem Text aber 2024 dar. Dessen 0,18 % SVBW nicht fortgeschrieben. Beide Träger, aber keine anteilige Gewinnquote; Primärlücke explizit.
+- **Hegau-Bodensee**: [Bank-Geschäftsbericht 2025](https://www.sparkasse-hegau-bodensee.de/content/dam/myif/spk-hegau-bodensee/work/dokumente/pdf/preise-leistungen/Geschaeftsbericht.pdf?n=true), PDF-S. 3, 14 direkte Träger: Städte Singen, Radolfzell, Stockach und Gemeinden Bodman-Ludwigshafen, Eigeltingen, Gaienhofen, Moos, Mühlingen, Öhningen, Orsingen-Nenzingen, Rielasingen-Worblingen, Steißlingen, Volkertshausen, Hohenfels (auch außerhalb Geschäftsbezirk). PDF-S. 56 SVBW 1,44 %, LBBW 0,01 %, SVB Nr. 5 10,52 %, Nr. 10 15,99 %. [Satzungsänderungsbekanntmachung 2025](https://www.sparkasse-hegau-bodensee.de/content/dam/myif/spk-hegau-bodensee/work/dokumente/pdf/allgemein/pdf-spk-hebo/ihre-sparkasse/2025-12_Mitteilung%20%C3%BCber%20%C3%84nderung%20der%20Satzung%20der%20Sparkasse%20Hegau.pdf?n=true) verweist auf Einsicht vor Ort. Freie Vollsatzung, kommunale Beteiligungsberichte, Satzungs-/Gewinnverteilungssuche ohne konkreten Schlüssel. Hohenfels nicht wegen des Geschäftsbezirks weglassen.
+- **Sigmaringen**: [Bank-Impressum](https://www.ksk-sigmaringen.de/de/home/toolbar/impressum.html?n=true&stref=footer) Name, Rechtsform, Sitz. [Registertext-Wiedergabe 2024](https://fusionbase.com/de/data/organization/364465966c1c9a5e806698fb1a3617e6/Hohenzollerische%20Landesbank%20Kreissparkasse%20Sigmaringen), Lagebericht Grundlagen, nennt Landkreis Sigmaringen allein; [Wiedergabe des Offenlegungsberichts 2020](https://de.readkong.com/page/bericht-der-hohenzollerischen-landesbank-kreissparkasse-6307486) bestätigt historische Trägerangabe. Aktueller [Offenlegungsbericht 2024](https://www.ksk-sigmaringen.de/content/dam/myif/ksk-sigmaringen/work/dokumente/pdf/allgemein/Offenlegungsbericht%202024.pdf?n=true) enthält keine Träger-/SVBW-Quote. Kreis-Website, Beteiligungsbericht und Satzungs-/Registersuche ohne 2025er Original oder frei zugängliche geltende Satzung; 2024er 1,2 % SVBW nicht fortgeschrieben. Trägerschaft als ältere, nicht widersprochene Registertext-Angabe; Primärlücke offen.
+- **Biberach**: [Originalabschluss 2025](https://www.ksk-bc.de/content/dam/myif/ksk-biberach/work/dokumente/pdf/allgemein/ihre-sparkasse/Geschaeftsbericht2025_KSKBC.pdf?n=true) PDF-S. 22 Landkreis Biberach alleiniger Träger, Sitz Biberach an der Riß und AöR; PDF-S. 14 SVBW 1,89 %, LBBW 0,12 %, SVB Nr. 4 13,02 %.
+- **Böblingen**: [Kreistag-Originalabschluss 2025](https://service.lrabb.de/bi/getfile.asp?id=77223&type=do), [Sitzungsvorlage](https://service.lrabb.de/bi/vo0050.asp?__kvonr=10951), PDF-S. 33 Landkreis Böblingen alleiniger Träger, Sitz Böblingen, AöR; PDF-S. 28 SVBW 3,92 %, LBBW 0,26 %, SVB Nr. 1 16,28 %.
+- **Esslingen-Nürtingen**: [Bank-Satzung (01/2021)](https://www.ksk-es.de/content/dam/myif/ksk-esslingen-nuertingen/work/dokumente/ihre-sparkasse/ueber-uns/satzung.pdf?n=true), PDF-S. 1 § 1 Abs. 1 Sitz Esslingen am Neckar/AöR, § 2 Abs. 1 Landkreis Esslingen alleiniger Träger. [2023 Nachhaltigkeitsbericht](https://www.ksk-es.de/content/dam/myif/ksk-esslingen-nuertingen/work/dokumente/pdf/allgemein/nachhaltigkeitsbericht.pdf#page=8) 5,08 % SVBW; gleicher Wert 2024 in [Registertext-Wiedergabe](https://handelsregister.ai/de/o/kreissparkasse-esslingen-nurtingen-a31c2babe6daebbd95d83e851b693757). Registerindex nennt 2025er Abschluss (20.08.2026), öffentlich lesbarer Text jedoch 2024. Bank-Zahlenblatt 2025, Nachhaltigkeitsberichte, Landkreis/RIS-/Registersuche ohne 2025er Vollanhang: Quote offen.
+- **Freudenstadt**: [Bank-Geschäftsbericht 2025](https://www.ksk-fds.de/content/dam/myif/ksk-freudenstadt/work/dokumente/pdf/allgemein/geschaeftsbericht_2025.pdf?stref=iconbox) PDF-S. 4 Landkreis Freudenstadt alleiniger Träger, AöR; Gemeinde Bad Rippoldsau/Schapbach lediglich aus Satzungsgebiet ausgenommen, kein anderer Träger. PDF-S. 42 SVBW 1,15 %, LBBW 0,08 %, SVB Nr. 5 10,39 %.
+
+21 kommunale Institutsidentitäten, 7 Sparkassen, 49 Beziehungen (7 Mitgliedssparkassen, 21 unmittelbare Trägerschaften und 21 kommunale SVBW-Mitgliedschaften); in Bayern/RLP/NRW und anderen aktiven Landesdateien kein identischer Datensatz gefunden. Keine zusätzlichen LBBW-Kapitalbeziehungen oder SVB-Einzeltöchter vor dem separaten Verbundpaket; die vier publizierten 2025er Aufschlüsselungen oben sind konkrete Ansatzpunkte dafür. Drei Sparkassen-SVBW-Quoten 2025 offen; 16 individuelle mögliche Gewinnanteile der beiden Mehrträgersparkassen offen (kein Kapital-/Gewinnwert geschätzt). Die ältere Trägerangabe für Reichenau/Sigmaringen muss unabhängig nachgeprüft werden; falls die Primärbeleglage nicht reicht, als Lücke dokumentieren statt unbesehen veröffentlichen.
+
+Sitze aus Original-ZIP GV100AD_31122025: Satzart 60 AGS 8-stellig, Zeilen 7015, 7069, 7831, 8139, 8141, 8143, 8148–8155 (außer 8156), 8157–8158, 8160–8162, 8459 und 8609. Satzart 40 Kreiskennungen 6996, 7039, 7818, 8439, 8582. Jeweilige extrahierte Orts-/Kreisnamen und Kreisverwaltungssitze maschinell gegen die Originalzeile geprüft, keine legacy 12-stellige Gemeinde-Kodierung neu eingeführt. Bank- und Kommunalsitze getrennt belegt.
+
+**Nächste Übergabe: Paket 2** Göppingen, Heidenheim, Heilbronn, Ludwigsburg, Ostalb, Ravensburg, Reutlingen. Vor weiterer Integration unabhängige Paket-1-Belegprüfung und Korrekturen insbesondere Reichenau/Sigmaringen; Entwurf nicht aktivieren. Vor Veröffentlichung #160 / #159 und Vorgänger berücksichtigen.
+
+Domänenprüfung: temporäre lokale Kopie des echten Modellimports mit BW-Fragment und SVBW-Strukturstatus `teilweise` erfolgreich (ohne diesen Status erwarteter Domänenfehler; bei Gesamtaktivierung in LBBW-Daten einmalig umstellen). Kein Code oder Test geändert.
