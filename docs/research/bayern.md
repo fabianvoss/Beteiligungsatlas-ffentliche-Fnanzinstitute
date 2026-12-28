@@ -43,13 +43,13 @@
 | 5     |  199 | Sparkasse Landsberg-Dießen                                  | Landsberg               |      5 | geprüft |
 | 5     |   92 | Sparkasse Landshut                                          | Landshut                |      3 | geprüft |
 | 5     |   29 | Sparkasse Mainfranken Würzburg                              | Würzburg                |      1 | geprüft |
-| 6     |   75 | Sparkasse Mittelfranken-Süd                                 | Roth                    |      2 | erfasst |
-| 6     |  215 | Sparkasse Neu-Ulm-Illertissen                               | Neu-Ulm                 |      5 | erfasst |
-| 6     |  171 | Sparkasse Neumarkt-Parsberg                                 | Neumarkt Oberpf.        |      4 | erfasst |
-| 6     |   85 | Sparkasse Niederbayern Mitte                                | Straubing               |      2 | erfasst |
-| 6     |  144 | Sparkasse Nordschwaben                                      | Dillingen               |      4 | erfasst |
-| 6     |   20 | Sparkasse Nürnberg                                          | Nürnberg                |      1 | erfasst |
-| 6     |   93 | Sparkasse Oberland                                          | Weilheim                |      3 | erfasst |
+| 6     |   75 | Sparkasse Mittelfranken-Süd                                 | Roth                    |      2 | geprüft |
+| 6     |  215 | Sparkasse Neu-Ulm-Illertissen                               | Neu-Ulm                 |      5 | geprüft |
+| 6     |  171 | Sparkasse Neumarkt-Parsberg                                 | Neumarkt Oberpf.        |      4 | geprüft |
+| 6     |   85 | Sparkasse Niederbayern Mitte                                | Straubing               |      2 | geprüft |
+| 6     |  144 | Sparkasse Nordschwaben                                      | Dillingen               |      4 | geprüft |
+| 6     |   20 | Sparkasse Nürnberg                                          | Nürnberg                |      1 | geprüft |
+| 6     |   93 | Sparkasse Oberland                                          | Weilheim                |      3 | geprüft |
 | 7     |  240 | Sparkasse Oberpfalz Nord                                    | Weiden                  |      6 | offen   |
 | 7     |  123 | Sparkasse Passau                                            | Passau                  |      3 | offen   |
 | 7     |  250 | Sparkasse Pfaffenhofen                                      | Pfaffenhofen            |      6 | offen   |
@@ -66,7 +66,7 @@
 
 ## Übergabe
 
-Nächster Schritt: Erfassung Paket 6 (Mittelfranken-Süd, Neu-Ulm-Illertissen, Neumarkt-Parsberg, Niederbayern Mitte, Nordschwaben, Nürnberg, Oberland). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
+Nächster Schritt: Erfassung Paket 7 (Oberpfalz Nord, Passau, Pfaffenhofen, Regen-Viechtach, Regensburg, Rosenheim-Bad Aibling, Rottal-Inn). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
 
 ## Paket 1 – ursprüngliche Erfassung und Belegprüfung
 
@@ -257,3 +257,16 @@ Weitere Erfassung läuft; keine Teilaktivierung.
 - Oberland: [amtliche Satzung 2022](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2022/15_270522.pdf) PDF-S. 7 und 10, § 11 Abs. 2 27,9/27,8/21,6/10,1/7,6/5,0, sechs Mitglieder, Verbandssitz Weilheim. [Kreis-Beteiligungsbericht 2025](https://www.weilheim-schongau.de/media/8152/beteiligungsbericht-2025final.pdf) direkt geladen, PDF-S. 49 bestätigt Trägerzweckverband, 2024er Zahlen. [Kreis-RIS 2026](https://buergerinfo.landkreis-gap.de/si0056.php?__ksinr=539) verweist weiterhin auf Satzung 2022.
 
 42 von 55 Sparkassen erfasst, davon 35 unabhängig geprüft. 45 neue Gewinnanteile, acht offene Gewinnanteile (Neu-Ulm und Neumarkt), fünf offene einzelne SVB-Klassenwerte, zwei offene Verbandssitze. Klassengruppen I/II nicht zusammenrechnen (#161). Gezielte Suche nach Jahresabschlüssen 2025 auf Bankseiten sowie Amtsblatt, Beteiligungsberichten und RIS ergab die genannten Fundstellen; Registertrefferlisten und Seitenbilder verbleibender Abschlüsse in unabhängiger Nachsuche prüfen; keine exhaustive Auswertung behauptet. GV100AD achtstellige AGS aus EF3 `row[10:18]`. Nächster Schritt: unabhängige Belegprüfung, danach Einarbeitung und Paket 7. Keine Teilaktivierung.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 6 (28.12.2026)
+
+Alle 45 Gewinnanteile amtlich bestätigt (Mittelfranken-Süd 14, Niederbayern Mitte 6, Nordschwaben 13, Nürnberg 6, Oberland 6). Alle 1.064 GV100AD-Auszüge anhand Original-ZIP einschließlich Code, Satzart, Name und Zeile erneut unabhängig geprüft: keine Abweichung. Heidenheim und Monheim korrekt Bayern zugeordnet.
+
+- Mittelfranken-Süd: Originalsatzung vom 10.07.2025, Genehmigung 08.07.2025, Bekanntmachung 22.07.2025, veröffentlicht 15.08.2025, in Kraft zum Ablauf 31.08.2025. Gewinnschlüssel PDF-S. 7 bestätigt. Jahresabschluss 2025 PDF-S. 13 bestätigt I 2,557 %, II 3,163 % separat.
+- Neu-Ulm-Illertissen: Originalabschluss 2025 PDF-S. 12 Klassen I 1,2 %, II 1,9 %, tatsächliches Seitenbild mittels OCR geprüft. PDF-S. 34 bestätigt beide Banksitze und vier Mitglieder. Keine Gesamtquote (#161).
+- Nordschwaben: Originalsatzung vom 04.10.2024, Amtsblatt veröffentlicht 05.11.2024, PDF-S. 2 bestätigt Fusion und Beitritte; Nürnberg Satzung vom 21.04.2023, veröffentlicht 15.09.2023. Niederbayern Mitte Amtsblatt 23.03.2007 und Oberland 27.05.2022.
+- Neumarkt: [amtliche Änderung der Verbandssatzung](https://www.ropf.de/mam/service/regierungsamtsblatt/2023/r2023_14_.pdf) vom 30.06.2023, S. 216/PDF-S. 4, Amtsblatt vom 13.12.2023 (Titelblatt), direkt geprüft. Grundsatzung vom 16.09.1996; Änderung nur § 8 Abs. 2 Buchst. a. Haushalt 2025 S. 475/PDF-S. 480 nennt Gewährträger 48/38/9,33/4,67 %, kein Nachweis von Gewinnbezugsrechten. Die vier aktiven Quoten bleiben deshalb offen.
+
+Acht Gewinnanteile (Neu-Ulm und Neumarkt), zwei Verbandssitze und fünf SVB-Klassenpaare bleiben offen. Nürnberger Lagebericht 2025 nennt keine Klassenwerte, verweist auf den Anhang; weitere aktuelle Vollabschlüsse gezielt gesucht, nicht direkt gefunden. Registertrefferlisten konnten in der unabhängigen Prüfung nicht vollständig live verifiziert werden. Keine exhaustive Negativsuche behauptet, keine Sicherheitsabfrage gelöst oder umgangen. Klassen I/II weiterhin getrennt als Kontext (#161).
+
+42 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 155 Gewinnanteile und 175 neue Ortsbelege. Nächster Schritt: Paket 7 (Oberpfalz Nord, Passau, Pfaffenhofen, Regen-Viechtach, Regensburg, Rosenheim-Bad Aibling, Rottal-Inn). Keine Teilaktivierung.

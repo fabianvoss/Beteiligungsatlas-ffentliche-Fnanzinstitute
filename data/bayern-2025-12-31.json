@@ -592,8 +592,8 @@
       "title": "Satzung des Zweckverbandes Sparkasse Mittelfranken-Süd",
       "publisher": "Regierung von Mittelfranken",
       "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/mfrabl_8_2025.pdf",
-      "version": "2025-07-08",
-      "published": "2025-07-22",
+      "version": "2025-07-10",
+      "published": "2025-08-15",
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -637,7 +637,7 @@
       "publisher": "Regierung von Niederbayern",
       "url": "https://regierung.niederbayern.bayern.de/mam/service/veroeffentlichungen/amtsblatt/rabl_rnb_2007_04.pdf",
       "version": "2007-03-02",
-      "published": null,
+      "published": "2007-03-23",
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -647,8 +647,8 @@
       "title": "Satzung des Zweckverbands Sparkasse Nordschwaben",
       "publisher": "Regierung von Schwaben",
       "url": "https://www.regierung.schwaben.bayern.de/mam/service/veroeff/rabl2024/amtsblatt_rvs_2024_17-bf.pdf",
-      "version": null,
-      "published": null,
+      "version": "2024-10-04",
+      "published": "2024-11-05",
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -658,8 +658,8 @@
       "title": "Satzung des Zweckverbands Sparkasse Nürnberg",
       "publisher": "Regierung von Mittelfranken",
       "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/rabl_2023_09.pdf",
-      "version": null,
-      "published": null,
+      "version": "2023-04-21",
+      "published": "2023-09-15",
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -670,7 +670,18 @@
       "publisher": "Regierung von Oberbayern",
       "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2022/15_270522.pdf",
       "version": "2022-04-25",
-      "published": null,
+      "published": "2022-05-27",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-nm-zv-2023",
+      "title": "Satzung zur Änderung der Satzung des Zweckverbands der Sparkasse Neumarkt i.d.OPf. – Parsberg vom 30. Juni 2023",
+      "publisher": "Regierung der Oberpfalz",
+      "url": "https://www.ropf.de/mam/service/regierungsamtsblatt/2023/r2023_14_.pdf",
+      "version": "2023-06-30",
+      "published": "2023-12-13",
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -7508,7 +7519,13 @@
           "extract": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "by-nm-zv-2023",
+          "location": "S. 216 (PDF-S. 4), § 1",
+          "extract": "§ 8 Abs. 2 a) erhält folgende Fassung:"
+        }
+      ],
       "type": "Sparkassenzweckverband"
     },
     {
@@ -16865,7 +16882,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "42 von 55 Sparkassen erfasst, davon 35 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "42 von 55 Sparkassen erfasst, davon 42 unabhängig geprüft und eingearbeitet; getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
