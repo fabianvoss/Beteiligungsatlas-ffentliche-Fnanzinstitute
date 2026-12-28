@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Schleswig-Holstein mit Trägern und Aktionären · Anteile am Stammkapital des SGVSH · IB.SH · öffentliche Versicherer mit Sitz in Kiel",
   "gaps": "In Schleswig-Holstein sind nachgeordnete Zweckverbände nur teilweise und mehrere Verbandssatzungen nicht gefunden.",
   "sources": [
@@ -400,6 +400,17 @@
       "retrieved": "2026-12-24",
       "to": null,
       "from": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1004,6 +1015,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eutin",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 435, Satzart 40",
+            "extract": "01055 · Ostholstein · Eutin"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1020,6 +1041,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Oldesloe",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1222, Satzart 40",
+            "extract": "01062 · Stormarn · Bad Oldesloe"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1073,6 +1104,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Elmshorn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 493, Satzart 40",
+            "extract": "01056 · Pinneberg · Elmshorn"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1089,6 +1130,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Uetersen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 558, Satzart 60",
+            "extract": "010560490049 · Uetersen, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1105,6 +1156,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Segeberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 987, Satzart 40",
+            "extract": "01060 · Segeberg · Bad Segeberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1121,6 +1182,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neumünster",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13, Satzart 60",
+            "extract": "010040000000 · Neumünster, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1174,6 +1245,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Husum",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 288, Satzart 40",
+            "extract": "01054 · Nordfriesland · Husum"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1190,6 +1271,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schleswig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 845, Satzart 40",
+            "extract": "01059 · Schleswig-Flensburg · Schleswig"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1206,6 +1297,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Friedrichstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 328, Satzart 60",
+            "extract": "010540330033 · Friedrichstadt, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1222,6 +1323,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Husum",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 346, Satzart 60",
+            "extract": "010540560056 · Husum, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1238,6 +1349,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schleswig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 906, Satzart 60",
+            "extract": "010590750075 · Schleswig, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1254,6 +1375,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Tönning",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 409, Satzart 60",
+            "extract": "010541380138 · Tönning, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1270,6 +1401,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sylt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 434, Satzart 60",
+            "extract": "010541680168 · Sylt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1303,6 +1444,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Flensburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4, Satzart 60",
+            "extract": "010010000000 · Flensburg, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1366,6 +1517,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7, Satzart 60",
+            "extract": "010020000000 · Kiel, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1433,6 +1594,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plön",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 561, Satzart 40",
+            "extract": "01057 · Plön · Plön"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1449,6 +1620,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Preetz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 632, Satzart 60",
+            "extract": "010570620062 · Preetz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1465,6 +1646,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 660, Satzart 40",
+            "extract": "01058 · Rendsburg-Eckernförde · Rendsburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1564,6 +1755,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Elmshorn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 524, Satzart 60",
+            "extract": "010560150015 · Elmshorn, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1580,6 +1781,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wedel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 559, Satzart 60",
+            "extract": "010560500050 · Wedel, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1596,6 +1807,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Ratzeburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 139, Satzart 40",
+            "extract": "01053 · Herzogtum Lauenburg · Ratzeburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1667,6 +1888,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Büdelsdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 709, Satzart 60",
+            "extract": "010580340034 · Büdelsdorf, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1700,6 +1931,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 805, Satzart 60",
+            "extract": "010581350135 · Rendsburg, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

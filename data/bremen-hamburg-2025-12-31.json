@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen, Förderbanken und Feuerkasse in Bremen und Hamburg",
   "gaps": "In Bremen und Hamburg sind Stimm- und Organrechte sowie der HSGV-Anteil der Weser-Elbe Sparkasse nicht erfasst.",
   "sources": [
@@ -279,6 +279,17 @@
       "retrieved": "2026-12-24",
       "to": null,
       "from": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -511,6 +522,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2743, Satzart 60",
+            "extract": "040110000000 · Bremen, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -526,6 +547,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bremerhaven",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2746, Satzart 60",
+            "extract": "040120000000 · Bremerhaven, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {

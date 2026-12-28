@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "scope": "Sparkassen, Träger und öffentliche Finanzinstitute im Saarland.",
   "gaps": "Offen: Einzelanteile am SVSaar, vollständige Aktionärsstruktur der SIKB und VBG sowie Einzelquoten weiterer Verbundbeteiligungen; Fortgeltung historischer Anteile und weitere Mitgesellschafter.",
   "sources": [
@@ -333,6 +333,17 @@
       "retrieved": "2026-12-27",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -455,6 +466,16 @@
           "extract": "Träger: Landkreis Saarlouis,"
         }
       ],
+      "seats": {
+        "value": "Saarlouis",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12545, Satzart 40",
+            "extract": "10044 · Saarlouis · Saarlouis, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -505,6 +526,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Merzig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12513, Satzart 40",
+            "extract": "10042 · Merzig-Wadern · Merzig, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -554,6 +585,16 @@
           "extract": "Träger: Saarpfalz-Kreis,"
         }
       ],
+      "seats": {
+        "value": "Homburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12572, Satzart 40",
+            "extract": "10045 · Saarpfalz-Kreis · Homburg, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -675,6 +716,16 @@
           "extract": "Träger: Landkreis St. Wendel,"
         }
       ],
+      "seats": {
+        "value": "St. Wendel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12587, Satzart 40",
+            "extract": "10046 · St. Wendel · St. Wendel, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -691,6 +742,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12492, Satzart 40",
+            "extract": "10041 · Regionalverband Saarbrücken · Saarbrücken, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -707,6 +768,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12503, Satzart 60",
+            "extract": "100411000100 · Saarbrücken, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -723,6 +794,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Völklingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12512, Satzart 60",
+            "extract": "100415190519 · Völklingen, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -739,6 +820,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Ottweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12530, Satzart 40",
+            "extract": "10043 · Neunkirchen · Ottweiler"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -755,6 +846,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neunkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12541, Satzart 60",
+            "extract": "100431140114 · Neunkirchen, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {

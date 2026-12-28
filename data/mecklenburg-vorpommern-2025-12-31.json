@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Mecklenburg-Vorpommern mit unmittelbaren Trägern · Anteile an OSV und SZV, soweit veröffentlicht · LFI M-V · Bürgschaftsbank und MBG",
   "gaps": "In Mecklenburg-Vorpommern sind die Anteile an zwei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
   "sources": [
@@ -290,6 +290,17 @@
       "retrieved": "2026-12-24",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -830,6 +841,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Parchim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13922, Satzart 40",
+            "extract": "13076 · Ludwigslust-Parchim · Parchim"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -846,6 +867,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13242, Satzart 60",
+            "extract": "130040000000 · Schwerin, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -862,6 +893,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neubrandenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13243, Satzart 40",
+            "extract": "13071 · Mecklenburgische Seenplatte · Neubrandenburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -878,6 +919,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neubrandenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13351, Satzart 60",
+            "extract": "130711070107 · Neubrandenburg, Vier-Tore-Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -894,6 +945,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Güstrow",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13410, Satzart 40",
+            "extract": "13072 · Landkreis Rostock · Güstrow"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -910,6 +971,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rostock",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13239, Satzart 60",
+            "extract": "130030000000 · Rostock, Hanse- und Universitätsstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -926,6 +997,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stralsund",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13546, Satzart 40",
+            "extract": "13073 · Vorpommern-Rügen · Stralsund"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -942,6 +1023,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Greifswald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13764, Satzart 40",
+            "extract": "13075 · Vorpommern-Greifswald · Greifswald"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -958,6 +1049,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Greifswald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13817, Satzart 60",
+            "extract": "130750390039 · Greifswald, Universitäts- und Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -974,6 +1075,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stralsund",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13649, Satzart 60",
+            "extract": "130730880088 · Stralsund, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -990,6 +1101,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wismar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13668, Satzart 40",
+            "extract": "13074 · Nordwestmecklenburg · Wismar"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1006,6 +1127,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wismar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13756, Satzart 60",
+            "extract": "130740870087 · Wismar, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

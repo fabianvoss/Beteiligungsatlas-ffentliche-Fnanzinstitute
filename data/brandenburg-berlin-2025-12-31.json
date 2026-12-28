@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Brandenburg mit Trägern, ILB, IBB, Feuersozietät, Bürgschaftsbanken und MBG Berlin-Brandenburg",
   "gaps": "In Brandenburg sind die Anteile an den Zweckverbänden nicht, die Anteile am OSV zum Stichtag nur für zwei Sparkassen belegt.",
   "sources": [
@@ -289,6 +289,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -343,6 +354,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neuruppin",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12989, Satzart 40",
+            "extract": "12068 · Ostprignitz-Ruppin · Neuruppin"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -396,6 +417,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Perleberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13081, Satzart 40",
+            "extract": "12070 · Prignitz · Perleberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -449,6 +480,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Seelow",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12798, Satzart 40",
+            "extract": "12064 · Märkisch-Oderland · Seelow"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -502,6 +543,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schwedt/Oder",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13226, Satzart 60",
+            "extract": "120735325051 · Schwedt/Oder, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -562,6 +613,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Prenzlau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13190, Satzart 40",
+            "extract": "12073 · Uckermark · Prenzlau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -616,6 +677,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eberswalde",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12621, Satzart 40",
+            "extract": "12060 · Barnim · Eberswalde"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -670,6 +741,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Herzberg/Elster",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12711, Satzart 40",
+            "extract": "12062 · Elbe-Elster · Herzberg/Elster"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -724,6 +805,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Senftenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12897, Satzart 40",
+            "extract": "12066 · Oberspreewald-Lausitz · Senftenberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -806,6 +897,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lübben(Spreewald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12657, Satzart 40",
+            "extract": "12061 · Dahme-Spreewald · Lübben(Spreewald)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -822,6 +923,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rathenow",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12758, Satzart 40",
+            "extract": "12063 · Havelland · Rathenow"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -838,6 +949,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Oranienburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12862, Satzart 40",
+            "extract": "12065 · Oberhavel · Oranienburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -854,6 +975,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Belzig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13023, Satzart 40",
+            "extract": "12069 · Potsdam-Mittelmark · Bad Belzig"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -870,6 +1001,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Luckenwalde",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13160, Satzart 40",
+            "extract": "12072 · Teltow-Fläming · Luckenwalde"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -886,6 +1027,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Brandenburg an der Havel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12611, Satzart 60",
+            "extract": "120510000000 · Brandenburg an der Havel, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -902,6 +1053,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12620, Satzart 60",
+            "extract": "120540000000 · Potsdam, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -988,6 +1149,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Beeskow",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12934, Satzart 40",
+            "extract": "12067 · Oder-Spree · Beeskow"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1003,6 +1174,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Frankfurt (Oder)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12617, Satzart 60",
+            "extract": "120530000000 · Frankfurt (Oder), Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1090,6 +1271,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Forst(Lausitz)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13119, Satzart 40",
+            "extract": "12071 · Spree-Neiße · Forst(Lausitz)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1106,6 +1297,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Cottbus/Chóśebuz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12614, Satzart 60",
+            "extract": "120520000000 · Cottbus/Chóśebuz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

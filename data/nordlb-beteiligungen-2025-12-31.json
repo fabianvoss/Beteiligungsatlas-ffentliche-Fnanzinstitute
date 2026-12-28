@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "scope": "Weitere Beteiligungen rund um NORD/LB und HanBG",
   "gaps": "Beteiligungen rund um NORD/LB und HanBG sind nur erfasst, soweit ein Aufnahmekriterium belegt ist. Weitere Ebenen, Stimmrechte und Organrechte bleiben offen.",
   "sources": [
@@ -125,6 +125,17 @@
       "retrieved": "2026-12-23",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -732,6 +743,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ni",
+      "short": "Land Niedersachsen",
+      "name": "Land Niedersachsen",
+      "kind": "Land",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "Land Niedersachsen"
+        }
+      ],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1298, Satzart 10",
+            "extract": "03 · Niedersachsen · Hannover"
+          }
+        ]
+      },
+      "structure": "entfällt"
     }
   ],
   "relationships": [

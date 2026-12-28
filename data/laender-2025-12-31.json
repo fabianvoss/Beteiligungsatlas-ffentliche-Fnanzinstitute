@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "scope": "Alle 16 Länder und ihre regionalen Zuständigkeitsgebiete",
   "gaps": "Die Ländergrundgesamtheit ist abgeglichen. Die Übersicht markiert die noch nicht abschließend erforschten Beziehungsarten je Land und Institut.",
   "sources": [
@@ -69,6 +69,17 @@
       "retrieved": "2026-12-22",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -90,6 +101,16 @@
           "extract": "Land Berlin"
         }
       ],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12604, Satzart 10",
+            "extract": "11 · Berlin · Berlin"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -110,6 +131,16 @@
           "extract": "Land Brandenburg"
         }
       ],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12608, Satzart 10",
+            "extract": "12 · Brandenburg · Potsdam"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -130,6 +161,16 @@
           "extract": "Freie Hansestadt Bremen"
         }
       ],
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2740, Satzart 10",
+            "extract": "04 · Bremen · Bremen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -150,6 +191,16 @@
           "extract": "Freie und Hansestadt Hamburg"
         }
       ],
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1294, Satzart 10",
+            "extract": "02 · Hamburg · Hamburg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -170,6 +221,16 @@
           "extract": "Land Mecklenburg-Vorpommern"
         }
       ],
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 13233, Satzart 10",
+            "extract": "13 · Mecklenburg-Vorpommern · Schwerin"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -190,6 +251,16 @@
           "extract": "Land Nordrhein-Westfalen"
         }
       ],
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2747, Satzart 10",
+            "extract": "05 · Nordrhein-Westfalen · Düsseldorf"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -210,6 +281,16 @@
           "extract": "Freistaat Sachsen"
         }
       ],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14085, Satzart 10",
+            "extract": "14 · Sachsen · Dresden"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -230,6 +311,16 @@
           "extract": "Land Schleswig-Holstein"
         }
       ],
+      "seats": {
+        "value": "Kiel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1, Satzart 10",
+            "extract": "01 · Schleswig-Holstein · Kiel"
+          }
+        ]
+      },
       "structure": "entfällt"
     }
   ],

@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Sachsen mit Trägern, Sachsen-Finanzgruppe, Sparkassen-Versicherung Sachsen, Sächsische Aufbaubank, Bürgschaftsbank und MBG",
   "gaps": "In Sachsen sind die Anteile an Zweckverbänden, Sachsen-Finanzgruppe, OSV und Beteiligungsgesellschaft der Sparkassen nur teilweise belegt.",
   "sources": [
@@ -265,6 +265,17 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
       "from": null,
       "to": null
     }
@@ -645,6 +656,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bautzen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14417, Satzart 40",
+            "extract": "14625 · Bautzen · Bautzen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -660,6 +681,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Annaberg-Buchholz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14090, Satzart 40",
+            "extract": "14521 · Erzgebirgskreis · Annaberg-Buchholz"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -675,6 +706,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Freiberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14196, Satzart 40",
+            "extract": "14522 · Mittelsachsen · Freiberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -690,6 +731,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meißen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14600, Satzart 40",
+            "extract": "14627 · Meißen · Meißen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -705,6 +756,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Borna",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14717, Satzart 40",
+            "extract": "14729 · Leipzig · Borna"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -720,6 +781,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leipzig",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14716, Satzart 60",
+            "extract": "147130000000 · Leipzig, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -735,6 +806,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Torgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14774, Satzart 40",
+            "extract": "14730 · Nordsachsen · Torgau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -750,6 +831,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14089, Satzart 60",
+            "extract": "145110000000 · Chemnitz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -765,6 +856,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Zwickau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14356, Satzart 40",
+            "extract": "14524 · Zwickau · Zwickau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -780,6 +881,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Zwickau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14412, Satzart 60",
+            "extract": "145243300330 · Zwickau, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -795,6 +906,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Görlitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14518, Satzart 40",
+            "extract": "14626 · Görlitz · Görlitz"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -810,6 +931,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Görlitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14555, Satzart 60",
+            "extract": "146261100110 · Görlitz, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -826,6 +957,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14293, Satzart 40",
+            "extract": "14523 · Vogtlandkreis · Plauen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -842,6 +983,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plauen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14343, Satzart 60",
+            "extract": "145233200320 · Plauen, Stadt, Hochschulstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -952,6 +1103,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Pirna",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14654, Satzart 40",
+            "extract": "14628 · Sächsische Schweiz-Osterzgebirge · Pirna"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -968,6 +1129,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hoyerswerda / Wojerecy",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14481, Satzart 60",
+            "extract": "146252400240 · Hoyerswerda / Wojerecy, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -984,6 +1155,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14416, Satzart 60",
+            "extract": "146120000000 · Dresden, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
