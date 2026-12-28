@@ -8,13 +8,13 @@
 
 | Paket | Rang | Institut                                                    | Sitz laut Rangliste     | PDF-S. | Status  |
 | ----- | ---: | ----------------------------------------------------------- | ----------------------- | -----: | ------- |
-| 1     |  209 | Kreis- und Stadtsparkasse Erding - Dorfen                   | Erding-Dorfen           |      5 | erfasst |
-| 1     |  268 | Kreis- und Stadtsparkasse Wasserburg am Inn                 | Wasserburg am Inn       |      7 | erfasst |
-| 1     |  181 | Kreissparkasse Kelheim                                      | Kelheim                 |      5 | erfasst |
-| 1     |  201 | Kreissparkasse Miesbach-Tegernsee                           | Miesbach                |      5 | erfasst |
-| 1     |   16 | Kreissparkasse München Starnberg Ebersberg                  | München                 |      1 | erfasst |
-| 1     |  182 | Kreissparkasse Traunstein-Trostberg                         | Traunstein              |      5 | erfasst |
-| 1     |   45 | Sparkasse Allgäu                                            | Kempten                 |      2 | erfasst |
+| 1     |  209 | Kreis- und Stadtsparkasse Erding - Dorfen                   | Erding-Dorfen           |      5 | geprüft |
+| 1     |  268 | Kreis- und Stadtsparkasse Wasserburg am Inn                 | Wasserburg am Inn       |      7 | geprüft |
+| 1     |  181 | Kreissparkasse Kelheim                                      | Kelheim                 |      5 | geprüft |
+| 1     |  201 | Kreissparkasse Miesbach-Tegernsee                           | Miesbach                |      5 | geprüft |
+| 1     |   16 | Kreissparkasse München Starnberg Ebersberg                  | München                 |      1 | geprüft |
+| 1     |  182 | Kreissparkasse Traunstein-Trostberg                         | Traunstein              |      5 | geprüft |
+| 1     |   45 | Sparkasse Allgäu                                            | Kempten                 |      2 | geprüft |
 | 2     |  164 | Sparkasse Altbayern                                         | Aichach                 |      4 | offen   |
 | 2     |  146 | Sparkasse Altötting-Mühldorf                                | Mühldorf/Inn            |      4 | offen   |
 | 2     |  217 | Sparkasse Amberg-Sulzbach                                   | Amberg                  |      5 | offen   |
@@ -66,9 +66,9 @@
 
 ## Übergabe
 
-Nächster Schritt: Paket 1 (Erding-Dorfen, Wasserburg, Kelheim, Miesbach-Tegernsee, München Starnberg Ebersberg, Traunstein-Trostberg, Allgäu). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
+Nächster Schritt: Paket 2 (Altbayern, Altötting-Mühldorf, Amberg-Sulzbach, Ansbach, Aschaffenburg Miltenberg, Bad Kissingen, Bad Neustadt a.d. Saale). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
 
-## Paket 1 – Zwischenstand Quellen
+## Paket 1 – ursprüngliche Erfassung und Belegprüfung
 
 - Erding-Dorfen: [Stadt Dorfen Beteiligungsbericht 2018, S. 42/PDF-S. 44](https://www.dorfen.de/media/1463/beteiligungsbericht-2018.pdf#page=44), amtlicher Suchindex, direkter Abruf 404; Sitz Erding und Dorfen, ZV Landkreis Erding, Städte Erding/Dorfen, historischer Bilanzgewinnschlüssel 40/37/23 (nicht Stimmen 37,5/37,5/25). [Bericht 2023 S. 33/PDF-S. 35](https://www.dorfen.de/media/8999/beteiligungsbericht-2023.pdf#page=35) nur Stimmanteile; direkter Abruf 404. [Stadt Erding 2026](https://www.erding.de/vertreter-in-anderen-organisationen) bestätigt Fortbestehen des ZV. Aktueller Gewinnschlüssel noch prüfen.
 - Wasserburg: [Landkreis Mühldorf Beteiligungsbericht 2025](https://www.lra-mue.de/fileadmin/user_upload/landkreis/finanzwesen/Haushalt/Beteiligungsbericht_2025_digitale_Version_Stand_06.05.2026.pdf), PDF-S. 64–66, direkt geladen, ZV vier Mitglieder Wasserburg, Landkreise Rosenheim, Mühldorf, Erding. PDF-S. 64 nennt 50/25/17/8 neben Zahl der Verbandsräte (6/3/2/1), kein eindeutiger Gewinn-/Bezugsrechtstitel: lediglich Kontext bis Satzung geprüft.
@@ -79,10 +79,19 @@ Nächster Schritt: Paket 1 (Erding-Dorfen, Wasserburg, Kelheim, Miesbach-Tegerns
 - Allgäu: [ZV-Satzung 2023](https://www.kempten.de/file/V%2009_Satzung%20des%20Zweckverbandes%20Sparkasse%20Allg%C3%A4u%20ab%2009.02.2023.pdf), direkt geladen, §§1/2 (PDF-S.2) und 11 (PDF-S.7) Gewinnanteile Oberallgäu 30,56, Ostallgäu 26,02, Kempten 15,84, Kaufbeuren 13, Immenstadt 8,44, Füssen 6,14 %. Beide Sitze Kempten/Kaufbeuren.
 - SVB Art. 22 SpkG gesetzliche Mitgliedschaft von Sparkassen und Trägern; SVB-Stammkapital I und II unterscheiden und einzelne Quoten nur aus belastbaren 2025er Primärbelegen. GV100AD ZIP 31.12.2025 direkt gelesen, Ortszeilen identifiziert.
 
-### Erfassungsstand Paket 1
+### Erfassungsstand vor der Belegprüfung (historischer Zwischenstand)
 
 Sieben unmittelbare Träger, 5 Zweckverbände mit zusammen 21 Mitgliedsbeziehungen (Landkreis Erding in zwei ZV), 10 feste Gewinnschlüssel (Kelheim vier, Allgäu sechs). Erding historischer Schlüssel, Wasserburg Bezugsgrundlage und MSE aktuelle Verbandssatzung offen. Miesbach alleiniger Landkreis in amtlicher Landtagsantwort 2017 bestätigt, aktueller Trägerbeleg noch zu prüfen. Zweckverband MSE-Sitz nicht direkt belegt. Bei Geschäftssitzen Erding/Dorfen, Allgäu Kempten/Kaufbeuren sind beide Orte in Quellen benannt; kartierter Sitz nur Erding bzw. Kempten; Wasserburg amtliche Kurzform a. Inn. 19 neue Orte mit GV100AD belegt. Vollständige aktuelle Satzungen/Primärabschlüsse bei den offenen Stellen unabhängig nachrecherchieren.
 
 SVB: [Jahresabschluss 2025 PDF-S.47](https://www.lobbyregister.bundestag.de/media/dc/1e/868821/Jahresabschluss-2025-SVB.pdf#page=47) amtlicher Original-Suchindex: Stammkapital I 230.977.043,20 EUR, Stammkapital II 607.521.693,51 EUR. Keine gemeinsame Quotenbasis unterstellen. Traunstein hat 2025 I 1,13 %, II 0,59 %, Original bank PDF-S.12, als Kontext erfasst. Historische Erding-2024-Angabe 0,8 % I nur in Drittindex gefunden und nicht übernommen. Gezielte Suche bei Bankseiten nach 2025er Jahresabschlüssen Erding, Wasserburg, Kelheim, Miesbach, MSE, Allgäu ohne direkt abrufbare 2025er Einzelkapitalbelege; weitere gezielte Register-/RIS-/Amtsblatt-Suche ausstehend und im unabhängigen Prüfauftrag ausdrücklich vorgesehen. Keine vollständige Negativsuche behauptet, keine Schätzung. Verbands-Satzung-Link auf SVB-Rechtsgrundlagen liefert HTML statt PDF, erneut prüfen.
 
-Paket 1 ist erfasst, noch nicht fachlich abgenommen. Nächster Schritt: unabhängige Belegprüfung dieser sieben Sparkassen am Original einschließlich konkreter Negativsuche, insbesondere SVB Klassen I/II, Miesbach aktuelle Trägerschaft, Erding/Wasserburg/MSE aktuelle Gewinnbezugsrechte sowie alle Sitze. Erst nach Einarbeitung Paket 2.
+Paket 1 wurde unabhängig am Original geprüft und eingearbeitet. Die 19 GV100AD-Ortszeilen, 55 DSGV-Ranglisten-Einträge und zehn Gewinnanteile für Kelheim und Allgäu sind bestätigt. Vier weitere Wasserburger Gewinnanteile sind nach Prüfung aufgenommen (insgesamt 14). Nächster Schritt: Paket 2.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 1 (28.12.2026)
+
+- Wasserburg: [Original-Verbandssatzung 10.11.2014](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/05_060315.pdf), § 11 Abs. 3, S. 46/PDF-S. 5, belegt die Bilanzgewinnanteile Stadt Wasserburg am Inn 50 %, Landkreis Rosenheim 25 %, Landkreis Mühldorf am Inn 17 %, Landkreis Erding 8 %. Der Beteiligungsbericht 2025, PDF-S. 64, nennt die zum 06.03.2015 geänderte Satzung und dieselben Werte. §§ 1–2 (S. 43/PDF-S. 2) bestätigen Träger, Mitglieder und Sitz. Vier Anteile jetzt aktiv erfasst.
+- MSE: [Original-Verbandssatzung 2011](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/amtliche_bekanntmachung/amtsblatt/07_080411.pdf), § 2 Abs. 2 S. 56/PDF-S. 2, belegt den Verbandssitz München. § 11 Abs. 2 S. 59/PDF-S. 5 nennt 63,1/18,4/12,4/6,1 %; [Gauting 2026](https://buergerinfo-gauting.digitalfabrix.de/to0050.asp?__ktonr=30863) verweist weiterhin auf §§ 4/5 der Verbandssatzung, Ebersberg 2024 bestätigt die Mitgliedschaft. Keine abschließende Prüfung aller Änderungen des Gewinnschlüssels: historische Quoten im Kontext, nicht aktiv.
+- Erding-Dorfen: [Originalsatzung 27.07.2007](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/23_161107.pdf), S. 182/PDF-S. 2, bestätigt Mitglieder und Doppelsitz Dorfen/Erding; kartiert bleibt Erding. § 11 Abs. 2 S. 184/PDF-S. 4 (OCR der Originalseite) nennt **Landkreis Erding 37 %, Stadt Dorfen 23 %, Stadt Erding 40 %**, im Widerspruch zum Beteiligungsbericht 2018 mit Landkreis 40 %, Stadt Erding 37 %, Dorfen 23 %. § 14 Abs. 1 knüpft das Auseinandersetzungsvermögen an § 11. Die 2014er Änderung betrifft ausschließlich § 8 Abs. 2 b. Keine später geänderte Regel nachgewiesen; alle drei Quoten bleiben offen, nicht aus älteren Fassungen fortschreiben.
+- Traunstein: Original-Jahresabschluss 2025 PDF-S. 27 per OCR bestätigt ausdrücklich Landkreis Traunstein als alleinigen Träger, PDF-S. 12 die Klassen I 1,13 % und II 0,59 %.
+- Miesbach: 2017er Landtagsantwort bestätigt den Landkreis als alleinigen Träger, der indexierte Jahresabschluss 2024 bestätigt dies inhaltlich, ist aber nicht direkt als Primäroriginal abrufbar. Direkt verfügbarer Offenlegungsbericht 2024 enthält keinen zusätzlichen Trägerbeleg. Nur gezielte Suche, keine lückenlose Prüfung sämtlicher Amtsblätter/RIS/Register behauptet.
+- SVB: [Originalabschluss 2025](https://www.lobbyregister.bundestag.de/media/dc/1e/868821/Jahresabschluss-2025-SVB.pdf), PDF-S. 45/47, bestätigt die getrennten Nenner I 230.977.043,20 EUR und II 607.521.693,51 EUR; PDF-S. 68 Fußnote 8 zeigt, dass die BayernLB-Holding-Anteile I und II, die Deka- und VKB-Anteile nur I zugeordnet sind. Eine gewichtete Gesamtquote wäre daher für nachgelagerte Beteiligungsketten irreführend. Rohwerte je Klasse und Originalfundstellen im Kontext erhalten; keine Aggregation oder Architekturentscheidung im Recherche-PR. Eigenes Modell-Ticket [#161](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/161).
