@@ -6,6 +6,7 @@ import {
   show,
   sightButton,
   wayResult as way,
+  wholeNet,
   zoom,
 } from "./controls.ts";
 
@@ -178,8 +179,11 @@ test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern ze
   );
   await expect(way(page)).toBeVisible();
   await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
-  for (let i = 0; i < 3; i++) await zoom(page, "in");
-  await settled(page);
+  // Until the hint is gone that something is missing.
+  for (let i = 0; i < 6 && (await page.locator(".dense-hint").count()); i++) {
+    await zoom(page, "in");
+    await settled(page);
+  }
   await expect(page.locator(".dense-hint")).toHaveCount(0);
   await expect(way(page)).toBeVisible();
 });
@@ -251,13 +255,55 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wi
   await expect(onWay(page)).toHaveCount(8);
 });
 
+test("Auch nach der Gesamtansicht holt Heranzoomen den Weg zurück", async ({
+  page,
+}) => {
+  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  await wholeNet(page);
+  await settled(page);
+  await expect(way(page)).toHaveCount(0);
+  const star = (await net(page)
+    .getByRole("button", { name: "Sparkasse Saarbrücken", exact: true })
+    .boundingBox())!;
+  const map = await net(page).elementHandle();
+  for (let i = 0; i < 20 && !(await way(page).count()); i++) {
+    // The wheel zooms at the star, on a phone two fingers do the same.
+    await map!.dispatchEvent("wheel", {
+      deltaY: -100,
+      clientX: star.x + star.width / 2,
+      clientY: star.y + star.height / 2,
+    });
+    await settled(page);
+  }
+  await expect(way(page)).toBeVisible();
+  await expect(onWay(page)).toHaveCount(8);
+  // The net it stands in is one step back.
+  await back(page).click();
+  await expect(way(page)).toHaveCount(0);
+  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
+});
+
 test("Der Weg fließt aus dem Netz, statt zu springen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "Land Niedersachsen");
   await show(page, "Vermögen");
   const share = link(page, "Land Niedersachsen", "NORD/LB");
-  await share.dispatchEvent("click");
-  await expect(net(page)).toHaveAttribute("aria-busy", "true");
+  // Each frame of the way there is another picture.
+  const frames = await share.evaluate(async (share: HTMLElement) => {
+    const canvas =
+      document.querySelectorAll<HTMLCanvasElement>(".viewport canvas")[1];
+    const net = document.querySelector(".viewport")!;
+    const frame = () => new Promise(requestAnimationFrame);
+    share.click();
+    while (net.getAttribute("aria-busy") !== "true") await frame();
+    const seen = new Set<string>();
+    while (net.getAttribute("aria-busy") === "true") {
+      seen.add(canvas.toDataURL());
+      await frame();
+    }
+    return seen.size;
+  });
+  expect(frames).toBeGreaterThan(3);
   await settled(page);
   await expect(onWay(page)).toHaveCount(3);
 });
@@ -280,6 +326,54 @@ test("Ein Schritt öffnet seine Beziehung, am Anteil und auf der Linie", async (
     (from[p] + from[side] / 2) * 0.25 + (to[p] + to[side] / 2) * 0.75;
   await page.mouse.click(at("x", "width"), at("y", "height"));
   await expect(panel).toContainText("HanBG");
+});
+
+test("Unter dem Ergebnis öffnet ein Tipp nichts, was man kaum sieht", async ({
+  page,
+}) => {
+  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  // The end of the way slides under the text of the result.
+  const text = (await way(page).locator(".way-result").boundingBox())!;
+  const on = { x: text.x + 30, y: text.y + text.height / 2 };
+  const end = net(page).getByRole("button", {
+    name: "BBS Saarland",
+    exact: true,
+  });
+  const at = (await end.boundingBox())!;
+  const from = { x: at.x + at.width / 2, y: at.y + at.height / 2 };
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(on.x, on.y, { steps: 6 });
+  await page.mouse.up();
+  await settled(page);
+  const under = (await end.boundingBox())!;
+  expect(Math.abs(under.x + under.width / 2 - on.x)).toBeLessThan(2);
+  await page.mouse.click(on.x, on.y);
+  await settled(page);
+  await expect(way(page)).toBeVisible();
+  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
+});
+
+test("Von einer Institution des Wegs zurück, steht der Fokus am Ende wieder auf der Zahl im Netz", async ({
+  page,
+}) => {
+  await open(page, "Land Niedersachsen");
+  await show(page, "Vermögen");
+  const share = link(page, "Land Niedersachsen", "NORD/LB");
+  await share.press("Enter");
+  await expect(way(page)).toBeVisible();
+  await settled(page);
+  await net(page)
+    .getByRole("button", { name: "HanBG", exact: true })
+    .press("Enter");
+  await expect(title(page)).toHaveText("HanBG");
+  await settled(page);
+  await back(page).press("Enter");
+  await expect(way(page)).toBeVisible();
+  await settled(page);
+  await back(page).press("Enter");
+  await expect(way(page)).toHaveCount(0);
+  await expect(share).toBeFocused();
 });
 
 test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
@@ -307,12 +401,12 @@ test("Mit der Tastatur führt Tab vom Knopf zu den Institutionen und den Zahlen 
   // Safari reaches buttons with Option and Tab.
   const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
   // The way comes before whatever stands pale behind it.
-  const own = [
-    ...["Land Niedersachsen", "HanBG", "NORD/LB"].map((name) =>
-      net(page).getByRole("button", { name, exact: true }),
-    ),
-  ];
-  for (const next of own) {
+  const own = ["Land Niedersachsen", "HanBG", "NORD/LB"].map((name) =>
+    net(page).getByRole("button", { name, exact: true }),
+  );
+  const figures = net(page).locator("button.quote:not(.beyond)");
+  await expect(figures).toHaveCount(3);
+  for (const next of [...own, ...(await figures.all())]) {
     await page.keyboard.press(tab);
     await expect(next).toBeFocused();
   }

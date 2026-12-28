@@ -230,7 +230,20 @@ async function open({ width, height, count }: Survey) {
           const middle = { x: width / 2, y: (height - foot) / 2 };
           for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
-          if (scene.unnamed) found.push(at + "bleibt ohne Namen");
+          // What the picture cannot tell for want of room is not on the screen.
+          const near = (x: number, y: number) =>
+            x > 90 && x < width - 90 && y > 40 && y < height - foot - 40;
+          for (const { id, x, y, name } of scene.institutions)
+            if (all.has(id) && !name && near(x, y))
+              found.push(at + "nah: " + short.get(id) + " ohne Namen");
+          for (const { line, box, figure, own } of scene.lines)
+            if (
+              own &&
+              line.value &&
+              !figure &&
+              near((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+            )
+              found.push(at + "nah: " + line.name + " ohne Zahl");
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
         }
       }
@@ -240,12 +253,17 @@ async function open({ width, height, count }: Survey) {
      * Zooms out of a way until it dissolves, then in again at each of its
      * institutions in the sky. Tells where that didn't bring it back.
      */
-    dissolved(from: string, to: string, view: Exclude<View, "direct">) {
+    dissolved(
+      from: string,
+      to: string,
+      view: Exclude<View, "direct">,
+      foot: number,
+    ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
       const { net } = sightNets(id, [])![view]!;
       const { steps } = net.lines.find((l) => short.get(l.target) === to)!;
       const own = calculatedLines(net);
-      const way = { lines: stepLines(steps!), foot: 96 };
+      const way = { lines: stepLines(steps!), foot };
       const members = [...new Set(steps!.flatMap((s) => [s.from, s.to]))];
       const chosen = { recorded, focus: id, own, calculated: true, way };
       let focus: string | undefined = id;

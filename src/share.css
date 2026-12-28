@@ -45,7 +45,7 @@
   }
   /* The note stands on the net, which leaves room for its names and figures. */
   .map main:has(.holdings p) .dense-hint {
-    bottom: 28px;
+    bottom: var(--note);
   }
   /* .map as well, to win over the lines of the name row. */
   .map .preview .holdings p {

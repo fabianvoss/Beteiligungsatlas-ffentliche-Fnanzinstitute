@@ -60,7 +60,7 @@
 @media (max-width: 760px) {
   /* Above the note on what the figures mean. */
   .way {
-    bottom: calc(var(--below) + 28px);
+    bottom: calc(var(--below) + var(--note));
     padding-bottom: 4px;
   }
 }

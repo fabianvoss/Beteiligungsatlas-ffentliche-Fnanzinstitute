@@ -88,9 +88,9 @@ test("Ganz herausgezoomt löst sich ein Weg auf, an jeder seiner Institutionen h
   ] as const)
     expect(
       await page.evaluate(
-        async ([size, from, to]) =>
-          (await window.openMap(size)).dissolved(from, to, "assets"),
-        [wayScreen(page), from, to] as const,
+        async ([size, from, to, foot]) =>
+          (await window.openMap(size)).dissolved(from, to, "assets", foot),
+        [wayScreen(page), from, to, result(page).foot] as const,
       ),
       `${from} → ${to}`,
     ).toEqual([]);

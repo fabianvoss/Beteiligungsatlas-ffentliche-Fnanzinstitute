@@ -7,14 +7,14 @@
 import type { Point, Rect } from "./point.ts";
 
 /** An institution with half its symbol and what its name takes up. */
-export type WayNode = {
+type WayNode = {
   id: string;
   radius: number;
   width: number;
   height: number;
 };
 /** A step, with how wide its figure is if it has one. */
-export type WayEdge = { from: string; to: string; figure?: number };
+type WayEdge = { from: string; to: string; figure?: number };
 /** Where a name stands beside its symbol: right, left, below or above. */
 export type Side = 0 | 1 | 2 | 3;
 export type WayLayout = {
@@ -59,6 +59,14 @@ const depth = (a: Rect, b: Rect, room: number) =>
 
 /** How much of a line lies in a box, from 0 to 1. */
 export function within(a: Point, b: Point, r: Rect, room = 0) {
+  // Mostly it is nowhere near.
+  if (
+    Math.max(a.x, b.x) < r.left - room ||
+    Math.min(a.x, b.x) > r.right + room ||
+    Math.max(a.y, b.y) < r.top - room ||
+    Math.min(a.y, b.y) > r.bottom + room
+  )
+    return 0;
   let from = 0,
     to = 1;
   const dx = b.x - a.x,
@@ -68,24 +76,25 @@ export function within(a: Point, b: Point, r: Rect, room = 0) {
       t = (r.right + room - a.x) / dx;
     from = Math.max(from, Math.min(s, t));
     to = Math.min(to, Math.max(s, t));
-  } else if (a.x < r.left - room || a.x > r.right + room) return 0;
+  }
   if (dy) {
     const s = (r.top - room - a.y) / dy,
       t = (r.bottom + room - a.y) / dy;
     from = Math.max(from, Math.min(s, t));
     to = Math.min(to, Math.max(s, t));
-  } else if (a.y < r.top - room || a.y > r.bottom + room) return 0;
+  }
   return Math.max(0, to - from);
 }
 
-const side = (a: Point, b: Point, p: Point) =>
+/** On which side of a line a point lies, by its sign. */
+const turn = (a: Point, b: Point, p: Point) =>
   (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
-export const crossing = (a: Point, b: Point, c: Point, d: Point) =>
-  side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+const crossing = (a: Point, b: Point, c: Point, d: Point) =>
+  turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
 
-export const figureHeight = 14;
+const figureHeight = 14;
 /** Along a line, in which order a figure looks for its place. */
-export const figureSteps = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7];
+const figureSteps = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7];
 /** The figure on a line where it covers nothing and no other line runs. */
 export function figurePlace(
   from: Point,
@@ -308,11 +317,11 @@ export function layoutWay(
               const c = points[m],
                 d = points[p],
                 h = points[q];
-              const turn =
-                Math.abs(side(c, d, h)) /
+              const angle =
+                Math.abs(turn(c, d, h)) /
                 (Math.hypot(d.x - c.x, d.y - c.y) *
                   Math.hypot(h.x - c.x, h.y - c.y) || 1);
-              if (turn < 0.16) sum += 250 * (1 - turn / 0.16);
+              if (angle < 0.16) sum += 250 * (1 - angle / 0.16);
             }
             continue;
           }
@@ -391,7 +400,7 @@ export function layoutWay(
       tried.add(key);
       // From another start a long way finds another arrangement.
       const { state, along, best } = [1, 0.5, 1.6]
-        .slice(0, new Set(level.values()).size > 6 ? 3 : 1)
+        .slice(0, most === Infinity && new Set(level.values()).size > 6 ? 3 : 1)
         .map((apart) => solve(level, apart))
         .reduce((a, b) => (b.best < a.best ? b : a));
       const places = new Map(
@@ -514,7 +523,7 @@ function measured(
 }
 
 /** What stands in the way of another at zoom 1. */
-export function flawsOf(
+function flawsOf(
   places: WayLayout["places"],
   nodes: WayNode[],
   edges: WayEdge[],
@@ -574,7 +583,7 @@ export function flawsOf(
   }
   return flaws;
 }
-export const lengthOf = (e: WayEdge, places: Map<string, Point>) => {
+const lengthOf = (e: WayEdge, places: Map<string, Point>) => {
   const a = places.get(e.from)!,
     b = places.get(e.to)!;
   return Math.hypot(a.x - b.x, a.y - b.y);

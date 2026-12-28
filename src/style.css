@@ -859,6 +859,8 @@ details {
 
 /* What the bar below the map takes up. */
 .map main {
+  /* On a phone, the note on what the figures mean stands on the map. */
+  --note: 28px;
   --below: 50px;
   padding-bottom: var(--below);
 }

@@ -280,7 +280,11 @@ test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den St
   await open(page, "Landkreis Leer");
   await show(page, "Einfluss");
   await link(page, "Landkreis Leer", "Zweckverband LeerWittmund").click();
-  await expect(wayResult(page)).toContainText("7/18 (38,89 %)");
+  await expect(wayResult(page)).toContainText("38,89 %");
+  await settled(page);
+  await expect(
+    link(page, "Landkreis Leer", "Zweckverband LeerWittmund"),
+  ).toHaveText("7/18 (38,89 %)");
   await page.getByRole("button", { name: "Rechenweg" }).click();
   const panel = page.getByRole("dialog");
   await expect(panel).toContainText(

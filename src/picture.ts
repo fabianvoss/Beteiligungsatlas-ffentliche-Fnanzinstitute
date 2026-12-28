@@ -11,7 +11,7 @@ import { atlas, hyphenated } from "./model.ts";
 import { boxOf, direction, neighborsOf, sky, type Sky } from "./sky.ts";
 import { makeRoom, type Extent } from "./spread.ts";
 import { glow, type Sprites } from "./sprites.tsx";
-import { membersOf, type Line } from "./surroundings.ts";
+import { membersOf, touches, type Line } from "./surroundings.ts";
 import { relationshipColors } from "./symbols.ts";
 import {
   figurePlace,
@@ -19,6 +19,7 @@ import {
   nameBox,
   within,
   type Side,
+  type WayLayout,
 } from "./way-layout.ts";
 
 type Camera = Point & { k: number };
@@ -48,7 +49,8 @@ type Shown = {
 /** Where the camera goes with it. */
 export type Aim = "opening" | "home" | "here" | Place;
 
-type Placed = Point & {
+/** An institution as it stands there. */
+export type Placed = Point & {
   id: string;
   /** Full symbol or only a point of light. */
   symbol: boolean;
@@ -91,8 +93,11 @@ type Way = {
 };
 type Selection = {
   id: string;
-  /** Its neighbors, or whoever stands on its way. */
-  members: Map<string, Pick<Member, "share">>;
+  /**
+   * Its neighbors, or whoever stands on its way. The higher the number, the
+   * sooner one gets its name.
+   */
+  members: Map<string, number>;
   /** The lines to its neighbors. */
   own: Line[];
   /** The lines that shine: those of the way, or else its own. */
@@ -174,7 +179,7 @@ function distance(p: Point, all: Point[]) {
   return least;
 }
 /** What lines say, to notice whether anything changed. */
-const told = (lines: Line[] = []) => lines.map((l) => l.id + l.name).join();
+const wording = (lines: Line[] = []) => lines.map((l) => l.id + l.name).join();
 /** Between which parts of its way a line passes through a rectangle. */
 function passage(a: Point, b: Point, r: Rect): [number, number] | undefined {
   let from = 0,
@@ -219,8 +224,6 @@ function arrow(
   path.lineTo(x, y);
   path.lineTo(x - ux * 7 + uy * 4, y - uy * 7 - ux * 4);
 }
-const touches = ({ source, target }: Line, id: string) =>
-  source === id || target === id;
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seat = (id: string) => direction(atlas.landsOf(id));
 const textOf = ({ lines, rows }: Pick<Label, "lines" | "rows">) =>
@@ -306,6 +309,8 @@ export class Picture {
   private seen = new Map<string, Seen>();
   /** Where on the lines of the way the figures stand. */
   private slots = new Map<Line, number>();
+  /** Every way that was arranged, by all that its arrangement depends on. */
+  private ways = new Map<string, WayLayout>();
   /** The net around the last selection, also while a way stands in it. */
   private net?: {
     key: string;
@@ -562,11 +567,17 @@ export class Picture {
       shown.focus === this.active?.id &&
       shown.recorded === this.shown.recorded &&
       (!shown.focus ||
-        (told(shown.own) === told(this.selection!.own) &&
-          told(shown.way?.lines) === told(this.selection!.way?.lines)));
+        (wording(shown.own) === wording(this.selection!.own) &&
+          wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
     this.shown = shown;
     this.aim = aim;
     const { mid } = this;
+    // A filter can take steps from an open way. All of what is left is shown.
+    const shorter =
+      aim === "here" &&
+      !!shown.way &&
+      !!this.active?.way &&
+      wording(shown.way.lines) !== wording(this.active.way.lines);
     this.foot = shown.way?.foot ?? shown.foot ?? 0;
     if (!this.width) return;
     // What stands still doesn't move when less or more below it is covered.
@@ -591,7 +602,7 @@ export class Picture {
     if (aim === "home" && !shown.focus) {
       this.tween = undefined;
       this.fly(this.home());
-    } else this.go(aim);
+    } else this.go(shorter ? "opening" : aim);
     // However long all of this took, the movement is seen from its beginning.
     if (this.tween) this.tween.start = performance.now();
     this.draw();
@@ -603,6 +614,7 @@ export class Picture {
 
   private rebuild() {
     this.select();
+    this.slots.clear();
     this.lanes.clear();
     this.layLanes(this.shown.recorded);
     this.layLanes(this.selection?.lines ?? []);
@@ -644,7 +656,8 @@ export class Picture {
       own,
       lines: steps ?? own,
       way,
-      members: way?.members ?? new Map(members.map((m) => [m.id, m])),
+      members:
+        way?.members ?? new Map(members.map((m) => [m.id, m.share ?? -1])),
       figures,
       net,
       extent,
@@ -658,7 +671,7 @@ export class Picture {
   /** The neighbors on their circle and all others around them. */
   private netAround(id: string, own: Line[], members: Member[]) {
     const { recorded, foot = 0 } = this.shown;
-    const key = [this.width, this.height, id, told(own)].join(" ");
+    const key = [this.width, this.height, id, wording(own)].join(" ");
     // A way stands in the same net that it was opened from.
     if (this.shown.way && this.net?.key === key)
       if (this.net.recorded === recorded) return this.net;
@@ -684,31 +697,33 @@ export class Picture {
         hyphenated(this.byId.get(id)!.short),
         nameWidth,
       );
-      const { small, large } = this.sizes;
       return {
         id,
-        radius: id === focus ? large / 2 + 4 : small / 2,
+        radius: this.radius(id === focus),
         width: this.widthOf(text, []),
         height: textOf({ lines: text, rows: [] }),
       };
     });
-    const { places, box, zoom, middle } = layoutWay(
-      nodes,
-      lines.map((line) => ({
-        from: line.source,
-        to: line.target,
-        figure: line.value ? this.figureWidth(line) : undefined,
-      })),
+    const edges = lines.map((line) => ({
+      from: line.source,
+      to: line.target,
+      figure: line.value ? this.figureWidth(line) : undefined,
+    }));
+    const area = {
+      width: this.width,
       // Below it stands how to see more, where something is missing.
-      {
-        width: this.width,
-        height: this.height - this.foot - hintHeight,
-        down: this.width <= this.height,
-      },
-    );
+      height: this.height - this.foot - hintHeight,
+      down: this.width <= this.height,
+    };
+    // A deep way takes a while. Coming back to it, it is known.
+    const key = JSON.stringify([nodes, edges, area]);
+    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
+    this.ways.set(key, known);
+    const { places, box, zoom, middle } = known;
     const { x, y } = places.get(focus)!;
     const relative = (p: Point) => ({ x: p.x - x, y: p.y - y });
     const order = new Map([...places].map(([id, p]) => [id, relative(p)]));
+    const standing = [...order.keys()];
     const boxes = nodes.flatMap(({ id, radius, width, height }) => {
       const p = order.get(id)!;
       const name = nameBox(
@@ -750,7 +765,7 @@ export class Picture {
       members: new Map(
         ids
           .filter((id) => id !== focus)
-          .map((id) => [id, { share: 100 - [...order.keys()].indexOf(id) }]),
+          .map((id) => [id, 100 - standing.indexOf(id)]),
       ),
     };
   }
@@ -768,6 +783,11 @@ export class Picture {
 
   private get sizes() {
     return this.narrow ? { small: 28, large: 40 } : { small: 34, large: 48 };
+  }
+  /** Half a symbol with the ring that the selection has around it. */
+  private radius(chosen: boolean) {
+    const { small, large } = this.sizes;
+    return chosen ? large / 2 + 4 : small / 2;
   }
 
   private rowsAt(id: string, lines: Line[] = []): Row[] {
@@ -873,7 +893,7 @@ export class Picture {
     );
     const w = this.widthOf(lines, []),
       h = textOf({ lines, rows: [] });
-    const passed = this.spots(middle, this.sizes.large / 2 + 4, w, h).map(
+    const passed = this.spots(middle, this.radius(true), w, h).map(
       ([left, top]) => {
         const box = { left, top, right: left + w, bottom: top + h };
         return [...places.values()].filter((p) => crosses(middle, p, box))
@@ -1109,7 +1129,7 @@ export class Picture {
     let best = Infinity,
       next = Infinity;
     for (const line of this.shown.recorded) {
-      if (this.told(line, active)) continue;
+      if (this.isOwn(line, active)) continue;
       const [a, b] = this.ends(line, positions);
       if (!this.visible(a, b) || !this.remote(focus, a, b)) continue;
       const d = off(p, a, b);
@@ -1424,7 +1444,7 @@ export class Picture {
       if (active) {
         const d = Math.hypot(p.x - mid.x, p.y - mid.y) / small;
         told = explore * Math.max(all, 1 - smooth((d - 0.3) / 0.3));
-        if (id !== active.id && !member)
+        if (id !== active.id && member === undefined)
           alpha = mix(1, mix(active.way ? 0.28 : 0.36, 1, told), morph);
         clear.set(id, told);
       }
@@ -1439,8 +1459,8 @@ export class Picture {
       const rank =
         id === active?.id
           ? 1e9
-          : member
-            ? 2e6 + (member.share ?? -1) * 1000 + this.degree(id)
+          : member !== undefined
+            ? 2e6 + member * 1000 + this.degree(id)
             : this.degree(id) + told * 1000;
       items.push({ id, alpha, rank, clear: told, ...p });
     }
@@ -1580,7 +1600,7 @@ export class Picture {
       if (!certain(item)) continue;
       const side = home(item);
       if (side !== undefined) {
-        const radius = item.id === active!.id ? large / 2 + 4 : small / 2;
+        const radius = this.radius(item.id === active!.id);
         const { half, top, bottom } = this.under(item.id, []);
         kept.set(item, nameBox(item, side, radius, 2 * half, bottom - top - 2));
         continue;
@@ -1629,7 +1649,8 @@ export class Picture {
 
     // At first only the largest stars carry names, more with every step closer.
     // Where some go without, a line below says so.
-    const floor = height - this.foot - (active && !own.every(certain) ? 20 : 2);
+    const floor =
+      height - this.foot - (active && !own.every(certain) ? hintHeight : 2);
     let spare = Math.round(((width * height) / 17000) * (camera.k / ks) ** 1.5);
     /** Places the name where it covers nothing. */
     const label = (item: Item, leave: () => Rect[]) => {
@@ -1651,14 +1672,15 @@ export class Picture {
         return;
       // A neighbor shows its name even as a point, if the name finds room.
       const chosen = item.id === active?.id;
-      const radius = symbols.has(item) ? radiusOf(item) + (chosen ? 4 : 0) : 5;
+      const radius = symbols.has(item) ? this.radius(chosen) : 5;
       const rows = rowsFor(item);
       const seen = this.seen.get(item.id);
       const name = hyphenated(this.byId.get(item.id)!.short);
       const avoid = leave();
-      const side0 = home(item);
+      /** On which side of its symbol the name stands on the way. */
+      const beside = home(item);
       const wraps =
-        own && !chosen && !narrow && side0 === undefined
+        own && !chosen && !narrow && beside === undefined
           ? [150, nameWidth]
           : [nameWidth];
       for (const wrap of wraps) {
@@ -1673,8 +1695,8 @@ export class Picture {
           order = [side, ...order.filter((i) => i !== side)];
         if (sure && !order.includes(2)) order.push(2);
         // On the way a name belongs where nothing passes it.
-        if (side0 !== undefined)
-          order = [side0, ...order.filter((i) => i !== side0)];
+        if (beside !== undefined)
+          order = [beside, ...order.filter((i) => i !== beside)];
         for (const i of order) {
           const [left, top, align] = spots[i];
           const box = { left, top, right: left + w, bottom: top + h };
@@ -1685,14 +1707,14 @@ export class Picture {
           if (
             way.some(
               (o) =>
-                (i !== side0 || !touches(o.line, item.id)) &&
+                (i !== beside || !touches(o.line, item.id)) &&
                 crosses(o.from, o.to, box),
             )
           )
             continue;
           // Under its symbol its room is kept, elsewhere it leaves theirs to
           // the others.
-          if (sure && (i !== (side0 ?? 2) || wrap !== nameWidth)) {
+          if (sure && (i !== (beside ?? 2) || wrap !== nameWidth)) {
             let covers = false;
             for (const [other, room] of kept)
               if (other !== item && !labels.has(other) && overlaps(box, room)) {
@@ -1872,7 +1894,7 @@ export class Picture {
       if (morph > 0.9)
         for (const line of this.shown.recorded) {
           const { source, target } = line;
-          if (this.told(line, active)) continue;
+          if (this.isOwn(line, active)) continue;
           if (
             Math.max(clear.get(source)!, clear.get(target)!) > 0.5 ||
             // Between two neighbors a line can be opened from the start.
@@ -1932,10 +1954,10 @@ export class Picture {
   }
 
   /** Whether the lines of the selection already tell this one. */
-  private told({ source, target }: Line, { id, way }: Selection) {
+  private isOwn(line: Line, { id, way }: Selection) {
     return way
-      ? way.pairs.has(source + " " + target)
-      : source === id || target === id;
+      ? way.pairs.has(line.source + " " + line.target)
+      : touches(line, id);
   }
 
   /** Lines between the same two run side by side. */
@@ -2188,7 +2210,7 @@ export class Picture {
     for (const line of this.shown.recorded) {
       const { source, target } = line;
       // The lines of the selection are drawn on top.
-      if (active && this.told(line, active)) continue;
+      if (active && this.isOwn(line, active)) continue;
       const [a, b] = this.ends(line, positions);
       if (!this.visible(a, b)) continue;
       let role: Role;

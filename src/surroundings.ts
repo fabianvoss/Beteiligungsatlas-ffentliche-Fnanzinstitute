@@ -1,5 +1,5 @@
-// Who stands around a selection in each of the three views, taken from the
-// recorded relationships or the finished calculations.
+// Who stands around a selection in each of the three views, and the steps of a
+// way in it, taken from the recorded relationships or the finished calculations.
 import type { Graph, Institution, RelationshipKind } from "./atlas.ts";
 import type { Member, Sort } from "./circle.ts";
 import type { TotalLine, TotalNet } from "./holdings.tsx";
@@ -92,6 +92,9 @@ export function calculatedLines({ lines }: TotalNet): Line[] {
 }
 
 /** The steps of a way, each with the share it rests on. */
+export const touches = ({ source, target }: Line, id: string) =>
+  source === id || target === id;
+
 export function stepLines(steps: WayStep[]): Line[] {
   return steps.map((step) => {
     const { from, to, id } = step;

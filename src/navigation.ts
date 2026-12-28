@@ -20,6 +20,7 @@ export function useNavigation() {
   const standing = useRef<{ place: Place; away: boolean }>(undefined);
   function visit(next: View) {
     left.current = undefined;
+    if (view.focus && !next.focus) light.current = view;
     if (next.aim !== "here") standing.current = undefined;
     change(next);
   }
@@ -28,6 +29,8 @@ export function useNavigation() {
   const [history, setHistory] = useState<Stop[]>([]);
   /** What zooming out left. "Zurück" leads to it from the next focus. */
   const left = useRef<Choice>(undefined);
+  /** Whose light still shines in the sky. Zooming in there brings it back. */
+  const light = useRef<Choice>(undefined);
   /** The view as a stop to come back to. */
   const stop = ({ focus, way }: Choice, place?: Place): Stop => ({
     focus,
@@ -66,14 +69,16 @@ export function useNavigation() {
   }
   /** Zooming left the focus, or found the last one again. */
   function zoomed(focus: string | undefined) {
-    const { current: last } = left;
-    const { focus: before, way } = view;
-    visit({
-      focus,
-      way: last?.focus === focus ? last?.way : undefined,
-      aim: "here",
-    });
-    if (!focus) left.current = { focus: before, way };
+    if (!focus) {
+      visit({ aim: "here" });
+      left.current = view;
+      return;
+    }
+    const { current: last } = light;
+    const way = last?.focus === focus ? last.way : undefined;
+    // "Zurück" leads from a way to the net it stands in.
+    if (way && !history.length) setHistory([{ focus }]);
+    visit({ focus, way, aim: "here" });
   }
   function nextSight() {
     // In another view, the way is another one.
