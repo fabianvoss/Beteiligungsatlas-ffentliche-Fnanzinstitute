@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–4 geprüft",
-  "gaps": "27 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–4 geprüft, Teilpaket 5 erfasst",
+  "gaps": "20 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -494,6 +494,94 @@
       "publisher": "Sparkasse Forchheim",
       "url": "https://www.sparkasse-forchheim.de/content/dam/myif/sk-forchheim/work/dokumente/pdf/eigen/geschaeftsbericht_2025.pdf?n=true",
       "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ingo-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Ingolstadt Eichstätt",
+      "publisher": "Stadt Ingolstadt",
+      "url": "https://www.ingolstadt.de/output/download.php?fid=465.1316.1.PDF",
+      "version": "2020-07-23",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-kukc-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
+      "publisher": "Landkreis Kronach",
+      "url": "https://www.landkreis-kronach.de/loadDocument.phtml?FID=4367.937.1&Ext=PDF",
+      "version": "2009-07-24",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-kukc-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Kulmbach-Kronach",
+      "url": "https://www.s-kukc.de/content/dam/myif/spk-kulmbach-kronach/work/dokumente/pdf/Publikationen/Jahresabschluss%20per%2031.12.2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
+    },
+    {
+      "id": "by-lands-zv-2003",
+      "title": "Satzung zur Änderung der Satzung des Zweckverbandes der Sparkasse Landsberg-Dießen",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/01_300104.pdf",
+      "version": "2003-09-25",
+      "published": "2004-01-30",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-la-report",
+      "title": "Beteiligungsbericht über städtische Beteiligungen an Unternehmen zum 31.12.2023",
+      "publisher": "Stadt Landshut",
+      "url": "https://ris.landshut.de/buergerinfo/getfile.php?id=181727&type=do",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-wue-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Mainfranken Würzburg",
+      "publisher": "Stadt Würzburg",
+      "url": "https://www.wuerzburg.de/m_10839_dl",
+      "version": "1999-10-20",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-wue-report-24",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Stadt Würzburg",
+      "url": "https://www.wuerzburg.de/media/www.wuerzburg.de/org/med_405492/597377_beteiligungsbericht_2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-nea-hh25",
+      "title": "Haushaltsplan 2025",
+      "publisher": "Landkreis Neustadt a.d.Aisch-Bad Windsheim",
+      "url": "https://www.kreis-nea.de/fileadmin/0_Kreis-Nea/Dokumente/Satzungen/zusammengefasster_HHplan_2025.pdf",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-28",
       "to": null,
@@ -5260,6 +5348,1482 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 10168, Satzart 60",
             "extract": "09372153 · Roding, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "short": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim",
+      "name": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 222 · PDF-S. 6",
+          "extract": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim · Neustadt/Aisch · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Aisch",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 222 · PDF-S. 6",
+            "extract": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim · Neustadt/Aisch · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "short": "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim",
+      "name": "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Neustadt a.d.Aisch",
+        "evidence": [
+          {
+            "source": "by-nea-hh25",
+            "location": "PDF-S. 50",
+            "extract": "Sitz: Neustadt a. d. Aisch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-neustadt-a-d-aisch-bad-windsheim",
+      "short": "Landkreis Neustadt a.d.Aisch-Bad Windsheim",
+      "name": "Landkreis Neustadt a.d.Aisch-Bad Windsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Landkreis Neustadt a.d. Aisch-Bad Windsheim (32,25 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Aisch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11196, Satzart 40",
+            "extract": "09575 · Neustadt a.d.Aisch-Bad Windsheim · Neustadt a.d.Aisch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-burgbernheim",
+      "short": "Stadt Burgbernheim",
+      "name": "Stadt Burgbernheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Burgbernheim (2,25 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Burgbernheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11215, Satzart 60",
+            "extract": "09575552 · Burgbernheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-a-d-aisch",
+      "short": "Stadt Neustadt a.d.Aisch",
+      "name": "Stadt Neustadt a.d.Aisch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Neustadt a.d. Aisch (18,75 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Aisch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11239, Satzart 60",
+            "extract": "09575015 · Neustadt a.d.Aisch, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-scheinfeld",
+      "short": "Stadt Scheinfeld",
+      "name": "Stadt Scheinfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Scheinfeld (7,50 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Scheinfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11243, Satzart 60",
+            "extract": "09575551 · Scheinfeld, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-uffenheim",
+      "short": "Stadt Uffenheim",
+      "name": "Stadt Uffenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Uffenheim (4,25 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Uffenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11248, Satzart 60",
+            "extract": "09575551 · Uffenheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-windsheim",
+      "short": "Stadt Bad Windsheim",
+      "name": "Stadt Bad Windsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Bad Windsheim (12,25 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Windsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11213, Satzart 60",
+            "extract": "09575011 · Bad Windsheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-emskirchen",
+      "short": "Markt Emskirchen",
+      "name": "Markt Emskirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Markt Emskirchen (17,25 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Emskirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11220, Satzart 60",
+            "extract": "09575012 · Emskirchen, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wilhelmsdorf",
+      "short": "Gemeinde Wilhelmsdorf",
+      "name": "Gemeinde Wilhelmsdorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Gemeinde Wilhelmsdorf (3,75 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wilhelmsdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11250, Satzart 60",
+            "extract": "09575552 · Wilhelmsdorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-im-landkreis-schwandorf",
+      "short": "Sparkasse im Landkreis Schwandorf",
+      "name": "Sparkasse im Landkreis Schwandorf",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 186 · PDF-S. 5",
+          "extract": "Sparkasse im Landkreis Schwandorf · Schwandorf · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwandorf",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 186 · PDF-S. 5",
+            "extract": "Sparkasse im Landkreis Schwandorf · Schwandorf · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-schwandorf",
+      "short": "Zweckverband Sparkasse im Landkreis Schwandorf",
+      "name": "Zweckverband Sparkasse im Landkreis Schwandorf",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Zweckverband Sparkasse im Landkreis Schwandorf"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-schwandorf",
+      "short": "Landkreis Schwandorf",
+      "name": "Landkreis Schwandorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Landkreis Schwandorf (50,62 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwandorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10362, Satzart 40",
+            "extract": "09376 · Schwandorf · Schwandorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bodenwoehr",
+      "short": "Gemeinde Bodenwöhr",
+      "name": "Gemeinde Bodenwöhr",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Gemeinde Bodenwöhr (4,84 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bodenwöhr",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10384, Satzart 60",
+            "extract": "09376011 · Bodenwöhr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-bruck-i-d-opf",
+      "short": "Markt Bruck i.d.OPf.",
+      "name": "Markt Bruck i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Markt Bruck i.d.OPf. (3,22 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bruck i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10385, Satzart 60",
+            "extract": "09376011 · Bruck i.d.OPf., M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neunburg-vorm-wald",
+      "short": "Stadt Neunburg vorm Wald",
+      "name": "Stadt Neunburg vorm Wald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Neunburg vorm Wald (16,15 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neunburg vorm Wald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10394, Satzart 60",
+            "extract": "09376014 · Neunburg vorm Wald, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pfreimd",
+      "short": "Stadt Pfreimd",
+      "name": "Stadt Pfreimd",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Pfreimd (7,58 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfreimd",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10399, Satzart 60",
+            "extract": "09376534 · Pfreimd, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwandorf",
+      "short": "Stadt Schwandorf",
+      "name": "Stadt Schwandorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Schwandorf (17,59 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwandorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10402, Satzart 60",
+            "extract": "09376016 · Schwandorf, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ingolstadt-eichstaett",
+      "short": "Sparkasse Ingolstadt Eichstätt",
+      "name": "Sparkasse Ingolstadt Eichstätt",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 56 · PDF-S. 2",
+          "extract": "Sparkasse Ingolstadt Eichstätt · Ingolstadt · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ingolstadt",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 56 · PDF-S. 2",
+            "extract": "Sparkasse Ingolstadt Eichstätt · Ingolstadt · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-ingolstadt-eichstaett",
+      "short": "Zweckverband Sparkasse Ingolstadt Eichstätt",
+      "name": "Zweckverband Sparkasse Ingolstadt Eichstätt",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-ingo-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Sparkasse Ingolstadt Eichstätt"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Ingolstadt",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Eichstätt und Ingolstadt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ingolstadt",
+      "short": "Stadt Ingolstadt",
+      "name": "Stadt Ingolstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ingo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Stadt Ingolstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ingolstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8620, Satzart 60",
+            "extract": "09161000 · Ingolstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eichstaett",
+      "short": "Stadt Eichstätt",
+      "name": "Stadt Eichstätt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ingo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Stadt Eichstätt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eichstätt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8856, Satzart 60",
+            "extract": "09176012 · Eichstätt, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-pfaffenhofen-a-d-ilm",
+      "short": "Landkreis Pfaffenhofen a.d.Ilm",
+      "name": "Landkreis Pfaffenhofen a.d.Ilm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ingo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Pfaffenhofen a. d. Ilm."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfaffenhofen a.d.Ilm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9277, Satzart 40",
+            "extract": "09186 · Pfaffenhofen a.d.Ilm · Pfaffenhofen a.d.Ilm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kulmbach-kronach",
+      "short": "Sparkasse Kulmbach-Kronach",
+      "name": "Sparkasse Kulmbach-Kronach",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 174 · PDF-S. 4",
+          "extract": "Sparkasse Kulmbach-Kronach · Kulmbach · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "by-kukc-2025",
+          "location": "PDF-S. 33",
+          "extract": "Sitz in Kronach und in Kulmbach.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "seats": {
+        "value": "Kulmbach",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 174 · PDF-S. 4",
+            "extract": "Sparkasse Kulmbach-Kronach · Kulmbach · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-kulmbach-kronach",
+      "short": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
+      "name": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-kukc-2025",
+          "location": "PDF-S. 33",
+          "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast“.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Kulmbach",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in Kronach und in Kulmbach."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kronach",
+      "short": "Landkreis Kronach",
+      "name": "Landkreis Kronach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Landkreise Kulmbach und Kronach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kronach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10777, Satzart 40",
+            "extract": "09476 · Kronach · Kronach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kulmbach",
+      "short": "Stadt Kulmbach",
+      "name": "Stadt Kulmbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kulmbach und Kronach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kulmbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10836, Satzart 60",
+            "extract": "09477012 · Kulmbach, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kulmbach",
+      "short": "Landkreis Kulmbach",
+      "name": "Landkreis Kulmbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Landkreise Kulmbach und Kronach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kulmbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10815, Satzart 40",
+            "extract": "09477 · Kulmbach · Kulmbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kronach",
+      "short": "Stadt Kronach",
+      "name": "Stadt Kronach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kulmbach und Kronach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kronach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10795, Satzart 60",
+            "extract": "09476014 · Kronach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-thurnau",
+      "short": "Markt Thurnau",
+      "name": "Markt Thurnau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Thurnau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10847, Satzart 60",
+            "extract": "09477015 · Thurnau, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-wirsberg",
+      "short": "Markt Wirsberg",
+      "name": "Markt Wirsberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wirsberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10850, Satzart 60",
+            "extract": "09477016 · Wirsberg, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-marktschorgast",
+      "short": "Markt Marktschorgast",
+      "name": "Markt Marktschorgast",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kukc-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Marktschorgast",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10841, Satzart 60",
+            "extract": "09477013 · Marktschorgast, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-landsberg-diessen",
+      "short": "Sparkasse Landsberg-Dießen",
+      "name": "Sparkasse Landsberg-Dießen",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 199 · PDF-S. 5",
+          "extract": "Sparkasse Landsberg-Dießen · Landsberg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landsberg am Lech",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 199 · PDF-S. 5",
+            "extract": "Sparkasse Landsberg-Dießen · Landsberg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-landsberg-diessen",
+      "short": "Zweckverband der Sparkasse Landsberg-Dießen",
+      "name": "Zweckverband der Sparkasse Landsberg-Dießen",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-lands-zv-2003",
+          "location": "§ 1 Nr. 1 · S. 2 (PDF-S. 2)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Landsberg-Dießen."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-landsberg-am-lech",
+      "short": "Stadt Landsberg am Lech",
+      "name": "Stadt Landsberg am Lech",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 6",
+          "extract": "Stadt Landsberg a. Lech (50,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landsberg am Lech",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9076, Satzart 60",
+            "extract": "09181013 · Landsberg am Lech, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-landsberg-am-lech",
+      "short": "Landkreis Landsberg am Lech",
+      "name": "Landkreis Landsberg am Lech",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 6",
+          "extract": "Landkreis Landsberg a. Lech (20,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landsberg am Lech",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9043, Satzart 40",
+            "extract": "09181 · Landsberg am Lech · Landsberg am Lech"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-diessen-am-ammersee",
+      "short": "Markt Dießen am Ammersee",
+      "name": "Markt Dießen am Ammersee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 6",
+          "extract": "Markt Dießen a. Ammersee (30,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dießen am Ammersee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9063, Satzart 60",
+            "extract": "09181011 · Dießen am Ammersee, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rottenburg",
+      "short": "Zweckverband Sparkasse Rottenburg a.d. Laaber",
+      "name": "Zweckverband Sparkasse Rottenburg a.d. Laaber",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Zweckverband Sparkasse Rottenburg a.d. Laaber"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "sparkasse-landshut",
+      "short": "Sparkasse Landshut",
+      "name": "Sparkasse Landshut",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 92 · PDF-S. 3",
+          "extract": "Sparkasse Landshut · Landshut · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landshut",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 92 · PDF-S. 3",
+            "extract": "Sparkasse Landshut · Landshut · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-landshut",
+      "short": "Zweckverband Sparkasse Landshut",
+      "name": "Zweckverband Sparkasse Landshut",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 48 (PDF-S. 48)",
+          "extract": "Trägerschaft für die Sparkasse Landshut."
+        }
+      ],
+      "context": [
+        {
+          "source": "by-la-report",
+          "location": "PDF-S. 48",
+          "extract": "nach Anteilen des Gesamteinlagenbestandes zum 31.12.1971 an die Verbandsmitglieder abgeführt."
+        }
+      ],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Landshut",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Sitz: · Landshut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landshut",
+      "short": "Stadt Landshut",
+      "name": "Stadt Landshut",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Stadt Landshut · 17 Anteile"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landshut",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9561, Satzart 60",
+            "extract": "09261000 · Landshut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-landshut",
+      "short": "Landkreis Landshut",
+      "name": "Landkreis Landshut",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Landkreis Landshut · 17 Anteile"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landshut",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9725, Satzart 40",
+            "extract": "09274 · Landshut · Landshut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-straubing-bogen",
+      "short": "Landkreis Straubing-Bogen",
+      "name": "Landkreis Straubing-Bogen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Landkreis Straubing-Bogen · 6 Anteile"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Straubing",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9962, Satzart 40",
+            "extract": "09278 · Straubing-Bogen · Straubing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dingolfing-landau",
+      "short": "Landkreis Dingolfing-Landau",
+      "name": "Landkreis Dingolfing-Landau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Landkreis Dingolfing-Landau · 1 Anteil"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dingolfing",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10022, Satzart 40",
+            "extract": "09279 · Dingolfing-Landau · Dingolfing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-pfeffenhausen",
+      "short": "Markt Pfeffenhausen",
+      "name": "Markt Pfeffenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Markt Pfeffenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfeffenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9772, Satzart 60",
+            "extract": "09274017 · Pfeffenhausen, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-langquaid",
+      "short": "Markt Langquaid",
+      "name": "Markt Langquaid",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-la-report",
+          "location": "S. 47 (PDF-S. 47)",
+          "extract": "Markt Langquaid"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Langquaid",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9709, Satzart 60",
+            "extract": "09273521 · Langquaid, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mainfranken-wuerzburg",
+      "short": "Sparkasse Mainfranken Würzburg",
+      "name": "Sparkasse Mainfranken Würzburg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 29 · PDF-S. 1",
+          "extract": "Sparkasse Mainfranken Würzburg · Würzburg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Würzburg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 29 · PDF-S. 1",
+            "extract": "Sparkasse Mainfranken Würzburg · Würzburg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-mainfranken-wuerzburg",
+      "short": "Zweckverband Sparkasse Mainfranken Würzburg",
+      "name": "Zweckverband Sparkasse Mainfranken Würzburg",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 2 · S. 1 (PDF-S. 1)",
+          "extract": "Sparkasse Mainfranken Würzburg"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Würzburg",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 2 Abs. 2 · S. 1 (PDF-S. 1)",
+            "extract": "Er hat seinen Sitz in Würzburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wuerzburg",
+      "short": "Stadt Würzburg",
+      "name": "Stadt Würzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "die Stadt Würzburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Würzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11346, Satzart 60",
+            "extract": "09663000 · Würzburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-main-spessart",
+      "short": "Landkreis Main-Spessart",
+      "name": "Landkreis Main-Spessart",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "der Landkreis Main-Spessart"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Karlstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11701, Satzart 40",
+            "extract": "09677 · Main-Spessart · Karlstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wuerzburg",
+      "short": "Landkreis Würzburg",
+      "name": "Landkreis Würzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "der Landkreis Würzburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Würzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11843, Satzart 40",
+            "extract": "09679 · Würzburg · Würzburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kitzingen",
+      "short": "Landkreis Kitzingen",
+      "name": "Landkreis Kitzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "der Landkreis Kitzingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kitzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11594, Satzart 40",
+            "extract": "09675 · Kitzingen · Kitzingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kitzingen",
+      "short": "Stadt Kitzingen",
+      "name": "Stadt Kitzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "die Stadt Kitzingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kitzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11616, Satzart 60",
+            "extract": "09675014 · Kitzingen, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lohr-am-main",
+      "short": "Stadt Lohr am Main",
+      "name": "Stadt Lohr am Main",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "die Stadt Lohr am Main"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lohr a.Main",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11749, Satzart 60",
+            "extract": "09677015 · Lohr a.Main, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ochsenfurt",
+      "short": "Stadt Ochsenfurt",
+      "name": "Stadt Ochsenfurt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "die Stadt Ochsenfurt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ochsenfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11910, Satzart 60",
+            "extract": "09679017 · Ochsenfurt, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-iphofen",
+      "short": "Stadt Iphofen",
+      "name": "Stadt Iphofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wue-zv",
+          "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+          "extract": "die Stadt Iphofen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Iphofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11615, Satzart 60",
+            "extract": "09675561 · Iphofen, St"
           }
         ]
       }
@@ -10220,6 +11784,1511 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim-mitglied-svb",
+      "source": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 222 · PDF-S. 6",
+            "extract": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim · Neustadt/Aisch · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "target": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim-mitglied-svb",
+      "source": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ansbach-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "landkreis-ansbach",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Landkreis Ansbach (1,75 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-neustadt-a-d-aisch-bad-windsheim-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "landkreis-neustadt-a-d-aisch-bad-windsheim",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Landkreis Neustadt a.d. Aisch-Bad Windsheim (32,25 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-burgbernheim-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "stadt-burgbernheim",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Burgbernheim (2,25 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-neustadt-a-d-aisch-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "stadt-neustadt-a-d-aisch",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Neustadt a.d. Aisch (18,75 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-scheinfeld-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "stadt-scheinfeld",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Scheinfeld (7,50 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-uffenheim-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "stadt-uffenheim",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Uffenheim (4,25 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-bad-windsheim-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "stadt-bad-windsheim",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Bad Windsheim (12,25 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-emskirchen-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "markt-emskirchen",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Markt Emskirchen (17,25 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-wilhelmsdorf-mitglied-zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "source": "gemeinde-wilhelmsdorf",
+      "target": "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Gemeinde Wilhelmsdorf (3,75 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-im-landkreis-schwandorf-mitglied-svb",
+      "source": "sparkasse-im-landkreis-schwandorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 186 · PDF-S. 5",
+            "extract": "Sparkasse im Landkreis Schwandorf · Schwandorf · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-schwandorf-sparkasse-im-landkreis-schwandorf",
+      "source": "zv-sparkasse-im-landkreis-schwandorf",
+      "target": "sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Zweckverband Sparkasse im Landkreis Schwandorf"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-im-landkreis-schwandorf-mitglied-svb",
+      "source": "zv-sparkasse-im-landkreis-schwandorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Zweckverband Sparkasse im Landkreis Schwandorf"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-schwandorf-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "landkreis-schwandorf",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Landkreis Schwandorf (50,62 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-bodenwoehr-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "gemeinde-bodenwoehr",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Gemeinde Bodenwöhr (4,84 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-bruck-i-d-opf-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "markt-bruck-i-d-opf",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Markt Bruck i.d.OPf. (3,22 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-neunburg-vorm-wald-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "stadt-neunburg-vorm-wald",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Neunburg vorm Wald (16,15 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-pfreimd-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "stadt-pfreimd",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Pfreimd (7,58 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-schwandorf-mitglied-zv-sparkasse-im-landkreis-schwandorf",
+      "source": "stadt-schwandorf",
+      "target": "zv-sparkasse-im-landkreis-schwandorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Schwandorf (17,59 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-ingolstadt-eichstaett-mitglied-svb",
+      "source": "sparkasse-ingolstadt-eichstaett",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 56 · PDF-S. 2",
+            "extract": "Sparkasse Ingolstadt Eichstätt · Ingolstadt · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-ingolstadt-eichstaett-sparkasse-ingolstadt-eichstaett",
+      "source": "zv-sparkasse-ingolstadt-eichstaett",
+      "target": "sparkasse-ingolstadt-eichstaett",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Sparkasse Ingolstadt Eichstätt"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-ingolstadt-eichstaett-mitglied-svb",
+      "source": "zv-sparkasse-ingolstadt-eichstaett",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Sparkasse Ingolstadt Eichstätt"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ingolstadt-mitglied-zv-sparkasse-ingolstadt-eichstaett",
+      "source": "stadt-ingolstadt",
+      "target": "zv-sparkasse-ingolstadt-eichstaett",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Stadt Ingolstadt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5643,
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Ingolstadt · 56,43 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-eichstaett-mitglied-zv-sparkasse-ingolstadt-eichstaett",
+      "source": "landkreis-eichstaett",
+      "target": "zv-sparkasse-ingolstadt-eichstaett",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Eichstätt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2681,
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Eichstätt · 26,81 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eichstaett-mitglied-zv-sparkasse-ingolstadt-eichstaett",
+      "source": "stadt-eichstaett",
+      "target": "zv-sparkasse-ingolstadt-eichstaett",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Stadt Eichstätt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 924,
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Eichstätt · 9,24 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-pfaffenhofen-a-d-ilm-mitglied-zv-sparkasse-ingolstadt-eichstaett",
+      "source": "landkreis-pfaffenhofen-a-d-ilm",
+      "target": "zv-sparkasse-ingolstadt-eichstaett",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Pfaffenhofen a. d. Ilm."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 752,
+        "evidence": [
+          {
+            "source": "by-ingo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Pfaffenhofen a. d. Ilm · 7,52 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kulmbach-kronach-mitglied-svb",
+      "source": "sparkasse-kulmbach-kronach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 174 · PDF-S. 4",
+            "extract": "Sparkasse Kulmbach-Kronach · Kulmbach · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-kulmbach-kronach-sparkasse-kulmbach-kronach",
+      "source": "zv-sparkasse-kulmbach-kronach",
+      "target": "sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-2025",
+            "location": "PDF-S. 33",
+            "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast“.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-kulmbach-kronach-mitglied-svb",
+      "source": "zv-sparkasse-kulmbach-kronach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-2025",
+            "location": "PDF-S. 33",
+            "extract": "Träger der Sparkasse ist der „Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast“.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kronach-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "landkreis-kronach",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Landkreise Kulmbach und Kronach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2640,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Landkreis Kronach · 26,40 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kulmbach-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "stadt-kulmbach",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kulmbach und Kronach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2240,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Stadt Kulmbach · 22,40 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kulmbach-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "landkreis-kulmbach",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Landkreise Kulmbach und Kronach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2016,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Landkreis Kulmbach · 20,16 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kronach-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "stadt-kronach",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kulmbach und Kronach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1760,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Stadt Kronach · 17,60 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-thurnau-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "markt-thurnau",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 448,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Markt Thurnau · 4,48 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-wirsberg-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "markt-wirsberg",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 448,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Markt Wirsberg · 4,48 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-marktschorgast-mitglied-zv-sparkasse-kulmbach-kronach",
+      "source": "markt-marktschorgast",
+      "target": "zv-sparkasse-kulmbach-kronach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Märkte Thurnau, Wirsberg und Marktschorgast."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 448,
+        "evidence": [
+          {
+            "source": "by-kukc-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 9",
+            "extract": "Markt Marktschorgast · 4,48 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-landsberg-diessen-mitglied-svb",
+      "source": "sparkasse-landsberg-diessen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 199 · PDF-S. 5",
+            "extract": "Sparkasse Landsberg-Dießen · Landsberg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-landsberg-diessen-sparkasse-landsberg-diessen",
+      "source": "zv-sparkasse-landsberg-diessen",
+      "target": "sparkasse-landsberg-diessen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-lands-zv-2003",
+            "location": "§ 1 Nr. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Landsberg-Dießen."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-landsberg-diessen-mitglied-svb",
+      "source": "zv-sparkasse-landsberg-diessen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-lands-zv-2003",
+            "location": "§ 1 Nr. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Landsberg-Dießen."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landsberg-am-lech-mitglied-zv-sparkasse-landsberg-diessen",
+      "source": "stadt-landsberg-am-lech",
+      "target": "zv-sparkasse-landsberg-diessen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 6",
+            "extract": "Stadt Landsberg a. Lech (50,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-lands-zv-2003",
+            "location": "§ 1 Nr. 10 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Landsberg am Lech · 5/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-landsberg-am-lech-mitglied-zv-sparkasse-landsberg-diessen",
+      "source": "landkreis-landsberg-am-lech",
+      "target": "zv-sparkasse-landsberg-diessen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 6",
+            "extract": "Landkreis Landsberg a. Lech (20,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "by-lands-zv-2003",
+            "location": "§ 1 Nr. 10 · S. 2 (PDF-S. 2)",
+            "extract": "Landkreis Landsberg am Lech · 2/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-diessen-am-ammersee-mitglied-zv-sparkasse-landsberg-diessen",
+      "source": "markt-diessen-am-ammersee",
+      "target": "zv-sparkasse-landsberg-diessen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 6",
+            "extract": "Markt Dießen a. Ammersee (30,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "by-lands-zv-2003",
+            "location": "§ 1 Nr. 10 · S. 2 (PDF-S. 2)",
+            "extract": "Markt Dießen a. Ammersee · 3/10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-landshut-mitglied-svb",
+      "source": "sparkasse-landshut",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 92 · PDF-S. 3",
+            "extract": "Sparkasse Landshut · Landshut · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-landshut-sparkasse-landshut",
+      "source": "zv-sparkasse-landshut",
+      "target": "sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 48 (PDF-S. 48)",
+            "extract": "Trägerschaft für die Sparkasse Landshut."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-landshut-mitglied-svb",
+      "source": "zv-sparkasse-landshut",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 48 (PDF-S. 48)",
+            "extract": "Trägerschaft für die Sparkasse Landshut."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landshut-mitglied-zv-sparkasse-landshut",
+      "source": "stadt-landshut",
+      "target": "zv-sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Stadt Landshut · 17 Anteile"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-landshut-mitglied-zv-sparkasse-landshut",
+      "source": "landkreis-landshut",
+      "target": "zv-sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Landkreis Landshut · 17 Anteile"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-straubing-bogen-mitglied-zv-sparkasse-landshut",
+      "source": "landkreis-straubing-bogen",
+      "target": "zv-sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Landkreis Straubing-Bogen · 6 Anteile"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-dingolfing-landau-mitglied-zv-sparkasse-landshut",
+      "source": "landkreis-dingolfing-landau",
+      "target": "zv-sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Landkreis Dingolfing-Landau · 1 Anteil"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "zv-sparkasse-rottenburg-mitglied-zv-sparkasse-landshut",
+      "source": "zv-sparkasse-rottenburg",
+      "target": "zv-sparkasse-landshut",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Zweckverband Sparkasse Rottenburg a.d. Laaber · 10 Anteile"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-landshut-mitglied-zv-sparkasse-rottenburg",
+      "source": "landkreis-landshut",
+      "target": "zv-sparkasse-rottenburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Landkreis Landshut"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-kelheim-mitglied-zv-sparkasse-rottenburg",
+      "source": "landkreis-kelheim",
+      "target": "zv-sparkasse-rottenburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Landkreis Kelheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-pfeffenhausen-mitglied-zv-sparkasse-rottenburg",
+      "source": "markt-pfeffenhausen",
+      "target": "zv-sparkasse-rottenburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Markt Pfeffenhausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-langquaid-mitglied-zv-sparkasse-rottenburg",
+      "source": "markt-langquaid",
+      "target": "zv-sparkasse-rottenburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-la-report",
+            "location": "S. 47 (PDF-S. 47)",
+            "extract": "Markt Langquaid"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-mainfranken-wuerzburg-mitglied-svb",
+      "source": "sparkasse-mainfranken-wuerzburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 29 · PDF-S. 1",
+            "extract": "Sparkasse Mainfranken Würzburg · Würzburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-mainfranken-wuerzburg-sparkasse-mainfranken-wuerzburg",
+      "source": "zv-sparkasse-mainfranken-wuerzburg",
+      "target": "sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 2 · S. 1 (PDF-S. 1)",
+            "extract": "Sparkasse Mainfranken Würzburg"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-mainfranken-wuerzburg-mitglied-svb",
+      "source": "zv-sparkasse-mainfranken-wuerzburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 2 · S. 1 (PDF-S. 1)",
+            "extract": "Sparkasse Mainfranken Würzburg"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wuerzburg-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "stadt-wuerzburg",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "die Stadt Würzburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4820,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Stadt Würzburg · 48,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-main-spessart-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "landkreis-main-spessart",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "der Landkreis Main-Spessart"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1760,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Landkreis Main-Spessart · 17,6 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-wuerzburg-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "landkreis-wuerzburg",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "der Landkreis Würzburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1200,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Landkreis Würzburg · 12,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kitzingen-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "landkreis-kitzingen",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "der Landkreis Kitzingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 740,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Landkreis Kitzingen · 7,4 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kitzingen-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "stadt-kitzingen",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "die Stadt Kitzingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 540,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Stadt Kitzingen · 5,4 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lohr-am-main-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "stadt-lohr-am-main",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "die Stadt Lohr am Main"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 440,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Stadt Lohr am Main · 4,4 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ochsenfurt-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "stadt-ochsenfurt",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "die Stadt Ochsenfurt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 400,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Stadt Ochsenfurt · 4,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-iphofen-mitglied-zv-sparkasse-mainfranken-wuerzburg",
+      "source": "stadt-iphofen",
+      "target": "zv-sparkasse-mainfranken-wuerzburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wue-zv",
+            "location": "§ 1 Abs. 1 · S. 1 (PDF-S. 1)",
+            "extract": "die Stadt Iphofen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 100,
+        "evidence": [
+          {
+            "source": "by-wue-report-24",
+            "location": "PDF-S. 177",
+            "extract": "Stadt Iphofen · 1,0 %"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -10230,7 +13299,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "28 von 55 Sparkassen unabhängig geprüft und eingearbeitet; 88 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "35 von 55 Sparkassen erfasst, davon 28 unabhängig geprüft; 110 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -10408,7 +13477,63 @@
         "zv-sparkasse-im-landkreis-cham",
         "landkreis-cham",
         "stadt-furth-im-wald",
-        "stadt-roding"
+        "stadt-roding",
+        "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+        "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+        "landkreis-neustadt-a-d-aisch-bad-windsheim",
+        "stadt-burgbernheim",
+        "stadt-neustadt-a-d-aisch",
+        "stadt-scheinfeld",
+        "stadt-uffenheim",
+        "stadt-bad-windsheim",
+        "markt-emskirchen",
+        "gemeinde-wilhelmsdorf",
+        "sparkasse-im-landkreis-schwandorf",
+        "zv-sparkasse-im-landkreis-schwandorf",
+        "landkreis-schwandorf",
+        "gemeinde-bodenwoehr",
+        "markt-bruck-i-d-opf",
+        "stadt-neunburg-vorm-wald",
+        "stadt-pfreimd",
+        "stadt-schwandorf",
+        "sparkasse-ingolstadt-eichstaett",
+        "zv-sparkasse-ingolstadt-eichstaett",
+        "stadt-ingolstadt",
+        "stadt-eichstaett",
+        "landkreis-pfaffenhofen-a-d-ilm",
+        "sparkasse-kulmbach-kronach",
+        "zv-sparkasse-kulmbach-kronach",
+        "landkreis-kronach",
+        "stadt-kulmbach",
+        "landkreis-kulmbach",
+        "stadt-kronach",
+        "markt-thurnau",
+        "markt-wirsberg",
+        "markt-marktschorgast",
+        "sparkasse-landsberg-diessen",
+        "zv-sparkasse-landsberg-diessen",
+        "stadt-landsberg-am-lech",
+        "landkreis-landsberg-am-lech",
+        "markt-diessen-am-ammersee",
+        "zv-sparkasse-rottenburg",
+        "sparkasse-landshut",
+        "zv-sparkasse-landshut",
+        "stadt-landshut",
+        "landkreis-landshut",
+        "landkreis-straubing-bogen",
+        "landkreis-dingolfing-landau",
+        "markt-pfeffenhausen",
+        "markt-langquaid",
+        "sparkasse-mainfranken-wuerzburg",
+        "zv-sparkasse-mainfranken-wuerzburg",
+        "stadt-wuerzburg",
+        "landkreis-main-spessart",
+        "landkreis-wuerzburg",
+        "landkreis-kitzingen",
+        "stadt-kitzingen",
+        "stadt-lohr-am-main",
+        "stadt-ochsenfurt",
+        "stadt-iphofen"
       ],
       "evidence": [
         {
