@@ -125,3 +125,11 @@ export async function backToNet(page: Page) {
     .click();
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
 }
+
+/** What the way comes to, below it on the map, with the button to its calculation. */
+export const wayResult = (page: Page) =>
+  page.getByRole("region", { name: /^Weg von / });
+
+/** The institutions of the way on the map. All others stand pale behind it. */
+export const onWay = (page: Page) =>
+  page.locator(".viewport button.planet:not(.fade)");

@@ -1,26 +1,18 @@
 import { useEffect, useRef, type Ref } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import {
-  associationLabel,
   atlas,
   date,
-  hyphenated,
   percent,
   sightNames,
   sightNotes,
   stepFigure,
 } from "./model.ts";
-import { category, lineKind, relationshipColors } from "./symbols.ts";
-import { textWidth } from "./lettering.ts";
-import { Edge, Markers } from "./map.tsx";
-import { listen } from "./gestures.ts";
-import { layoutWay } from "./way-layout.ts";
-import type { Point } from "./point.ts";
 import { Name, type Select } from "./links.tsx";
 import { ShareCalculation, brief } from "./share-view.tsx";
 import type { Calculated, TotalLine } from "./holdings.tsx";
-import { basisKinds, equal, half, type Share } from "./shares.ts";
-import type { ViewStake, WayStep } from "./views.ts";
+import { equal, half, type Share } from "./shares.ts";
+import type { ViewStake } from "./views.ts";
 
 const short = (id: string) => atlas.profile(id).short;
 const listing = new Intl.ListFormat("de");

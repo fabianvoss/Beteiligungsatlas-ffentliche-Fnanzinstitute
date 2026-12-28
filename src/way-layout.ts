@@ -188,6 +188,9 @@ function start(ids: string[], edges: WayEdge[], level: Map<string, number>) {
   return at;
 }
 
+/** So much of a line is seen between two symbols, with its arrow. */
+const visible = 26;
+
 type State = { across: number[]; sides: Side[] };
 
 /**
@@ -220,6 +223,12 @@ export function layoutWay(
       ),
       sides: ids.map(() => (down ? 0 : 2)),
     };
+    /** About so far away the whole way is seen. */
+    const zoom = Math.min(
+      1,
+      ((down ? area.height : area.width) - 80) /
+        (step * Math.max(1, ...level.values())),
+    );
     const points: Point[] = ids.map(() => ({ x: 0, y: 0 }));
     const symbols: Rect[] = [],
       names: Rect[] = [];
@@ -265,6 +274,12 @@ export function layoutWay(
           b = points[t];
         const off = Math.abs(across[f] - across[t]);
         sum += off * 0.22 + (off * off) / 1200;
+        // Where a long way stands close, its lines lean to stay visible.
+        const seen =
+          Math.hypot(off, along[f] - along[t]) * zoom -
+          nodes[f].radius -
+          nodes[t].radius;
+        if (seen < visible) sum += (visible - seen) * 12;
         for (let i = 0; i < n; i++) {
           if (i === f || i === t) {
             const inside = within(a, b, names[i], 1);

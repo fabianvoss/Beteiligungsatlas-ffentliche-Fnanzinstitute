@@ -333,6 +333,7 @@ main {
   visibility: hidden;
 }
 .dense-hint {
+  z-index: 2;
   position: absolute;
   inset: auto 8px 2px;
   margin: 0;

@@ -948,7 +948,12 @@ export class Picture {
         (focus.x - camera.x) * camera.k + mid.x - to.x,
         (focus.y - camera.y) * camera.k + mid.y - to.y,
       );
-      if (near < (whole ? Math.min(this.width, this.height) * 0.45 : 70))
+      if (
+        near < 70 ||
+        (selection.way &&
+          (near < Math.min(this.width, this.height) * 0.45 ||
+            this.toLight(from, this.last?.positions) < 70))
+      )
         pull(
           focus,
           clamp(Math.log(k / camera.k) / Math.log(selection.opens / camera.k)),
@@ -969,17 +974,24 @@ export class Picture {
       factor > 1 &&
       k > ks * leaving
     ) {
-      const focus = this.at(selection.id, k);
-      const off = Math.hypot(
-        (focus.x - this.camera.x) * k + mid.x - to.x,
-        (focus.y - this.camera.y) * k + mid.y - to.y,
-      );
-      if (off < 70 && this.light > 0.5) {
+      if (this.toLight(to) < 70 && this.light > 0.5) {
         this.released = false;
         this.report.focused(selection.id);
       }
     }
     this.draw();
+  }
+  /** How far a point of the screen is from the selection, or from all of its way. */
+  private toLight(on: Point, positions?: Map<string, Point>) {
+    const { id, way, members } = this.selection!;
+    const lit = way ? [id, ...members.keys()] : [id];
+    return Math.min(
+      ...lit.map((id) => {
+        const p =
+          positions?.get(id) ?? this.onScreen(this.at(id, this.camera.k));
+        return Math.hypot(p.x - on.x, p.y - on.y);
+      }),
+    );
   }
   zoomBy(factor: number) {
     this.move(factor, this.mid);
@@ -1297,12 +1309,10 @@ export class Picture {
     };
     // The light of the last selection goes out once one looks elsewhere.
     if (selection) {
-      const p = this.onScreen(this.at(selection.id, camera.k));
       const elsewhere =
         this.released &&
         camera.k > ks * 2 &&
-        Math.hypot(p.x - this.mid.x, p.y - this.mid.y) >
-          Math.min(width, height) * 0.45;
+        this.toLight(this.mid) > Math.min(width, height) * 0.45;
       this.light = ease(this.light, elsewhere ? 0 : 1);
     } else this.light = 0;
     this.focusing = ease(this.focusing, active ? 1 : 0);
@@ -1411,7 +1421,7 @@ export class Picture {
         const d = Math.hypot(p.x - mid.x, p.y - mid.y) / small;
         told = explore * Math.max(all, 1 - smooth((d - 0.3) / 0.3));
         if (id !== active.id && !member)
-          alpha = mix(1, mix(0.36, 1, told), morph);
+          alpha = mix(1, mix(active.way ? 0.28 : 0.36, 1, told), morph);
         clear.set(id, told);
       }
       const edge = 40;

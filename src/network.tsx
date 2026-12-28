@@ -98,13 +98,37 @@ export function Network({
   const linked = useMemo(
     () =>
       new Set(
-        [...full.relationships, ...own].flatMap((r) => [r.source, r.target]),
+        [...full.relationships, ...own, ...(steps ?? [])].flatMap((r) => [
+          r.source,
+          r.target,
+        ]),
       ),
-    [full, own],
+    [full, own, steps],
   );
 
+  /** Whoever opened a way by keyboard comes back to where they were. */
+  const opener = useRef<{ label: string; focus?: string }>(undefined);
+  function openWay(line: { source: string; target: string }) {
+    const label = document.activeElement
+      ?.closest(".overlay button")
+      ?.getAttribute("aria-label");
+    opener.current = label ? { label, focus } : undefined;
+    navigation.openWay(line);
+  }
+  useEffect(() => {
+    if (way || !opener.current) return;
+    const { label, focus: before } = opener.current;
+    opener.current = undefined;
+    const { activeElement } = document;
+    if (focus !== before || !activeElement?.matches("body, .back")) return;
+    [...viewport.current!.querySelectorAll<HTMLElement>(".overlay button")]
+      .find((el) => el.getAttribute("aria-label") === label)
+      ?.focus({ preventScroll: true });
+    // Only once the net rests, not already when the way closes.
+  }, [scene]);
+
   const openLine = (line: Line) =>
-    line.recorded ? select(line.recorded) : navigation.openWay(line);
+    line.recorded ? select(line.recorded) : openWay(line);
   /**
    * A neighbor in a calculated view opens its way instead of taking the focus.
    * On a way each one takes it.
@@ -116,7 +140,7 @@ export function Network({
       holdings?.lines.find(
         (l) => l.steps && (l.source === id || l.target === id),
       );
-    if (onward) navigation.openWay(onward);
+    if (onward) openWay(onward);
     else navigation.focus(id);
   };
   const act = useRef({ openLine, choose, zoomed: navigation.zoomed });

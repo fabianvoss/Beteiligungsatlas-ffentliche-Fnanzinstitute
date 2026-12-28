@@ -6,8 +6,16 @@
 .way {
   position: absolute;
   z-index: 1;
-  inset: auto 0 var(--below);
+  bottom: var(--below);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
   padding: 4px 12px 8px;
+  /* The net goes on beneath it, too faint to disturb the figure. */
+  background: #050c19d9;
+  border-radius: 24px;
+  box-shadow: 0 0 14px 10px #050c19d9;
   text-align: center;
   pointer-events: none;
 }
