@@ -1,0 +1,155 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-28",
+  "basis": "DSGV-Rangliste 2025, alle 20 Institute mit Verbandskürzel SVRP; Abgleich mit Mitgliedsliste und Landesministerium.",
+  "sources": ["rp-dsgv-2025", "rp-svrp-liste", "rp-ministerium"],
+  "entries": [
+    {
+      "id": "rheinhessen-sparkasse",
+      "rank": 63,
+      "name": "Rheinhessen Sparkasse",
+      "seat": "Worms",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-vorderpfalz",
+      "rank": 72,
+      "name": "Sparkasse Vorderpfalz",
+      "seat": "Ludwigshafen a. Rh.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-koblenz",
+      "rank": 79,
+      "name": "Sparkasse Koblenz",
+      "seat": "Koblenz",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-kaiserslautern",
+      "rank": 82,
+      "name": "Sparkasse Kaiserslautern",
+      "seat": "Kaiserslautern",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-trier",
+      "rank": 83,
+      "name": "Sparkasse Trier",
+      "seat": "Trier",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-suedpfalz",
+      "rank": 84,
+      "name": "Sparkasse Südpfalz",
+      "seat": "Landau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rhein-nahe",
+      "rank": 96,
+      "name": "Sparkasse Rhein-Nahe",
+      "seat": "Bad Kreuznach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rhein-haardt",
+      "rank": 108,
+      "name": "Sparkasse Rhein-Haardt",
+      "seat": "Bad Dürkheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-westerwald-sieg",
+      "rank": 121,
+      "name": "Sparkasse Westerwald-Sieg",
+      "seat": "Bad Marienberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mittelmosel",
+      "rank": 158,
+      "name": "Sparkasse Mittelmosel Eifel Mosel Hunsrück",
+      "seat": "Bernkastel-Kues",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-suedwestpfalz",
+      "rank": 177,
+      "name": "Sparkasse Südwestpfalz",
+      "seat": "Pirmasens",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neuwied",
+      "rank": 188,
+      "name": "Sparkasse Neuwied",
+      "seat": "Neuwied",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-ahrweiler",
+      "rank": 189,
+      "name": "Kreissparkasse Ahrweiler",
+      "seat": "Bad Neuenahr-Ahrweiler",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-mayen",
+      "rank": 193,
+      "name": "Kreissparkasse Mayen",
+      "seat": "Mayen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-rhein-hunsrueck",
+      "rank": 224,
+      "name": "Kreissparkasse Rhein-Hunsrück",
+      "seat": "Simmern",
+      "status": "erfasst"
+    },
+    {
+      "id": "ksk-kusel",
+      "rank": 234,
+      "name": "Kreissparkasse Kusel",
+      "seat": "Kusel",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-birkenfeld",
+      "rank": 249,
+      "name": "Kreissparkasse Birkenfeld",
+      "seat": "Idar-Oberstein",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-bitburg-pruem",
+      "rank": 255,
+      "name": "Kreissparkasse Bitburg-Prüm",
+      "seat": "Bitburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-donnersberg",
+      "rank": 277,
+      "name": "Sparkasse Donnersberg",
+      "seat": "Rockenhausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-vulkaneifel",
+      "rank": 300,
+      "name": "Kreissparkasse Vulkaneifel",
+      "seat": "Daun",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": [
+    {
+      "name": "Rheinhessen Sparkasse",
+      "reason": "DSGV nennt Worms; Sitz Mainz laut geprüftem Abschluss 2025.",
+      "source": "rp-rhh-2025"
+    }
+  ]
+}

@@ -166,8 +166,8 @@
       "version": "2023-12-31",
       "published": null,
       "retrieved": "2026-12-28",
-      "from": "2023-12-31",
-      "to": "2023-12-31"
+      "from": null,
+      "to": null
     },
     {
       "id": "rp-kl-vo-2021",
@@ -221,8 +221,8 @@
       "version": "2020-12-31",
       "published": null,
       "retrieved": "2026-12-28",
-      "from": "2020-12-31",
-      "to": "2020-12-31"
+      "from": null,
+      "to": null
     },
     {
       "id": "rp-nw-2025",
@@ -375,8 +375,8 @@
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-28",
-      "from": "2025-12-31",
-      "to": "2025-12-31"
+      "from": null,
+      "to": null
     },
     {
       "id": "rp-tr-vo",
@@ -449,7 +449,7 @@
       "title": "Beteiligungsbericht 2025",
       "publisher": "Landkreis Altenkirchen",
       "url": "https://www.kreis-altenkirchen.de/media/custom/2333_5306_1.PDF?1765881294=",
-      "version": "2025",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -526,7 +526,7 @@
       "title": "Beteiligungsbericht 2026 Rheinland-Pfalz",
       "publisher": "Land Rheinland-Pfalz",
       "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/1109-19.pdf",
-      "version": "2026",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -559,7 +559,7 @@
       "title": "Beteiligungsbericht des Bundes 2025",
       "publisher": "Bundesministerium der Finanzen",
       "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/beteiligungsbericht-des-bundes-2025.pdf?__blob=publicationFile&v=5",
-      "version": "2025",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-28",
       "to": null,
@@ -1348,20 +1348,16 @@
           "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "rp-ried-2026",
+          "location": "PDF-S. 1",
+          "extract": "mit dem Sitz in Lampertheim",
+          "asOf": "2026-03-26"
+        }
+      ],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband",
-      "seats": {
-        "value": "Lampertheim",
-        "evidence": [
-          {
-            "source": "rp-ried-2026",
-            "location": "PDF-S. 1",
-            "extract": "mit dem Sitz in Lampertheim",
-            "asOf": "2026-03-26"
-          }
-        ]
-      }
+      "type": "Sparkassenzweckverband"
     },
     {
       "id": "zv-sparkasse-kaiserslautern",
@@ -2683,7 +2679,7 @@
         }
       ],
       "context": [],
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "form": {
         "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
         "evidence": [
@@ -3039,31 +3035,20 @@
       "kind": "Gesellschaft",
       "identity": [
         {
+          "source": "rp-isb-gesellschaften",
+          "location": "Gesellschafterstruktur der VRT:",
+          "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH"
+        }
+      ],
+      "context": [
+        {
           "source": "rp-tr-2025",
           "location": "S. 59 (PDF-S. 59) · Bestätigungsvermerk",
           "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
           "asOf": "2024-12-31"
         }
       ],
-      "context": [
-        {
-          "source": "rp-isb-gesellschaften",
-          "location": "Gesellschafterstruktur der VRT:",
-          "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH"
-        }
-      ],
-      "structure": "teilweise",
-      "seats": {
-        "value": "Trier",
-        "evidence": [
-          {
-            "source": "rp-tr-2025",
-            "location": "S. 59 (PDF-S. 59) · Bestätigungsvermerk",
-            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
-            "asOf": "2024-12-31"
-          }
-        ]
-      }
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -3646,15 +3631,21 @@
       "id": "donnersbergkreis-sparkasse-donnersberg",
       "source": "donnersbergkreis",
       "target": "sparkasse-donnersberg",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-don-kreis-2023",
+          "location": "S. 69 (PDF-S. 71)",
+          "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
+          "asOf": "2023-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
           {
             "source": "rp-don-kreis-2023",
             "location": "S. 69 (PDF-S. 71)",
-            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
-            "asOf": "2023-12-31"
+            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen"
           }
         ]
       },
@@ -3664,15 +3655,21 @@
       "id": "donnersbergkreis-svrp",
       "source": "donnersbergkreis",
       "target": "svrp",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-don-kreis-2023",
+          "location": "S. 69 (PDF-S. 71)",
+          "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
+          "asOf": "2023-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "rp-don-kreis-2023",
             "location": "S. 69 (PDF-S. 71)",
-            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
-            "asOf": "2023-12-31"
+            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen"
           },
           {
             "source": "svrp-satzung",
@@ -4427,15 +4424,21 @@
       "id": "zv-sparkasse-neuwied-sparkasse-neuwied",
       "source": "zv-sparkasse-neuwied",
       "target": "sparkasse-neuwied",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
           {
             "source": "rp-nw-2020",
             "location": "PDF-S. 6",
-            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
-            "asOf": "2020-12-31"
+            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich."
           }
         ]
       },
@@ -4445,15 +4448,21 @@
       "id": "zv-sparkasse-neuwied-svrp",
       "source": "zv-sparkasse-neuwied",
       "target": "svrp",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "rp-nw-2020",
             "location": "PDF-S. 6",
-            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
-            "asOf": "2020-12-31"
+            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich."
           },
           {
             "source": "svrp-satzung",
@@ -4467,15 +4476,21 @@
       "id": "landkreis-neuwied-zv-sparkasse-neuwied",
       "source": "landkreis-neuwied",
       "target": "zv-sparkasse-neuwied",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "rp-nw-2020",
             "location": "PDF-S. 6",
-            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
-            "asOf": "2020-12-31"
+            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt."
           }
         ]
       },
@@ -4485,15 +4500,21 @@
       "id": "stadt-neuwied-zv-sparkasse-neuwied",
       "source": "stadt-neuwied",
       "target": "zv-sparkasse-neuwied",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "rp-nw-2020",
             "location": "PDF-S. 6",
-            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
-            "asOf": "2020-12-31"
+            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt."
           }
         ]
       },
@@ -6394,7 +6415,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–4 unabhängig geprüft und eingearbeitet; 12 regionale und 13 Zweckverbandsanteile offen.",
+      "reason": "20 von 20 Sparkassen mit unmittelbaren Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–4 unabhängig geprüft und eingearbeitet; 12 regionale und 13 Zweckverbandsanteile offen.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",

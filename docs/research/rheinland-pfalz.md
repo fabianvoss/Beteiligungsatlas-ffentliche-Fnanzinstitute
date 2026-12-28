@@ -217,3 +217,7 @@ Originale ISB 2025 und BB 2025 direkt als PDF geladen (HTTP 200), Tabellen auf P
 - Weitere Leads für #26/#28: Koblenz PDF-S. 8 VBG beide 0,7 %, Erwerbsgesellschaft 0,4 %, Deutsche Sparkassen Leasing 0,3 %, S-International Südwest 4,4 %; Mayen PDF-S. 14 VBG beide 0,3 %, Erwerbsgesellschaft 0,2 %, Leasing 0,1 %, S-International Südwest 1,9 %. Keine Aufnahme außerhalb dieses Pakets.
 
 Alle fünf Pakete fachlich abgenommen. Offene Quoten nach gezielter Nachsuche einschließlich Originalberichten und Register dokumentiert; keine lückenlose Amtsblatt-/RIS-Auswertung behauptet.
+
+Bei der Gesamtabnahme wurden die nur für 2026 belegte Sitzangabe des Mittelzentrums Ried sowie der 2024er Sitzbeleg der Trierer Beteiligungsgesellschaft in den Kontext verschoben (Stichtag 2025 nicht unmittelbar belegt). Langfristige Trägerschaftsbelege aus 2020/2023 werden mit ihren Originaljahrgängen im Kontext geführt und durch jüngere geprüfte Quellen gestützt. ISB ist allein vom Land getragen; ohne belegte Kapitalstruktur wird keine vollständige Kapitaltabelle behauptet.
+
+Maschineller Belegabgleich der Landesdatei: 480 Belege aus 52 Quellen, 386 bestätigt, 0 andere Seite, 0 nicht gefunden, 94 nicht lesbar (Abrufsperren, Scanseiten oder fehlende Textebene). Die unabhängigen Teilprüfungen dokumentieren die Zugriffsgrenzen und die geprüften Originalbilder.
