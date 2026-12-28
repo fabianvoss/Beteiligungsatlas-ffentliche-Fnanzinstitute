@@ -1,6 +1,6 @@
 # Nordrhein-Westfalen zum 31.12.2025
 
-Stand der Recherche 27.12.2026. [Ticket #32](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/32). Die Grundgesamtheit umfasst beide Verbandsgebiete. Die Träger sind für alle 70 Sparkassen erfasst. Bei sechs Trägerschaften ist die Fortgeltung am Stichtag offen.
+Stand der Recherche 28.12.2026. [Ticket #32](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/32). Die Grundgesamtheit umfasst beide Verbandsgebiete. Für 66 Sparkassen ist der unmittelbare Träger belegt. Bei vier Trägerschaften ist die Fortgeltung am Stichtag offen.
 
 ## Grundgesamtheit
 
@@ -291,7 +291,7 @@ Die 14 Sparkassen haben jeweils einen unmittelbaren Träger. Bochum und Bielefel
 ### Offene Verbandsanteile
 
 - Paderborn-Detmold-Höxter. Die Anteile des Kreises Lippe und der Städte Barntrup, Detmold, Horn-Bad Meinberg und Lage hängen von den Gesamteinlagen im früheren Geschäftsgebiet der Sparkasse Detmold zum Geschäftsjahresende ab. Die Einzelwerte für 2025 bleiben offen. Der Kreis Höxter nennt für 2024 einen Kapitalanteil von 12,75 % und einen Stimmrechtsanteil von 12,82 %. § 13 Abs. 1 ergibt für den Kreis 17 % × 9/12. [Verbandssatzung, § 13](https://www.bezreg-detmold.nrw.de/system/files/media/document/file/1.12_amtsblatt_2022_nr_43.pdf) · [Kreis Höxter, Beteiligungsbericht 2024, Abschnitt 16.4](https://www.kreis-hoexter.de/media/www.kreis-hoexter.de/org/med_2716/19534_2024_beteiligungsbericht.pdf) · [Verbandsversammlung 17.06.2026](https://www.kreis-hoexter.de/media/www.kreis-hoexter.de/org/med_2740/20500_2026_06_17_tagesordnung_zweckverband.pdf) · [Publikationen der Sparkasse](https://www.sparkasse-pdh.de/de/home/ihre-sparkasse/publikationen---zahlen.html)
-- Steinfurt. § 13 Abs. 1 der [Verbandssatzung 2022, S. 319–320 (PDF-S. 3–4)](https://www.bezreg-muenster.de/zentralablage/dokumente/service/amtsblaetter/amtsblaetter_2022/amtsblatt_47_2022.pdf#page=3) belegt die 23 Einzelanteile. Sie summieren sich auf 99,9 %. Die Neufassung mit Lengerich gilt ab 01.01.2026.
+- Steinfurt. § 13 Abs. 1 der [Verbandssatzung 2022, S. 319–320 (PDF-S. 3–4)](https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_47_2022.pdf#page=3) belegt die 23 Einzelanteile. Sie summieren sich auf 99,9 %. Die Neufassung mit Lengerich gilt ab 01.01.2026.
 - Herford. Die Satzung der Sparkasse nennt Kreis und Städte. Die Sparkasse bestätigt die Zusammensetzung 2024 und den Träger im Offenlegungsbericht 2025. Die Suche nach der Verteilungsregel führte zu älteren Berichten aus Bünde und Vlotho. [Satzung](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/vertragsbedingungen/satzung-sparkasse-herford.pdf?n=true) · [Sparkasse Herford, 28.05.2024](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/Pressecenter/Zweckverband_Mai_2024.pdf) · [Offenlegung 2025](https://www.sparkasse-herford.de/content/dam/myif/spk-herford/work/dokumente/pdf/allgemein/Offenlegungsbericht_2025_Sparkasse%20Herford.pdf) · [Bünde 2013](https://www.buende.de/PDF/Gesamtabschluss_2013_inklusive_Beteiligungsbericht.PDF?Ext=PDF&ObjID=342&ObjLa=1&ObjSvrID=2619&WTR=1&_ts=1517825438) · [Vlotho 2018](https://www.vlotho.de/PDF/Beteiligungsbericht_2018.PDF?Ext=PDF&ObjID=3779&ObjLa=1&ObjSvrID=3136&WTR=1&_ts=1643368825)
 - Siegen. Die Satzung vom 01.11.2025 und der Lagebericht 2025 nennen die sechs Mitglieder. Die Suche nach der Verteilungsregel in den Veröffentlichungen der Bezirksregierung Arnsberg und der Stadt Siegen ergab keinen aktuellen Schlüssel. [Satzung](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/satzung-sparkasse-siegen.pdf?n=true) · [Lagebericht 2025](https://www.sparkasse-siegen.de/content/dam/myif/spk-siegen/work/dokumente/pdf/allgemein/lagebericht.pdf?n=true) · [Beteiligungsbericht Siegen 2019, Direktabruf HTTP 404](https://www.siegen.de/fileadmin/user_upload/Dokumente/RathausUndPolitik/HaushaltUndFinanzen/BeteiligungsberichtSiegenZum31122019.pdf) · [Gemeindeprüfungsanstalt NRW, Bericht 2021](https://gpanrw.de/sites/default/files/2023-02/Stadt_Siegen_Gesamtbericht_2021.pdf)
 
@@ -317,7 +317,7 @@ Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo
 
 Kreis Lippe, Stadt Bad Salzuflen, Alte Hansestadt Lemgo
 
-Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.
+Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der [Beteiligungsbericht 2024, Abschnitt 3.5.14, S. 78](https://www.lemgo.de/fileadmin/user_upload/fotos/Finanzen/Beteiligungsbericht_2024__neu_.pdf#page=78) bestätigt Träger, Mitgliedskommunen und je 33,33 %. Die Fortgeltung am 31.12.2025 ist offen.
 
 Die [Stadt Bad Salzuflen](https://www.staatsbad-salzuflen.de/action/download?id=%7B73adc253-ad3d-7625-0570-323b27fc2100%7D) nennt für 2019–2021 je 1/3 nach § 12 der Satzung. Der Bericht aus Lemgo nennt für 2022 je 33,33 %. Die Fortgeltung zum Stichtag ist offen.
 
@@ -327,9 +327,9 @@ SVWL-Kapitalquote zum 31.12.2025 offen.
 
 Stadt Gelsenkirchen · [Amtsblatt der Stadt Gelsenkirchen Nr. 2, Satzung Stadt-Sparkasse Gelsenkirchen vom 06.01.2016](https://www.gelsenkirchen.de/de/_meta/aktuelles/artikel/anhang/951-amtsbl02.pdf) · § 2, S. 23 (PDF-S. 12)
 
-§ 1 Abs. 2 erlaubt die Kurzbezeichnung Sparkasse Gelsenkirchen.
+§ 1 Abs. 2 erlaubt die Kurzbezeichnung Sparkasse Gelsenkirchen. Der [Lagebericht 2025, PDF-S. 2](https://www.sparkasse-gelsenkirchen.de/content/dam/myif/sk-gelsenkirchen/work/dokumente/pdf/spk-ge/jahresabschluss_und_lagebericht_2025.pdf?stref=textbox#page=2) bestätigt die Stadt als Träger.
 
-SVWL 3.16 % · [Jahresabschluss und Lagebericht 2025](https://www.sparkasse-gelsenkirchen.de/content/dam/myif/sk-gelsenkirchen/work/dokumente/pdf/spk-ge/jahresabschluss_und_lagebericht_2025.pdf?stref=textbox) · Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL), PDF-S. 68
+SVWL 3,16 % · [Jahresabschluss und Lagebericht 2025](https://www.sparkasse-gelsenkirchen.de/content/dam/myif/sk-gelsenkirchen/work/dokumente/pdf/spk-ge/jahresabschluss_und_lagebericht_2025.pdf?stref=textbox) · Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL), PDF-S. 68
 
 #### 140 Kreis- und Stadtsparkasse Unna-Kamen
 
@@ -373,9 +373,7 @@ Der [Gevelsberger Beteiligungsbericht](https://www.gevelsberg.de/media/custom/30
 
 Stadt Witten · [Geschäftsbericht 2022](https://www.sparkasse-witten.de/content/dam/myif/sk-witten/work/dokumente/pdf/Geschaeftsberichte/Geschaeftsbericht2022.pdf) · Lagebericht, PDF-S. 2
 
-Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.
-
-SVWL-Kapitalquote zum 31.12.2025 offen.
+Der [Geschäftsbericht 2025, PDF-S. 2](https://secure.stadt-witten.de/session/bis/getfile.asp?id=99872&type=do#page=2) bestätigt die Stadt als Träger. Der Anhang nennt auf PDF-S. 39 unter Aktiva 7 den SVWL-Anteil von 1,51 %. Beide Auszüge sind Transkriptionen.
 
 #### 203 Sparkasse an der Lippe
 
@@ -383,7 +381,7 @@ Sparkassenzweckverband der Städte Lünen, Selm und Werne · [Satzung für die S
 
 Stadt Lünen, Stadt Selm, Stadt Werne
 
-Die [Satzung 2026](https://www.kreis-unna.de/PDF/Amtsblatt_Nr_17.PDF?Ext=PDF&ObjID=11806&ObjLa=1&ObjSvrID=3674&WTR=1&_ts=1775810212) setzt den Schlüssel 55,04 %, 9,71 %, 35,25 % in § 13 fest. Inkrafttreten laut § 20 am 05.01.2026. Für den Stichtag bleiben die Verbandsanteile offen.
+Die [Satzungssynopse, Anlage I, linke Spalte Fassung 2016, § 13 Abs. 2](https://luenen.ratsinfomanagement.net/sdnetrim/UGhVM0hpd2NXNFdFcExjZYO0lpeW-b2emyOpiP1VoHlsTngA0skaYDZ62hNDpNAT/Anlage_1_-_Satzungsaenderung_Sparkassenzweckverband.pdf#page=9) belegt seit dem Geschäftsjahr 2020 den Schlüssel 55,04 % Lünen, 9,71 % Selm und 35,25 % Werne. § 16 Abs. 2 auf PDF-S. 11 verweist bei Auflösung auf § 13. Die Seiten wurden anhand der wiederkehrenden Kopfzeilen im Webindex gezählt. Der Direktabruf ergab HTTP 403. Die [Satzung 2026](https://www.kreis-unna.de/PDF/Amtsblatt_Nr_17.PDF?Ext=PDF&ObjID=11806&ObjLa=1&ObjSvrID=3674&WTR=1&_ts=1775810212) setzt den Schlüssel 55,04 %, 9,71 %, 35,25 % in § 13 fest. Inkrafttreten laut § 20 am 05.01.2026. Die Neufassung bestätigt die drei Werte.
 
 SVWL-Kapitalquote zum 31.12.2025 offen.
 
@@ -393,7 +391,7 @@ Der [Lüner Satzungsentwurf](https://luenen.ratsinfomanagement.net/sdnetrim/UGhV
 
 Stadt Hamm · [Entwurf des Jahresabschlusses 2024](https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Amt_fuer_Finanzen_und_Controlling/Jahresabschluss/Anhang_Lagebericht_2024.pdf) · Anhang, S. 61 (PDF-S. 63)
 
-Der Bericht belegt die Trägerschaft für 2024. Die Fortgeltung am 31.12.2025 ist offen.
+Die [Satzung vom 17.11.2009, § 2](https://www.hamm.de/satzungen/satzungen/detail/51) bestätigt die Stadt als Träger.
 
 SVWL-Kapitalquote zum 31.12.2025 offen.
 
@@ -427,7 +425,7 @@ Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica · [Gesam
 
 Stadt Bad Oeynhausen, Stadt Porta Westfalica
 
-Der Bericht belegt die Trägerschaft für 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.
+Der Bericht belegt die Trägerschaft zum 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.
 
 Der Gesamtabschluss 2018 nennt in Abschnitt 14 den Schlüssel 63 % und 37 % für die Verteilung des Jahresüberschusses nach § 13. Das [Kreisblatt 2017](https://www.bezreg-detmold.nrw.de/system/files/media/document/file/5.54_wasserschutzgebiete_tabelle_nammen_-_371814.pdf) enthält in der abrufbaren Fassung nur den Beginn von § 1. Fortgeltung zum Stichtag offen.
 
@@ -445,7 +443,7 @@ Die [Kreissparkasse Steinfurt](https://www.ksk-steinfurt.de/de/home/ihre-sparkas
 
 ### Westfalen-Lippe, DSGV-Ränge 278 bis 340
 
-Die 15 Institute haben jeweils einen unmittelbaren Träger. Die Trägerbelege für Lengerich und die Mitgliedskommunen in Wittgenstein bedürfen weiterer Prüfung. Die fünf belegten SVWL-Kapitalquoten beziehen sich auf das Stammkapital zum 31.12.2025. Die Stellenzahl entspricht dem Druck im Anhang.
+Für 14 der 15 Institute ist der unmittelbare Träger belegt. Für Lengerich bleibt die Trägerschaft am Stichtag offen. Bei Wittgenstein bleibt die Zusammensetzung des Zweckverbands offen. Die fünf belegten SVWL-Kapitalquoten beziehen sich auf das Stammkapital zum 31.12.2025. Die Stellenzahl entspricht dem Druck im Anhang.
 
 | Rang | Sparkasse                                     | Träger                                                                                                                                                                                                                                                               | Anteil am SVWL                                                                                                                                                                           | Nachkommastellen |
 | ---- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
@@ -493,10 +491,22 @@ Die Suche nach Jahresabschlüssen 2025 und den Angaben zum Stammkapital ergab f�
 
 ### Belegprüfung und Stichtag
 
+Die unabhängigen Prüfungen bestätigten die 70 DSGV-Zeilen, acht Einzelanteile am RSGV und 16 am SVWL. Für die Sparkassenzweckverbände sind 157 feste Anteile erfasst. 46 Einzelanteile bleiben offen. Bei Lemgo, Bad Oeynhausen-Porta Westfalica, Rheine und Lengerich stehen die früheren Träger mit dem jeweiligen Berichtsstand bei den offenen Beziehungen. Der Atlas rechnet dort keine alleinige Trägerschaft.
+
+Bei Bad Oeynhausen nennt die [Offenlegung 2017, PDF-S. 4](https://www.spkbopw.de/content/dam/myif/spkbopw/work/dokumente/pdf/allgemein/offenlegungsbericht.pdf#page=4) den Verband für die 2018 vereinigte Sparkasse. Für Rheine nennt der [Haushalt 2026, PDF-S. 24](https://www.rheine.de/media/www.rheine.de/org/med_2670/18682_haushaltsplan_2026.pdf#page=24) eine Ausschüttung. Die [Offenlegung 2024](https://www.sparkasse-rheine.de/content/dam/myif/ssk-rheine/work/dokumente/pdf/allgemein/offenlegungsbericht-2024.pdf?n=true) enthält keine Trägerangabe. Für Lengerich enthält die [Offenlegung 2022](https://www.stadtsparkasse-lengerich.de/content/dam/myif/ssk-lengerich/work/dokumente/pdf/allgemein/offenlegungsbericht-2022.pdf?n=true) keine Trägerangabe. Das [Amtsblatt Greven 19/2025, PDF-S. 14](https://www.greven.net/medien/downloads/rathaus-service/amtsblaetter/2025/Amtsblatt_19_2025.pdf#page=14) belegt die Nachfolge zum 01.01.2026.
+
 Für Aachen nennt der [Haushaltsentwurf der StädteRegion 2026, PDF-S. 81](https://www.staedteregion-aachen.de/fileadmin/user_upload/A_20/Dateien/Haushaltsentwurf_2026/HH_Entwurf_2026_Band_I.pdf#page=81) die hälftige Zuordnung des Bilanzgewinns und eine Vereinbarung zur Weiterleitung. Der Verbandsanteil bleibt offen. Der [Beteiligungsbericht Gummersbach 2021, PDF-S. 72](https://www.gummersbach.de/_Resources/Persistent/4/3/6/5/4365db6feabc1db7aebb50c57e59ea53c7f3ae0a/Beteiligungsbericht%202021-Gesamtdokument.pdf#page=72) nennt Einwohnerzahlen. Maßgeblich für die erfassten Verbandsanteile sind die Quoten in der [Verbandssatzung](https://www.obk.de/obk/aktuelles/bekanntmachungen/archiv/18-40-006523/index.shtml.de).
 
 Für die Sparkasse Paderborn-Detmold-Höxter erfasst der Atlas die festen Anteile als exakte Brüche. Die Gruppe Lippe verteilt 38,2 % nach Einlagen. Die fünf Einzelwerte dieser Gruppe bleiben offen. Für die Sparkasse Hellweg-Lippe bleiben die fünf Nachkommastellen in den Vermerken sichtbar. Die Rundung in der Anzeige ändert die veröffentlichten Werte nicht.
 
+### Automatischer Belegabgleich
+
+Der Abgleich mit den PDF-Seiten bestätigte 1.762 von 1.975 Fundstellen. Die sieben Meldungen „nicht gefunden“ betreffen zwei Auszüge aus der Neufassung für Attendorn (§ 1 und § 16 Abs. 2). Die Textebene stellt Umlaute und das Paragrafenzeichen fehlerhaft dar. Die Seitenbilder bestätigen die Auszüge. Die Neufassung ist als Kontext zum Jahr 2026 vermerkt.
+
+Bei 206 Fundstellen war der automatische Abgleich nicht möglich. Die Belegprüfung verglich die Bildseiten, etwa bei Witten, Herford, Werne und den Satzungen aus dem Rheinland, oder die Originaltexte im Webindex. Das betrifft insbesondere die Amtsblätter für Duisburg, Rhein-Maas und die Sparkasse am Niederrhein, die Satzungen in Mönchengladbach, Wuppertal, Remscheid und Iserlohn, die Änderungsbekanntmachung für Aachen, die Lüner Synopse und die ältere Offenlegung aus Lengerich. Die Tabelle der Extrahaushalte wurde direkt in der Excel-Datei geprüft. Die erneute Suche nach offenen Anteilen in kommunalen Berichten und Ratsvorlagen blieb unvollständig.
+
 ### Mitgliedskommunen in Wittgenstein
+
+Die [Liste der Extrahaushalte 2026](https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Fonds-Einrichtungen-Unternehmen/Methoden/Downloads/liste-extrahaushalte-2026-xlsx.xlsx?__blob=publicationFile&v=5) nennt zum 01.01.2026 in Zeile 5729 denselben Kreis der Mitglieder. Zeile 5702 nennt Bad Oeynhausen und Porta Westfalica, Zeile 5714 den Kreis Lippe und die Städte Bad Salzuflen und Lemgo. Diese Angaben stehen als Kontext beim jeweiligen Verband.
 
 Der [Gesamtabschluss der Gemeinde Erndtebrück 2018, Nr. 8, S. 4 (PDF-S. 52)](https://erndtebrueck.de/wp-content/uploads/2025/06/Gesamtabschluss_2018.pdf#page=52) nennt die Städte Bad Berleburg und Bad Laasphe sowie die Gemeinde Erndtebrück. Die Zusammensetzung am Stichtag bleibt offen.

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
+import { add, greater, whole } from "../src/shares.ts";
 import { evidence, snapshotOf } from "./example.ts";
 import { atlas, reference } from "../src/model.ts";
 
@@ -317,15 +318,10 @@ test("Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %", ()
       .capitalNet(id)
       .stakes.filter((s) => s.target === id)
       .map((s) => s.share.total);
-    if (shares.some((s) => s.state !== "berechnet")) return false;
-    const sum = shares.reduce(
-      (all, { value }) =>
-        all + Number(value!.numerator) / Number(value!.denominator),
-      0,
-    );
-    // Published quotes are themselves rounded.
-    const exact = shares.every((s) => s.exact);
-    assert.ok(Math.abs(sum - 1) < (exact ? 1e-9 : 0.0005), `${id}: ${sum}`);
+    if (!shares.every((s) => s.state === "berechnet")) return false;
+    const min = add(shares.map((s) => s.min));
+    const max = add(shares.map((s) => s.max));
+    assert.ok(!greater(min, whole) && !greater(whole, max), id);
     return true;
   });
   assert.ok(checked.length > 40, String(checked.length));

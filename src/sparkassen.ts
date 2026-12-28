@@ -65,14 +65,25 @@ export function loadSparkassenUniverse(
       );
   }
 
-  // A Sparkasse counts as covered once the network shows a holder and the
-  // membership in the Regionalverband.
+  // An explicitly open Trägerschaft with a dated reference counts for the
+  // inventory only. It stays outside the network of proven holders.
   const covered = atlas.graph.institutions
     .filter((i) => i.kind === "Bank" && !area.elsewhere?.includes(i.id))
     .map((i) => atlas.profile(i.id))
     .filter(
       (p) =>
-        (p.holders.length || p.structure.rows.length) &&
+        (p.holders.length ||
+          p.structure.rows.length ||
+          p.pending.some(
+            (r) =>
+              r.target === p.id &&
+              r.open &&
+              r.roles.some(
+                (role) =>
+                  role.declared === "Trägerschaft" && !role.evidence.length,
+              ) &&
+              r.context.some((item) => item.asOf),
+          )) &&
         p.institutionalConnections.some(
           (r) =>
             r.target === area.association && r.kinds.includes("Mitgliedschaft"),

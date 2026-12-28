@@ -22,11 +22,14 @@ for (const { bank, holder, source, location } of [
     const search = page.getByRole("searchbox");
     await search.fill(bank);
     await search.press("Enter");
-    await page.getByRole("button", { name: "Profil öffnen" }).click();
-    const panel = page.getByRole("dialog");
-    await panel
-      .getByRole("button", { name: "Beziehung zu " + holder, exact: true })
+    const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+    await network
+      .getByRole("button", {
+        name: holder + " → " + bank + " · Trägerschaft",
+        exact: true,
+      })
       .click();
+    const panel = page.getByRole("dialog");
     await panel
       .getByText("Nachweise zur Trägerschaft", { exact: true })
       .click();
@@ -36,3 +39,22 @@ for (const { bank, holder, source, location } of [
     ).toHaveAttribute("href", /^https:/);
   });
 }
+
+test("Das Profil zeigt die gerundete Summe der Steinfurt-Anteile", async ({
+  page,
+}) => {
+  await page.goto(
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  const search = page.getByRole("searchbox");
+  await search.fill("Zweckverband Kreissparkasse Steinfurt");
+  await search.press("Enter");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const shares = page.getByRole("dialog").getByRole("region", {
+    name: "Anteile am Zweckverband",
+  });
+  await expect(shares.getByRole("row", { name: /Summe/ })).toContainText(
+    "99,90 %",
+  );
+  await expect(shares).toContainText("Die Anteile sind gerundet.");
+});

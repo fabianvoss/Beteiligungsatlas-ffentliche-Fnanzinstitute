@@ -49,7 +49,7 @@ const conflict = z.strictObject({
   }),
 });
 export type SourceConflict = z.output<typeof conflict>;
-function fact<T>(value: z.ZodType<T>) {
+function factInput<T>(value: z.ZodType<T>) {
   return z
     .strictObject({ value, evidence, conflict: conflict.optional() })
     .refine(
@@ -58,11 +58,20 @@ function fact<T>(value: z.ZodType<T>) {
         new Set(f.evidence.map((e) => JSON.stringify([e.source, e.location])))
           .size >= 2,
       "Ein Quellenkonflikt benötigt mindestens zwei Fundstellen",
-    )
-    .transform((f) => ({
-      ...f,
-      value: f.evidence.length && !f.conflict ? f.value : null,
-    }));
+    );
+}
+function provenValue<T>(f: {
+  value: T;
+  evidence: Evidence;
+  conflict?: SourceConflict;
+}) {
+  return f.evidence.length && !f.conflict ? f.value : null;
+}
+function fact<T>(value: z.ZodType<T>) {
+  return factInput(value).transform((f) => ({
+    ...f,
+    value: provenValue(f),
+  }));
 }
 const money = fact(
   z
@@ -107,6 +116,12 @@ const role = z.enum([
   "Komplementärstellung",
 ]);
 export type InstitutionalRole = z.infer<typeof role>;
+// Keep the declared role for open questions. Only a proven role enters the network.
+const roleFact = factInput(role).transform((f) => ({
+  ...f,
+  declared: f.value,
+  value: provenValue(f),
+}));
 export const relationshipKinds = [
   ...role.options,
   "Kapitalbeteiligung",
@@ -137,8 +152,8 @@ const relationship = z
     id: text,
     source: text,
     target: text,
-    role: fact(role).optional(),
-    roles: z.array(fact(role)).default([]),
+    role: roleFact.optional(),
+    roles: z.array(roleFact).default([]),
     capitalParticipation: fact(z.literal(true)).optional(),
     capital: money.optional(),
     quote: fact(z.int().min(0).max(10000)).optional(),
@@ -153,7 +168,7 @@ const relationship = z
       .optional(),
     /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
     associationShare: fact(associationShare.nullable()).optional(),
-    /** The source prints the Verbandsanteil rounded to two decimals of a percent. */
+    /** The source prints the Verbandsanteil rounded to the given quotePrecision. */
     roundedShare: z.literal(true).optional(),
     /** The evidence of the Trägerschaft names this holder as the only one. */
     soleHolder: z.literal(true).optional(),
@@ -518,14 +533,14 @@ function associationShares(
   if (incoming.some((r) => r.capital || r.quote || r.capitalParticipation))
     throw Error("Verbandsanteil neben Kapitalbeteiligung: " + target.id);
   const known = stated.flatMap((r) => r.associationShare?.value ?? []);
-  // Rounded shares need not add up: half a basis point either way for each.
+  // Allow half the published step either way for each rounded share.
   const spread = stated.map((r) => {
     const value = r.associationShare?.value;
     if (!value || !r.roundedShare) return value;
-    const { min, max } = rounded(
-      Number(quote(value.numerator, value.denominator)),
-      1,
-    );
+    const bp = Number(quote(value.numerator, value.denominator));
+    if (bp % r.quotePrecision !== 0)
+      throw Error("Ungültige Rundungsgenauigkeit des Verbandsanteils: " + r.id);
+    const { min, max } = rounded(bp, r.quotePrecision);
     return { min: reduce(min, 20000n), max: reduce(max, 20000n) };
   });
   const low = add(spread.flatMap((s) => (s ? ["min" in s ? s.min : s] : [])));

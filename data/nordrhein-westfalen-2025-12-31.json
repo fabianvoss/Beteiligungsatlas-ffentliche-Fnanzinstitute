@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "scope": "Sparkassen und kommunale Träger in Nordrhein-Westfalen",
-  "gaps": "Einzelanteile am Stammkapital der Regionalverbände und Verbandsanteile der Zweckverbände sind in Nordrhein-Westfalen teilweise offen.",
+  "gaps": "Vier Trägerschaften, einzelne Mitgliedskommunen und ein Teil der Verbandsanteile und Einzelanteile am Stammkapital der Regionalverbände sind in Nordrhein-Westfalen offen.",
   "sources": [
     {
       "id": "nw-dsgv-2025",
@@ -1449,7 +1449,7 @@
       "id": "nw-steinfurt-satzung-2022",
       "title": "Amtsblatt für den Regierungsbezirk Münster Nr. 47/2022, Ziffer 220",
       "publisher": "Bezirksregierung Münster",
-      "url": "https://www.bezreg-muenster.de/zentralablage/dokumente/service/amtsblaetter/amtsblaetter_2022/amtsblatt_47_2022.pdf",
+      "url": "https://www.bezreg-muenster.de/system/files/media/document/file/amtsblatt_47_2022.pdf",
       "version": null,
       "published": "2022-11-25",
       "retrieved": "2026-12-27",
@@ -1477,6 +1477,61 @@
       "retrieved": "2026-12-27",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "nw-witten-2025",
+      "title": "Geschäftsbericht 2025, Ratsvorlage 0200/V18",
+      "publisher": "Sparkasse Witten",
+      "url": "https://secure.stadt-witten.de/session/bis/getfile.asp?id=99872&type=do",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "nw-hamm-satzung",
+      "title": "Satzung für die Sparkasse Hamm vom 17.11.2009",
+      "publisher": "Stadt Hamm",
+      "url": "https://www.hamm.de/satzungen/satzungen/detail/51",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nw-luenen-synopse",
+      "title": "Anlage I, Satzungsänderung des Sparkassenzweckverbandes der Städte Lünen, Selm und Werne, Synopse",
+      "publisher": "Stadt Lünen",
+      "url": "https://luenen.ratsinfomanagement.net/sdnetrim/UGhVM0hpd2NXNFdFcExjZYO0lpeW-b2emyOpiP1VoHlsTngA0skaYDZ62hNDpNAT/Anlage_1_-_Satzungsaenderung_Sparkassenzweckverband.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2020-01-01",
+      "to": "2026-01-04"
+    },
+    {
+      "id": "nw-lemgo-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Alte Hansestadt Lemgo",
+      "url": "https://www.lemgo.de/fileadmin/user_upload/fotos/Finanzen/Beteiligungsbericht_2024__neu_.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "nw-extrahaushalte-2026",
+      "title": "Liste der Extrahaushalte 2026",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Fonds-Einrichtungen-Unternehmen/Methoden/Downloads/liste-extrahaushalte-2026-xlsx.xlsx?__blob=publicationFile&v=5",
+      "version": "2026-01-01",
+      "published": "2026-07-28",
+      "retrieved": "2026-12-28",
+      "from": "2026-01-01",
+      "to": "2026-01-01"
     }
   ],
   "institutions": [
@@ -4708,10 +4763,18 @@
         {
           "source": "nw-quelle-90",
           "location": "Abschnitt 3.5.14 · PDF-S. 80",
-          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "structure": "nicht erfasst"
     },
     {
@@ -7029,14 +7092,22 @@
           "source": "nw-dsgv-2025",
           "location": "Rang 137 · PDF-S. 4",
           "extract": "137 Sparkasse Lemgo Lemgo SVWL"
-        },
+        }
+      ],
+      "context": [
         {
           "source": "nw-quelle-90",
           "location": "Abschnitt 3.5.14 · PDF-S. 80",
-          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW."
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2024-12-31"
         }
       ],
-      "context": [],
       "structure": "nicht erfasst",
       "aliases": [],
       "seats": {
@@ -7074,22 +7145,26 @@
         {
           "source": "nw-quelle-90",
           "location": "Abschnitt 3.5.14 · PDF-S. 80",
-          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW."
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2022-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-extrahaushalte-2026",
+          "location": "Tabellenblatt Liste_der_Extrahaushalte, Zeile 5714",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "structure": "teilweise",
-      "type": "Sparkassenzweckverband",
-      "function": {
-        "value": "Träger der Sparkasse Lemgo",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW."
-          }
-        ]
-      }
+      "type": "Sparkassenzweckverband"
     },
     {
       "id": "stadt-bad-salzuflen",
@@ -7100,10 +7175,18 @@
         {
           "source": "nw-quelle-90",
           "location": "Abschnitt 3.5.14 · PDF-S. 80",
-          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "structure": "nicht erfasst"
     },
     {
@@ -7115,10 +7198,18 @@
         {
           "source": "nw-quelle-90",
           "location": "Abschnitt 3.5.14 · PDF-S. 80",
-          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "structure": "nicht erfasst"
     },
     {
@@ -7747,8 +7838,8 @@
           "extract": "195 Sparkasse Witten Witten SVWL"
         },
         {
-          "source": "nw-quelle-100",
-          "location": "Lagebericht · PDF-S. 2",
+          "source": "nw-witten-2025",
+          "location": "Lagebericht, Abschnitt 1, S. 1 (PDF-S. 2, Transkription)",
           "extract": "Träger der Sparkasse ist die Stadt Witten."
         }
       ],
@@ -7925,9 +8016,9 @@
           "extract": "212 Sparkasse Hamm Hamm SVWL"
         },
         {
-          "source": "nw-quelle-102",
-          "location": "Anhang, S. 61 (PDF-S. 63)",
-          "extract": "Die Stadt Hamm ist Träger der Sparkasse Hamm."
+          "source": "nw-hamm-satzung",
+          "location": "§ 2",
+          "extract": "Träger der Sparkasse ist die Stadt Hamm."
         }
       ],
       "context": [],
@@ -8288,14 +8379,16 @@
           "source": "nw-dsgv-2025",
           "location": "Rang 269 · PDF-S. 7",
           "extract": "269 Sparkasse Bad Oeynhausen - Porta Westfalica Bad Oeynhausen SVWL"
-        },
+        }
+      ],
+      "context": [
         {
           "source": "nw-quelle-107",
           "location": "S. 7 (PDF-S. 10)",
-          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
         }
       ],
-      "context": [],
       "structure": "nicht erfasst",
       "aliases": [],
       "seats": {
@@ -8312,9 +8405,14 @@
         "value": "Anstalt des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+            "source": "nw-spkg",
+            "location": "§ 1 Abs. 1",
+            "extract": "Gemeinden oder Gemeindeverbände können mit Genehmigung der Aufsichtsbehörde Sparkassen als ihre Wirtschaftsunternehmen in der Rechtsform einer landesrechtlichen Anstalt öffentlichen Rechts nach Maßgabe dieses Gesetzes errichten."
+          },
+          {
+            "source": "nw-dsgv-2025",
+            "location": "Rang 269 · PDF-S. 7",
+            "extract": "269 Sparkasse Bad Oeynhausen - Porta Westfalica Bad Oeynhausen SVWL"
           }
         ]
       }
@@ -8328,22 +8426,20 @@
         {
           "source": "nw-quelle-107",
           "location": "S. 7 (PDF-S. 10)",
-          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "nw-extrahaushalte-2026",
+          "location": "Tabellenblatt Liste_der_Extrahaushalte, Zeile 5702",
+          "extract": "Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica",
+          "asOf": "2026-01-01"
+        }
+      ],
       "structure": "teilweise",
-      "type": "Sparkassenzweckverband",
-      "function": {
-        "value": "Träger der Sparkasse Bad Oeynhausen - Porta Westfalica",
-        "evidence": [
-          {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
-          }
-        ]
-      }
+      "type": "Sparkassenzweckverband"
     },
     {
       "id": "stadt-bad-oeynhausen",
@@ -8354,7 +8450,8 @@
         {
           "source": "nw-quelle-107",
           "location": "S. 7 (PDF-S. 10)",
-          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
         }
       ],
       "context": [],
@@ -8369,7 +8466,8 @@
         {
           "source": "nw-quelle-107",
           "location": "S. 7 (PDF-S. 10)",
-          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
         }
       ],
       "context": [],
@@ -8385,14 +8483,16 @@
           "source": "nw-dsgv-2025",
           "location": "Rang 272 · PDF-S. 7",
           "extract": "272 Stadtsparkasse Rheine Rheine SVWL"
-        },
+        }
+      ],
+      "context": [
         {
           "source": "nw-quelle-108",
           "location": "Finanzen, S. 32 (PDF-S. 48)",
-          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR."
+          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR.",
+          "asOf": "2017-12-31"
         }
       ],
-      "context": [],
       "structure": "nicht erfasst",
       "aliases": [],
       "seats": {
@@ -8430,7 +8530,8 @@
         {
           "source": "nw-quelle-108",
           "location": "Finanzen, S. 32 (PDF-S. 48)",
-          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR."
+          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR.",
+          "asOf": "2017-12-31"
         }
       ],
       "context": [],
@@ -9143,6 +9244,12 @@
           "location": "Gesamtanhang, Nr. 8, S. 4 (PDF-S. 52)",
           "extract": "Ein Wertansatz der Beteiligung der Gemeinde an dem Sparkassenzweckverband der Städte Bad Berleburg, Bad Laasphe und der Gemeinde Erndtebrück erfolgt nicht.",
           "asOf": "2018-12-31"
+        },
+        {
+          "source": "nw-extrahaushalte-2026",
+          "location": "Tabellenblatt Liste_der_Extrahaushalte, Zeile 5729",
+          "extract": "Sparkassenzweckverband Wittgenstein der Städte Bad Berleburg und Bad Laasphe sowie der Gemeinde Erndtebrück",
+          "asOf": "2026-01-01"
         }
       ],
       "structure": "nicht erfasst",
@@ -9626,14 +9733,16 @@
           "source": "nw-dsgv-2025",
           "location": "Rang 334 · PDF-S. 8",
           "extract": "334 Stadtsparkasse Lengerich Lengerich SVWL"
-        },
+        }
+      ],
+      "context": [
         {
           "source": "nw-quelle-128",
           "location": "PDF-S. 6",
-          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich."
+          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
         }
       ],
-      "context": [],
       "structure": "nicht erfasst",
       "aliases": [],
       "seats": {
@@ -9671,7 +9780,8 @@
         {
           "source": "nw-quelle-128",
           "location": "PDF-S. 6",
-          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich."
+          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
         }
       ],
       "context": [],
@@ -15576,7 +15686,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-altenberge-zv-kreissparkasse-steinfurt",
@@ -15623,7 +15734,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-emsdetten-zv-kreissparkasse-steinfurt",
@@ -15670,7 +15782,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-greven-zv-kreissparkasse-steinfurt",
@@ -15717,7 +15830,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-hoerstel-zv-kreissparkasse-steinfurt",
@@ -15764,7 +15878,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-hopsten-zv-kreissparkasse-steinfurt",
@@ -15811,7 +15926,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-horstmar-zv-kreissparkasse-steinfurt",
@@ -15858,7 +15974,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-ibbenbueren-zv-kreissparkasse-steinfurt",
@@ -15905,7 +16022,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-ladbergen-zv-kreissparkasse-steinfurt",
@@ -15952,7 +16070,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-laer-zv-kreissparkasse-steinfurt",
@@ -15999,7 +16118,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-lienen-zv-kreissparkasse-steinfurt",
@@ -16046,7 +16166,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-lotte-zv-kreissparkasse-steinfurt",
@@ -16093,7 +16214,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-metelen-zv-kreissparkasse-steinfurt",
@@ -16140,7 +16262,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-mettingen-zv-kreissparkasse-steinfurt",
@@ -16187,7 +16310,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-neuenkirchen-zv-kreissparkasse-steinfurt",
@@ -16234,7 +16358,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-nordwalde-zv-kreissparkasse-steinfurt",
@@ -16281,7 +16406,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-ochtrup-zv-kreissparkasse-steinfurt",
@@ -16328,7 +16454,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-recke-zv-kreissparkasse-steinfurt",
@@ -16375,7 +16502,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-saerbeck-zv-kreissparkasse-steinfurt",
@@ -16422,7 +16550,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-steinfurt-zv-kreissparkasse-steinfurt",
@@ -16469,7 +16598,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "stadt-tecklenburg-zv-kreissparkasse-steinfurt",
@@ -16516,7 +16646,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-westerkappeln-zv-kreissparkasse-steinfurt",
@@ -16563,7 +16694,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "gemeinde-wettringen-zv-kreissparkasse-steinfurt",
@@ -16610,7 +16742,8 @@
           }
         ]
       },
-      "roundedShare": true
+      "roundedShare": true,
+      "quotePrecision": 10
     },
     {
       "id": "zv-kreissparkasse-steinfurt-kreissparkasse-steinfurt",
@@ -19172,30 +19305,45 @@
       "id": "kreis-lippe-zv-sparkasse-lemgo",
       "source": "kreis-lippe",
       "target": "zv-sparkasse-lemgo",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-90",
+          "location": "Abschnitt 3.5.14 · PDF-S. 80",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
-          }
-        ]
+        "evidence": []
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
+      "open": "Die Mitgliedschaft und der Verbandsanteil am 31.12.2025 sind offen.",
       "note": {
-        "value": "Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.",
+        "value": "Die Berichte aus Lemgo nennen für 2022 und 2024 je 33,33 %. Die Verteilung zum Stichtag ist offen.",
         "evidence": [
           {
             "source": "nw-quelle-90",
             "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2022-12-31"
           },
           {
             "source": "nw-quelle-91",
             "location": "Abschnitt 5.1 · PDF-S. 168",
-            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt."
+            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt.",
+            "asOf": "2021-12-31"
+          },
+          {
+            "source": "nw-lemgo-2024",
+            "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2024-12-31"
           }
         ]
       }
@@ -19204,30 +19352,45 @@
       "id": "stadt-bad-salzuflen-zv-sparkasse-lemgo",
       "source": "stadt-bad-salzuflen",
       "target": "zv-sparkasse-lemgo",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-90",
+          "location": "Abschnitt 3.5.14 · PDF-S. 80",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
-          }
-        ]
+        "evidence": []
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
+      "open": "Die Mitgliedschaft und der Verbandsanteil am 31.12.2025 sind offen.",
       "note": {
-        "value": "Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.",
+        "value": "Die Berichte aus Lemgo nennen für 2022 und 2024 je 33,33 %. Die Verteilung zum Stichtag ist offen.",
         "evidence": [
           {
             "source": "nw-quelle-90",
             "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2022-12-31"
           },
           {
             "source": "nw-quelle-91",
             "location": "Abschnitt 5.1 · PDF-S. 168",
-            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt."
+            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt.",
+            "asOf": "2021-12-31"
+          },
+          {
+            "source": "nw-lemgo-2024",
+            "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2024-12-31"
           }
         ]
       }
@@ -19236,30 +19399,45 @@
       "id": "alte-hansestadt-lemgo-zv-sparkasse-lemgo",
       "source": "alte-hansestadt-lemgo",
       "target": "zv-sparkasse-lemgo",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-90",
+          "location": "Abschnitt 3.5.14 · PDF-S. 80",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
-          }
-        ]
+        "evidence": []
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
+      "open": "Die Mitgliedschaft und der Verbandsanteil am 31.12.2025 sind offen.",
       "note": {
-        "value": "Kurzbezeichnung „Sparkassenzweckverband Lemgo“. Der Bericht belegt die Trägerschaft für 2022. Die Fortgeltung am 31.12.2025 ist offen.",
+        "value": "Die Berichte aus Lemgo nennen für 2022 und 2024 je 33,33 %. Die Verteilung zum Stichtag ist offen.",
         "evidence": [
           {
             "source": "nw-quelle-90",
             "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %"
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2022-12-31"
           },
           {
             "source": "nw-quelle-91",
             "location": "Abschnitt 5.1 · PDF-S. 168",
-            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt."
+            "extract": "Gemäß § 12 Satzung des Sparkassenzweckverbandes des Kreises Lippe und der Städte Lemgo und Bad Salzuflen werden Überschüsse, die zur Ausschüttung gelangen können, zu je 1/3 auf die Verbandsmitglieder verteilt.",
+            "asOf": "2021-12-31"
+          },
+          {
+            "source": "nw-lemgo-2024",
+            "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Beteiligung der Stadt · 33,33 % […] Weitere Mitglieder · Kreis Lippe 33,33 %, Stadt Bad Salzuflen 33,33 %",
+            "asOf": "2024-12-31"
           }
         ]
       }
@@ -19268,39 +19446,49 @@
       "id": "zv-sparkasse-lemgo-sparkasse-lemgo",
       "source": "zv-sparkasse-lemgo",
       "target": "sparkasse-lemgo",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-90",
+          "location": "Abschnitt 3.5.14 · PDF-S. 80",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "open": "Die Trägerschaft ist für 2024 belegt. Ihre Fortgeltung am 31.12.2025 ist offen."
     },
     {
       "id": "zv-sparkasse-lemgo-svwl",
       "source": "zv-sparkasse-lemgo",
       "target": "svwl",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-90",
+          "location": "Abschnitt 3.5.14 · PDF-S. 80",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "nw-lemgo-2024",
+          "location": "Abschnitt 3.5.14, S. 78 (PDF-S. 78)",
+          "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-90",
-            "location": "Abschnitt 3.5.14 · PDF-S. 80",
-            "extract": "Sparkassenzweckverband des Kreises Lippe und der Städte Bad Salzuflen und Lemgo […] Zu diesem Zwecke hat der Zweckverband die Sparkasse Lemgo errichtet. Der Verband ist Gewährträger der Sparkasse Lemgo nach dem Sparkassengesetz NRW."
-          },
-          {
-            "source": "nw-svwl-satzung",
-            "location": "§ 1 Abs. 1 · PDF-S. 5",
-            "extract": "Die öffentlich-rechtlichen Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe bilden den Westfälisch-Lippischen Sparkassen- und Giroverband mit dem Sitz in Münster."
-          }
-        ]
-      }
+        "evidence": []
+      },
+      "open": "Die Mitgliedschaft des Trägers hängt von der am 31.12.2025 noch offenen Trägerschaft ab."
     },
     {
       "id": "sparkasse-gelsenkirchen-svwl",
@@ -20130,24 +20318,40 @@
           }
         ]
       },
-      "open": "Die Höhe des Einzelanteils am Stammkapital ist zum 31.12.2025 offen."
+      "quote": {
+        "value": 151,
+        "evidence": [
+          {
+            "source": "nw-witten-2025",
+            "location": "Anhang, Aktiva 7 – Beteiligungen, PDF-S. 39 (Transkription)",
+            "extract": "Name · Sitz · Anteil am Kapital in % […] Sparkassenverband Westfalen-Lippe · Münster · 1,51"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-witten-sparkasse-witten",
       "source": "stadt-witten",
       "target": "sparkasse-witten",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-100",
+          "location": "Lagebericht · PDF-S. 2",
+          "extract": "Träger der Sparkasse ist die Stadt Witten.",
+          "asOf": "2022-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "nw-quelle-100",
-            "location": "Lagebericht · PDF-S. 2",
+            "source": "nw-witten-2025",
+            "location": "Lagebericht, Abschnitt 1, S. 1 (PDF-S. 2, Transkription)",
             "extract": "Träger der Sparkasse ist die Stadt Witten."
           }
         ]
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "soleHolder": true
     },
     {
       "id": "stadt-witten-svwl",
@@ -20217,7 +20421,21 @@
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen."
+      "associationShare": {
+        "value": 5504,
+        "evidence": [
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 13 Abs. 2 · PDF-S. 9",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird ab dem Geschäftsjahr 2020 den Mitgliedern im Verhältnis 1. Stadt Lünen 55,04 %, 2. Stadt Selm 9,71 % und 3. Stadt Werne 35,25 % zugeteilt."
+          },
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 16 Abs. 2 · PDF-S. 11",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend den in § 13 bestimmten Beteiligungsverhältnissen auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-selm-zv-sparkasse-an-der-lippe",
@@ -20234,7 +20452,21 @@
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen."
+      "associationShare": {
+        "value": 971,
+        "evidence": [
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 13 Abs. 2 · PDF-S. 9",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird ab dem Geschäftsjahr 2020 den Mitgliedern im Verhältnis 1. Stadt Lünen 55,04 %, 2. Stadt Selm 9,71 % und 3. Stadt Werne 35,25 % zugeteilt."
+          },
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 16 Abs. 2 · PDF-S. 11",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend den in § 13 bestimmten Beteiligungsverhältnissen auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-werne-zv-sparkasse-an-der-lippe",
@@ -20251,7 +20483,21 @@
           }
         ]
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen."
+      "associationShare": {
+        "value": 3525,
+        "evidence": [
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 13 Abs. 2 · PDF-S. 9",
+            "extract": "Der dem Verband von der Sparkasse nach § 25 SpkG zugeführte Teil des Jahresüberschusses wird ab dem Geschäftsjahr 2020 den Mitgliedern im Verhältnis 1. Stadt Lünen 55,04 %, 2. Stadt Selm 9,71 % und 3. Stadt Werne 35,25 % zugeteilt."
+          },
+          {
+            "source": "nw-luenen-synopse",
+            "location": "Anlage I, Fassung 2016, § 16 Abs. 2 · PDF-S. 11",
+            "extract": "Die hiernach sich ergebenden Überschüsse oder Fehlbeträge werden entsprechend den in § 13 bestimmten Beteiligungsverhältnissen auf die Verbandsmitglieder umgelegt."
+          }
+        ]
+      }
     },
     {
       "id": "zv-sparkasse-an-der-lippe-sparkasse-an-der-lippe",
@@ -20327,18 +20573,25 @@
       "id": "stadt-hamm-sparkasse-hamm",
       "source": "stadt-hamm",
       "target": "sparkasse-hamm",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-102",
+          "location": "Anhang, S. 61 (PDF-S. 63)",
+          "extract": "Die Stadt Hamm ist Träger der Sparkasse Hamm.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "nw-quelle-102",
-            "location": "Anhang, S. 61 (PDF-S. 63)",
-            "extract": "Die Stadt Hamm ist Träger der Sparkasse Hamm."
+            "source": "nw-hamm-satzung",
+            "location": "§ 2",
+            "extract": "Träger der Sparkasse ist die Stadt Hamm."
           }
         ]
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "soleHolder": true
     },
     {
       "id": "stadt-hamm-svwl",
@@ -20718,25 +20971,27 @@
       "id": "stadt-bad-oeynhausen-zv-sparkasse-bad-oeynhausen-porta-westfalica",
       "source": "stadt-bad-oeynhausen",
       "target": "zv-sparkasse-bad-oeynhausen-porta-westfalica",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-107",
+          "location": "S. 7 (PDF-S. 10)",
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
+      "open": "Die Mitgliedschaft und der Verbandsanteil am 31.12.2025 sind offen.",
       "note": {
-        "value": "Der Bericht belegt die Trägerschaft für 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.",
+        "value": "Der Bericht belegt die Trägerschaft zum 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.",
         "evidence": [
           {
             "source": "nw-quelle-107",
             "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+            "asOf": "2018-12-31"
           }
         ]
       }
@@ -20745,25 +21000,27 @@
       "id": "stadt-porta-westfalica-zv-sparkasse-bad-oeynhausen-porta-westfalica",
       "source": "stadt-porta-westfalica",
       "target": "zv-sparkasse-bad-oeynhausen-porta-westfalica",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-107",
+          "location": "S. 7 (PDF-S. 10)",
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Der Verbandsanteil zum Stichtag ist offen.",
+      "open": "Die Mitgliedschaft und der Verbandsanteil am 31.12.2025 sind offen.",
       "note": {
-        "value": "Der Bericht belegt die Trägerschaft für 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.",
+        "value": "Der Bericht belegt die Trägerschaft zum 31.12.2018. Die Fortgeltung am 31.12.2025 ist offen.",
         "evidence": [
           {
             "source": "nw-quelle-107",
             "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
+            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+            "asOf": "2018-12-31"
           }
         ]
       }
@@ -20772,39 +21029,37 @@
       "id": "zv-sparkasse-bad-oeynhausen-porta-westfalica-sparkasse-bad-oeynhausen-porta-westfalica",
       "source": "zv-sparkasse-bad-oeynhausen-porta-westfalica",
       "target": "sparkasse-bad-oeynhausen-porta-westfalica",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-107",
+          "location": "S. 7 (PDF-S. 10)",
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "open": "Die Trägerschaft ist für 2018 belegt. Ihre Fortgeltung am 31.12.2025 ist offen."
     },
     {
       "id": "zv-sparkasse-bad-oeynhausen-porta-westfalica-svwl",
       "source": "zv-sparkasse-bad-oeynhausen-porta-westfalica",
       "target": "svwl",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-107",
+          "location": "S. 7 (PDF-S. 10)",
+          "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig.",
+          "asOf": "2018-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-107",
-            "location": "S. 7 (PDF-S. 10)",
-            "extract": "Eine Bilanzierung der Anteile am Sparkassenzweckverband der Städte Bad Oeynhausen und Porta Westfalica (63 % Bad Oeynhausen, 37 % Porta Westfalica), der wiederum Träger der Anstalt öffentlichen Rechts Sparkasse Bad Oeynhausen-Porta Westfalica ist, in der städtischen Bilanz ist gemäß § 1 Abs. 1 S. 2 des Sparkassengesetzes für das Land Nordrhein-Westfalen nicht zulässig."
-          },
-          {
-            "source": "nw-svwl-satzung",
-            "location": "§ 1 Abs. 1 · PDF-S. 5",
-            "extract": "Die öffentlich-rechtlichen Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe bilden den Westfälisch-Lippischen Sparkassen- und Giroverband mit dem Sitz in Münster."
-          }
-        ]
-      }
+        "evidence": []
+      },
+      "open": "Die Mitgliedschaft des Trägers hängt von der am 31.12.2025 noch offenen Trägerschaft ab."
     },
     {
       "id": "stadtsparkasse-rheine-svwl",
@@ -20842,39 +21097,37 @@
       "id": "stadt-rheine-stadtsparkasse-rheine",
       "source": "stadt-rheine",
       "target": "stadtsparkasse-rheine",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-108",
+          "location": "Finanzen, S. 32 (PDF-S. 48)",
+          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR.",
+          "asOf": "2017-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-108",
-            "location": "Finanzen, S. 32 (PDF-S. 48)",
-            "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "open": "Die Trägerschaft ist für 2017 belegt. Ihre Fortgeltung am 31.12.2025 ist offen."
     },
     {
       "id": "stadt-rheine-svwl",
       "source": "stadt-rheine",
       "target": "svwl",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-108",
+          "location": "Finanzen, S. 32 (PDF-S. 48)",
+          "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR.",
+          "asOf": "2017-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-108",
-            "location": "Finanzen, S. 32 (PDF-S. 48)",
-            "extract": "Darüber hinaus fungiert die Stadt Rheine u. a. auch als Träger der Stadtsparkasse Rheine AöR."
-          },
-          {
-            "source": "nw-svwl-satzung",
-            "location": "§ 1 Abs. 1 · PDF-S. 5",
-            "extract": "Die öffentlich-rechtlichen Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe bilden den Westfälisch-Lippischen Sparkassen- und Giroverband mit dem Sitz in Münster."
-          }
-        ]
-      }
+        "evidence": []
+      },
+      "open": "Die Mitgliedschaft des Trägers hängt von der am 31.12.2025 noch offenen Trägerschaft ab."
     },
     {
       "id": "stadtsparkasse-bocholt-svwl",
@@ -20928,6 +21181,11 @@
           {
             "source": "nw-quelle-109",
             "location": "§ 2 · PDF-S. 1",
+            "extract": "Träger der Sparkasse ist die Stadt Bocholt."
+          },
+          {
+            "source": "nw-quelle-110",
+            "location": "Lagebericht · PDF-S. 35",
             "extract": "Träger der Sparkasse ist die Stadt Bocholt."
           }
         ]
@@ -22448,39 +22706,37 @@
       "id": "stadt-lengerich-stadtsparkasse-lengerich",
       "source": "stadt-lengerich",
       "target": "stadtsparkasse-lengerich",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-128",
+          "location": "PDF-S. 6",
+          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-128",
-            "location": "PDF-S. 6",
-            "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich."
-          }
-        ]
+        "evidence": []
       },
-      "open": "Die Quelle belegt die Trägerschaft für einen früheren Berichtsstand. Eine Bestätigung zum 31.12.2025 steht aus."
+      "open": "Die Trägerschaft ist für 2020 belegt. Ihre Fortgeltung am 31.12.2025 ist offen."
     },
     {
       "id": "stadt-lengerich-svwl",
       "source": "stadt-lengerich",
       "target": "svwl",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-128",
+          "location": "PDF-S. 6",
+          "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
-        "evidence": [
-          {
-            "source": "nw-quelle-128",
-            "location": "PDF-S. 6",
-            "extract": "Für die Bestellung, die Bestimmung des Vorsitzenden sowie den Widerruf der Bestellung ist die Zustimmung der Stadt Lengerich als Träger der Sparkasse erforderlich."
-          },
-          {
-            "source": "nw-svwl-satzung",
-            "location": "§ 1 Abs. 1 · PDF-S. 5",
-            "extract": "Die öffentlich-rechtlichen Sparkassen und ihre kommunalen Träger im Landesteil Westfalen-Lippe bilden den Westfälisch-Lippischen Sparkassen- und Giroverband mit dem Sitz in Münster."
-          }
-        ]
-      }
+        "evidence": []
+      },
+      "open": "Die Mitgliedschaft des Trägers hängt von der am 31.12.2025 noch offenen Trägerschaft ab."
     },
     {
       "id": "sparkasse-geseke-svwl",
@@ -22570,13 +22826,11 @@
   "coverage": [
     {
       "region": "Nordrhein-Westfalen (Rheinland)",
-      "regions": [
-        "nw"
-      ],
+      "regions": ["nw"],
       "group": "Sparkassen und kommunale Träger",
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "universe": "DSGV-Sparkassenrangliste 2025, alle Zeilen mit RSGV · Bilanzsummenliste des RSGV zum 31.12.2025",
       "reason": "27 von 27 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder des RSGV erfasst. Die Mitgliedskommunen der Zweckverbände und die Anteile am Stammkapital sind teilweise belegt.",
       "evidence": [
@@ -22599,15 +22853,13 @@
     },
     {
       "region": "Nordrhein-Westfalen (Westfalen-Lippe)",
-      "regions": [
-        "nw"
-      ],
+      "regions": ["nw"],
       "group": "Sparkassen und kommunale Träger",
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "universe": "DSGV-Sparkassenrangliste 2025, alle Zeilen mit SVWL · Jahreszahlen 2025 des SVWL und Mitgliederkarte zum 01.08.2026 mit Abgleich der Fusionen",
-      "reason": "43 von 43 Sparkassen sind mit ihren unmittelbaren Trägern und als Mitglieder des SVWL erfasst. Die Mitgliedskommunen der Zweckverbände und die Anteile am Stammkapital sind teilweise belegt.",
+      "reason": "43 von 43 Sparkassen sind als Mitglieder des SVWL erfasst. Für 39 ist der unmittelbare Träger belegt. Bei Lemgo, Bad Oeynhausen-Porta Westfalica, Rheine und Lengerich ist die Fortgeltung der früheren Trägerschaft offen. Die Mitgliedskommunen der Zweckverbände und die Anteile am Stammkapital sind teilweise belegt.",
       "evidence": [
         {
           "source": "nw-dsgv-2025",

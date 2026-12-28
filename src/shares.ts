@@ -171,7 +171,7 @@ export function capitalShares(
             input: "festgelegt" as const,
             share:
               printed && r.associationBp != null
-                ? published(r.associationBp, 1)
+                ? published(r.associationBp, r.quotePrecision)
                 : calculated(value),
           }
         : { input: "offen" as const, share: open };
