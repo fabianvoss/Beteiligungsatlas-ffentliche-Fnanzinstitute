@@ -230,15 +230,16 @@ test("Wechselseitig Beteiligte bleiben stehen, auch wenn alle ihre Halter erfass
   );
   const net = capitalNet("Ziel");
   assert.deepEqual(totals(net), {
-    "B > Ziel": 3000,
-    "C > Ziel": 2000,
-    "Ziel > C": "offen",
+    // The Ziel holds 50 % × 20 % = 10 % of itself. That is half of C's share.
+    "B > Ziel": 3333,
+    "C > Ziel": 1111,
+    "Ziel > C": 5000,
   });
   assert.deepEqual(net.skipped, { above: [], below: [] });
-  // The effect of the circle on the total is unsettled.
+  // The circle is worked out, so nothing is missing.
   assert.deepEqual(
     net.stakes.map((s) => s.partial),
-    [true, true, false],
+    [false, false, false],
   );
 });
 

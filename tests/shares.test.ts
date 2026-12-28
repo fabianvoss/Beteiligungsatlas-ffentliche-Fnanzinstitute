@@ -158,12 +158,12 @@ test("Fehlende Nachweise und Quellenkonflikte lassen den betroffenen Pfad offen"
   ]);
 });
 
-test("Eine wechselseitige Beteiligung lässt die Gesamtsumme offen und nennt den Kreis", () => {
+test("Ein unbekannter Anteil im Kreis lässt die Gesamtsumme offen, das Ergebnis nennt den Kreis", () => {
   const share = network([
     ["A", "C", "10/100"],
     ["A", "B", "50/100"],
     ["B", "C", "40/100"],
-    ["C", "B", "20/100"],
+    ["C", "B", null],
   ]).capitalShare("A", "C");
   assert.equal(share.direct.bp, 1000);
   assert.equal(share.indirect.state, "offen");
@@ -184,7 +184,7 @@ test("Eine wechselseitige Beteiligung lässt die Gesamtsumme offen und nennt den
   );
 });
 
-test("Auch ein Kreis neben der Beteiligungskette ist an einem Schritt erkennbar", () => {
+test("Auch ein Kreis mit unbekanntem Anteil neben der Beteiligungskette ist an einem Schritt erkennbar", () => {
   const marked = (stakes: Stake[]) =>
     network(stakes)
       .capitalShare("A", "C")
@@ -195,7 +195,7 @@ test("Auch ein Kreis neben der Beteiligungskette ist an einem Schritt erkennbar"
       ["A", "B", "50/100"],
       ["B", "C", "40/100"],
       ["B", "D", "10/100"],
-      ["D", "B", "10/100"],
+      ["D", "B", null],
     ]),
     ["B-C"],
   );
@@ -204,7 +204,7 @@ test("Auch ein Kreis neben der Beteiligungskette ist an einem Schritt erkennbar"
     marked([
       ["A", "C", "50/100"],
       ["C", "D", "10/100"],
-      ["D", "C", "10/100"],
+      ["D", "C", null],
     ]),
     ["A-C"],
   );
@@ -469,8 +469,9 @@ test("Gruppenwerte zu wechselseitig Beteiligten lassen die Rechnung enden", () =
     },
   );
   assert.equal(capitalShare("A", "C").total.state, "nicht erfasst");
-  assert.equal(capitalShare("X", "C").total.state, "offen");
-  assert.equal(capitalShare("B", "C").total.state, "offen");
+  // (10 % + 10 % × 10 %) ÷ 99 %, and B holds nothing in itself.
+  assert.equal(capitalShare("X", "C").total.bp, 1111);
+  assert.equal(capitalShare("B", "C").total.bp, 1000);
 });
 
 test("Belegte Treuhand eines Beteiligten begleitet das Ergebnis", () => {
