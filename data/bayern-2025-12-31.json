@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–3 geprüft, Teilpaket 4 erfasst",
+  "scope": "Bayern – Teilpakete 1–4 geprüft",
   "gaps": "27 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
@@ -473,6 +473,28 @@
       "url": "https://regierung.oberpfalz.bayern.de/mam/service/landes_regionalplanung/regionalplan_region_regensburg_11_aenderung_regionalplan_vierte_verordnung.pdf",
       "version": "2011-06-06",
       "published": "2011-07-21",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-fuerth-zv-2019",
+      "title": "Satzung des Zweckverbands der Sparkasse Fürth vom 2. Juli 2019",
+      "publisher": "Regierung von Mittelfranken",
+      "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/rabl_2019_10.pdf",
+      "version": "2019-07-02",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-fo-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Forchheim",
+      "url": "https://www.sparkasse-forchheim.de/content/dam/myif/sk-forchheim/work/dokumente/pdf/eigen/geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -3724,8 +3746,8 @@
     },
     {
       "id": "zv-sparkasse-forchheim",
-      "short": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
-      "name": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
+      "short": "Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
+      "name": "Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
       "kind": "Verband",
       "structure": "nicht erfasst",
       "identity": [
@@ -3733,6 +3755,12 @@
           "source": "by-landtag-2017",
           "location": "PDF-S. 5",
           "extract": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt"
+        },
+        {
+          "source": "by-fo-2025",
+          "location": "PDF-S. 21",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -4215,10 +4243,25 @@
           "source": "by-fuerth-satzung",
           "location": "§ 2 Abs. 2 · PDF-S. 2",
           "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Fürth dem als Mitglieder"
+        },
+        {
+          "source": "by-fuerth-zv-2019",
+          "location": "§ 2 Abs. 1 · S. 130 (PDF-S. 4)",
+          "extract": "Der Zweckverband führt den Namen „Zweckverband Sparkasse Fürth“."
         }
       ],
       "context": [],
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Cadolzburg",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 2 Abs. 2 · S. 130 (PDF-S. 4)",
+            "extract": "Er hat seinen Sitz in Cadolzburg."
+          }
+        ]
+      }
     },
     {
       "id": "markt-ammerndorf",
@@ -8529,7 +8572,20 @@
       "id": "sparkasse-forchheim-mitglied-svb",
       "source": "sparkasse-forchheim",
       "target": "svb",
-      "context": [],
+      "context": [
+        {
+          "source": "by-fo-2025",
+          "location": "PDF-S. 9",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 0,7",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-fo-2025",
+          "location": "PDF-S. 9",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,4",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -8546,7 +8602,7 @@
           }
         ]
       },
-      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
     },
     {
       "id": "zv-sparkasse-forchheim-sparkasse-forchheim",
@@ -8560,6 +8616,12 @@
             "source": "by-landtag-2017",
             "location": "PDF-S. 5",
             "extract": "Zweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt"
+          },
+          {
+            "source": "by-fo-2025",
+            "location": "PDF-S. 21",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -8582,6 +8644,12 @@
             "source": "by-spkg-22",
             "location": "Art. 22 Abs. 1",
             "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          },
+          {
+            "source": "by-fo-2025",
+            "location": "PDF-S. 21",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -8598,6 +8666,12 @@
             "source": "by-landtag-2017",
             "location": "PDF-S. 5",
             "extract": "Große Kreisstadt Forchheim (45,00 %)"
+          },
+          {
+            "source": "by-fo-2025",
+            "location": "PDF-S. 21",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Forchheim.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -8619,6 +8693,12 @@
             "source": "by-landtag-2017",
             "location": "PDF-S. 5",
             "extract": "Landkreis Forchheim (55,00 %)"
+          },
+          {
+            "source": "by-fo-2025",
+            "location": "PDF-S. 21",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Forchheim.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -9073,6 +9153,11 @@
             "source": "by-fuerth-satzung",
             "location": "§ 2 Abs. 2 · PDF-S. 2",
             "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Fürth dem als Mitglieder"
+          },
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 1 Abs. 2 · S. 130 (PDF-S. 4)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Fürth."
           }
         ]
       },
@@ -9095,6 +9180,11 @@
             "source": "by-spkg-22",
             "location": "Art. 22 Abs. 1",
             "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          },
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 1 Abs. 3 · S. 130 (PDF-S. 4)",
+            "extract": "Der Zweckverband ist Mitglied des Sparkassenverbands Bayern."
           }
         ]
       }
@@ -9115,10 +9205,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "851/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Markt Ammerndorf · 0,851 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "markt-cadolzburg-mitglied-zv-sparkasse-fuerth",
@@ -9136,10 +9231,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "4125/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Markt Cadolzburg · 4,125 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-fuerth-mitglied-zv-sparkasse-fuerth",
@@ -9157,10 +9257,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "16000/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Landkreis Fürth · 16,000 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-fuerth-mitglied-zv-sparkasse-fuerth",
@@ -9178,10 +9283,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "50000/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "kreisfreie Stadt Fürth · 50,000 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "gemeinde-grosshabersdorf-mitglied-zv-sparkasse-fuerth",
@@ -9199,10 +9309,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "1729/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Gemeinde Großhabersdorf · 1,729 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-langenzenn-mitglied-zv-sparkasse-fuerth",
@@ -9220,10 +9335,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "5797/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Stadt Langenzenn · 5,797 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "markt-rosstal-mitglied-zv-sparkasse-fuerth",
@@ -9241,10 +9361,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "4084/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Markt Roßtal · 4,084 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "gemeinde-seukendorf-mitglied-zv-sparkasse-fuerth",
@@ -9262,10 +9387,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "1311/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Gemeinde Seukendorf · 1,311 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-stein-mitglied-zv-sparkasse-fuerth",
@@ -9283,10 +9413,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "198/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Stadt Stein · 0,198 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "markt-wilhermsdorf-mitglied-zv-sparkasse-fuerth",
@@ -9304,10 +9439,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "136/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Markt Wilhermsdorf · 0,136 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-zirndorf-mitglied-zv-sparkasse-fuerth",
@@ -9325,10 +9465,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": "15769/100000",
+        "evidence": [
+          {
+            "source": "by-fuerth-zv-2019",
+            "location": "§ 11 Abs. 2 · S. 133 (PDF-S. 7)",
+            "extract": "Stadt Zirndorf · 15,769 v. H."
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-hochfranken-mitglied-svb",
@@ -10085,7 +10230,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "28 von 55 Sparkassen erfasst, davon 21 geprüft und eingearbeitet; 77 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "28 von 55 Sparkassen unabhängig geprüft und eingearbeitet; 88 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",

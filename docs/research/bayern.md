@@ -29,13 +29,13 @@
 | 3     |  167 | Sparkasse Coburg-Lichtenfels                                | Coburg                  |      4 | geprüft |
 | 3     |  125 | Sparkasse Dachau                                            | Dachau                  |      3 | geprüft |
 | 3     |  180 | Sparkasse Deggendorf                                        | Deggendorf              |      5 | geprüft |
-| 4     |  214 | Sparkasse Forchheim                                         | Forchheim               |      5 | erfasst |
-| 4     |  179 | Sparkasse Freising Moosburg                                 | Freising                |      5 | erfasst |
-| 4     |  310 | Sparkasse Freyung-Grafenau                                  | Freyung                 |      8 | erfasst |
-| 4     |  104 | Sparkasse Fürstenfeldbruck                                  | Fürstenfeldbruck        |      3 | erfasst |
-| 4     |  120 | Sparkasse Fürth                                             | Fürth                   |      3 | erfasst |
-| 4     |  128 | Sparkasse Hochfranken                                       | Selb                    |      3 | erfasst |
-| 4     |  211 | Sparkasse im Landkreis Cham                                 | Cham                    |      5 | erfasst |
+| 4     |  214 | Sparkasse Forchheim                                         | Forchheim               |      5 | geprüft |
+| 4     |  179 | Sparkasse Freising Moosburg                                 | Freising                |      5 | geprüft |
+| 4     |  310 | Sparkasse Freyung-Grafenau                                  | Freyung                 |      8 | geprüft |
+| 4     |  104 | Sparkasse Fürstenfeldbruck                                  | Fürstenfeldbruck        |      3 | geprüft |
+| 4     |  120 | Sparkasse Fürth                                             | Fürth                   |      3 | geprüft |
+| 4     |  128 | Sparkasse Hochfranken                                       | Selb                    |      3 | geprüft |
+| 4     |  211 | Sparkasse im Landkreis Cham                                 | Cham                    |      5 | geprüft |
 | 5     |  222 | Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim         | Neustadt/Aisch          |      6 | offen   |
 | 5     |  186 | Sparkasse im Landkreis Schwandorf                           | Schwandorf              |      5 | offen   |
 | 5     |   56 | Sparkasse Ingolstadt Eichstätt                              | Ingolstadt              |      2 | offen   |
@@ -66,7 +66,7 @@
 
 ## Übergabe
 
-Nächster Schritt: Erfassung Paket 4 (Forchheim, Freising Moosburg, Freyung-Grafenau, Fürstenfeldbruck, Fürth, Hochfranken, Sparkasse im Landkreis Cham). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
+Nächster Schritt: Erfassung Paket 5 (Neustadt/Aisch-Bad Windsheim, Schwandorf, Ingolstadt Eichstätt, Kulmbach-Kronach, Landsberg-Dießen, Landshut, Mainfranken Würzburg). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
 
 ## Paket 1 – ursprüngliche Erfassung und Belegprüfung
 
@@ -197,3 +197,16 @@ Paket 3 unabhängig geprüft und eingearbeitet. Nächster Schritt: Paket 4 (Forc
 Fürstenfeldbruck [Jahresabschluss 2025](https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf?n=true) PDF-S. 1 bestätigt aktuelle Trägerschaft; PDF-S. 38 I 1,7 %, II 1,4 % separat, ferner #28 Deka Erwerbsgesellschaft 0,4 %, Deutsche Sparkassen Leasing 0,2 %, LBS Beteiligungsgesellschaft 1,7 %, VBG 1,6 %, Erwerbsgesellschaft S-Finanzgruppe 0,3 % als Recherchehinweise. Keine Zusammenfassung der Klassenquoten nach #161. Andere sechs 2025er Klassenquoten nach gezielter Suche auf Bankseiten/amtlichen Satzungen noch offen; Fürth 2022er Nachhaltigkeitsbericht enthält nur historische Werte, nicht übertragen. Weitere unabhängige Prüfung der Originale, tatsächliche Register-/RIS-/Amtsblatt- und Beteiligungsberichte (insbesondere neuere Satzungsfassungen und offener Gewinnschlüssel) erforderlich; keine lückenlose Negativsuche behauptet, keine Sicherheitsabfrage umgangen.
 
 Nächster Schritt: unabhängige Belegprüfung Paket 4, dann frische Einarbeitung, Paket 5. Keine Aktivierung des unvollständigen Landesdatensatzes.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 4 (28.12.2026)
+
+Alle sieben DSGV-Ranglisten-Einträge und sämtliche 102 bayerischen GV100AD-Belege (davon 38 neu) im Original bestätigt. 29 erfasste Gewinnanteile bestätigt (Freising 50/34,45/15,55, Fürstenfeldbruck 50/50, Hochfranken 21, Cham 75/14/11).
+
+- **Fürth:** [Verbandssatzung 2. Juli 2019](https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/rabl_2019_10.pdf), in Kraft seit 01.05.2020, direkter Abruf HTTP 200. § 1 S. 129–130/PDF-S. 3–4 bestätigt alle elf Mitglieder, Trägerschaft und SVB-Mitgliedschaft; § 2 Abs. 2 S. 130/PDF-S. 4 Verbandssitz Cadolzburg; § 11 Abs. 2 S. 133/PDF-S. 7 elf Gewinnanteile: Ammerndorf 0,851 %, Cadolzburg 4,125 %, Landkreis Fürth 16,000 %, Stadt Fürth 50,000 %, Großhabersdorf 1,729 %, Langenzenn 5,797 %, Roßtal 4,084 %, Seukendorf 1,311 %, Stein 0,198 %, Wilhermsdorf 0,136 %, Zirndorf 15,769 %. § 14 bestätigt denselben Vermögensschlüssel. Summe 100 %, exakte Brüche mit Nenner 100.000, keine Rundung. Das städtische Ausschussverzeichnis 2026 verweist auf § 4, keine spätere Gewinnänderung bei gezielter Suche gefunden. Frühere Bank-Satzungsfundstelle 403 bleibt als übriger Beleg dokumentiert.
+- **Forchheim:** [Jahresabschluss 2025](https://www.sparkasse-forchheim.de/content/dam/myif/sk-forchheim/work/dokumente/pdf/eigen/geschaeftsbericht_2025.pdf?n=true), direkt HTTP 200, PDF-S. 21 vollständiger Name Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt und Mitglieder Stadt und Landkreis Forchheim. PDF-S. 9 SVB I 0,7 %, II 0,4 % separat; historische 45/55 nicht als aktuelle Gewinnanteile übernehmen. Städtischer Beteiligungsbericht 2025 weiterhin 404. Verbandssitz offen.
+- Fürstenfeldbruck: Original-Jahresabschluss 2025 direkt HTTP 200, PDF-S. 38 bestätigt I 1,7 %, II 1,4 %. Freising 2022/2023, Hochfranken 2009 und Cham 2011 jeweils direkte amtliche Fassung, Gewinnbelege genau bestätigt.
+- Freyung-Grafenau: [amtliche Änderungssatzung 2008](https://www.regierung.niederbayern.bayern.de/mam/service/veroeffentlichungen/amtsblatt/rabl_rnb_2008_17.pdf), direkt HTTP 200, verweist auf Satzung vom 12.02.2003 und Änderung 18.11.2003, keine Gewinnregel. Vier Mitglieder zusätzlich im indexierten Abschluss 2024 bestätigt, nicht im direkt geladenen Primärabschluss. Gewinnschlüssel und Verbandssitz offen.
+
+Sechs Gewinnanteile (Forchheim 2, Freyung-Grafenau 4) und beide Verbandssitze bleiben offen. Fünf übrige SVB-Klassenwerte nach neuer gezielter Suche offen, Register nicht vollständig live geprüft; keine lückenlose Negativsuche oder Amtsblatt-/RIS-Auswertung, keine Sicherheitsabfrage gelöst oder umgangen. Klassen I/II bleiben getrennte Kontextwerte (#161).
+
+Damit 28 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 88 Gewinnanteile und 102 neue Ortsbelege. Nächster Schritt: Paket 5 (Neustadt/Aisch-Bad Windsheim, Schwandorf, Ingolstadt Eichstätt, Kulmbach-Kronach, Landsberg-Dießen, Landshut, Mainfranken Würzburg). Keine Teilaktivierung.
