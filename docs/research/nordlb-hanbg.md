@@ -31,6 +31,8 @@ Die Miteigentümer der Bürgschaftsbanken stehen nur als Hinweis bei der Beziehu
 
 „Verbindet mindestens zwei untersuchte Institutionen“ ist als öffentliche Finanzinstitute und Einrichtungen des Verbunds verstanden. Gemeinsame Beteiligungen allein von Trägern, etwa Land und Landkreisen, zählen nicht. Operative Unternehmen ohne Verbundfunktion bleiben nach der Abgrenzung der Spec auch dann draußen, wenn zwei Institute beteiligt sind (Wohnungsunternehmen, siehe unten).
 
+Nachtrag 2026-12-24: Die Auslegung ist bestätigt, siehe [Ausbaureihenfolge](../wiki/ausbaureihenfolge.md).
+
 ## Ausgelassen
 
 ### Aus der Liste der NORD/LB
