@@ -1700,7 +1700,13 @@ export class Picture {
       if (item.size > visible) boxes.set(item, square(item, item.size / 2));
     }
     taken.push(...boxes.values());
-    const hubs = items.filter((item) => this.degree(item.id) >= hubDegree);
+    // Left on the way, the last selection still stands there by name.
+    const left = items.find(
+      ({ id, size }) => id === this.selection?.id && size >= whole,
+    );
+    const hubs = items.filter(
+      (item) => item === left || this.degree(item.id) >= hubDegree,
+    );
     // At first only the largest stars carry names, more with every step closer.
     // Those leave each other's stars free.
     let spare = Math.round(((width * height) / 17000) * zoom ** 1.5);
@@ -1738,7 +1744,7 @@ export class Picture {
     // Close enough, all have their room, whatever else is cut off at the edge.
     const near = zoom >= this.close * 0.999;
     if (near) for (const item of items) place(item, [home(item)]);
-    for (const item of items) {
+    for (const item of new Set(left ? [left, ...items] : items)) {
       if (labels.has(item)) continue;
       const symbol = item.size >= whole;
       if (!symbol) {
@@ -1747,9 +1753,11 @@ export class Picture {
         const star = square(item, 5);
         if (names.some((n) => overlaps(star, n))) continue;
       }
-      // Keep the side it has, so that names don't hop around while zooming.
+      // Keep the side it has, so that names don't hop around while zooming. The
+      // whole sky looks the same wherever one comes from.
       const seen = this.seen.get(item.id);
-      const first = seen && seen.label > 0.5 ? [seen.side ?? home(item)] : [];
+      const first =
+        zoom > 1.1 && seen && seen.label > 0.5 ? [seen.side ?? home(item)] : [];
       const order = [...new Set([...first, home(item), ...sides])];
       let found = place(item, order);
       if (!found && !near && hubs.includes(item)) {
