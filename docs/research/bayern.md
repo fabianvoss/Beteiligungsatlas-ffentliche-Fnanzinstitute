@@ -296,3 +296,11 @@ Alle sieben Ranglisteneinträge und acht zunächst erfassten Gewinnanteile best�
 - Regen-Viechtach: Originalabschluss 2022 PDF-S. 19 bestätigt auch Banksitze Regen und Viechtach, nicht den Verbandssitz; Kreisbericht 2023 direkt geprüft. Passau: Kreistagsvorgang vom 08.12.2025 stützt fortbestehenden Zweckverband; Rottal-Inn: Landtagsantwort und indexierter Abschluss 2024 stützen vier Mitglieder, kein neuer direkt verfügbarer Primärbeleg für Gewinnanteile.
 
 Elf Gewinnanteile, drei Verbandssitze und sechs übrige SVB-Klassenpaare offen. Gezielte amtliche und bankseitige Nachsuche; keine vollständige Register- oder Amtsblattauswertung behauptet, keine CAPTCHA gelöst. Insgesamt 49 von 55 Sparkassen unabhängig geprüft und eingearbeitet, 169 Gewinnanteile und 191 neue Ortsbelege. Nächster Schritt: Paket 8 (Schwaben-Bodensee, Schweinfurt-Haßberge, Erlangen Höchstadt Herzogenaurach, Augsburg, München, Vereinigte Sparkassen Eschenbach Neustadt Vohenstrauß). Keine Teilaktivierung.
+
+## Paket 8 – Quellen-Zwischenstand
+
+- [Schwaben-Bodensee, Satzung 03.05.2024](https://www.regierung.schwaben.bayern.de/mam/service/veroeff/rabl2024/amtsblatt_rvs_2024_10_-_bf.pdf): PDF-S. 3 Mitglieder und Sitz, PDF-S. 7–8 13 Gewinnanteile.
+- [Schweinfurt-Haßberge, Amtsblatt 2017](https://www.regierung.unterfranken.bayern.de/mam/Bekanntmachungen/amtsblatt/2017/nr23-17.pdf): PDF-S. 14 Mitglieder/Sitz, PDF-S. 16 vier Gewinnanteile.
+- [Erlangen Höchstadt Herzogenaurach, Verbandssatzung](https://erlangen.de/uwao-api/faila/files/bypath/Dokumente/Stadtrecht/259.00_zv_stadt-_und_kreissparkasse.pdf?q=normal&s=list&tn=1): PDF-S. 2 Mitglieder/Sitz, PDF-S. 6 drei Gewinnanteile.
+
+Drei direkte Original-PDFs geprüft. Weitere Erfassung läuft; keine Teilaktivierung.
