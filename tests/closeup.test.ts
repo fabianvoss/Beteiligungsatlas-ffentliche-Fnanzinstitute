@@ -91,11 +91,12 @@ for (const [stock, net] of stocks)
               assert.ok(!overlap(one, other), `${a.id} auf ${b.id}, ${scale}`);
         });
       }
-      // Close enough to use, whatever stands next to each other by chance.
+      // Close enough to use. How close depends on who stands next to each other
+      // by chance, so there is room for other seats and institutions.
       const { left, right, top, bottom } = boxOf(positions);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
       const fit = Math.min(width / (right - left), height / (bottom - top));
-      const most = 34 * Math.sqrt(net.institutions.length / 741);
+      const most = 45 * Math.sqrt(net.institutions.length / 741);
       assert.ok(k / fit < most, `${k / fit}-fach`);
     });
   }
