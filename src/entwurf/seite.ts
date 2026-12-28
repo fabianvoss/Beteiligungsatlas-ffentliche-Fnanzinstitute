@@ -250,6 +250,11 @@ listen(main, {
     if (fixed) fixed.move(factor, from, to);
     else picture.move(factor, from, to);
   },
+  turn: (factor, on) => {
+    const fixed = sky();
+    if (fixed) fixed.move(factor, on);
+    else picture.zoomBy(factor, on);
+  },
   hold: (held) => picture.hold(held),
   press(at: Point, target: Element) {
     if (target.closest("button")) {
