@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Sachsen-Anhalt mit Trägern, Investitionsbank Sachsen-Anhalt, Bürgschaftsbank und MBG",
   "gaps": "In Sachsen-Anhalt sind die Anteile an den Verbänden (OSV, SBV, Zweckverband Magdeburg) nur teilweise belegt.",
   "sources": [
@@ -333,6 +333,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -349,6 +360,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Halberstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14973, Satzart 40",
+            "extract": "15085 · Harz · Halberstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -411,6 +432,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Haldensleben",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14880, Satzart 40",
+            "extract": "15083 · Börde · Haldensleben"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -466,6 +497,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Naumburg (Saale)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14928, Satzart 40",
+            "extract": "15084 · Burgenlandkreis · Naumburg (Saale)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -521,6 +562,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dessau-Roßlau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14832, Satzart 60",
+            "extract": "150010000000 · Dessau-Roßlau, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -577,6 +628,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sangerhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15025, Satzart 40",
+            "extract": "15087 · Mansfeld-Südharz · Sangerhausen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -632,6 +693,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Köthen (Anhalt)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14859, Satzart 40",
+            "extract": "15082 · Anhalt-Bitterfeld · Köthen (Anhalt)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -687,6 +758,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lutherstadt Wittenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15165, Satzart 40",
+            "extract": "15091 · Wittenberg · Lutherstadt Wittenberg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -750,6 +831,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Salzwedel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14839, Satzart 40",
+            "extract": "15081 · Altmarkkreis Salzwedel · Salzwedel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -805,6 +896,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stendal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15130, Satzart 40",
+            "extract": "15090 · Stendal · Stendal"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -860,6 +961,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bernburg (Saale)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15095, Satzart 40",
+            "extract": "15089 · Salzlandkreis · Bernburg (Saale)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -920,6 +1031,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Halle (Saale)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14835, Satzart 60",
+            "extract": "150020000000 · Halle (Saale), Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -935,6 +1056,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Merseburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15059, Satzart 40",
+            "extract": "15088 · Saalekreis · Merseburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1085,6 +1216,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14838, Satzart 60",
+            "extract": "150030000000 · Magdeburg, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1100,6 +1241,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Burg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15008, Satzart 40",
+            "extract": "15086 · Jerichower Land · Burg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1207,6 +1358,16 @@
           "extract": "Unsere Gesellschafter und Partner sind Kammern, Verbände, Versicherungen und Kreditinstitute."
         }
       ],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH · PDF-S. 174",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH […] Otto-von-Guericke Str. 34a · 39104 Magdeburg"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1240,6 +1401,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "st",
+      "short": "Land Sachsen-Anhalt",
+      "name": "Land Sachsen-Anhalt",
+      "kind": "Land",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "Land Sachsen-Anhalt"
+        }
+      ],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 14829, Satzart 10",
+            "extract": "15 · Sachsen-Anhalt · Magdeburg"
+          }
+        ]
+      },
+      "structure": "entfällt"
     }
   ],
   "relationships": [
