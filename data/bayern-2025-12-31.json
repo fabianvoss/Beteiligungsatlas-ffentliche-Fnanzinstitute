@@ -842,11 +842,11 @@
     },
     {
       "id": "by-sskm-satzung",
-      "title": "Satzung der Stadtsparkasse München",
+      "title": "Satzung der Stadtsparkasse München vom 24.11.2010 (konsolidiert, letzte Änderung 29.09.2016)",
       "publisher": "Landeshauptstadt München",
       "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/40.pdf",
-      "version": "2010-11-24",
-      "published": "2010-12-10",
+      "version": "2016-09-29",
+      "published": null,
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -861,6 +861,17 @@
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
+    },
+    {
+      "id": "by-sskm-fdb-2026",
+      "title": "Finanzdaten- und Beteiligungsbericht 2026",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://stadt.muenchen.de/dam/jcr%3Ad8bba180-ed08-4ac6-9be0-5b74db5b9e73/FDB_2026_Internet.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
     }
   ],
   "institutions": [
@@ -21146,7 +21157,20 @@
       "id": "stadtsparkasse-muenchen-mitglied-svb",
       "source": "stadtsparkasse-muenchen",
       "target": "svb",
-      "context": [],
+      "context": [
+        {
+          "source": "by-sskm-fdb-2026",
+          "location": "S. 422 (PDF-S. 422)",
+          "extract": "Stammkapital I des Sparkassenverbandes Bayern · 81.704 Tsd. € · 8,66 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-sskm-fdb-2026",
+          "location": "S. 423 (PDF-S. 423)",
+          "extract": "Stammkapital II des Sparkassenverbandes Bayern · 38.551 Tsd. € · 6,35 %",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -21160,10 +21184,15 @@
             "source": "by-spkg-22",
             "location": "Art. 22 Abs. 1",
             "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          },
+          {
+            "source": "by-sskm-satzung",
+            "location": "§ 2 Abs. 3 · PDF-S. 1",
+            "extract": "Die Sparkasse und ihre kommunale Trägerkörperschaft sind Mitglieder des Sparkassenverbands Bayern."
           }
         ]
       },
-      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161). Die EUR-Spalte ohne eindeutige eigene Überschrift wird nicht als Nominalkapital interpretiert."
     },
     {
       "id": "stadt-muenchen-mitglied-svb",
@@ -21568,7 +21597,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "55 von 55 Sparkassen erfasst, davon 49 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "55 von 55 Sparkassen in acht Teilpaketen erfasst, unabhängig geprüft und eingearbeitet; getrennte SVB-Kapitalgruppen als Kontext. Offene Werte und Förderinstitute/weitere Beteiligungen siehe Recherche.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",

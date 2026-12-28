@@ -57,16 +57,16 @@
 | 7     |   89 | Sparkasse Regensburg                                        | Regensburg              |      3 | geprüft |
 | 7     |   61 | Sparkasse Rosenheim-Bad Aibling                             | Rosenheim               |      2 | geprüft |
 | 7     |  173 | Sparkasse Rottal-Inn                                        | Eggenfelden             |      4 | geprüft |
-| 8     |   23 | Sparkasse Schwaben-Bodensee                                 | Memmingen               |      1 | erfasst |
-| 8     |  101 | Sparkasse Schweinfurt-Haßberge                              | Schweinfurt             |      3 | erfasst |
-| 8     |   44 | Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach | Erlangen                |      1 | erfasst |
-| 8     |   36 | Stadtsparkasse Augsburg                                     | Augsburg                |      1 | erfasst |
-| 8     |    5 | Stadtsparkasse München                                      | München                 |      1 | erfasst |
-| 8     |  271 | Vereinigte Spk. Eschenbach Neustadt Vohenstrauß             | Neustadt                |      7 | erfasst |
+| 8     |   23 | Sparkasse Schwaben-Bodensee                                 | Memmingen               |      1 | geprüft |
+| 8     |  101 | Sparkasse Schweinfurt-Haßberge                              | Schweinfurt             |      3 | geprüft |
+| 8     |   44 | Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach | Erlangen                |      1 | geprüft |
+| 8     |   36 | Stadtsparkasse Augsburg                                     | Augsburg                |      1 | geprüft |
+| 8     |    5 | Stadtsparkasse München                                      | München                 |      1 | geprüft |
+| 8     |  271 | Vereinigte Spk. Eschenbach Neustadt Vohenstrauß             | Neustadt                |      7 | geprüft |
 
 ## Übergabe
 
-Nächster Schritt: Erfassung Paket 7 (Oberpfalz Nord, Passau, Pfaffenhofen, Regen-Viechtach, Regensburg, Rosenheim-Bad Aibling, Rottal-Inn). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
+Nächster Schritt: Förderinstitute (LfA, BayernLabo, Bürgschaftsbank, MBG), danach BayernLB-Töchter und VKB. Alle acht Sparkassen-Teilpakete sind unabhängig geprüft und eingearbeitet. Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
 
 ## Paket 1 – ursprüngliche Erfassung und Belegprüfung
 
@@ -307,3 +307,16 @@ Elf Gewinnanteile, drei Verbandssitze und sechs übrige SVB-Klassenpaare offen. 
 - Eschenbach: [Originaländerung 10.01.2011](https://www.regierung.oberpfalz.bayern.de/mam/service/regierungsamtsblatt/2011/regierungsamtsblatt_oberpfalz_2011_06.pdf), veröffentlicht 16.05.2011, PDF-S. 2/S. 80 § 10 Abs. 2 nennt zwölf Gewinnanteile 14,04/13,23/13,23/2,12/6,93/6,93/6,62/11,10/2,12/8,82/12,74/2,12 %. Landtag 2017 Nr. 23 (PDF-S. 5) bestätigt Mitglieder und Werte. [Kreistag 16.12.2025](https://buergerinfo.neustadt.de/to0050.asp?__ktonr=10690) und [amtliche Auflösung 2026](https://www.regierung.oberpfalz.bayern.de/mam/service/regierungsamtsblatt/2026/r2026_05.pdf) PDF-S. 9/S. 101 bestätigen Verband bis 01.07.2026. Grundsatzung vom 30.07.1976 nicht direkt gefunden, ZV-Sitz offen, Banksitz Neustadt laut Rangliste. Aktueller Vollabschluss 2025 im sekundären Index genannt, kein direkter Klassenbeleg. Keine Vermischung mit Oberpfalz Nord.
 
 55 von 55 Sparkassen erfasst, davon 49 unabhängig geprüft; 34 zusätzliche Gewinnanteile (203 insgesamt), 27 neue Ortsbelege (218 BY insgesamt). Alle sechs SVB-Klassenpaare in Paket 8 offen; gezielte Suche nach 2025er Bankabschlüssen, Original-Verbandsstatuten und amtlichen Beteiligungsberichten/RIS ergab die genannten Fundstellen; Registertrefferlisten nicht live abgeglichen, keine vollständige Auswertung sämtlicher Amtsblätter/RIS oder Originalbilder behauptet. Keine CAPTCHA-Umgehung. Unabhängige Prüfung der aktuellen Originalabschlüsse/Kapitalklassen und des verbliebenen ZV-Sitzes; Augsburg zusätzlich aktuelle Satzung/Gewinnrecht abgleichen. Nächster Schritt: unabhängige Belegprüfung, Einarbeitung, dann LfA/BayernLabo/BB/MBG, BayernLB-Töchter und VKB. Keine Teilaktivierung.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 8 (28.12.2026)
+
+Alle sechs DSGV-Ranglisteneinträge und 34 Gewinnanteile amtlich unabhängig bestätigt. Beide Datendateien stimmen bytegenau mit dem geprüften Remote-Head überein; alle 1.165 GV100AD-Belege (Satzart, Schlüssel, Zeile und Name) nochmals am Original geprüft, keine Abweichung.
+
+- Schwaben-Bodensee § 11 Abs. 2 PDF-S. 7–8, Schweinfurt-Haßberge § 11 Abs. 2 PDF-S. 16, Erlangen § 11 Abs. 2 PDF-S. 6 und Eschenbach § 10 Abs. 2 S. 80/PDF-S. 2: Werte exakt bestätigt. Eschenbach bleibt von Oberpfalz Nord bis 01.07.2026 getrennt; die weiteren bankrechtlichen Sitze Eschenbach und Vohenstrauß (Bundesbankunterlagen) belegen nicht den Verbandssitz.
+- Augsburg: Beteiligungsbericht 2020/2021 PDF-S. 188 weist ausdrücklich 80/20 als Gewinnverteilung aus; Bericht 2023 PDF-S. 273 bestätigt Mitglieder und Werte. Der verfügbare Bericht 2024 wurde im Februar 2026 veröffentlicht, behandelt aber das Geschäftsjahr 2023. Neuere unmittelbare Verbandssatzung gezielt gesucht, nicht gefunden.
+- München: konsolidierte Banksatzung PDF-S. 1, § 2 Abs. 2–3, alleinige städtische Trägerschaft und SVB-Mitgliedschaft bestätigt. Ursprünglich vom 24.11.2010, bekanntgemacht 10.12.2010, letzte ausgewiesene Änderung 29.09.2016. Neu direkt geprüft: [Finanzdaten- und Beteiligungsbericht 2026 der Landeshauptstadt München](https://stadt.muenchen.de/dam/jcr%3Ad8bba180-ed08-4ac6-9be0-5b74db5b9e73/FDB_2026_Internet.pdf), S./PDF-S. 422–423: Stammkapital I 8,66 %, II 6,35 %. Abschluss 2025 dem Stadtrat am 28./29.07.2026 vorgelegt (PDF-S. 423). Beträge in der nicht eigenständig beschrifteten EUR-Spalte werden nicht als Nominalkapital interpretiert. Klassenwerte getrennt als Kontext, keine Gesamtquote (#161).
+- Hinweise für #28 (spätere Verbundrecherche, keine Aktivierung hier): Münchner Bericht S./PDF-S. 422–423: Bayern Card-Services 8,84 %, LBS-Gesellschaften jeweils 8,66 %, VBG-Gesellschaften jeweils 7,79 %, SBG Bayern 8,42 %, Deka-Erwerb 1,14 %, Leasing 1,06 %, S CountryDesk 2,50 % bis 31.12.2025.
+
+Fünf andere SVB-Klassenpaare aus Paket 8 und der Eschenbacher Verbandssitz bleiben offen; gezielte Quellen- und kommunale Nachsuche ohne belastbare neue Belege, keine vollständige Register- oder Amtsblattauswertung. Keine Sicherheitsabfrage umgangen.
+
+55 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 203 Gewinnanteile und 218 neue bayerische Ortsbelege. Nächster Schritt: getrennte sachliche Pakete LfA/BayernLabo/BB/MBG, BayernLB-Töchter und VKB nach #34/#1, danach Aktivierung, Gesamtprüfung und technische Abnahme. Keine Teilaktivierung.
