@@ -300,6 +300,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-spree-neisse-behoerdenverzeichnis",
+      "title": "Behördenverzeichnis: Zweckverband für die Sparkasse Spree-Neiße",
+      "publisher": "Land Brandenburg",
+      "url": "https://service.brandenburg.de/service/de/adressen/behoerdenverzeichnis/ansicht/~12-121463019052316-43-zweckverband-fuer-die-sparkasse-spree-neisse",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1253,6 +1264,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Cottbus",
+        "evidence": [
+          {
+            "source": "zv-spree-neisse-behoerdenverzeichnis",
+            "location": "Standort",
+            "extract": "Standort: Zweckverband für die Sparkasse Spree-Neiße Straße: Breitscheidplatz 3 PLZ Ort: 03046 Cottbus"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {

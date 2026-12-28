@@ -433,6 +433,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "th-zweckverbaende-2024",
+      "title": "Zweckverbände in Thüringen, Stand 31.3.2024",
+      "publisher": "Thüringer Landesamt für Statistik",
+      "url": "https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/THHeft_derivate_00010229/70801_2024_00.pdf",
+      "version": "2024-03-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1038,6 +1049,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meiningen",
+        "evidence": [
+          {
+            "source": "th-zweckverbaende-2024",
+            "location": "Verzeichnis der Zweckverbände · PDF-S. 12",
+            "extract": "Sparkassenzweckverband Rhön-Rennsteig · Leipziger Straße 4 · 98617 Meiningen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },

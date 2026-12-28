@@ -1698,6 +1698,16 @@
           "asOf": "2024-12-11"
         }
       ],
+      "seats": {
+        "value": "Groß-Umstadt",
+        "evidence": [
+          {
+            "source": "hs-dadi-entwurf",
+            "location": "§ 1 · PDF-S. 3 (Entwurf vom 11.12.2024, mittlere Spalte)",
+            "extract": "Er hat seinen Sitz in Groß-Umstadt."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },

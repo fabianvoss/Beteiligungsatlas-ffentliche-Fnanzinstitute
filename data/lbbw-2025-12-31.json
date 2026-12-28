@@ -178,6 +178,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-bank-vermittlerinfo",
+      "title": "Information zur EU-Vermittlerrichtlinie (Altersvorsorge)",
+      "publisher": "Baden-Württembergische Bank",
+      "url": "https://www.bw-bank.de/content/dam/myif/bwbank/work/dokumente/pdf/altersvorsorge/eu-vermittlerrichtlinie.pdf",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -469,6 +480,16 @@
           "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
         }
       ],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bank-vermittlerinfo",
+            "location": "Geschäftsbriefangaben · PDF-S. 1",
+            "extract": "Baden-Württembergische Bank Unselbstständige Anstalt der Landesbank Baden-Württemberg in Stuttgart"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",

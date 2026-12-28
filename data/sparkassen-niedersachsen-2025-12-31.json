@@ -1128,6 +1128,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-goettingen-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2679,6 +2690,16 @@
           "asOf": null
         }
       ],
+      "seats": {
+        "value": "Göttingen",
+        "evidence": [
+          {
+            "source": "zv-goettingen-impressum",
+            "location": "Impressum",
+            "extract": "Sparkassenzweckverband Göttingen Körperschaft des Öffentlichen Rechts Groner Landstraße 2 37073 Göttingen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "function": {
         "value": "Träger der Sparkasse Göttingen",

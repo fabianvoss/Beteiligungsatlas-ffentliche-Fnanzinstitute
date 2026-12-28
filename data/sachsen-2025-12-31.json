@@ -278,6 +278,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-chemnitz-amtsblatt-2021",
+      "title": "Amtsblatt des Landkreises Zwickau 02/2021: Sparkassenzweckverband Chemnitz, Bekanntgabe",
+      "publisher": "Landkreis Zwickau",
+      "url": "https://www.landkreis-zwickau.de/download/presse/02amtsblatt_februar_2021.pdf",
+      "version": "2021-02-19",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1015,6 +1026,16 @@
           "asOf": "2025-12-31"
         }
       ],
+      "seats": {
+        "value": "Chemnitz",
+        "evidence": [
+          {
+            "source": "zv-chemnitz-amtsblatt-2021",
+            "location": "Überschrift der Bekanntgabe · PDF-S. 2",
+            "extract": "SPARKASSENZWECKVERBAND CHEMNITZ MIT SITZ IN CHEMNITZ"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband"
     },

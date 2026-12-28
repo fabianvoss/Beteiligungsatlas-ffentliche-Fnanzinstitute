@@ -411,6 +411,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "kreis-ploen-beteiligungsbericht-2017",
+      "title": "Beteiligungsbericht 2017",
+      "publisher": "Kreis Plön",
+      "url": "https://kreis-ploen.de/media/custom/2158_2844_1.PDF?1545304933=",
+      "version": "2017-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1553,6 +1564,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Plön",
+        "evidence": [
+          {
+            "source": "kreis-ploen-beteiligungsbericht-2017",
+            "location": "Zweckverband Sparkasse Kreis Plön · PDF-S. 46",
+            "extract": "Zweckverband Sparkasse Kreis Plön Hamburger Straße 17/18, 24306 Plön"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },
