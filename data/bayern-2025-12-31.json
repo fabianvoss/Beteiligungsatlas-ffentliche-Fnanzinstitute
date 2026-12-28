@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–6 geprüft, Teilpaket 7 erfasst",
+  "scope": "Bayern – Teilpakete 1–7 geprüft",
   "gaps": "6 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
@@ -740,6 +740,50 @@
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
+    },
+    {
+      "id": "by-paf-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Pfaffenhofen",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/08_070504.pdf",
+      "version": "2003-11-03",
+      "published": "2004-05-07",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ro-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Rosenheim-Bad Aibling",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/06_240305.pdf",
+      "version": "2004-12-28",
+      "published": "2005-03-24",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-reg-nf-2025",
+      "title": "Nichtfinanzieller Bericht 2025",
+      "publisher": "Sparkasse Regensburg",
+      "url": "https://www.sparkasse-regensburg.de/content/dam/myif/spk-regensburg/work/dokumente/ihre-sparkasse/nachhaltigkeit/Nichtfinanzieller%20Bericht%202025%20-Sparkasse%20Regensburg%20%20-%20inklusive%20Anlage%20Taxonomie%20-%20insgesamt%20138%20Seiten.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
+    },
+    {
+      "id": "by-reg-ja-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Regensburg",
+      "url": "https://www.sparkasse-regensburg.de/content/dam/myif/spk-regensburg/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
     }
   ],
   "institutions": [
@@ -9156,7 +9200,7 @@
       "short": "Zweckverband Sparkasse Pfaffenhofen",
       "name": "Zweckverband Sparkasse Pfaffenhofen",
       "kind": "Verband",
-      "structure": "nicht erfasst",
+      "structure": "vollständig",
       "identity": [
         {
           "source": "by-paf-bb",
@@ -9165,7 +9209,17 @@
         }
       ],
       "context": [],
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Pfaffenhofen a.d.Ilm",
+        "evidence": [
+          {
+            "source": "by-paf-zv",
+            "location": "§ 2 Abs. 2, S. 61 (PDF-S. 5)",
+            "extract": "Er hat seinen Sitz in Pfaffenhofen a. d. Ilm."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-pfaffenhofen-a-d-ilm",
@@ -9437,7 +9491,7 @@
       "short": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
       "name": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
       "kind": "Verband",
-      "structure": "nicht erfasst",
+      "structure": "vollständig",
       "identity": [
         {
           "source": "by-ro-nf",
@@ -9446,7 +9500,17 @@
         }
       ],
       "context": [],
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Rosenheim",
+        "evidence": [
+          {
+            "source": "by-ro-zv",
+            "location": "§ 2 Abs. 2, S. 28 (PDF-S. 2)",
+            "extract": "Er hat seinen Sitz in Rosenheim."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-rosenheim",
@@ -18115,7 +18179,32 @@
       "id": "sparkasse-regensburg-mitglied-svb",
       "source": "sparkasse-regensburg",
       "target": "svb",
-      "context": [],
+      "context": [
+        {
+          "source": "by-reg-nf-2025",
+          "location": "PDF-S. 10",
+          "extract": "Sparkassenverband Bayern, Stammkapital I […] · 2,284",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-reg-nf-2025",
+          "location": "PDF-S. 10",
+          "extract": "Sparkassenverband Bayern, Stammkapital II (BayernLB Holding AG) · 1,386",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-reg-ja-2025",
+          "location": "PDF-S. 11",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München ( Stammkapital I ) · 2,28",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-reg-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München ( Stammkapital II ) · 1,39",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -18132,7 +18221,7 @@
           }
         ]
       },
-      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
     },
     {
       "id": "zv-sparkasse-regensburg-sparkasse-regensburg",
@@ -18146,6 +18235,12 @@
             "source": "by-reg-zv",
             "location": "§ 1 Abs. 2 · PDF-S. 1",
             "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regensburg. Der Zweckverband ist Eigentümer der Sparkasse."
+          },
+          {
+            "source": "by-reg-nf-2025",
+            "location": "PDF-S. 9",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der Zweckverband Sparkasse Regensburg, dem als Mitglieder der Landkreis Regensburg und die Stadt Regensburg angehören. Der Zweckverband ist Eigentümer der Sparkasse.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -18425,10 +18520,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "by-paf-zv",
+            "location": "§ 11 Abs. 2, S. 63 (PDF-S. 7)",
+            "extract": "Landkreis Pfaffenhofen a. d. Ilm · 40 %"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-pfaffenhofen-a-d-ilm-mitglied-zv-sparkasse-pfaffenhofen",
@@ -18446,10 +18546,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "by-paf-zv",
+            "location": "§ 11 Abs. 2, S. 63 (PDF-S. 7)",
+            "extract": "Stadt Pfaffenhofen a. d. Ilm · 40 %"
+          }
+        ]
+      }
     },
     {
       "id": "markt-wolnzach-mitglied-zv-sparkasse-pfaffenhofen",
@@ -18467,10 +18572,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "by-paf-zv",
+            "location": "§ 11 Abs. 2, S. 63 (PDF-S. 7)",
+            "extract": "Markt Wolnzach · 10 %"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-geisenfeld-mitglied-zv-sparkasse-pfaffenhofen",
@@ -18488,10 +18598,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "by-paf-zv",
+            "location": "§ 11 Abs. 2, S. 63 (PDF-S. 7)",
+            "extract": "Stadt Geisenfeld · 10 %"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-regen-viechtach-mitglied-svb",
@@ -18715,10 +18830,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 6200,
+        "evidence": [
+          {
+            "source": "by-ro-zv",
+            "location": "§ 12 Abs. 2, S. 30 (PDF-S. 4)",
+            "extract": "Landkreis Rosenheim · 62 v.H."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-rosenheim-mitglied-zv-sparkasse-rosenheim-bad-aibling",
@@ -18736,10 +18856,15 @@
         ]
       },
       "associationShare": {
-        "value": null,
-        "evidence": []
-      },
-      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+        "value": 3800,
+        "evidence": [
+          {
+            "source": "by-ro-zv",
+            "location": "§ 12 Abs. 2, S. 30 (PDF-S. 4)",
+            "extract": "kreisfreie Stadt Rosenheim · 38 v.H."
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-rottal-inn-mitglied-svb",
@@ -18895,7 +19020,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "49 von 55 Sparkassen erfasst, davon 42 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "49 von 55 Sparkassen erfasst und unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",

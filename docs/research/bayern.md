@@ -50,13 +50,13 @@
 | 6     |  144 | Sparkasse Nordschwaben                                      | Dillingen               |      4 | geprüft |
 | 6     |   20 | Sparkasse Nürnberg                                          | Nürnberg                |      1 | geprüft |
 | 6     |   93 | Sparkasse Oberland                                          | Weilheim                |      3 | geprüft |
-| 7     |  240 | Sparkasse Oberpfalz Nord                                    | Weiden                  |      6 | erfasst |
-| 7     |  123 | Sparkasse Passau                                            | Passau                  |      3 | erfasst |
-| 7     |  250 | Sparkasse Pfaffenhofen                                      | Pfaffenhofen            |      6 | erfasst |
-| 7     |  247 | Sparkasse Regen-Viechtach                                   | Regen                   |      6 | erfasst |
-| 7     |   89 | Sparkasse Regensburg                                        | Regensburg              |      3 | erfasst |
-| 7     |   61 | Sparkasse Rosenheim-Bad Aibling                             | Rosenheim               |      2 | erfasst |
-| 7     |  173 | Sparkasse Rottal-Inn                                        | Eggenfelden             |      4 | erfasst |
+| 7     |  240 | Sparkasse Oberpfalz Nord                                    | Weiden                  |      6 | geprüft |
+| 7     |  123 | Sparkasse Passau                                            | Passau                  |      3 | geprüft |
+| 7     |  250 | Sparkasse Pfaffenhofen                                      | Pfaffenhofen            |      6 | geprüft |
+| 7     |  247 | Sparkasse Regen-Viechtach                                   | Regen                   |      6 | geprüft |
+| 7     |   89 | Sparkasse Regensburg                                        | Regensburg              |      3 | geprüft |
+| 7     |   61 | Sparkasse Rosenheim-Bad Aibling                             | Rosenheim               |      2 | geprüft |
+| 7     |  173 | Sparkasse Rottal-Inn                                        | Eggenfelden             |      4 | geprüft |
 | 8     |   23 | Sparkasse Schwaben-Bodensee                                 | Memmingen               |      1 | offen   |
 | 8     |  101 | Sparkasse Schweinfurt-Haßberge                              | Schweinfurt             |      3 | offen   |
 | 8     |   44 | Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach | Erlangen                |      1 | offen   |
@@ -285,3 +285,14 @@ Acht Gewinnanteile (Neu-Ulm und Neumarkt), zwei Verbandssitze und fünf SVB-Klas
 - Sieben SVB-Klassenpaare offen. Gezielte öffentliche Suche nach 2025 Jahresabschlüssen und Stammkapital I/II ergab keine direkt verfügbaren aktuellen Werte; Registertrefferlisten nicht live geprüft, keine vollständige Auswertung sämtlicher Amtsblätter/RIS. Keine CAPTCHA-Umgehung. Unabhängige Prüfung insbesondere aktuelle Passau/Rottal-Inn Originale, Pfaffenhofen/Regensburg neuere Satzung, Rosenheim-Bad Aibling 2005 Original und SVB-Klassen, weitere Gewinnbezugsrechte und Verbandssitze. Teilbestand nicht aktivieren.
 
 Nächster Schritt: unabhängige Belegprüfung Paket 7, Einarbeitung, Paket 8.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 7 (28.12.2026)
+
+Alle sieben Ranglisteneinträge und acht zunächst erfassten Gewinnanteile bestätigt; 1.103 GV100AD-Belege unabhängig anhand der Originalzeilen geprüft, keine Abweichung. Oberpfalz Nord und Eschenbach bleiben bis zur Fusion am 01.07.2026 getrennt.
+
+- Pfaffenhofen: [amtliche Originalsatzung vom 03.11.2003](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/08_070504.pdf), veröffentlicht am 07.05.2004, direkt geladen und Seitenbilder OCR-geprüft. § 2 Abs. 2 S. 61/PDF-S. 5 belegt Verbandssitz Pfaffenhofen a.d.Ilm. § 11 Abs. 2 S. 62–63/PDF-S. 6–7 Gewinnschlüssel Landkreis 40 %, Stadt 40 %, Markt Wolnzach 10 %, Stadt Geisenfeld 10 %; § 14 bestätigt denselben Vermögensschlüssel. Änderung 2010 betrifft lediglich die gesetzliche Verweisung; Kreisbericht 2024 PDF-S. 54 bestätigt dieselben Anteile. Vier neue Gewinnanteile eingearbeitet.
+- Rosenheim-Bad Aibling: [amtliche Originalsatzung vom 28.12.2004](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/06_240305.pdf), veröffentlicht 24.03.2005, direkter Download und OCR. § 2 Abs. 2 S. 28/PDF-S. 2 Sitz Rosenheim; § 12 Abs. 2 S. 30/PDF-S. 4 kreisfreie Stadt Rosenheim 38 v.H., Landkreis Rosenheim 62 v.H. als Gewinnanteile. Landtagsantwort 2017 bestätigt die Quoten; eigener Nachhaltigkeitsbericht bestätigt die Mitglieder. Zwei Gewinnanteile eingearbeitet.
+- Regensburg: [nichtfinanzieller Bericht 2025](https://www.sparkasse-regensburg.de/content/dam/myif/spk-regensburg/work/dokumente/ihre-sparkasse/nachhaltigkeit/Nichtfinanzieller%20Bericht%202025%20-Sparkasse%20Regensburg%20%20-%20inklusive%20Anlage%20Taxonomie%20-%20insgesamt%20138%20Seiten.pdf?n=true) direkt geprüft, PDF-S. 9 bestätigt Träger und Mitglieder, PDF-S. 10 SVB-Klasse I 2,284 %, II 1,386 %. [Original-Jahresabschluss 2025](https://www.sparkasse-regensburg.de/content/dam/myif/spk-regensburg/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?n=true) PDF-S. 11–12 gerundet I 2,28 %, II 1,39 %. Beide Klassen getrennt im Kontext (#161). Für #28 später dieselbe PDF-S. 10: LBS-Gesellschaften jeweils 2,284 %, VBG-Gesellschaften jeweils 2,019 %, S-Immo 1,875 %, Kartenservice 2,284 %, SBG Pflichteinlage 2,194 %/Hafteinlage 0,248 %, Deutsche Sparkassen Leasing 0,310 %, Deka-Erwerb 0,391 %, S-International 5,810 %, S-Refit 13,144 %.
+- Regen-Viechtach: Originalabschluss 2022 PDF-S. 19 bestätigt auch Banksitze Regen und Viechtach, nicht den Verbandssitz; Kreisbericht 2023 direkt geprüft. Passau: Kreistagsvorgang vom 08.12.2025 stützt fortbestehenden Zweckverband; Rottal-Inn: Landtagsantwort und indexierter Abschluss 2024 stützen vier Mitglieder, kein neuer direkt verfügbarer Primärbeleg für Gewinnanteile.
+
+Elf Gewinnanteile, drei Verbandssitze und sechs übrige SVB-Klassenpaare offen. Gezielte amtliche und bankseitige Nachsuche; keine vollständige Register- oder Amtsblattauswertung behauptet, keine CAPTCHA gelöst. Insgesamt 49 von 55 Sparkassen unabhängig geprüft und eingearbeitet, 169 Gewinnanteile und 191 neue Ortsbelege. Nächster Schritt: Paket 8 (Schwaben-Bodensee, Schweinfurt-Haßberge, Erlangen Höchstadt Herzogenaurach, Augsburg, München, Vereinigte Sparkassen Eschenbach Neustadt Vohenstrauß). Keine Teilaktivierung.
