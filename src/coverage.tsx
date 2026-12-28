@@ -107,7 +107,7 @@ export function Countries({
   select: Select;
 }) {
   return (
-    <section className="countries">
+    <section>
       <h3>Abdeckung je Land</h3>
       <p>
         Zuständigkeitsgebiete und weitere Zugänge sind belegt. Die regionalen

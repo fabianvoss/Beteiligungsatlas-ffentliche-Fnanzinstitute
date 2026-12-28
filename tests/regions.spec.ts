@@ -122,7 +122,12 @@ test("Die länderübergreifende Identität, Auswahl und Filter bleiben beim Blic
       entry.getByRole("button", { name: "Helaba", exact: true }),
     ).toBeVisible();
   }
-  await panel.getByRole("button", { name: "Schließen" }).click();
+  // The Helaba of Thüringen is the institution chosen on the map.
+  await land(panel, "Thüringen")
+    .getByRole("button", { name: "Helaba", exact: true })
+    .click();
+  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
+  await expect(panel).toHaveCount(0);
   await expect(helaba).toHaveCount(1);
   await expect(helaba).toHaveAttribute("aria-pressed", "true");
   await toggleFilters(page);

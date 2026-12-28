@@ -1073,12 +1073,6 @@ h2 .name {
   font-size: 14px;
   font-weight: 600;
 }
-.region-coverage {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
 .region-association {
   padding: 11px 0;
   border-top: 1px solid var(--line);
@@ -1093,6 +1087,10 @@ h2 .name {
   line-height: 1.4;
 }
 .region-coverage {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
   margin-top: 10px;
   font-size: 13px;
 }
