@@ -117,6 +117,9 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
     ["sparkasse-bremen", 780],
   ]);
   assert.deepEqual(holders("neue-leben-pensionskasse"), [
+    // Outside the two cities, recorded with Hessen.
+    ["frankfurter-sparkasse", 320],
+    ["nassauische-sparkasse", 470],
     ["neue-leben-holding", 4900],
     ["sparkasse-bremen", 800],
   ]);

@@ -49,6 +49,28 @@
       ]
     },
     {
+      "id": "Bad Hersfeld",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4255",
+          "extract": "06 · 6 · 32 · 0002 · 002 · Bad Hersfeld, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Homburg v.d.H.",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3743",
+          "extract": "06 · 4 · 34 · 0001 · 001 · Bad Homburg v. d. Höhe, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Oldesloe",
       "land": "sh",
       "evidence": [
@@ -93,6 +115,17 @@
       ]
     },
     {
+      "id": "Bensheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3622",
+          "extract": "06 · 4 · 31 · 0002 · 002 · Bensheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Berlin",
       "land": "be",
       "evidence": [
@@ -133,6 +166,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 759",
           "extract": "01 · 0 · 58 · 5889 · 022 · Bordesholm"
+        }
+      ]
+    },
+    {
+      "id": "Borken (Hessen)",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4353",
+          "extract": "06 · 6 · 34 · 0001 · 001 · Borken (Hessen), Stadt"
         }
       ]
     },
@@ -225,6 +269,17 @@
       ]
     },
     {
+      "id": "Darmstadt",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3608",
+          "extract": "06 · 4 · 11 · 0000 · 000 · Darmstadt, Wissenschaftsstadt"
+        }
+      ]
+    },
+    {
       "id": "Dessau-Roßlau",
       "land": "st",
       "evidence": [
@@ -232,6 +287,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14838",
           "extract": "15 · 0 · 01 · 0000 · 000 · Dessau-Roßlau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Dillenburg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4042",
+          "extract": "06 · 5 · 32 · 0006 · 006 · Dillenburg, Oranienstadt"
         }
       ]
     },
@@ -335,6 +401,17 @@
       ]
     },
     {
+      "id": "Erbach",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3864",
+          "extract": "06 · 4 · 37 · 0006 · 006 · Erbach, Kreisstadt"
+        }
+      ]
+    },
+    {
       "id": "Erfurt",
       "land": "th",
       "evidence": [
@@ -342,6 +419,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15193",
           "extract": "16 · 0 · 51 · 0000 · 000 · Erfurt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Eschwege",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4455",
+          "extract": "06 · 6 · 36 · 0003 · 003 · Eschwege, Kreisstadt"
         }
       ]
     },
@@ -412,6 +500,39 @@
       ]
     },
     {
+      "id": "Friedberg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3957",
+          "extract": "06 · 4 · 40 · 0008 · 008 · Friedberg (Hessen), Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Fulda",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4222",
+          "extract": "06 · 6 · 31 · 0009 · 009 · Fulda, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gelnhausen",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3788",
+          "extract": "06 · 4 · 35 · 0010 · 010 · Gelnhausen, Barbarossastadt, Kreisstadt"
+        }
+      ]
+    },
+    {
       "id": "Gera",
       "land": "th",
       "evidence": [
@@ -419,6 +540,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15196",
           "extract": "16 · 0 · 52 · 0000 · 000 · Gera, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gießen",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4003",
+          "extract": "06 · 5 · 31 · 0005 · 005 · Gießen, Universitätsstadt"
         }
       ]
     },
@@ -445,6 +577,17 @@
       ]
     },
     {
+      "id": "Grebenstein",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4312",
+          "extract": "06 · 6 · 33 · 0010 · 010 · Grebenstein, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Greifswald",
       "land": "mv",
       "evidence": [
@@ -463,6 +606,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14741",
           "extract": "14 · 7 · 29 · 0160 · 160 · Grimma, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Groß-Gerau",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3724",
+          "extract": "06 · 4 · 33 · 0006 · 006 · Groß-Gerau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Groß-Umstadt",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3685",
+          "extract": "06 · 4 · 32 · 0010 · 010 · Groß-Umstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Grünberg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4005",
+          "extract": "06 · 5 · 31 · 0006 · 006 · Grünberg, Stadt"
         }
       ]
     },
@@ -522,6 +698,17 @@
       ]
     },
     {
+      "id": "Hanau",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3796",
+          "extract": "06 · 4 · 35 · 0014 · 014 · Hanau, Brüder-Grimm-Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hannover",
       "land": "ni",
       "evidence": [
@@ -540,6 +727,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 24",
           "extract": "01 · 0 · 51 · 0044 · 044 · Heide, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heppenheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3640",
+          "extract": "06 · 4 · 31 · 0011 · 011 · Heppenheim (Bergstraße), Kreisstadt"
         }
       ]
     },
@@ -654,6 +852,17 @@
       ]
     },
     {
+      "id": "Kassel",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4203",
+          "extract": "06 · 6 · 11 · 0000 · 000 · Kassel, documenta-Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kiel",
       "land": "sh",
       "evidence": [
@@ -661,6 +870,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13",
           "extract": "01 · 0 · 02 · 0000 · 000 · Kiel, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Korbach",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4434",
+          "extract": "06 · 6 · 35 · 0015 · 015 · Korbach, Hansestadt, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Laubach",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4013",
+          "extract": "06 · 5 · 31 · 0010 · 010 · Laubach, Stadt"
         }
       ]
     },
@@ -694,6 +925,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14722",
           "extract": "14 · 7 · 13 · 0000 · 000 · Leipzig, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Limburg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4095",
+          "extract": "06 · 5 · 33 · 0009 · 009 · Limburg a. d. Lahn, Kreisstadt"
         }
       ]
     },
@@ -775,6 +1017,17 @@
       ]
     },
     {
+      "id": "Marburg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4144",
+          "extract": "06 · 5 · 34 · 0014 · 014 · Marburg, Universitätsstadt"
+        }
+      ]
+    },
+    {
       "id": "Meiningen",
       "land": "th",
       "evidence": [
@@ -793,6 +1046,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2652",
           "extract": "03 · 4 · 59 · 0024 · 024 · Melle, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Melsungen",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4379",
+          "extract": "06 · 6 · 34 · 0014 · 014 · Melsungen, Stadt"
         }
       ]
     },
@@ -980,6 +1244,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1446",
           "extract": "03 · 1 · 55 · 0011 · 011 · Northeim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Offenbach",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3614",
+          "extract": "06 · 4 · 13 · 0000 · 000 · Offenbach am Main, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Offenbach am Main",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3614",
+          "extract": "06 · 4 · 13 · 0000 · 000 · Offenbach am Main, Stadt"
         }
       ]
     },
@@ -1237,6 +1523,17 @@
       ]
     },
     {
+      "id": "Schlüchtern",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3818",
+          "extract": "06 · 4 · 35 · 0025 · 025 · Schlüchtern, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schwedt/Oder",
       "land": "bb",
       "evidence": [
@@ -1255,6 +1552,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13248",
           "extract": "13 · 0 · 04 · 0000 · 000 · Schwerin, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Seligenstadt",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3905",
+          "extract": "06 · 4 · 38 · 0013 · 013 · Seligenstadt, Einhardstadt"
         }
       ]
     },
@@ -1457,6 +1765,17 @@
       ]
     },
     {
+      "id": "Weilburg",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4111",
+          "extract": "06 · 5 · 33 · 0017 · 017 · Weilburg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Wernigerode",
       "land": "st",
       "evidence": [
@@ -1464,6 +1783,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15005",
           "extract": "15 · 0 · 85 · 0370 · 370 · Wernigerode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wetzlar",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4076",
+          "extract": "06 · 5 · 32 · 0023 · 023 · Wetzlar, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wiesbaden",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3617",
+          "extract": "06 · 4 · 14 · 0000 · 000 · Wiesbaden, Landeshauptstadt"
         }
       ]
     },

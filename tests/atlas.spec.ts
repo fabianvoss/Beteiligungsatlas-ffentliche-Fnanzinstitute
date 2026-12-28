@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from "@playwright/test";
-import { fingers, settled, wholeNet, zoom } from "./controls.ts";
+import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 const historicalUrl = new URL(
@@ -302,8 +302,10 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   expect(hubs.length).toBeGreaterThan(4);
   expect(hubs.length).toBeLessThan(40);
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
-  for (const hub of ["DSGV e.V.", "NORD/LB", "SVN"])
-    expect(hubs).toContain(hub);
+  for (const hub of ["Helaba", "NORD/LB", "SVN"]) expect(hubs).toContain(hub);
+  // Since Hessen more institutions are better connected than the DSGV, and a
+  // phone has no room for its name.
+  if (!phone(page)) expect(hubs).toContain("DSGV e.V.");
   // The largest shines widest. Next to the middle of a star all are bright.
   const light = (name: string) =>
     graph.evaluate((net, name) => {
@@ -324,10 +326,11 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
         );
       return data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0);
     }, name);
-  // They stand in the order of their connections.
-  expect(await light(hubs[0])).toBeGreaterThan(
-    1.4 * (await light(hubs.at(-1)!)),
-  );
+  // They stand in the order of their connections. The smaller one for the
+  // comparison stands alone, as the light of a crowd would add to it.
+  const lone = "Sparkassenstützungsfonds";
+  expect(hubs.indexOf(lone)).toBeGreaterThan(0);
+  expect(await light(hubs[0])).toBeGreaterThan(1.4 * (await light(lone)));
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   page,

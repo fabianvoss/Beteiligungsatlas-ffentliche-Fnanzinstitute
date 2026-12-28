@@ -331,17 +331,18 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
 }) => {
   await page.goto(url);
   const { choose, toggle, figure, figures, lines, dash } = parts(page);
-  // Behind LBBW stands the Bürgschaftsbank Sachsen on the way to the MBG
-  // Sachsen, so the Land Hessen is the owner with nothing to hide.
-  await choose("Land Hessen");
-  await expect(figures).toHaveCount(1);
+  // Behind the Helaba stands the Frankfurter Bankgesellschaft Holding, so the
+  // Land Schleswig-Holstein is the owner with nothing to hide.
+  await choose("Land Schleswig-Holstein");
+  await expect(figures).toHaveCount(2);
   await show(page, "Vermögen");
   await expect(page.locator(".holdings p")).toHaveText(hint);
-  await expect(figure("Land Hessen", "Helaba")).toHaveText("30,07 %");
-  expect(await dash("Land Hessen", "Helaba")).toBe("solid");
-  const indirect = figure("Land Hessen", "GLB");
-  await expect(indirect).toHaveText("3,37 %");
-  expect(await dash("Land Hessen", "GLB")).toBe("dashed");
+  const direct = "Bürgschaftsbank Schleswig-Holstein";
+  await expect(figure("Land Schleswig-Holstein", direct)).toHaveText("28,76 %");
+  expect(await dash("Land Schleswig-Holstein", direct)).toBe("solid");
+  const mbg = "MBG Schleswig-Holstein";
+  await expect(figure("Land Schleswig-Holstein", mbg)).toHaveText("27,91 %");
+  expect(await dash("Land Schleswig-Holstein", mbg)).toBe("dashed");
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(hint);
