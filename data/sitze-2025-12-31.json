@@ -1391,6 +1391,17 @@
       ]
     },
     {
+      "id": "Dorfen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8900, Satzart 60",
+          "extract": "09177115 · Dorfen, St"
+        }
+      ]
+    },
+    {
       "id": "Dorsten",
       "land": "nw",
       "evidence": [
@@ -1534,6 +1545,17 @@
       ]
     },
     {
+      "id": "Ebersberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8781, Satzart 40",
+          "extract": "09175 · Ebersberg · Ebersberg"
+        }
+      ]
+    },
+    {
       "id": "Eberswalde",
       "land": "bb",
       "evidence": [
@@ -1574,6 +1596,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4046",
           "extract": "06 · 5 · 32 · 0008 · 008 · Ehringshausen"
+        }
+      ]
+    },
+    {
+      "id": "Eichstätt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8823, Satzart 40",
+          "extract": "09176 · Eichstätt · Eichstätt"
         }
       ]
     },
@@ -1728,6 +1761,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3864",
           "extract": "06 · 4 · 37 · 0006 · 006 · Erbach, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Erding",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8879, Satzart 40",
+          "extract": "09177 · Erding · Erding"
         }
       ]
     },
@@ -1974,6 +2018,17 @@
       ]
     },
     {
+      "id": "Freising",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8923, Satzart 40",
+          "extract": "09178 · Freising · Freising"
+        }
+      ]
+    },
+    {
       "id": "Freudenberg",
       "land": "nw",
       "evidence": [
@@ -2047,6 +2102,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3632",
           "extract": "06 · 4 · 31 · 0007 · 007 · Fürth"
+        }
+      ]
+    },
+    {
+      "id": "Füssen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
+          "extract": "09777129 · Füssen, St"
+        }
+      ]
+    },
+    {
+      "id": "Gauting",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9423, Satzart 60",
+          "extract": "09188120 · Gauting"
         }
       ]
     },
@@ -3151,6 +3228,17 @@
       ]
     },
     {
+      "id": "Immenstadt im Allgäu",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12474, Satzart 60",
+          "extract": "09780124 · Immenstadt i.Allgäu, St"
+        }
+      ]
+    },
+    {
       "id": "Ingelheim am Rhein",
       "land": "rp",
       "evidence": [
@@ -3301,6 +3389,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4203",
           "extract": "06 · 6 · 11 · 0000 · 000 · Kassel, documenta-Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kaufbeuren",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11941, Satzart 60",
+          "extract": "09762000 · Kaufbeuren"
+        }
+      ]
+    },
+    {
+      "id": "Kelheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9681, Satzart 40",
+          "extract": "09273 · Kelheim · Kelheim"
+        }
+      ]
+    },
+    {
+      "id": "Kempten (Allgäu)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11944, Satzart 60",
+          "extract": "09763000 · Kempten (Allgäu)"
         }
       ]
     },
@@ -4053,6 +4174,17 @@
       ]
     },
     {
+      "id": "Marktoberdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12230, Satzart 40",
+          "extract": "09777 · Ostallgäu · Marktoberdorf"
+        }
+      ]
+    },
+    {
       "id": "Marl",
       "land": "nw",
       "evidence": [
@@ -4251,6 +4383,17 @@
       ]
     },
     {
+      "id": "Miesbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9093, Satzart 40",
+          "extract": "09182 · Miesbach · Miesbach"
+        }
+      ]
+    },
+    {
       "id": "Minden",
       "land": "nw",
       "evidence": [
@@ -4346,6 +4489,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3652",
           "extract": "06 · 4 · 31 · 0017 · 017 · Mörlenbach"
+        }
+      ]
+    },
+    {
+      "id": "Mühldorf am Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9128, Satzart 40",
+          "extract": "09183 · Mühldorf a.Inn · Mühldorf a.Inn"
         }
       ]
     },
@@ -5428,6 +5582,17 @@
       ]
     },
     {
+      "id": "Rosenheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9313, Satzart 40",
+          "extract": "09187 · Rosenheim · Rosenheim"
+        }
+      ]
+    },
+    {
       "id": "Rostock",
       "land": "mv",
       "evidence": [
@@ -5923,6 +6088,17 @@
       ]
     },
     {
+      "id": "Sonthofen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12437, Satzart 40",
+          "extract": "09780 · Oberallgäu · Sonthofen"
+        }
+      ]
+    },
+    {
       "id": "Speyer",
       "land": "rp",
       "evidence": [
@@ -5985,6 +6161,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3150",
           "extract": "05 · 5 · 54 · 0056 · 056 · Stadtlohn, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Starnberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9404, Satzart 40",
+          "extract": "09188 · Starnberg · Starnberg"
         }
       ]
     },
@@ -6216,6 +6403,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14831",
           "extract": "14 · 7 · 30 · 5311 · 310 · Torgau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Traunstein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9435, Satzart 40",
+          "extract": "09189 · Traunstein · Traunstein"
         }
       ]
     },
@@ -6513,6 +6711,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3576",
           "extract": "05 · 9 · 74 · 0044 · 044 · Warstein, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wasserburg am Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9400, Satzart 60",
+          "extract": "09187182 · Wasserburg a.Inn, St"
         }
       ]
     },

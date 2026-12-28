@@ -1,0 +1,2049 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-28",
+  "scope": "Bayern – Teilpaket 1 (Erfassung, noch nicht unabhängig geprüft)",
+  "gaps": "48 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "sources": [
+    {
+      "id": "by-dsgv-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-svb-liste",
+      "title": "Die bayerischen Sparkassen",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://sparkassenverband-bayern.de/de/Ueber-uns/Die-bayerischen-Sparkassen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-spkg-3",
+      "title": "Gesetz über die öffentlichen Sparkassen, Art. 3",
+      "publisher": "Freistaat Bayern",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BaySpkG-3",
+      "version": "2019-05-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-spkg-22",
+      "title": "Gesetz über die öffentlichen Sparkassen, Art. 22",
+      "publisher": "Freistaat Bayern",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BaySpkG-22",
+      "version": "2019-05-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-erding-2018",
+      "title": "Beteiligungsbericht 2018",
+      "publisher": "Stadt Dorfen",
+      "url": "https://www.dorfen.de/media/1463/beteiligungsbericht-2018.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-erding-2023",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Stadt Dorfen",
+      "url": "https://www.dorfen.de/media/8999/beteiligungsbericht-2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-erding-2026",
+      "title": "Vertreter der Stadt in anderen Organisationen",
+      "publisher": "Stadt Erding",
+      "url": "https://www.erding.de/vertreter-in-anderen-organisationen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-wasser-2025",
+      "title": "Beteiligungsbericht 2025",
+      "publisher": "Landkreis Mühldorf a. Inn",
+      "url": "https://www.lra-mue.de/fileadmin/user_upload/landkreis/finanzwesen/Haushalt/Beteiligungsbericht_2025_digitale_Version_Stand_06.05.2026.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-kelheim-zv",
+      "title": "Satzung des Zweckverbands Kreissparkasse Kelheim",
+      "publisher": "Kreissparkasse Kelheim",
+      "url": "https://www.kreissparkasse-kelheim.de/content/dam/myif/ksk-kelheim/work/dokumente/pdf/Sonstiges/Satzung_Zweckverband_KSK_Kelheim_19.06.2017.pdf?n=true",
+      "version": "2017-06-19",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-landtag-2017",
+      "title": "Schriftliche Anfrage: Fusionen der Sparkassen",
+      "publisher": "Bayerischer Landtag",
+      "url": "https://www.bayern.landtag.de/www/ElanTextAblage_WP17/Drucksachen/Schriftliche%20Anfragen/17_0015162.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-mse-satzung",
+      "title": "Satzung der Kreissparkasse München Starnberg Ebersberg",
+      "publisher": "Kreissparkasse München Starnberg Ebersberg",
+      "url": "https://www.kskmse.de/content/dam/myif/ksk-muenchen-starnberg-ebersberg/work/dokumente/pdf/allgemein/Sparkassensatzung.pdf",
+      "version": "2020-03-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-traun-2024",
+      "title": "Jahresabschluss 2024",
+      "publisher": "Kreissparkasse Traunstein-Trostberg",
+      "url": "https://www.spk-ts.de/content/dam/myif/ksk-traunstein-trostberg/work/dokumente/pdf/ksk-traunstein/ihre-sparkasse/publikationen-und-zahlen/2024/jahresabschluss_2024.pdf?n=true",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-traun-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Kreissparkasse Traunstein-Trostberg",
+      "url": "https://www.spk-ts.de/content/dam/myif/ksk-traunstein-trostberg/work/dokumente/pdf/ksk-traunstein/ihre-sparkasse/publikationen-und-zahlen/2025/jahresabschluss_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-allgaeu-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Allgäu",
+      "publisher": "Stadt Kempten",
+      "url": "https://www.kempten.de/file/V%2009_Satzung%20des%20Zweckverbandes%20Sparkasse%20Allg%C3%A4u%20ab%2009.02.2023.pdf",
+      "version": "2023-02-09",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-svb-2025",
+      "title": "Jahresabschluss 2025 Sparkassenverband Bayern",
+      "publisher": "Sparkassenverband Bayern",
+      "url": "https://www.lobbyregister.bundestag.de/media/dc/1e/868821/Jahresabschluss-2025-SVB.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "kreis-und-stadtsparkasse-erding-dorfen",
+      "short": "Kreis- und Stadtsparkasse Erding - Dorfen",
+      "name": "Kreis- und Stadtsparkasse Erding - Dorfen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 209 · PDF-S. 5",
+          "extract": "Kreis- und Stadtsparkasse Erding - Dorfen · Erding-Dorfen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Erding",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 209 · PDF-S. 5",
+            "extract": "Kreis- und Stadtsparkasse Erding - Dorfen · Erding-Dorfen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-wasserburg",
+      "short": "Kreis- und Stadtsparkasse Wasserburg am Inn",
+      "name": "Kreis- und Stadtsparkasse Wasserburg am Inn",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 268 · PDF-S. 7",
+          "extract": "Kreis- und Stadtsparkasse Wasserburg am Inn · Wasserburg am Inn · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Wasserburg am Inn",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 268 · PDF-S. 7",
+            "extract": "Kreis- und Stadtsparkasse Wasserburg am Inn · Wasserburg am Inn · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-kelheim",
+      "short": "Kreissparkasse Kelheim",
+      "name": "Kreissparkasse Kelheim",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 181 · PDF-S. 5",
+          "extract": "Kreissparkasse Kelheim · Kelheim · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kelheim",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 181 · PDF-S. 5",
+            "extract": "Kreissparkasse Kelheim · Kelheim · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-miesbach-tegernsee",
+      "short": "Kreissparkasse Miesbach-Tegernsee",
+      "name": "Kreissparkasse Miesbach-Tegernsee",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 201 · PDF-S. 5",
+          "extract": "Kreissparkasse Miesbach-Tegernsee · Miesbach · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Miesbach",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 201 · PDF-S. 5",
+            "extract": "Kreissparkasse Miesbach-Tegernsee · Miesbach · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-muenchen-starnberg-ebersberg",
+      "short": "Kreissparkasse München Starnberg Ebersberg",
+      "name": "Kreissparkasse München Starnberg Ebersberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 16 · PDF-S. 1",
+          "extract": "Kreissparkasse München Starnberg Ebersberg · München · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 16 · PDF-S. 1",
+            "extract": "Kreissparkasse München Starnberg Ebersberg · München · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-traunstein-trostberg",
+      "short": "Kreissparkasse Traunstein-Trostberg",
+      "name": "Kreissparkasse Traunstein-Trostberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 182 · PDF-S. 5",
+          "extract": "Kreissparkasse Traunstein-Trostberg · Traunstein · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Traunstein",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 182 · PDF-S. 5",
+            "extract": "Kreissparkasse Traunstein-Trostberg · Traunstein · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-allgaeu",
+      "short": "Sparkasse Allgäu",
+      "name": "Sparkasse Allgäu",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 45 · PDF-S. 2",
+          "extract": "Sparkasse Allgäu · Kempten · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kempten (Allgäu)",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 45 · PDF-S. 2",
+            "extract": "Sparkasse Allgäu · Kempten · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-erding-dorfen",
+      "short": "Zweckverband Kreis- und Stadtsparkasse Erding-Dorfen",
+      "name": "Zweckverband Kreis- und Stadtsparkasse Erding-Dorfen",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erding-2018",
+          "location": "S. 42 (PDF-S. 44)",
+          "extract": "Träger ist der Sparkassenzweckverband Erding – Dorfen."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erding",
+        "evidence": [
+          {
+            "source": "by-erding-2018",
+            "location": "S. 42 (PDF-S. 44)",
+            "extract": "Zweckverband Kreis- und Stadtsparkasse Erding - Dorfen · Alois-Schießl-Platz 4 · 85435 Erding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-erding",
+      "short": "Landkreis Erding",
+      "name": "Landkreis Erding",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erding-2023",
+          "location": "S. 33 (PDF-S. 35)",
+          "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erding",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8879, Satzart 40",
+            "extract": "09177 · Erding · Erding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-erding",
+      "short": "Stadt Erding",
+      "name": "Stadt Erding",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erding-2023",
+          "location": "S. 33 (PDF-S. 35)",
+          "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erding",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8902, Satzart 60",
+            "extract": "09177117 · Erding, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dorfen",
+      "short": "Stadt Dorfen",
+      "name": "Stadt Dorfen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erding-2023",
+          "location": "S. 33 (PDF-S. 35)",
+          "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dorfen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8900, Satzart 60",
+            "extract": "09177115 · Dorfen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-wasserburg",
+      "short": "Zweckverband Kreis- und Stadtsparkasse Wasserburg a. Inn",
+      "name": "Zweckverband Kreis- und Stadtsparkasse Wasserburg a. Inn",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wasser-2025",
+          "location": "S. 66 (PDF-S. 66)",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Kreis- und Stadtsparkasse Wasserburg a. Inn."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wasserburg am Inn",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 64 (PDF-S. 64)",
+            "extract": "Rosenheimer Str.1, 83512 Wasserburg a. Inn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wasserburg-am-inn",
+      "short": "Stadt Wasserburg am Inn",
+      "name": "Stadt Wasserburg am Inn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wasser-2025",
+          "location": "S. 66 (PDF-S. 66)",
+          "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wasserburg am Inn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9400, Satzart 60",
+            "extract": "09187182 · Wasserburg a.Inn, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rosenheim",
+      "short": "Landkreis Rosenheim",
+      "name": "Landkreis Rosenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wasser-2025",
+          "location": "S. 66 (PDF-S. 66)",
+          "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rosenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9313, Satzart 40",
+            "extract": "09187 · Rosenheim · Rosenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-muehldorf-am-inn",
+      "short": "Landkreis Mühldorf am Inn",
+      "name": "Landkreis Mühldorf am Inn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-wasser-2025",
+          "location": "S. 66 (PDF-S. 66)",
+          "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühldorf am Inn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9128, Satzart 40",
+            "extract": "09183 · Mühldorf a.Inn · Mühldorf a.Inn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-kreissparkasse-kelheim",
+      "short": "Zweckverband Kreissparkasse Kelheim",
+      "name": "Zweckverband Kreissparkasse Kelheim",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kelheim-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Kreissparkasse Kelheim."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kelheim",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in Kelheim."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kelheim",
+      "short": "Landkreis Kelheim",
+      "name": "Landkreis Kelheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kelheim-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Kelheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kelheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9681, Satzart 40",
+            "extract": "09273 · Kelheim · Kelheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kelheim",
+      "short": "Stadt Kelheim",
+      "name": "Stadt Kelheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kelheim-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Stadt Kelheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kelheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9707, Satzart 60",
+            "extract": "09273137 · Kelheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-eichstaett",
+      "short": "Landkreis Eichstätt",
+      "name": "Landkreis Eichstätt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kelheim-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Eichstätt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eichstätt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8823, Satzart 40",
+            "extract": "09176 · Eichstätt · Eichstätt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-freising",
+      "short": "Landkreis Freising",
+      "name": "Landkreis Freising",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-kelheim-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Freising"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freising",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8923, Satzart 40",
+            "extract": "09178 · Freising · Freising"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-miesbach",
+      "short": "Landkreis Miesbach",
+      "name": "Landkreis Miesbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "Nr. 42 · PDF-S. 7",
+          "extract": "Kreissparkasse Miesbach-Tegernsee · Landkreis Miesbach · 100%"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Miesbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9093, Satzart 40",
+            "extract": "09182 · Miesbach · Miesbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "short": "Sparkassenzweckverband München Starnberg Ebersberg Gauting",
+      "name": "Sparkassenzweckverband München Starnberg Ebersberg Gauting",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mse-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der „Sparkassenzweckverband München Starnberg Ebersberg Gauting“"
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "landkreis-muenchen",
+      "short": "Landkreis München",
+      "name": "Landkreis München",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mse-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9180, Satzart 40",
+            "extract": "09184 · München · München"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-starnberg",
+      "short": "Landkreis Starnberg",
+      "name": "Landkreis Starnberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mse-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Starnberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9404, Satzart 40",
+            "extract": "09188 · Starnberg · Starnberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ebersberg",
+      "short": "Landkreis Ebersberg",
+      "name": "Landkreis Ebersberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mse-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ebersberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8781, Satzart 40",
+            "extract": "09175 · Ebersberg · Ebersberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gauting",
+      "short": "Gemeinde Gauting",
+      "name": "Gemeinde Gauting",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mse-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gauting",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9423, Satzart 60",
+            "extract": "09188120 · Gauting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-traunstein",
+      "short": "Landkreis Traunstein",
+      "name": "Landkreis Traunstein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-traun-2024",
+          "location": "Lagebericht · PDF-S. 36",
+          "extract": "Träger der Sparkasse ist der Landkreis Traunstein."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Traunstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9435, Satzart 40",
+            "extract": "09189 · Traunstein · Traunstein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-allgaeu",
+      "short": "Zweckverband Sparkasse Allgäu",
+      "name": "Zweckverband Sparkasse Allgäu",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 2",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Kaufbeuren mit der Sparkasse Allgäu umgebildeten Sparkasse Allgäu."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kempten (Allgäu)",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in der kreisfreien Stadt Kempten (Allgäu) und in der kreisfreien Stadt Kaufbeuren."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-oberallgaeu",
+      "short": "Landkreis Oberallgäu",
+      "name": "Landkreis Oberallgäu",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "der Landkreis Oberallgäu"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sonthofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12437, Satzart 40",
+            "extract": "09780 · Oberallgäu · Sonthofen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ostallgaeu",
+      "short": "Landkreis Ostallgäu",
+      "name": "Landkreis Ostallgäu",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "der Landkreis Ostallgäu"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Marktoberdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12230, Satzart 40",
+            "extract": "09777 · Ostallgäu · Marktoberdorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kempten",
+      "short": "Stadt Kempten (Allgäu)",
+      "name": "Stadt Kempten (Allgäu)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die kreisfreie Stadt Kempten (Allgäu)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kempten (Allgäu)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11944, Satzart 60",
+            "extract": "09763000 · Kempten (Allgäu)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kaufbeuren",
+      "short": "Stadt Kaufbeuren",
+      "name": "Stadt Kaufbeuren",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die kreisfreie Stadt Kaufbeuren"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kaufbeuren",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11941, Satzart 60",
+            "extract": "09762000 · Kaufbeuren"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-immenstadt",
+      "short": "Stadt Immenstadt im Allgäu",
+      "name": "Stadt Immenstadt im Allgäu",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Immenstadt i. Allgäu"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Immenstadt im Allgäu",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12474, Satzart 60",
+            "extract": "09780124 · Immenstadt i.Allgäu, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-fuessen",
+      "short": "Stadt Füssen",
+      "name": "Stadt Füssen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-allgaeu-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Füssen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Füssen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
+            "extract": "09777129 · Füssen, St"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "kreis-und-stadtsparkasse-erding-dorfen-mitglied-svb",
+      "source": "kreis-und-stadtsparkasse-erding-dorfen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 209 · PDF-S. 5",
+            "extract": "Kreis- und Stadtsparkasse Erding - Dorfen · Erding-Dorfen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-wasserburg-mitglied-svb",
+      "source": "kreis-und-stadtsparkasse-wasserburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 268 · PDF-S. 7",
+            "extract": "Kreis- und Stadtsparkasse Wasserburg am Inn · Wasserburg am Inn · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "kreissparkasse-kelheim-mitglied-svb",
+      "source": "kreissparkasse-kelheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 181 · PDF-S. 5",
+            "extract": "Kreissparkasse Kelheim · Kelheim · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "kreissparkasse-miesbach-tegernsee-mitglied-svb",
+      "source": "kreissparkasse-miesbach-tegernsee",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 201 · PDF-S. 5",
+            "extract": "Kreissparkasse Miesbach-Tegernsee · Miesbach · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "kreissparkasse-muenchen-starnberg-ebersberg-mitglied-svb",
+      "source": "kreissparkasse-muenchen-starnberg-ebersberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 16 · PDF-S. 1",
+            "extract": "Kreissparkasse München Starnberg Ebersberg · München · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "kreissparkasse-traunstein-trostberg-mitglied-svb",
+      "source": "kreissparkasse-traunstein-trostberg",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-traun-2025",
+          "location": "Anhang, PDF-S. 12",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,13",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-traun-2025",
+          "location": "Anhang, PDF-S. 12",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,59",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 182 · PDF-S. 5",
+            "extract": "Kreissparkasse Traunstein-Trostberg · Traunstein · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "1,13 % Stammkapital I und 0,59 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+    },
+    {
+      "id": "sparkasse-allgaeu-mitglied-svb",
+      "source": "sparkasse-allgaeu",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 45 · PDF-S. 2",
+            "extract": "Sparkasse Allgäu · Kempten · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II getrennte Bezugsgrößen; keine Gesamtquote ohne belastbare Grundlage. Siehe Notiz."
+    },
+    {
+      "id": "zv-sparkasse-erding-dorfen-mitglied-svb",
+      "source": "zv-sparkasse-erding-dorfen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erding-2018",
+            "location": "S. 42 (PDF-S. 44)",
+            "extract": "Träger ist der Sparkassenzweckverband Erding – Dorfen."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-erding-dorfen-kreis-und-stadtsparkasse-erding-dorfen",
+      "source": "zv-sparkasse-erding-dorfen",
+      "target": "kreis-und-stadtsparkasse-erding-dorfen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-erding-2018",
+            "location": "S. 42 (PDF-S. 44)",
+            "extract": "Träger ist der Sparkassenzweckverband Erding – Dorfen."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-erding-mitglied-zv-sparkasse-erding-dorfen",
+      "source": "landkreis-erding",
+      "target": "zv-sparkasse-erding-dorfen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erding-2023",
+            "location": "S. 33 (PDF-S. 35)",
+            "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-erding-mitglied-zv-sparkasse-erding-dorfen",
+      "source": "stadt-erding",
+      "target": "zv-sparkasse-erding-dorfen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erding-2023",
+            "location": "S. 33 (PDF-S. 35)",
+            "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-dorfen-mitglied-zv-sparkasse-erding-dorfen",
+      "source": "stadt-dorfen",
+      "target": "zv-sparkasse-erding-dorfen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erding-2023",
+            "location": "S. 33 (PDF-S. 35)",
+            "extract": "Stadt Dorfen 25 %, Große Kreisstadt Erding mit 37,5 % und der Landkreis Erding mit 37,5%"
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "zv-sparkasse-wasserburg-mitglied-svb",
+      "source": "zv-sparkasse-wasserburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Kreis- und Stadtsparkasse Wasserburg a. Inn."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-wasserburg-kreis-und-stadtsparkasse-wasserburg",
+      "source": "zv-sparkasse-wasserburg",
+      "target": "kreis-und-stadtsparkasse-wasserburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Kreis- und Stadtsparkasse Wasserburg a. Inn."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadt-wasserburg-am-inn-mitglied-zv-sparkasse-wasserburg",
+      "source": "stadt-wasserburg-am-inn",
+      "target": "zv-sparkasse-wasserburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-rosenheim-mitglied-zv-sparkasse-wasserburg",
+      "source": "landkreis-rosenheim",
+      "target": "zv-sparkasse-wasserburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-muehldorf-am-inn-mitglied-zv-sparkasse-wasserburg",
+      "source": "landkreis-muehldorf-am-inn",
+      "target": "zv-sparkasse-wasserburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-erding-mitglied-zv-sparkasse-wasserburg",
+      "source": "landkreis-erding",
+      "target": "zv-sparkasse-wasserburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-wasser-2025",
+            "location": "S. 66 (PDF-S. 66)",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt Wasserburg a. Inn, der Landkreis Rosenheim, der Landkreis Mühldorf und der Landkreis Erding."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "zv-kreissparkasse-kelheim-mitglied-svb",
+      "source": "zv-kreissparkasse-kelheim",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Kreissparkasse Kelheim."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-kreissparkasse-kelheim-kreissparkasse-kelheim",
+      "source": "zv-kreissparkasse-kelheim",
+      "target": "kreissparkasse-kelheim",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Kreissparkasse Kelheim."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-kelheim-mitglied-zv-kreissparkasse-kelheim",
+      "source": "landkreis-kelheim",
+      "target": "zv-kreissparkasse-kelheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Kelheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5503,
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Landkreis Kelheim · 55,03 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kelheim-mitglied-zv-kreissparkasse-kelheim",
+      "source": "stadt-kelheim",
+      "target": "zv-kreissparkasse-kelheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Stadt Kelheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2500,
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Kelheim · 25,00 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-eichstaett-mitglied-zv-kreissparkasse-kelheim",
+      "source": "landkreis-eichstaett",
+      "target": "zv-kreissparkasse-kelheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Eichstätt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1164,
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Landkreis Eichstätt · 11,64 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-freising-mitglied-zv-kreissparkasse-kelheim",
+      "source": "landkreis-freising",
+      "target": "zv-kreissparkasse-kelheim",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Freising"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 833,
+        "evidence": [
+          {
+            "source": "by-kelheim-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 8",
+            "extract": "Landkreis Freising · 8,33 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-miesbach-kreissparkasse-miesbach-tegernsee",
+      "source": "landkreis-miesbach",
+      "target": "kreissparkasse-miesbach-tegernsee",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "Nr. 42 · PDF-S. 7",
+            "extract": "Kreissparkasse Miesbach-Tegernsee · Landkreis Miesbach · 100%"
+          }
+        ]
+      },
+      "soleHolder": true,
+      "open": "Landtagsantwort 2017; aktueller Primärbeleg für Fortgeltung noch zu prüfen."
+    },
+    {
+      "id": "landkreis-miesbach-mitglied-svb",
+      "source": "landkreis-miesbach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "Nr. 42 · PDF-S. 7",
+            "extract": "Kreissparkasse Miesbach-Tegernsee · Landkreis Miesbach · 100%"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-kreissparkasse-muenchen-starnberg-ebersberg-mitglied-svb",
+      "source": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der „Sparkassenzweckverband München Starnberg Ebersberg Gauting“"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-kreissparkasse-muenchen-starnberg-ebersberg-kreissparkasse-muenchen-starnberg-ebersberg",
+      "source": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "target": "kreissparkasse-muenchen-starnberg-ebersberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist der „Sparkassenzweckverband München Starnberg Ebersberg Gauting“"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-muenchen-mitglied-zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "source": "landkreis-muenchen",
+      "target": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-starnberg-mitglied-zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "source": "landkreis-starnberg",
+      "target": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-ebersberg-mitglied-zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "source": "landkreis-ebersberg",
+      "target": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-gauting-mitglied-zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "source": "gemeinde-gauting",
+      "target": "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mse-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "dem als Mitglieder der Landkreis München, der Landkreis Starnberg, der Landkreis Ebersberg und die Gemeinde Gauting angehören."
+          }
+        ]
+      },
+      "open": "Anteil am Bilanzgewinn/Auseinandersetzungsvermögen zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "landkreis-traunstein-kreissparkasse-traunstein-trostberg",
+      "source": "landkreis-traunstein",
+      "target": "kreissparkasse-traunstein-trostberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-traun-2024",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "Träger der Sparkasse ist der Landkreis Traunstein."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-traunstein-mitglied-svb",
+      "source": "landkreis-traunstein",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-traun-2024",
+            "location": "Lagebericht · PDF-S. 36",
+            "extract": "Träger der Sparkasse ist der Landkreis Traunstein."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-allgaeu-mitglied-svb",
+      "source": "zv-sparkasse-allgaeu",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Kaufbeuren mit der Sparkasse Allgäu umgebildeten Sparkasse Allgäu."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-allgaeu-sparkasse-allgaeu",
+      "source": "zv-sparkasse-allgaeu",
+      "target": "sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreis- und Stadtsparkasse Kaufbeuren mit der Sparkasse Allgäu umgebildeten Sparkasse Allgäu."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-oberallgaeu-mitglied-zv-sparkasse-allgaeu",
+      "source": "landkreis-oberallgaeu",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Oberallgäu"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3056,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Oberallgäu · 30,56 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ostallgaeu-mitglied-zv-sparkasse-allgaeu",
+      "source": "landkreis-ostallgaeu",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Ostallgäu"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2602,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Ostallgäu · 26,02 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kempten-mitglied-zv-sparkasse-allgaeu",
+      "source": "stadt-kempten",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die kreisfreie Stadt Kempten (Allgäu)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1584,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die kreisfreie Stadt Kempten (Allgäu) · 15,84 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kaufbeuren-mitglied-zv-sparkasse-allgaeu",
+      "source": "stadt-kaufbeuren",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die kreisfreie Stadt Kaufbeuren"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1300,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die kreisfreie Stadt Kaufbeuren · 13,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-immenstadt-mitglied-zv-sparkasse-allgaeu",
+      "source": "stadt-immenstadt",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Immenstadt i. Allgäu"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 844,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Immenstadt i. Allgäu · 8,44 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-fuessen-mitglied-zv-sparkasse-allgaeu",
+      "source": "stadt-fuessen",
+      "target": "zv-sparkasse-allgaeu",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Füssen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 614,
+        "evidence": [
+          {
+            "source": "by-allgaeu-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Füssen · 6,14 %"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bayern",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-28",
+      "universe": "55 SVB-Sparkassen am 31.12.2025",
+      "reason": "7 von 55 Sparkassen in erster Erfassung; unabhängige Prüfung und Einarbeitung ausstehend.",
+      "institutions": [
+        "kreis-und-stadtsparkasse-erding-dorfen",
+        "kreis-und-stadtsparkasse-wasserburg",
+        "kreissparkasse-kelheim",
+        "kreissparkasse-miesbach-tegernsee",
+        "kreissparkasse-muenchen-starnberg-ebersberg",
+        "kreissparkasse-traunstein-trostberg",
+        "sparkasse-allgaeu",
+        "zv-sparkasse-erding-dorfen",
+        "landkreis-erding",
+        "stadt-erding",
+        "stadt-dorfen",
+        "zv-sparkasse-wasserburg",
+        "stadt-wasserburg-am-inn",
+        "landkreis-rosenheim",
+        "landkreis-muehldorf-am-inn",
+        "zv-kreissparkasse-kelheim",
+        "landkreis-kelheim",
+        "stadt-kelheim",
+        "landkreis-eichstaett",
+        "landkreis-freising",
+        "landkreis-miesbach",
+        "zv-kreissparkasse-muenchen-starnberg-ebersberg",
+        "landkreis-muenchen",
+        "landkreis-starnberg",
+        "landkreis-ebersberg",
+        "gemeinde-gauting",
+        "landkreis-traunstein",
+        "zv-sparkasse-allgaeu",
+        "landkreis-oberallgaeu",
+        "landkreis-ostallgaeu",
+        "stadt-kempten",
+        "stadt-kaufbeuren",
+        "stadt-immenstadt",
+        "stadt-fuessen"
+      ],
+      "evidence": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 209 · PDF-S. 5",
+          "extract": "Kreis- und Stadtsparkasse Erding - Dorfen · Erding-Dorfen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
