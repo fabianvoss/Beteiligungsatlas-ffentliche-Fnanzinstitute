@@ -5,6 +5,7 @@ import {
   settled,
   show,
   sightButton,
+  toggleFilters,
   wayResult as way,
   zoom,
 } from "./controls.ts";
@@ -396,6 +397,30 @@ test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
   await expect(way(page)).toHaveCount(0);
   await back(page).click();
   await expect(way(page)).toBeVisible();
+});
+
+test("Nimmt ein Filter dem Weg einige Schritte, steht der Rest wieder ganz im Bild", async ({
+  page,
+}) => {
+  await openWay(
+    page,
+    "Vermögen",
+    "Landkreis Vorpommern-Greifswald",
+    "Bürgschaftsbank MV",
+  );
+  const steps = net(page).locator("button.quote:not(.beyond)");
+  await expect(steps).toHaveCount(10);
+  for (let i = 0; i < 5; i++) await zoom(page, "in");
+  await toggleFilters(page);
+  await page
+    .getByRole("checkbox", { name: "Mitgliedschaft", exact: true })
+    .uncheck();
+  await toggleFilters(page);
+  await settled(page);
+  await expect(way(page)).toBeVisible();
+  await expect(steps).toHaveCount(6);
+  for (const one of await onWay(page).all())
+    await expect(one).toBeInViewport({ ratio: 1 });
 });
 
 test("Mit der Tastatur führt Tab vom Knopf zu den Institutionen und den Zahlen des Wegs", async ({
