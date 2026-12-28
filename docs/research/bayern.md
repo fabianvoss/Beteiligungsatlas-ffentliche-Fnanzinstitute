@@ -270,3 +270,10 @@ Alle 45 Gewinnanteile amtlich bestätigt (Mittelfranken-Süd 14, Niederbayern Mi
 Acht Gewinnanteile (Neu-Ulm und Neumarkt), zwei Verbandssitze und fünf SVB-Klassenpaare bleiben offen. Nürnberger Lagebericht 2025 nennt keine Klassenwerte, verweist auf den Anhang; weitere aktuelle Vollabschlüsse gezielt gesucht, nicht direkt gefunden. Registertrefferlisten konnten in der unabhängigen Prüfung nicht vollständig live verifiziert werden. Keine exhaustive Negativsuche behauptet, keine Sicherheitsabfrage gelöst oder umgangen. Klassen I/II weiterhin getrennt als Kontext (#161).
 
 42 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 155 Gewinnanteile und 175 neue Ortsbelege. Nächster Schritt: Paket 7 (Oberpfalz Nord, Passau, Pfaffenhofen, Regen-Viechtach, Regensburg, Rosenheim-Bad Aibling, Rottal-Inn). Keine Teilaktivierung.
+
+## Paket 7 – erster Quellenstand
+
+- Oberpfalz Nord: [Weidener Stadtrecht, S041](https://www.weiden.de/fileadmin/user_upload/A_Stadt-Rathaus-Buerger/A03_Rathaus/Stadtrecht/S041.pdf), § 1–2 und § 12 Abs. 2 (Original-PDF direkt geladen) belegen sechs Mitglieder, Doppelsitz und Gewinnschlüssel 58,0/19,4/6,7/5,9/5,9/4,1. Fusion mit Eschenbach erst zum 01.07.2026.
+- Regensburg: [Verbandssatzung 08.08.2009](https://www.landkreis-regensburg.de/loadDocument.phtml?Ext=PDF&FID=3987.61235.1), § 1–2 und § 11 Abs. 2, zwei Mitglieder, Sitz Regensburg, je zur Hälfte Gewinnanteil (direkt geladen).
+- Regen-Viechtach: [Kreisbeteiligungsbericht 2023](https://www.landkreis-regen.de/wp-content/uploads/Beteiligungsbericht-2023.pdf), Abschnitt 3.1.7, vier Mitglieder bestätigt; Gewinnrecht noch zu prüfen.
+- Passau, Pfaffenhofen, Rosenheim-Bad Aibling, Rottal-Inn: historische Landtagsliste 2017 bestätigt Träger und Mitglieder; weitere aktuelle Primärbelege und Gewinnverteilung noch zu prüfen. Keine historischen Quoten ohne geklärte Bezugsgröße übernehmen.
