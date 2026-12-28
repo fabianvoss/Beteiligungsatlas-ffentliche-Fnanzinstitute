@@ -27,6 +27,12 @@ test.beforeEach(async ({ page }) => {
 const screen = (page: Page) =>
   phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 };
 
+const institutions = (page: Page) =>
+  page.evaluate(
+    async (size) => (await window.openMap(size)).ids.length,
+    screen(page),
+  );
+
 const views: [string, View, number][] = [
   ["Unmittelbar", "direct", 4],
   ["Einfluss", "influence", 3],
@@ -112,17 +118,43 @@ test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger lieg
   expect(count).toBeGreaterThan(1);
 });
 
-for (const count of [undefined, 1300])
-  test(`Ganz nah hat jede Institution Zeichen und Namen${count ? ", auch wenn es 1.300 sind" : ""}`, async ({
+for (const count of [undefined, 1500]) {
+  const many = count ? ", auch wenn es 1.500 sind" : "";
+  test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
   }) => {
-    test.slow(!!count, "Gut 3.000 Bildschirme");
-    const flaws = await page.evaluate(
-      async (size) => (await window.openMap(size)).sky(),
+    test.slow(!!count, "Doppelt so viele Bildschirme");
+    const { found, zoom } = await page.evaluate(
+      async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
-    expect(flaws).toEqual([]);
+    expect(found).toEqual([]);
+    expect(zoom).toBeLessThan(count ? 80 : 40);
   });
+
+  test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
+    page,
+  }) => {
+    for (const at of [
+      { x: 0.5, y: 0.5 },
+      { x: 0.3, y: 0.7 },
+      { x: 0.62, y: 0.35 },
+      // Nothing stands here.
+      { x: 0.02, y: 0.03 },
+    ]) {
+      const { wrong, count: stars } = await page.evaluate(
+        async ([size, at]) =>
+          (await window.openMap(size)).shape(
+            at,
+            [1.1, 1.25, 1.4, 1.5, 1.5, 1.6, 2, 3, 0.5, 0.4, 0.5, 0.7],
+          ),
+        [{ ...screen(page), count }, at] as const,
+      );
+      expect(wrong).toEqual([]);
+      expect(stars).toBe(count ?? (await institutions(page)));
+    }
+  });
+}
 
 test("Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen", async ({
   page,

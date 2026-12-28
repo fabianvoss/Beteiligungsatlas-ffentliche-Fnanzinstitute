@@ -68,6 +68,29 @@ async function open({ width, height, count }: Survey) {
   });
   const short = new Map(full.institutions.map((n) => [n.id, n.short]));
 
+  /** Where stars and symbols are drawn in the picture after this. */
+  function drawn(act: () => void) {
+    const found = new Map<string, Point>();
+    const context = above.getContext("2d")!;
+    const { drawImage: draw, clearRect: clear } = context;
+    // Only what the last picture shows counts.
+    context.clearRect = function (...box: [number, number, number, number]) {
+      found.clear();
+      CanvasRenderingContext2D.prototype.clearRect.apply(this, box);
+    };
+    context.drawImage = function (this: typeof context, ...how: unknown[]) {
+      const [, x, y, w, h] = how as number[];
+      const p = { x: x + w / 2, y: y + h / 2 };
+      if (this.globalAlpha > 0.3)
+        found.set([p.x, p.y].map((c) => c.toFixed(3)).join(), p);
+      Reflect.apply(draw, this, how);
+    } as typeof draw;
+    rest(act);
+    // What is drawn later does not count.
+    Object.assign(context, { drawImage: draw, clearRect: clear });
+    return found;
+  }
+
   /** What covers something else, is cut off or cannot be opened. */
   function flaws(foot = 0) {
     const found: string[] = [];
@@ -400,22 +423,36 @@ async function open({ width, height, count }: Survey) {
       return { count, slipped };
     },
     /** How many institutions the sky shows at first. */
-    stars() {
-      const drawn = new Set<string>();
-      const context = above.getContext("2d")!;
-      const draw = context.drawImage;
-      // Only what the last picture shows counts.
-      context.clearRect = function (...box: [number, number, number, number]) {
-        drawn.clear();
-        CanvasRenderingContext2D.prototype.clearRect.apply(this, box);
-      };
-      context.drawImage = function (this: typeof context, ...how: unknown[]) {
-        const [, x, y, w, h] = how as number[];
-        if (this.globalAlpha > 0.3) drawn.add([x + w / 2, y + h / 2].join());
-        Reflect.apply(draw, this, how);
-      } as typeof draw;
-      rest(() => picture.show({ recorded, own: [] }, "home"));
-      return drawn.size;
+    stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
+    /**
+     * Zooms in the open sky at a point, given in parts of the picture, by these
+     * steps. Tells which stars or symbols do not stand where a photo would show
+     * them, and which are missing.
+     */
+    shape(at: Point, steps: number[]) {
+      const on = { x: at.x * width, y: at.y * height };
+      const wrong: string[] = [];
+      const whole = drawn(() => picture.show({ recorded, own: [] }, "home"));
+      let grown = 1;
+      for (const step of steps) {
+        const before = picture.place().zoom;
+        const now = drawn(() => picture.move(step, on));
+        grown *= picture.place().zoom / before;
+        for (const p of whole.values()) {
+          const x = on.x + (p.x - on.x) * grown,
+            y = on.y + (p.y - on.y) * grown;
+          // At the edge they fade.
+          if (x < 10 || y < 14 || x > width - 10 || y > height - 14) continue;
+          const near = [...now.values()].some(
+            (q) => Math.hypot(q.x - x, q.y - y) < 0.5,
+          );
+          if (!near)
+            wrong.push(
+              `${grown.toFixed(1)}-fach: niemand bei ${x.toFixed()}, ${y.toFixed()}`,
+            );
+        }
+      }
+      return { wrong, count: whole.size, grown };
     },
     /** How far the lines around one institution differ once another was chosen. */
     trace(name: string, chosen: string) {
@@ -462,43 +499,44 @@ async function open({ width, height, count }: Survey) {
         }
       return { lines: found.size, share: met / tried };
     },
-    /** The whole sky from as close as all need for their names, screen by screen. */
-    sky() {
+    /** Around every institution, as close as one gets. */
+    closest() {
       const found: string[] = [];
-      const seen = new Set<string>();
-      rest(() => picture.show({ recorded, own: [] }, "home"));
-      rest(() => picture.zoomBy(1e6));
-      const { zoom, ...middle } = picture.place();
-      const todo = [{ ...middle, zoom: zoom / 2 }];
-      const been = new Set<string>();
-      const at = { x: width / 2, y: height / 2 };
-      while (todo.length) {
-        rest(() => picture.show({ recorded, own: [] }, todo.pop()!));
-        const place = picture.place();
-        const key = [place.x, place.y].map((c) => c.toFixed(3)).join();
-        if (been.has(key)) continue;
-        been.add(key);
+      const seen = new Map<string, Point>();
+      const sky = { recorded, own: [] };
+      const middle = { x: width / 2, y: height / 2 };
+      const whole = drawn(() => picture.show(sky, "home"));
+      const home = picture.place();
+      /** Where this point of the screen lies in the sky, whatever its zoom. */
+      const inSky = ({ x, y }: Point) => {
+        const { zoom, ...at } = picture.place();
+        return {
+          x: at.x + ((x - middle.x) * unit) / zoom,
+          y: at.y + ((y - middle.y) * unit) / zoom,
+        };
+      };
+      rest(() => picture.move(1, middle, { x: middle.x + 10, y: middle.y }));
+      const unit = ((home.x - picture.place().x) / 10) * home.zoom;
+      rest(() => picture.show(sky, "home"));
+      const stars = [...whole.values()].map(inSky);
+      rest(() => picture.move(1e6, middle));
+      const { zoom } = picture.place();
+      for (const at of stars) {
+        const near = (p: Point) => gap(p, at) * (zoom / unit) < 1;
+        if ([...seen.values()].some(near)) continue;
+        rest(() => picture.show(sky, { ...home, ...at, zoom }));
         found.push(...flaws());
         for (const { id, x, y, name, symbol } of scene.institutions) {
-          if (x < 90 || y < 30 || x > width - 90 || y > height - 90) continue;
-          seen.add(id);
+          // At the edge a name would be cut off.
+          if (x < 140 || y < 80 || x > width - 140 || y > height - 80) continue;
+          seen.set(id, inSky({ x, y }));
           if (!symbol || !name)
             found.push(short.get(id) + " ohne Zeichen oder Namen");
-        }
-        for (const [dx, dy] of [
-          [180 - width, 0],
-          [width - 180, 0],
-          [0, 120 - height],
-          [0, height - 120],
-        ]) {
-          picture.move(1, at, { x: at.x + dx, y: at.y + dy });
-          todo.push(picture.place());
-          picture.show({ recorded, own: [] }, place);
         }
       }
       const missing = full.institutions.filter((n) => !seen.has(n.id));
       found.push(...missing.map((n) => n.short + " nie zu sehen"));
-      return found;
+      return { found, zoom: zoom / home.zoom };
     },
   };
 }
