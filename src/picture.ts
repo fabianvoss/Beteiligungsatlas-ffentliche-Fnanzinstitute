@@ -25,7 +25,18 @@ import {
 type Camera = Point & { k: number };
 
 /** A camera independent of the screen: the zoom counts from the whole sky. */
-export type Place = Point & { zoom: number; upright: boolean };
+export type Place = Point & {
+  zoom: number;
+  upright: boolean;
+  /** Where the texts stood, which otherwise depends on the way there. */
+  texts?: Texts;
+};
+type Texts = {
+  /** On which sides of their symbols the names stood. */
+  sides: Map<string, number>;
+  /** How far along their lines the figures of a way stood, by their ids. */
+  slots: Map<string, number>;
+};
 
 /** What the picture shows. */
 type Shown = {
@@ -320,8 +331,11 @@ export class Picture {
   private turned = 0;
   /** What a step of the wheel or a button has still left to zoom, and where. */
   private zooming?: { left: number; on: Point; then: number };
-  /** The institution that stays under the fingers while one zooms, and where. */
-  private grip?: { id: string; at: Point; closer: boolean };
+  /**
+   * The institution that stays under the fingers while one zooms, where they
+   * are, and how far off it may stand.
+   */
+  private grip?: { id: string; at: Point; closer: boolean; reach: number };
   /** On the way out to the whole sky. */
   private going = false;
   /** 1 while the net stands around the selection, 0 once it is a mere light. */
@@ -330,7 +344,9 @@ export class Picture {
   private light = 0;
   private seen = new Map<string, Seen>();
   /** Where on the lines of the way the figures stand. */
-  private slots = new Map<Line, number>();
+  private slots = new Map<string, number>();
+  /** Where the texts are to stand again. */
+  private texts?: Texts;
   /** Every way that was arranged, by all that its arrangement depends on. */
   private ways = new Map<string, WayLayout>();
   /** The net around the last selection, also while a way stands in it. */
@@ -572,13 +588,15 @@ export class Picture {
   private go(aim: Aim) {
     if (aim === "here" && this.camera.k) return;
     this.flight = undefined;
-    if (typeof aim === "object" && aim.upright === this.aspect < 1)
+    if (typeof aim === "object" && aim.upright === this.aspect < 1) {
       this.camera = {
         x: aim.x,
         y: aim.y,
         k: this.limit(aim.zoom * this.fit()),
       };
-    else this.camera = this.active ? this.detail() : this.home();
+      this.texts = aim.texts;
+      this.settleTexts();
+    } else this.camera = this.active ? this.detail() : this.home();
     this.aimAnew();
     this.zooming = undefined;
   }
@@ -586,7 +604,28 @@ export class Picture {
   /** Where the camera stands, to come back to it. */
   place(): Place {
     const { x, y, k } = this.camera;
-    return { x, y, zoom: k / this.fit(), upright: this.aspect < 1 };
+    const sides = new Map<string, number>();
+    for (const [id, { side }] of this.seen)
+      if (side !== undefined) sides.set(id, side);
+    return {
+      x,
+      y,
+      zoom: k / this.fit(),
+      upright: this.aspect < 1,
+      texts: { sides, slots: new Map(this.slots) },
+    };
+  }
+  /** Lets all texts look for their places anew, or gives them those they had. */
+  private settleTexts() {
+    for (const seen of this.seen.values()) seen.side = undefined;
+    if (!this.texts) return;
+    const { sides, slots } = this.texts;
+    for (const [id, side] of sides) {
+      const seen = this.seen.get(id);
+      if (seen) seen.side = side;
+      else this.seen.set(id, { symbol: 0, label: 0, side });
+    }
+    this.slots = new Map(slots);
   }
   /** Whether the picture was moved or zoomed since it opened. */
   get away() {
@@ -626,7 +665,8 @@ export class Picture {
     if (aim === "here" && this.camera.k)
       this.camera.y += (this.mid.y - mid.y) / this.camera.k;
     if (known) return this.draw();
-    for (const seen of this.seen.values()) seen.side = undefined;
+    this.texts = undefined;
+    this.settleTexts();
     this.glide();
     if (left && aim === "home") {
       // The net folds back into the sky on the way out.
@@ -1018,11 +1058,12 @@ export class Picture {
       // as told by one institution. The net folds into the sky and comes back
       // out of it around the selection.
       const closer = k > camera.k;
-      const id =
+      const grip =
         this.active && (!closer || this.aimed?.selection)
-          ? this.active.id
+          ? { id: this.active.id, reach }
           : this.gripped(from, closer, before.stand);
-      this.grip = { id, at: to, closer };
+      const { id } = grip;
+      this.grip = { id, reach: grip.reach, at: to, closer };
       const a = before.stand(id),
         b = this.standing({ x, y, k }).stand(id);
       x += (b.x - to.x) / k - (a.x - from.x) / camera.k;
@@ -1119,26 +1160,23 @@ export class Picture {
     this.aimed = { at, selection: false };
   }
   /**
-   * Whether a point of the screen is at the selection, and not at another one
-   * that stands clearly apart.
+   * Whether a point of the screen is at the selection. Another one that hardly
+   * stands apart from it cannot be told from it.
    */
   private isAt(on: Point) {
     const { stand } = this.standing(this.camera);
-    const at = stand(this.selection!.id);
+    const { id } = this.selection!;
+    const grip = this.gripped(on, true, stand);
+    if (grip.id === id) return gap(stand(id), on) < grip.reach;
     // A finger is less exact than a mouse.
     const apart = this.narrow ? 30 : 16;
-    return (
-      gap(at, on) < reach &&
-      this.ids.every((id) => {
-        const other = stand(id);
-        return gap(other, on) >= gap(at, on) || gap(other, at) < apart;
-      })
-    );
+    return gap(stand(id), on) < reach && gap(stand(id), stand(grip.id)) < apart;
   }
   /**
-   * The institution closest to a point of the screen. In a crowd it stays the
-   * same one while the fingers stay and don't turn back, or the picture would
-   * slip away.
+   * The institution at a point of the screen: the one that would be hit there,
+   * or else the closest. It stays the same one while the fingers stay and don't
+   * turn back, though others may come closer. Otherwise the picture would slip
+   * away, or something else open than what one aimed at.
    */
   private gripped(on: Point, closer: boolean, stand: Standing["stand"]) {
     const { grip } = this;
@@ -1146,16 +1184,22 @@ export class Picture {
     if (
       grip?.closer === closer &&
       gap(grip.at, on) < 10 &&
-      far(grip.id) < reach
+      far(grip.id) < grip.reach
     )
-      return grip.id;
+      return grip;
+    const hit = this.hit(on);
+    if (hit && "institution" in hit) {
+      const id = hit.institution;
+      // Its name can stand well beside it, and further so from close up.
+      return { id, reach: Math.max(reach, 2 * far(id)) };
+    }
     let best = Infinity,
-      found = this.ids[0];
+      closest = this.ids[0];
     for (const id of this.ids) {
       const d = far(id);
-      if (d < best) [best, found] = [d, id];
+      if (d < best) [best, closest] = [d, id];
     }
-    return found;
+    return { id: closest, reach };
   }
 
   private fly(to: Camera) {
@@ -1555,7 +1599,8 @@ export class Picture {
       if (t >= 1) {
         this.tween = undefined;
         // On the way there, other sides had room.
-        for (const seen of this.seen.values()) seen.side = undefined;
+        this.settleTexts();
+        this.texts = undefined;
       }
     }
 
@@ -1821,7 +1866,7 @@ export class Picture {
         let order = this.sidesFor(item, focus, morph, paired);
         // Keep the side it has, so that names don't hop around while zooming.
         const { side } = seen ?? {};
-        if (!paired && side !== undefined && seen!.label > 0.5)
+        if (!paired && side !== undefined)
           order = [side, ...order.filter((i) => i !== side)];
         if (sure && !order.includes(2)) order.push(2);
         // On the way a name belongs where nothing passes it.
@@ -1961,7 +2006,7 @@ export class Picture {
     }
     const found: Figure[] = [];
     for (const [line, { t, box }] of places) {
-      this.slots.set(line, t);
+      this.slots.set(line.id, t);
       taken.push(box);
       if (
         box.left >= 2 &&
@@ -1978,7 +2023,7 @@ export class Picture {
     told: Open[],
     way: Open[],
     taken: Rect[],
-    slots?: Map<Line, number>,
+    slots?: Map<string, number>,
   ) {
     const places = new Map<Line, { t: number; box: Rect }>();
     for (const step of told) {
@@ -1991,7 +2036,7 @@ export class Picture {
           !taken.some((t) => overlaps(box, t)) &&
           ![...places.values()].some((p) => overlaps(box, p.box)) &&
           !way.some((o) => o !== step && within(o.from, o.to, box)),
-        slots?.get(line),
+        slots?.get(line.id),
       );
       if (place) places.set(line, place);
     }
@@ -2163,6 +2208,7 @@ export class Picture {
       if (!state) this.seen.set(item.id, (state = { symbol: 0, label: 0 }));
       state.symbol = fade(state.symbol, symbols.has(item) ? 1 : 0);
       state.label = fade(state.label, labels.has(item) ? 1 : 0);
+      if (!state.label) state.side = undefined;
     }
 
     for (const layer of [below, ctx]) {

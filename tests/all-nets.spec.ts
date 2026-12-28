@@ -101,6 +101,41 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
   expect(others).toBeGreaterThan(4);
 });
 
+for (const [name, view] of views)
+  test(`Zurück zeigt genau das Bild von vorher: ${name}`, async ({ page }) => {
+    const { count, found } = await page.evaluate(
+      async ([size, view]) => {
+        const map = await window.openMap(size);
+        return map.returned(
+          map.ids.filter((_, i) => i % 6 === 0),
+          view,
+        );
+      },
+      [wayScreen(page), view] as const,
+    );
+    expect(count).toBeGreaterThan(30);
+    expect(found).toEqual([]);
+  });
+
+for (const step of [1.05, 1.5])
+  test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}`, async ({
+    page,
+  }) => {
+    const { count, lost } = await page.evaluate(
+      async ([size, step]) => {
+        const map = await window.openMap(size);
+        return map.regained(
+          map.ids.filter((_, i) => i % 6 === 0),
+          "assets",
+          step,
+        );
+      },
+      [wayScreen(page), step] as const,
+    );
+    expect(count).toBeGreaterThan(30);
+    expect(lost).toEqual([]);
+  });
+
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }) => {
