@@ -148,6 +148,17 @@
       ]
     },
     {
+      "id": "Altomünster",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8764, Satzart 60",
+          "extract": "09174111 · Altomünster, M"
+        }
+      ]
+    },
+    {
       "id": "Altötting",
       "land": "by",
       "evidence": [
@@ -500,6 +511,28 @@
       ]
     },
     {
+      "id": "Bad Reichenhall",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8688, Satzart 60",
+          "extract": "09172114 · Bad Reichenhall, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Rodach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10664, Satzart 60",
+          "extract": "09473158 · Bad Rodach, St"
+        }
+      ]
+    },
+    {
       "id": "Bad Sachsa",
       "land": "ni",
       "evidence": [
@@ -566,6 +599,28 @@
       ]
     },
     {
+      "id": "Bad Staffelstein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10873, Satzart 60",
+          "extract": "09478165 · Bad Staffelstein, St"
+        }
+      ]
+    },
+    {
+      "id": "Bad Tölz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8724, Satzart 60",
+          "extract": "09173112 · Bad Tölz, St"
+        }
+      ]
+    },
+    {
       "id": "Balve",
       "land": "nw",
       "evidence": [
@@ -573,6 +628,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3489",
           "extract": "05 · 9 · 62 · 0008 · 008 · Balve, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bamberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10465, Satzart 60",
+          "extract": "09461000 · Bamberg"
         }
       ]
     },
@@ -621,6 +687,17 @@
       ]
     },
     {
+      "id": "Bayreuth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10468, Satzart 60",
+          "extract": "09462000 · Bayreuth"
+        }
+      ]
+    },
+    {
       "id": "Beckum",
       "land": "nw",
       "evidence": [
@@ -650,6 +727,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12942",
           "extract": "12 · 0 · 67 · 0036 · 036 · Beeskow, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Benediktbeuern",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8725, Satzart 60",
+          "extract": "09173113 · Benediktbeuern"
         }
       ]
     },
@@ -1138,6 +1226,17 @@
       ]
     },
     {
+      "id": "Burgkunstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10865, Satzart 60",
+          "extract": "09478116 · Burgkunstadt, St"
+        }
+      ]
+    },
+    {
       "id": "Buseck",
       "land": "he",
       "evidence": [
@@ -1259,6 +1358,17 @@
       ]
     },
     {
+      "id": "Coburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10471, Satzart 60",
+          "extract": "09463000 · Coburg"
+        }
+      ]
+    },
+    {
       "id": "Cochem",
       "land": "rp",
       "evidence": [
@@ -1314,6 +1424,17 @@
       ]
     },
     {
+      "id": "Dachau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8766, Satzart 60",
+          "extract": "09174115 · Dachau, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Darmstadt",
       "land": "he",
       "evidence": [
@@ -1343,6 +1464,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6142, Satzart 60",
           "extract": "07233001 · Daun, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Deggendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9593, Satzart 60",
+          "extract": "09271119 · Deggendorf, GKSt"
         }
       ]
     },
@@ -2113,6 +2245,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14224",
           "extract": "14 · 5 · 22 · 0180 · 180 · Freiberg, Stadt, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Freilassing",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8692, Satzart 60",
+          "extract": "09172118 · Freilassing, St"
         }
       ]
     },
@@ -2942,6 +3085,17 @@
       ]
     },
     {
+      "id": "Hengersberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9596, Satzart 60",
+          "extract": "09271125 · Hengersberg, M"
+        }
+      ]
+    },
+    {
       "id": "Heppenheim",
       "land": "he",
       "evidence": [
@@ -3613,6 +3767,17 @@
       ]
     },
     {
+      "id": "Kochel am See",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8735, Satzart 60",
+          "extract": "09173133 · Kochel a.See"
+        }
+      ]
+    },
+    {
       "id": "Korbach",
       "land": "he",
       "evidence": [
@@ -3844,6 +4009,17 @@
       ]
     },
     {
+      "id": "Laufen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8693, Satzart 60",
+          "extract": "09172122 · Laufen, St"
+        }
+      ]
+    },
+    {
       "id": "Lauterbach",
       "land": "he",
       "evidence": [
@@ -3954,6 +4130,17 @@
       ]
     },
     {
+      "id": "Lenggries",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8737, Satzart 60",
+          "extract": "09173135 · Lenggries"
+        }
+      ]
+    },
+    {
       "id": "Lennestadt",
       "land": "nw",
       "evidence": [
@@ -3994,6 +4181,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4015",
           "extract": "06 · 5 · 31 · 0011 · 011 · Lich, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lichtenfels",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10868, Satzart 60",
+          "extract": "09478139 · Lichtenfels, St"
         }
       ]
     },
@@ -4280,6 +4478,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4144",
           "extract": "06 · 5 · 34 · 0014 · 014 · Marburg, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Markt Indersdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8771, Satzart 60",
+          "extract": "09174131 · Markt Indersdorf, M"
         }
       ]
     },
@@ -4922,6 +5131,17 @@
       ]
     },
     {
+      "id": "Neustadt bei Coburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10662, Satzart 60",
+          "extract": "09473151 · Neustadt b.Coburg, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Neustrelitz",
       "land": "mv",
       "evidence": [
@@ -5219,6 +5439,17 @@
       ]
     },
     {
+      "id": "Osterhofen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9606, Satzart 60",
+          "extract": "09271141 · Osterhofen, St"
+        }
+      ]
+    },
+    {
       "id": "Osterholz-Scharmbeck",
       "land": "ni",
       "evidence": [
@@ -5318,6 +5549,17 @@
       ]
     },
     {
+      "id": "Pegnitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10614, Satzart 60",
+          "extract": "09472175 · Pegnitz, St"
+        }
+      ]
+    },
+    {
       "id": "Peine",
       "land": "ni",
       "evidence": [
@@ -5380,6 +5622,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14712",
           "extract": "14 · 6 · 28 · 5229 · 270 · Pirna, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Plattling",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9608, Satzart 60",
+          "extract": "09271146 · Plattling, St"
         }
       ]
     },
@@ -6590,6 +6843,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3245",
           "extract": "05 · 5 · 66 · 0088 · 088 · Tecklenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Teisendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8700, Satzart 60",
+          "extract": "09172134 · Teisendorf, M"
         }
       ]
     },

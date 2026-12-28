@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1 und 2 (beide geprüft und eingearbeitet)",
-  "gaps": "41 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–3 (1 und 2 geprüft; 3 erfasst)",
+  "gaps": "34 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -318,6 +318,72 @@
       "publisher": "Sparkasse Bad Kissingen",
       "url": "https://www.spk-kg.de/content/dam/myif/sk-bad-kissingen/work/dokumente/ihre-sparkasse/nachhaltigkeit/2034_N-Bericht%202023.pdf?n=true",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-toelz-2023",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Landkreis Bad Tölz-Wolfratshausen",
+      "url": "https://www.lra-toelz.de/%3Atranslation/en/site-wurzel/de/buergerservice/veroeffentlichungen/abt-1/sg-12/beteiligungsbericht-2023.pdf?cid=4x4",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bam-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Bamberg",
+      "url": "https://www.sparkasse-bamberg.de/content/dam/myif/spk-bamberg/work/dokumente/pdf/finanzpublikationen/2025_jahresabschluss_spk_bamberg.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bay-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Bayreuth-Pegnitz, 43. Ergänzung April 2017",
+      "publisher": "Stadt Bayreuth",
+      "url": "https://formular-server.de/BT_FS/findform?areashortname=bt_oe&formtecid=2&shortname=sparkasse",
+      "version": "2009-06-16",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bgl-zv",
+      "title": "Satzung des Sparkassenzweckverbands Berchtesgadener Land",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/05_100306.pdf",
+      "version": "2006-02-07",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-co-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Coburg-Lichtenfels, geändert 29.09.2009",
+      "publisher": "Stadt Coburg",
+      "url": "https://www.coburg.de/medien/dokumente/stadtpolitik/stadtrecht/A-306_SparkassenZVS.pdf",
+      "version": "2009-09-29",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-deg-2024",
+      "title": "Geschäftsbericht 2024",
+      "publisher": "Sparkasse Deggendorf",
+      "url": "https://www.sparkassedeggendorf.de/content/dam/myif/sk-deggendorf/work/dokumente/regional/pdf/allgemein/Gesch%C3%A4ftsbericht_2024_A.pdf?stref=iconbox",
+      "version": "2024-12-31",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -2332,6 +2398,1195 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 11528, Satzart 60",
             "extract": "09673153 · Ostheim v.d.Rhön, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bad-toelz-wolfratshausen",
+      "short": "Sparkasse Bad Tölz-Wolfratshausen",
+      "name": "Sparkasse Bad Tölz-Wolfratshausen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 163 · PDF-S. 4",
+          "extract": "Sparkasse Bad Tölz-Wolfratshausen · Bad Tölz · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Tölz",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 163 · PDF-S. 4",
+            "extract": "Sparkasse Bad Tölz-Wolfratshausen · Bad Tölz · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "short": "Zweckverband Vereinigte Sparkassen im Landkreis Bad Tölz-Wolfratshausen",
+      "name": "Zweckverband Vereinigte Sparkassen im Landkreis Bad Tölz-Wolfratshausen",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 42 (PDF-S. 42)",
+          "extract": "Aufgabe des Zweckverbands ist die Gewährträgerschaft für die durch die Vereinigung der Kreissparkasse Wolfratshausen mit der Sparkasse Tölzer Land umgebildete „Sparkasse Bad Tölz – Wolfratshausen“."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Tölz, Benediktbeuern, Kochel am See und Lenggries",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 42 (PDF-S. 42)",
+            "extract": "Der Zweckverband hat seinen Sitz in Bad Tölz, Benediktbeuern, Kochel am See und Lenggries."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-toelz-wolfratshausen",
+      "short": "Landkreis Bad Tölz-Wolfratshausen",
+      "name": "Landkreis Bad Tölz-Wolfratshausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 43 (PDF-S. 43)",
+          "extract": "Landkreis Bad Tölz Wolfratshausen · 54,0 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Tölz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8703, Satzart 40",
+            "extract": "09173 · Bad Tölz-Wolfratshausen · Bad Tölz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-toelz",
+      "short": "Stadt Bad Tölz",
+      "name": "Stadt Bad Tölz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 43 (PDF-S. 43)",
+          "extract": "Stadt Bad Tölz · 19,7 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Tölz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8724, Satzart 60",
+            "extract": "09173112 · Bad Tölz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-benediktbeuern",
+      "short": "Gemeinde Benediktbeuern",
+      "name": "Gemeinde Benediktbeuern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 43 (PDF-S. 43)",
+          "extract": "Gemeinde Benediktbeuern · 6,9 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Benediktbeuern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8725, Satzart 60",
+            "extract": "09173113 · Benediktbeuern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kochel-am-see",
+      "short": "Gemeinde Kochel am See",
+      "name": "Gemeinde Kochel am See",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 43 (PDF-S. 43)",
+          "extract": "Gemeinde Kochel am See · 6,9 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kochel am See",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8735, Satzart 60",
+            "extract": "09173133 · Kochel a.See"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lenggries",
+      "short": "Gemeinde Lenggries",
+      "name": "Gemeinde Lenggries",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-toelz-2023",
+          "location": "S. 43 (PDF-S. 43)",
+          "extract": "Gemeinde Lenggries · 12,5 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lenggries",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8737, Satzart 60",
+            "extract": "09173135 · Lenggries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bamberg",
+      "short": "Sparkasse Bamberg",
+      "name": "Sparkasse Bamberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 97 · PDF-S. 3",
+          "extract": "Sparkasse Bamberg · Bamberg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bamberg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 97 · PDF-S. 3",
+            "extract": "Sparkasse Bamberg · Bamberg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-bamberg",
+      "short": "Sparkassenzweckverband Bamberg",
+      "name": "Sparkassenzweckverband Bamberg",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bam-2025",
+          "location": "PDF-S. 28",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Bamberg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "landkreis-bamberg",
+      "short": "Landkreis Bamberg",
+      "name": "Landkreis Bamberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bam-2025",
+          "location": "PDF-S. 28",
+          "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Bamberg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bamberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10475, Satzart 40",
+            "extract": "09471 · Bamberg · Bamberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bamberg",
+      "short": "Stadt Bamberg",
+      "name": "Stadt Bamberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bam-2025",
+          "location": "PDF-S. 28",
+          "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Bamberg.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bamberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10465, Satzart 60",
+            "extract": "09461000 · Bamberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bayreuth",
+      "short": "Sparkasse Bayreuth",
+      "name": "Sparkasse Bayreuth",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 172 · PDF-S. 4",
+          "extract": "Sparkasse Bayreuth · Bayreuth · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bayreuth",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 172 · PDF-S. 4",
+            "extract": "Sparkasse Bayreuth · Bayreuth · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-bayreuth",
+      "short": "Zweckverband Sparkasse Bayreuth-Pegnitz",
+      "name": "Zweckverband Sparkasse Bayreuth-Pegnitz",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bay-zv",
+          "location": "§ 1 Abs. 2 · S. 987 (PDF-S. 1)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bayreuth."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bayreuth und Pegnitz",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 2 Abs. 2 · S. 987 (PDF-S. 1)",
+            "extract": "Er hat seinen Sitz in der kreisfreien Stadt Bayreuth und in der Stadt Pegnitz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bayreuth",
+      "short": "Landkreis Bayreuth",
+      "name": "Landkreis Bayreuth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bay-zv",
+          "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+          "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bayreuth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10560, Satzart 40",
+            "extract": "09472 · Bayreuth · Bayreuth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bayreuth",
+      "short": "Stadt Bayreuth",
+      "name": "Stadt Bayreuth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bay-zv",
+          "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+          "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bayreuth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10468, Satzart 60",
+            "extract": "09462000 · Bayreuth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pegnitz",
+      "short": "Stadt Pegnitz",
+      "name": "Stadt Pegnitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bay-zv",
+          "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+          "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pegnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10614, Satzart 60",
+            "extract": "09472175 · Pegnitz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-berchtesgadener-land",
+      "short": "Sparkasse Berchtesgadener Land",
+      "name": "Sparkasse Berchtesgadener Land",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 235 · PDF-S. 6",
+          "extract": "Sparkasse Berchtesgadener Land · Bad Reichenhall · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Reichenhall",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 235 · PDF-S. 6",
+            "extract": "Sparkasse Berchtesgadener Land · Bad Reichenhall · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-berchtesgadener-land",
+      "short": "Sparkassenzweckverband Berchtesgadener Land",
+      "name": "Sparkassenzweckverband Berchtesgadener Land",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bgl-zv",
+          "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Reichenhall",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 2 Abs. 2 · S. 65 (PDF-S. 2)",
+            "extract": "Er hat seinen Sitz in Bad Reichenhall."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-berchtesgadener-land",
+      "short": "Landkreis Berchtesgadener Land",
+      "name": "Landkreis Berchtesgadener Land",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bgl-zv",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Reichenhall",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8668, Satzart 40",
+            "extract": "09172 · Berchtesgadener Land · Bad Reichenhall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freilassing",
+      "short": "Stadt Freilassing",
+      "name": "Stadt Freilassing",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bgl-zv",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freilassing",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8692, Satzart 60",
+            "extract": "09172118 · Freilassing, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-laufen",
+      "short": "Stadt Laufen",
+      "name": "Stadt Laufen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bgl-zv",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Laufen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8693, Satzart 60",
+            "extract": "09172122 · Laufen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-teisendorf",
+      "short": "Markt Teisendorf",
+      "name": "Markt Teisendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-bgl-zv",
+          "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+          "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Teisendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8700, Satzart 60",
+            "extract": "09172134 · Teisendorf, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-coburg-lichtenfels",
+      "short": "Sparkasse Coburg-Lichtenfels",
+      "name": "Sparkasse Coburg-Lichtenfels",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 167 · PDF-S. 4",
+          "extract": "Sparkasse Coburg-Lichtenfels · Coburg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Coburg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 167 · PDF-S. 4",
+            "extract": "Sparkasse Coburg-Lichtenfels · Coburg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-coburg-lichtenfels",
+      "short": "Zweckverband Sparkasse Coburg-Lichtenfels",
+      "name": "Zweckverband Sparkasse Coburg-Lichtenfels",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Aufgabe des Zweckverbands ist die Trägerschaft der durch die Vereinigung der Kreissparkasse Lichtenfels mit der Vereinigte Coburger Sparkassen umgebildeten Sparkasse."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Coburg und Lichtenfels",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Coburg und in Lichtenfels."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-coburg",
+      "short": "Stadt Coburg",
+      "name": "Stadt Coburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Coburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10471, Satzart 60",
+            "extract": "09463000 · Coburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-lichtenfels",
+      "short": "Landkreis Lichtenfels",
+      "name": "Landkreis Lichtenfels",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lichtenfels",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10852, Satzart 40",
+            "extract": "09478 · Lichtenfels · Lichtenfels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-coburg",
+      "short": "Landkreis Coburg",
+      "name": "Landkreis Coburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Coburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10635, Satzart 40",
+            "extract": "09473 · Coburg · Coburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lichtenfels",
+      "short": "Stadt Lichtenfels",
+      "name": "Stadt Lichtenfels",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lichtenfels",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10868, Satzart 60",
+            "extract": "09478139 · Lichtenfels, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-bei-coburg",
+      "short": "Stadt Neustadt bei Coburg",
+      "name": "Stadt Neustadt bei Coburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt bei Coburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10662, Satzart 60",
+            "extract": "09473151 · Neustadt b.Coburg, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-burgkunstadt",
+      "short": "Stadt Burgkunstadt",
+      "name": "Stadt Burgkunstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Burgkunstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10865, Satzart 60",
+            "extract": "09478116 · Burgkunstadt, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-rodach",
+      "short": "Stadt Bad Rodach",
+      "name": "Stadt Bad Rodach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Rodach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10664, Satzart 60",
+            "extract": "09473158 · Bad Rodach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-staffelstein",
+      "short": "Stadt Bad Staffelstein",
+      "name": "Stadt Bad Staffelstein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-co-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Staffelstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10873, Satzart 60",
+            "extract": "09478165 · Bad Staffelstein, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-dachau",
+      "short": "Sparkasse Dachau",
+      "name": "Sparkasse Dachau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 125 · PDF-S. 3",
+          "extract": "Sparkasse Dachau · Dachau · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Dachau",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 125 · PDF-S. 3",
+            "extract": "Sparkasse Dachau · Dachau · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-dachau",
+      "short": "Zweckverband Sparkasse Dachau",
+      "name": "Zweckverband Sparkasse Dachau",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 4",
+          "extract": "Sparkasse Dachau · Zweckverband Sparkasse Dachau"
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "landkreis-dachau",
+      "short": "Landkreis Dachau",
+      "name": "Landkreis Dachau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 4",
+          "extract": "Landkreis Dachau (66,37 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dachau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8746, Satzart 40",
+            "extract": "09174 · Dachau · Dachau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dachau",
+      "short": "Stadt Dachau",
+      "name": "Stadt Dachau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 4",
+          "extract": "Große Kreisstadt Dachau (26,09 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dachau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8766, Satzart 60",
+            "extract": "09174115 · Dachau, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-markt-indersdorf",
+      "short": "Markt Markt Indersdorf",
+      "name": "Markt Markt Indersdorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 4",
+          "extract": "Markt Markt Indersdorf (3,54 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Markt Indersdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8771, Satzart 60",
+            "extract": "09174131 · Markt Indersdorf, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-altomuenster",
+      "short": "Markt Altomünster",
+      "name": "Markt Altomünster",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 4",
+          "extract": "Markt Altomünster (4,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Altomünster",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8764, Satzart 60",
+            "extract": "09174111 · Altomünster, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-deggendorf",
+      "short": "Sparkasse Deggendorf",
+      "name": "Sparkasse Deggendorf",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 180 · PDF-S. 5",
+          "extract": "Sparkasse Deggendorf · Deggendorf · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Deggendorf",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 180 · PDF-S. 5",
+            "extract": "Sparkasse Deggendorf · Deggendorf · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-deggendorf",
+      "short": "Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf",
+      "name": "Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": []
+    },
+    {
+      "id": "landkreis-deggendorf",
+      "short": "Landkreis Deggendorf",
+      "name": "Landkreis Deggendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Deggendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9568, Satzart 40",
+            "extract": "09271 · Deggendorf · Deggendorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-deggendorf",
+      "short": "Stadt Deggendorf",
+      "name": "Stadt Deggendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Deggendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9593, Satzart 60",
+            "extract": "09271119 · Deggendorf, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-hengersberg",
+      "short": "Markt Hengersberg",
+      "name": "Markt Hengersberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hengersberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9596, Satzart 60",
+            "extract": "09271125 · Hengersberg, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-osterhofen",
+      "short": "Stadt Osterhofen",
+      "name": "Stadt Osterhofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Osterhofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9606, Satzart 60",
+            "extract": "09271141 · Osterhofen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-plattling",
+      "short": "Stadt Plattling",
+      "name": "Stadt Plattling",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-deg-2024",
+          "location": "PDF-S. 31",
+          "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Plattling",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9608, Satzart 60",
+            "extract": "09271146 · Plattling, St"
           }
         ]
       }
@@ -4469,6 +5724,1176 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-bad-toelz-wolfratshausen-mitglied-svb",
+      "source": "sparkasse-bad-toelz-wolfratshausen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 163 · PDF-S. 4",
+            "extract": "Sparkasse Bad Tölz-Wolfratshausen · Bad Tölz · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-bad-toelz-wolfratshausen-sparkasse-bad-toelz-wolfratshausen",
+      "source": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "target": "sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 42 (PDF-S. 42)",
+            "extract": "Aufgabe des Zweckverbands ist die Gewährträgerschaft für die durch die Vereinigung der Kreissparkasse Wolfratshausen mit der Sparkasse Tölzer Land umgebildete „Sparkasse Bad Tölz – Wolfratshausen“."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-bad-toelz-wolfratshausen-mitglied-svb",
+      "source": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 42 (PDF-S. 42)",
+            "extract": "Aufgabe des Zweckverbands ist die Gewährträgerschaft für die durch die Vereinigung der Kreissparkasse Wolfratshausen mit der Sparkasse Tölzer Land umgebildete „Sparkasse Bad Tölz – Wolfratshausen“."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-toelz-wolfratshausen-mitglied-zv-sparkasse-bad-toelz-wolfratshausen",
+      "source": "landkreis-bad-toelz-wolfratshausen",
+      "target": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 43 (PDF-S. 43)",
+            "extract": "Landkreis Bad Tölz Wolfratshausen · 54,0 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-bad-toelz-mitglied-zv-sparkasse-bad-toelz-wolfratshausen",
+      "source": "stadt-bad-toelz",
+      "target": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 43 (PDF-S. 43)",
+            "extract": "Stadt Bad Tölz · 19,7 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-benediktbeuern-mitglied-zv-sparkasse-bad-toelz-wolfratshausen",
+      "source": "gemeinde-benediktbeuern",
+      "target": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 43 (PDF-S. 43)",
+            "extract": "Gemeinde Benediktbeuern · 6,9 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-kochel-am-see-mitglied-zv-sparkasse-bad-toelz-wolfratshausen",
+      "source": "gemeinde-kochel-am-see",
+      "target": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 43 (PDF-S. 43)",
+            "extract": "Gemeinde Kochel am See · 6,9 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "gemeinde-lenggries-mitglied-zv-sparkasse-bad-toelz-wolfratshausen",
+      "source": "gemeinde-lenggries",
+      "target": "zv-sparkasse-bad-toelz-wolfratshausen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-toelz-2023",
+            "location": "S. 43 (PDF-S. 43)",
+            "extract": "Gemeinde Lenggries · 12,5 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-bamberg-mitglied-svb",
+      "source": "sparkasse-bamberg",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-bam-2025",
+          "location": "PDF-S. 13",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,8",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bam-2025",
+          "location": "PDF-S. 13",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,3",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 97 · PDF-S. 3",
+            "extract": "Sparkasse Bamberg · Bamberg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+    },
+    {
+      "id": "zv-sparkasse-bamberg-sparkasse-bamberg",
+      "source": "zv-sparkasse-bamberg",
+      "target": "sparkasse-bamberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-bam-2025",
+            "location": "PDF-S. 28",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Bamberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-bamberg-mitglied-svb",
+      "source": "zv-sparkasse-bamberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bam-2025",
+            "location": "PDF-S. 28",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Bamberg.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bamberg-mitglied-zv-sparkasse-bamberg",
+      "source": "landkreis-bamberg",
+      "target": "zv-sparkasse-bamberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bam-2025",
+            "location": "PDF-S. 28",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Bamberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-bamberg-mitglied-zv-sparkasse-bamberg",
+      "source": "stadt-bamberg",
+      "target": "zv-sparkasse-bamberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bam-2025",
+            "location": "PDF-S. 28",
+            "extract": "Mitglieder des Sparkassenzweckverbandes sind die Stadt und der Landkreis Bamberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-bayreuth-mitglied-svb",
+      "source": "sparkasse-bayreuth",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 172 · PDF-S. 4",
+            "extract": "Sparkasse Bayreuth · Bayreuth · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-bayreuth-sparkasse-bayreuth",
+      "source": "zv-sparkasse-bayreuth",
+      "target": "sparkasse-bayreuth",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 1 Abs. 2 · S. 987 (PDF-S. 1)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bayreuth."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-bayreuth-mitglied-svb",
+      "source": "zv-sparkasse-bayreuth",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 1 Abs. 2 · S. 987 (PDF-S. 1)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Bayreuth."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bayreuth-mitglied-zv-sparkasse-bayreuth",
+      "source": "landkreis-bayreuth",
+      "target": "zv-sparkasse-bayreuth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+            "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4125,
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "S. 993 (PDF-S. 7)",
+            "extract": "55 v.H. an den Landkreis Bayreuth und an die Stadt Pegnitz gemeinsam (hiervon entfallen auf den Landkreis Bayreuth 75 v.H. und auf die Stadt Pegnitz 25 v.H.);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bayreuth-mitglied-zv-sparkasse-bayreuth",
+      "source": "stadt-bayreuth",
+      "target": "zv-sparkasse-bayreuth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+            "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4500,
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "S. 993 (PDF-S. 7)",
+            "extract": "45 v.H. an die kreisfreie Stadt Bayreuth."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pegnitz-mitglied-zv-sparkasse-bayreuth",
+      "source": "stadt-pegnitz",
+      "target": "zv-sparkasse-bayreuth",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "§ 1 Abs. 1 · S. 987 (PDF-S. 1)",
+            "extract": "Mitglieder des Zweckverbands sind – der Landkreis Bayreuth – die kreisfreie Stadt Bayreuth und – die Stadt Pegnitz."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1375,
+        "evidence": [
+          {
+            "source": "by-bay-zv",
+            "location": "S. 993 (PDF-S. 7)",
+            "extract": "55 v.H. an den Landkreis Bayreuth und an die Stadt Pegnitz gemeinsam (hiervon entfallen auf den Landkreis Bayreuth 75 v.H. und auf die Stadt Pegnitz 25 v.H.);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-berchtesgadener-land-mitglied-svb",
+      "source": "sparkasse-berchtesgadener-land",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 235 · PDF-S. 6",
+            "extract": "Sparkasse Berchtesgadener Land · Bad Reichenhall · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-berchtesgadener-land-sparkasse-berchtesgadener-land",
+      "source": "zv-sparkasse-berchtesgadener-land",
+      "target": "sparkasse-berchtesgadener-land",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-berchtesgadener-land-mitglied-svb",
+      "source": "zv-sparkasse-berchtesgadener-land",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 2 · S. 65 (PDF-S. 2)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Berchtesgadener Land."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-berchtesgadener-land-mitglied-zv-sparkasse-berchtesgadener-land",
+      "source": "landkreis-berchtesgadener-land",
+      "target": "zv-sparkasse-berchtesgadener-land",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 7600,
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "extract": "Landkreis Berchtesgadener Land · 76 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freilassing-mitglied-zv-sparkasse-berchtesgadener-land",
+      "source": "stadt-freilassing",
+      "target": "zv-sparkasse-berchtesgadener-land",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1100,
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "extract": "Stadt Freilassing · 11 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-laufen-mitglied-zv-sparkasse-berchtesgadener-land",
+      "source": "stadt-laufen",
+      "target": "zv-sparkasse-berchtesgadener-land",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 800,
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "extract": "Stadt Laufen · 8 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-teisendorf-mitglied-zv-sparkasse-berchtesgadener-land",
+      "source": "markt-teisendorf",
+      "target": "zv-sparkasse-berchtesgadener-land",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 1 Abs. 1 · S. 65 (PDF-S. 2)",
+            "extract": "Mitglieder des Zweckverbands sind der Landkreis Berchtesgadener Land, die Städte Laufen und Freilassing sowie der Markt Teisendorf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "by-bgl-zv",
+            "location": "§ 11 Abs. 2 · S. 67 (PDF-S. 4)",
+            "extract": "Markt Teisendorf · 5 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-coburg-lichtenfels-mitglied-svb",
+      "source": "sparkasse-coburg-lichtenfels",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 167 · PDF-S. 4",
+            "extract": "Sparkasse Coburg-Lichtenfels · Coburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-coburg-lichtenfels-sparkasse-coburg-lichtenfels",
+      "source": "zv-sparkasse-coburg-lichtenfels",
+      "target": "sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist die Trägerschaft der durch die Vereinigung der Kreissparkasse Lichtenfels mit der Vereinigte Coburger Sparkassen umgebildeten Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-coburg-lichtenfels-mitglied-svb",
+      "source": "zv-sparkasse-coburg-lichtenfels",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbands ist die Trägerschaft der durch die Vereinigung der Kreissparkasse Lichtenfels mit der Vereinigte Coburger Sparkassen umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-coburg-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-coburg",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2708,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Coburg · 27,08 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-lichtenfels-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "landkreis-lichtenfels",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2350,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Lichtenfels · 23,50 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-coburg-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "landkreis-coburg",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1442,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Coburg · 14,42 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lichtenfels-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-lichtenfels",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1200,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Lichtenfels · 12,00 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-bei-coburg-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-neustadt-bei-coburg",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 729,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Neustadt bei Coburg · 7,29 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-burgkunstadt-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-burgkunstadt",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 550,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Burgkunstadt · 5,50 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-rodach-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-bad-rodach",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 521,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Bad Rodach · 5,21 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-staffelstein-mitglied-zv-sparkasse-coburg-lichtenfels",
+      "source": "stadt-bad-staffelstein",
+      "target": "zv-sparkasse-coburg-lichtenfels",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbands sind die Städte Coburg, Lichtenfels, Neustadt bei Coburg, Burgkunstadt, Bad Rodach und Bad Staffelstein sowie die Landkreise Lichtenfels und Coburg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "by-co-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Bad Staffelstein · 5,00 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-dachau-mitglied-svb",
+      "source": "sparkasse-dachau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 125 · PDF-S. 3",
+            "extract": "Sparkasse Dachau · Dachau · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-dachau-sparkasse-dachau",
+      "source": "zv-sparkasse-dachau",
+      "target": "sparkasse-dachau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Sparkasse Dachau · Zweckverband Sparkasse Dachau"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-dachau-mitglied-svb",
+      "source": "zv-sparkasse-dachau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Zweckverband Sparkasse Dachau"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dachau-mitglied-zv-sparkasse-dachau",
+      "source": "landkreis-dachau",
+      "target": "zv-sparkasse-dachau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Landkreis Dachau (66,37 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-dachau-mitglied-zv-sparkasse-dachau",
+      "source": "stadt-dachau",
+      "target": "zv-sparkasse-dachau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Große Kreisstadt Dachau (26,09 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-markt-indersdorf-mitglied-zv-sparkasse-dachau",
+      "source": "markt-markt-indersdorf",
+      "target": "zv-sparkasse-dachau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Markt Markt Indersdorf (3,54 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-altomuenster-mitglied-zv-sparkasse-dachau",
+      "source": "markt-altomuenster",
+      "target": "zv-sparkasse-dachau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 4",
+            "extract": "Markt Altomünster (4,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-deggendorf-mitglied-svb",
+      "source": "sparkasse-deggendorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 180 · PDF-S. 5",
+            "extract": "Sparkasse Deggendorf · Deggendorf · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-deggendorf-sparkasse-deggendorf",
+      "source": "zv-sparkasse-deggendorf",
+      "target": "sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-deggendorf-mitglied-svb",
+      "source": "zv-sparkasse-deggendorf",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-deggendorf-mitglied-zv-sparkasse-deggendorf",
+      "source": "landkreis-deggendorf",
+      "target": "zv-sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-deggendorf-mitglied-zv-sparkasse-deggendorf",
+      "source": "stadt-deggendorf",
+      "target": "zv-sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-hengersberg-mitglied-zv-sparkasse-deggendorf",
+      "source": "markt-hengersberg",
+      "target": "zv-sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-osterhofen-mitglied-zv-sparkasse-deggendorf",
+      "source": "stadt-osterhofen",
+      "target": "zv-sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-plattling-mitglied-zv-sparkasse-deggendorf",
+      "source": "stadt-plattling",
+      "target": "zv-sparkasse-deggendorf",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-deg-2024",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse ist der vom Landkreis Deggendorf, den Städten Deggendorf, Osterhofen und Plattling sowie dem Markt Hengersberg gebildete „Zweckverband Vereinigte Sparkassen im Landkreis Deggendorf“"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
     }
   ],
   "coverage": [
@@ -4479,7 +6904,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "14 von 55 Sparkassen erfasst, davon sieben geprüft und eingearbeitet; 33 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "21 von 55 Sparkassen erfasst, davon 14 geprüft und eingearbeitet; 48 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -4553,7 +6978,52 @@
         "sparkasse-bad-neustadt",
         "zv-sparkasse-bad-neustadt",
         "landkreis-rhoen-grabfeld",
-        "stadt-ostheim-vor-der-rhoen"
+        "stadt-ostheim-vor-der-rhoen",
+        "sparkasse-bad-toelz-wolfratshausen",
+        "zv-sparkasse-bad-toelz-wolfratshausen",
+        "landkreis-bad-toelz-wolfratshausen",
+        "stadt-bad-toelz",
+        "gemeinde-benediktbeuern",
+        "gemeinde-kochel-am-see",
+        "gemeinde-lenggries",
+        "sparkasse-bamberg",
+        "zv-sparkasse-bamberg",
+        "landkreis-bamberg",
+        "stadt-bamberg",
+        "sparkasse-bayreuth",
+        "zv-sparkasse-bayreuth",
+        "landkreis-bayreuth",
+        "stadt-bayreuth",
+        "stadt-pegnitz",
+        "sparkasse-berchtesgadener-land",
+        "zv-sparkasse-berchtesgadener-land",
+        "landkreis-berchtesgadener-land",
+        "stadt-freilassing",
+        "stadt-laufen",
+        "markt-teisendorf",
+        "sparkasse-coburg-lichtenfels",
+        "zv-sparkasse-coburg-lichtenfels",
+        "stadt-coburg",
+        "landkreis-lichtenfels",
+        "landkreis-coburg",
+        "stadt-lichtenfels",
+        "stadt-neustadt-bei-coburg",
+        "stadt-burgkunstadt",
+        "stadt-bad-rodach",
+        "stadt-bad-staffelstein",
+        "sparkasse-dachau",
+        "zv-sparkasse-dachau",
+        "landkreis-dachau",
+        "stadt-dachau",
+        "markt-markt-indersdorf",
+        "markt-altomuenster",
+        "sparkasse-deggendorf",
+        "zv-sparkasse-deggendorf",
+        "landkreis-deggendorf",
+        "stadt-deggendorf",
+        "markt-hengersberg",
+        "stadt-osterhofen",
+        "stadt-plattling"
       ],
       "evidence": [
         {
