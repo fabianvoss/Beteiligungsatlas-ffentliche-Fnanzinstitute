@@ -78,15 +78,24 @@ Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den ber
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht beim Hinweis „Ohne Mitgliedschaften gerechnet.“
 
-Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
+Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Nur wenn „Zurück“ zu einem Weg führt, steht wieder die Ansicht, aus der er stammt. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
 
 ### Weg
 
-In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution statt des Netzes den Weg: ein Stück der Karte, nur mit den Institutionen und Pfeilen dieses Wegs. Symbole, Farben und Namen sind die der Karte. Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht; eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Die obere Institution steht am Handy oben und am Rechner links; lange oder verzweigte Wege dürfen anders liegen, die Pfeile zeigen die Richtung. Darunter stehen das Ergebnis für dieses Paar und „Rechenweg“ oder „Beziehung“. Ein Tipp auf eine Zahl oder Linie öffnet die Beziehung dieses Schritts, ein Tipp auf eine Institution wählt sie wie auf der Karte. Nichts ist abgeschnitten oder verdeckt; nur ein Weg, der in keiner Anordnung ins Bild passt, lässt sich verschieben und vergrößern.
+In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution den Weg in der Karte. Sie fährt so weit heraus, dass der ganze Weg zu sehen ist. Seine Institutionen gleiten in die Reihenfolge der Schritte und leuchten, das übrige Netz bleibt blass dahinter und macht dem Weg Platz.
 
-Der Pfeil führt zum unveränderten Netz zurück. „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+- **Reihenfolge.** Jeder Schritt führt am Handy nach unten und am Rechner nach rechts, auch in verzweigten Wegen. Linien laufen kurz und kreuzen sich nur, wo es nicht anders geht.
+- **Schritte.** Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht. Eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Ein Tipp auf Linie oder Zahl öffnet die Beziehung.
+- **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Fehlen von weitem Namen oder Zahlen, sagt das ein Hinweis, und Herangehen zeigt sie. Schieben ordnet nichts neu und wählt nichts.
+- **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
+- **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
+- **Verlassen.** Ganz herausgezoomt löst sich der Weg im Himmel auf, seine Institutionen und Linien leuchten dort noch etwas heller. Wer an einer von ihnen wieder herangeht, hat ihn zurück, auch nach „Gesamtansicht“. Eine andere Ansicht schließt den Weg.
 
-Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter den Weg aus dem Netz, schließt er sich, und „Zurück“ führt gleich zum vorigen Schritt.
+`tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/picture.ts` (Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
+
+„Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
+
+Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter dem Weg einige Schritte, stellt sich der Rest neu auf. Nimmt er den Weg ganz aus dem Netz, schließt dieser sich, und „Zurück“ führt gleich zum vorigen Schritt.
 
 ## Länderübersicht
 

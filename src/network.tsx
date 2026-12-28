@@ -5,17 +5,24 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type RefObject,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
 import type { Graph } from "./atlas.ts";
 import { listen } from "./gestures.ts";
-import type { TotalNet } from "./holdings.tsx";
+import type { TotalLine, TotalNet } from "./holdings.tsx";
 import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
-import { Picture, type Drawn, type Scene } from "./picture.ts";
+import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
 import { categories } from "./symbols.ts";
-import { calculatedLines, recordedLines, type Line } from "./surroundings.ts";
+import {
+  calculatedLines,
+  recordedLines,
+  stepLines,
+  touches,
+  type Line,
+} from "./surroundings.ts";
 
 /** On a large monitor everything grows, not only the space between. */
 const enlarge = (width: number, height: number) =>
@@ -26,17 +33,24 @@ const pixels = 12e6;
 /** What the pointer or the keyboard is on, told beside it. */
 type Hint = Point & { text: string };
 
-/** The height of the note below the net on a phone, as in share.css. */
+/** The height of the note below the net on a phone, --note in style.css. */
 const note = 28;
 
-const touches = (id: string) => (line: Line) =>
-  line.source === id || line.target === id;
+/** So much of the map the result of a way covers, if there is one. */
+const covered = (result: HTMLElement | null | undefined, map: HTMLElement) => {
+  if (!result) return;
+  const [above, below] = [result, map].map((el) => el.getBoundingClientRect());
+  const scale = enlarge(map.clientWidth, map.clientHeight);
+  return (below.bottom - above.top) / scale;
+};
 
 export function Network({
   full,
   graph,
   navigation,
   holdings,
+  way,
+  result,
   select,
 }: {
   /** The whole net. The sky shows it, whatever a filter hides. */
@@ -46,6 +60,10 @@ export function Network({
   navigation: Navigation;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
+  /** The way that stands in it, from an owner down to what it holds. */
+  way?: TotalLine;
+  /** What it comes to stands on the map, which leaves it free. */
+  result?: RefObject<HTMLElement | null>;
   select: (id: string) => void;
 }) {
   const { view, history, standing } = navigation;
@@ -65,32 +83,64 @@ export function Network({
   const own = useMemo(
     () =>
       focus
-        ? (holdings ? calculatedLines(holdings) : recorded).filter(
-            touches(focus),
+        ? (holdings ? calculatedLines(holdings) : recorded).filter((line) =>
+            touches(line, focus),
           )
         : [],
     [focus, holdings, recorded],
   );
 
+  const steps = useMemo(() => way?.steps && stepLines(way.steps), [way]);
+
   /** Whoever has a line, recorded or calculated. */
   const linked = useMemo(
     () =>
       new Set(
-        [...full.relationships, ...own].flatMap((r) => [r.source, r.target]),
+        [...full.relationships, ...own, ...(steps ?? [])].flatMap((r) => [
+          r.source,
+          r.target,
+        ]),
       ),
-    [full, own],
+    [full, own, steps],
   );
 
+  /** Whoever opened a way by keyboard comes back to where they were. */
+  const opener = useRef<{ label: string; focus?: string }>(undefined);
+  function openWay(line: { source: string; target: string }) {
+    const label = document.activeElement
+      ?.closest(".overlay button")
+      ?.getAttribute("aria-label");
+    opener.current = label ? { label, focus } : undefined;
+    navigation.openWay(line);
+  }
+  useEffect(() => {
+    if (way || !opener.current) return;
+    const { label, focus: before } = opener.current;
+    // Someone on the way was chosen, and "Zurück" still leads to it.
+    if (focus !== before && history.some((stop) => stop.way)) return;
+    opener.current = undefined;
+    const { activeElement } = document;
+    if (focus !== before || !activeElement?.matches("body, .back")) return;
+    [...viewport.current!.querySelectorAll<HTMLElement>(".overlay button")]
+      .find((el) => el.getAttribute("aria-label") === label)
+      ?.focus({ preventScroll: true });
+    // Only once the net rests, not already when the way closes.
+  }, [scene]);
+
   const openLine = (line: Line) =>
-    line.recorded ? select(line.recorded) : navigation.openWay(line);
-  /** A neighbor in a calculated view opens its way instead of taking the focus. */
+    line.recorded ? select(line.recorded) : openWay(line);
+  /**
+   * A neighbor in a calculated view opens its way instead of taking the focus.
+   * On a way each one takes it.
+   */
   const choose = (id: string) => {
-    const way =
+    const onward =
+      !way &&
       id !== focus &&
       holdings?.lines.find(
         (l) => l.steps && (l.source === id || l.target === id),
       );
-    if (way) navigation.openWay(way);
+    if (onward) openWay(onward);
     else navigation.focus(id);
   };
   const act = useRef({ openLine, choose, zoomed: navigation.zoomed });
@@ -125,14 +175,29 @@ export function Network({
         devicePixelRatio,
         Math.sqrt(pixels / (width * height)),
       );
-      drawn.resize(width / scale, height / scale, ratio * scale);
+      const foot = covered(result?.current, el);
+      drawn.resize(width / scale, height / scale, ratio * scale, foot);
     });
     observer.observe(el);
     const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });
+    /** Beneath the result of a way nothing is tapped that one hardly sees. */
+    const covers = ({ x, y }: Point) => {
+      if (!result?.current) return false;
+      const map = el.getBoundingClientRect();
+      const box = result.current.getBoundingClientRect();
+      const at = { x: x + map.x, y: y + map.y };
+      return (
+        at.x >= box.left &&
+        at.x <= box.right &&
+        at.y >= box.top &&
+        at.y <= box.bottom
+      );
+    };
     const stop = listen(el, {
       move: (factor, from, to) => drawn.move(factor, inside(from), inside(to)),
       hold: (held) => drawn.hold(held),
       press(at, target) {
+        if (covers(at)) return () => {};
         const hit = drawn.hit(inside(at));
         if (hit)
           return () =>
@@ -143,7 +208,7 @@ export function Network({
         return button ? () => button.click() : undefined;
       },
       hover(at) {
-        const hit = at && drawn.hit(inside(at));
+        const hit = at && !covers(at) && drawn.hit(inside(at));
         el.style.cursor = hit ? "pointer" : "";
         setHint(
           !hit
@@ -182,10 +247,14 @@ export function Network({
           holdings && matchMedia(`(max-width: ${phoneWidth}px)`).matches
             ? note
             : 0,
+        way: steps && {
+          lines: steps,
+          foot: covered(result?.current, viewport.current!) ?? 0,
+        },
       },
       aim,
     );
-  }, [view, recorded, own, history, holdings]);
+  }, [view, recorded, own, history, holdings, steps]);
   useEffect(
     () => () => {
       known.current = undefined;
@@ -211,6 +280,58 @@ export function Network({
     width: 100 / scale + "%",
     height: 100 / scale + "%",
   };
+  /* A button on each symbol and figure. On a way, its own come first. */
+  const planet = ({ id, x, y, size, symbol, pale, name }: Placed) => (
+    <button
+      key={id}
+      // The two others only tell the tests what is drawn.
+      className={"planet" + (symbol ? "" : " point") + (pale ? " fade" : "")}
+      style={{ left: x, top: y, width: size, height: size }}
+      aria-label={
+        byId.get(id)!.short +
+        (linked.has(id) ? "" : ", noch ohne erfasste Beziehungen")
+      }
+      aria-pressed={id === scene!.focus}
+      onClick={() => choose(id)}
+      onFocus={() => setHint(picture.current!.hint(id))}
+      onBlur={() => setHint(undefined)}
+    >
+      {name && (
+        <span
+          style={{
+            ...style(name),
+            left: name.left - x + size / 2,
+            top: name.top - y + size / 2,
+            textAlign: name.align,
+          }}
+        >
+          {name.lines.join("\n")}
+        </span>
+      )}
+    </button>
+  );
+  const quote = ({ line, box, figure, own }: Drawn) => (
+    <button
+      key={line.id}
+      className={
+        "quote" + (figure ? "" : " unlabeled") + (own ? "" : " beyond")
+      }
+      style={style(box)}
+      aria-label={line.name}
+      onClick={() => openLine(line)}
+      onFocus={() =>
+        setHint({
+          x: (box.left + box.right) / 2,
+          y: box.top,
+          text: line.name,
+        })
+      }
+      onBlur={() => setHint(undefined)}
+    >
+      {figure &&
+        [line.before, line.value, line.after].filter(Boolean).join(" ")}
+    </button>
+  );
   return (
     <>
       <div
@@ -228,66 +349,26 @@ export function Network({
         </div>
         <canvas ref={above} aria-hidden="true" />
         <div className="overlay" style={size}>
-          {institutions.map(({ id, x, y, size, symbol, pale, name }) => (
-            <button
-              key={id}
-              // The two others only tell the tests what is drawn.
-              className={
-                "planet" + (symbol ? "" : " point") + (pale ? " fade" : "")
-              }
-              style={{ left: x, top: y, width: size, height: size }}
-              aria-label={
-                byId.get(id)!.short +
-                (linked.has(id) ? "" : ", noch ohne erfasste Beziehungen")
-              }
-              aria-pressed={id === scene!.focus}
-              onClick={() => choose(id)}
-              onFocus={() => setHint(picture.current!.hint(id))}
-              onBlur={() => setHint(undefined)}
-            >
-              {name && (
-                <span
-                  style={{
-                    ...style(name),
-                    left: name.left - x + size / 2,
-                    top: name.top - y + size / 2,
-                    textAlign: name.align,
-                  }}
-                >
-                  {name.lines.join("\n")}
-                </span>
-              )}
-            </button>
-          ))}
-          {lines.map(({ line, box, figure, own }) => (
-            <button
-              key={line.id}
-              className={
-                "quote" + (figure ? "" : " unlabeled") + (own ? "" : " beyond")
-              }
-              style={style(box)}
-              aria-label={line.name}
-              onClick={() => openLine(line)}
-              onFocus={() =>
-                setHint({
-                  x: (box.left + box.right) / 2,
-                  y: box.top,
-                  text: line.name,
-                })
-              }
-              onBlur={() => setHint(undefined)}
-            >
-              {figure &&
-                [line.before, line.value, line.after].filter(Boolean).join(" ")}
-            </button>
-          ))}
+          {way
+            ? [
+                ...institutions.filter((n) => !n.pale).map(planet),
+                ...lines.filter((l) => l.own).map(quote),
+                ...institutions.filter((n) => n.pale).map(planet),
+                ...lines.filter((l) => !l.own).map(quote),
+              ]
+            : [...institutions.map(planet), ...lines.map(quote)]}
           {hint && (
             <Tooltip {...hint} viewport={viewport.current!} scale={scale} />
           )}
         </div>
         {scene?.unnamed && (
-          <p className="dense-hint">
-            Vergrößern zeigt mehr Namen, das Profil alle Verbindungen.
+          <p
+            className="dense-hint"
+            style={way && { bottom: scene.foot * scale }}
+          >
+            {way
+              ? "Vergrößern zeigt alle Namen und Anteile."
+              : "Vergrößern zeigt mehr Namen, das Profil alle Verbindungen."}
           </p>
         )}
       </div>
@@ -300,19 +381,19 @@ export function Network({
               {c.label}
             </span>
           ))}
-        {holdings && (
+        {holdings && !way && (
           <span>
             <i className="dashes solid" />
             Durchgezogen: unmittelbar
           </span>
         )}
-        {holdings && (
+        {holdings && !way && (
           <span>
             <i className="dashes" />
             Gestrichelt: ganz oder teilweise mittelbar
           </span>
         )}
-        {own.some((line) => line.style === "unproven") && (
+        {!way && own.some((line) => line.style === "unproven") && (
           <span>
             <i className="dashes dots" />
             Gepunktet: nicht belegt

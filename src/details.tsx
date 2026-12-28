@@ -532,10 +532,11 @@ function Help() {
       </p>
       <p>
         Tippe auf eine Linie, eine Prozentzahl oder die Institution an ihrem
-        Ende: Statt des Netzes steht dort der Weg von oben nach unten. „Zurück“
-        führt ins Netz, „Rechenweg“ zeigt die Rechnung mit den Nachweisen. Die
-        Rechnung nach Vermögen lässt sich auch im Profil unter „Mittelbare
-        Beteiligungen“ öffnen.
+        Ende: Der ganze Weg ordnet sich in der Reihenfolge seiner Schritte, das
+        übrige Netz steht blass dahinter. Eine Institution des Wegs öffnet ihr
+        Netz, „Zurück“ führt wieder zum Weg und von dort ins Netz, „Rechenweg“
+        zeigt die Rechnung mit den Nachweisen. Die Rechnung nach Vermögen lässt
+        sich auch im Profil unter „Mittelbare Beteiligungen“ öffnen.
       </p>
       <h3>Profile und Nachweise</h3>
       <p>

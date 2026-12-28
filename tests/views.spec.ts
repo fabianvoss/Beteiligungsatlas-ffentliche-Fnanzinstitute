@@ -1,12 +1,14 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { pathToFileURL } from "node:url";
 import {
+  onWay,
   phone,
   settled,
   show,
   sightButton,
   toggleFilters,
+  wayResult,
   zoom,
 } from "./controls.ts";
 
@@ -26,15 +28,24 @@ const figure = (page: Page, from: string) =>
   net(page).getByRole("button", { name: `${from} → ${oldenburg} · ` });
 const link = (page: Page, from: string, to: string) =>
   net(page).getByRole("button", { name: `${from} → ${to} · ` });
-const anyWay = (page: Page) => page.getByRole("region", { name: /^Weg von / });
 const way = (page: Page) =>
   page.getByRole("region", { name: `Weg von Brandkasse Hannover zu ` });
-/** The institutions of a way, as they stand on the map: top down or rightwards. */
-const institutions = (region: Locator) => region.locator("button.planet");
-const names = (region: Locator) =>
-  institutions(region).evaluateAll((all) =>
-    all.map((el) => el.getAttribute("aria-label")),
+/** The institutions of the way as they stand on the map: top down or rightwards. */
+const names = async (page: Page) => {
+  await settled(page);
+  const along = phone(page) ? ("top" as const) : ("left" as const);
+  return onWay(page).evaluateAll(
+    (all, along) =>
+      all
+        .map((el) => ({
+          name: el.getAttribute("aria-label"),
+          at: el.getBoundingClientRect()[along],
+        }))
+        .sort((a, b) => a.at - b.at)
+        .map(({ name }) => name),
+    along,
   );
+};
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -86,8 +97,8 @@ test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", as
   ]) {
     await target.click();
     // From the top down, with every institution between.
-    await expect(institutions(way(page))).toHaveCount(3);
-    expect(await names(way(page))).toEqual([
+    await expect(way(page)).toBeVisible();
+    expect(await names(page)).toEqual([
       "Brandkasse Hannover",
       "Landesbrandkasse Oldenburg",
       oldenburg,
@@ -233,10 +244,9 @@ test("Die Treuhand steht nicht am Wert, aber im Namen der Linie, im Weg und im R
     const height = (await hint.boundingBox())!.height;
     expect(height).toBeLessThan(phone(page) ? 25 : 34);
     await share.click();
-    await expect(institutions(anyWay(page))).toHaveCount(3);
-    expect(await names(anyWay(page))).toEqual([fund, "FIDES Gamma", "NORD/LB"]);
+    expect(await names(page)).toEqual([fund, "FIDES Gamma", "NORD/LB"]);
     // The trust is a line of its own without a figure.
-    const trust = anyWay(page).getByRole("button", {
+    const trust = net(page).getByRole("button", {
       name: `${fund} → FIDES Gamma · Treuhand`,
     });
     await expect(trust).toHaveText("");
@@ -255,13 +265,13 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
   await open(page, "LBBW");
   await show(page, "Vermögen");
   await link(page, "Land Baden-Württemberg", "LBBW").click();
-  await expect(anyWay(page)).toContainText(
+  await expect(wayResult(page)).toContainText(
     "Die Zahl im Netz gilt ohne den Teil über Landesbeteiligungen BW, der dort eigens steht.",
   );
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await link(page, "SVBW", "LBBW").click();
-  await expect(anyWay(page)).toBeVisible();
-  await expect(anyWay(page)).not.toContainText("ohne den Teil");
+  await expect(wayResult(page)).toBeVisible();
+  await expect(wayResult(page)).not.toContainText("ohne den Teil");
 });
 
 test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den Stimmen", async ({
@@ -270,7 +280,11 @@ test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den St
   await open(page, "Landkreis Leer");
   await show(page, "Einfluss");
   await link(page, "Landkreis Leer", "Zweckverband LeerWittmund").click();
-  await expect(anyWay(page)).toContainText("7/18 (38,89 %)");
+  await expect(wayResult(page)).toContainText("38,89 %");
+  await settled(page);
+  await expect(
+    link(page, "Landkreis Leer", "Zweckverband LeerWittmund"),
+  ).toHaveText("7/18 (38,89 %)");
   await page.getByRole("button", { name: "Rechenweg" }).click();
   const panel = page.getByRole("dialog");
   await expect(panel).toContainText(
@@ -291,22 +305,21 @@ test("Auch ein Träger mit offenem Anteil öffnet den Weg, der zur Beziehung fü
   for (const sight of ["Einfluss", "Vermögen"] as const) {
     await show(page, sight);
     await net(page).getByRole("button", { name: owner, exact: true }).click();
-    await expect(institutions(anyWay(page))).toHaveCount(2);
-    expect(await names(anyWay(page))).toEqual([owner, "Brandkasse Hannover"]);
+    expect(await names(page)).toEqual([owner, "Brandkasse Hannover"]);
     await expect(
-      anyWay(page).getByRole("button", {
+      net(page).getByRole("button", {
         name: `${owner} → Brandkasse Hannover · `,
       }),
     ).toHaveText("offen");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Brandkasse Hannover",
     );
-    await anyWay(page).getByRole("button", { name: "Beziehung" }).click();
+    await wayResult(page).getByRole("button", { name: "Beziehung" }).click();
     const panel = page.getByRole("dialog");
     await expect(panel).toContainText("Trägerschaft");
     await panel.getByRole("button", { name: "Schließen" }).click();
     await page.getByRole("button", { name: "Zurück", exact: true }).click();
-    await expect(anyWay(page)).toHaveCount(0);
+    await expect(wayResult(page)).toHaveCount(0);
   }
 });
 
@@ -340,12 +353,12 @@ test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", asyn
   await open(page, "NORD/LB");
   await show(page, "Vermögen");
   await link(page, "Land Niedersachsen", "NORD/LB").click();
-  await expect(anyWay(page)).toBeVisible();
+  await expect(wayResult(page)).toBeVisible();
   await toggleFilters(page);
   await page
     .getByRole("checkbox", { name: "Kapitalbeteiligung", exact: true })
     .uncheck();
-  await expect(anyWay(page)).toHaveCount(0);
+  await expect(wayResult(page)).toHaveCount(0);
   await toggleFilters(page);
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helaba");

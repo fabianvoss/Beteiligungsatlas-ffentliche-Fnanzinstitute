@@ -756,7 +756,7 @@ test("Der Knopf und die Zahlen lassen sich mit der Tastatur bedienen", async ({
   const share = figure("Freistaat Bayern", "BayernLB");
   await share.focus();
   await page.keyboard.press("Enter");
-  // The way takes the place of the net and leads on to the calculation.
+  // The way stands in the net and leads on to the calculation.
   const onward = page.getByRole("button", { name: "Rechenweg" });
   await expect(onward).toBeFocused();
   await page.keyboard.press("Enter");

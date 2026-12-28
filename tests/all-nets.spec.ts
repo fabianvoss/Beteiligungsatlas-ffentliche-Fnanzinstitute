@@ -50,6 +50,55 @@ for (const [name, view, parts] of views)
       expect(flaws).toEqual([]);
     });
 
+/** The room for a way on the same screens, where a long name takes two lines. */
+const wayScreen = (page: Page) =>
+  phone(page) ? { width: 393, height: 538 } : screen(page);
+/** So much of it the result covers, and with a sentence above it. */
+const result = (page: Page) =>
+  phone(page) ? { foot: 103, sentence: 34 } : { foot: 79, sentence: 19 };
+for (const [name, view, parts] of [
+  ["Einfluss", "influence", 10],
+  ["Vermögen", "assets", 10],
+] as const)
+  for (let part = 0; part < parts; part++)
+    test(`Jeder Weg steht vollständig und lesbar in der Karte: ${name}, Teil ${part + 1}`, async ({
+      page,
+    }) => {
+      const { count, found } = await page.evaluate(
+        async ([size, view, part, parts, result]) => {
+          const map = await window.openMap(size);
+          return map.ways(
+            map.ids.filter((_, i) => i % parts === part),
+            view,
+            result,
+          );
+        },
+        [wayScreen(page), view, part, parts, result(page)] as const,
+      );
+      expect(count).toBeGreaterThan(100);
+      expect(found).toEqual([]);
+    });
+
+test("Ganz herausgezoomt löst sich ein Weg auf, an jeder seiner Institutionen holt Heranzoomen ihn zurück", async ({
+  page,
+}) => {
+  for (const [from, to] of [
+    ["Sparkasse Saarbrücken", "BBS Saarland"],
+    ["Land Niedersachsen", "NORD/LB"],
+  ] as const)
+    for (const step of [1.05, 1.5])
+      expect(
+        await page.evaluate(
+          async ([size, from, to, foot, step]) => {
+            const map = await window.openMap(size);
+            return map.dissolved(from, to, "assets", foot, step);
+          },
+          [wayScreen(page), from, to, result(page).foot, step] as const,
+        ),
+        `${from} → ${to}, ${step}`,
+      ).toEqual([]);
+});
+
 for (const count of [undefined, 1300])
   test(`Ganz nah hat jede Institution Zeichen und Namen${count ? ", auch wenn es 1.300 sind" : ""}`, async ({
     page,

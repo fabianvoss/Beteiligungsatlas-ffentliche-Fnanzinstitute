@@ -1,10 +1,16 @@
 // The map without the page around it, on a clock of its own: it comes to rest at
 // once, so that every net can be looked at.
-import { recordedLines, calculatedLines } from "../src/surroundings.ts";
+import {
+  recordedLines,
+  calculatedLines,
+  stepLines,
+  touches,
+} from "../src/surroundings.ts";
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
-import type { Rect } from "../src/point.ts";
+import type { Point, Rect } from "../src/point.ts";
+import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
@@ -50,8 +56,10 @@ async function open({ width, height, count }: Survey) {
   const picture = new Picture(below, above, full, {
     moving() {},
     rest: (next) => (scene = next),
-    focused() {},
+    focused: (id) => zoomed(id),
   });
+  /** What the page does when zooming leaves the selection or finds it again. */
+  let zoomed: (id?: string) => void = () => {};
   const sprites = await loadSprites();
   rest(() => {
     picture.show({ recorded, own: [] }, "home");
@@ -155,6 +163,164 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /**
+     * Every way that opens from the nets of these institutions. Between the
+     * same two another way can lead in another net, so each net counts.
+     */
+    ways(
+      ids: string[],
+      view: Exclude<View, "direct">,
+      /** What the result covers, and how much more with a sentence above it. */
+      result: { foot: number; sentence: number },
+    ) {
+      const found: string[] = [];
+      let count = 0;
+      const down = width <= height;
+      for (const id of ids) {
+        const sight = sightNets(id, [])?.[view];
+        if (!sight) continue;
+        const own = calculatedLines(sight.net);
+        for (const { source, target, steps, stake } of sight.net.lines) {
+          if (!steps) continue;
+          count++;
+          const foot =
+            result.foot + (stake?.elsewhere.length ? result.sentence : 0);
+          const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
+          const lines = stepLines(steps);
+          const all = new Set(steps.flatMap((s) => [s.from, s.to]));
+          const shown = { recorded, focus: id, own, calculated: true };
+          rest(() => picture.show({ ...shown, way: { lines, foot } }, "home"));
+          const places = new Map(scene.institutions.map((n) => [n.id, n]));
+          for (const member of all) {
+            const place = places.get(member);
+            const say = (what: string) =>
+              found.push(at + short.get(member) + " " + what);
+            if (!place) {
+              say("fehlt");
+              continue;
+            }
+            const { x, y, symbol, pale, name } = place;
+            if (!symbol || pale) say("ist nicht hervorgehoben");
+            if (!name && !scene.unnamed) say("ohne Namen");
+            if (x < 16 || y < 16 || x > width - 16 || y > height - foot - 16)
+              say("steht am Rand");
+            const hit = picture.hit({ x, y });
+            if (!hit || !("institution" in hit) || hit.institution !== member)
+              say("ist nicht zu treffen");
+          }
+          // The order can be seen: every step leads on.
+          for (const { from, to } of steps) {
+            const [a, b] = [places.get(from), places.get(to)];
+            if (a && b && (down ? a.y >= b.y : a.x >= b.x))
+              found.push(`${at}${short.get(from)} → ${short.get(to)} zurück`);
+          }
+          const complete = () => {
+            const drawn = new Map(scene.lines.map((l) => [l.line, l]));
+            for (const line of lines) {
+              const l = drawn.get(line);
+              if (!l) found.push(at + line.name + " fehlt");
+              else if (line.value && !l.figure && !scene.unnamed)
+                found.push(at + line.name + " ohne Zahl");
+            }
+          };
+          complete();
+          /** No step runs through the name or the figure of another. */
+          const free = () => {
+            const steps = scene.lines.filter((l) => l.own);
+            const texts = [
+              ...scene.institutions.flatMap(({ id, name }) =>
+                name && all.has(id)
+                  ? [{ what: short.get(id)!, box: name, ends: [id] }]
+                  : [],
+              ),
+              ...steps.flatMap(({ line, figure, box }) =>
+                figure ? [{ what: line.name, box, line }] : [],
+              ),
+            ];
+            for (const { line, from, to } of steps)
+              for (const { what, box, ...of } of texts) {
+                const own =
+                  "line" in of
+                    ? of.line === line
+                    : of.ends.some((id) => touches(line, id));
+                if (!own && within(from, to, box))
+                  found.push(`${at}${line.name} durch ${what}`);
+              }
+          };
+          free();
+          found.push(...flaws(foot).map((flaw) => at + flaw));
+          // From closer up everything carries its name, and moving the picture
+          // rearranges nothing.
+          if (!scene.unnamed) continue;
+          const middle = { x: width / 2, y: (height - foot) / 2 };
+          for (let i = 0; i < 20 && scene.unnamed; i++)
+            rest(() => picture.move(1.1, middle));
+          // Names at the edge would be cut off, and a figure stands anywhere on
+          // its line.
+          const near = ({ x, y }: Point) =>
+            x > 130 && x < width - 130 && y > 60 && y < height - foot - 60;
+          for (const n of scene.institutions)
+            if (all.has(n.id) && !n.name && near(n))
+              found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
+          for (const { line, from, to, figure, own } of scene.lines)
+            if (own && line.value && !figure && near(from) && near(to))
+              found.push(at + "nah: " + line.name + " ohne Zahl");
+          free();
+          found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+        }
+      }
+      return { count, found };
+    },
+    /**
+     * Zooms out of a way until it dissolves, then in again at each of its
+     * institutions in the sky. Tells where that didn't bring it back.
+     */
+    dissolved(
+      from: string,
+      to: string,
+      view: Exclude<View, "direct">,
+      foot: number,
+      step: number,
+    ) {
+      const id = full.institutions.find((n) => n.short === from)!.id;
+      const { net } = sightNets(id, [])![view]!;
+      const { steps } = net.lines.find((l) => short.get(l.target) === to)!;
+      const own = calculatedLines(net);
+      const way = { lines: stepLines(steps!), foot };
+      const members = [...new Set(steps!.flatMap((s) => [s.from, s.to]))];
+      const chosen = { recorded, focus: id, own, calculated: true, way };
+      let focus: string | undefined = id;
+      zoomed = (next) => {
+        focus = next;
+        picture.show(next ? chosen : { recorded, own: [] }, "here");
+      };
+      const middle = { x: width / 2, y: height / 2 };
+      const lost: string[] = [];
+      for (const member of members) {
+        rest(() => picture.show(chosen, "home"));
+        focus = id;
+        for (let i = 0; i < 30 && focus; i++)
+          rest(() => picture.move(0.8, middle));
+        if (focus) return ["löst sich nicht auf"];
+        let star: Point | undefined;
+        for (let y = 0; y < height && !star; y += 3)
+          for (let x = 0; x < width && !star; x += 3) {
+            const hit = picture.hit({ x, y });
+            if (hit && "institution" in hit && hit.institution === member)
+              star = { x, y };
+          }
+        const whole = () => {
+          const shown = new Map(scene.institutions.map((n) => [n.id, n]));
+          return !!focus && members.every((m) => shown.get(m)?.pale === false);
+        };
+        // A trackpad zooms in small steps, a button in large ones.
+        for (let i = 0; star && i < 60 && !whole(); i++)
+          rest(() => picture.move(step, star));
+        if (!whole()) lost.push(short.get(member)!);
+      }
+      zoomed = () => {};
+      return lost;
     },
     /** How many institutions the sky shows at first. */
     stars() {

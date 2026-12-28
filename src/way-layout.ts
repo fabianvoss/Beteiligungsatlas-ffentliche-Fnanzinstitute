@@ -1,107 +1,123 @@
-// Wo die Institutionen, Namen, Linien und Prozentzahlen eines Wegs stehen
-// (#116), alles in Pixeln ab der linken oberen Ecke. Die Institutionen stehen
-// in Stufen, die obere vor allen, an denen sie beteiligt ist. Blöcke aus Symbol
-// und Name stehen nur in den Stufen, Linien wechseln die Höhe nur dazwischen:
-// So kreuzt keine Linie einen Namen. Gemessen wird mit `measure`, damit die
-// Rechnung ohne Browser prüfbar ist.
-import type { Point } from "./point.ts";
+// Where the institutions of a way stand on the map: in steps, the owner before
+// all it holds a share in. Every line is straight. Whoever a line passes by
+// makes room for it to the side, so that no line needs a detour.
+//
+// All measures are map pixels at zoom 1. There, everything has its room. A long
+// way takes as much of the map as it needs, and is seen from further away.
+import type { Point, Rect } from "./point.ts";
 
-export type WayBox = Point & { width: number; height: number };
-export type Measure = (text: string, size: number) => number;
-export type Direction = "down" | "right";
-export type WayName = WayBox & {
-  lines: string[];
-  align: "left" | "center" | "right";
-};
-export type WayLine = {
-  from: string;
-  to: string;
-  points: Point[];
-  /** Where the figure stands, or else where the line is tapped. */
-  figure?: WayBox;
-  target?: WayBox;
-};
-export type WayLayout = {
-  direction: Direction;
-  /** Whether all is in the picture. If not, it is moved and zoomed. */
-  fits: boolean;
+/** An institution with half its symbol and what its name takes up. */
+type WayNode = {
+  id: string;
+  radius: number;
   width: number;
   height: number;
-  /** The size of a symbol. */
-  symbol: number;
-  symbols: Map<string, Point>;
-  names: Map<string, WayName>;
-  lines: WayLine[];
 };
-type Node = { id: string; name: string };
-type Edge = { from: string; to: string; figure?: string };
-type Area = { width: number; height: number };
+/** A step, with how wide its figure is if it has one. */
+type WayEdge = { from: string; to: string; figure?: number };
+/** Where a name stands beside its symbol: right, left, below or above. */
+export type Side = 0 | 1 | 2 | 3;
+export type WayLayout = {
+  /** The institutions, the owner first, with the sides of their names. */
+  places: Map<string, Point & { side: Side }>;
+  /** What all of it takes up. */
+  box: Rect;
+  /** The zoom at which all of it is in the picture. */
+  zoom: number;
+  /** What is in the middle of the picture then. */
+  middle: Point;
+};
+type Area = {
+  width: number;
+  height: number;
+  /** From top to bottom, otherwise from left to right. */
+  down: boolean;
+};
 
-/** Sizes as on the map where many institutions stand close, see style.css. */
-export const wayMetrics = (width: number) =>
-  width <= 880
-    ? { symbol: 36, font: 12, line: 14, figureFont: 11, figure: 16 }
-    : { symbol: 44, font: 14, line: 17, figureFont: 12, figure: 17 };
-type Metrics = ReturnType<typeof wayMetrics>;
+const gap = 3;
+export const nameBox = (
+  { x, y }: Point,
+  side: Side,
+  radius: number,
+  width: number,
+  height: number,
+): Rect => {
+  const reach = radius + gap;
+  const left =
+    side === 0 ? x + reach : side === 1 ? x - reach - width : x - width / 2;
+  const top =
+    side === 2 ? y + reach : side === 3 ? y - reach - height : y - height / 2;
+  return { left, top, right: left + width, bottom: top + height };
+};
 
-/** A generous estimate of the width of a text in the font of the atlas. */
-export const estimateWidth: Measure = (text, size) =>
-  [...text].reduce(
-    (sum, c) =>
-      sum +
-      (/[ .,:;'|!()ijlIft\-/]/.test(c)
-        ? 0.42
-        : /[mwMW%]/.test(c)
-          ? 0.95
-          : /\p{Lu}/u.test(c)
-            ? 0.74
-            : 0.61),
-    0,
-  ) * size;
+/** How deep two boxes lie in each other, with some room around them. */
+const depth = (a: Rect, b: Rect, room: number) =>
+  Math.min(
+    Math.min(a.right, b.right) - Math.max(a.left, b.left),
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top),
+  ) + room;
 
-/** Where the parts of long compounds meet. */
-const joints =
-  /(?<=Sparkassen|Landes|Beteiligungs|Regional|verbands|Versicherungs|Sicherungs|Kapital|Vermögens|Gebäude|Lebens|Universitäts|Münchhausen|Wirtschafts|Nordwest|Kyffhäuser|Erzgebirgs|Burgenland|Mittel|Nieder|Grubenhagen|Guderhand|Immobilien|Bürgschafts|Kreis|Stadt|Salzland|Ostsee|Braunschweig|Mecklenburg)(?=\p{L}{4})/u;
-
-/** The name in lines of at most `width`, or nothing if a part is wider. */
-function wrap(name: string, width: number, size: number, measure: Measure) {
-  const lines: string[] = [];
-  let line = "";
-  for (const [i, word] of name.split(" ").entries()) {
-    const spaced = i ? " " : "";
-    if (measure(line + spaced + word, size) <= width) {
-      line += spaced + word;
-      continue;
-    }
-    // Break after a hyphen or where a compound is joined.
-    const parts = word
-      .split(/(?<=-)|\u00ad/)
-      .flatMap((part) =>
-        measure(part, size) <= width ? [part] : part.split(joints),
-      );
-    if (measure(word, size) <= width) {
-      if (line) lines.push(line);
-      line = word;
-      continue;
-    }
-    let gap = spaced;
-    for (const [j, part] of parts.entries()) {
-      const hyphen = j < parts.length - 1 && !part.endsWith("-") ? "-" : "";
-      if (measure(line + gap + part + hyphen, size) <= width)
-        line += gap + part;
-      else {
-        if (line) lines.push(gap || line.endsWith("-") ? line : line + "-");
-        if (measure(part + hyphen, size) > width) return;
-        line = part;
-      }
-      gap = "";
-    }
+/** How much of a line lies in a box, from 0 to 1. */
+export function within(a: Point, b: Point, r: Rect, room = 0) {
+  // Mostly it is nowhere near.
+  if (
+    Math.max(a.x, b.x) < r.left - room ||
+    Math.min(a.x, b.x) > r.right + room ||
+    Math.max(a.y, b.y) < r.top - room ||
+    Math.min(a.y, b.y) > r.bottom + room
+  )
+    return 0;
+  let from = 0,
+    to = 1;
+  const dx = b.x - a.x,
+    dy = b.y - a.y;
+  if (dx) {
+    const s = (r.left - room - a.x) / dx,
+      t = (r.right + room - a.x) / dx;
+    from = Math.max(from, Math.min(s, t));
+    to = Math.min(to, Math.max(s, t));
   }
-  return [...lines, line];
+  if (dy) {
+    const s = (r.top - room - a.y) / dy,
+      t = (r.bottom + room - a.y) / dy;
+    from = Math.max(from, Math.min(s, t));
+    to = Math.min(to, Math.max(s, t));
+  }
+  return Math.max(0, to - from);
+}
+
+/** On which side of a line a point lies, by its sign. */
+const turn = (a: Point, b: Point, p: Point) =>
+  (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+const crossing = (a: Point, b: Point, c: Point, d: Point) =>
+  turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
+
+const figureHeight = 14;
+/** Along a line, in which order a figure looks for its place. */
+const figureSteps = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7];
+/** The figure on a line where it covers nothing and no other line runs. */
+export function figurePlace(
+  from: Point,
+  to: Point,
+  width: number,
+  free: (box: Rect) => boolean,
+  first?: number,
+) {
+  for (const t of first === undefined ? figureSteps : [first, ...figureSteps]) {
+    const x = from.x + (to.x - from.x) * t,
+      y = from.y + (to.y - from.y) * t;
+    const box = {
+      left: x - width / 2,
+      right: x + width / 2,
+      top: y - figureHeight / 2,
+      bottom: y + figureHeight / 2,
+    };
+    if (free(box)) return { t, box };
+  }
 }
 
 /** The longest way from the top, cut off where holdings run in a circle. */
-function levelsOf(ids: string[], edges: Edge[], late: boolean) {
+function levelsOf(ids: string[], edges: WayEdge[], late: boolean) {
   const known = new Map<string, number>();
   const level = (id: string, seen: Set<string>): number =>
     known.get(id) ??
@@ -113,7 +129,7 @@ function levelsOf(ids: string[], edges: Edge[], late: boolean) {
     );
   for (const id of ids) known.set(id, level(id, new Set()));
   if (late)
-    // Whoever is held by others moves down, right above what it holds.
+    // Whoever is held by others moves on, right before what it holds.
     for (const id of [...ids].sort((a, b) => known.get(b)! - known.get(a)!)) {
       const below = edges.filter((e) => e.from === id).map((e) => e.to);
       if (below.length && edges.some((e) => e.to === id))
@@ -128,484 +144,447 @@ function levelsOf(ids: string[], edges: Edge[], late: boolean) {
   return known;
 }
 
-/** A place in a level: an institution, or the lane of lines that pass it. */
-type Slot = { key: string; id?: string };
-
 /** A level with more than `most` institutions spreads over several. */
 function spread(level: Map<string, number>, most: number) {
-  if (most === Infinity) return level;
-  const byLevel = [...new Set(level.values())]
-    .sort((a, b) => a - b)
-    .map((l) => [...level.keys()].filter((id) => level.get(id) === l));
-  return new Map(
-    byLevel
-      .flatMap((ids) =>
-        Array.from({ length: Math.ceil(ids.length / most) || 1 }, (_, i) =>
-          ids.slice(i * most, i * most + most),
-        ),
-      )
-      .flatMap((ids, l) => ids.map((id) => [id, l] as const)),
-  );
+  const found = new Map<string, number>();
+  let next = 0;
+  for (const l of [...new Set(level.values())].sort((a, b) => a - b)) {
+    const ids = [...level.keys()].filter((id) => level.get(id) === l);
+    ids.forEach((id, i) => found.set(id, next + Math.floor(i / most)));
+    next += Math.ceil(ids.length / most);
+  }
+  return found;
 }
 
 /**
- * The levels with the order within them, in which as few lines as possible
- * cross. Lines to the same end share their lane.
+ * The institutions of each level side by side, in an order in which few lines
+ * cross. A line that passes a level holds a place there as well.
  */
-function order(ids: string[], edges: Edge[], late: boolean, most: number) {
-  const level = spread(levelsOf(ids, edges, late), most);
-  const levels: Slot[][] = Array.from(
+function start(ids: string[], edges: WayEdge[], level: Map<string, number>) {
+  const levels: string[][] = Array.from(
     { length: Math.max(...level.values()) + 1 },
     () => [],
   );
-  for (const id of ids) levels[level.get(id)!].push({ key: id, id });
-  const chains = edges.map((e) => {
-    const chain = [e.from];
+  for (const id of ids) levels[level.get(id)!].push(id);
+  const links: [string, string][] = [];
+  for (const e of edges) {
+    let last = e.from;
     for (let l = level.get(e.from)! + 1; l < level.get(e.to)!; l++) {
-      const key = "lane " + l + " " + e.to;
-      if (!levels[l].some((s) => s.key === key)) levels[l].push({ key });
-      chain.push(key);
+      const lane = `${l} ${e.from} ${e.to}`;
+      levels[l].push(lane);
+      links.push([last, lane]);
+      last = lane;
     }
-    return [...chain, e.to];
-  });
-  const links = levels.map((_, l) =>
-    chains.flatMap((chain) =>
-      chain
-        .slice(1)
-        .map((to, i) => [chain[i], to])
-        .filter(([from]) => levels[l].some((s) => s.key === from)),
-    ),
-  );
-  const places = () =>
-    new Map(
-      levels.flatMap((slots) =>
-        slots.map((s, i) => [s.key, (i + 0.5) / slots.length]),
-      ),
-    );
-  const crossings = () => {
-    const at = places();
-    return links.reduce(
-      (sum, pairs) =>
-        sum +
-        pairs.reduce(
-          (n, [a, b], i) =>
-            n +
-            pairs
-              .slice(i + 1)
-              .filter(
-                ([c, d]) =>
-                  (at.get(a)! - at.get(c)!) * (at.get(b)! - at.get(d)!) < 0,
-              ).length,
-          0,
-        ),
-      0,
-    );
-  };
-  for (let round = 0; round < 4; round++)
-    for (const slots of round % 2 ? [...levels].reverse() : levels) {
-      const at = places();
-      const pull = (key: string) => {
-        const others = links
-          .flat()
-          .flatMap(([a, b]) => (a === key ? [b] : b === key ? [a] : []));
-        return others.length
-          ? others.reduce((sum, o) => sum + at.get(o)!, 0) / others.length
-          : at.get(key)!;
-      };
-      const pulls = new Map(slots.map((s) => [s.key, pull(s.key)]));
-      slots.sort((a, b) => pulls.get(a.key)! - pulls.get(b.key)!);
-    }
-  for (let best = crossings(), moved = true; best && moved;) {
-    moved = false;
-    for (const slots of levels)
-      for (let i = 1; i < slots.length; i++) {
-        [slots[i - 1], slots[i]] = [slots[i], slots[i - 1]];
-        const next = crossings();
-        if (next < best) [best, moved] = [next, true];
-        else [slots[i - 1], slots[i]] = [slots[i], slots[i - 1]];
-      }
+    links.push([last, e.to]);
   }
-  return { levels, chains };
-}
-
-/** Free room around what stands in the picture. */
-const margin = 4;
-/** Between the symbol and a name beside it. */
-const beside = 6;
-/** How much of the width a line that passes a level takes. */
-const lane = 14;
-const most = { down: { space: 80, gap: 74 }, right: { space: 56, gap: 150 } };
-
-type Choice = {
-  direction: Direction;
-  /** Names beside the symbols instead of below them. */
-  aside: boolean;
-  /** The widest a name may be. */
-  room: number;
-  order: ReturnType<typeof order>;
-};
-
-/**
- * One arrangement in the area. If it has to fit, there is none unless it does,
- * otherwise it grows as needed.
- */
-function arrange(
-  nodes: Node[],
-  edges: Edge[],
-  choice: Choice,
-  area: Area,
-  fit: boolean,
-  m: Metrics,
-  measure: Measure,
-): WayLayout | undefined {
-  const { direction, aside, room, order } = choice;
-  const down = direction === "down";
-  const { levels, chains } = order;
-  const blocks = new Map<
-    string,
-    { lines: string[]; name: Area; width: number; height: number }
-  >();
-  for (const { id, name } of nodes) {
-    const lines = wrap(name, room, m.font, measure);
-    if (!lines) return;
-    const size = {
-      width: Math.ceil(Math.max(...lines.map((l) => measure(l, m.font)))) + 2,
-      height: lines.length * m.line,
-    };
-    blocks.set(id, {
-      lines,
-      name: size,
-      width: aside
-        ? m.symbol + beside + size.width
-        : Math.max(m.symbol, size.width),
-      height: aside
-        ? Math.max(m.symbol, size.height)
-        : m.symbol + 2 + size.height,
-    });
-  }
-  /** Across the levels and along them. */
-  const across = ({ id }: Slot) =>
-    id ? blocks.get(id)![down ? "width" : "height"] : lane;
-  const thick = levels.map((slots) =>
-    Math.max(
-      0,
-      ...slots.map(({ id }) =>
-        id ? blocks.get(id)![down ? "height" : "width"] : 0,
-      ),
-    ),
-  );
-  const figureWidth = (text: string) =>
-    Math.ceil(measure(text, m.figureFont)) + 14;
-  const levelOf = new Map(
-    levels.flatMap((slots, l) => slots.map((s) => [s.key, l])),
-  );
-  /** The least room between two levels, for the figures that stand there. */
-  const least = levels.slice(1).map((_, l) => {
-    if (down) return m.figure + 8;
-    const passing = edges.filter(
-      (e, i) =>
-        e.figure &&
-        levelOf.get(chains[i][0])! <= l &&
-        levelOf.get(chains[i].at(-1)!)! > l,
-    );
-    return Math.max(28, ...passing.map((e) => figureWidth(e.figure!) + 16));
-  });
-  const space = down ? 6 : 8;
-  const needAcross = Math.max(
-    ...levels.map(
-      (slots) =>
-        slots.reduce((sum, s) => sum + across(s) + space, -space) + 2 * margin,
-    ),
-  );
-  const needAlong =
-    thick.reduce((a, b) => a + b) +
-    least.reduce((a, b) => a + b, 0) +
-    2 * margin;
-  const space1 = area[down ? "width" : "height"];
-  const space2 = area[down ? "height" : "width"];
-  if (fit && (needAcross > space1 || needAlong > space2)) return;
-  const availableAcross = Math.max(needAcross, space1);
-  const availableAlong = Math.max(needAlong, space2);
-  // The rest of the length goes between the levels, up to a readable step.
-  const extra = least.length ? (availableAlong - needAlong) / least.length : 0;
-  const gaps = least.map((g) => g + Math.min(extra, most[direction].gap - g));
-  const length =
-    thick.reduce((a, b) => a + b) + gaps.reduce((a, b) => a + b, 0);
-  const starts: number[] = [];
-  let start = (availableAlong - length) / 2;
-  for (const [l, size] of thick.entries()) {
-    starts.push(start);
-    start += size + (gaps[l] ?? 0);
-  }
-  const point = (cross: number, along: number): Point =>
-    down ? { x: cross, y: along } : { x: along, y: cross };
-
-  const symbols = new Map<string, Point>();
-  const names = new Map<string, WayName>();
-  /** Where lines cross a slot: the same place at its start and its end. */
-  const cross = new Map<string, number>();
-  for (const [l, slots] of levels.entries()) {
-    const used = slots.reduce((sum, s) => sum + across(s), 0);
-    const between = Math.min(
-      most[direction].space,
-      (availableAcross - 2 * margin - used) / slots.length,
-    );
-    const pad = Math.max(space, between);
-    const spread = Math.min(
-      used + pad * (slots.length - 1),
-      availableAcross - 2 * margin,
-    );
-    const step =
-      slots.length > 1 ? (spread - used) / (slots.length - 1) : spread - used;
-    let at = (availableAcross - spread) / 2;
-    for (const [i, slot] of slots.entries()) {
-      const size = across(slot);
-      const { id } = slot;
-      if (!id) {
-        cross.set(slot.key, at + size / 2);
-        at += size + step;
-        continue;
-      }
-      const block = blocks.get(id)!;
-      // Beside its symbol, a name stands away from the middle.
-      const left = aside && slots.length > 1 && i < slots.length / 2 - 0.5;
-      const x = down ? at : starts[l] + (thick[l] - block.width) / 2;
-      const y = down ? starts[l] : at;
-      const symbol = {
-        x: aside
-          ? left
-            ? x + block.width - m.symbol / 2
-            : x + m.symbol / 2
-          : x + block.width / 2,
-        y: aside ? y + block.height / 2 : y + m.symbol / 2,
-      };
-      // Alone in its level, a symbol stands in the very middle of the way.
-      if (down && slots.length === 1 && aside)
-        symbol.x = Math.min(
-          availableAcross / 2,
-          availableAcross - margin - block.width + m.symbol / 2,
-        );
-      symbols.set(id, symbol);
-      names.set(id, {
-        ...block.name,
-        lines: block.lines,
-        align: aside ? (left ? "right" : "left") : "center",
-        x: aside
-          ? symbol.x +
-            (left ? -1 : 1) * (m.symbol / 2 + beside + block.name.width / 2)
-          : symbol.x,
-        y: aside
-          ? symbol.y
-          : symbol.y + m.symbol / 2 + 2 + block.name.height / 2,
-      });
-      cross.set(id, down ? symbol.x : symbol.y);
-      at += size + step;
-    }
-  }
-
-  const rim = m.symbol / 2 + 3;
-  const lines: WayLine[] = edges.map((e, i) => {
-    const chain = chains[i];
-    const from = symbols.get(e.from)!,
-      to = symbols.get(e.to)!;
-    const first = levelOf.get(e.from)!,
-      last = levelOf.get(e.to)!;
-    const end = (l: number) => starts[l] + thick[l];
-    // A line leaves below a name that stands under its symbol.
-    const leave = down
-      ? point(
-          from.x,
-          aside
-            ? from.y + rim
-            : from.y - m.symbol / 2 + blocks.get(e.from)!.height + 2,
-        )
-      : point(from.y, from.x + rim);
-    const enter = down ? point(to.x, to.y - rim) : point(to.y, to.x - rim);
-    // The line only ever runs on, so that the arrow at its end points ahead:
-    // the last piece is straight and long enough for it.
-    const along = (p: Point) => (down ? p.y : p.x);
-    const out = Math.max(end(first), along(leave) + 1);
-    const into = Math.min(starts[last], along(enter) - 9);
-    const points = [leave, point(cross.get(e.from)!, out)];
-    for (const key of chain.slice(1, -1)) {
-      const l = levelOf.get(key)!;
-      points.push(
-        point(cross.get(key)!, starts[l]),
-        point(cross.get(key)!, end(l)),
-      );
-    }
-    points.push(point(cross.get(e.to)!, into), enter);
-    return { from: e.from, to: e.to, points };
-  });
-
-  const width = down ? availableAcross : availableAlong;
-  const height = down ? availableAlong : availableAcross;
-  const nodeBoxes: WayBox[] = [...names.values()];
-  for (const at of symbols.values())
-    nodeBoxes.push({ ...at, width: m.symbol, height: m.symbol });
-  let taken: WayBox[];
-  const free = (box: WayBox) =>
-    box.x - box.width / 2 >= 1 &&
-    box.x + box.width / 2 <= width - 1 &&
-    box.y - box.height / 2 >= 1 &&
-    box.y + box.height / 2 <= height - 1 &&
-    taken.every(
-      (o) =>
-        Math.abs(o.x - box.x) >= (o.width + box.width) / 2 + 1 ||
-        Math.abs(o.y - box.y) >= (o.height + box.height) / 2 + 1,
-    );
-  /** Whether another line runs through the box, which leaves a figure unclear. */
-  const shared = (box: WayBox, own: number) =>
-    lines.some(
-      (line, i) =>
-        i !== own &&
-        line.points.slice(1).some((b, j) => {
-          const a = line.points[j];
-          return Array.from({ length: 21 }, (_, k) => k / 20).some(
-            (t) =>
-              Math.abs(a.x + (b.x - a.x) * t - box.x) < box.width / 2 &&
-              Math.abs(a.y + (b.y - a.y) * t - box.y) < box.height / 2,
+  const at = new Map<string, number>();
+  const settle = (list: string[]) =>
+    list.forEach((key, i) => at.set(key, i - (list.length - 1) / 2));
+  levels.forEach(settle);
+  for (let round = 0; round < 8; round++)
+    for (const list of round % 2 ? [...levels].reverse() : levels) {
+      const pull = new Map(
+        list.map((key) => {
+          const others = links.flatMap(([a, b]) =>
+            a === key ? [at.get(b)!] : b === key ? [at.get(a)!] : [],
           );
+          return [
+            key,
+            others.length
+              ? others.reduce((sum, o) => sum + o, 0) / others.length
+              : at.get(key)!,
+          ];
         }),
-    );
-  const leaving = (id: string) => edges.filter((e) => e.from === id).length;
-  const entering = (id: string) => edges.filter((e) => e.to === id).length;
-  // Figures choose before the bare places to tap.
-  const byNeed = edges
-    .map((_, i) => i)
-    .sort((a, b) => Number(!edges[a].figure) - Number(!edges[b].figure));
-  /** Places all, or names the first line that finds no room for its figure. */
-  function place() {
-    taken = [...nodeBoxes];
-    for (const i of byNeed) {
-      const e = edges[i];
-      const size = e.figure
-        ? { width: figureWidth(e.figure), height: m.figure }
-        : { width: 24, height: 24 };
-      const { points } = lines[i];
-      // Lines that start together are told apart near their ends, and the
-      // other way round.
-      const usual =
-        leaving(e.from) > entering(e.to)
-          ? 0.7
-          : leaving(e.from) < entering(e.to)
-            ? 0.3
-            : 0.5;
-      // The pieces between the levels come first, they run alone.
-      const pieces = points
-        .slice(1)
-        .map((b, j) => ({
-          a: points[j],
-          b,
-          between: j % 2 === 1,
-          long: Math.hypot(b.x - points[j].x, b.y - points[j].y),
-        }))
-        .sort(
-          (p, q) => Number(q.between) - Number(p.between) || q.long - p.long,
-        );
-      let found: WayBox | undefined;
-      // Centred on the line, else moved aside as far as the line still meets it.
-      for (const [strict, aside] of [
-        [true, 0],
-        [true, -0.4],
-        [true, 0.4],
-        [false, 0],
-        [false, -0.4],
-        [false, 0.4],
-        [false, -0.48],
-        [false, 0.48],
-      ] as const) {
-        for (const { a, b } of pieces) {
-          for (let step = 0; step <= 40 && !found; step++) {
-            const t = usual + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.025;
-            if (t < 0 || t > 1) continue;
-            const box = {
-              x: a.x + (b.x - a.x) * t + aside * size.width,
-              y: a.y + (b.y - a.y) * t,
-              ...size,
-            };
-            if (free(box) && !(strict && shared(box, i))) found = box;
-          }
-          if (found) break;
-        }
-        if (found) break;
-      }
-      if (found) {
-        taken.push(found);
-        if (e.figure) lines[i].figure = found;
-        else lines[i].target = found;
-      } else if (e.figure) return i;
+      );
+      list.sort((a, b) => pull.get(a)! - pull.get(b)!);
+      settle(list);
     }
-  }
-  // Whoever found no room chooses first in the next round.
-  for (let round = 0; ; round++) {
-    const left = place();
-    if (left === undefined) break;
-    if (round === 4) return;
-    byNeed.splice(byNeed.indexOf(left), 1);
-    byNeed.unshift(left);
-  }
-  return {
-    direction,
-    fits: fit,
-    width,
-    height,
-    symbol: m.symbol,
-    symbols,
-    names,
-    lines,
-  };
+  return at;
 }
 
+/** So much of a line is seen between two symbols, with its arrow. */
+const visible = 26;
+
+type State = { across: number[]; sides: Side[] };
+
 /**
- * The arrangement of a way in the area: from the top down on a phone and from
- * left to right on a wide screen, otherwise the other way round if only that
- * fits. Fits none, the way is larger than the area.
+ * Arranges a way for an area: from top to bottom on an upright screen, from left
+ * to right on a wide one.
  */
 export function layoutWay(
-  nodes: Node[],
-  edges: Edge[],
+  nodes: WayNode[],
+  edges: WayEdge[],
   area: Area,
-  measure: Measure,
 ): WayLayout {
-  const m = wayMetrics(area.width);
-  const narrow = area.width <= 880;
-  const ids = nodes.map((n) => n.id);
-  // Where a level is too wide, its institutions may stand staggered.
-  const orders = [Infinity, 2, 1].flatMap((most) =>
-    [false, true].map((late) => order(ids, edges, late, most)),
-  );
-  const rooms = narrow ? [170, 140, 118, 96, 78, 64] : [180, 150, 124, 100, 84];
-  const directions: Direction[] = narrow
-    ? ["down", "right"]
-    : ["right", "down"];
-  const widest = (o: (typeof orders)[number]) =>
-    Math.max(...o.levels.map((slots) => slots.filter((s) => s.id).length));
-  // All levels as they are before any is spread over several.
-  const choices = [0, 2, 4].flatMap((spread) =>
-    directions.flatMap((direction) =>
-      rooms.flatMap((room) =>
-        orders.slice(spread, spread + 2).flatMap((order) =>
-          // Beside its symbol a name is clear of the lines only where they run
-          // downwards, and where two institutions at most share a level.
-          (direction === "down" && widest(order) <= 2
-            ? [true, false]
-            : [false]
-          ).map((aside) => ({ direction, aside, room, order })),
-        ),
+  const { down } = area;
+  const n = nodes.length;
+  const ids = nodes.map((node) => node.id);
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const links = edges.map((e) => [index.get(e.from)!, index.get(e.to)!]);
+  const wide = Math.max(...nodes.map((node) => node.width));
+  /** From one level to the next: a line is long enough for its figure. */
+  const step = down ? 84 : Math.max(124, wide + 24);
+  const grid = down ? 13 : 11;
+  /** Beside its symbol on an upright screen, below it on a wide one. */
+  const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
+
+  function solve(level: Map<string, number>, apart: number) {
+    const along = ids.map((id) => level.get(id)! * step);
+    const first = start(ids, edges, level);
+    const state: State = {
+      across: ids.map(
+        (id) =>
+          Math.round((first.get(id)! * (down ? 78 : 62) * apart) / grid) * grid,
       ),
-    ),
-  );
-  // The last resort are the smaller symbols of the narrowest map.
-  for (const size of narrow ? [m, { ...m, symbol: 32 }] : [m])
-    for (const choice of choices) {
-      const layout = arrange(nodes, edges, choice, area, true, size, measure);
-      if (layout) return layout;
+      sides: ids.map(() => (down ? 0 : 2)),
+    };
+    /**
+     * About so far away the whole way is seen. It is judged from there: symbols
+     * and names keep their size, whatever the zoom.
+     */
+    const zoom = Math.min(
+      1,
+      ((down ? area.height : area.width) - 80) /
+        (step * Math.max(1, ...level.values())),
+    );
+    const points: Point[] = ids.map(() => ({ x: 0, y: 0 }));
+    const symbols: Rect[] = [],
+      names: Rect[] = [];
+    /** Gives up as soon as it is no better than `most`. */
+    const cost = ({ across, sides }: State, most = Infinity) => {
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const p = points[i];
+        const { radius, width, height } = nodes[i];
+        p.x = (down ? across[i] : along[i]) * zoom;
+        p.y = (down ? along[i] : across[i]) * zoom;
+        symbols[i] = {
+          left: p.x - radius,
+          right: p.x + radius,
+          top: p.y - radius,
+          bottom: p.y + radius,
+        };
+        names[i] = nameBox(p, sides[i], radius, width, height);
+        sum += bias[sides[i]];
+      }
+      let low = Infinity,
+        high = -Infinity;
+      for (let i = 0; i < n; i++) {
+        const a = names[i],
+          s = symbols[i];
+        low = Math.min(low, down ? Math.min(a.left, s.left) : a.top);
+        high = Math.max(high, down ? Math.max(a.right, s.right) : a.bottom);
+        for (let j = i + 1; j < n; j++) {
+          let into = Math.max(0, depth(s, symbols[j], 10));
+          into += Math.max(0, depth(a, names[j], 6));
+          into += Math.max(0, depth(a, symbols[j], 6));
+          into += Math.max(0, depth(s, names[j], 6));
+          if (into) sum += 400 + 20 * into;
+        }
+      }
+      // What does not fit is seen from further away.
+      const room = (down ? area.width : area.height) - 16;
+      sum += Math.max(0, high - low - room) * 20;
+      for (let e = 0; e < links.length; e++) {
+        if (sum >= most) return sum;
+        const [f, t] = links[e];
+        const a = points[f],
+          b = points[t];
+        const off = Math.abs(across[f] - across[t]);
+        sum += off * 0.22 + (off * off) / 1200;
+        // Where a long way stands close, its lines lean to stay visible.
+        const seen =
+          Math.hypot(a.x - b.x, a.y - b.y) - nodes[f].radius - nodes[t].radius;
+        if (seen < visible) sum += (visible - seen) * 12;
+        for (let i = 0; i < n; i++) {
+          if (i === f || i === t) {
+            const inside = within(a, b, names[i], 1);
+            if (inside) sum += 130 + 300 * inside;
+            continue;
+          }
+          const name = within(a, b, names[i], 4);
+          if (name) sum += 400 + 900 * name;
+          const sign = within(a, b, symbols[i], 9);
+          if (sign) sum += 400 + 900 * sign;
+        }
+        for (let o = e + 1; o < links.length; o++) {
+          const [g, u] = links[o];
+          if (f === g || f === u || t === g || t === u) {
+            // Two lines from one place have to part.
+            const [m, p, q] =
+              f === g ? [f, t, u] : t === u ? [t, f, g] : [-1, 0, 0];
+            if (m >= 0) {
+              const c = points[m],
+                d = points[p],
+                h = points[q];
+              const angle =
+                Math.abs(turn(c, d, h)) /
+                (Math.hypot(d.x - c.x, d.y - c.y) *
+                  Math.hypot(h.x - c.x, h.y - c.y) || 1);
+              if (angle < 0.16) sum += 250 * (1 - angle / 0.16);
+            }
+            continue;
+          }
+          if (crossing(a, b, points[g], points[u])) sum += 170;
+        }
+      }
+      return sum;
+    };
+
+    let best = cost(state);
+    const attempt = (change: () => void, undo: () => void) => {
+      change();
+      const next = cost(state, best);
+      if (next < best - 1e-6) {
+        best = next;
+        return true;
+      }
+      undo();
+      return false;
+    };
+    const shifts = [1, -1, 2, -2, 4, -4, 7, -7, 12, -12].map((s) => s * grid);
+    const groups: number[][] = [];
+    const last = Math.max(...level.values());
+    for (let from = 0; from <= last; from++)
+      for (let to = from + 1; to <= last; to++)
+        groups.push(
+          ids.flatMap((id, i) =>
+            level.get(id)! >= from && level.get(id)! <= to ? [i] : [],
+          ),
+        );
+    for (let round = 0, moved = true; moved && round < 30; round++) {
+      moved = false;
+      for (let i = 0; i < n; i++) {
+        const { across, sides } = state;
+        for (const shift of [0, ...shifts])
+          for (const next of [0, 1, 2, 3] as const) {
+            const [at, was] = [across[i], sides[i]];
+            if (!shift && next === was) continue;
+            if (
+              attempt(
+                () => ([across[i], sides[i]] = [at + shift, next]),
+                () => ([across[i], sides[i]] = [at, was]),
+              )
+            )
+              moved = true;
+          }
+        // Two of the same level change places.
+        for (let j = 0; j < i; j++) {
+          if (along[i] !== along[j]) continue;
+          const swap = () => ([across[i], across[j]] = [across[j], across[i]]);
+          if (attempt(swap, swap)) moved = true;
+        }
+      }
+      if (n <= 14)
+        for (const group of groups)
+          for (const shift of shifts)
+            if (
+              attempt(
+                () => group.forEach((i) => (state.across[i] += shift)),
+                () => group.forEach((i) => (state.across[i] -= shift)),
+              )
+            )
+              moved = true;
     }
-  // Nothing fits: as large as it takes, in the usual direction.
-  for (const choice of choices) {
-    const layout = arrange(nodes, edges, choice, area, false, m, measure);
-    if (layout) return layout;
+    return { state, along, best };
   }
-  throw new Error("Für den Weg gibt es keine Anordnung");
+
+  let found: (WayLayout & { cost: number }) | undefined;
+  const tried = new Set<string>();
+  for (const most of [Infinity, 3, 2, 1])
+    for (const late of [false, true]) {
+      const early = levelsOf(ids, edges, late);
+      const level = most === Infinity ? early : spread(early, most);
+      const key = ids.map((id) => level.get(id)).join();
+      if (tried.has(key)) continue;
+      tried.add(key);
+      // From another start a long way finds another arrangement.
+      const { state, along, best } = [1, 0.5, 1.6]
+        .slice(0, most === Infinity && new Set(level.values()).size > 6 ? 3 : 1)
+        .map((apart) => solve(level, apart))
+        .reduce((a, b) => (b.best < a.best ? b : a));
+      const places = new Map(
+        [...ids.keys()]
+          .sort(
+            (a, b) => along[a] - along[b] || state.across[a] - state.across[b],
+          )
+          .map((i) => [
+            ids[i],
+            {
+              x: down ? state.across[i] : along[i],
+              y: down ? along[i] : state.across[i],
+              side: state.sides[i],
+            },
+          ]),
+      );
+      const layout = grown(places);
+      const cost = best + (1 / layout.zoom - 1) * 900;
+      if (!found || cost < found.cost) found = { ...layout, cost };
+    }
+  const { cost: _, ...layout } = found!;
+  return layout;
+
+  /** Larger, until every figure has its place too. */
+  function grown(places: WayLayout["places"]) {
+    let layout = measured(places, nodes, area);
+    const stretch = (x: number, y: number) => {
+      const next = new Map(
+        [...layout.places].map(([id, p]) => [
+          id,
+          { ...p, x: p.x * x, y: p.y * y },
+        ]),
+      );
+      layout = measured(next, nodes, area);
+    };
+    for (
+      let round = 0;
+      round < 30 && flawsOf(layout.places, nodes, edges).length;
+      round++
+    ) {
+      // Where there is more room left.
+      const { left, right, top, bottom } = layout.box;
+      if ((right - left) / area.width < (bottom - top) / area.height)
+        stretch(1.1, 1);
+      else stretch(1, 1.1);
+    }
+    // Room that is left is used, up to a readable step.
+    const more = Math.min(1.25, roomLeft(layout, area));
+    if (more > 1) {
+      const before = layout;
+      stretch(more, more);
+      if (flawsOf(layout.places, nodes, edges).length) layout = before;
+    }
+    return layout;
+  }
 }
+
+/** So many times larger, the way still fits into the area. */
+const roomLeft = ({ box }: WayLayout, area: Area) =>
+  Math.min(
+    (area.width - 24) / (box.right - box.left),
+    (area.height - 24) / (box.bottom - box.top),
+  );
+
+function measured(
+  places: WayLayout["places"],
+  nodes: WayNode[],
+  area: Area,
+): WayLayout {
+  const middle = {
+    left: Infinity,
+    right: -Infinity,
+    top: Infinity,
+    bottom: -Infinity,
+  };
+  const box = { ...middle };
+  /** What reaches beyond the middles keeps its size, whatever the zoom. */
+  let [left, right, top, bottom] = [0, 0, 0, 0];
+  for (const p of places.values()) {
+    middle.left = Math.min(middle.left, p.x);
+    middle.right = Math.max(middle.right, p.x);
+    middle.top = Math.min(middle.top, p.y);
+    middle.bottom = Math.max(middle.bottom, p.y);
+  }
+  for (const { id, radius, width, height } of nodes) {
+    const p = places.get(id)!;
+    const name = nameBox(p, p.side, radius, width, height);
+    const whole = {
+      left: Math.min(name.left, p.x - radius - 6),
+      right: Math.max(name.right, p.x + radius + 6),
+      top: Math.min(name.top, p.y - radius - 6),
+      bottom: Math.max(name.bottom, p.y + radius + 6),
+    };
+    left = Math.max(left, middle.left - whole.left);
+    right = Math.max(right, whole.right - middle.right);
+    top = Math.max(top, middle.top - whole.top);
+    bottom = Math.max(bottom, whole.bottom - middle.bottom);
+  }
+  box.left = middle.left - left;
+  box.right = middle.right + right;
+  box.top = middle.top - top;
+  box.bottom = middle.bottom + bottom;
+  const margin = 5;
+  const zoom = Math.min(
+    1,
+    (area.width - 2 * margin - left - right) /
+      Math.max(1, middle.right - middle.left),
+    (area.height - 2 * margin - top - bottom) /
+      Math.max(1, middle.bottom - middle.top),
+  );
+  return {
+    places,
+    box,
+    zoom: Math.max(0.2, zoom),
+    middle: {
+      x: (middle.left + middle.right) / 2 + (right - left) / 2 / zoom,
+      y: (middle.top + middle.bottom) / 2 + (bottom - top) / 2 / zoom,
+    },
+  };
+}
+
+/** What stands in the way of another at zoom 1. */
+function flawsOf(
+  places: WayLayout["places"],
+  nodes: WayNode[],
+  edges: WayEdge[],
+) {
+  const flaws: string[] = [];
+  const boxes = nodes.flatMap(({ id, radius, width, height }) => {
+    const p = places.get(id)!;
+    return [
+      {
+        id,
+        what: "Zeichen " + id,
+        box: {
+          left: p.x - radius,
+          right: p.x + radius,
+          top: p.y - radius,
+          bottom: p.y + radius,
+        },
+      },
+      {
+        id,
+        what: "Name " + id,
+        box: nameBox(p, p.side, radius, width, height),
+      },
+    ];
+  });
+  boxes.forEach((a, i) => {
+    for (const b of boxes.slice(i + 1))
+      if (a.id !== b.id && depth(a.box, b.box, 0) > 0)
+        flaws.push(a.what + " auf " + b.what);
+  });
+  for (const { from, to } of edges)
+    for (const { id, what, box } of boxes)
+      if (
+        id !== from &&
+        id !== to &&
+        within(places.get(from)!, places.get(to)!, box)
+      )
+        flaws.push(`Linie ${from} → ${to} durch ${what}`);
+  const taken = boxes.map(({ box }) => box);
+  for (const e of [...edges].sort(
+    (a, b) => lengthOf(a, places) - lengthOf(b, places),
+  )) {
+    if (!e.figure) continue;
+    const place = figurePlace(
+      places.get(e.from)!,
+      places.get(e.to)!,
+      e.figure,
+      (box) =>
+        taken.every((t) => depth(t, box, 0) <= 0) &&
+        edges.every(
+          (o) =>
+            o === e || !within(places.get(o.from)!, places.get(o.to)!, box),
+        ),
+    );
+    if (place) taken.push(place.box);
+    else flaws.push(`Zahl ${e.from} → ${e.to} ohne Platz`);
+  }
+  return flaws;
+}
+const lengthOf = (e: WayEdge, places: Map<string, Point>) => {
+  const a = places.get(e.from)!,
+    b = places.get(e.to)!;
+  return Math.hypot(a.x - b.x, a.y - b.y);
+};

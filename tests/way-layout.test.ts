@@ -1,194 +1,304 @@
-// Die Anordnung eines Wegs wie auf der Karte (#116), ohne Browser: Die
-// Schriftbreite wird hier großzügig geschätzt, tests/way.spec.ts misst die schwierigsten nach.
+// Die Anordnung eines Wegs auf der Karte (#128), ohne Browser: Die
+// Schriftbreite wird hier großzügig geschätzt. Mit der wirklichen Schrift misst
+// tests/all-nets.spec.ts nach.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, hyphenated, stepFigure } from "../src/model.ts";
-import {
-  estimateWidth,
-  layoutWay,
-  type WayBox,
-  type WayLayout,
-} from "../src/way-layout.ts";
+import type { Point, Rect } from "../src/point.ts";
+import { layoutWay } from "../src/way-layout.ts";
+import type { WayStep } from "../src/views.ts";
 
-/**
- * What is left for the way below the header and above its result, as measured
- * in the browser. On a phone a name of two lines in the header takes 18 px.
- */
-const phone = { width: 393, height: 427 };
-const desktop = { width: 1264, height: 339 };
-/** The sentence about what counts elsewhere takes this much more. */
-const sentence = { 393: 34, 1264: 19 } as const;
+/** What the map leaves for a way above its result, as measured in the browser. */
+const phone = { width: 393, height: 415, down: true, symbol: 28 };
+const desktop = { width: 1264, height: 319, down: false, symbol: 34 };
+const screens = { phone, desktop };
+type Screen = typeof phone;
 
-const meet = (a: WayBox, b: WayBox) =>
-  Math.abs(a.x - b.x) < (a.width + b.width) / 2 &&
-  Math.abs(a.y - b.y) < (a.height + b.height) / 2;
-
-/** Whether a piece of a line runs through a box. */
-function crosses(
-  a: { x: number; y: number },
-  b: { x: number; y: number },
-  box: WayBox,
-) {
-  for (let i = 1; i < 40; i++) {
-    const x = a.x + ((b.x - a.x) * i) / 40,
-      y = a.y + ((b.y - a.y) * i) / 40;
-    if (
-      Math.abs(x - box.x) < box.width / 2 - 1 &&
-      Math.abs(y - box.y) < box.height / 2 - 1
-    )
-      return true;
+/** A generous estimate of the width of a text in the font of the atlas. */
+const estimate = (text: string, size: number) =>
+  [...text].reduce(
+    (sum, c) =>
+      sum +
+      (/[ .,:;'|!()ijlIft\-/]/.test(c)
+        ? 0.42
+        : /[mwMW%]/.test(c)
+          ? 0.95
+          : /\p{Lu}/u.test(c)
+            ? 0.74
+            : 0.61),
+    0,
+  ) * size;
+/** Line by line, a part only breaks where the atlas allows it. */
+function nameSize(name: string) {
+  const lines = [""];
+  for (const part of name.split(/(?<=[ \u00ad-])/)) {
+    const plain = part.replace("\u00ad", "");
+    if (lines.at(-1) && estimate(lines.at(-1) + plain, 12) > 96)
+      lines.push(plain);
+    else lines[lines.length - 1] += plain;
   }
-  return false;
+  return {
+    width: Math.max(...lines.map((line) => estimate(line, 12))) + 4,
+    height: 14 * lines.length,
+  };
 }
 
-/** Nothing covers anything, everything lies in the picture. */
-function check(layout: WayLayout, area: typeof phone, what: string) {
-  const symbol = (id: string) => ({
-    ...layout.symbols.get(id)!,
-    width: layout.symbol,
-    height: layout.symbol,
-  });
-  const nodes = [...layout.symbols.keys()].flatMap((id) => [
-    { id, box: symbol(id) as WayBox },
-    { id, box: layout.names.get(id)! as WayBox },
-  ]);
-  const figures = layout.lines.flatMap((l) => (l.figure ? [l.figure] : []));
-  const boxes = [...nodes.map((n) => n.box), ...figures];
-  boxes.forEach((box, i) => {
-    assert.ok(
-      box.x - box.width / 2 >= 0 &&
-        box.x + box.width / 2 <= area.width &&
-        box.y - box.height / 2 >= 0 &&
-        box.y + box.height / 2 <= area.height,
-      what + ": außerhalb des Bildes",
-    );
-    for (const other of boxes.slice(i + 1))
-      assert.ok(!meet(box, other), what + ": überdeckt");
-  });
-  // The arrow at the end of a line points the way the whole way runs.
-  const ahead = layout.direction === "down" ? "y" : "x";
-  for (const { points } of layout.lines)
-    assert.ok(
-      points.at(-1)![ahead] - points.at(-2)![ahead] >= 8,
-      what + ": Pfeil zeigt zurück",
-    );
-  // Not even the line of an institution itself runs through its name.
-  for (const line of layout.lines)
-    for (let i = 1; i < line.points.length; i++) {
-      const [a, b] = [line.points[i - 1], line.points[i]];
-      for (const [id, name] of layout.names)
-        assert.ok(!crosses(a, b, name), what + ": Linie durch Namen " + id);
-      for (const id of layout.symbols.keys())
-        if (id !== line.from && id !== line.to)
-          assert.ok(!crosses(a, b, symbol(id)), what + ": Linie durch " + id);
-    }
-}
-
-/** A way that cannot fit still has a complete, larger, movable picture. */
-function checkInArea(layout: WayLayout, area: typeof phone, what: string) {
-  if (layout.fits) {
-    check(layout, area, what);
-  } else {
-    assert.ok(
-      layout.width >= area.width &&
-        layout.height >= area.height &&
-        (layout.width > area.width || layout.height > area.height),
-      what + ": kein größerer Ausschnitt zum Verschieben",
-    );
-    check(layout, layout, what);
-  }
-}
-
-const arrange = (
-  steps: { from: string; to: string; figure?: string }[],
-  area: typeof phone,
-  name: (id: string) => string = (id) => id,
-) => {
-  const ids = [...new Set(steps.flatMap((s) => [s.from, s.to]))];
-  return layoutWay(
-    ids.map((id) => ({ id, name: name(id) })),
-    steps,
-    area,
-    estimateWidth,
-  );
-};
-
-const chain = [
-  { from: "Oben", to: "Mitte", figure: "100,00 %" },
-  { from: "Mitte", to: "Unten", figure: "90,00 %" },
+type Step = { from: string; to: string; figure?: string };
+const idsOf = (steps: Step[]) => [
+  ...new Set(steps.flatMap((s) => [s.from, s.to])),
 ];
+function arrange(
+  steps: Step[],
+  screen: Screen,
+  name: (id: string) => string = (id) => id,
+) {
+  const nodes = idsOf(steps).map((id) => ({
+    id,
+    radius: screen.symbol / 2,
+    ...nameSize(name(id)),
+  }));
+  const edges = steps.map(({ from, to, figure }) => ({
+    from,
+    to,
+    figure: figure === undefined ? undefined : estimate(figure, 11) + 6,
+  }));
+  return { ...layoutWay(nodes, edges, screen), nodes, edges };
+}
+type Arranged = ReturnType<typeof arrange>;
+
+const boxAround = ({ x, y }: Point, width: number, height: number): Rect => ({
+  left: x - width / 2,
+  right: x + width / 2,
+  top: y - height / 2,
+  bottom: y + height / 2,
+});
+const meet = (a: Rect, b: Rect) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+/** Points along a line, so many pixels apart. */
+function along(a: Point, b: Point, apart = 3) {
+  const count = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / apart);
+  return Array.from({ length: count + 1 }, (_, i) => ({
+    x: a.x + ((b.x - a.x) * i) / count,
+    y: a.y + ((b.y - a.y) * i) / count,
+  }));
+}
+const holds = (box: Rect, { x, y }: Point) =>
+  x > box.left && x < box.right && y > box.top && y < box.bottom;
+
+/** Symbol and name of an institution, the name on the side meant for it. */
+function boxesOf({ places, nodes }: Arranged, symbol: number) {
+  return nodes.map(({ id, width, height }) => {
+    const { x, y, side } = places.get(id)!;
+    const beside = symbol / 2 + 3 + width / 2,
+      under = symbol / 2 + 3 + height / 2;
+    const middle = [
+      { x: x + beside, y },
+      { x: x - beside, y },
+      { x, y: y + under },
+      { x, y: y - under },
+    ][side];
+    return {
+      id,
+      sign: boxAround({ x, y }, symbol, symbol),
+      name: boxAround(middle, width, height),
+    };
+  });
+}
+
+/** What covers something, is passed by a foreign line or has no place. */
+function flaws(way: Arranged, screen: Screen) {
+  const found: string[] = [];
+  const all = boxesOf(way, screen.symbol);
+  const ends = way.edges.map((e) => ({
+    ...e,
+    a: way.places.get(e.from)!,
+    b: way.places.get(e.to)!,
+  }));
+  all.forEach((a, i) => {
+    for (const b of all.slice(i + 1))
+      for (const p of [a.sign, a.name])
+        for (const q of [b.sign, b.name])
+          if (meet(p, q)) found.push(`${a.id} auf ${b.id}`);
+  });
+  for (const { from, to, a, b } of ends)
+    for (const { id, sign, name } of all)
+      if (
+        id !== from &&
+        id !== to &&
+        along(a, b).some((p) => holds(sign, p) || holds(name, p))
+      )
+        found.push(`${from} → ${to} läuft durch ${id}`);
+  // Each figure has some place on its line that is clear of everything else.
+  const lines = ends.map(({ a, b }) => along(a, b));
+  ends.forEach(({ from, to, a, b, figure }, i) => {
+    if (figure === undefined) return;
+    const free = along(a, b, 1).some((p) => {
+      const box = boxAround(p, figure, 14);
+      return (
+        all.every(({ sign, name }) => !meet(sign, box) && !meet(name, box)) &&
+        lines.every((line, j) => i === j || !line.some((q) => holds(box, q)))
+      );
+    });
+    if (!free) found.push(`${from} → ${to} ohne Platz für die Zahl`);
+  });
+  return found;
+}
+
+/** Whether all of it is in the picture at its zoom, seen from its middle. */
+function inside(way: Arranged, screen: Screen) {
+  const boxes = boxesOf(
+    {
+      ...way,
+      places: new Map(
+        [...way.places].map(([id, p]) => [
+          id,
+          { ...p, x: p.x * way.zoom, y: p.y * way.zoom },
+        ]),
+      ),
+    },
+    screen.symbol,
+  ).flatMap(({ sign, name }) => [sign, name]);
+  const size = (low: "left" | "top", high: "right" | "bottom") =>
+    Math.max(...boxes.map((b) => b[high])) -
+    Math.min(...boxes.map((b) => b[low]));
+  return (
+    size("left", "right") <= screen.width &&
+    size("top", "bottom") <= screen.height
+  );
+}
+
+/** How often two lines cross that share no end. */
+function crossings({ edges, places }: Pick<Arranged, "edges" | "places">) {
+  const turn = (a: Point, b: Point, c: Point) =>
+    Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+  let count = 0;
+  edges.forEach((e, i) => {
+    for (const o of edges.slice(i + 1)) {
+      if (new Set([e.from, e.to, o.from, o.to]).size < 4) continue;
+      const [a, b, c, d] = [e.from, e.to, o.from, o.to].map((id) =>
+        places.get(id)!,
+      );
+      if (turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b))
+        count++;
+    }
+  });
+  return count;
+}
+
+const chain = (length: number) =>
+  Array.from({ length }, (_, i) => ({
+    from: "n" + i,
+    to: "n" + (i + 1),
+    figure: "100,00 %",
+  }));
 
 test("Am Handy steht die obere Institution oben, am Rechner links", () => {
-  const down = arrange(chain, phone);
-  const right = arrange(chain, desktop);
-  for (const id of ["Oben", "Mitte", "Unten"]) assert.ok(down.symbols.get(id));
-  assert.equal(down.direction, "down");
-  assert.ok(down.symbols.get("Oben")!.y < down.symbols.get("Mitte")!.y);
-  assert.ok(down.symbols.get("Mitte")!.y < down.symbols.get("Unten")!.y);
-  assert.equal(right.direction, "right");
-  assert.ok(right.symbols.get("Oben")!.x < right.symbols.get("Mitte")!.x);
-  assert.ok(right.symbols.get("Mitte")!.x < right.symbols.get("Unten")!.x);
-  check(down, phone, "Kette am Handy");
-  check(right, desktop, "Kette am Rechner");
+  const down = arrange(chain(2), phone).places,
+    right = arrange(chain(2), desktop).places;
+  const [a, b, c] = ["n0", "n1", "n2"];
+  assert.ok(down.get(a)!.y < down.get(b)!.y && down.get(b)!.y < down.get(c)!.y);
+  assert.ok(
+    right.get(a)!.x < right.get(b)!.x && right.get(b)!.x < right.get(c)!.x,
+  );
 });
 
-test("Zwei Wege zum selben Ziel verzweigen sich und laufen dort zusammen", () => {
+test("Wen eine Linie überspringt, der weicht zur Seite", () => {
   const fork = [
     { from: "Land", to: "Holding", figure: "100,00 %" },
     { from: "Holding", to: "Bank", figure: "3,66 %" },
     { from: "Land", to: "Bank", figure: "54,45 %" },
   ];
-  for (const area of [phone, desktop]) {
-    const layout = arrange(fork, area);
-    assert.ok(layout.fits);
-    check(layout, area, "Gabel");
-    const [, , direct] = layout.lines;
-    // The direct line bends around the station between.
-    assert.ok(direct.points.length > 2);
-    assert.deepEqual(direct.points.at(-1), layout.lines[1].points.at(-1));
+  for (const [what, screen] of Object.entries(screens)) {
+    const way = arrange(fork, screen);
+    assert.deepEqual(flaws(way, screen), [], what);
+    assert.equal(crossings(way), 0, what);
   }
 });
 
-test("Alle Wege im Bestand stehen am Handy und am Rechner überdeckungsfrei im Bild oder auf der größeren Fläche", () => {
-  const ways = new Map<
-    string,
-    {
-      steps: { from: string; to: string; figure?: string }[];
-      elsewhere: boolean;
-    }
-  >();
-  for (const { id } of atlas.graph.institutions)
-    for (const sight of ["influenceNet", "assetsNet"] as const) {
-      const net = atlas[sight](id, []);
-      for (const { source, target, steps, elsewhere } of net.stakes)
-        ways.set(`${sight} ${source} ${target}`, {
-          elsewhere: elsewhere.length > 0,
-          steps: steps.map((step) => ({
-            from: step.from,
-            to: step.to,
-            figure: step.share ? stepFigure(step) : undefined,
-          })),
-        });
-      for (const { source, target, open } of net.supported)
-        if (open)
-          ways.set(`${sight} ${source} ${target}`, {
-            elsewhere: false,
-            steps: [{ from: source, to: target, figure: "offen" }],
-          });
-    }
-  assert.ok(ways.size > 3000);
-  for (const [key, { steps, elsewhere }] of ways)
-    for (const full of [phone, desktop]) {
-      const less = elsewhere ? sentence[full.width as 393 | 1264] : 0;
-      const area = { width: full.width, height: full.height - less };
-      const layout = arrange(steps, area, (id) =>
-        hyphenated(atlas.profile(id).short),
-      );
-      checkInArea(layout, area, `${area.width}: ${key}`);
-    }
+test("Halten sich zwei gegenseitig, steht trotzdem jede einmal da", () => {
+  const circle = [
+    { from: "A", to: "B", figure: "10,00 %" },
+    { from: "B", to: "C", figure: "20,00 %" },
+    { from: "C", to: "B", figure: "5,00 %" },
+    { from: "C", to: "D", figure: "30,00 %" },
+  ];
+  for (const screen of Object.values(screens)) {
+    const { places } = arrange(circle, screen);
+    assert.deepEqual([...places.keys()].sort(), ["A", "B", "C", "D"]);
+  }
 });
 
-test("Auch der tiefe verzweigte Weg der Sparkasse Saarbrücken zur Bürgschaftsbank bleibt vollständig und überdeckungsfrei", () => {
+test("Ein sehr langer Weg bekommt Platz statt kleinerer Schrift", () => {
+  for (const screen of Object.values(screens)) {
+    const way = arrange(chain(30), screen);
+    assert.deepEqual(flaws(way, screen), []);
+    const { left, right, top, bottom } = way.box;
+    assert.ok(right - left > screen.width || bottom - top > screen.height);
+    assert.ok(way.zoom < 0.5);
+  }
+});
+
+/**
+ * All ways in both views, each as it is around its focus: Between the same two
+ * another way can lead, depending on whose net it belongs to.
+ */
+function allWays() {
+  const ways = new Map<string, { steps: WayStep[]; target: string }>();
+  for (const { id } of atlas.graph.institutions)
+    for (const [view, net] of Object.entries({
+      Einfluss: atlas.influenceNet(id, []),
+      Vermögen: atlas.assetsNet(id, []),
+    }))
+      for (const { source, target, steps } of net.stakes)
+        ways.set(`${view} ${id}: ${source} → ${target}`, { steps, target });
+  return ways;
+}
+
+test("Jeder Weg des Bestands steht vollständig, geordnet und frei auf der Karte", () => {
+  const ways = allWays();
+  assert.ok(ways.size > 5000);
+  const known = new Set<string>();
+  let crossed = 0;
+  for (const [what, { steps: recorded, target }] of ways) {
+    const steps = recorded.map((step) => ({
+      from: step.from,
+      to: step.to,
+      figure: step.share ? stepFigure(step) : undefined,
+    }));
+    // The same steps are arranged alike, whoever stands in the middle.
+    const key = JSON.stringify(steps);
+    if (known.has(key)) continue;
+    known.add(key);
+    for (const [name, screen] of Object.entries(screens)) {
+      const at = `${what}, ${name}: `;
+      const way = arrange(steps, screen, (id) =>
+        hyphenated(atlas.profile(id).short),
+      );
+      assert.deepEqual(
+        [...way.places.keys()].sort(),
+        idsOf(steps).sort(),
+        at + "unvollständig",
+      );
+      assert.deepEqual(flaws(way, screen), [], at);
+      assert.ok(inside(way, screen), at + "nicht ganz im Bild");
+      // Ten levels still stand clear of each other on a small phone.
+      assert.ok(way.zoom >= 0.44, at + "zu weit weg");
+      // The target is the last one, and every step leads on towards it.
+      assert.equal([...way.places.keys()].at(-1), target, at + "Reihenfolge");
+      const ahead = name === "phone" ? "y" : "x";
+      for (const { from, to } of steps)
+        assert.ok(
+          way.places.get(from)![ahead] < way.places.get(to)![ahead],
+          `${at}${from} → ${to} führt zurück`,
+        );
+      crossed += Math.min(1, crossings(way));
+    }
+  }
+  // Hardly any way has lines that cross.
+  assert.ok(crossed < known.size / 50, `${crossed} Wege mit Kreuzungen`);
+});
+
+test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat keine Kreuzung", () => {
   const way = atlas
     .assetsNet("sparkasse-saarbruecken", [])
     .stakes.find(({ target }) => target === "buergschaftsbank-saarland");
@@ -198,32 +308,15 @@ test("Auch der tiefe verzweigte Weg der Sparkasse Saarbrücken zur Bürgschaftsb
     to: step.to,
     figure: step.share ? stepFigure(step) : undefined,
   }));
-  const ids = [...new Set(steps.flatMap((step) => [step.from, step.to]))];
-  assert.ok(ids.includes("sparkassen-srv"));
-  assert.ok(ids.length >= 8);
+  assert.ok(idsOf(steps).includes("sparkassen-srv"));
+  assert.ok(idsOf(steps).length >= 8);
   assert.ok(steps.length >= 9);
-  const layout = arrange(steps, phone, (id) =>
-    hyphenated(atlas.profile(id).short),
-  );
-  assert.deepEqual(new Set(layout.symbols.keys()), new Set(ids));
-  assert.deepEqual(new Set(layout.names.keys()), new Set(ids));
-  assert.deepEqual(
-    layout.lines.map(({ from, to }) => ({ from, to })),
-    steps.map(({ from, to }) => ({ from, to })),
-  );
-  for (const [i, step] of steps.entries())
-    if (step.figure) assert.ok(layout.lines[i].figure);
-  checkInArea(layout, phone, "Sparkasse Saarbrücken → Bürgschaftsbank");
-});
-
-test("Passt ein Weg nirgends, bleibt er überdeckungsfrei und größer als das Bild", () => {
-  const long = Array.from({ length: 30 }, (_, i) => ({
-    from: "n" + i,
-    to: "n" + (i + 1),
-    figure: "100,00 %",
-  }));
-  const layout = arrange(long, phone);
-  assert.ok(!layout.fits);
-  assert.ok(layout.height > phone.height);
-  checkInArea(layout, phone, "lange Kette");
+  for (const [name, screen] of Object.entries(screens)) {
+    const arranged = arrange(steps, screen, (id) =>
+      hyphenated(atlas.profile(id).short),
+    );
+    assert.equal(arranged.places.size, idsOf(steps).length, name);
+    assert.deepEqual(flaws(arranged, screen), [], name);
+    assert.equal(crossings(arranged), 0, name);
+  }
 });

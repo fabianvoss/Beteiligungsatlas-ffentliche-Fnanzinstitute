@@ -1,7 +1,7 @@
 // The net around a selection: every institution stands exactly once, the
 // neighbors on the divided circle and all others outside of it, outward from
 // those they are connected with. So it can be explored by moving it.
-import type { Point } from "./point.ts";
+import { off, type Point, type Rect } from "./point.ts";
 import type { Room } from "./circle.ts";
 import { closePairs, makeRoom, type Extent } from "./spread.ts";
 
@@ -153,4 +153,65 @@ export function surroundingNet(
     clear,
   );
   return places;
+}
+
+/**
+ * Whoever stands where a way leads steps aside, to the nearest place that is
+ * free. All others stay where they are.
+ */
+export function stepAside(
+  places: Map<string, Point>,
+  /** Who stands on the way. */
+  way: Set<string>,
+  boxes: Rect[],
+  lines: [Point, Point][],
+  room: number,
+) {
+  const near = (p: Point) =>
+    boxes.some(
+      (b) =>
+        p.x > b.left - room &&
+        p.x < b.right + room &&
+        p.y > b.top - room &&
+        p.y < b.bottom + room,
+    ) || lines.some(([a, b]) => off(p, a, b) < room);
+  const cell = 40;
+  const standing = new Map<string, Point[]>();
+  const key = (x: number, y: number) =>
+    Math.floor(x / cell) + " " + Math.floor(y / cell);
+  const settle = (p: Point) => {
+    const list = standing.get(key(p.x, p.y));
+    if (list) list.push(p);
+    else standing.set(key(p.x, p.y), [p]);
+  };
+  const beside = ({ x, y }: Point) => {
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++)
+        for (const o of standing.get(key(x + i * cell, y + j * cell)) ?? [])
+          if (Math.hypot(o.x - x, o.y - y) < cell) return true;
+    return false;
+  };
+  const found = new Map(places);
+  const moving: string[] = [];
+  for (const [id, p] of places)
+    if (!way.has(id) && near(p)) moving.push(id);
+    else settle(p);
+  for (const id of moving) {
+    const from = places.get(id)!;
+    search: for (let reach = 12; ; reach += 12) {
+      const steps = Math.max(8, Math.round(reach / 6));
+      for (let i = 0; i < steps; i++) {
+        const angle = (2 * Math.PI * i) / steps;
+        const p = {
+          x: from.x + reach * Math.cos(angle),
+          y: from.y + reach * Math.sin(angle),
+        };
+        if (near(p) || beside(p)) continue;
+        found.set(id, p);
+        settle(p);
+        break search;
+      }
+    }
+  }
+  return found;
 }
