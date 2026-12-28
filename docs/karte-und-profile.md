@@ -35,7 +35,7 @@ Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch
 
 ## Anordnung
 
-Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Himmel), `src/spread.ts` (Platz aus der Nähe), `src/circle.ts` (Auswahl), `src/around.ts` (Umgebung), `src/surroundings.ts` (Linien und Nachbarn je Ansicht), `src/picture.ts` (Kamera und Zeichnung).
+Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Lage im Himmel), `src/stars.ts` (vom Stern zum Symbol), `src/closeup.ts` (wie nah man herankommt und wo die Namen dann stehen), `src/spread.ts` (schafft Platz zwischen Nachbarn), `src/circle.ts` (Auswahl), `src/around.ts` (Umgebung), `src/surroundings.ts` (Linien und Nachbarn je Ansicht), `src/picture.ts` (Kamera und Zeichnung).
 
 ### Himmel
 
@@ -43,7 +43,11 @@ Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt
 
 Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 
-Beim Herangehen wird jeder Stern für sich zum Symbol, sobald um ihn herum Platz ist, große Knotenpunkte zuerst. Gedrängte Stellen gehen dabei weiter auseinander als leere. Ganz nah hat jede Institution im Bild Symbol und Namen, ohne dass sich etwas überdeckt, auch bei 1.300 Institutionen. Prozentzahlen erscheinen an der Institution in der Bildmitte. Kleine Netze wie der historische Bestand zeigen Symbole und Namen von Anfang an.
+Beim Herangehen vergrößert sich der Himmel wie ein Foto. Keine Institution rückt gegenüber einer anderen, und was unter dem Finger oder der Maus liegt, bleibt dort, auch wenn man ins Leere zoomt. Nur was fast aufeinander steht, trennt die Anordnung ein wenig, einmal und für jede Zoomstufe gleich. Herauszoomen endet immer mit dem ganzen Himmel in der Mitte.
+
+Sterne wachsen dabei stufenlos zu Symbolen, wichtige Knotenpunkte zuerst. Ein Symbol wird nie größer, als der Platz zu wichtigeren Nachbarn erlaubt. Wo es eng ist, bleibt die Institution ein Stern, verschwindet aber nie. Namen erscheinen nach Wichtigkeit, wo Platz ist, und verdecken einander nicht. Ganz nah hat auch an der dichtesten Stelle jede Institution Symbol und Namen; wie nah das ist, berechnet die Karte aus dem Bestand. Das gilt auch bei 1.500 Institutionen.
+
+Anteile stehen ab dem Vierfachen der Gesamtansicht auf höchstens zehn Linien nahe der Bildmitte, wenn mindestens ein Ende der Linie im Bild ist. Kleine Netze wie der historische Bestand zeigen Symbole, Namen und Anteile von Anfang an.
 
 ### Auswahl
 

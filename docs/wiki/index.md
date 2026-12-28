@@ -17,7 +17,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Darstellung
 
-- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), wie sich Fokus und Weg beim Herauszoomen lösen (#133), und wie Lesbarkeit geprüft wird; Erkunden ohne Auswahl (#143)
+- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), wie sich Fokus und Weg beim Herauszoomen lösen (#133), und wie Lesbarkeit geprüft wird; Erkunden ohne Auswahl bei fester Form (#143, #146)
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
 - [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und wie sich die Karte beim Zoomen verhält
 

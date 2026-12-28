@@ -996,7 +996,7 @@ export class Picture {
     this.flight = undefined;
     this.draw();
     if (!active && !this.active) {
-      this.camera = this.enlarged(k, from, to);
+      this.camera = this.enlarged(k, factor < 1, from, to);
       return;
     }
     const { mid } = this;
@@ -1046,7 +1046,7 @@ export class Picture {
    * The open sky enlarged like a photo: what is under the finger stays there,
    * even where nothing is.
    */
-  private enlarged(k: number, from: Point, to: Point): Camera {
+  private enlarged(k: number, out: boolean, from: Point, to: Point): Camera {
     const { camera, mid, spread } = this;
     const home = this.home();
     const along = (
@@ -1058,15 +1058,16 @@ export class Picture {
       low: number,
       high: number,
     ) => {
-      let next = at + finger * (1 / camera.k - 1 / k);
-      if (k < camera.k) {
+      const next = at + finger * (1 / camera.k - 1 / k);
+      if (out) {
         // Zooming out ends with the whole sky. Only once the picture would reach
-        // beyond it, all slides back in.
+        // beyond it, all slides back in, even if the fingers slip meanwhile.
         const free = (k: number) => half * (1 / home.k - 1 / k);
         const over = Math.max(0, Math.abs(at - middle) - free(camera.k));
-        const left = Math.log(k / home.k) / Math.log(camera.k / home.k);
+        const left =
+          k < camera.k ? Math.log(k / home.k) / Math.log(camera.k / home.k) : 1;
         const most = free(k) + over * left;
-        next = clamp(next, middle - most, middle + most);
+        return clamp(next - moved / k, middle - most, middle + most);
       }
       // One can move the picture as far as something stands in its middle.
       return moved
