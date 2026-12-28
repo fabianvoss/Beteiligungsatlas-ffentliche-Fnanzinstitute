@@ -258,6 +258,17 @@
       ]
     },
     {
+      "id": "Bad Dürkheim",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6372, Satzart 60",
+          "extract": "07332002 · Bad Dürkheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Ems",
       "land": "rp",
       "evidence": [
@@ -309,6 +320,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3743",
           "extract": "06 · 4 · 34 · 0001 · 001 · Bad Homburg v. d. Höhe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Kreuznach",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4705, Satzart 60",
+          "extract": "07133006 · Bad Kreuznach, Stadt"
         }
       ]
     },
@@ -606,6 +628,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15107",
           "extract": "15 · 0 · 89 · 0030 · 030 · Bernburg (Saale), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bernkastel-Kues",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5689, Satzart 60",
+          "extract": "07231001 · Bernkastel-Kues, Stadt"
         }
       ]
     },
@@ -1123,6 +1156,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2417",
           "extract": "03 · 4 · 53 · 0004 · 004 · Cloppenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Cochem",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4942, Satzart 60",
+          "extract": "07135001 · Cochem, Stadt"
         }
       ]
     },
@@ -1849,6 +1893,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13129",
           "extract": "12 · 0 · 71 · 0076 · 076 · Forst (Lausitz)/Baršć (Łužyca), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Frankenthal (Pfalz)",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6257, Satzart 60",
+          "extract": "07311000 · Frankenthal (Pfalz), Stadt"
         }
       ]
     },
@@ -4482,6 +4537,17 @@
       ]
     },
     {
+      "id": "Neustadt an der Weinstraße",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6272, Satzart 60",
+          "extract": "07316000 · Neustadt an der Weinstraße, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Neustrelitz",
       "land": "mv",
       "evidence": [
@@ -4489,6 +4555,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13259",
           "extract": "13 · 0 · 71 · 0110 · 110 · Neustrelitz, Residenzstadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuwied",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5151, Satzart 60",
+          "extract": "07138045 · Neuwied, Stadt"
         }
       ]
     },
@@ -6667,6 +6744,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3459",
           "extract": "05 · 9 · 54 · 0036 · 036 · Witten, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wittlich",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5780, Satzart 60",
+          "extract": "07231134 · Wittlich, Stadt"
         }
       ]
     },

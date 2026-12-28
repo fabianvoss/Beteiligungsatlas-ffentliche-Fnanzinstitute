@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Rheinland-Pfalz – Zwischenstand Paket 2 von 5; nicht veröffentlicht",
-  "gaps": "10 Sparkassen und Förderinstitute stehen noch aus; sechs Einzelquoten und vier Mittelzentrum-Ried-Anteile offen.",
+  "scope": "Rheinland-Pfalz – Zwischenstand Paket 3 von 5; nicht veröffentlicht",
+  "gaps": "5 Sparkassen und Förderinstitute stehen noch aus; neun Einzelquoten, vier Mittelzentrum-Ried-Anteile und fünf ZV-Anteile Neuwied/Rhein-Nahe offen. Neuwied ZV-Sitz nicht direkt belegt.",
   "sources": [
     {
       "id": "rp-dsgv-2025",
@@ -175,6 +175,127 @@
       "publisher": "Landkreis Kaiserslautern",
       "url": "https://ressource.kaiserslautern-kreis.de/fileadmin/media/Dateien/Formularpool/Kreishandbuch/O_-_Zweckverband_Kreissparkasse_Kaiserslautern.pdf",
       "version": "2021-01-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ko-vo-2005",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Koblenz in der Fassung vom 20. April 2005",
+      "publisher": "Stadt Koblenz",
+      "url": "https://www.koblenz.de/downloads/aemter-und-eigenbetriebe/buero-ob/ortsrecht/09-veranstaltungen-und-einrichtungen/09-18-verbandsordnung-zweckverband-sparkasse.pdf?cid=29m",
+      "version": "2005-04-20",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ko-2025",
+      "title": "Nachhaltigkeitsbericht 2025",
+      "publisher": "Sparkasse Koblenz",
+      "url": "https://www.sparkasse-koblenz.de/content/dam/myif/sk-koblenz/work/dokumente/ihre-sparkasse/nachhaltigkeit/Nachhaltigkeitsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-emh-vo-2011",
+      "title": "Verbandsordnung in der Fassung der 1. Änderung vom 12. Mai 2011",
+      "publisher": "Landkreis Cochem-Zell",
+      "url": "https://www.cochem-zell.de/politik/kreisrecht/zweckverband-sparkasse/verbandsordnung-des-zweckverbandes-sparkasse-mittelmosel-eifel-mosel-hunsrueck/2011-05-12verbandsordnung-7753-barrierefrei.pdf?cid=6oa",
+      "version": "2011-05-12",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-nw-2020",
+      "title": "Offenlegungsbericht 2020",
+      "publisher": "Sparkasse Neuwied",
+      "url": "https://www.sparkasse-neuwied.de/content/dam/myif/sk-neuwied/work/dokumente/pdf/allgemein/Offenlegungsbericht%202020.pdf?n=true",
+      "version": "2020-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2020-12-31",
+      "to": "2020-12-31"
+    },
+    {
+      "id": "rp-nw-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Sparkasse Neuwied",
+      "url": "https://www.sparkasse-neuwied.de/content/dam/myif/sk-neuwied/work/dokumente/pdf/allgemein/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-rh-vo",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Rhein-Haardt",
+      "publisher": "Stadt Frankenthal (Pfalz)",
+      "url": "https://www.frankenthal.de/stadt-frankenthal/de/rathaus/verwaltung/ortsrecht/dateien-ortsrecht/8-05-verbandsverordnung-des-zweckverbandes-sparkasse-rhein-haardt.pdf?cid=9a",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-rh-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Rhein-Haardt",
+      "url": "https://www.sparkasse-rhein-haardt.de/content/dam/myif/spk-rhein-haardt/work/dokumente/pdf/EigeneDateien/Jahresabschluss/Jahresabschluss-2025-Veroeffentlichung.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-rn-basis",
+      "title": "Basisprospekt 2018",
+      "publisher": "Sparkasse Rhein-Nahe",
+      "url": "https://www.sparkasse-rhein-nahe.de/content/dam/myif/spk-rhein-nahe/work/dokumente/pdf/allgemein/Basisprospekt_Inhaberschuldverschreibungen.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-rn-imp",
+      "title": "Impressum",
+      "publisher": "Sparkasse Rhein-Nahe",
+      "url": "https://www.sparkasse-rhein-nahe.de/de/home/toolbar/impressum.html?n=true&stref=footer",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-neuwied-destatis",
+      "title": "Liste der Extrahaushalte 2024",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Fonds-Einrichtungen-Unternehmen/Methoden/Downloads/liste-extrahaushalte-2024-pdf.pdf?__blob=publicationFile",
+      "version": "2024-01-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2024-01-01",
+      "to": "2024-01-01"
+    },
+    {
+      "id": "rp-emh-satzung-2011",
+      "title": "Satzung der Zweckverbandssparkasse Mittelmosel – Eifel Mosel Hunsrück",
+      "publisher": "Landkreis Cochem-Zell",
+      "url": "https://www.cochem-zell.de/politik/kreisrecht/zweckverband-sparkasse/satzung-des-landkreises-bernkastel-wittlich-fuer-die-zweckverbandssparkasse-mittelmosel-eifel-mosel-hunsrueck/2011-5-13-satzung-zweckverband-7751barrierefrei.pdf?cid=6p4",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -989,6 +1110,589 @@
             "source": "rp-kl-vo-2021",
             "location": "§ 1 Abs. 2 · PDF-S. 2",
             "extract": "Er hat seinen Sitz in Kaiserslautern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-koblenz",
+      "short": "Sparkasse Koblenz",
+      "name": "Sparkasse Koblenz",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 79 · PDF-S. 2",
+          "extract": "Sparkasse Koblenz · Koblenz · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 79 · PDF-S. 2",
+            "extract": "Sparkasse Koblenz · Koblenz · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-koblenz",
+      "short": "Zweckverband Sparkasse Koblenz",
+      "name": "Zweckverband Sparkasse Koblenz",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-ko-2025",
+          "location": "PDF-S. 8",
+          "extract": "Der Zweckverband Sparkasse Koblenz ist Träger der Sparkasse Koblenz.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "rp-ko-vo-2005",
+            "location": "§ 3 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Koblenz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-koblenz",
+      "short": "Stadt Koblenz",
+      "name": "Stadt Koblenz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-ko-vo-2005",
+          "location": "§ 2 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbandes sind der Landkreis Mayen-Koblenz und die Stadt Koblenz."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4484, Satzart 60",
+            "extract": "07111000 · Koblenz, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelmosel",
+      "short": "Sparkasse Mittelmosel Eifel Mosel Hunsrück",
+      "name": "Sparkasse Mittelmosel – Eifel Mosel Hunsrück",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 158 · PDF-S. 4",
+          "extract": "Sparkasse Mittelmosel Eifel Mosel Hunsrück · Bernkastel-Kues · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-emh-vo-2011",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Sparkasse Mittelmosel – Eifel Mosel Hunsrück"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bernkastel-Kues",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 158 · PDF-S. 4",
+            "extract": "Sparkasse Mittelmosel Eifel Mosel Hunsrück · Bernkastel-Kues · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "rp-emh-satzung-2011",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Die Sparkasse hat ihren Sitz in Bernkastel-Kues"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-mittelmosel",
+      "short": "Zweckverband Sparkasse Mittelmosel – Eifel Mosel Hunsrück",
+      "name": "Zweckverband Sparkasse Mittelmosel – Eifel Mosel Hunsrück",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-emh-vo-2011",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Der Zweckverband ist Träger der „Sparkasse Mittelmosel – Eifel Mosel Hunsrück\"."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Bernkastel-Kues",
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Bernkastel-Kues."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bernkastel-wittlich",
+      "short": "Landkreis Bernkastel-Wittlich",
+      "name": "Landkreis Bernkastel-Wittlich",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-emh-vo-2011",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Das Verbandsgebiet umfasst den Landkreis Bernkastel-Wittlich und den Landkreis Cochem-Zell."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Wittlich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5676, Satzart 40",
+            "extract": "07231 · Bernkastel-Wittlich · Wittlich"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-cochem-zell",
+      "short": "Landkreis Cochem-Zell",
+      "name": "Landkreis Cochem-Zell",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-emh-vo-2011",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Das Verbandsgebiet umfasst den Landkreis Bernkastel-Wittlich und den Landkreis Cochem-Zell."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Cochem",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4919, Satzart 40",
+            "extract": "07135 · Cochem-Zell · Cochem"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neuwied",
+      "short": "Sparkasse Neuwied",
+      "name": "Sparkasse Neuwied",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 188 · PDF-S. 5",
+          "extract": "Sparkasse Neuwied · Neuwied · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Neuwied",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 188 · PDF-S. 5",
+            "extract": "Sparkasse Neuwied · Neuwied · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neuwied",
+      "short": "Sparkassenzweckverband Sparkasse Neuwied",
+      "name": "Sparkassenzweckverband Sparkasse Neuwied",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
+          "asOf": "2020-12-31"
+        },
+        {
+          "source": "rp-neuwied-destatis",
+          "location": "PDF-S. 108",
+          "extract": "148851027497712 · Sparkassenzweckverband Sparkasse Neuwied · S1313 · Gemeinde/Gemeindeverbände · Rheinland-Pfalz",
+          "asOf": "2024-01-01"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-neuwied",
+      "short": "Landkreis Neuwied",
+      "name": "Landkreis Neuwied",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+          "asOf": "2020-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Neuwied",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5111, Satzart 40",
+            "extract": "07138 · Neuwied · Neuwied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neuwied",
+      "short": "Stadt Neuwied",
+      "name": "Stadt Neuwied",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-nw-2020",
+          "location": "PDF-S. 6",
+          "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+          "asOf": "2020-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Neuwied",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5151, Satzart 60",
+            "extract": "07138045 · Neuwied, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-haardt",
+      "short": "Sparkasse Rhein-Haardt",
+      "name": "Sparkasse Rhein-Haardt",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 108 · PDF-S. 3",
+          "extract": "Sparkasse Rhein-Haardt · Bad Dürkheim · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Dürkheim",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 108 · PDF-S. 3",
+            "extract": "Sparkasse Rhein-Haardt · Bad Dürkheim · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rhein-haardt",
+      "short": "Sparkassenzweckverband Sparkasse Rhein-Haardt",
+      "name": "Sparkassenzweckverband Sparkasse Rhein-Haardt",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-rh-2025",
+          "location": "PDF-S. 30",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Bad Dürkheim",
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Bad Dürkheim."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-duerkheim",
+      "short": "Landkreis Bad Dürkheim",
+      "name": "Landkreis Bad Dürkheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rh-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Dürkheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6362, Satzart 40",
+            "extract": "07332 · Bad Dürkheim · Bad Dürkheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-weinstrasse",
+      "short": "Stadt Neustadt an der Weinstraße",
+      "name": "Stadt Neustadt an der Weinstraße",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rh-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Neustadt an der Weinstraße",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6272, Satzart 60",
+            "extract": "07316000 · Neustadt an der Weinstraße, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-frankenthal",
+      "short": "Stadt Frankenthal (Pfalz)",
+      "name": "Stadt Frankenthal (Pfalz)",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rh-vo",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Frankenthal (Pfalz)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6257, Satzart 60",
+            "extract": "07311000 · Frankenthal (Pfalz), Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-nahe",
+      "short": "Sparkasse Rhein-Nahe",
+      "name": "Sparkasse Rhein-Nahe",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 96 · PDF-S. 3",
+          "extract": "Sparkasse Rhein-Nahe · Bad Kreuznach · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-rn-imp",
+          "location": "Impressum",
+          "extract": "Anstalt des öffentlichen Rechts mit Sitz in Bad Kreuznach und Bingen"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Kreuznach",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 96 · PDF-S. 3",
+            "extract": "Sparkasse Rhein-Nahe · Bad Kreuznach · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rhein-nahe",
+      "short": "Zweckverband Sparkasse Rhein-Nahe",
+      "name": "Zweckverband Sparkasse Rhein-Nahe",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-rn-basis",
+          "location": "S. 31 (PDF-S. 32)",
+          "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Bad Kreuznach",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "hat seinen Sitz in Bad Kreuznach."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-kreuznach",
+      "short": "Landkreis Bad Kreuznach",
+      "name": "Landkreis Bad Kreuznach",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rn-basis",
+          "location": "S. 31 (PDF-S. 32)",
+          "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Kreuznach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4693, Satzart 40",
+            "extract": "07133 · Bad Kreuznach · Bad Kreuznach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-kreuznach",
+      "short": "Stadt Bad Kreuznach",
+      "name": "Stadt Bad Kreuznach",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rn-basis",
+          "location": "S. 31 (PDF-S. 32)",
+          "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Kreuznach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4705, Satzart 60",
+            "extract": "07133006 · Bad Kreuznach, Stadt"
           }
         ]
       }
@@ -2044,6 +2748,658 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-koblenz-mitglied-svrp",
+      "source": "sparkasse-koblenz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 79 · PDF-S. 2",
+            "extract": "Sparkasse Koblenz · Koblenz · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 730,
+        "evidence": [
+          {
+            "source": "rp-ko-2025",
+            "location": "PDF-S. 8",
+            "extract": "Sparkassenverband Rheinland-Pfalz · 7,3 · Ja · -",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "zv-sparkasse-koblenz-sparkasse-koblenz",
+      "source": "zv-sparkasse-koblenz",
+      "target": "sparkasse-koblenz",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-ko-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Zweckverband Sparkasse Koblenz ist Träger der Sparkasse Koblenz.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-koblenz-svrp",
+      "source": "zv-sparkasse-koblenz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ko-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Zweckverband Sparkasse Koblenz ist Träger der Sparkasse Koblenz.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mayen-koblenz-zv-sparkasse-koblenz",
+      "source": "landkreis-mayen-koblenz",
+      "target": "zv-sparkasse-koblenz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ko-vo-2005",
+            "location": "§ 2 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Mayen-Koblenz und die Stadt Koblenz."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-ko-vo-2005",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Untereinander haften sie für die Verbindlichkeiten des Zweckverbandes zu gleichen Teilen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-koblenz-zv-sparkasse-koblenz",
+      "source": "stadt-koblenz",
+      "target": "zv-sparkasse-koblenz",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-ko-vo-2005",
+            "location": "§ 2 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Mayen-Koblenz und die Stadt Koblenz."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "rp-ko-vo-2005",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Untereinander haften sie für die Verbindlichkeiten des Zweckverbandes zu gleichen Teilen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelmosel-mitglied-svrp",
+      "source": "sparkasse-mittelmosel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 158 · PDF-S. 4",
+            "extract": "Sparkasse Mittelmosel Eifel Mosel Hunsrück · Bernkastel-Kues · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-mittelmosel-sparkasse-mittelmosel",
+      "source": "zv-sparkasse-mittelmosel",
+      "target": "sparkasse-mittelmosel",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Der Zweckverband ist Träger der „Sparkasse Mittelmosel – Eifel Mosel Hunsrück\"."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-mittelmosel-svrp",
+      "source": "zv-sparkasse-mittelmosel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Der Zweckverband ist Träger der „Sparkasse Mittelmosel – Eifel Mosel Hunsrück\"."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bernkastel-wittlich-zv-sparkasse-mittelmosel",
+      "source": "landkreis-bernkastel-wittlich",
+      "target": "zv-sparkasse-mittelmosel",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Das Verbandsgebiet umfasst den Landkreis Bernkastel-Wittlich und den Landkreis Cochem-Zell."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 7200,
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Landkreis Bernkastel-Wittlich zu 72 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-cochem-zell-zv-sparkasse-mittelmosel",
+      "source": "landkreis-cochem-zell",
+      "target": "zv-sparkasse-mittelmosel",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Das Verbandsgebiet umfasst den Landkreis Bernkastel-Wittlich und den Landkreis Cochem-Zell."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2800,
+        "evidence": [
+          {
+            "source": "rp-emh-vo-2011",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Landkreis Cochem-Zell zu 28 %."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neuwied-mitglied-svrp",
+      "source": "sparkasse-neuwied",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 188 · PDF-S. 5",
+            "extract": "Sparkasse Neuwied · Neuwied · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-neuwied-sparkasse-neuwied",
+      "source": "zv-sparkasse-neuwied",
+      "target": "sparkasse-neuwied",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-nw-2020",
+            "location": "PDF-S. 6",
+            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
+            "asOf": "2020-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-neuwied-svrp",
+      "source": "zv-sparkasse-neuwied",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-nw-2020",
+            "location": "PDF-S. 6",
+            "extract": "ist die Zustimmung des Zweckverbands als Träger der Sparkasse erforderlich.",
+            "asOf": "2020-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-neuwied-zv-sparkasse-neuwied",
+      "source": "landkreis-neuwied",
+      "target": "zv-sparkasse-neuwied",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-nw-2020",
+            "location": "PDF-S. 6",
+            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+            "asOf": "2020-12-31"
+          }
+        ]
+      },
+      "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-neuwied-zv-sparkasse-neuwied",
+      "source": "stadt-neuwied",
+      "target": "zv-sparkasse-neuwied",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-nw-2020",
+            "location": "PDF-S. 6",
+            "extract": "Die 21 Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch Kreis und Stadt Neuwied als Träger der Sparkasse entsandt.",
+            "asOf": "2020-12-31"
+          }
+        ]
+      },
+      "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-rhein-haardt-mitglied-svrp",
+      "source": "sparkasse-rhein-haardt",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 108 · PDF-S. 3",
+            "extract": "Sparkasse Rhein-Haardt · Bad Dürkheim · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 660,
+        "evidence": [
+          {
+            "source": "rp-rh-2025",
+            "location": "PDF-S. 15",
+            "extract": "Sparkassenverband Rheinland-Pfalz, Mainz · 6,6 · - · -",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "zv-sparkasse-rhein-haardt-sparkasse-rhein-haardt",
+      "source": "zv-sparkasse-rhein-haardt",
+      "target": "sparkasse-rhein-haardt",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-rh-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-rhein-haardt-svrp",
+      "source": "zv-sparkasse-rhein-haardt",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rh-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-duerkheim-zv-sparkasse-rhein-haardt",
+      "source": "landkreis-bad-duerkheim",
+      "target": "zv-sparkasse-rhein-haardt",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 6320,
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Landkreis Bad Dürkheim zu 63,2 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-weinstrasse-zv-sparkasse-rhein-haardt",
+      "source": "stadt-neustadt-weinstrasse",
+      "target": "zv-sparkasse-rhein-haardt",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1680,
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Stadt Neustadt an der Weinstraße zu 16,8 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-frankenthal-zv-sparkasse-rhein-haardt",
+      "source": "stadt-frankenthal",
+      "target": "zv-sparkasse-rhein-haardt",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Der Landkreis Bad Dürkheim, die Stadt Neustadt an der Weinstraße und die Stadt Frankenthal (Pfalz) bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "rp-rh-vo",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Stadt Frankenthal (Pfalz) zu 20,0 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-nahe-mitglied-svrp",
+      "source": "sparkasse-rhein-nahe",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 96 · PDF-S. 3",
+            "extract": "Sparkasse Rhein-Nahe · Bad Kreuznach · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-rhein-nahe-sparkasse-rhein-nahe",
+      "source": "zv-sparkasse-rhein-nahe",
+      "target": "sparkasse-rhein-nahe",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-rhein-nahe-svrp",
+      "source": "zv-sparkasse-rhein-nahe",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-bad-kreuznach-zv-sparkasse-rhein-nahe",
+      "source": "landkreis-bad-kreuznach",
+      "target": "zv-sparkasse-rhein-nahe",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
+          }
+        ]
+      },
+      "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-mainz-bingen-zv-sparkasse-rhein-nahe",
+      "source": "landkreis-mainz-bingen",
+      "target": "zv-sparkasse-rhein-nahe",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
+          }
+        ]
+      },
+      "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bad-kreuznach-zv-sparkasse-rhein-nahe",
+      "source": "stadt-bad-kreuznach",
+      "target": "zv-sparkasse-rhein-nahe",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rn-basis",
+            "location": "S. 31 (PDF-S. 32)",
+            "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
+          }
+        ]
+      },
+      "open": "Anteil am Zweckverband zum Stichtag nicht belegt; siehe Recherchenotiz."
     }
   ],
   "coverage": [
@@ -2054,7 +3410,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 10 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 4 belegte Einzelanteile. Pakete 1 und 2 unabhängig geprüft und eingearbeitet.",
+      "reason": "Zwischenstand: 15 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 6 belegte Einzelanteile. Pakete 1 und 2 unabhängig geprüft; Paket 3 wartet auf Belegprüfung.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
@@ -2087,7 +3443,27 @@
         "zv-mittelzentrum-ried",
         "zv-sparkasse-kaiserslautern",
         "sparkasse-donnersberg",
-        "sparkasse-kaiserslautern"
+        "sparkasse-kaiserslautern",
+        "sparkasse-koblenz",
+        "zv-sparkasse-koblenz",
+        "stadt-koblenz",
+        "sparkasse-mittelmosel",
+        "zv-sparkasse-mittelmosel",
+        "landkreis-bernkastel-wittlich",
+        "landkreis-cochem-zell",
+        "sparkasse-neuwied",
+        "zv-sparkasse-neuwied",
+        "landkreis-neuwied",
+        "stadt-neuwied",
+        "sparkasse-rhein-haardt",
+        "zv-sparkasse-rhein-haardt",
+        "landkreis-bad-duerkheim",
+        "stadt-neustadt-weinstrasse",
+        "stadt-frankenthal",
+        "sparkasse-rhein-nahe",
+        "zv-sparkasse-rhein-nahe",
+        "landkreis-bad-kreuznach",
+        "stadt-bad-kreuznach"
       ],
       "evidence": [
         {
