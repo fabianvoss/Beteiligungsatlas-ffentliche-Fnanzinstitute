@@ -167,6 +167,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sn-osv-satzung",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/2024-12-17-Satzung-des-OSV.pdf",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -492,6 +503,16 @@
           "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
         }
       ],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "Mandate in Aufsichtsgremien · S. 51 (PDF-S. 51)",
+            "extract": "Berlin Hyp AG, Berlin"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
@@ -590,6 +611,16 @@
           "extract": "Der OSV ist eine Körperschaft öffentlichen Rechts."
         }
       ],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "ist eine Selbstverwaltungskörperschaft des öffentlichen Rechts mit Sitz in Berlin."
+          }
+        ]
+      },
       "structure": "teilweise",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",

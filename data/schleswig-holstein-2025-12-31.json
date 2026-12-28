@@ -968,6 +968,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Oldesloe und Eutin",
+        "evidence": [
+          {
+            "source": "zv-holstein-satzung-2009",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Er hat seinen Sitz in Bad Oldesloe und Eutin."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "form": {

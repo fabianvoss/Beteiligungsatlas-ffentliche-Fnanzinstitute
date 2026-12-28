@@ -423,6 +423,17 @@
       ]
     },
     {
+      "id": "Bonn",
+      "land": "nw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-2025",
+          "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2905",
+          "extract": "05 · 3 · 14 · 0000 · 000 · Bonn, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bordesholm",
       "land": "sh",
       "evidence": [

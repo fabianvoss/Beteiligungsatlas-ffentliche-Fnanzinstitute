@@ -587,6 +587,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sisy-dsgv-seite",
+      "title": "Sicherungssystem der Sparkassen-Finanzgruppe",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -5057,6 +5068,16 @@
           "asOf": "2026-01-31"
         }
       ],
+      "seats": {
+        "value": "Frankfurt am Main und Erfurt",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "LBS Landesbausparkasse Hessen-Thüringen, Frankfurt/Main und Erfurt"
+          }
+        ]
+      },
       "structure": "entfällt",
       "function": {
         "value": "Bausparkasse der Sparkassen in Hessen und Thüringen",
@@ -5217,6 +5238,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH (HTSD), Frankfurt am Main"
+          }
+        ]
+      },
       "structure": "teilweise"
     }
   ],

@@ -1122,6 +1122,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Frankfurt (Oder)",
+        "evidence": [
+          {
+            "source": "zv-los-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Frankfurt (Oder)."
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {
@@ -1323,6 +1333,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Gesellschafter · PDF-S. 3",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG, Potsdam"
+          }
+        ]
+      },
       "structure": "teilweise",
       "aliases": [
         "Beteiligungsgesellschaft des Landes Brandenburg mbH & Co. KG"
@@ -1652,6 +1672,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "Impressum · PDF-S. 29",
+            "extract": "Bürgschaftsbank Brandenburg GmbH Schwarzschildstraße 94 14480 Potsdam"
+          }
+        ]
+      },
       "structure": "teilweise",
       "form": {
         "value": "GmbH",
@@ -1679,6 +1709,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bbb-berlin-gb-2025",
+            "location": "Bestätigungsvermerk · PDF-S. 23",
+            "extract": "An die BBB Bürgschaftsbank zu Berlin-Brandenburg GmbH, Berlin"
+          }
+        ]
+      },
       "structure": "teilweise",
       "form": {
         "value": "GmbH",
@@ -1706,6 +1746,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "Impressum · PDF-S. 10",
+            "extract": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH Franklinstraße 6 10587 Berlin"
+          }
+        ]
+      },
       "structure": "teilweise",
       "form": {
         "value": "GmbH",

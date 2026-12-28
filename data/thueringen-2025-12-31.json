@@ -411,6 +411,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "helaba-bericht-2025",
+      "title": "Jahresfinanzbericht 2025 der Helaba",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/jahresfinanzbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-03-31",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sn-svh-stuttgart-gb-2025",
+      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Holding AG",
+      "publisher": "SV SparkassenVersicherung Holding AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:e42c82ff-6d80-495c-b557-2f6bb6704a79/SV_Holding_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1610,6 +1632,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Erfurt",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 163 · PDF-S. 108",
+            "extract": "Mittelständische Beteiligungsgesellschaft Thüringen mbH, Erfurt"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1683,6 +1715,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · PDF-S. 52",
+            "extract": "Sparkassen-Beteiligungen Baden-Württemberg GmbH, Stuttgart"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

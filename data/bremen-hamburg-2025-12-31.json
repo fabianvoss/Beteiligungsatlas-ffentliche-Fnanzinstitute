@@ -578,6 +578,16 @@
           "extract": "Die Bremer Aufbau-Bank ist eine 100%ige Tochtergesellschaft der WFB Wirtschaftsförderung Bremen GmbH."
         }
       ],
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "wfb-anteilsbesitz-2026",
+            "location": "PDF-S. 1 · Schaubild",
+            "extract": "WFB Wirtschaftsförderung Bremen GmbH · Bremen (DE)"
+          }
+        ]
+      },
       "structure": "vollständig",
       "aliases": ["WFB"],
       "capital": {

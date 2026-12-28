@@ -344,6 +344,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "regionalverband-saarbruecken-bericht-2023",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Regionalverband Saarbrücken",
+      "url": "https://www.regionalverband-saarbruecken.de/fileadmin/RVSBR/Service/Downloads/Broschueren/Allgemein/beteiligungsbericht_regionalverband.pdf#page=75",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-dsgv-seite",
+      "title": "Sicherungssystem der Sparkassen-Finanzgruppe",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -872,6 +894,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "LBS Landesbausparkasse Saar, Saarbrücken"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -964,6 +996,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "sl-sp-gb-2025",
+            "location": "Anhang · PDF-S. 56",
+            "extract": "An der VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München"
+          }
+        ]
+      },
       "structure": "teilweise",
       "capitalBasis": {
         "value": "Festkapital",
@@ -1061,6 +1103,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "regionalverband-saarbruecken-bericht-2023",
+            "location": "S. 75 · Beteiligungen (31.12.2023)",
+            "extract": "Bürgschaftsbank Saarland GmbH, Kreditgarantiegemeinschaft für […] Handel, Handwerk und Gewerbe, Saarbrücken"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1259,6 +1311,16 @@
           "asOf": "2024-07-23"
         }
       ],
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "regionalverband-saarbruecken-bericht-2023",
+            "location": "S. 75 · Beteiligungen (31.12.2023)",
+            "extract": "Sparkassenförderungsgesellschaft Saar mbH, Saarbrücken"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

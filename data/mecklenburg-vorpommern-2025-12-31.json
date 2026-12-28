@@ -780,6 +780,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Greifswald",
+        "evidence": [
+          {
+            "source": "zv-vp-satzung-2013",
+            "location": "§ 1 Abs. 2 · PDF-S. 8",
+            "extract": "Er hat seinen Sitz in der Universitäts- und Hansestadt Greifswald."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "function": {

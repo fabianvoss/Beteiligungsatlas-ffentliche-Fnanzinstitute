@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "scope": "VGH Versicherungen mit Trägern und verbundenen öffentlichen Versicherern",
   "gaps": "Bei der Brandkasse Hannover sind die Anteile ihrer Träger offen; Stimm- und Organrechte der Versicherer sind nur soweit erfasst, wie § 10 NöVersG sie an das Trägerkapital bindet.",
   "sources": [
@@ -634,6 +634,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "calenberg-grubenhagensche-landschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Ihren Sitz hat die Calenberg-Grubenhagensche Landschaft im Börsengebäude in Hannover, An der Börse 2."
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",

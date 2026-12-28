@@ -136,6 +136,39 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "svn-strukturen-mitglied",
+      "title": "Strukturen, Rechtsgrundlage und Gremien",
+      "publisher": "Sparkassenverband Niedersachsen",
+      "url": "https://svn.sparkasse.de/verband/organe-und-gremien.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "spk-msn-jb-2025",
+      "title": "Jahresbericht 2025 der Sparkasse Mecklenburg-Schwerin",
+      "publisher": "Sparkasse Mecklenburg-Schwerin",
+      "url": "https://www.sparkasse-mecklenburg-schwerin.de/content/dam/myif/sk-mecklenburg-schwerin/work/dokumente/pdf/allgemein/sparkasse-vor-ort/jahresbericht.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bayernlb-bericht",
+      "title": "Geschäftsbericht 2025, Konzernabschluss",
+      "publisher": "BayernLB",
+      "url": "https://bayernlb.de/internet/media/de/ir/downloads_1/investor_relations_3/finanzberichte/2025_21/konzernabschluss_2025.pdf#page=17",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -411,6 +444,16 @@
           "asOf": null
         }
       ],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "PDF-S. 42",
+            "extract": "Bürgschaftsbank Niedersachsen GmbH, Hannover"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -432,6 +475,16 @@
           "extract": "Norddeutsche Landesbank – Girozentrale –, Hannover, Braunschweig, Magdeburg […] Ostdeutscher Sparkassenverband, Berlin"
         }
       ],
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "bbmv-gb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Die Bürgschaftsbank Mecklenburg-Vorpommern GmbH (BMV) mit Sitz in Schwerin"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -454,6 +507,16 @@
           "asOf": null
         }
       ],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "PDF-S. 42",
+            "extract": "Bürgschaftsbank Sachsen-Anhalt GmbH, Magdeburg"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -469,6 +532,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11 · S. 63 (PDF-S. 63)",
+            "extract": "NBV Beteiligungs-GmbH, Hannover"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -484,6 +557,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11 · S. 62 (PDF-S. 62)",
+            "extract": "FL FINANZ-LEASING GmbH, Wiesbaden"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -505,6 +588,16 @@
           "extract": "betreibt die Gesellschaft keine aktive Geschäftstätigkeit mehr"
         }
       ],
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "Anhang III.11 · S. 63 (PDF-S. 63)",
+            "extract": "GLB GmbH & Co. OHG, Frankfurt am Main"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -520,6 +613,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bonn",
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 519 (PDF-S. 519)",
+            "extract": "GbR VÖB-ImmobilienAnalyse, Bonn"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -542,6 +645,16 @@
           "asOf": "2025-10-01"
         }
       ],
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "bayernlb-bericht",
+            "location": "Konzernanhang, Anteilsbesitz · S. 520 (PDF-S. 520)",
+            "extract": "Galintis GmbH & Co. KG, Frankfurt am Main"
+          }
+        ]
+      },
       "structure": "teilweise",
       "function": {
         "value": "Halten einer Kommanditbeteiligung an der GZBV und damit mittelbar von Airbus-Aktien",
@@ -768,6 +881,56 @@
         ]
       },
       "structure": "entfällt"
+    },
+    {
+      "id": "svn",
+      "short": "SVN",
+      "name": "Niedersächsischer Sparkassen- und Giroverband",
+      "kind": "Verband",
+      "aliases": ["Sparkassenverband Niedersachsen", "NSGV"],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "SVN"
+        }
+      ],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "svn-strukturen-mitglied",
+            "location": "Verfassung und Gremien",
+            "extract": "An den Standorten Hannover (Sitz des Verbandes) und Emden (Sitz der ZVK-Sparkassen)"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "szv",
+      "short": "SZV",
+      "name": "Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern",
+      "kind": "Verband",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "satzung",
+          "location": "§ 2 Abs. 1 · S. 2",
+          "extract": "SZV"
+        }
+      ],
+      "seats": {
+        "value": "Schwerin",
+        "evidence": [
+          {
+            "source": "spk-msn-jb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 17",
+            "extract": "Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern, Schwerin"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
