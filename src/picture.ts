@@ -213,6 +213,12 @@ type Frame = {
 
 const holds = (b: Rect, { x, y }: Point) =>
   x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+/**
+ * Compares two lengths. Lines that mirror each other are equally long, and the
+ * last digits, which differ with the way there, must not decide.
+ */
+const byLength = (a: number, b: number) =>
+  Math.round(a * 10) - Math.round(b * 10);
 /** How far the nearest other point is, by the longer of both directions. */
 function distance(p: Point, all: Point[]) {
   let least = Infinity;
@@ -1509,7 +1515,8 @@ export class Picture {
       .map((o) => ({ ...o, part: this.inside(o) }))
       .sort(
         (a, b) =>
-          Number(b.own) - Number(a.own) || a.part.length - b.part.length,
+          Number(b.own) - Number(a.own) ||
+          byLength(a.part.length, b.part.length),
       )
       .flatMap((o) => {
         const at = this.tapping(o, set);
@@ -2251,7 +2258,7 @@ export class Picture {
     // Those with the least choice come first.
     const told = way
       .filter(({ line }) => line.value)
-      .sort((a, b) => length(a) - length(b));
+      .sort((a, b) => byLength(length(a), length(b)));
     let places = this.stepPlaces(
       told,
       way,
