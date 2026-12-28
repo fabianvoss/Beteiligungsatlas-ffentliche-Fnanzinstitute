@@ -12,6 +12,7 @@ import {
 } from "./model.ts";
 import {
   equal,
+  hasOwn,
   whole,
   type CapitalShare,
   type OpenReason,
@@ -126,9 +127,6 @@ export function IndirectShares({ id, select }: { id: string; select: Select }) {
   );
 }
 
-/** Whether a circle changes anything, given what is proven. */
-const isKnown = ({ share }: OwnPart) =>
-  share.state === "berechnet" && share.value.numerator > 0n;
 /** Why a circle moves the result away from the product of the steps. */
 export function ownSentence(
   { at, through, share, except, open }: OwnPart,
@@ -137,7 +135,7 @@ export function ownSentence(
 ) {
   const held = `${short(at)} hält über ${names(through)} ${open ? "mindestens " : ""}${figure(share)} an sich selbst`;
   if (share.state === "berechnet" && equal(share.value, whole))
-    return `${held}, außerhalb dieses Kreises ist kein Eigentümer bekannt.`;
+    return `${held}, außerhalb davon ist kein Eigentümer bekannt.`;
   if (deducted)
     return `${held}, dieser Teil zählt bei ${short(deducted)} nicht mit und verteilt sich auf alle Eigentümer.`;
   return except.length
@@ -174,7 +172,7 @@ function reasonText(open: OpenReason) {
       const { basis, label, value } = stakeOf(r)!;
       return `${stake(r)} (${basis === "Kapitalquote" ? "" : label + " "}${value})`;
     });
-    return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Nicht jeder Anteil darin ist belegt oder eindeutig zuzurechnen, deshalb ist der Kreis nur so weit gerechnet, wie die Belege reichen.`;
+    return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Nicht jeder Anteil darin ist belegt oder eindeutig zuzurechnen, deshalb ist die Kette nur so weit gerechnet, wie die Belege reichen.`;
   }
   const r = atlas.relationship(open.connection);
   if (!isCapital(r))
@@ -465,7 +463,7 @@ function PathCard({
 }) {
   const { steps } = path;
   const [first] = steps;
-  const own = path.own.filter(isKnown);
+  const own = path.own.filter(hasOwn);
   const overlaps = share.open.some(
     (o) => o.reason === "Überschneidung" && o.connection === first.id,
   );
@@ -476,7 +474,7 @@ function PathCard({
         : overlaps
           ? "Unmittelbar, Umfang ungeklärt"
           : own.length
-            ? "Unmittelbar und über den Kreis"
+            ? "Unmittelbar, mit wechselseitiger Beteiligung"
             : "Unmittelbar"
       : "Mittelbar über " + names(steps.slice(1).map((s) => s.source));
   return (
@@ -747,8 +745,8 @@ function Calculation({
           <p className="note">
             Entlang einer Kette werden die Anteile multipliziert, die Pfade
             danach addiert. Gerundet wird erst das Ergebnis.
-            {paths.some((p) => p.own.some(isKnown)) &&
-              " Was eine Institution über einen Kreis an sich selbst hält, verteilt sich im Verhältnis ihrer Anteile auf die übrigen Eigentümer."}
+            {paths.some((p) => p.own.some(hasOwn)) &&
+              " Was eine Institution über andere an sich selbst hält, verteilt sich im Verhältnis ihrer Anteile auf die übrigen Eigentümer."}
             {known.state === "berechnet" &&
               !known.exact &&
               " Für mindestens eine Beteiligung liegt nur eine veröffentlichte Prozentzahl vor. Das Ergebnis ist so genau wie diese Angabe."}

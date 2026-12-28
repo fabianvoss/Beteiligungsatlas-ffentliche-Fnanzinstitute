@@ -196,6 +196,10 @@ export type OwnPart = {
   open: boolean;
 };
 
+/** Whether a circle changes anything, given what is proven. */
+export const hasOwn = ({ share }: OwnPart) =>
+  share.state === "berechnet" && share.value.numerator > 0n;
+
 /** The same answer again without working it out twice. */
 function remember<T>(find: (id: string) => T) {
   const known = new Map<string, T>();
@@ -661,9 +665,9 @@ export function capitalShares(
       .sort((a, b) => a.length - b.length)
       .map(path);
     const mutual = circles(source, target);
-    const unsettled = recorded.flatMap((p) => p.own.filter((o) => o.open));
+    const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
     const circular = mutual.filter((ids) =>
-      unsettled.some((o) => ids.includes(o.at)),
+      openParts.some((o) => ids.includes(o.at)),
     );
     const passed = recorded.flatMap((p) => p.steps);
     /** Where the circle opens on the way to the target, or else where the target itself is part of it. */
@@ -874,15 +878,13 @@ export function capitalShares(
     reached.delete(id);
     return [...reached];
   }
-  const isPart = ({ share }: OwnPart) =>
-    share.state === "berechnet" && share.value.numerator > 0n;
   /** What institutions on these paths hold in themselves, each named once. */
   const firstOwn = (paths: Path[]) => [
     ...new Map(
       paths
         .filter((p) => p.share.state === "berechnet")
         .flatMap((p) => p.own)
-        .filter((o) => !o.except.length && isPart(o))
+        .filter((o) => !o.except.length && hasOwn(o))
         .map((o) => [o.at, o]),
     ).values(),
   ];
@@ -898,6 +900,7 @@ export function capitalShares(
         .filter((s) => circle.has(s.source))
         .map((s) => [s.source, calculate(id, s.source)]),
     );
+    /** From these shares, not from the circle: So all of them add up to the whole. */
     const own = sum(
       shares.flatMap((s) => {
         const back = backs.get(s.source);
@@ -912,15 +915,18 @@ export function capitalShares(
         share,
         own: [] as OwnPart[],
         deducted: false,
-        open: false,
+        isOpen: false,
       }));
     /** Nobody outside the circle is known to own anything. */
     const closed =
       own.state === "berechnet" &&
       (!greater(whole, own.value) || !greater(whole, own.max));
     const grown = own.state === "berechnet" && !closed ? growth(own) : wholly;
+    /** If only the range of a rounded quote reaches the whole, nothing is said. */
     const part: OwnPart[] =
-      own.state === "berechnet" && own.value.numerator > 0n
+      own.state === "berechnet" &&
+      own.value.numerator > 0n &&
+      (!closed || !greater(whole, own.value))
         ? [
             {
               at: id,
@@ -939,13 +945,13 @@ export function capitalShares(
         : [];
     return shares.map((share) => {
       const back = backs.get(share.source);
-      const open = !!back && (closed || back.total.state !== "berechnet");
+      const isOpen = !!back && (closed || back.total.state !== "berechnet");
       /** Of an owner in the circle only what does not come back. */
       const kept = !back
         ? wholly
         : closed
           ? unrecorded
-          : open
+          : isOpen
             ? outside(share.source, id)
             : rest(back.total);
       const settle = (s: Share) =>
@@ -956,10 +962,10 @@ export function capitalShares(
             : kept;
       const [total, known] = [share.total, share.known].map(settle);
       return {
-        share: { ...share, total: open ? unsettled : total, known },
+        share: { ...share, total: isOpen ? unsettled : total, known },
         own: part,
         deducted: !!back && part.length > 0,
-        open,
+        isOpen,
       };
     });
   }
@@ -982,12 +988,12 @@ export function capitalShares(
     const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
       paths.some((p) => p.steps.length > 1 || p.own.length > 0);
-    const settled = ownersOf(
+    const divided = ownersOf(
       id,
       [...last].map((source) => upwards.calculate(source, id)),
     );
     const stakes = [
-      ...settled.map(({ share, own, deducted, open }) => {
+      ...divided.map(({ share, own, deducted, isOpen }) => {
         const { source } = share;
         const all = calculate(source, id);
         return {
@@ -999,7 +1005,7 @@ export function capitalShares(
           indirect: isIndirect(share) || own.length > 0,
           /** The holder has more or unsettled shares behind other ends. */
           partial:
-            open ||
+            isOpen ||
             (share.total.state === "berechnet" &&
               (all.paths.length > share.paths.length ||
                 all.total.state === "offen")),

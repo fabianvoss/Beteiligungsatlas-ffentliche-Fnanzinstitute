@@ -328,7 +328,7 @@ test("Ein Kreis ohne Eigentümer außerhalb bleibt offen und nennt den Grund", a
   await link(page, "Holding", "Bank").first().dispatchEvent("click");
   await expect(wayResult(page)).toContainText("offen");
   await expect(wayResult(page)).toContainText(
-    "Bank hält über Holding 100 % an sich selbst, außerhalb dieses Kreises ist kein Eigentümer bekannt.",
+    "Bank hält über Holding 100 % an sich selbst, außerhalb davon ist kein Eigentümer bekannt.",
   );
 });
 

@@ -329,3 +329,45 @@ test("Die Eigentümer ergeben in Vermögen nirgends mehr als 100 %", () => {
     assert.ok(min <= 1 + 1e-9, `${id}: ${min}`);
   }
 });
+
+test("Im ganzen Bestand entspricht jeder belegte Gesamtanteil der endlosen Kette", () => {
+  // Read from the profiles, so that no calculated share is compared with itself.
+  const stakes: [string, string, number][] = [];
+  for (const { id } of atlas.graph.institutions) {
+    const { structure, stakes: held } = atlas.profile(id);
+    for (const r of held.rows) {
+      const share = r.associationShare?.value;
+      const part =
+        held.basis === "Kapitalquote"
+          ? r.cents !== null && structure.base !== null
+            ? Number(r.cents) / Number(structure.base)
+            : r.bp === null
+              ? null
+              : r.bp / 10000
+          : held.basis === "Verbandsanteil"
+            ? share
+              ? Number(share.numerator) / Number(share.denominator)
+              : null
+            : 1;
+      if (part !== null) stakes.push([r.source, id, part]);
+    }
+  }
+  const nets = new Map<string, NetView>();
+  let compared = 0;
+  for (const { id } of atlas.graph.institutions)
+    for (const { id: holder } of atlas.capitalChains(id).holders) {
+      const { total, paths } = atlas.capitalShare(holder, id);
+      if (total.state !== "berechnet" || paths.every((p) => !p.own.length))
+        continue;
+      near(total.value, endless(stakes, holder, id), `${holder} an ${id}`);
+      compared++;
+      // Seen from the holder, the net states the same share.
+      if (!nets.has(holder)) nets.set(holder, atlas.assetsNet(holder));
+      const down = nets
+        .get(holder)!
+        .stakes.find((s) => s.source === holder && s.target === id);
+      if (down?.total.state === "berechnet")
+        assert.equal(down.total.bp, total.bp, `${holder} an ${id}`);
+    }
+  assert.ok(compared > 500, String(compared));
+});
