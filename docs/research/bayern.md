@@ -1,6 +1,6 @@
 # Bayern (#34)
 
-**Zwischenstand 28.12.2026: Grundgesamtheit, Erfassung in acht Teilpaketen zu je sieben (letztes sechs), anschließend Förderinstitute, BayernLB-Töchter und Versicherungskammer.** Noch keine Aktivierung. Grundlage ist der geprüfte Rheinland-Pfalz-Entwurf #158, `5228c72` (Veröffentlichung wartet auf Karte #159). Kein Merge vor Veröffentlichung des Vorgängers und technischer Abnahme.
+**Stand 29.12.2026: Alle 55 Sparkassen und drei sachliche Pakete erfasst, unabhängig geprüft und eingearbeitet. Vollständiger Datenbestand im Entwurf aktiviert.** Grundlage ist der geprüfte Rheinland-Pfalz-Entwurf #158, `5228c72` (Veröffentlichung wartet auf Karte #159). Kein Merge vor Veröffentlichung des Vorgängers und technischer Abnahme.
 
 ## Grundgesamtheit
 
@@ -410,3 +410,7 @@ Organigramm, Grundkapital und unmittelbare Gruppenpfade unabhängig am Original 
 | sparkasse-trier                     |  0,64 % | rp-tr-2025, PDF-S. 49                  |
 | ksk-kusel                           |  0,28 % | svrp-ksk-kusel-2025, S. 11 (PDF-S. 15) |
 | rheinhessen-sparkasse               |   1,0 % | rp-rhh-2025, S. 12 (PDF-S. 16)         |
+
+Die vorhandenen VKB-, Consal- und Lebensversicherer-Profile sowie vier Trägerbeziehungen wurden mit der Aktivierung präzisiert. Keine Identitätsänderung. Der Bayern-Entwurf enthält den geprüften Rheinland-Pfalz-Stand und bleibt zur unabhängigen Gesamtprüfung und Browser-CI offen.
+
+Technische Aktivierung: Gewinnanteile der Zweckverbände sind Verbandsanteile, keine Kapitalstruktur; LfA-Kapitalbetrag ist belegt, ohne erzwungene Kapitalbeteiligung des Gewährträgers daher teilweise erfasst. Vier neue Bayern-Fachtests prüfen Grundgesamtheit, exakte Gewinnbrüche, Förderinstituts- und Versicherungspfade. Zwei bestehende datenabhängige Sollwerte wurden anhand der neu belegten Consal-/VKB-Pfade aktualisiert; Krankenversicherungskassen werden als Versicherer, die Rechtsschutz-Vertriebs- und Servicegesellschaft nicht als Versicherer eingeordnet. Keine Änderung der Berechnungslogik oder Kartentests. Alle 1.165 GV100AD-Belege des gesamten gestapelten Bestands wurden gegen das Original geprüft (Satzart, Zeile, Name und Schlüssel), ohne Abweichung. Lokale Typprüfung, Build, neue Bayern-Tests und die beiden gezielt wiederholten Fachtests erfolgreich; vollständiger CI-Lauf bleibt Freigabebedingung.

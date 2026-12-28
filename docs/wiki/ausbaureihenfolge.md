@@ -64,3 +64,5 @@
 - **2026-12-28** (`2da48ef`): #155 ist mit [#156](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/pull/156) auf `main`. Nordrhein-Westfalen (#141) kann `main` übernehmen und veröffentlicht werden. Offen ist die Grenze 40 für die größte Nähe in `tests/all-nets.spec.ts`: Mit Nordrhein-Westfalen sind es 34,8, geschätzt ab etwa 1.300 Institutionen wird sie überschritten. Ob sie mit dem Bestand wachsen darf, entscheidet der Projektinhaber.
 
 - **2026-12-28**: Rheinland-Pfalz (#33) in fünf Teilpaketen erfasst, unabhängig geprüft und eingearbeitet: alle 20 Sparkassen, ISB, Bürgschaftsbank und MBG mit gemeinsamen Gesellschaften. Gesamtabnahme vor Merge; [Recherchenotiz](../research/rheinland-pfalz.md).
+
+- **2026-12-29**: Bayern (#34) in elf getrennten Paketen erfasst und unabhängig geprüft, im gestapelten Entwurf aktiviert. Übergabe an Baden-Württemberg nach Gesamtabnahme; Kartenfixes getrennt. Siehe [Recherchenotiz](../research/bayern.md).

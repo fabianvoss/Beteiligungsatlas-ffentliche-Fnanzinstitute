@@ -47,6 +47,8 @@ import saarland from "../data/saarland-2025-12-31.json" with { type: "json" };
 import saarlandUniverse from "../data/universe/sparkassen-saarland-2025-12-31.json" with { type: "json" };
 import rheinlandPfalz from "../data/rheinland-pfalz-2025-12-31.json" with { type: "json" };
 import rheinlandPfalzUniverse from "../data/universe/sparkassen-rheinland-pfalz-2025-12-31.json" with { type: "json" };
+import bayern from "../data/bayern-2025-12-31.json" with { type: "json" };
+import bayernUniverse from "../data/universe/sparkassen-bayern-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
@@ -124,6 +126,7 @@ const versions = loadAtlasVersions([
       berlinerSparkasse,
       nordrheinWestfalen,
       rheinlandPfalz,
+      bayern,
       sitze,
     ),
   },
@@ -221,6 +224,11 @@ if (rheinlandPfalzUniverse !== null)
   loadSparkassenUniverse(versions.current, rheinlandPfalzUniverse, {
     association: "svrp",
     region: "Rheinland-Pfalz",
+  });
+if (bayernUniverse !== null)
+  loadSparkassenUniverse(versions.current, bayernUniverse, {
+    association: "svb",
+    region: "Bayern",
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";

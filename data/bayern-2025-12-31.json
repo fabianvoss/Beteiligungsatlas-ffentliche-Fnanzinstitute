@@ -6366,7 +6366,7 @@
       "short": "Zweckverband Sparkasse Ingolstadt Eichstätt",
       "name": "Zweckverband Sparkasse Ingolstadt Eichstätt",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-ingo-zv",
@@ -6511,7 +6511,7 @@
       "short": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
       "name": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-kukc-2025",
@@ -6750,7 +6750,7 @@
       "short": "Zweckverband der Sparkasse Landsberg-Dießen",
       "name": "Zweckverband der Sparkasse Landsberg-Dießen",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-lands-zv-2003",
@@ -7113,7 +7113,7 @@
       "short": "Zweckverband Sparkasse Mainfranken Würzburg",
       "name": "Zweckverband Sparkasse Mainfranken Würzburg",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-wue-zv",
@@ -7376,7 +7376,7 @@
       "short": "Zweckverband Sparkasse Mittelfranken-Süd",
       "name": "Zweckverband Sparkasse Mittelfranken-Süd",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-mfs-zv",
@@ -8077,7 +8077,7 @@
       "short": "Zweckverband Sparkasse Straubing-Bogen-Dingolfing-Landau",
       "name": "Zweckverband Sparkasse Straubing-Bogen-Dingolfing-Landau",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-nbm-zv",
@@ -8240,7 +8240,7 @@
       "short": "Zweckverband Sparkasse Nordschwaben",
       "name": "Zweckverband Sparkasse Nordschwaben",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-nord-zv",
@@ -8628,7 +8628,7 @@
       "short": "Zweckverband Sparkasse Nürnberg",
       "name": "Zweckverband Sparkasse Nürnberg",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-nbg-zv",
@@ -8841,7 +8841,7 @@
       "short": "Zweckverband Sparkasse Oberland",
       "name": "Zweckverband Sparkasse Oberland",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-ob-zv",
@@ -9054,7 +9054,7 @@
       "short": "Zweckverband Sparkasse Oberpfalz Nord",
       "name": "Zweckverband Sparkasse Oberpfalz Nord",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-op-zv",
@@ -9267,7 +9267,7 @@
       "short": "Zweckverband Sparkasse Regensburg",
       "name": "Zweckverband Sparkasse Regensburg",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-reg-zv",
@@ -9508,7 +9508,7 @@
       "short": "Zweckverband Sparkasse Pfaffenhofen",
       "name": "Zweckverband Sparkasse Pfaffenhofen",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-paf-bb",
@@ -9799,7 +9799,7 @@
       "short": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
       "name": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-ro-nf",
@@ -10040,7 +10040,7 @@
       "short": "Zweckverband Sparkasse Schwaben-Bodensee",
       "name": "Zweckverband Sparkasse Schwaben-Bodensee",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-sbo-zv",
@@ -10428,7 +10428,7 @@
       "short": "Zweckverband Sparkasse Schweinfurt-Haßberge",
       "name": "Zweckverband Sparkasse Schweinfurt-Haßberge",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-sw-zv",
@@ -10591,7 +10591,7 @@
       "short": "Zweckverband Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
       "name": "Zweckverband Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-erl-zv",
@@ -10729,7 +10729,7 @@
       "short": "Zweckverband Stadtsparkasse Augsburg-Friedberg",
       "name": "Zweckverband Stadtsparkasse Augsburg-Friedberg",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-aug-bb23",
@@ -10908,7 +10908,7 @@
       "short": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
       "name": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
       "kind": "Verband",
-      "structure": "vollständig",
+      "structure": "nicht erfasst",
       "identity": [
         {
           "source": "by-landtag-2017",
@@ -11238,7 +11238,7 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "seats": {
         "value": "München",
         "evidence": [
@@ -25544,7 +25544,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "55 von 55 Sparkassen in acht Teilpaketen erfasst, unabhängig geprüft und eingearbeitet; getrennte SVB-Kapitalgruppen als Kontext. Offene Werte und Förderinstitute/weitere Beteiligungen siehe Recherche.",
+      "reason": "55 von 55 Sparkassen unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext, nicht belegte Gewinne und Klassenquoten offen; siehe Recherchenotiz.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",

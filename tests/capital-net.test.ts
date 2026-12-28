@@ -427,6 +427,7 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     below: [
       "ao-beteiligungsgesellschaft",
       "norddeutsche-gesellschaft-vermoegensanlagen",
+      "consal",
     ],
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
@@ -441,8 +442,15 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     "ostfriesische-landschaft": 58,
     "sv-gebaeude": 2000,
     svn: 29,
+    vbg: 2106,
+    svsaar: 7,
+    svb: 357,
+    svrp: 40,
   });
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+    above: [],
+    below: ["consal"],
+  });
 });
 
 test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
@@ -450,8 +458,9 @@ test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
-      /versicherung|brandkasse|pensionskasse|pojišťovna/i.test(name ?? "") &&
-        !/gesellschaft|holding/i.test(name ?? ""),
+      /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
+        name ?? "",
+      ) && !/gesellschaft|holding|vertriebs- und service/i.test(name ?? ""),
       id,
     );
   }
