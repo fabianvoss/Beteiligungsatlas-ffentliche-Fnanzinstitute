@@ -972,12 +972,9 @@ export class Picture {
         (focus.x - camera.x) * camera.k + mid.x - to.x,
         (focus.y - camera.y) * camera.k + mid.y - to.y,
       );
-      if (
-        near < 70 ||
-        (selection.way &&
-          (near < Math.min(this.width, this.height) * 0.45 ||
-            this.toLight(from, this.last?.positions) < 70))
-      )
+      // From below its zoom a way always comes whole into the picture. As a
+      // mere light it stays under the finger, until it opens there.
+      if (whole || (!selection.way && near < 70))
         pull(
           focus,
           clamp(Math.log(k / camera.k) / Math.log(selection.opens / camera.k)),

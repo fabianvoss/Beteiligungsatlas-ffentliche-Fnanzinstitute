@@ -86,14 +86,17 @@ test("Ganz herausgezoomt löst sich ein Weg auf, an jeder seiner Institutionen h
     ["Sparkasse Saarbrücken", "BBS Saarland"],
     ["Land Niedersachsen", "NORD/LB"],
   ] as const)
-    expect(
-      await page.evaluate(
-        async ([size, from, to, foot]) =>
-          (await window.openMap(size)).dissolved(from, to, "assets", foot),
-        [wayScreen(page), from, to, result(page).foot] as const,
-      ),
-      `${from} → ${to}`,
-    ).toEqual([]);
+    for (const step of [1.05, 1.5])
+      expect(
+        await page.evaluate(
+          async ([size, from, to, foot, step]) => {
+            const map = await window.openMap(size);
+            return map.dissolved(from, to, "assets", foot, step);
+          },
+          [wayScreen(page), from, to, result(page).foot, step] as const,
+        ),
+        `${from} → ${to}, ${step}`,
+      ).toEqual([]);
 });
 
 for (const count of [undefined, 1300])

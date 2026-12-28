@@ -255,24 +255,32 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wi
   await expect(onWay(page)).toHaveCount(8);
 });
 
-test("Auch nach der Gesamtansicht holt Heranzoomen den Weg zurück", async ({
+test("Auch nach der Gesamtansicht holt Heranzoomen an einer seiner Institutionen den Weg zurück", async ({
   page,
 }) => {
   await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
   await wholeNet(page);
   await settled(page);
   await expect(way(page)).toHaveCount(0);
-  const star = (await net(page)
-    .getByRole("button", { name: "Sparkasse Saarbrücken", exact: true })
-    .boundingBox())!;
-  const map = await net(page).elementHandle();
-  for (let i = 0; i < 20 && !(await way(page).count()); i++) {
-    // The wheel zooms at the star, on a phone two fingers do the same.
-    await map!.dispatchEvent("wheel", {
-      deltaY: -100,
-      clientX: star.x + star.width / 2,
-      clientY: star.y + star.height / 2,
-    });
+  // From afar the stars are no buttons, but the pointer tells their names.
+  const star = await page.locator(".viewport").evaluate(async (net) => {
+    const frame = () => new Promise(requestAnimationFrame);
+    const { left, top, width, height } = net.getBoundingClientRect();
+    for (let y = top + height - 4; y > top; y -= 4)
+      for (let x = left; x < left + width; x += 4) {
+        const at = { clientX: x, clientY: y, pointerType: "mouse" };
+        net.dispatchEvent(new PointerEvent("pointermove", at));
+        if ((net as HTMLElement).style.cursor !== "pointer") continue;
+        for (let i = 0; i < 2; i++) await frame();
+        const name = net.querySelector(".map-tooltip")?.textContent;
+        if (name?.startsWith("SRV GmbH")) return { x, y };
+      }
+  });
+  await page.mouse.move(star!.x, star!.y);
+  const whole = async () =>
+    (await way(page).count()) && (await onWay(page).count()) === 8;
+  for (let i = 0; i < 20 && !(await whole()); i++) {
+    await page.mouse.wheel(0, -100);
     await settled(page);
   }
   await expect(way(page)).toBeVisible();

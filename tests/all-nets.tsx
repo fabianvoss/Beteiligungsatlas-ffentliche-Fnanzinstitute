@@ -230,19 +230,15 @@ async function open({ width, height, count }: Survey) {
           const middle = { x: width / 2, y: (height - foot) / 2 };
           for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
-          // What the picture cannot tell for want of room is not on the screen.
-          const near = (x: number, y: number) =>
-            x > 90 && x < width - 90 && y > 40 && y < height - foot - 40;
-          for (const { id, x, y, name } of scene.institutions)
-            if (all.has(id) && !name && near(x, y))
-              found.push(at + "nah: " + short.get(id) + " ohne Namen");
-          for (const { line, box, figure, own } of scene.lines)
-            if (
-              own &&
-              line.value &&
-              !figure &&
-              near((box.left + box.right) / 2, (box.top + box.bottom) / 2)
-            )
+          // Names at the edge would be cut off, and a figure stands anywhere on
+          // its line.
+          const near = ({ x, y }: Point) =>
+            x > 130 && x < width - 130 && y > 60 && y < height - foot - 60;
+          for (const n of scene.institutions)
+            if (all.has(n.id) && !n.name && near(n))
+              found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
+          for (const { line, from, to, figure, own } of scene.lines)
+            if (own && line.value && !figure && near(from) && near(to))
               found.push(at + "nah: " + line.name + " ohne Zahl");
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
         }
@@ -258,6 +254,7 @@ async function open({ width, height, count }: Survey) {
       to: string,
       view: Exclude<View, "direct">,
       foot: number,
+      step: number,
     ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
       const { net } = sightNets(id, [])![view]!;
@@ -290,8 +287,9 @@ async function open({ width, height, count }: Survey) {
           const shown = new Map(scene.institutions.map((n) => [n.id, n]));
           return !!focus && members.every((m) => shown.get(m)?.pale === false);
         };
-        for (let i = 0; star && i < 12 && !whole(); i++)
-          rest(() => picture.move(1.25, star));
+        // A trackpad zooms in small steps, a button in large ones.
+        for (let i = 0; star && i < 60 && !whole(); i++)
+          rest(() => picture.move(step, star));
         if (!whole()) lost.push(short.get(member)!);
       }
       zoomed = () => {};
