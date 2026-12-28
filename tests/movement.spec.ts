@@ -7,7 +7,7 @@ import {
   phone,
   settled,
   show,
-  useClock,
+  installClock,
 } from "./controls.ts";
 import { collisions } from "./map.ts";
 
@@ -64,7 +64,7 @@ test("Ziehen und Zoomen mit zwei Fingern öffnen nichts", async ({ page }) => {
 test("Beim Ziehen kommt das Netz erst mit dem Loslassen zur Ruhe", async ({
   page,
 }) => {
-  await useClock(page);
+  await installClock(page);
   const { net, x, y } = await openHelaba(page);
   await expect(net).toHaveAttribute("aria-busy", "false");
   await freeze(page);

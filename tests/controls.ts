@@ -59,7 +59,14 @@ export async function zoom(
   if (!phone(page)) {
     if (place) {
       await page.mouse.move(place.x, place.y);
-      return page.mouse.wheel(0, direction === "in" ? -100 : 100);
+      // The call returns before the page has the turn of the wheel.
+      const next = await page.evaluateHandle(() => ({
+        turn: new Promise((done) =>
+          addEventListener("wheel", done, { once: true }),
+        ),
+      }));
+      await page.mouse.wheel(0, direction === "in" ? -100 : 100);
+      return next.evaluate(async ({ turn }) => void (await turn));
     }
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
     return page.getByRole("button", { name }).click();
@@ -95,7 +102,7 @@ export const toggleFilters = (page: Page) =>
  * Puts the time of the page into the test's hands, which has to happen before it
  * loads. Until `freeze` it passes as usual.
  */
-export const useClock = (page: Page) => page.clock.install({ time: 0 });
+export const installClock = (page: Page) => page.clock.install({ time: 0 });
 /**
  * Stops the time of the page. From here on only `page.clock.runFor` moves it, so
  * a movement is caught at the same point on every machine. It goes on with

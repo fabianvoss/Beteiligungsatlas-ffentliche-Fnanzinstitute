@@ -12,7 +12,7 @@ import {
   phone,
   settled,
   title,
-  useClock,
+  installClock,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -256,7 +256,7 @@ test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
 test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
-  await useClock(page);
+  await installClock(page);
   await page.goto(url);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await way.open(page);
@@ -277,7 +277,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
 test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen", async ({
   page,
 }) => {
-  await useClock(page);
+  await installClock(page);
   await page.goto(url);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await focus.open(page);

@@ -17,6 +17,6 @@ test("Kein Test wartet eine feste Zeit ab", () => {
   assert.deepEqual(
     waiting,
     [],
-    "Statt waitForTimeout auf einen Zustand warten oder die Uhr anhalten (useClock und freeze in controls.ts).",
+    "Statt waitForTimeout auf einen Zustand warten oder die Uhr anhalten (installClock und freeze in controls.ts).",
   );
 });
