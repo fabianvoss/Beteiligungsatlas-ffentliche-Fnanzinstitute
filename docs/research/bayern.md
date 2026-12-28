@@ -366,3 +366,9 @@ Die vollständige Anteilsbesitzliste des [BayernLB-Einzelabschlusses 2025](https
 - Übergabe #28: direkt BayernLB → AKA 7,2 %, Deutsche WertpapierService Bank 3,7 % (PDF-S. 435–436), RSU 20,0 %, SIZ 5,0 %, True Sale International 7,7 %, vc trade 9,4 % (PDF-S. 437); weitere gemeinsame Finanzinfrastruktur und bereits vorhandene Verbindungen im bundesweiten Abgleich prüfen. Keine doppelte Erfassung bestehender IDs und keine aus indirekten Gruppenwerten abgeleiteten unmittelbaren Beziehungen.
 
 Gezielte Originalprüfung beider DKB-Abschlussfassungen und der BayernLB-Liste; keine vollumfängliche Registerauswertung behauptet. Eine neue Institution, sechs zusätzliche Kapitalbeziehungen, keine neuen GV100AD-Orte (Berlin und München bereits im Bestand). Nächster Schritt: unabhängige Belegprüfung und Einarbeitung Paket 10, danach gesondertes VKB-Paket 11. Keine Teilaktivierung oder Zusammenführung.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 10 (29.12.2026)
+
+Alle drei Originalabschlüsse wurden unabhängig direkt abgerufen und die vollständigen Beteiligungslisten abgeglichen: BayernLB-Einzelabschluss PDF-S. 434–438, DKB HGB PDF-S. 87, 319, 335, 345–346 und DKB Konzern PDF-S. 393–394. Alle sechs Kapitalbeziehungen, die Abgrenzung der unmittelbaren von der mittelbaren Beteiligung und die Ausschlussentscheidungen wurden bestätigt; keine materielle Korrektur erforderlich. Die DKB ist die einzige belegte qualifizierende Mehrheitstochter. Übergabe #28: [aktuelle qards-Eigentümerliste](https://www.qards.de/ueber-uns) nennt 25,982 % Bayerische Kartenservice Beteiligungs GmbH & Co. KG und 12,031 % S-Payment, undatierter Kontext zur späteren Stichtagsprüfung, keine weitere aktive Beziehung in Paket 10.
+
+Paket 10 unabhängig geprüft und eingearbeitet: eine Institution, sechs Beziehungen. Nächster Schritt: Paket 11 VKB und qualifizierende Tochtergesellschaften; danach Gesamtabnahme. Keine Teilaktivierung oder Zusammenführung.
