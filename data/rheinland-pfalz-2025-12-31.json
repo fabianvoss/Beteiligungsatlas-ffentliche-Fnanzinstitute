@@ -4632,7 +4632,7 @@
           {
             "source": "rp-sw-vo",
             "location": "§ 2 Abs. 2 · PDF-S. 2",
-            "extract": "Landkreis Südwestpfalz · 83 %"
+            "extract": "Landkreis Südwestpfalz zu 83 %"
           },
           {
             "source": "rp-sw-vo",
@@ -4663,7 +4663,7 @@
           {
             "source": "rp-sw-vo",
             "location": "§ 2 Abs. 2 · PDF-S. 2",
-            "extract": "Stadt Zweibrücken · 17 %"
+            "extract": "Stadt Zweibrücken zu 17 %"
           },
           {
             "source": "rp-sw-vo",
@@ -4911,7 +4911,7 @@
           }
         ]
       },
-      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+      "open": "2013 beschlossener Innenverhältnisschlüssel im Haushaltsplanentwurf Schifferstadt 2024 erneut belegt (Eigenkapitalstand 31.12.2022); geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
     },
     {
       "id": "stadt-ludwigshafen-am-rhein-zv-sparkasse-vorderpfalz",
@@ -4934,7 +4934,7 @@
           }
         ]
       },
-      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+      "open": "2013 beschlossener Innenverhältnisschlüssel im Haushaltsplanentwurf Schifferstadt 2024 erneut belegt (Eigenkapitalstand 31.12.2022); geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
     },
     {
       "id": "stadt-schifferstadt-zv-sparkasse-vorderpfalz",
@@ -4957,7 +4957,7 @@
           }
         ]
       },
-      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+      "open": "2013 beschlossener Innenverhältnisschlüssel im Haushaltsplanentwurf Schifferstadt 2024 erneut belegt (Eigenkapitalstand 31.12.2022); geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
     },
     {
       "id": "stadt-speyer-zv-sparkasse-vorderpfalz",
@@ -4980,7 +4980,7 @@
           }
         ]
       },
-      "open": "2013 beschlossener Innenverhältnisschlüssel; geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
+      "open": "2013 beschlossener Innenverhältnisschlüssel im Haushaltsplanentwurf Schifferstadt 2024 erneut belegt (Eigenkapitalstand 31.12.2022); geltende Verbandsordnung und Bezugsrechte zum Stichtag nicht belegt."
     },
     {
       "id": "sparkasse-westerwald-sieg-mitglied-svrp",
@@ -5075,6 +5075,11 @@
             "source": "rp-ww-vo",
             "location": "§ 11 Abs. 2 · PDF-S. 5",
             "extract": "Soweit Überschüsse der Sparkasse abgeführt werden, sind sie zwischen den Verbandsmitgliedern je zur Hälfte zu teilen."
+          },
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 11 Abs. 3 · PDF-S. 5",
+            "extract": "Die Aufteilung des Eigenkapitals des Verbandes auf die Verbandsmitglieder erfolgt zu gleichen Teilen."
           }
         ]
       }
@@ -5101,6 +5106,11 @@
             "source": "rp-ww-vo",
             "location": "§ 11 Abs. 2 · PDF-S. 5",
             "extract": "Soweit Überschüsse der Sparkasse abgeführt werden, sind sie zwischen den Verbandsmitgliedern je zur Hälfte zu teilen."
+          },
+          {
+            "source": "rp-ww-vo",
+            "location": "§ 11 Abs. 3 · PDF-S. 5",
+            "extract": "Die Aufteilung des Eigenkapitals des Verbandes auf die Verbandsmitglieder erfolgt zu gleichen Teilen."
           }
         ]
       }
@@ -5114,7 +5124,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–3 unabhängig geprüft und eingearbeitet; Paket 4 erfasst, Belegprüfung ausstehend.",
+      "reason": "Zwischenstand: 20 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 8 belegte Einzelanteile. Pakete 1–4 unabhängig geprüft und eingearbeitet; Förderinstitute stehen noch aus.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
