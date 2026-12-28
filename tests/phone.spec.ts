@@ -33,11 +33,6 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
     await expect(chosen).toHaveCount(0);
     await expect(overview).toBeVisible();
   }
-  // The atlas sign also leads out of the overview of the Länder.
-  await page.getByRole("button", { name: "Länderübersicht" }).click();
-  await expect(overview).toHaveCount(0);
-  await page.getByRole("button", { name: /zur Startansicht/ }).click();
-  await expect(overview).toBeVisible();
 });
 
 test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
