@@ -6,8 +6,6 @@ import {
   Search,
   Database,
   Info,
-  ListTree,
-  Waypoints,
   X,
 } from "lucide-react";
 import { createRoot } from "react-dom/client";
@@ -17,16 +15,8 @@ import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import {
-  atlas,
-  date,
-  historical,
-  regionalOverview,
-  hyphenated,
-  sightNames,
-} from "./model.ts";
+import { atlas, date, historical, hyphenated, sightNames } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
-import { Regions } from "./regional-view.tsx";
 import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
 
@@ -186,7 +176,6 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
-  const [view, setView] = useState<"network" | "regions">("network");
   const filters = useRelationshipFilters(graph);
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
@@ -223,21 +212,7 @@ function App() {
   useEffect(() => {
     if (lost) back();
   }, [lost]);
-  const other = view === "network" ? "regions" : "network";
-  /** One button that leads to the other view. */
-  const viewButton = regionalOverview && (
-    <button
-      aria-label={other === "regions" ? "Länderübersicht" : "Netz"}
-      title={other === "regions" ? "Länderübersicht" : "Netz"}
-      onClick={() => setView(other)}
-    >
-      {other === "regions" ? <ListTree size={20} /> : <Waypoints size={20} />}
-      <span className="on-wide">
-        {other === "regions" ? "Länderübersicht" : "Netz"}
-      </span>
-    </button>
-  );
-  const sightButton = view === "network" && nets && (
+  const sightButton = nets && (
     <SightButton
       sight={sight}
       notes={shown?.notes ?? []}
@@ -246,20 +221,12 @@ function App() {
   );
   return (
     <>
-      <div className={`stage map ${view === "regions" ? "region-stage" : ""}`}>
+      <div className="stage map">
         <Header
           select={select}
           openResult={navigation.focus}
-          home={() => {
-            setView("network");
-            navigation.reset();
-          }}
-          tools={
-            <>
-              {viewButton}
-              <RelationshipFilters filters={filters} />
-            </>
-          }
+          home={navigation.reset}
+          tools={<RelationshipFilters filters={filters} />}
         />
         <main>
           <div className={"controls" + (current ? " focused" : "")}>
@@ -321,9 +288,7 @@ function App() {
                 </div>
               ) : (
                 <div>
-                  <h1>
-                    {view === "regions" ? "Länderübersicht" : "Beziehungsnetz"}
-                  </h1>
+                  <h1>Beziehungsnetz</h1>
                   <div className="date">
                     <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
                     {graph.institutions.length} Institutionen
@@ -333,54 +298,40 @@ function App() {
             </div>
             {!warned && !current && <CoverageButton select={select} />}
           </div>
-          {view === "regions" && regionalOverview ? (
-            <Regions
-              overview={regionalOverview}
-              graph={filters.graph}
-              active={navigation.view.focus}
-              focus={navigation.focus}
-              select={select}
-            />
-          ) : (
-            <div className="net-area">
-              {/* Before the map, so that Tab leads on into the way. */}
-              {calculated && wayLine && (
-                <WayResult
-                  key={wayLine.source + " " + wayLine.target}
-                  sight={calculated}
-                  line={wayLine}
-                  ref={result}
-                  close={back}
-                  open={() => {
-                    const { stake, recorded } = wayLine;
-                    if (stake)
-                      select({ kind: "way", sight: calculated, stake });
-                    else select({ kind: "relationship", id: recorded! });
-                  }}
-                />
-              )}
-              <Network
-                full={graph}
-                graph={filters.graph}
-                navigation={navigation}
-                holdings={shown?.net}
-                way={wayLine}
-                result={result}
-                select={(id) => select({ kind: "relationship", id })}
+          <div className="net-area">
+            {/* Before the map, so that Tab leads on into the way. */}
+            {calculated && wayLine && (
+              <WayResult
+                key={wayLine.source + " " + wayLine.target}
+                sight={calculated}
+                line={wayLine}
+                ref={result}
+                close={back}
+                open={() => {
+                  const { stake, recorded } = wayLine;
+                  if (stake) select({ kind: "way", sight: calculated, stake });
+                  else select({ kind: "relationship", id: recorded! });
+                }}
               />
-              {(warned || current) && <CoverageButton select={select} below />}
-            </div>
-          )}
+            )}
+            <Network
+              full={graph}
+              graph={filters.graph}
+              navigation={navigation}
+              holdings={shown?.net}
+              way={wayLine}
+              result={result}
+              select={(id) => select({ kind: "relationship", id })}
+            />
+            {(warned || current) && <CoverageButton select={select} below />}
+          </div>
         </main>
       </div>
       {selected && (
         <Panel
           initial={selected}
           close={() => select(undefined)}
-          focus={(id) => {
-            setView("network");
-            navigation.focus(id);
-          }}
+          focus={navigation.focus}
         />
       )}
     </>
