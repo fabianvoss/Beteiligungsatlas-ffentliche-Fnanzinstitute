@@ -97,16 +97,19 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
   await expect(panel).toContainText("teilweise erfasst");
 });
 
-test("Die Länderübersicht führt ohne Kenntnis des Namens zum Referenzfall", async ({
+test("Der Datenstand führt ohne Kenntnis des Namens über das Land zum Referenzfall", async ({
   page,
 }) => {
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
-  await page.getByRole("button", { name: "Länderübersicht" }).click();
-  await page
-    .getByRole("button", { name: /Niedersachsen/ })
-    .first()
+  await page.getByRole("button", { name: /Datenstand/ }).click();
+  const panel = page.getByRole("dialog");
+  const land = panel.getByRole("group", { name: "Niedersachsen", exact: true });
+  await land.locator(":scope > summary").click();
+  await land
+    .getByRole("button", { name: "Sparkasse Aurich-Norden", exact: true })
     .click();
+  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
   await expect(page.getByRole("main")).toContainText("Sparkasse Aurich-Norden");
 });
