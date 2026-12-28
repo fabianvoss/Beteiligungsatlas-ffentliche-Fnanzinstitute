@@ -9,7 +9,7 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
-import type { Point, Rect } from "../src/point.ts";
+import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
@@ -274,7 +274,9 @@ async function open({ width, height, count }: Survey) {
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
-     * institutions in the sky. Tells where that didn't bring it back.
+     * institutions in the sky. At the selection that brings it back, at the
+     * others the usual net comes. Tells where that went wrong, and how many
+     * could be told apart.
      */
     dissolved(
       from: string,
@@ -296,31 +298,106 @@ async function open({ width, height, count }: Survey) {
         picture.show(next ? chosen : { recorded, own: [] }, "here");
       };
       const middle = { x: width / 2, y: height / 2 };
-      const lost: string[] = [];
+      const wrong: string[] = [];
+      /** Wherever a star can be hit. In a crowd it is no button. */
+      const starOf = (id: string) => {
+        const all: Point[] = [];
+        for (let y = 0; y < height; y += 3)
+          for (let x = 0; x < width; x += 3) {
+            const hit = picture.hit({ x, y });
+            if (hit && "institution" in hit && hit.institution === id)
+              all.push({ x, y });
+          }
+        return all;
+      };
+      /** So many stood apart from the others. */
+      let apart = 0;
       for (const member of members) {
         rest(() => picture.show(chosen, "home"));
         focus = id;
         for (let i = 0; i < 30 && focus; i++)
           rest(() => picture.move(0.8, middle));
-        if (focus) return ["löst sich nicht auf"];
-        let star: Point | undefined;
-        for (let y = 0; y < height && !star; y += 3)
-          for (let x = 0; x < width && !star; x += 3) {
-            const hit = picture.hit({ x, y });
-            if (hit && "institution" in hit && hit.institution === member)
-              star = { x, y };
-          }
+        if (focus) return { wrong: ["löst sich nicht auf"], apart };
+        const star = starOf(member);
+        const selection = starOf(id);
+        if (!star.length || !selection.length)
+          return { wrong: [short.get(member)! + " ist unsichtbar"], apart };
+        // So close, zooming in cannot tell which of both one means.
+        const close = star.some((a) => selection.some((b) => gap(a, b) < 30));
+        if (member !== id && close) continue;
+        apart++;
         const whole = () => {
           const shown = new Map(scene.institutions.map((n) => [n.id, n]));
           return !!focus && members.every((m) => shown.get(m)?.pale === false);
         };
         // A trackpad zooms in small steps, a button in large ones.
-        for (let i = 0; star && i < 60 && !whole(); i++)
-          rest(() => picture.move(step, star));
-        if (!whole()) lost.push(short.get(member)!);
+        for (let i = 0; i < 60 && !whole(); i++)
+          rest(() => picture.move(step, star[0]));
+        if (member === id ? !whole() : focus) wrong.push(short.get(member)!);
       }
       zoomed = () => {};
-      return lost;
+      return { wrong, apart };
+    },
+    /**
+     * Zooms half way out of the net of an institution, then in again at the
+     * same place right beside it. Tells which stars did not stay there.
+     */
+    slipped(name: string) {
+      const id = full.institutions.find((n) => n.short === name)!.id;
+      const chosen = {
+        recorded,
+        focus: id,
+        own: recorded.filter((line) => touches(line, id)),
+      };
+      let focus: string | undefined;
+      zoomed = (next) => {
+        focus = next;
+        picture.show(next ? chosen : { recorded, own: [] }, "here");
+      };
+      const slipped: string[] = [];
+      let count = 0;
+      const star = (id: string) => scene.institutions.find((n) => n.id === id);
+      const out = () => {
+        rest(() => picture.show(chosen, "home"));
+        for (let i = 0; i < 3; i++)
+          rest(() => picture.move(0.8, { x: width / 2, y: height / 2 }));
+      };
+      out();
+      const at = { ...star(id)! };
+      const around = scene.institutions
+        .filter((n) => n.id !== id && gap(n, at) > 30 && gap(n, at) < 150)
+        .sort((a, b) => gap(a, at) - gap(b, at))
+        .slice(0, 6)
+        .map((n) => n.id);
+      for (const beside of around) {
+        // Where the star comes to stand under the finger.
+        out();
+        let on = { ...star(beside)! };
+        for (let i = 0; i < 2; i++) {
+          out();
+          rest(() => picture.move(0.8, on));
+          on = { ...star(beside)! };
+        }
+        out();
+        rest(() => picture.move(0.8, on));
+        const under = star(beside)!;
+        const before = gap(under, on);
+        focus = id;
+        let away = 0;
+        for (let i = 1; i <= 8; i++) {
+          rest(() => picture.move(1.25, on));
+          const now = star(under.id);
+          // It moves off no more than all the net grows.
+          if (now) away = Math.max(away, gap(now, on) / 1.25 ** i);
+          else if (i === 8) away = Infinity;
+        }
+        // Too close to it, the selection comes back.
+        if (focus) continue;
+        count++;
+        if (away > before + 8) slipped.push(short.get(under.id)!);
+      }
+      zoomed = () => {};
+      return { count, slipped };
     },
     /** How many institutions the sky shows at first. */
     stars() {

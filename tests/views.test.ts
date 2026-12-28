@@ -442,10 +442,10 @@ test("Die vier Fälle des Entwurfs", () => {
 test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellschaften", () => {
   const funds = ["sicherungsreserve", "sparkassenstuetzungsfonds"];
   // Part of the Helaba belongs to itself, by way of the Frankfurter Sparkasse
-  // and the SGVHT. Whoever owns it therefore has at least the direct share.
+  // and the SGVHT. That part counts for the others: 4,11 % ÷ (100 % − 7,77 %).
   for (const [bank, share, assets] of [
     ["nordlb", 1189, 1189],
-    ["helaba", 411, "mindestens 411"],
+    ["helaba", 411, 445],
   ] as const)
     for (const [view, expected] of [
       [atlas.influenceNet(bank), share],

@@ -1,6 +1,6 @@
 # Zwischenstufen ausblenden statt Gesamtanteile auf jeder Ebene
 
-_Teilweise überholt durch [ADR-0009](0009-einfluss-und-vermoegen.md): An die Stelle des Buttons treten die Ansichten „Einfluss“ und „Vermögen“, und Treuhänderanteile zählen dort beim Treugeber. Die Regeln zu Endpunkten, Regionalverbänden und Trägern ohne Anteil gelten für „Vermögen“ weiter._
+_Teilweise überholt durch [ADR-0009](0009-einfluss-und-vermoegen.md): An die Stelle des Buttons treten die Ansichten „Einfluss“ und „Vermögen“, und Treuhänderanteile zählen dort beim Treugeber. Die Regeln zu Endpunkten, Regionalverbänden und Trägern ohne Anteil gelten für „Vermögen“ weiter. Seit [ADR-0011](0011-wechselseitige-beteiligungen.md) rechnet „Vermögen“ Kreise zu Ende; wechselseitig Beteiligte bleiben als Endpunkte stehen, aber nicht mehr mit „mindestens“ allein wegen des Kreises._
 
 Der Schalter „Unmittelbar | Gesamt“ zeigte Holding und Eigentümer nebeneinander und denselben Anteil auf jeder Ebene. Das verwirrte, und die Summe lag über 100 %. An seine Stelle tritt ein Button, der um die gewählte Institution nur die Eigentümer am Ende der Kette und die erreichten Beteiligungen stehen lässt ([#71](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/71)). In der Oberfläche heißt er „Mittelbare Beteiligungen anzeigen“, das Wort Zwischenstufe kommt dort nicht vor.
 

@@ -1,32 +1,25 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import {
+  back,
+  choose,
+  link,
+  net,
   onWay,
+  openWay,
   settled,
   show,
   sightButton,
+  title,
   toggleFilters,
-  wayResult as way,
   zoom,
+  wayResult as way,
 } from "./controls.ts";
 
 // Der Weg steht in der Karte (#128). Ob jeder Weg des Bestands vollständig und
 // lesbar steht, prüfen way-layout.test.ts und all-nets.spec.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-
-async function open(page: Page, name: string) {
-  await page.getByRole("searchbox").fill(name);
-  await page.getByRole("searchbox").press("Enter");
-  await settled(page);
-}
-const net = (page: Page) =>
-  page.getByRole("region", { name: "Beteiligungsnetz" });
-const link = (page: Page, from: string, to: string) =>
-  net(page).getByRole("button", { name: `${from} → ${to} · ` });
-const back = (page: Page) =>
-  page.getByRole("button", { name: "Zurück", exact: true });
-const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
 /** Where every institution stands on the screen. */
 async function places(page: Page) {
@@ -55,25 +48,6 @@ const still = (before: Places, after: Places) => {
     moved(before, after).filter(({ x, y }) => Math.hypot(x, y) > 1),
   ).toEqual([]);
 };
-
-/** Opens the way of a line in a calculated view. */
-async function openWay(
-  page: Page,
-  sight: "Einfluss" | "Vermögen",
-  from: string,
-  to: string,
-) {
-  await open(page, from);
-  await show(page, sight);
-  if (!(await link(page, from, to).count())) {
-    await open(page, to);
-    await show(page, sight);
-  }
-  // In a dense net another figure may lie above it.
-  await link(page, from, to).dispatchEvent("click");
-  await expect(way(page)).toBeVisible();
-  await settled(page);
-}
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -189,7 +163,7 @@ test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern ze
 });
 
 test("Zurück führt zum unveränderten Netz", async ({ page }) => {
-  await open(page, "NORD/LB");
+  await choose(page, "NORD/LB");
   await show(page, "Vermögen");
   // Zoomed, so that the net is not simply at its usual place.
   await zoom(page, "in");
@@ -248,52 +222,16 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wi
   await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
     0,
   );
-  await open(page, "Helaba");
+  await choose(page, "Helaba");
   await back(page).click();
   await expect(way(page)).toBeVisible();
   await settled(page);
   await expect(onWay(page)).toHaveCount(8);
-});
-
-test("Auch nach der Gesamtansicht holt Heranzoomen an einer seiner Institutionen den Weg zurück", async ({
-  page,
-}) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
-  // The same as "Gesamtansicht", which a phone only offers without a choice.
-  await page.getByRole("button", { name: /zur Startansicht$/ }).click();
-  await settled(page);
-  await expect(way(page)).toHaveCount(0);
-  // From afar the stars are no buttons, but the pointer tells their names.
-  const star = await page.locator(".viewport").evaluate(async (net) => {
-    const frame = () => new Promise(requestAnimationFrame);
-    const { left, top, width, height } = net.getBoundingClientRect();
-    for (let y = top + height - 4; y > top; y -= 4)
-      for (let x = left; x < left + width; x += 4) {
-        const at = { clientX: x, clientY: y, pointerType: "mouse" };
-        net.dispatchEvent(new PointerEvent("pointermove", at));
-        if ((net as HTMLElement).style.cursor !== "pointer") continue;
-        for (let i = 0; i < 2; i++) await frame();
-        const name = net.querySelector(".map-tooltip")?.textContent;
-        if (name?.startsWith("SRV GmbH")) return { x, y };
-      }
-  });
-  const whole = async () =>
-    (await way(page).count()) && (await onWay(page).count()) === 8;
-  for (let i = 0; i < 20 && !(await whole()); i++) {
-    await zoom(page, "in", star);
-    await settled(page);
-  }
-  await expect(way(page)).toBeVisible();
-  await expect(onWay(page)).toHaveCount(8);
-  // The net it stands in is one step back.
-  await back(page).click();
-  await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
 });
 
 test("Der Weg fließt aus dem Netz, statt zu springen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await open(page, "Land Niedersachsen");
+  await choose(page, "Land Niedersachsen");
   await show(page, "Vermögen");
   const share = link(page, "Land Niedersachsen", "NORD/LB");
   // Each frame of the way there is another picture.
@@ -365,7 +303,7 @@ test("Unter dem Ergebnis öffnet ein Tipp nichts, was man kaum sieht", async ({
 test("Von einer Institution des Wegs zurück, steht der Fokus am Ende wieder auf der Zahl im Netz", async ({
   page,
 }) => {
-  await open(page, "Land Niedersachsen");
+  await choose(page, "Land Niedersachsen");
   await show(page, "Vermögen");
   const share = link(page, "Land Niedersachsen", "NORD/LB");
   await share.press("Enter");
@@ -392,7 +330,7 @@ test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
   await expect(way(page)).toHaveCount(0);
   await expect(title(page)).toHaveText("Land Niedersachsen");
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
-  await open(page, "Helaba");
+  await choose(page, "Helaba");
   await expect(way(page)).toHaveCount(0);
   await back(page).click();
   await expect(way(page)).toBeVisible();

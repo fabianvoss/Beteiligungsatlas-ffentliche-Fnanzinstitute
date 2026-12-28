@@ -1,9 +1,8 @@
 // The map is a drawing. What can be used on it are buttons at the same places,
 // how a line looks only the picture tells.
 import type { Page } from "@playwright/test";
+import type { Point } from "../src/point.ts";
 import { settled } from "./controls.ts";
-
-type Point = { x: number; y: number };
 
 /** Where institutions stand on the screen, by their names. */
 export async function places(page: Page) {

@@ -3,6 +3,7 @@ export type Point = { x: number; y: number };
 export type Rect = { left: number; top: number; right: number; bottom: number };
 /** Up to this width a screen counts as a phone. The same as in the styles. */
 export const phoneWidth = 760;
+export const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 /** How far a point is from a line between two others. */
 export function off(p: Point, a: Point, b: Point) {
   const x = b.x - a.x,

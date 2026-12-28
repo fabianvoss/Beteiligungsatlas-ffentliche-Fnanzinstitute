@@ -117,8 +117,16 @@ Die Ansicht, in der wer mehr als 50 % an einer Gesellschaft hat, deren Anteile v
 _Avoid_: Kontrolle, Beherrschung, Stimmrechtsanteil
 
 **Vermögen**:
-Die Ansicht mit dem rechnerischen Anteil, der sich durch Multiplikation der Kette ergibt. Kein Anspruch auf Auszahlung.
+Die Ansicht mit dem rechnerischen Anteil, der sich durch Multiplikation der Kette ergibt. Ein **Eigenanteil** verteilt sich auf die übrigen Eigentümer. Kein Anspruch auf Auszahlung.
 _Avoid_: wirtschaftliches Eigentum, Auszahlungsanspruch
+
+**Wechselseitige Beteiligung**:
+Eine Kette von **Kapitalbeteiligungen**, **Verbandsanteilen** oder **alleinigen Trägerschaften**, die zu ihrem Anfang zurückführt. In den Regeln kurz Kreis.
+_Avoid_: Ringbeteiligung, Zirkelbeteiligung
+
+**Eigenanteil**:
+Der Teil einer **Institution**, den sie über eine **wechselseitige Beteiligung** an sich selbst hält. In der Oberfläche steht „hält … an sich selbst“.
+_Avoid_: eigene Anteile
 
 **Weg**:
 Die Ketten von einer Institution hinunter zu einer anderen mit allen **Zwischenstufen**.
