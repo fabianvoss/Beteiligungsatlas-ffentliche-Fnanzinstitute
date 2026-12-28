@@ -265,6 +265,18 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
             )}
             <p>Keine Kapitalquote. {associationNote(r.target)}</p>
           </div>
+          {r.noVotingMajority?.value && (
+            <>
+              <p>
+                Der Mehrheitsanteil begründet keine Stimmenmehrheit. Im Netz
+                „Einfluss“ bleibt der Zweckverband stehen.
+              </p>
+              <Proof
+                items={r.noVotingMajority.evidence}
+                label="Nachweis zur fehlenden Stimmenmehrheit"
+              />
+            </>
+          )}
           <Proof
             items={r.associationShare.evidence}
             conflict={r.associationShare.conflict}

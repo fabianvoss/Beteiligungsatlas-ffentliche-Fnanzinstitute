@@ -1,0 +1,198 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-27",
+  "basis": "DSGV-Sparkassenrangliste 2025, alle Zeilen mit RSGV · Bilanzsummenliste des RSGV zum 31.12.2025",
+  "sources": ["nw-dsgv-2025", "nw-rsgv-liste"],
+  "entries": [
+    {
+      "rank": 3,
+      "name": "Kreissparkasse Köln",
+      "seat": "Köln",
+      "id": "kreissparkasse-koeln",
+      "status": "erfasst"
+    },
+    {
+      "rank": 4,
+      "name": "Sparkasse KölnBonn",
+      "seat": "Köln",
+      "id": "sparkasse-koelnbonn",
+      "status": "erfasst"
+    },
+    {
+      "rank": 11,
+      "name": "Stadtsparkasse Düsseldorf",
+      "seat": "Düsseldorf",
+      "id": "stadtsparkasse-duesseldorf",
+      "status": "erfasst"
+    },
+    {
+      "rank": 14,
+      "name": "Sparkasse Aachen",
+      "seat": "Aachen",
+      "id": "sparkasse-aachen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 31,
+      "name": "Sparkasse Krefeld",
+      "seat": "Krefeld",
+      "id": "sparkasse-krefeld",
+      "status": "erfasst"
+    },
+    {
+      "rank": 32,
+      "name": "Sparkasse Essen",
+      "seat": "Essen",
+      "id": "sparkasse-essen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 41,
+      "name": "Stadtsparkasse Wuppertal",
+      "seat": "Wuppertal",
+      "id": "stadtsparkasse-wuppertal",
+      "status": "erfasst"
+    },
+    {
+      "rank": 43,
+      "name": "Sparkasse Neuss",
+      "seat": "Neuss",
+      "id": "sparkasse-neuss",
+      "status": "erfasst"
+    },
+    {
+      "rank": 55,
+      "name": "Sparkasse Duisburg",
+      "seat": "Duisburg",
+      "id": "sparkasse-duisburg",
+      "status": "erfasst"
+    },
+    {
+      "rank": 78,
+      "name": "Stadtsparkasse Mönchengladbach",
+      "seat": "Mönchengladbach",
+      "id": "stadtsparkasse-moenchengladbach",
+      "status": "erfasst"
+    },
+    {
+      "rank": 98,
+      "name": "Sparkasse Düren",
+      "seat": "Düren",
+      "id": "sparkasse-dueren",
+      "status": "erfasst"
+    },
+    {
+      "rank": 116,
+      "name": "Sparkasse Leverkusen",
+      "seat": "Leverkusen",
+      "id": "sparkasse-leverkusen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 119,
+      "name": "Sparkasse am Niederrhein",
+      "seat": "Moers",
+      "id": "sparkasse-am-niederrhein",
+      "status": "erfasst"
+    },
+    {
+      "rank": 124,
+      "name": "Sparkasse Hilden-Ratingen-Velbert",
+      "seat": "Velbert",
+      "id": "sparkasse-hilden-ratingen-velbert",
+      "status": "erfasst"
+    },
+    {
+      "rank": 131,
+      "name": "Kreissparkasse Heinsberg",
+      "seat": "Erkelenz",
+      "id": "kreissparkasse-heinsberg",
+      "status": "erfasst"
+    },
+    {
+      "rank": 141,
+      "name": "Stadt-Sparkasse Solingen",
+      "seat": "Solingen",
+      "id": "stadtsparkasse-solingen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 143,
+      "name": "Niederrheinische Sparkasse RheinLippe",
+      "seat": "Wesel",
+      "id": "niederrheinische-sparkasse-rheinlippe",
+      "status": "erfasst"
+    },
+    {
+      "rank": 152,
+      "name": "Sparkasse Rhein-Maas",
+      "seat": "Kleve",
+      "id": "sparkasse-rhein-maas",
+      "status": "erfasst"
+    },
+    {
+      "rank": 159,
+      "name": "Kreissparkasse Düsseldorf",
+      "seat": "Düsseldorf",
+      "id": "kreissparkasse-duesseldorf",
+      "status": "erfasst"
+    },
+    {
+      "rank": 168,
+      "name": "Sparkasse Mülheim an der Ruhr",
+      "seat": "Mülheim Ruhr",
+      "id": "sparkasse-muelheim-an-der-ruhr",
+      "status": "erfasst"
+    },
+    {
+      "rank": 175,
+      "name": "Stadtsparkasse Oberhausen",
+      "seat": "Oberhausen",
+      "id": "stadtsparkasse-oberhausen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 191,
+      "name": "Sparkasse Gummersbach",
+      "seat": "Gummersbach",
+      "id": "sparkasse-gummersbach",
+      "status": "erfasst"
+    },
+    {
+      "rank": 197,
+      "name": "Kreissparkasse Euskirchen",
+      "seat": "Euskirchen",
+      "id": "kreissparkasse-euskirchen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 258,
+      "name": "Stadt-Sparkasse Langenfeld (Rhld.)",
+      "seat": "Langenfeld",
+      "id": "stadtsparkasse-langenfeld-rhld",
+      "status": "erfasst"
+    },
+    {
+      "rank": 263,
+      "name": "Stadtsparkasse Remscheid",
+      "seat": "Remscheid",
+      "id": "stadtsparkasse-remscheid",
+      "status": "erfasst"
+    },
+    {
+      "rank": 322,
+      "name": "Stadtsparkasse Wermelskirchen",
+      "seat": "Wermelskirchen",
+      "id": "stadtsparkasse-wermelskirchen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 331,
+      "name": "Stadt-Sparkasse Haan (Rheinl.)",
+      "seat": "Haan",
+      "id": "stadtsparkasse-haan-rheinl",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

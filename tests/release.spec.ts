@@ -80,15 +80,36 @@ async function faraway(page: Page) {
   const all = await places(page);
   const from = all.get(chosen)!;
   const { x, y, width, height } = (await net(page).boundingBox())!;
-  const [[name, place]] = [...all]
+  const result = (await wayResult(page).count())
+    ? await wayResult(page).boundingBox()
+    : null;
+  const candidates = [...all]
     .filter(
       ([, at]) =>
         at.x > x + 70 &&
         at.x < x + width - 70 &&
         at.y > y + 50 &&
-        at.y < y + height - 50,
+        at.y < y + height - 50 &&
+        // The result covers the map below it; its button catches real touches.
+        (!result || at.y < result.y - 2),
     )
     .sort(([, a], [, b]) => gap(b, from) - gap(a, from));
+  // Chromium dispatches real touches, WebKit's test driver sends synthetic
+  // pointers. Check all finger endpoints against the actual hit target so both
+  // exercise a pinch on the map rather than a button laid over it.
+  const accessible = await net(page).evaluate((el, points) => {
+    const onMap = (x: number, y: number) =>
+      el.contains(document.elementFromPoint(x, y));
+    return points.filter(([, at]) => {
+      const room = Math.min(at.x, innerWidth - at.x) - 2;
+      const start = Math.min(100, room / 1.25);
+      return [0, -start, start, -start * 1.25, start * 1.25].every((dx) =>
+        onMap(at.x + dx, at.y),
+      );
+    });
+  }, candidates);
+  expect(accessible.length).toBeGreaterThan(0);
+  const [name, place] = accessible[0];
   expect(gap(place, from)).toBeGreaterThan(150);
   return { name, place };
 }
@@ -118,13 +139,23 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         if (far === "Halb") await expect(title(page)).toHaveText(chosen);
         else await isLeft(page);
         const { name, place } = await faraway(page);
+        const before = await places(page);
         const seen: number[] = [];
+        let moved = false;
         for (let i = 0; i < 6; i++) {
           await steps(page, "in", 1, place);
+          const now = await places(page);
+          moved ||= [...now].some(
+            ([other, at]) =>
+              other !== name &&
+              before.has(other) &&
+              gap(at, before.get(other)!) > 5,
+          );
           // Where many stand close, its star is no button for a while.
-          const there = (await places(page)).get(name);
+          const there = now.get(name);
           if (there) seen.push(Math.round(gap(there, place)));
         }
+        expect(moved, "A pinch actually enlarged the map").toBe(true);
         expect(seen.length).toBeGreaterThan(2);
         // Not even the head of the page, lower without a selection, shifts it.
         expect(Math.max(...seen), name).toBeLessThan(5);

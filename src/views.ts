@@ -29,7 +29,7 @@ export type Reasons = {
   /** The shares in the target that count. */
   counted: { holder: string; share: Share }[];
   /** Where a chain ends for want of a majority. */
-  blocked: { at: string; share: Share }[];
+  blocked: { at: string; share: Share; noVotingMajority?: boolean }[];
   /** Direct holders of the target reached over an unproven step. */
   openOver: string[];
 };
@@ -140,6 +140,7 @@ export function netViews(core: ShareCore) {
     combined: boolean;
     kind: RelationshipKind;
     trustee?: string;
+    noVotingMajority?: boolean;
   };
   function holdersOf(id: string): Holder[] {
     const principal = principalOf(id);
@@ -164,6 +165,7 @@ export function netViews(core: ShareCore) {
         proven: reason !== "Beteiligung nicht belegt",
         combined: combined === "zugerechnete Anteile",
         kind: basisKinds[basis],
+        noVotingMajority: r.noVotingMajority?.value === true,
       };
     });
   }
@@ -191,7 +193,10 @@ export function netViews(core: ShareCore) {
         for (const at of among) {
           if (held.has(at)) continue;
           const own = above(at).filter((h) => held.has(h.source));
-          if (majority(own.map((h) => h.share))) {
+          if (
+            !own.some((h) => h.noVotingMajority) &&
+            majority(own.map((h) => h.share))
+          ) {
             held.add(at);
             grown = true;
           }
@@ -326,6 +331,7 @@ export function netViews(core: ShareCore) {
             .map((at) => ({
               at,
               share: proven(from(at).map((h) => h.share)),
+              noVotingMajority: from(at).some((h) => h.noVotingMajority),
             }))
             .filter((b) => b.share.state === "berechnet"),
           openOver: unique(

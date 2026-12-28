@@ -309,6 +309,45 @@ test("Ein Anteil am Zweckverband über 50 % zählt wie eine Mehrheit", () => {
   });
 });
 
+test("Eine belegte Anteilsmehrheit ohne Stimmenmehrheit am Zweckverband zählt nicht als Einfluss", () => {
+  const member = (source: string, share: number) => ({
+    id: source + "-zv",
+    source,
+    target: "ZV",
+    role: { value: "Mitgliedschaft", evidence },
+    associationShare: { value: share, evidence },
+  });
+  const net = load([], {
+    relationships: [
+      { ...member("Stadt", 5504), noVotingMajority: { value: true, evidence } },
+      member("Kreis", 4496),
+      {
+        id: "zv-sparkasse",
+        source: "ZV",
+        target: "Sparkasse",
+        role: { value: "Trägerschaft", evidence },
+        soleHolder: true,
+      },
+    ],
+    structure: { ZV: "nicht erfasst", Sparkasse: "nicht erfasst" },
+    institution: {
+      ZV: { kind: "Verband", type: "Sparkassenzweckverband" },
+      Sparkasse: { kind: "Bank" },
+    },
+  });
+  assert.deepEqual(owners(net.influenceNet("Sparkasse"), "Sparkasse"), {
+    ZV: 10000,
+  });
+  assert.deepEqual(holdings(net.influenceNet("Stadt"), "Stadt"), { ZV: 5504 });
+  assert.deepEqual(owners(net.assetsNet("Sparkasse"), "Sparkasse"), {
+    Stadt: 5504,
+    Kreis: 4496,
+  });
+  assert.deepEqual(holdings(net.assetsNet("Stadt"), "Stadt"), {
+    Sparkasse: 5504,
+  });
+});
+
 test("Hinter einem Regionalverband wird nicht weiter nach oben gezählt", () => {
   const net = load(
     [
