@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–7 geprüft, Teilpaket 8 erfasst",
-  "gaps": "Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "updated": "2026-12-29",
+  "scope": "Bayern – Sparkassenpakete 1–8 geprüft, Förderinstitute Paket 9 erfasst",
+  "gaps": "BayernLB-Töchter und VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -872,6 +872,116 @@
       "retrieved": "2026-12-28",
       "to": "2025-12-31",
       "from": "2025-12-31"
+    },
+    {
+      "id": "by-lfa-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "LfA Förderbank Bayern",
+      "url": "https://geschaeftsbericht2025.lfa.de/wp-content/uploads/2026/04/LfA_Geschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-04-16",
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-bayernlb-einzel-2025",
+      "title": "Geschäftsbericht 2025 – Einzelabschluss",
+      "publisher": "BayernLB",
+      "url": "https://www.bayernlb.de/internet/media/ir/downloads_1/investor_relations_3/finanzberichte/2025_21/einzelabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-04-29",
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-labo-impressum",
+      "title": "Impressum",
+      "publisher": "BayernLabo",
+      "url": "https://bayernlabo.de/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bbb-2025",
+      "title": "Offenlegungsbericht 31.12.2025",
+      "publisher": "Bürgschaftsbank Bayern GmbH",
+      "url": "https://by.ermoeglicher.de/media/documents/Offenlegungsbericht_2025-gez.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-bbb-gremien",
+      "title": "Gremien & Organe",
+      "publisher": "Bürgschaftsbank Bayern GmbH",
+      "url": "https://by.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bbb-2018",
+      "title": "Offenlegungsbericht 2018",
+      "publisher": "Bürgschaftsbank Bayern GmbH",
+      "url": "https://by.ermoeglicher.de/media/documents/Offenlegungsbericht-2018-12-31.pdf",
+      "version": "2018-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bgg-2025",
+      "title": "Offenlegungsbericht für das Geschäftsjahr 2025",
+      "publisher": "BGG Bayerische Garantiegesellschaft für mittelständische Beteiligungen mbH",
+      "url": "https://bgg.ermoeglicher.de/media/documents/Offenlegungsbericht_BGG_per_31.12.2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-bgg-gremien",
+      "title": "Gremien & Organe",
+      "publisher": "BGG Bayerische Garantiegesellschaft",
+      "url": "https://bgg.ermoeglicher.de/de/ueber-uns/profil/gremien-organe/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-bgg-2024",
+      "title": "Geschäftsbericht 2024",
+      "publisher": "BGG Bayerische Garantiegesellschaft",
+      "url": "https://bgg.ermoeglicher.de/media/documents/Gesch%C3%A4ftsbericht_2024_Zh8lkJh.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-baybg-profil",
+      "title": "Gesellschafter",
+      "publisher": "BayBG Bayerische Beteiligungsgesellschaft mbH",
+      "url": "https://baybg.com/de/ueber-uns/gesellschafter/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -10995,6 +11105,434 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 10280, Satzart 60",
             "extract": "09374164 · Waidhaus, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfa-foerderbank-bayern",
+      "short": "LfA",
+      "name": "LfA Förderbank Bayern (Bayerische Landesanstalt für Aufbaufinanzierung)",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+          "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+            "extract": "Sie ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+            "extract": "Sie ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderinstitut des Freistaats Bayern",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+            "extract": "Der Auftrag als Spezialbank für die regionale Wirtschaftsförderung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "36813015446",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 76 · Eigenkapital",
+            "extract": "Gezeichnetes Kapital · 368.130.154,46",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlabo",
+      "short": "BayernLabo",
+      "name": "Bayerische Landesbodenkreditanstalt",
+      "kind": "Unselbstständige Einheit",
+      "identity": [
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 360 (PDF-S. 360)",
+          "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-labo-impressum",
+            "location": "Handelsregister",
+            "extract": "Bayerische Landesbodenkreditanstalt […] Sitz München"
+          }
+        ]
+      },
+      "form": {
+        "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB",
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 360 (PDF-S. 360)",
+            "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderinstitut des Freistaats Bayern",
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 360 (PDF-S. 360)",
+            "extract": "Das Geschäftsmodell der BayernLabo basiert auf dem Förderauftrag des Freistaats Bayern (Art. 20 Abs. 1 BayLaBG).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-bayern",
+      "short": "Bürgschaftsbank Bayern",
+      "name": "Bürgschaftsbank Bayern GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-bbb-2025",
+          "location": "PDF-S. 1",
+          "extract": "Bürgschaftsbank Bayern GmbH, München",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-bbb-2025",
+            "location": "PDF-S. 1",
+            "extract": "Bürgschaftsbank Bayern GmbH, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-bbb-2025",
+            "location": "PDF-S. 1",
+            "extract": "Bürgschaftsbank Bayern GmbH, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgg-bayern",
+      "short": "BGG Bayern",
+      "name": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-bgg-2025",
+          "location": "PDF-S. 1 (Seitenbild)",
+          "extract": "BGG Bayerische Garantiegesellschaft für mittelständische Beteiligungen mbH, München",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "by-bgg-2024",
+          "location": "S. 17 (PDF-S. 17) · Beteiligungen",
+          "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 5,60 · 278.690 · 9.430"
+        }
+      ],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-bgg-2025",
+            "location": "PDF-S. 1 (Seitenbild)",
+            "extract": "BGG Bayerische Garantiegesellschaft für mittelständische Beteiligungen mbH, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-bgg-2025",
+            "location": "PDF-S. 1 (Seitenbild)",
+            "extract": "BGG Bayerische Garantiegesellschaft für mittelständische Beteiligungen mbH, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "38895000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 388.950,00 · 4,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "baybg",
+      "short": "BayBG",
+      "name": "BayBG Bayerische Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+          "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3361705000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 33.617.050,00 · 9,35",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-gartenbau-bayern",
+      "short": "KGG Gartenbau Bayern",
+      "name": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "by-svb-2025",
+          "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+          "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "6400000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-handel-bayern",
+      "short": "KGG Handel Bayern",
+      "name": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "by-svb-2025",
+          "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+          "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "15300000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-hoga-bayern",
+      "short": "KGG HoGa Bayern",
+      "name": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "by-svb-2025",
+          "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+          "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "35000000",
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-handwerk-bayern",
+      "short": "KGG Handwerk Bayern",
+      "name": "Kredit-Garantiegemeinschaft des bayerischen Handwerks GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "by-bbb-gremien",
+          "location": "Gesellschafter",
+          "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern"
+        }
+      ],
+      "context": [
+        {
+          "source": "by-bbb-2018",
+          "location": "S. 13 (PDF-S. 13)",
+          "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks GmbH (KGG Handwerk)"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "by-bbb-2018",
+            "location": "S. 13 (PDF-S. 13)",
+            "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks GmbH (KGG Handwerk)"
           }
         ]
       }
@@ -21587,6 +22125,469 @@
           }
         ]
       }
+    },
+    {
+      "id": "by-lfa-foerderbank-bayern",
+      "source": "by",
+      "target": "lfa-foerderbank-bayern",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+            "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "bayernlb-bayernlabo",
+      "source": "bayernlb",
+      "target": "bayernlabo",
+      "context": [],
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 360 (PDF-S. 360)",
+            "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-baybg",
+      "source": "svb",
+      "target": "baybg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 33.617.050,00 · 9,35",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 935,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 33.617.050,00 · 9,35",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svb-bgg-bayern",
+      "source": "svb",
+      "target": "bgg-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 388.950,00 · 4,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 463,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 388.950,00 · 4,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svb-kgg-gartenbau-bayern",
+      "source": "svb",
+      "target": "kgg-gartenbau-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 781,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svb-kgg-handel-bayern",
+      "source": "svb",
+      "target": "kgg-handel-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 588,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern Gesellschaft mit beschränkter Haftung, München · 153.000,00 · 5,88",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svb-kgg-hoga-bayern",
+      "source": "svb",
+      "target": "kgg-hoga-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 714,
+        "evidence": [
+          {
+            "source": "by-svb-2025",
+            "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "kgg-handel-bayern-buergschaftsbank-bayern",
+      "source": "kgg-handel-bayern",
+      "target": "buergschaftsbank-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG-Handel hält 43,00 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      },
+      "quote": {
+        "value": 4300,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG-Handel hält 43,00 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-handwerk-bayern-buergschaftsbank-bayern",
+      "source": "kgg-handwerk-bayern",
+      "target": "buergschaftsbank-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      },
+      "quote": {
+        "value": 3300,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG-Handwerk hält 33,00 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-hoga-bayern-buergschaftsbank-bayern",
+      "source": "kgg-hoga-bayern",
+      "target": "buergschaftsbank-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG HoGa hält 21,50 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2150,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG HoGa hält 21,50 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-gartenbau-bayern-buergschaftsbank-bayern",
+      "source": "kgg-gartenbau-bayern",
+      "target": "buergschaftsbank-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG Gartenbau hält 2,50 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      },
+      "quote": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "by-bbb-gremien",
+            "location": "Gesellschafter",
+            "extract": "KGG Gartenbau hält 2,50 % am Stammkapital der Bürgschaftsbank Bayern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfa-foerderbank-bayern-baybg",
+      "source": "lfa-foerderbank-bayern",
+      "target": "baybg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2350,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "lfa-foerderbank-bayern-bgg-bayern",
+      "source": "lfa-foerderbank-bayern",
+      "target": "bgg-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 24 Direkte Beteiligungen",
+            "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 63,4 · 18,7 · + 0,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1870,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 24 Direkte Beteiligungen",
+            "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 63,4 · 18,7 · + 0,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "lfa-foerderbank-bayern-kgg-hoga-bayern",
+      "source": "lfa-foerderbank-bayern",
+      "target": "kgg-hoga-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 25 Direkte Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern GmbH, München · 4,4 · 17,3 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1730,
+        "evidence": [
+          {
+            "source": "by-lfa-2025",
+            "location": "PDF-S. 87 · Nr. 25 Direkte Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern GmbH, München · 4,4 · 17,3 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-baybg",
+      "source": "bayernlb",
+      "target": "baybg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 435 (PDF-S. 435) · Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · direkt · 12,9 · 278.690 · 9.430",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1290,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 435 (PDF-S. 435) · Beteiligungen",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · direkt · 12,9 · 278.690 · 9.430",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-bgg-bayern",
+      "source": "bayernlb",
+      "target": "bgg-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 435 (PDF-S. 435) · Beteiligungen",
+            "extract": "Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · direkt · 8,2 · 63.365 · 394",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 820,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 435 (PDF-S. 435) · Beteiligungen",
+            "extract": "Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · direkt · 8,2 · 63.365 · 394",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "baybg-bgg-bayern",
+      "source": "baybg",
+      "target": "bgg-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bgg-gremien",
+            "location": "Gesellschafter",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 offen."
+    },
+    {
+      "id": "buergschaftsbank-bayern-bgg-bayern",
+      "source": "buergschaftsbank-bayern",
+      "target": "bgg-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bgg-gremien",
+            "location": "Gesellschafter",
+            "extract": "Bürgschaftsbank Bayern GmbH, München"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 offen."
     }
   ],
   "coverage": [
@@ -21985,6 +22986,52 @@
           "source": "by-dsgv-2025",
           "location": "Rang 209 · PDF-S. 5",
           "extract": "Kreis- und Stadtsparkasse Erding - Dorfen · Erding-Dorfen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bayern",
+      "group": "Förderinstitute und Garantie-/Beteiligungsgesellschaften",
+      "relationship": "Trägerschaft, organisatorische Zuordnung und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "LfA, BayernLabo, Bürgschaftsbank, BayBG und qualifizierende Zwischengesellschaften",
+      "reason": "Förderinstitute erfasst; BayBG/BGG/KGG nur belegte Anteile, nicht belegte Einzelwerte offen. Vier KGG als unmittelbare BBB-Gesellschafter nach aktueller offizieller Liste.",
+      "institutions": [
+        "lfa-foerderbank-bayern",
+        "bayernlabo",
+        "buergschaftsbank-bayern",
+        "bgg-bayern",
+        "baybg",
+        "kgg-gartenbau-bayern",
+        "kgg-handel-bayern",
+        "kgg-hoga-bayern",
+        "kgg-handwerk-bayern"
+      ],
+      "evidence": [
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+          "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 360 (PDF-S. 360)",
+          "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bbb-2025",
+          "location": "PDF-S. 1",
+          "extract": "Bürgschaftsbank Bayern GmbH, München",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
+          "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
           "asOf": "2025-12-31"
         }
       ]
