@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Rheinland-Pfalz – Zwischenstand Paket 1 von 5; nicht veröffentlicht",
-  "gaps": "15 Sparkassen und Förderinstitute stehen noch aus; die 2025er Einzelquoten Ahrweiler und Birkenfeld sind nicht primär belegt.",
+  "scope": "Rheinland-Pfalz – Zwischenstand Paket 2 von 5; nicht veröffentlicht",
+  "gaps": "10 Sparkassen und Förderinstitute stehen noch aus; sechs Einzelquoten und vier Mittelzentrum-Ried-Anteile offen.",
   "sources": [
     {
       "id": "rp-dsgv-2025",
@@ -80,6 +80,105 @@
       "retrieved": "2026-12-28",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "rp-rhk-satzung",
+      "title": "Satzung für die Kreissparkasse Rhein-Hunsrück",
+      "publisher": "Rhein-Hunsrück-Kreis",
+      "url": "https://www.kreis-sim.de/media/custom/448_3119_1.PDF?1268203223=",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-vul-presse-2024",
+      "title": "Pressemitteilung zum neuen Verwaltungsrat",
+      "publisher": "Kreissparkasse Vulkaneifel",
+      "url": "https://www.ksk-vulkaneifel.de/content/dam/myif/ksk-vulkaneifel/work/dokumente/pdf/presse-center/KSK_Pressemitteilung_neuer%20Verwaltungsrat.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-rhh-vo-2022",
+      "title": "Verbandsordnung des Zweckverbandes Rheinhessen Sparkasse, Amtsblatt Nr. 01/2022",
+      "publisher": "Landeshauptstadt Mainz",
+      "url": "https://www-aufbau.mainz.de/medien/internet/downloads/amtsblatt-2022/Amtsblatt-01_2022_07.01.2022.pdf",
+      "version": "2022-01-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-rhh-2025",
+      "title": "Jahresbericht 2025 Rheinhessen Sparkasse",
+      "publisher": "Rheinhessen Sparkasse",
+      "url": "https://www.rheinhessen-sparkasse.de/content/dam/myif/sk-worms-alzey-ried/work/dokumente/pdf/allgemein/Jahresbericht%202025_Rheinhessen%20Sparkasse.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-rhh-satzung-entwurf",
+      "title": "Entwurf Satzung der Rheinhessen Sparkasse",
+      "publisher": "Landeshauptstadt Mainz",
+      "url": "https://bi.mainz.de/getfile.php?id=235038&type=do",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-rhh-impressum",
+      "title": "Impressum",
+      "publisher": "Rheinhessen Sparkasse",
+      "url": "https://www.rheinhessen-sparkasse.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ried-2026",
+      "title": "Drucksache 2026/66, 26.03.2026",
+      "publisher": "Stadt Lampertheim",
+      "url": "https://rim.ekom21.de/lampertheim/sdnetrim/UGhVM0hpd2NXNFdFcExjZWaERfohFVWbhyutS2Z2xG6HFi3AJYA87sSsTWBzJ_cr/Beschlussvorlage_2026-66.pdf",
+      "version": "2026-03-26",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-don-kreis-2023",
+      "title": "Jahresabschluss 2023",
+      "publisher": "Donnersbergkreis",
+      "url": "https://www.donnersberg.de/donnersbergkreis/Aktuelles/Bekanntmachungen/Jahresabschluss%202023.pdf",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2023-12-31",
+      "to": "2023-12-31"
+    },
+    {
+      "id": "rp-kl-vo-2021",
+      "title": "Verbandsordnung des Zweckverbandes Sparkasse Kaiserslautern, Stand Januar 2021",
+      "publisher": "Landkreis Kaiserslautern",
+      "url": "https://ressource.kaiserslautern-kreis.de/fileadmin/media/Dateien/Formularpool/Kreishandbuch/O_-_Zweckverband_Kreissparkasse_Kaiserslautern.pdf",
+      "version": "2021-01-01",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -320,6 +419,570 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 5013, Satzart 40",
             "extract": "07137 · Mayen-Koblenz · Koblenz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-rhein-hunsrueck",
+      "short": "Kreissparkasse Rhein-Hunsrück",
+      "name": "Kreissparkasse Rhein-Hunsrück",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 224 · PDF-S. 6",
+          "extract": "Kreissparkasse Rhein-Hunsrück · Simmern · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Simmern",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 224 · PDF-S. 6",
+            "extract": "Kreissparkasse Rhein-Hunsrück · Simmern · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-vulkaneifel",
+      "short": "Kreissparkasse Vulkaneifel",
+      "name": "Kreissparkasse Vulkaneifel",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 300 · PDF-S. 7",
+          "extract": "Kreissparkasse Vulkaneifel · Daun · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Daun",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 300 · PDF-S. 7",
+            "extract": "Kreissparkasse Vulkaneifel · Daun · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rheinhessen-sparkasse",
+      "short": "Rheinhessen Sparkasse",
+      "name": "Rheinhessen Sparkasse",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 63 · PDF-S. 2",
+          "extract": "Rheinhessen Sparkasse · Worms · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 63 · PDF-S. 2",
+          "extract": "Rheinhessen Sparkasse · Worms · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-rhh-satzung-entwurf",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Die Sparkasse hat ihren Sitz in Mainz"
+          },
+          {
+            "source": "rp-rhh-impressum",
+            "location": "Impressum",
+            "extract": "55116 Mainz"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rhein-hunsrueck-kreis",
+      "short": "Rhein-Hunsrück-Kreis",
+      "name": "Rhein-Hunsrück-Kreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhk-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die vom Rhein-Hunsrück-Kreis errichtete Sparkasse führt den Namen Kreissparkasse"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Simmern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5182, Satzart 40",
+            "extract": "07140 · Rhein-Hunsrück-Kreis · Simmern/Hunsrück"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-vulkaneifel",
+      "short": "Landkreis Vulkaneifel",
+      "name": "Landkreis Vulkaneifel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-vul-presse-2024",
+          "location": "PDF-S. 1",
+          "extract": "dem Landkreis Vulkaneifel als Träger"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Daun",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6030, Satzart 40",
+            "extract": "07233 · Vulkaneifel · Daun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "donnersbergkreis",
+      "short": "Donnersbergkreis",
+      "name": "Donnersbergkreis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-don-kreis-2023",
+          "location": "S. 69 (PDF-S. 71)",
+          "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kirchheimbolanden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6419, Satzart 40",
+            "extract": "07333 · Donnersbergkreis · Kirchheimbolanden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mainz",
+      "short": "Stadt Mainz",
+      "name": "Stadt Mainz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-2025",
+            "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6275",
+            "extract": "07 · 3 · 15 · 0000 · 000 · Mainz, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-worms",
+      "short": "Stadt Worms",
+      "name": "Stadt Worms",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Worms",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6281, Satzart 60",
+            "extract": "07319000 · Worms, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-alzey-worms",
+      "short": "Landkreis Alzey-Worms",
+      "name": "Landkreis Alzey-Worms",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Alzey",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6285, Satzart 40",
+            "extract": "07331 · Alzey-Worms · Alzey"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mainz-bingen",
+      "short": "Landkreis Mainz-Bingen",
+      "name": "Landkreis Mainz-Bingen",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+          "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ingelheim am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6824, Satzart 40",
+            "extract": "07339 · Mainz-Bingen · Ingelheim am Rhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lampertheim",
+      "short": "Stadt Lampertheim",
+      "name": "Stadt Lampertheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Lampertheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3648, Satzart 60",
+            "extract": "06431013 · Lampertheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-buerstadt",
+      "short": "Stadt Bürstadt",
+      "name": "Stadt Bürstadt",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bürstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3640, Satzart 60",
+            "extract": "06431005 · Bürstadt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-biblis",
+      "short": "Gemeinde Biblis",
+      "name": "Gemeinde Biblis",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Biblis",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3638, Satzart 60",
+            "extract": "06431003 · Biblis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gross-rohrheim",
+      "short": "Gemeinde Groß-Rohrheim",
+      "name": "Gemeinde Groß-Rohrheim",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Groß-Rohrheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3645, Satzart 60",
+            "extract": "06431010 · Groß-Rohrheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kaiserslautern",
+      "short": "Landkreis Kaiserslautern",
+      "name": "Landkreis Kaiserslautern",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-kl-vo-2021",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kaiserslautern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6546, Satzart 40",
+            "extract": "07335 · Kaiserslautern · Kaiserslautern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kaiserslautern",
+      "short": "Stadt Kaiserslautern",
+      "name": "Stadt Kaiserslautern",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-kl-vo-2021",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kaiserslautern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-2025",
+            "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 6266",
+            "extract": "07 · 3 · 12 · 0000 · 000 · Kaiserslautern, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landstuhl",
+      "short": "Sickingenstadt Landstuhl",
+      "name": "Sickingenstadt Landstuhl",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-kl-vo-2021",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Landstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6572, Satzart 60",
+            "extract": "07335011 · Landstuhl, Sickingenstadt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-rheinhessen-sparkasse",
+      "short": "Zweckverband Rheinhessen Sparkasse",
+      "name": "Zweckverband Rheinhessen Sparkasse",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-rhh-2025",
+          "location": "Lagebericht · PDF-S. 30",
+          "extract": "Träger der Sparkasse ist der Zweckverband Rheinhessen Sparkasse",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 2 · S. 2 (PDF-S. 2)",
+            "extract": "Er hat seinen Sitz in Mainz."
+          }
+        ]
+      },
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-rhh-2025",
+            "location": "Lagebericht · PDF-S. 30",
+            "extract": "Der Zweckverband Rheinhessen Sparkasse ist eine Körperschaft des öffentlichen Rechts mit Sitz in Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-mittelzentrum-ried",
+      "short": "Sparkassenzweckverband Mittelzentrum Ried",
+      "name": "Sparkassenzweckverband Mittelzentrum Ried",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-rhh-vo-2022",
+          "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+          "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Lampertheim",
+        "evidence": [
+          {
+            "source": "rp-ried-2026",
+            "location": "PDF-S. 1",
+            "extract": "mit dem Sitz in Lampertheim",
+            "asOf": "2026-03-26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-kaiserslautern",
+      "short": "Zweckverband Sparkasse Kaiserslautern",
+      "name": "Zweckverband Sparkasse Kaiserslautern",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "rp-kl-vo-2021",
+          "location": "§ 2 Abs. 1 · PDF-S. 2",
+          "extract": "Der Verband ist Träger der Sparkasse Kaiserslautern."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Kaiserslautern",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in Kaiserslautern."
           }
         ]
       }
@@ -674,6 +1337,707 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "rhein-hunsrueck-kreis-kreissparkasse-rhein-hunsrueck",
+      "source": "rhein-hunsrueck-kreis",
+      "target": "kreissparkasse-rhein-hunsrueck",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-rhk-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die vom Rhein-Hunsrück-Kreis errichtete Sparkasse führt den Namen Kreissparkasse"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "rhein-hunsrueck-kreis-svrp",
+      "source": "rhein-hunsrueck-kreis",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhk-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die vom Rhein-Hunsrück-Kreis errichtete Sparkasse führt den Namen Kreissparkasse"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-rhein-hunsrueck-mitglied-svrp",
+      "source": "kreissparkasse-rhein-hunsrueck",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 224 · PDF-S. 6",
+            "extract": "Kreissparkasse Rhein-Hunsrück · Simmern · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-vulkaneifel-kreissparkasse-vulkaneifel",
+      "source": "landkreis-vulkaneifel",
+      "target": "kreissparkasse-vulkaneifel",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-vul-presse-2024",
+            "location": "PDF-S. 1",
+            "extract": "dem Landkreis Vulkaneifel als Träger"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-vulkaneifel-svrp",
+      "source": "landkreis-vulkaneifel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-vul-presse-2024",
+            "location": "PDF-S. 1",
+            "extract": "dem Landkreis Vulkaneifel als Träger"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-vulkaneifel-mitglied-svrp",
+      "source": "kreissparkasse-vulkaneifel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 300 · PDF-S. 7",
+            "extract": "Kreissparkasse Vulkaneifel · Daun · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-rheinhessen-sparkasse-rheinhessen-sparkasse",
+      "source": "zv-rheinhessen-sparkasse",
+      "target": "rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-2025",
+            "location": "Lagebericht · PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Zweckverband Rheinhessen Sparkasse",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-rheinhessen-sparkasse-svrp",
+      "source": "zv-rheinhessen-sparkasse",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-2025",
+            "location": "Lagebericht · PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Zweckverband Rheinhessen Sparkasse",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rheinhessen-sparkasse-mitglied-svrp",
+      "source": "rheinhessen-sparkasse",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 63 · PDF-S. 2",
+            "extract": "Rheinhessen Sparkasse · Worms · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "rp-rhh-2025",
+            "location": "Anhang, S. 12 (PDF-S. 16)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 10,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "donnersbergkreis-sparkasse-donnersberg",
+      "source": "donnersbergkreis",
+      "target": "sparkasse-donnersberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-don-kreis-2023",
+            "location": "S. 69 (PDF-S. 71)",
+            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
+            "asOf": "2023-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "donnersbergkreis-svrp",
+      "source": "donnersbergkreis",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-don-kreis-2023",
+            "location": "S. 69 (PDF-S. 71)",
+            "extract": "Der Donnersbergkreis ist Träger der Sparkasse Donnersberg (AöR) mit Sitz in Rockenhausen",
+            "asOf": "2023-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-donnersberg-mitglied-svrp",
+      "source": "sparkasse-donnersberg",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 277 · PDF-S. 7",
+            "extract": "Sparkasse Donnersberg · Rockenhausen · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-kaiserslautern-sparkasse-kaiserslautern",
+      "source": "zv-sparkasse-kaiserslautern",
+      "target": "sparkasse-kaiserslautern",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Kaiserslautern."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-kaiserslautern-svrp",
+      "source": "zv-sparkasse-kaiserslautern",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 2 Abs. 1 · PDF-S. 2",
+            "extract": "Der Verband ist Träger der Sparkasse Kaiserslautern."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kaiserslautern-mitglied-svrp",
+      "source": "sparkasse-kaiserslautern",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 82 · PDF-S. 2",
+            "extract": "Sparkasse Kaiserslautern · Kaiserslautern · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum Stichtag nicht primär belegt; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-mainz-zv-rheinhessen-sparkasse",
+      "source": "stadt-mainz",
+      "target": "zv-rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2820,
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Mainz · 28,20 %"
+          }
+        ]
+      },
+      "roundedShare": true,
+      "note": {
+        "value": "Eigenkapitalanteile laut Verbandsordnung, gerundete Summe 100,01 %.",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Mainz · 28,20 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-worms-zv-rheinhessen-sparkasse",
+      "source": "stadt-worms",
+      "target": "zv-rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1767,
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Worms · 17,67 %"
+          }
+        ]
+      },
+      "roundedShare": true,
+      "note": {
+        "value": "Eigenkapitalanteile laut Verbandsordnung, gerundete Summe 100,01 %.",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Worms · 17,67 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-alzey-worms-zv-rheinhessen-sparkasse",
+      "source": "landkreis-alzey-worms",
+      "target": "zv-rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1767,
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Landkreis Alzey-Worms · 17,67 %"
+          }
+        ]
+      },
+      "roundedShare": true,
+      "note": {
+        "value": "Eigenkapitalanteile laut Verbandsordnung, gerundete Summe 100,01 %.",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Landkreis Alzey-Worms · 17,67 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mainz-bingen-zv-rheinhessen-sparkasse",
+      "source": "landkreis-mainz-bingen",
+      "target": "zv-rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1880,
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Landkreis Mainz-Bingen · 18,80 %"
+          }
+        ]
+      },
+      "roundedShare": true,
+      "note": {
+        "value": "Eigenkapitalanteile laut Verbandsordnung, gerundete Summe 100,01 %.",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Landkreis Mainz-Bingen · 18,80 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-mittelzentrum-ried-zv-rheinhessen-sparkasse",
+      "source": "zv-mittelzentrum-ried",
+      "target": "zv-rheinhessen-sparkasse",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 1 · S. 2 (PDF-S. 2)",
+            "extract": "Die Landkreise Alzey-Worms und Mainz-Bingen, die Städte Worms und Mainz sowie der Zweckverband Mittelzentrum Ried bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1767,
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Sparkassenzweckverband Mittelzentrum-Ried · 17,67 %"
+          }
+        ]
+      },
+      "roundedShare": true,
+      "note": {
+        "value": "Eigenkapitalanteile laut Verbandsordnung, gerundete Summe 100,01 %.",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 2 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Sparkassenzweckverband Mittelzentrum-Ried · 17,67 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lampertheim-zv-mittelzentrum-ried",
+      "source": "stadt-lampertheim",
+      "target": "zv-mittelzentrum-ried",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+          }
+        ]
+      },
+      "open": "Aktuelle Anteile zum Stichtag nicht belegt; älterer Schlüssel in 25.000steln, siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-buerstadt-zv-mittelzentrum-ried",
+      "source": "stadt-buerstadt",
+      "target": "zv-mittelzentrum-ried",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+          }
+        ]
+      },
+      "open": "Aktuelle Anteile zum Stichtag nicht belegt; älterer Schlüssel in 25.000steln, siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-biblis-zv-mittelzentrum-ried",
+      "source": "gemeinde-biblis",
+      "target": "zv-mittelzentrum-ried",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+          }
+        ]
+      },
+      "open": "Aktuelle Anteile zum Stichtag nicht belegt; älterer Schlüssel in 25.000steln, siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gross-rohrheim-zv-mittelzentrum-ried",
+      "source": "gemeinde-gross-rohrheim",
+      "target": "zv-mittelzentrum-ried",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-rhh-vo-2022",
+            "location": "§ 1 Abs. 3 · S. 2 (PDF-S. 2)",
+            "extract": "Stadt Lampertheim und Stadt Bürstadt sowie Gemeinde Biblis und Gemeinde Groß-Rohrheim"
+          }
+        ]
+      },
+      "open": "Aktuelle Anteile zum Stichtag nicht belegt; älterer Schlüssel in 25.000steln, siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-kaiserslautern-zv-sparkasse-kaiserslautern",
+      "source": "landkreis-kaiserslautern",
+      "target": "zv-sparkasse-kaiserslautern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 7614,
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Landkreis Kaiserslautern · zu 76,14 %,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kaiserslautern-zv-sparkasse-kaiserslautern",
+      "source": "stadt-kaiserslautern",
+      "target": "zv-sparkasse-kaiserslautern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1942,
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Stadt Kaiserslautern · zu 19,42 %,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landstuhl-zv-sparkasse-kaiserslautern",
+      "source": "stadt-landstuhl",
+      "target": "zv-sparkasse-kaiserslautern",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "Der Landkreis Kaiserslautern, die Stadt Kaiserslautern und die Sickingenstadt Landstuhl bilden einen Sparkassenzweckverband"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 444,
+        "evidence": [
+          {
+            "source": "rp-kl-vo-2021",
+            "location": "§ 2 Abs. 3 · PDF-S. 2",
+            "extract": "Sickingenstadt Landstuhl · zu 4,44 %."
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -684,7 +2048,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 5 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 3 belegte Einzelanteile. Paket 1 unabhängig geprüft und eingearbeitet; weitere Pakete stehen aus.",
+      "reason": "Zwischenstand: 10 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 4 belegte Einzelanteile. Paket 1 geprüft und eingearbeitet; Paket 2 erfasst, unabhängige Prüfung ausstehend.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
@@ -695,7 +2059,29 @@
         "ksk-kusel",
         "landkreis-kusel",
         "kreissparkasse-mayen",
-        "landkreis-mayen-koblenz"
+        "landkreis-mayen-koblenz",
+        "kreissparkasse-rhein-hunsrueck",
+        "kreissparkasse-vulkaneifel",
+        "rheinhessen-sparkasse",
+        "rhein-hunsrueck-kreis",
+        "landkreis-vulkaneifel",
+        "donnersbergkreis",
+        "stadt-mainz",
+        "stadt-worms",
+        "landkreis-alzey-worms",
+        "landkreis-mainz-bingen",
+        "stadt-lampertheim",
+        "stadt-buerstadt",
+        "gemeinde-biblis",
+        "gemeinde-gross-rohrheim",
+        "landkreis-kaiserslautern",
+        "stadt-kaiserslautern",
+        "stadt-landstuhl",
+        "zv-rheinhessen-sparkasse",
+        "zv-mittelzentrum-ried",
+        "zv-sparkasse-kaiserslautern",
+        "sparkasse-donnersberg",
+        "sparkasse-kaiserslautern"
       ],
       "evidence": [
         {

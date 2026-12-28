@@ -126,6 +126,17 @@
       ]
     },
     {
+      "id": "Alzey",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6295, Satzart 60",
+          "extract": "07331003 · Alzey, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Annaberg-Buchholz",
       "land": "sn",
       "evidence": [
@@ -621,6 +632,17 @@
       ]
     },
     {
+      "id": "Biblis",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3638, Satzart 60",
+          "extract": "06431003 · Biblis"
+        }
+      ]
+    },
+    {
       "id": "Biebertal",
       "land": "he",
       "evidence": [
@@ -1050,6 +1072,17 @@
       ]
     },
     {
+      "id": "Bürstadt",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3640, Satzart 60",
+          "extract": "06431005 · Bürstadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Castrop-Rauxel",
       "land": "nw",
       "evidence": [
@@ -1156,6 +1189,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3184",
           "extract": "05 · 5 · 62 · 0008 · 008 · Datteln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Daun",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6142, Satzart 60",
+          "extract": "07233001 · Daun, Stadt"
         }
       ]
     },
@@ -2183,6 +2227,17 @@
       ]
     },
     {
+      "id": "Groß-Rohrheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3645, Satzart 60",
+          "extract": "06431010 · Groß-Rohrheim"
+        }
+      ]
+    },
+    {
       "id": "Groß-Umstadt",
       "land": "he",
       "evidence": [
@@ -2997,6 +3052,17 @@
       ]
     },
     {
+      "id": "Ingelheim am Rhein",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6860, Satzart 60",
+          "extract": "07339030 · Ingelheim am Rhein, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Iserlohn",
       "land": "nw",
       "evidence": [
@@ -3162,6 +3228,17 @@
       ]
     },
     {
+      "id": "Kirchheimbolanden",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6460, Satzart 60",
+          "extract": "07333004 · Kirchheimbolanden, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kirchhundem",
       "land": "nw",
       "evidence": [
@@ -3316,6 +3393,17 @@
       ]
     },
     {
+      "id": "Lampertheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3648, Satzart 60",
+          "extract": "06431013 · Lampertheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Landesbergen",
       "land": "ni",
       "evidence": [
@@ -3323,6 +3411,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1825",
           "extract": "03 · 2 · 56 · 5410 · 017 · Landesbergen"
+        }
+      ]
+    },
+    {
+      "id": "Landstuhl",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6572, Satzart 60",
+          "extract": "07335011 · Landstuhl, Sickingenstadt, Stadt"
         }
       ]
     },
@@ -5560,6 +5659,17 @@
       ]
     },
     {
+      "id": "Simmern",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5298, Satzart 60",
+          "extract": "07140008 · Simmern/ Hunsrück, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Sinn",
       "land": "he",
       "evidence": [
@@ -6579,6 +6689,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1314",
           "extract": "03 · 1 · 03 · 0000 · 000 · Wolfsburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Worms",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6281, Satzart 60",
+          "extract": "07319000 · Worms, Stadt"
         }
       ]
     },
