@@ -1,5 +1,6 @@
 // The sky of all institutions. No shape is given: where each one stands follows
-// from the connections, and the Land of its seat gently pulls it its way.
+// from the connections, and the Land of its seat gently pulls it its way. Without
+// a seat it goes the way of those it is connected with.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
 import type { Point, Rect } from "./point.ts";
@@ -192,7 +193,7 @@ function arrange(
     fx = new Float64Array(n),
     fy = new Float64Array(n);
   // Mass grows with what a system holds together.
-  const mass = list.map((s) => 1 + s.degree * 0.5);
+  const mass = Float64Array.from(list, (s) => 1 + s.degree * 0.5);
   list.forEach((s, i) => {
     // Members of a group start together.
     const g = group.get(s.id)!;
@@ -209,16 +210,24 @@ function arrange(
   for (let round = 0; round < rounds; round++) {
     fx.fill(0);
     fy.fill(0);
-    for (let i = 0; i < n; i++)
+    for (let i = 0; i < n; i++) {
+      const xi = x[i],
+        yi = y[i],
+        heavy = 0.16 * mass[i];
+      let sx = fx[i],
+        sy = fy[i];
       for (let j = i + 1; j < n; j++) {
-        const dx = x[i] - x[j],
-          dy = y[i] - y[j];
-        const f = (0.16 * mass[i] * mass[j]) / (dx * dx + dy * dy + 0.05);
-        fx[i] += dx * f;
-        fy[i] += dy * f;
+        const dx = xi - x[j],
+          dy = yi - y[j];
+        const f = (heavy * mass[j]) / (dx * dx + dy * dy + 0.05);
+        sx += dx * f;
+        sy += dy * f;
         fx[j] -= dx * f;
         fy[j] -= dy * f;
       }
+      fx[i] = sx;
+      fy[i] = sy;
+    }
     for (const { i, j, w } of links) {
       const dx = x[j] - x[i],
         dy = y[j] - y[i];
@@ -306,6 +315,15 @@ function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   return clouds;
 }
 
+/** The mean direction of those whose seat is known. */
+function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
+  const known = [...ids].flatMap((id) => seat(id) ?? []);
+  if (!known.length) return;
+  const mean = (axis: "x" | "y") =>
+    known.reduce((sum, at) => sum + at[axis], 0) / known.length;
+  return { x: mean("x"), y: mean("y") };
+}
+
 /** `seat` gives the direction in which an institution has its seat. */
 export function sky(
   graph: Graph,
@@ -320,7 +338,7 @@ export function sky(
     ? arrange(
         list,
         neighbors,
-        list.map((s) => seat(s.id)),
+        list.map((s) => seat(s.id) ?? meanSeat(neighbors.get(s.id)!, seat)),
       )
     : Math.sqrt(all.length);
   const upright = aspect < 1;

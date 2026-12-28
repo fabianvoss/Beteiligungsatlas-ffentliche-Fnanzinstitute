@@ -2,7 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
-import { byWeight, growing, hubDegree, symbolFrom } from "../src/stars.ts";
+import {
+  byWeight,
+  growing,
+  hubDegree,
+  symbolFrom,
+  symbolFull,
+} from "../src/stars.ts";
 import { grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -12,6 +18,7 @@ const zooms = Array.from({ length: 120 }, (_, i) => 1.035 ** i);
 for (const [stock, net] of [
   ["heute", atlas.graph],
   ["1.500 Institutionen", grown(atlas.graph, 1500)],
+  ["2.000 Institutionen", grown(atlas.graph, 2000)],
 ] as const)
   for (const [format, aspect, width, small] of [
     ["hoch", 0.75, 365, 28],
@@ -45,6 +52,19 @@ for (const [stock, net] of [
           }
         });
       }
+    });
+
+    test(`Ein Knotenpunkt wird erst zum Zeichen, wo sein Name Platz hat: ${stock}, ${format}`, () => {
+      for (const zoom of zooms) {
+        grow(zoom);
+        for (const s of stars)
+          if (s.degree >= hubDegree && s.size >= symbolFull)
+            assert.notEqual(s.side, undefined, `${s.id}, ${zoom}`);
+      }
+      // Close up, all of them have room.
+      const hubs = stars.filter((s) => s.degree >= hubDegree);
+      const full = hubs.filter((s) => s.size >= symbolFull);
+      assert.equal(full.length, hubs.length);
     });
 
     test(`Sterne wachsen stufenlos, Knotenpunkte zuerst: ${stock}, ${format}`, () => {

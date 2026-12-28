@@ -520,3 +520,12 @@ test("Nach Einfluss zählt jeder unmittelbare Anteil genau einmal", () => {
     );
   }
 });
+
+test("Der Einfluss ist bei jeder Institution schnell berechnet", (t) => {
+  const { institutions } = atlas.graph;
+  const start = performance.now();
+  for (const { id } of institutions) atlas.influenceNet(id);
+  const each = (performance.now() - start) / institutions.length;
+  t.diagnostic(`${each.toFixed(1)} ms je Institution`);
+  assert.ok(each < 20);
+});
