@@ -1051,88 +1051,32 @@ h2 .name {
   align-items: center;
   gap: 9px;
 }
-.region-stage main {
-  padding-bottom: 32px;
+.land {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
 }
-.regions-view {
-  padding: 0 var(--pad) 24px;
+.land > summary {
+  font-size: 14px;
+  line-height: 1.45;
 }
-.regions-intro {
-  color: var(--muted);
+.land > summary b {
+  color: #e6e7f0;
   font-size: 15px;
-  line-height: 1.5;
-  margin: 10px 0 20px;
+  margin-right: 8px;
 }
-.region-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 15px;
-  align-items: start;
+.land > summary .status {
+  margin: 3px 0 0;
 }
-.region-card,
-.region-connections {
-  background: #111e30;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-}
-.region-connections {
-  margin-bottom: 16px;
-}
-.region-connections h3 {
-  font-size: 16px;
-  margin: 0 0 10px;
-}
-.region-connections ul,
-.region-coverage {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-.region-connections ul {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-.region-connections button {
-  text-align: left;
-  display: block;
-  color: var(--blue);
-  padding: 4px 0;
-}
-.region-card h2 {
-  display: flex;
-  justify-content: space-between;
-  font-size: 20px;
-  margin: 0 0 10px;
+.land h4 {
+  margin: 16px 0 0;
+  color: #e6e7f0;
+  font-size: 14px;
+  font-weight: 600;
 }
 .region-association {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 5px 8px;
   padding: 11px 0;
   border-top: 1px solid var(--line);
-}
-.region-institution,
-.region-card h2 button:first-child {
-  display: block;
-  font-weight: 600;
-  text-align: left;
-  line-height: 1.35;
-}
-.region-institution[aria-pressed="true"],
-.region-card h2 button[aria-pressed="true"] {
-  color: #b7caff;
-  outline: 1px solid #8da6e7;
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-.region-profile {
-  color: var(--blue);
-  padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  font-size: 15px;
 }
 .region-association small,
 .region-coverage small {
@@ -1142,24 +1086,11 @@ h2 .name {
   font-size: 12px;
   line-height: 1.4;
 }
-.region-association .proof {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 13px;
-}
-.region-card .proof article {
-  overflow-wrap: anywhere;
-}
-.region-status {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-.region-status summary {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-}
 .region-coverage {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
   margin-top: 10px;
   font-size: 13px;
 }
@@ -1168,6 +1099,7 @@ h2 .name {
   border-top: 1px solid var(--line);
 }
 .region-coverage p {
+  margin: 5px 0;
   line-height: 1.45;
   color: #c6c7d4;
 }
@@ -1205,9 +1137,6 @@ h2 .name {
     font-size: 15px;
     gap: 14px;
     padding: 16px;
-  }
-  .region-card {
-    padding: 14px;
   }
 }
 
