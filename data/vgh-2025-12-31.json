@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "scope": "VGH Versicherungen mit Trägern und verbundenen öffentlichen Versicherern",
   "gaps": "Bei der Brandkasse Hannover sind die Anteile ihrer Träger offen; Stimm- und Organrechte der Versicherer sind nur soweit erfasst, wie § 10 NöVersG sie an das Trägerkapital bindet.",
   "sources": [
@@ -389,6 +389,61 @@
       "retrieved": "2026-12-23",
       "from": null,
       "to": null
+    },
+    {
+      "id": "hildesheimsche-landschaft-impressum",
+      "title": "Impressum",
+      "publisher": "Landschaft des vormaligen Fürstentums Hildesheim",
+      "url": "https://hi.landschaften.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hoya-diepholzsche-landschaft-impressum",
+      "title": "Impressum",
+      "publisher": "Hoya-Diepholz'sche Landschaft",
+      "url": "https://hdl.landschaften.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "lueneburgische-landschaft-impressum",
+      "title": "Impressum",
+      "publisher": "Landschaft des vormaligen Fürstentums Lüneburg",
+      "url": "https://lg.landschaften.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "landschaft-bremen-verden-impressum",
+      "title": "Impressum",
+      "publisher": "Landschaft der Herzogtümer Bremen und Verden",
+      "url": "https://bv.landschaften.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "ostfriesische-landschaft-impressum",
+      "title": "Impressum",
+      "publisher": "Ostfriesische Landschaft",
+      "url": "https://www.ostfriesischelandschaft.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -634,6 +689,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "calenberg-grubenhagensche-landschaft-web",
+            "location": "Über unsere Landschaft",
+            "extract": "Ihren Sitz hat die Calenberg-Grubenhagensche Landschaft im Börsengebäude in Hannover, An der Börse 2."
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",
@@ -662,6 +727,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hildesheim",
+        "evidence": [
+          {
+            "source": "hildesheimsche-landschaft-impressum",
+            "location": "Impressum",
+            "extract": "Landschaft des vormaligen Fürstentums Hildesheim Alter Markt 1 31134 Hildesheim"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",
@@ -690,6 +765,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Nienburg (Weser)",
+        "evidence": [
+          {
+            "source": "hoya-diepholzsche-landschaft-impressum",
+            "location": "Impressum",
+            "extract": "Hoya-Diepholz´sche Landschaft Leinstr. 4 31582 Nienburg"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",
@@ -718,6 +803,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Celle",
+        "evidence": [
+          {
+            "source": "lueneburgische-landschaft-impressum",
+            "location": "Impressum",
+            "extract": "Landschaft des vormaligen Fürstentums Lüneburg Schlossplatz 6 29221 Celle"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",
@@ -774,6 +869,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stade",
+        "evidence": [
+          {
+            "source": "landschaft-bremen-verden-impressum",
+            "location": "Impressum",
+            "extract": "Landschaft der Herzogtümer Bremen und Verden Archivstr. 3-5 21682 Stade"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",
@@ -1199,6 +1304,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Aurich",
+        "evidence": [
+          {
+            "source": "ostfriesische-landschaft-impressum",
+            "location": "Angaben gemäß § 5 TMG",
+            "extract": "Ostfriesische Landschaft -Körperschaft des öffentlichen Rechts- Georgswall 1 – 5 26603 Aurich"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {

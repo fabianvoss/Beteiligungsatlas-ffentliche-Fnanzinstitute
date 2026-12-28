@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "scope": "LBBW und ihre satzungsmäßigen Träger, Landesbeteiligungen BW, BW-Bank, Berlin Hyp und Sparkasse Leipzig; gemeinsame Beteiligungen von LBBW und L-Bank an Austria Beteiligungsgesellschaft und BWK",
   "gaps": "Einzelne Beiträge der SVBW-Mitgliedssparkassen zum LBBW-Stammkapital, die exakten Beteiligungsbeträge bei der Landesbeteiligungen BW GmbH und die Vollerhebung der Sparkassen- und Beteiligungsbeziehungen bleiben offen.",
   "sources": [
@@ -156,6 +156,50 @@
       "retrieved": "2026-12-22",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-osv-satzung",
+      "title": "Satzung des Ostdeutschen Sparkassenverbandes",
+      "publisher": "Ostdeutscher Sparkassenverband",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/2024-12-17-Satzung-des-OSV.pdf",
+      "version": "2024-12-17",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-bank-vermittlerinfo",
+      "title": "Information zur EU-Vermittlerrichtlinie (Altersvorsorge)",
+      "publisher": "Baden-Württembergische Bank",
+      "url": "https://www.bw-bank.de/content/dam/myif/bwbank/work/dokumente/pdf/altersvorsorge/eu-vermittlerrichtlinie.pdf",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "berlin-hyp-impressum",
+      "title": "Impressum",
+      "publisher": "Berlin Hyp",
+      "url": "https://www.berlinhyp.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -247,6 +291,16 @@
           "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
         }
       ],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6990, Satzart 10",
+            "extract": "08 · Baden-Württemberg · Stuttgart"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -295,6 +349,16 @@
           "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
         }
       ],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "081110000000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -427,6 +491,16 @@
           "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Baden-Württembergische Bank („BW-Bank“)"
         }
       ],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bank-vermittlerinfo",
+            "location": "Geschäftsbriefangaben · PDF-S. 1",
+            "extract": "Baden-Württembergische Bank Unselbstständige Anstalt der Landesbank Baden-Württemberg in Stuttgart"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
@@ -461,6 +535,16 @@
           "extract": "rechtlich unselbstständige Anstalt des öffentlichen Rechts mit der Bezeichnung Berlin Hyp"
         }
       ],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "berlin-hyp-impressum",
+            "location": "Impressum · Anschrift",
+            "extract": "Berlin Hyp, Unselbstständige Anstalt der Landesbank Baden-Württemberg Budapester Str. 1 10787 Berlin"
+          }
+        ]
+      },
       "structure": "entfällt",
       "form": {
         "value": "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
@@ -559,6 +643,16 @@
           "extract": "Der OSV ist eine Körperschaft öffentlichen Rechts."
         }
       ],
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "sn-osv-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "ist eine Selbstverwaltungskörperschaft des öffentlichen Rechts mit Sitz in Berlin."
+          }
+        ]
+      },
       "structure": "teilweise",
       "form": {
         "value": "Körperschaft des öffentlichen Rechts",

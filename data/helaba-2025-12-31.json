@@ -1,7 +1,7 @@
 {
   "scope": "Helaba und ihre sieben unmittelbaren Träger",
   "gaps": "Geprüft sind die sieben unmittelbaren Trägerschaften und Stammkapitalbeteiligungen der Helaba zum 31.12.2025. Treuhandverhältnisse sind grundsätzlich belegt; Gesellschafterquoten der FIDES-Gesellschaften, Weisungsrechte und einzelne wirtschaftliche Zuordnungen sowie weitere Beteiligungen und Organe sind noch zu erschließen.",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "sources": [
     {
       "id": "helaba-satzung-2024-en",
@@ -136,6 +136,17 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -243,6 +254,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3598, Satzart 10",
+            "extract": "06 · Hessen · Wiesbaden"
+          }
+        ]
+      },
       "structure": "entfällt",
       "aliases": ["Hessen"]
     },
@@ -259,6 +280,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Erfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15184, Satzart 10",
+            "extract": "16 · Thüringen · Erfurt"
+          }
+        ]
+      },
       "structure": "entfällt",
       "aliases": ["Thüringen", "Land Thüringen"]
     },

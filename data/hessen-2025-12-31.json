@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Hessen mit Trägern, Frankfurter Sparkasse und Frankfurter Bankgesellschaft, WIBank, LBS Hessen-Thüringen, Bürgschaftsbank Hessen und MBG H, S-International Mittelhessen, Sparkassen-Marktservice mit HTSD",
   "gaps": "In Hessen sind die Anteile an zwölf Sparkassenzweckverbänden und elf Anteile am Zweckverband Langen-Seligenstadt, 24 Anteile der Sparkassen am SGVHT und acht Quoten an der S-International Mittelhessen nicht belegt.",
   "sources": [
@@ -574,6 +574,39 @@
       "version": "2026-12-27",
       "published": null,
       "retrieved": "2026-12-27",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sisy-dsgv-seite",
+      "title": "Sicherungssystem der Sparkassen-Finanzgruppe",
+      "publisher": "Deutscher Sparkassen- und Giroverband e.V.",
+      "url": "https://www.dsgv.de/s-finanzgruppe/sicherungssystem.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "giessen-stadt-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Universitätsstadt Gießen",
+      "url": "https://www.giessen.de/media/custom/2874_13718_1.PDF?1770303228",
+      "version": "2025-10-01",
+      "published": null,
+      "retrieved": "2026-12-28",
       "from": null,
       "to": null
     }
@@ -1444,6 +1477,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3611, Satzart 60",
+            "extract": "064140000000 · Wiesbaden, Landeshauptstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1460,6 +1503,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3605, Satzart 60",
+            "extract": "064120000000 · Frankfurt am Main, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1476,6 +1529,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3735, Satzart 40",
+            "extract": "06434 · Hochtaunuskreis · Bad Homburg v. d. Höhe"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1492,6 +1555,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Limburg a. d. Lahn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4071, Satzart 40",
+            "extract": "06533 · Limburg-Weilburg · Limburg a. d. Lahn"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1508,6 +1581,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hofheim a. T.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3823, Satzart 40",
+            "extract": "06436 · Main-Taunus-Kreis · Hofheim a. T."
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1524,6 +1607,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Schwalbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3900, Satzart 40",
+            "extract": "06439 · Rheingau-Taunus-Kreis · Bad Schwalbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1540,6 +1633,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Ems",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5325, Satzart 40",
+            "extract": "07141 · Rhein-Lahn-Kreis · Bad Ems"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1556,6 +1659,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Montabaur",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5469, Satzart 40",
+            "extract": "07143 · Westerwaldkreis · Montabaur"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1596,6 +1709,16 @@
           "asOf": "2024-12-11"
         }
       ],
+      "seats": {
+        "value": "Groß-Umstadt",
+        "evidence": [
+          {
+            "source": "hs-dadi-entwurf",
+            "location": "§ 1 · PDF-S. 3 (Entwurf vom 11.12.2024, mittlere Spalte)",
+            "extract": "Er hat seinen Sitz in Groß-Umstadt."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },
@@ -1613,6 +1736,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Darmstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3602, Satzart 60",
+            "extract": "064110000000 · Darmstadt, Wissenschaftsstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1629,6 +1762,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Darmstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3659, Satzart 40",
+            "extract": "06432 · Darmstadt-Dieburg · Darmstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1645,6 +1788,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Babenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3684, Satzart 60",
+            "extract": "064320020002 · Babenhausen, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1661,6 +1814,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dieburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3686, Satzart 60",
+            "extract": "064320040004 · Dieburg, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1677,6 +1840,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eppertshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3687, Satzart 60",
+            "extract": "064320050005 · Eppertshausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1693,6 +1866,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fischbachtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3689, Satzart 60",
+            "extract": "064320070007 · Fischbachtal"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1709,6 +1892,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Groß-Bieberau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3691, Satzart 60",
+            "extract": "064320090009 · Groß-Bieberau, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1725,6 +1918,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Groß-Umstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3692, Satzart 60",
+            "extract": "064320100010 · Groß-Umstadt, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1741,6 +1944,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Groß-Zimmern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3693, Satzart 60",
+            "extract": "064320110011 · Groß-Zimmern"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1757,6 +1970,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Messel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3694, Satzart 60",
+            "extract": "064320120012 · Messel"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1773,6 +1996,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Münster (Hessen)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3697, Satzart 60",
+            "extract": "064320150015 · Münster (Hessen)"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1789,6 +2022,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Otzberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3699, Satzart 60",
+            "extract": "064320170017 · Otzberg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1805,6 +2048,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Reinheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3701, Satzart 60",
+            "extract": "064320190019 · Reinheim, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1821,6 +2074,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rodgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3897, Satzart 60",
+            "extract": "064380110011 · Rodgau, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1837,6 +2100,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rödermark",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3898, Satzart 60",
+            "extract": "064380120012 · Rödermark, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1853,6 +2126,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Roßdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3702, Satzart 60",
+            "extract": "064320200020 · Roßdorf"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1869,6 +2152,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schaafheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3703, Satzart 60",
+            "extract": "064320210021 · Schaafheim"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1922,6 +2215,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Kassel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4286, Satzart 40",
+            "extract": "06633 · Kassel · Kassel"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1938,6 +2241,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Kassel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4197, Satzart 60",
+            "extract": "066110000000 · Kassel, documenta-Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1953,6 +2266,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Friedberg (Hessen)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3935, Satzart 40",
+            "extract": "06440 · Wetteraukreis · Friedberg (Hessen)"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1968,6 +2291,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lauterbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4155, Satzart 40",
+            "extract": "06535 · Vogelsbergkreis · Lauterbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2001,6 +2334,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hanau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3806, Satzart 60",
+            "extract": "064350140014 · Hanau, Brüder-Grimm-Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2017,6 +2360,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gelnhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3762, Satzart 40",
+            "extract": "06435 · Main-Kinzig-Kreis · Gelnhausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2068,6 +2421,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Allendorf (Eder)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4422, Satzart 60",
+            "extract": "066350010001 · Allendorf (Eder)"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2083,6 +2446,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Battenberg (Eder)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4425, Satzart 60",
+            "extract": "066350040004 · Battenberg (Eder), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2098,6 +2471,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hatzfeld (Eder)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4434, Satzart 60",
+            "extract": "066350140014 · Hatzfeld (Eder), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2113,6 +2496,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Marburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4146, Satzart 60",
+            "extract": "065340140014 · Marburg, Universitätsstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2128,6 +2521,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Marburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4110, Satzart 40",
+            "extract": "06534 · Marburg-Biedenkopf · Marburg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2143,6 +2546,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Münchhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4147, Satzart 60",
+            "extract": "065340150015 · Münchhausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2184,6 +2597,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dietzenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3887, Satzart 60",
+            "extract": "064380010001 · Dietzenbach, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2199,6 +2622,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dreieich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3888, Satzart 60",
+            "extract": "064380020002 · Dreieich, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2214,6 +2647,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Egelsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3889, Satzart 60",
+            "extract": "064380030003 · Egelsbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2229,6 +2672,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hainburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3890, Satzart 60",
+            "extract": "064380040004 · Hainburg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2244,6 +2697,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Heusenstamm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3891, Satzart 60",
+            "extract": "064380050005 · Heusenstamm, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2259,6 +2722,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Langen (Hessen)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3892, Satzart 60",
+            "extract": "064380060006 · Langen (Hessen), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2274,6 +2747,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mainhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3893, Satzart 60",
+            "extract": "064380070007 · Mainhausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2289,6 +2772,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mühlheim am Main",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3894, Satzart 60",
+            "extract": "064380080008 · Mühlheim am Main, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2304,6 +2797,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neu-Isenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3895, Satzart 60",
+            "extract": "064380090009 · Neu-Isenburg, Hugenotten- und Waldenserstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2319,6 +2822,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Obertshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3896, Satzart 60",
+            "extract": "064380100010 · Obertshausen, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2334,6 +2847,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Seligenstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3899, Satzart 60",
+            "extract": "064380130013 · Seligenstadt, Einhardstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2349,6 +2872,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dietzenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3873, Satzart 40",
+            "extract": "06438 · Offenbach · Dietzenbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2365,6 +2898,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fulda",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4198, Satzart 40",
+            "extract": "06631 · Fulda · Fulda"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2381,6 +2924,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fulda",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4230, Satzart 60",
+            "extract": "066310090009 · Fulda, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2397,6 +2950,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Groß-Gerau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3706, Satzart 40",
+            "extract": "06433 · Groß-Gerau · Groß-Gerau"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2412,6 +2975,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Korbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4400, Satzart 40",
+            "extract": "06635 · Waldeck-Frankenberg · Korbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2428,6 +3001,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eschwege",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4443, Satzart 40",
+            "extract": "06636 · Werra-Meißner-Kreis · Eschwege"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2444,6 +3027,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Offenbach am Main",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3608, Satzart 60",
+            "extract": "064130000000 · Offenbach am Main, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2459,6 +3052,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Erbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3848, Satzart 40",
+            "extract": "06437 · Odenwaldkreis · Erbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2474,6 +3077,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Homberg (Efze)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4345, Satzart 40",
+            "extract": "06634 · Schwalm-Eder-Kreis · Homberg (Efze)"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2489,6 +3102,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Grebenstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4325, Satzart 60",
+            "extract": "066330100010 · Grebenstein, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2504,6 +3127,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Hersfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4267, Satzart 60",
+            "extract": "066320020002 · Bad Hersfeld, Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2519,6 +3152,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Hersfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4245, Satzart 40",
+            "extract": "06632 · Hersfeld-Rotenburg · Bad Hersfeld"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2534,6 +3177,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Borken (Hessen)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4373, Satzart 60",
+            "extract": "066340010001 · Borken (Hessen), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2549,6 +3202,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schwalmstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4394, Satzart 60",
+            "extract": "066340220022 · Schwalmstadt, Konfirmationsstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2582,6 +3245,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wetzlar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4024, Satzart 40",
+            "extract": "06532 · Lahn-Dill-Kreis · Wetzlar"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2598,6 +3271,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wetzlar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4070, Satzart 60",
+            "extract": "065320230023 · Wetzlar, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2614,6 +3297,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Aßlar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4048, Satzart 60",
+            "extract": "065320010001 · Aßlar, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2630,6 +3323,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Biebertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4007, Satzart 60",
+            "extract": "065310020002 · Biebertal"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2646,6 +3349,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bischoffen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4049, Satzart 60",
+            "extract": "065320020002 · Bischoffen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2662,6 +3375,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Braunfels",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4050, Satzart 60",
+            "extract": "065320030003 · Braunfels, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2678,6 +3401,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Ehringshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4055, Satzart 60",
+            "extract": "065320080008 · Ehringshausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2694,6 +3427,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Greifenstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4057, Satzart 60",
+            "extract": "065320100010 · Greifenstein"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2710,6 +3453,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hohenahr",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4060, Satzart 60",
+            "extract": "065320130013 · Hohenahr"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2726,6 +3479,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hüttenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4061, Satzart 60",
+            "extract": "065320140014 · Hüttenberg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2742,6 +3505,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lahnau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4062, Satzart 60",
+            "extract": "065320150015 · Lahnau"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2758,6 +3531,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Langgöns",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4014, Satzart 60",
+            "extract": "065310090009 · Langgöns"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2774,6 +3557,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leun",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4063, Satzart 60",
+            "extract": "065320160016 · Leun, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2790,6 +3583,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schöffengrund",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4065, Satzart 60",
+            "extract": "065320180018 · Schöffengrund"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2806,6 +3609,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Solms",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4068, Satzart 60",
+            "extract": "065320210021 · Solms, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2822,6 +3635,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Waldsolms",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4069, Satzart 60",
+            "extract": "065320220022 · Waldsolms"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2838,6 +3661,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wettenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4023, Satzart 60",
+            "extract": "065310180018 · Wettenberg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2871,6 +3704,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Breitscheid",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4051, Satzart 60",
+            "extract": "065320040004 · Breitscheid"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2887,6 +3730,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dietzhölztal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4052, Satzart 60",
+            "extract": "065320050005 · Dietzhölztal"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2903,6 +3756,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Dillenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4053, Satzart 60",
+            "extract": "065320060006 · Dillenburg, Oranienstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2919,6 +3782,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Driedorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4054, Satzart 60",
+            "extract": "065320070007 · Driedorf"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2935,6 +3808,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eschenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4056, Satzart 60",
+            "extract": "065320090009 · Eschenburg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2951,6 +3834,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Haiger",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4058, Satzart 60",
+            "extract": "065320110011 · Haiger, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2967,6 +3860,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Herborn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4059, Satzart 60",
+            "extract": "065320120012 · Herborn, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2983,6 +3886,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mittenaar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4064, Satzart 60",
+            "extract": "065320170017 · Mittenaar"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -2999,6 +3912,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Siegbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4066, Satzart 60",
+            "extract": "065320190019 · Siegbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3015,6 +3938,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sinn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4067, Satzart 60",
+            "extract": "065320200020 · Sinn"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3030,6 +3963,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gießen",
+        "evidence": [
+          {
+            "source": "giessen-stadt-beteiligungsbericht-2024",
+            "location": "Sparkassenzweckverband Gießen · PDF-S. 127",
+            "extract": "Sparkassenzweckverband Gießen Johannesstraße 3 35390 Gießen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },
@@ -3046,6 +3989,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gießen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3987, Satzart 40",
+            "extract": "06531 · Gießen · Gießen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3061,6 +4014,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Allendorf (Lumda)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4006, Satzart 60",
+            "extract": "065310010001 · Allendorf (Lumda), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3076,6 +4039,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Buseck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4008, Satzart 60",
+            "extract": "065310030003 · Buseck"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3091,6 +4064,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fernwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4009, Satzart 60",
+            "extract": "065310040004 · Fernwald"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3106,6 +4089,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gießen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4010, Satzart 60",
+            "extract": "065310050005 · Gießen, Universitätsstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3121,6 +4114,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Heuchelheim a. d. Lahn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4012, Satzart 60",
+            "extract": "065310070007 · Heuchelheim a. d. Lahn"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3136,6 +4139,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4016, Satzart 60",
+            "extract": "065310110011 · Lich, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3151,6 +4164,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Linden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4017, Satzart 60",
+            "extract": "065310120012 · Linden, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3166,6 +4189,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lollar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4018, Satzart 60",
+            "extract": "065310130013 · Lollar, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3181,6 +4214,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Pohlheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4019, Satzart 60",
+            "extract": "065310140014 · Pohlheim, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3196,6 +4239,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Reiskirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4021, Satzart 60",
+            "extract": "065310160016 · Reiskirchen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3211,6 +4264,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Staufenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4022, Satzart 60",
+            "extract": "065310170017 · Staufenberg, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3243,6 +4306,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Viernheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3655, Satzart 60",
+            "extract": "064310200020 · Viernheim, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3258,6 +4331,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Heppenheim (Bergstraße)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3646, Satzart 60",
+            "extract": "064310110011 · Heppenheim (Bergstraße), Kreisstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3273,6 +4356,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fürth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3642, Satzart 60",
+            "extract": "064310070007 · Fürth"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3288,6 +4381,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wald-Michelbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3656, Satzart 60",
+            "extract": "064310210021 · Wald-Michelbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3303,6 +4406,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mörlenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3652, Satzart 60",
+            "extract": "064310170017 · Mörlenbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3318,6 +4431,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Birkenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3639, Satzart 60",
+            "extract": "064310040004 · Birkenau"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3333,6 +4456,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rimbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3654, Satzart 60",
+            "extract": "064310190019 · Rimbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3348,6 +4481,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gorxheimertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3643, Satzart 60",
+            "extract": "064310080008 · Gorxheimertal"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3363,6 +4506,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Grasellenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3644, Satzart 60",
+            "extract": "064310090009 · Grasellenbach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3378,6 +4531,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neckarsteinach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3653, Satzart 60",
+            "extract": "064310180018 · Neckarsteinach, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3393,6 +4556,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lindenfels",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3650, Satzart 60",
+            "extract": "064310150015 · Lindenfels, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3408,6 +4581,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hirschhorn (Neckar)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3647, Satzart 60",
+            "extract": "064310120012 · Hirschhorn (Neckar), Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3423,6 +4606,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Abtsteinach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3636, Satzart 60",
+            "extract": "064310010001 · Abtsteinach"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3466,6 +4659,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bensheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3637, Satzart 60",
+            "extract": "064310020002 · Bensheim, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3482,6 +4685,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Einhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3641, Satzart 60",
+            "extract": "064310060006 · Einhausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3498,6 +4711,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lautertal (Odenwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3649, Satzart 60",
+            "extract": "064310140014 · Lautertal (Odenwald)"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3514,6 +4737,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lorsch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3651, Satzart 60",
+            "extract": "064310160016 · Lorsch, Karolingerstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3530,6 +4763,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Zwingenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 3657, Satzart 60",
+            "extract": "064310220022 · Zwingenberg, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3583,6 +4826,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Grünberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4011, Satzart 60",
+            "extract": "065310060006 · Grünberg, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3599,6 +4852,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rabenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4020, Satzart 60",
+            "extract": "065310150015 · Rabenau"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3635,6 +4898,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Laubach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4015, Satzart 60",
+            "extract": "065310100010 · Laubach, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3650,6 +4923,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hungen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4013, Satzart 60",
+            "extract": "065310080008 · Hungen, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -3816,6 +5099,16 @@
           "asOf": "2026-01-31"
         }
       ],
+      "seats": {
+        "value": "Frankfurt am Main und Erfurt",
+        "evidence": [
+          {
+            "source": "sisy-dsgv-seite",
+            "location": "Abschnitt Aufbau",
+            "extract": "LBS Landesbausparkasse Hessen-Thüringen, Frankfurt/Main und Erfurt"
+          }
+        ]
+      },
       "structure": "entfällt",
       "function": {
         "value": "Bausparkasse der Sparkassen in Hessen und Thüringen",
@@ -3976,6 +5269,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1",
+            "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH (HTSD), Frankfurt am Main"
+          }
+        ]
+      },
       "structure": "teilweise"
     }
   ],

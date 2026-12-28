@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Thüringen mit Trägern, Thüringer Aufbaubank, Bürgschaftsbank und MBG Thüringen, SV SparkassenVersicherung, HTSB, Consal, Private Equity Thüringen",
   "gaps": "In Thüringen sind die Anteile an den Sparkassenzweckverbänden, zehn Anteile der Sparkassen am SGVHT und die Quoten der Bürgschaftsbank und der SV Lebensversicherung an der MBG nicht belegt.",
   "sources": [
@@ -400,6 +400,50 @@
       "from": "2025-12-31",
       "to": "2025-12-31",
       "announcement": "https://finanzen.hessen.de/presse/hessens-beteiligungen-erwirtschaften-2025-rund-zwei-milliarden-euro"
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "helaba-bericht-2025",
+      "title": "Jahresfinanzbericht 2025 der Helaba",
+      "publisher": "Helaba",
+      "url": "https://www.helaba.com/sites/default/files/media/document/2026-10/jahresfinanzbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-03-31",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "sn-svh-stuttgart-gb-2025",
+      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Holding AG",
+      "publisher": "SV SparkassenVersicherung Holding AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:e42c82ff-6d80-495c-b557-2f6bb6704a79/SV_Holding_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-24",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "th-zweckverbaende-2024",
+      "title": "Zweckverbände in Thüringen, Stand 31.3.2024",
+      "publisher": "Thüringer Landesamt für Statistik",
+      "url": "https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/THHeft_derivate_00010229/70801_2024_00.pdf",
+      "version": "2024-03-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -902,6 +946,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Erfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15187, Satzart 60",
+            "extract": "160510000000 · Erfurt, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -918,6 +972,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sömmerda",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15510, Satzart 40",
+            "extract": "16068 · Sömmerda · Sömmerda"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -934,6 +998,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Weimar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15199, Satzart 60",
+            "extract": "160550000000 · Weimar, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -950,6 +1024,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Apolda",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15626, Satzart 40",
+            "extract": "16071 · Weimarer Land · Apolda"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -965,6 +1049,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meiningen",
+        "evidence": [
+          {
+            "source": "th-zweckverbaende-2024",
+            "location": "Verzeichnis der Zweckverbände · PDF-S. 12",
+            "extract": "Sparkassenzweckverband Rhön-Rennsteig · Leipziger Straße 4 · 98617 Meiningen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband"
     },
@@ -981,6 +1075,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meiningen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15415, Satzart 40",
+            "extract": "16066 · Schmalkalden-Meiningen · Meiningen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -996,6 +1100,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Suhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15196, Satzart 60",
+            "extract": "160540000000 · Suhl, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1012,6 +1126,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gera",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15190, Satzart 60",
+            "extract": "160520000000 · Gera, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1028,6 +1152,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Greiz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15904, Satzart 40",
+            "extract": "16076 · Greiz · Greiz"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1043,6 +1177,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Jena",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15193, Satzart 60",
+            "extract": "160530000000 · Jena, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1058,6 +1202,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eisenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15727, Satzart 40",
+            "extract": "16074 · Saale-Holzland-Kreis · Eisenberg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1073,6 +1227,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Salzungen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15294, Satzart 40",
+            "extract": "16063 · Wartburgkreis · Bad Salzungen"
+          }
+        ]
+      },
       "structure": "entfällt",
       "aliases": ["Landkreis Wartburgkreis"]
     },
@@ -1089,6 +1253,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Eisenach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15340, Satzart 60",
+            "extract": "160631050105 · Eisenach, Stadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1104,6 +1278,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Heilbad Heiligenstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15200, Satzart 40",
+            "extract": "16061 · Eichsfeld · Heilbad Heiligenstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1120,6 +1304,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mühlhausen/Thüringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15341, Satzart 40",
+            "extract": "16064 · Unstrut-Hainich-Kreis · Mühlhausen/Thüringen"
+          }
+        ]
+      },
       "structure": "entfällt",
       "aliases": ["Landkreis Unstrut-Hainich"]
     },
@@ -1137,6 +1331,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gotha/Thür.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15467, Satzart 40",
+            "extract": "16067 · Gotha · Gotha/Thür."
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1153,6 +1357,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sondershausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15376, Satzart 40",
+            "extract": "16065 · Kyffhäuserkreis · Sondershausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1169,6 +1383,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Sonneberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15674, Satzart 40",
+            "extract": "16072 · Sonneberg · Sonneberg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1185,6 +1409,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hildburghausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15558, Satzart 40",
+            "extract": "16069 · Hildburghausen · Hildburghausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1200,6 +1434,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Altenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15961, Satzart 40",
+            "extract": "16077 · Altenburger Land · Altenburg"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1215,6 +1459,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Saalfeld/Saale",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15690, Satzart 40",
+            "extract": "16073 · Saalfeld-Rudolstadt · Saalfeld/Saale"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1230,6 +1484,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Nordhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15270, Satzart 40",
+            "extract": "16062 · Nordhausen · Nordhausen"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1246,6 +1510,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Arnstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15601, Satzart 40",
+            "extract": "16070 · Ilm-Kreis · Arnstadt"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1262,6 +1536,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Schleiz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 15829, Satzart 40",
+            "extract": "16075 · Saale-Orla-Kreis · Schleiz"
+          }
+        ]
+      },
       "structure": "entfällt"
     },
     {
@@ -1369,6 +1653,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Erfurt",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anteilsbesitz Nr. 163 · PDF-S. 108",
+            "extract": "Mittelständische Beteiligungsgesellschaft Thüringen mbH, Erfurt"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1442,6 +1736,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "Anhang · PDF-S. 52",
+            "extract": "Sparkassen-Beteiligungen Baden-Württemberg GmbH, Stuttgart"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "scope": "Sparkassen in Niedersachsen mit unmittelbaren Trägern (Referenzfall Aurich-Norden, Paket 1 bis 5) · Anteile am Stammkapital des SVN",
   "sources": [
     {
@@ -1117,6 +1117,39 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-goettingen-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkassenzweckverband Göttingen",
+      "url": "https://www.szv-goettingen.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bremen-drs-15-1405",
+      "title": "Drucksache 15/1405 · Mitteilung des Senats mit Gesetzentwurf zur Errichtung der Sparkassenstiftung Bremerhaven",
+      "publisher": "Bremische Bürgerschaft",
+      "url": "https://www.bremische-buergerschaft.de/dokumente/wp15/land/drucksache/D15L1405.pdf",
+      "version": "2003-03-11",
+      "published": "2003-03-11",
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1133,6 +1166,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Aurich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2361, Satzart 40",
+            "extract": "03452 · Aurich · Aurich"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1148,6 +1191,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Norden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2393, Satzart 60",
+            "extract": "034520190019 · Norden, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1321,6 +1374,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Verden (Aller)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2312, Satzart 40",
+            "extract": "03361 · Verden · Verden (Aller)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1395,6 +1458,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wilhelmshaven",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2347, Satzart 60",
+            "extract": "034050000000 · Wilhelmshaven, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1463,6 +1536,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Barsinghausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1593, Satzart 60",
+            "extract": "032410020002 · Barsinghausen, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1616,6 +1699,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Meppen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2430, Satzart 40",
+            "extract": "03454 · Emsland · Meppen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1631,6 +1724,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Papenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2490, Satzart 60",
+            "extract": "034540410041 · Papenburg, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1745,6 +1848,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leer/Ostfriesland",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2560, Satzart 40",
+            "extract": "03457 · Leer · Leer/Ostfriesland"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1760,6 +1873,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wittmund",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2714, Satzart 40",
+            "extract": "03462 · Wittmund · Wittmund"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1775,6 +1898,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leer (Ostfriesland)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2582, Satzart 60",
+            "extract": "034570130013 · Leer (Ostfriesland), Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1790,6 +1923,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Weener",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2590, Satzart 60",
+            "extract": "034570210021 · Weener, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1892,6 +2035,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Diepholz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1613, Satzart 40",
+            "extract": "03251 · Diepholz · Diepholz"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1960,6 +2113,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1570, Satzart 40",
+            "extract": "03241 · Region Hannover · Hannover"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2115,6 +2278,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lüneburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2045, Satzart 40",
+            "extract": "03355 · Lüneburg · Lüneburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2130,6 +2303,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lüneburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2078, Satzart 60",
+            "extract": "033550220022 · Lüneburg, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2244,6 +2427,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rotenburg/Wümme",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2119, Satzart 40",
+            "extract": "03357 · Rotenburg (Wümme) · Rotenburg/Wümme"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2259,6 +2452,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Osterholz-Scharmbeck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2100, Satzart 40",
+            "extract": "03356 · Osterholz · Osterholz-Scharmbeck"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2498,6 +2701,16 @@
           "asOf": null
         }
       ],
+      "seats": {
+        "value": "Göttingen",
+        "evidence": [
+          {
+            "source": "zv-goettingen-impressum",
+            "location": "Impressum",
+            "extract": "Sparkassenzweckverband Göttingen Körperschaft des Öffentlichen Rechts Groner Landstraße 2 37073 Göttingen"
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "function": {
         "value": "Träger der Sparkasse Göttingen",
@@ -2576,6 +2789,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Göttingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1508, Satzart 40",
+            "extract": "03159 · Göttingen · Göttingen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2591,6 +2814,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Göttingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1544, Satzart 60",
+            "extract": "031590160016 · Göttingen, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2698,6 +2931,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Duderstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1538, Satzart 60",
+            "extract": "031590100010 · Duderstadt, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2810,6 +3053,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Osterode am Harz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1554, Satzart 60",
+            "extract": "031590260026 · Osterode am Harz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2825,6 +3078,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Lauterberg im Harz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1531, Satzart 60",
+            "extract": "031590030003 · Bad Lauterberg im Harz, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2840,6 +3103,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Sachsa",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1532, Satzart 60",
+            "extract": "031590040004 · Bad Sachsa, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2965,6 +3238,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hildesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1691, Satzart 40",
+            "extract": "03254 · Hildesheim · Hildesheim"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2980,6 +3263,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Goslar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1363, Satzart 40",
+            "extract": "03153 · Goslar · Goslar"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2995,6 +3288,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Peine",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1447, Satzart 40",
+            "extract": "03157 · Peine · Peine"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3010,6 +3313,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hildesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1719, Satzart 60",
+            "extract": "032540210021 · Hildesheim, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3025,6 +3338,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Goslar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1376, Satzart 60",
+            "extract": "031530170017 · Goslar, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3139,6 +3462,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stadthagen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1829, Satzart 40",
+            "extract": "03257 · Schaumburg · Stadthagen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3154,6 +3487,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bückeburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1850, Satzart 60",
+            "extract": "032570090009 · Bückeburg, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3169,6 +3512,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Obernkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1869, Satzart 60",
+            "extract": "032570280028 · Obernkirchen, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3184,6 +3537,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rinteln",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1872, Satzart 60",
+            "extract": "032570310031 · Rinteln, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3199,6 +3562,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stadthagen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1876, Satzart 60",
+            "extract": "032570350035 · Stadthagen, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3214,6 +3587,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Northeim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1422, Satzart 40",
+            "extract": "03155 · Northeim · Northeim"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3292,6 +3675,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Nordhorn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2527, Satzart 40",
+            "extract": "03456 · Grafschaft Bentheim · Nordhorn"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3358,6 +3751,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stade",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2226, Satzart 40",
+            "extract": "03359 · Stade · Stade"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3496,6 +3899,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Delmenhorst",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2335, Satzart 60",
+            "extract": "034010000000 · Delmenhorst, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3511,6 +3924,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Oldenburg (Oldb)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2341, Satzart 60",
+            "extract": "034030000000 · Oldenburg (Oldb), Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3526,6 +3949,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Westerstede",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2348, Satzart 40",
+            "extract": "03451 · Ammerland · Westerstede"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3541,6 +3974,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Cloppenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2403, Satzart 40",
+            "extract": "03453 · Cloppenburg · Cloppenburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3556,6 +3999,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Jever",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2510, Satzart 40",
+            "extract": "03455 · Friesland · Jever"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3571,6 +4024,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wildeshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2594, Satzart 40",
+            "extract": "03458 · Oldenburg · Wildeshausen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3586,6 +4049,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Vechta",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2674, Satzart 40",
+            "extract": "03460 · Vechta · Vechta"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3601,6 +4074,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Brake/Unterweser",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2695, Satzart 40",
+            "extract": "03461 · Wesermarsch · Brake/Unterweser"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3708,6 +4191,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Osnabrück",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2344, Satzart 60",
+            "extract": "034040000000 · Osnabrück, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3723,6 +4216,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Osnabrück",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2618, Satzart 40",
+            "extract": "03459 · Osnabrück · Osnabrück"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3830,6 +4333,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Uelzen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2278, Satzart 40",
+            "extract": "03360 · Uelzen · Uelzen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3845,6 +4358,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lüchow",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2010, Satzart 40",
+            "extract": "03354 · Lüchow-Dannenberg · Lüchow, Wendland"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3860,6 +4383,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Uelzen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2308, Satzart 60",
+            "extract": "033600250025 · Uelzen, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3967,6 +4500,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hameln",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1674, Satzart 40",
+            "extract": "03252 · Hameln-Pyrmont · Hameln"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3982,6 +4525,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hameln",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1688, Satzart 60",
+            "extract": "032520060006 · Hameln, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -3997,6 +4550,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hessisch Oldendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1689, Satzart 60",
+            "extract": "032520070007 · Hessisch Oldendorf, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4012,6 +4575,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bodenwerder",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1746, Satzart 60",
+            "extract": "032550035408 · Bodenwerder, Münchhausenstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4119,6 +4692,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Fallingbostel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2190, Satzart 40",
+            "extract": "03358 · Heidekreis · Bad Fallingbostel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4331,6 +4914,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Einbeck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1445, Satzart 60",
+            "extract": "031550130013 · Einbeck, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4422,6 +5015,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stade",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2275, Satzart 60",
+            "extract": "033590380038 · Stade, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4438,6 +5041,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Jork",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2265, Satzart 60",
+            "extract": "033590280028 · Jork"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4454,6 +5067,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Grünendeich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2257, Satzart 60",
+            "extract": "033590205406 · Grünendeich"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4470,6 +5093,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Guderhandviertel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2258, Satzart 60",
+            "extract": "033590215406 · Guderhandviertel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4486,6 +5119,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hollern-Twielenfleth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2263, Satzart 60",
+            "extract": "033590265406 · Hollern-Twielenfleth"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4502,6 +5145,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Mittelnkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2269, Satzart 60",
+            "extract": "033590325406 · Mittelnkirchen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4518,6 +5171,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Neuenkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2270, Satzart 60",
+            "extract": "033590335406 · Neuenkirchen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4534,6 +5197,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Steinkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2276, Satzart 60",
+            "extract": "033590395406 · Steinkirchen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4605,6 +5278,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Cuxhaven",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1929, Satzart 60",
+            "extract": "033520110011 · Cuxhaven, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4671,6 +5354,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Emden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2338, Satzart 60",
+            "extract": "034020000000 · Emden, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4734,6 +5427,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bad Pyrmont",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1685, Satzart 60",
+            "extract": "032520030003 · Bad Pyrmont, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4803,6 +5506,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Burgdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1594, Satzart 60",
+            "extract": "032410030003 · Burgdorf, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4917,6 +5630,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Winsen/Luhe",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1955, Satzart 40",
+            "extract": "03353 · Harburg · Winsen/Luhe"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -4932,6 +5655,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Buxtehude",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2247, Satzart 60",
+            "extract": "033590100010 · Buxtehude, Hansestadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5073,6 +5806,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Cuxhaven",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1915, Satzart 40",
+            "extract": "03352 · Cuxhaven · Cuxhaven"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5094,6 +5837,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bremerhaven",
+        "evidence": [
+          {
+            "source": "bremen-drs-15-1405",
+            "location": "Art. 3 § 2 Abs. 2 · PDF-S. 4",
+            "extract": "Die Stiftung hat ihren Sitz in Bremerhaven."
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5165,6 +5918,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bothel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2138, Satzart 60",
+            "extract": "033570065401 · Bothel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5180,6 +5943,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Brockel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2141, Satzart 60",
+            "extract": "033570095401 · Brockel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5195,6 +5968,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Fintel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2147, Satzart 60",
+            "extract": "033570155402 · Fintel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5210,6 +5993,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Helvesiek",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2155, Satzart 60",
+            "extract": "033570235402 · Helvesiek"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5225,6 +6018,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Hemslingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2157, Satzart 60",
+            "extract": "033570255401 · Hemslingen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5240,6 +6043,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lauenbrück",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2165, Satzart 60",
+            "extract": "033570335402 · Lauenbrück"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5255,6 +6068,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Scheeßel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2173, Satzart 60",
+            "extract": "033570410041 · Scheeßel"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5270,6 +6093,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stemmen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2178, Satzart 60",
+            "extract": "033570465402 · Stemmen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5285,6 +6118,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Vahlde",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2181, Satzart 60",
+            "extract": "033570495402 · Vahlde"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5300,6 +6143,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Elsdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2145, Satzart 60",
+            "extract": "033570135408 · Elsdorf"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5315,6 +6168,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gyhum",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 2150, Satzart 60",
+            "extract": "033570185408 · Gyhum"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5330,6 +6193,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Gifhorn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1309, Satzart 40",
+            "extract": "03151 · Gifhorn · Gifhorn"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5345,6 +6218,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Celle",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1881, Satzart 40",
+            "extract": "03351 · Celle · Celle"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5360,6 +6243,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Celle",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1899, Satzart 60",
+            "extract": "033510060006 · Celle, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5375,6 +6268,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wolfsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1308, Satzart 60",
+            "extract": "031030000000 · Wolfsburg, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5390,6 +6293,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Nienburg (Weser)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1783, Satzart 40",
+            "extract": "03256 · Nienburg (Weser) · Nienburg (Weser)"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5405,6 +6318,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Nienburg (Weser)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1814, Satzart 60",
+            "extract": "032560220022 · Nienburg (Weser), Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5420,6 +6343,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Landesbergen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1809, Satzart 60",
+            "extract": "032560175410 · Landesbergen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5435,6 +6368,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Leese",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1810, Satzart 60",
+            "extract": "032560185410 · Leese"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5450,6 +6393,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Pennigsehl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1815, Satzart 60",
+            "extract": "032560235411 · Pennigsehl"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5465,6 +6418,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Raddestorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1816, Satzart 60",
+            "extract": "032560245408 · Raddestorf"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5480,6 +6443,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rehburg-Loccum",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1817, Satzart 60",
+            "extract": "032560250025 · Rehburg-Loccum, Stadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5495,6 +6468,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Steyerberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1822, Satzart 60",
+            "extract": "032560300030 · Steyerberg, Flecken"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5510,6 +6493,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Stolzenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1824, Satzart 60",
+            "extract": "032560325410 · Stolzenau"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5525,6 +6518,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Wiedensahl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1878, Satzart 60",
+            "extract": "032570375404 · Wiedensahl, Flecken"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5540,6 +6543,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Diepenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1796, Satzart 60",
+            "extract": "032560045408 · Diepenau, Flecken"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5555,6 +6568,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Uchte",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1825, Satzart 60",
+            "extract": "032560335408 · Uchte, Flecken"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -5570,6 +6593,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Warmsen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 1826, Satzart 60",
+            "extract": "032560345408 · Warmsen"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     }
   ],
