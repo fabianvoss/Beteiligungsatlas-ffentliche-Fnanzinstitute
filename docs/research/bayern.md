@@ -50,13 +50,13 @@
 | 6     |  144 | Sparkasse Nordschwaben                                      | Dillingen               |      4 | geprüft |
 | 6     |   20 | Sparkasse Nürnberg                                          | Nürnberg                |      1 | geprüft |
 | 6     |   93 | Sparkasse Oberland                                          | Weilheim                |      3 | geprüft |
-| 7     |  240 | Sparkasse Oberpfalz Nord                                    | Weiden                  |      6 | offen   |
-| 7     |  123 | Sparkasse Passau                                            | Passau                  |      3 | offen   |
-| 7     |  250 | Sparkasse Pfaffenhofen                                      | Pfaffenhofen            |      6 | offen   |
-| 7     |  247 | Sparkasse Regen-Viechtach                                   | Regen                   |      6 | offen   |
-| 7     |   89 | Sparkasse Regensburg                                        | Regensburg              |      3 | offen   |
-| 7     |   61 | Sparkasse Rosenheim-Bad Aibling                             | Rosenheim               |      2 | offen   |
-| 7     |  173 | Sparkasse Rottal-Inn                                        | Eggenfelden             |      4 | offen   |
+| 7     |  240 | Sparkasse Oberpfalz Nord                                    | Weiden                  |      6 | erfasst |
+| 7     |  123 | Sparkasse Passau                                            | Passau                  |      3 | erfasst |
+| 7     |  250 | Sparkasse Pfaffenhofen                                      | Pfaffenhofen            |      6 | erfasst |
+| 7     |  247 | Sparkasse Regen-Viechtach                                   | Regen                   |      6 | erfasst |
+| 7     |   89 | Sparkasse Regensburg                                        | Regensburg              |      3 | erfasst |
+| 7     |   61 | Sparkasse Rosenheim-Bad Aibling                             | Rosenheim               |      2 | erfasst |
+| 7     |  173 | Sparkasse Rottal-Inn                                        | Eggenfelden             |      4 | erfasst |
 | 8     |   23 | Sparkasse Schwaben-Bodensee                                 | Memmingen               |      1 | offen   |
 | 8     |  101 | Sparkasse Schweinfurt-Haßberge                              | Schweinfurt             |      3 | offen   |
 | 8     |   44 | Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach | Erlangen                |      1 | offen   |
@@ -271,9 +271,17 @@ Acht Gewinnanteile (Neu-Ulm und Neumarkt), zwei Verbandssitze und fünf SVB-Klas
 
 42 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 155 Gewinnanteile und 175 neue Ortsbelege. Nächster Schritt: Paket 7 (Oberpfalz Nord, Passau, Pfaffenhofen, Regen-Viechtach, Regensburg, Rosenheim-Bad Aibling, Rottal-Inn). Keine Teilaktivierung.
 
-## Paket 7 – erster Quellenstand
+## Paket 7 – Erfassung (unabhängige Prüfung steht aus)
 
-- Oberpfalz Nord: [Weidener Stadtrecht, S041](https://www.weiden.de/fileadmin/user_upload/A_Stadt-Rathaus-Buerger/A03_Rathaus/Stadtrecht/S041.pdf), § 1–2 und § 12 Abs. 2 (Original-PDF direkt geladen) belegen sechs Mitglieder, Doppelsitz und Gewinnschlüssel 58,0/19,4/6,7/5,9/5,9/4,1. Fusion mit Eschenbach erst zum 01.07.2026.
-- Regensburg: [Verbandssatzung 08.08.2009](https://www.landkreis-regensburg.de/loadDocument.phtml?Ext=PDF&FID=3987.61235.1), § 1–2 und § 11 Abs. 2, zwei Mitglieder, Sitz Regensburg, je zur Hälfte Gewinnanteil (direkt geladen).
-- Regen-Viechtach: [Kreisbeteiligungsbericht 2023](https://www.landkreis-regen.de/wp-content/uploads/Beteiligungsbericht-2023.pdf), Abschnitt 3.1.7, vier Mitglieder bestätigt; Gewinnrecht noch zu prüfen.
-- Passau, Pfaffenhofen, Rosenheim-Bad Aibling, Rottal-Inn: historische Landtagsliste 2017 bestätigt Träger und Mitglieder; weitere aktuelle Primärbelege und Gewinnverteilung noch zu prüfen. Keine historischen Quoten ohne geklärte Bezugsgröße übernehmen.
+49 von 55 Sparkassen erfasst. Acht weitere Gewinnanteile, 37 neue Institutionen und 46 Beziehungen. 16 neue Ortsbelege; Schlüssel direkt aus GV100AD_31122025, Satzart 60 Positionen 11–18.
+
+- Oberpfalz Nord: Weidener Stadtrecht S041 Original-PDF direkt geladen, Satzung vom 29.04.2014, §1–2 PDF-S.1, §12 Abs.2 PDF-S.6. Sechs Mitglieder, 58,0/19,4/6,7/5,9/5,9/4,1 v.H. Gewinne; Doppelsitz Tirschenreuth/Weiden. [Amtliches Regierungsamtsblatt 2026](https://www.regierung.oberpfalz.bayern.de/mam/service/regierungsamtsblatt/2026/r2026_05.pdf) dokumentiert Fusion erst 01.07.2026. Keine späteren Mitglieder vorziehen.
+- Regensburg: Original-Verbandssatzung 08.08.2009, §1–2 PDF-S.1 und §11 Abs.2 PDF-S.7, je zur Hälfte. [2024er Jahresabschluss](https://www.sparkasse-regensburg.de/content/dam/myif/spk-regensburg/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsbericht%202024%20SpkR.pdf?n=true#page=12) enthält historische I-Quote; keine Fortschreibung. 2025er vermuteter Dokumentlink lieferte kein lesbares PDF; unabhängige Prüfung des aktuellen Anhangs erforderlich.
+- Pfaffenhofen: [Kreisbeteiligungsbericht 2024](https://www.landkreis-pfaffenhofen.de/media/18889/uebersicht-beteiligungen-2024.pdf), PDF-S.54 direkt, vier Mitglieder bestätigt, angegebene 40/40/10/10 ohne klar ausgewiesene Gewinnbezugsgröße. [Amtliche Satzungsänderung 2010](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/amtliche_bekanntmachung/amtsblatt/20_081010.pdf), §1 bestätigt aktuellen Namen und Trägerschaft; Grundsatzung vom 03.11.2003 (OBABl Nr.8/2004) gezielt suchen. Der [Stadtreport 2025](https://pfaffenhofen.de/paf-und-du/nachrichten/staedtische-beteiligungen-im-ueberblick/) bestätigt Mitgliedschaft, nicht Gewinn. Verbandssitz nicht ausdrücklich als solcher belegt, Anschrift Pfaffenhofen.
+- Passau: Primärbeleg 2017 Landtag PDF-S.8, 59,40/28,60/12,00 historische Trägermitglieder, nicht aktuelle Gewinnrechte. [Kreistag 08.12.2025](https://buergerinfo.landkreis-passau.de/si0056.asp?__ksinr=3185) TOP 5 Zweckverband, keine hier nachgewiesene Gewinnregel. Sekundärer indexierter Jahresabschluss 2024 bestätigt drei Mitglieder, keine direkte aktuelle Originalquelle erreicht.
+- Regen-Viechtach: Kreisbericht 2023 PDF-S.18 direkt, vier Mitglieder; Anschrift Regen, nicht ausdrücklich Satzungssitz. 2017 Landtag 70/10/10/10 ohne gesicherten Gewinnbezug. [Originalbankbericht 2022](https://www.sparkasse-regen-viechtach.de/content/dam/myif/sk-regen-viechtach/work/dokumente/pdf/allgemein/Jahresabschluss.pdf?n=true#page=19) indexiert, weiterer aktueller Abschluss zu suchen.
+- Rosenheim-Bad Aibling: Originalbank-Nachhaltigkeitsbericht PDF-S.3 direkt bestätigt Landkreis und kreisfreie Stadt; 2017 Landtag 62/38, aktuelle Gewinnregel nicht belegt. [Amtliches Jahresregister Oberbayern 2005](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/inhaltsverzeichnis_2005.pdf#page=5) nennt Satzung S.27, vollständiger Originaltext gezielt prüfen. Sekundärer 2024er Abschluss bestätigt Banksitze Rosenheim und Bad Aibling; nicht als direkt gelesener Original bewerten.
+- Rottal-Inn: Landtag PDF-S.9 bestätigt vier Mitglieder; 3/6 und je 1/6 historisch, aktuelle Gewinnbezugsgröße nicht belegt. [Geschäftsordnung Stadt Pfarrkirchen](https://pfarrkirchen.de/media/geschaeftsordnung_der_stadt_pfarrkirchen.pdf#page=37) bestätigt fortbestehenden Verband, keine Gewinnquote. Sekundärer indexierter Jahresabschluss 2024 bestätigt Banksitze Eggenfelden/Pfarrkirchen und vier Mitglieder.
+- Sieben SVB-Klassenpaare offen. Gezielte öffentliche Suche nach 2025 Jahresabschlüssen und Stammkapital I/II ergab keine direkt verfügbaren aktuellen Werte; Registertrefferlisten nicht live geprüft, keine vollständige Auswertung sämtlicher Amtsblätter/RIS. Keine CAPTCHA-Umgehung. Unabhängige Prüfung insbesondere aktuelle Passau/Rottal-Inn Originale, Pfaffenhofen/Regensburg neuere Satzung, Rosenheim-Bad Aibling 2005 Original und SVB-Klassen, weitere Gewinnbezugsrechte und Verbandssitze. Teilbestand nicht aktivieren.
+
+Nächster Schritt: unabhängige Belegprüfung Paket 7, Einarbeitung, Paket 8.

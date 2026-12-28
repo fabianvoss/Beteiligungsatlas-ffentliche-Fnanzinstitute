@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–5 geprüft, Teilpaket 6 erfasst",
-  "gaps": "13 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–6 geprüft, Teilpaket 7 erfasst",
+  "gaps": "6 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -682,6 +682,61 @@
       "url": "https://www.ropf.de/mam/service/regierungsamtsblatt/2023/r2023_14_.pdf",
       "version": "2023-06-30",
       "published": "2023-12-13",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-op-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Oberpfalz Nord",
+      "publisher": "Stadt Weiden i.d.OPf.",
+      "url": "https://www.weiden.de/fileadmin/user_upload/A_Stadt-Rathaus-Buerger/A03_Rathaus/Stadtrecht/S041.pdf",
+      "version": "2014-04-29",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-reg-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Regensburg",
+      "publisher": "Landkreis Regensburg",
+      "url": "https://www.landkreis-regensburg.de/loadDocument.phtml?Ext=PDF&FID=3987.61235.1",
+      "version": "2009-08-08",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-regen-bb",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Landkreis Regen",
+      "url": "https://www.landkreis-regen.de/wp-content/uploads/Beteiligungsbericht-2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-paf-bb",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landkreis Pfaffenhofen a.d.Ilm",
+      "url": "https://www.landkreis-pfaffenhofen.de/media/18889/uebersicht-beteiligungen-2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ro-nf",
+      "title": "Nichtfinanzieller Bericht",
+      "publisher": "Sparkasse Rosenheim-Bad Aibling",
+      "url": "https://www.spk-ro-aib.de/content/dam/myif/sk-rosenheim-bad-aibling/work/dokumente/pdf/allgemein/nachhaltigkeitsbericht.pdf?n=true",
+      "version": null,
+      "published": null,
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
@@ -8601,6 +8656,972 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 9543, Satzart 60",
             "extract": "09190141 · Penzberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberpfalz-nord",
+      "short": "Sparkasse Oberpfalz Nord",
+      "name": "Sparkasse Oberpfalz Nord",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 240 · PDF-S. 6",
+          "extract": "Sparkasse Oberpfalz Nord · Weiden · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weiden i.d.OPf.",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 240 · PDF-S. 6",
+            "extract": "Sparkasse Oberpfalz Nord · Weiden · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-oberpfalz-nord",
+      "short": "Zweckverband Sparkasse Oberpfalz Nord",
+      "name": "Zweckverband Sparkasse Oberpfalz Nord",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Trägerschaft der durch die Vereinigung der Stadtsparkasse Weiden i.d.OPf. mit der Sparkasse im Landkreis Tirschenreuth umgebildeten Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Weiden i.d.OPf.",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in Tirschenreuth und Weiden i.d.OPf."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weiden-i-d-opf",
+      "short": "Stadt Weiden i.d.OPf.",
+      "name": "Stadt Weiden i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die kreisfreie Stadt Weiden i.d.OPf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weiden i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10061, Satzart 60",
+            "extract": "09363000 · Weiden i.d.OPf."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-tirschenreuth",
+      "short": "Landkreis Tirschenreuth",
+      "name": "Landkreis Tirschenreuth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "der Landkreis Tirschenreuth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tirschenreuth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10417, Satzart 40",
+            "extract": "09377 · Tirschenreuth · Tirschenreuth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-tirschenreuth",
+      "short": "Stadt Tirschenreuth",
+      "name": "Stadt Tirschenreuth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tirschenreuth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10458, Satzart 60",
+            "extract": "09377154 · Tirschenreuth, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mitterteich",
+      "short": "Stadt Mitterteich",
+      "name": "Stadt Mitterteich",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mitterteich",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10451, Satzart 60",
+            "extract": "09377141 · Mitterteich, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waldsassen",
+      "short": "Stadt Waldsassen",
+      "name": "Stadt Waldsassen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldsassen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10460, Satzart 60",
+            "extract": "09377158 · Waldsassen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kemnath",
+      "short": "Stadt Kemnath",
+      "name": "Stadt Kemnath",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-op-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kemnath",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10445, Satzart 60",
+            "extract": "09377129 · Kemnath, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-regensburg",
+      "short": "Sparkasse Regensburg",
+      "name": "Sparkasse Regensburg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 89 · PDF-S. 3",
+          "extract": "Sparkasse Regensburg · Regensburg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regensburg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 89 · PDF-S. 3",
+            "extract": "Sparkasse Regensburg · Regensburg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-regensburg",
+      "short": "Zweckverband Sparkasse Regensburg",
+      "name": "Zweckverband Sparkasse Regensburg",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-reg-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 1",
+          "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regensburg. Der Zweckverband ist Eigentümer der Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Regensburg",
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Er hat seinen Sitz in der Stadt Regensburg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-regensburg",
+      "short": "Landkreis Regensburg",
+      "name": "Landkreis Regensburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-reg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbandes sind der Landkreis Regensburg und die Stadt Regensburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regensburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10287, Satzart 40",
+            "extract": "09375 · Regensburg · Regensburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-regensburg",
+      "short": "Stadt Regensburg",
+      "name": "Stadt Regensburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-reg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Mitglieder des Zweckverbandes sind der Landkreis Regensburg und die Stadt Regensburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regensburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10058, Satzart 60",
+            "extract": "09362000 · Regensburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-passau",
+      "short": "Sparkasse Passau",
+      "name": "Sparkasse Passau",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 123 · PDF-S. 3",
+          "extract": "Sparkasse Passau · Passau · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Passau",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 123 · PDF-S. 3",
+            "extract": "Sparkasse Passau · Passau · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-passau",
+      "short": "Zweckverband Sparkasse Passau",
+      "name": "Zweckverband Sparkasse Passau",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Zweckverband Sparkasse Passau"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-passau",
+      "short": "Landkreis Passau",
+      "name": "Landkreis Passau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Landkreis Passau (59,40 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Passau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9785, Satzart 40",
+            "extract": "09275 · Passau · Passau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-passau",
+      "short": "Stadt Passau",
+      "name": "Stadt Passau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Passau (28,60 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Passau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9564, Satzart 60",
+            "extract": "09262000 · Passau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-vilshofen-an-der-donau",
+      "short": "Stadt Vilshofen an der Donau",
+      "name": "Stadt Vilshofen an der Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 8",
+          "extract": "Stadt Vilshofen (12,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vilshofen an der Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9855, Satzart 60",
+            "extract": "09275154 · Vilshofen an der Donau, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-pfaffenhofen",
+      "short": "Sparkasse Pfaffenhofen",
+      "name": "Sparkasse Pfaffenhofen",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 250 · PDF-S. 6",
+          "extract": "Sparkasse Pfaffenhofen · Pfaffenhofen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfaffenhofen a.d.Ilm",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 250 · PDF-S. 6",
+            "extract": "Sparkasse Pfaffenhofen · Pfaffenhofen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-pfaffenhofen",
+      "short": "Zweckverband Sparkasse Pfaffenhofen",
+      "name": "Zweckverband Sparkasse Pfaffenhofen",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-paf-bb",
+          "location": "PDF-S. 54",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Pfaffenhofen."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-pfaffenhofen-a-d-ilm",
+      "short": "Stadt Pfaffenhofen a.d.Ilm",
+      "name": "Stadt Pfaffenhofen a.d.Ilm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-paf-bb",
+          "location": "PDF-S. 54",
+          "extract": "Stadt Pfaffenhofen a.d.Ilm (40 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfaffenhofen a.d.Ilm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9304, Satzart 60",
+            "extract": "09186143 · Pfaffenhofen a.d.Ilm, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-wolnzach",
+      "short": "Markt Wolnzach",
+      "name": "Markt Wolnzach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-paf-bb",
+          "location": "PDF-S. 54",
+          "extract": "Markt Wolnzach (10 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wolnzach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9312, Satzart 60",
+            "extract": "09186162 · Wolnzach, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-geisenfeld",
+      "short": "Stadt Geisenfeld",
+      "name": "Stadt Geisenfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-paf-bb",
+          "location": "PDF-S. 54",
+          "extract": "Stadt Geisenfeld (10 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Geisenfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9296, Satzart 60",
+            "extract": "09186122 · Geisenfeld, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-regen-viechtach",
+      "short": "Sparkasse Regen-Viechtach",
+      "name": "Sparkasse Regen-Viechtach",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 247 · PDF-S. 6",
+          "extract": "Sparkasse Regen-Viechtach · Regen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regen",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 247 · PDF-S. 6",
+            "extract": "Sparkasse Regen-Viechtach · Regen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-regen-viechtach",
+      "short": "Zweckverband Sparkasse Regen-Viechtach",
+      "name": "Zweckverband Sparkasse Regen-Viechtach",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-regen-bb",
+          "location": "PDF-S. 18",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regen-Viechtach"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-regen",
+      "short": "Landkreis Regen",
+      "name": "Landkreis Regen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-regen-bb",
+          "location": "PDF-S. 18",
+          "extract": "Landkreis Regen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9859, Satzart 40",
+            "extract": "09276 · Regen · Regen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-regen",
+      "short": "Stadt Regen",
+      "name": "Stadt Regen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-regen-bb",
+          "location": "PDF-S. 18",
+          "extract": "Stadt Regen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Regen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9898, Satzart 60",
+            "extract": "09276138 · Regen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zwiesel",
+      "short": "Stadt Zwiesel",
+      "name": "Stadt Zwiesel",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-regen-bb",
+          "location": "PDF-S. 18",
+          "extract": "Stadt Zwiesel"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zwiesel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9904, Satzart 60",
+            "extract": "09276148 · Zwiesel, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-viechtach",
+      "short": "Stadt Viechtach",
+      "name": "Stadt Viechtach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-regen-bb",
+          "location": "PDF-S. 18",
+          "extract": "Stadt Viechtach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Viechtach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9902, Satzart 60",
+            "extract": "09276144 · Viechtach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rosenheim-bad-aibling",
+      "short": "Sparkasse Rosenheim-Bad Aibling",
+      "name": "Sparkasse Rosenheim-Bad Aibling",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 61 · PDF-S. 2",
+          "extract": "Sparkasse Rosenheim-Bad Aibling · Rosenheim · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rosenheim",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 61 · PDF-S. 2",
+            "extract": "Sparkasse Rosenheim-Bad Aibling · Rosenheim · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rosenheim-bad-aibling",
+      "short": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
+      "name": "Zweckverband Sparkasse Rosenheim-Bad Aibling",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ro-nf",
+          "location": "PDF-S. 3",
+          "extract": "Kommunale Trägerkörperschaft ist der Zweckverband Sparkasse Rosenheim-Bad Aibling, dem als Mitglieder der Landkreis Rosenheim und die kreisfreie Stadt Rosenheim angehören."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "stadt-rosenheim",
+      "short": "Stadt Rosenheim",
+      "name": "Stadt Rosenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ro-nf",
+          "location": "PDF-S. 3",
+          "extract": "kreisfreie Stadt Rosenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rosenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8626, Satzart 60",
+            "extract": "09163000 · Rosenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rottal-inn",
+      "short": "Sparkasse Rottal-Inn",
+      "name": "Sparkasse Rottal-Inn",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 173 · PDF-S. 4",
+          "extract": "Sparkasse Rottal-Inn · Eggenfelden · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eggenfelden",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 173 · PDF-S. 4",
+            "extract": "Sparkasse Rottal-Inn · Eggenfelden · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-rottal-inn",
+      "short": "Zweckverband Sparkasse Rottal-Inn",
+      "name": "Zweckverband Sparkasse Rottal-Inn",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Zweckverband Sparkasse Rottal-Inn"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-rottal-inn",
+      "short": "Landkreis Rottal-Inn",
+      "name": "Landkreis Rottal-Inn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Landkreis Rottal-Inn (3/6 = 50,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfarrkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9905, Satzart 40",
+            "extract": "09277 · Rottal-Inn · Pfarrkirchen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eggenfelden",
+      "short": "Stadt Eggenfelden",
+      "name": "Stadt Eggenfelden",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Eggenfelden (1/6 = 16,67 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eggenfelden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9935, Satzart 60",
+            "extract": "09277116 · Eggenfelden, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pfarrkirchen",
+      "short": "Stadt Pfarrkirchen",
+      "name": "Stadt Pfarrkirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Pfarrkirchen (1/6 = 16,67 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfarrkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9948, Satzart 60",
+            "extract": "09277138 · Pfarrkirchen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-simbach-a-inn",
+      "short": "Stadt Simbach a.Inn",
+      "name": "Stadt Simbach a.Inn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 9",
+          "extract": "Stadt Simbach am Inn (1/6 =16,67 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Simbach a.Inn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9954, Satzart 60",
+            "extract": "09277145 · Simbach a.Inn, St"
           }
         ]
       }
@@ -16872,6 +17893,998 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-oberpfalz-nord-mitglied-svb",
+      "source": "sparkasse-oberpfalz-nord",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 240 · PDF-S. 6",
+            "extract": "Sparkasse Oberpfalz Nord · Weiden · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-oberpfalz-nord-sparkasse-oberpfalz-nord",
+      "source": "zv-sparkasse-oberpfalz-nord",
+      "target": "sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Trägerschaft der durch die Vereinigung der Stadtsparkasse Weiden i.d.OPf. mit der Sparkasse im Landkreis Tirschenreuth umgebildeten Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-oberpfalz-nord-mitglied-svb",
+      "source": "zv-sparkasse-oberpfalz-nord",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Trägerschaft der durch die Vereinigung der Stadtsparkasse Weiden i.d.OPf. mit der Sparkasse im Landkreis Tirschenreuth umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weiden-i-d-opf-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "stadt-weiden-i-d-opf",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die kreisfreie Stadt Weiden i.d.OPf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5800,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "die kreisfreie Stadt Weiden i.d.OPf. · 58,0 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-tirschenreuth-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "landkreis-tirschenreuth",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "der Landkreis Tirschenreuth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1940,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "der Landkreis Tirschenreuth · 19,4 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-tirschenreuth-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "stadt-tirschenreuth",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 670,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "die Stadt Tirschenreuth · 6,7 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mitterteich-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "stadt-mitterteich",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 590,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "die Stadt Mitterteich · 5,9 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waldsassen-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "stadt-waldsassen",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 590,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "die Stadt Waldsassen · 5,9 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kemnath-mitglied-zv-sparkasse-oberpfalz-nord",
+      "source": "stadt-kemnath",
+      "target": "zv-sparkasse-oberpfalz-nord",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "die Städte Kemnath, Mitterteich, Tirschenreuth und Waldsassen."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 410,
+        "evidence": [
+          {
+            "source": "by-op-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 6",
+            "extract": "die Stadt Kemnath · 4,1 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-regensburg-mitglied-svb",
+      "source": "sparkasse-regensburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 89 · PDF-S. 3",
+            "extract": "Sparkasse Regensburg · Regensburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-regensburg-sparkasse-regensburg",
+      "source": "zv-sparkasse-regensburg",
+      "target": "sparkasse-regensburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regensburg. Der Zweckverband ist Eigentümer der Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-regensburg-mitglied-svb",
+      "source": "zv-sparkasse-regensburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regensburg. Der Zweckverband ist Eigentümer der Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-regensburg-mitglied-zv-sparkasse-regensburg",
+      "source": "landkreis-regensburg",
+      "target": "zv-sparkasse-regensburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Regensburg und die Stadt Regensburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "je zur Hälfte an die beiden Verbandsmitglieder abgeführt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-regensburg-mitglied-zv-sparkasse-regensburg",
+      "source": "stadt-regensburg",
+      "target": "zv-sparkasse-regensburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Mitglieder des Zweckverbandes sind der Landkreis Regensburg und die Stadt Regensburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "by-reg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "je zur Hälfte an die beiden Verbandsmitglieder abgeführt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-passau-mitglied-svb",
+      "source": "sparkasse-passau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 123 · PDF-S. 3",
+            "extract": "Sparkasse Passau · Passau · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-passau-sparkasse-passau",
+      "source": "zv-sparkasse-passau",
+      "target": "sparkasse-passau",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Zweckverband Sparkasse Passau"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-passau-mitglied-svb",
+      "source": "zv-sparkasse-passau",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Zweckverband Sparkasse Passau"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-passau-mitglied-zv-sparkasse-passau",
+      "source": "landkreis-passau",
+      "target": "zv-sparkasse-passau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Landkreis Passau (59,40 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-passau-mitglied-zv-sparkasse-passau",
+      "source": "stadt-passau",
+      "target": "zv-sparkasse-passau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Passau (28,60 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-vilshofen-an-der-donau-mitglied-zv-sparkasse-passau",
+      "source": "stadt-vilshofen-an-der-donau",
+      "target": "zv-sparkasse-passau",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 8",
+            "extract": "Stadt Vilshofen (12,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-pfaffenhofen-mitglied-svb",
+      "source": "sparkasse-pfaffenhofen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 250 · PDF-S. 6",
+            "extract": "Sparkasse Pfaffenhofen · Pfaffenhofen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-pfaffenhofen-sparkasse-pfaffenhofen",
+      "source": "zv-sparkasse-pfaffenhofen",
+      "target": "sparkasse-pfaffenhofen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Pfaffenhofen."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-pfaffenhofen-mitglied-svb",
+      "source": "zv-sparkasse-pfaffenhofen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Pfaffenhofen."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-pfaffenhofen-a-d-ilm-mitglied-zv-sparkasse-pfaffenhofen",
+      "source": "landkreis-pfaffenhofen-a-d-ilm",
+      "target": "zv-sparkasse-pfaffenhofen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Landkreis Pfaffenhofen a.d.Ilm (40 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-pfaffenhofen-a-d-ilm-mitglied-zv-sparkasse-pfaffenhofen",
+      "source": "stadt-pfaffenhofen-a-d-ilm",
+      "target": "zv-sparkasse-pfaffenhofen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Stadt Pfaffenhofen a.d.Ilm (40 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-wolnzach-mitglied-zv-sparkasse-pfaffenhofen",
+      "source": "markt-wolnzach",
+      "target": "zv-sparkasse-pfaffenhofen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Markt Wolnzach (10 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-geisenfeld-mitglied-zv-sparkasse-pfaffenhofen",
+      "source": "stadt-geisenfeld",
+      "target": "zv-sparkasse-pfaffenhofen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-paf-bb",
+            "location": "PDF-S. 54",
+            "extract": "Stadt Geisenfeld (10 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-regen-viechtach-mitglied-svb",
+      "source": "sparkasse-regen-viechtach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 247 · PDF-S. 6",
+            "extract": "Sparkasse Regen-Viechtach · Regen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-regen-viechtach-sparkasse-regen-viechtach",
+      "source": "zv-sparkasse-regen-viechtach",
+      "target": "sparkasse-regen-viechtach",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regen-Viechtach"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-regen-viechtach-mitglied-svb",
+      "source": "zv-sparkasse-regen-viechtach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Sparkasse Regen-Viechtach"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-regen-mitglied-zv-sparkasse-regen-viechtach",
+      "source": "landkreis-regen",
+      "target": "zv-sparkasse-regen-viechtach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Landkreis Regen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-regen-mitglied-zv-sparkasse-regen-viechtach",
+      "source": "stadt-regen",
+      "target": "zv-sparkasse-regen-viechtach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Stadt Regen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-zwiesel-mitglied-zv-sparkasse-regen-viechtach",
+      "source": "stadt-zwiesel",
+      "target": "zv-sparkasse-regen-viechtach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Stadt Zwiesel"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-viechtach-mitglied-zv-sparkasse-regen-viechtach",
+      "source": "stadt-viechtach",
+      "target": "zv-sparkasse-regen-viechtach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-regen-bb",
+            "location": "PDF-S. 18",
+            "extract": "Stadt Viechtach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-rosenheim-bad-aibling-mitglied-svb",
+      "source": "sparkasse-rosenheim-bad-aibling",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 61 · PDF-S. 2",
+            "extract": "Sparkasse Rosenheim-Bad Aibling · Rosenheim · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-rosenheim-bad-aibling-sparkasse-rosenheim-bad-aibling",
+      "source": "zv-sparkasse-rosenheim-bad-aibling",
+      "target": "sparkasse-rosenheim-bad-aibling",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-ro-nf",
+            "location": "PDF-S. 3",
+            "extract": "Kommunale Trägerkörperschaft ist der Zweckverband Sparkasse Rosenheim-Bad Aibling, dem als Mitglieder der Landkreis Rosenheim und die kreisfreie Stadt Rosenheim angehören."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-rosenheim-bad-aibling-mitglied-svb",
+      "source": "zv-sparkasse-rosenheim-bad-aibling",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ro-nf",
+            "location": "PDF-S. 3",
+            "extract": "Kommunale Trägerkörperschaft ist der Zweckverband Sparkasse Rosenheim-Bad Aibling, dem als Mitglieder der Landkreis Rosenheim und die kreisfreie Stadt Rosenheim angehören."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rosenheim-mitglied-zv-sparkasse-rosenheim-bad-aibling",
+      "source": "landkreis-rosenheim",
+      "target": "zv-sparkasse-rosenheim-bad-aibling",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ro-nf",
+            "location": "PDF-S. 3",
+            "extract": "Landkreis Rosenheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-rosenheim-mitglied-zv-sparkasse-rosenheim-bad-aibling",
+      "source": "stadt-rosenheim",
+      "target": "zv-sparkasse-rosenheim-bad-aibling",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ro-nf",
+            "location": "PDF-S. 3",
+            "extract": "kreisfreie Stadt Rosenheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-rottal-inn-mitglied-svb",
+      "source": "sparkasse-rottal-inn",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 173 · PDF-S. 4",
+            "extract": "Sparkasse Rottal-Inn · Eggenfelden · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-rottal-inn-sparkasse-rottal-inn",
+      "source": "zv-sparkasse-rottal-inn",
+      "target": "sparkasse-rottal-inn",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Zweckverband Sparkasse Rottal-Inn"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-rottal-inn-mitglied-svb",
+      "source": "zv-sparkasse-rottal-inn",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Zweckverband Sparkasse Rottal-Inn"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rottal-inn-mitglied-zv-sparkasse-rottal-inn",
+      "source": "landkreis-rottal-inn",
+      "target": "zv-sparkasse-rottal-inn",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Landkreis Rottal-Inn (3/6 = 50,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-eggenfelden-mitglied-zv-sparkasse-rottal-inn",
+      "source": "stadt-eggenfelden",
+      "target": "zv-sparkasse-rottal-inn",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Eggenfelden (1/6 = 16,67 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-pfarrkirchen-mitglied-zv-sparkasse-rottal-inn",
+      "source": "stadt-pfarrkirchen",
+      "target": "zv-sparkasse-rottal-inn",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Pfarrkirchen (1/6 = 16,67 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-simbach-a-inn-mitglied-zv-sparkasse-rottal-inn",
+      "source": "stadt-simbach-a-inn",
+      "target": "zv-sparkasse-rottal-inn",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 9",
+            "extract": "Stadt Simbach am Inn (1/6 =16,67 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
     }
   ],
   "coverage": [
@@ -16882,7 +18895,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "42 von 55 Sparkassen erfasst, davon 42 unabhängig geprüft und eingearbeitet; getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "49 von 55 Sparkassen erfasst, davon 42 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -17180,7 +19193,44 @@
         "landkreis-weilheim-schongau",
         "markt-murnau-a-staffelsee",
         "markt-peissenberg",
-        "stadt-penzberg"
+        "stadt-penzberg",
+        "sparkasse-oberpfalz-nord",
+        "zv-sparkasse-oberpfalz-nord",
+        "stadt-weiden-i-d-opf",
+        "landkreis-tirschenreuth",
+        "stadt-tirschenreuth",
+        "stadt-mitterteich",
+        "stadt-waldsassen",
+        "stadt-kemnath",
+        "sparkasse-regensburg",
+        "zv-sparkasse-regensburg",
+        "landkreis-regensburg",
+        "stadt-regensburg",
+        "sparkasse-passau",
+        "zv-sparkasse-passau",
+        "landkreis-passau",
+        "stadt-passau",
+        "stadt-vilshofen-an-der-donau",
+        "sparkasse-pfaffenhofen",
+        "zv-sparkasse-pfaffenhofen",
+        "stadt-pfaffenhofen-a-d-ilm",
+        "markt-wolnzach",
+        "stadt-geisenfeld",
+        "sparkasse-regen-viechtach",
+        "zv-sparkasse-regen-viechtach",
+        "landkreis-regen",
+        "stadt-regen",
+        "stadt-zwiesel",
+        "stadt-viechtach",
+        "sparkasse-rosenheim-bad-aibling",
+        "zv-sparkasse-rosenheim-bad-aibling",
+        "stadt-rosenheim",
+        "sparkasse-rottal-inn",
+        "zv-sparkasse-rottal-inn",
+        "landkreis-rottal-inn",
+        "stadt-eggenfelden",
+        "stadt-pfarrkirchen",
+        "stadt-simbach-a-inn"
       ],
       "evidence": [
         {

@@ -1963,6 +1963,17 @@
       ]
     },
     {
+      "id": "Eggenfelden",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9935, Satzart 60",
+          "extract": "09277116 · Eggenfelden, St"
+        }
+      ]
+    },
+    {
       "id": "Ehringshausen",
       "land": "he",
       "evidence": [
@@ -2608,6 +2619,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9423, Satzart 60",
           "extract": "09188120 · Gauting"
+        }
+      ]
+    },
+    {
+      "id": "Geisenfeld",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9296, Satzart 60",
+          "extract": "09186122 · Geisenfeld, St"
         }
       ]
     },
@@ -4086,6 +4108,17 @@
       ]
     },
     {
+      "id": "Kemnath",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10445, Satzart 60",
+          "extract": "09377129 · Kemnath, St"
+        }
+      ]
+    },
+    {
       "id": "Kempten (Allgäu)",
       "land": "by",
       "evidence": [
@@ -5362,6 +5395,17 @@
       ]
     },
     {
+      "id": "Mitterteich",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10451, Satzart 60",
+          "extract": "09377141 · Mitterteich, St"
+        }
+      ]
+    },
+    {
       "id": "Moers",
       "land": "nw",
       "evidence": [
@@ -6330,6 +6374,17 @@
       ]
     },
     {
+      "id": "Passau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9564, Satzart 60",
+          "extract": "09262000 · Passau"
+        }
+      ]
+    },
+    {
       "id": "Pegnitz",
       "land": "by",
       "evidence": [
@@ -6414,6 +6469,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9277, Satzart 40",
           "extract": "09186 · Pfaffenhofen a.d.Ilm · Pfaffenhofen a.d.Ilm"
+        }
+      ]
+    },
+    {
+      "id": "Pfarrkirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9905, Satzart 40",
+          "extract": "09277 · Rottal-Inn · Pfarrkirchen"
         }
       ]
     },
@@ -6689,6 +6755,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2807",
           "extract": "05 · 1 · 54 · 0044 · 044 · Rees, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Regen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9898, Satzart 60",
+          "extract": "09276138 · Regen, St"
+        }
+      ]
+    },
+    {
+      "id": "Regensburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10058, Satzart 60",
+          "extract": "09362000 · Regensburg"
         }
       ]
     },
@@ -7452,6 +7540,17 @@
       ]
     },
     {
+      "id": "Simbach a.Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9954, Satzart 60",
+          "extract": "09277145 · Simbach a.Inn, St"
+        }
+      ]
+    },
+    {
       "id": "Simmern",
       "land": "rp",
       "evidence": [
@@ -7925,6 +8024,17 @@
       ]
     },
     {
+      "id": "Tirschenreuth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10417, Satzart 40",
+          "extract": "09377 · Tirschenreuth · Tirschenreuth"
+        }
+      ]
+    },
+    {
       "id": "Torgau",
       "land": "sn",
       "evidence": [
@@ -8090,6 +8200,17 @@
       ]
     },
     {
+      "id": "Viechtach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9902, Satzart 60",
+          "extract": "09276144 · Viechtach, St"
+        }
+      ]
+    },
+    {
       "id": "Viernheim",
       "land": "he",
       "evidence": [
@@ -8108,6 +8229,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2872",
           "extract": "05 · 1 · 66 · 0032 · 032 · Viersen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vilshofen an der Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9855, Satzart 60",
+          "extract": "09275154 · Vilshofen an der Donau, St"
         }
       ]
     },
@@ -8196,6 +8328,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9668, Satzart 60",
           "extract": "09272151 · Waldkirchen, St"
+        }
+      ]
+    },
+    {
+      "id": "Waldsassen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10460, Satzart 60",
+          "extract": "09377158 · Waldsassen, St"
         }
       ]
     },
@@ -8339,6 +8482,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2817",
           "extract": "05 · 1 · 54 · 0064 · 064 · Weeze"
+        }
+      ]
+    },
+    {
+      "id": "Weiden i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10061, Satzart 60",
+          "extract": "09363000 · Weiden i.d.OPf."
         }
       ]
     },
@@ -8794,6 +8948,17 @@
       ]
     },
     {
+      "id": "Wolnzach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9312, Satzart 60",
+          "extract": "09186162 · Wolnzach, M"
+        }
+      ]
+    },
+    {
       "id": "Worms",
       "land": "rp",
       "evidence": [
@@ -8900,6 +9065,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14396",
           "extract": "14 · 5 · 24 · 0330 · 330 · Zwickau, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Zwiesel",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9904, Satzart 60",
+          "extract": "09276148 · Zwiesel, St"
         }
       ]
     },
