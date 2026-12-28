@@ -447,7 +447,15 @@ export function layoutWay(
     ) {
       // Where there is more room left.
       const { left, right, top, bottom } = layout.box;
-      if ((right - left) / area.width < (bottom - top) / area.height)
+      // A straight chain has no room to grow across its line: stretching
+      // that axis leaves every point unchanged, however much space is free.
+      const points = [...layout.places.values()];
+      const spreadX = points.some((p) => p.x !== points[0].x);
+      const spreadY = points.some((p) => p.y !== points[0].y);
+      if (
+        spreadX &&
+        (!spreadY || (right - left) / area.width < (bottom - top) / area.height)
+      )
         stretch(1.1, 1);
       else stretch(1, 1.1);
     }

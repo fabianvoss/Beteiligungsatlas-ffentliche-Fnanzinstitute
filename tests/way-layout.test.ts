@@ -316,6 +316,24 @@ test("Der NRW-Weg vom Kreis Paderborn zur Helaba lässt Platz für jeden Anteil"
   }
 });
 
+test("Der NRW-Weg von Bad Oeynhausen zur Helaba lässt am Handy Platz für jeden Anteil", () => {
+  const way = atlas
+    .assetsNet("stadt-bad-oeynhausen", [])
+    .stakes.find(({ target }) => target === "helaba");
+  assert.ok(way);
+  const steps = way.steps.map((step) => ({
+    from: step.from,
+    to: step.to,
+    figure: step.share ? stepFigure(step) : undefined,
+  }));
+  for (const [name, screen] of Object.entries(screens)) {
+    const arranged = arrange(steps, screen, (id) =>
+      hyphenated(atlas.profile(id).short),
+    );
+    assert.deepEqual(flaws(arranged, screen), [], name);
+  }
+});
+
 test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat keine Kreuzung", () => {
   const way = atlas
     .assetsNet("sparkasse-saarbruecken", [])
