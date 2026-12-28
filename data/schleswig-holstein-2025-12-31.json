@@ -422,6 +422,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "gemeinnuetzige-sparkassenstiftung-luebeck-impressum",
+      "title": "Impressum",
+      "publisher": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "url": "https://www.gemeinnuetzige-sparkassenstiftung-luebeck.de/impressum",
+      "version": "2026-12-28",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1864,6 +1875,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Lübeck",
+        "evidence": [
+          {
+            "source": "gemeinnuetzige-sparkassenstiftung-luebeck-impressum",
+            "location": "Impressum",
+            "extract": "Gemeinnützige Sparkassenstiftung zu Lübeck Breite Straße 18-28 23552 Lübeck"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

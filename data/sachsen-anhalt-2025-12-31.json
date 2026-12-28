@@ -1358,6 +1358,16 @@
           "extract": "Unsere Gesellschafter und Partner sind Kammern, Verbände, Versicherungen und Kreditinstitute."
         }
       ],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "st-beteiligungsbericht-2021",
+            "location": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH · PDF-S. 174",
+            "extract": "Mittelständische Beteiligungsgesellschaft Sachsen-Anhalt (MBG) mbH […] Otto-von-Guericke Str. 34a · 39104 Magdeburg"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
