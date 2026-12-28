@@ -56,6 +56,37 @@ test("Der Sitz zieht sanft in die Richtung seines Landes", () => {
   assert.notDeepEqual([...free], [...whole.positions]);
 });
 
+test("Ohne eigenen Sitz steht eine Institution bei dem Land, mit dem sie verbunden ist", () => {
+  for (const aspect of [0.75, 1.8]) {
+    const { positions, neighbors, box } = sky(atlas.graph, aspect, seat);
+    /** Its place as a share of the whole width and height. */
+    const at = (id: string) => {
+      const { x, y } = positions.get(id)!;
+      return {
+        x: (x - box.left) / (box.right - box.left),
+        y: (y - box.top) / (box.bottom - box.top),
+      };
+    };
+    const landsOf = (id: string) => atlas.profile(id).lands;
+    const middle = (land: string) => {
+      const all = atlas.graph.institutions
+        .filter(({ id }) => landsOf(id).join() === land)
+        .map(({ id }) => at(id));
+      return { x: mean(all.map((p) => p.x)), y: mean(all.map((p) => p.y)) };
+    };
+    let count = 0;
+    for (const [id, others] of neighbors) {
+      if (landsOf(id).length || others.size < 2) continue;
+      const lands = new Set([...others].flatMap(landsOf));
+      if (lands.size !== 1) continue;
+      count++;
+      const away = distance(at(id), middle([...lands][0]));
+      assert.ok(away < 0.2, `${id}: ${away.toFixed(2)}`);
+    }
+    assert.ok(count > 5);
+  }
+});
+
 test("Ohne belegtes Land gibt es keine Richtung, mehrere Sitze mitteln sich", () => {
   assert.equal(direction([]), undefined);
   assert.equal(direction(["unbekannt"]), undefined);

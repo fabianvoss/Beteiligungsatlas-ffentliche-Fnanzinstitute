@@ -39,13 +39,13 @@ Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen 
 
 ### Himmel
 
-Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen, auch wenn ein Filter sie ausblendet: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Ohne belegten Sitz folgt die Lage allein den Verbindungen. Derselbe Bestand ergibt immer dasselbe Bild.
+Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen, auch wenn ein Filter sie ausblendet: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Wer keinen belegten Sitz hat, etwa ein Zweckverband, folgt dem Land der Institutionen, mit denen er verbunden ist. Derselbe Bestand ergibt immer dasselbe Bild.
 
 Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 
 Beim Herangehen vergrößert sich der Himmel wie ein Foto. Keine Institution rückt gegenüber einer anderen, und was unter dem Finger oder der Maus liegt, bleibt dort, auch wenn man ins Leere zoomt. Nur was fast aufeinander steht, trennt die Anordnung ein wenig, einmal und für jede Zoomstufe gleich. Herauszoomen endet immer mit dem ganzen Himmel in der Mitte.
 
-Sterne wachsen dabei stufenlos zu Symbolen, wichtige Knotenpunkte zuerst. Ein Symbol wird nie größer, als der Platz zu wichtigeren Nachbarn erlaubt. Wo es eng ist, bleibt die Institution ein Stern, verschwindet aber nie. Beim Herangehen wird kein Symbol wieder kleiner. Neben Knotenpunkten bleibt Platz für ihren Namen frei, bis dahin warten die Sterne dort mit dem Wachsen. Namen erscheinen nach Wichtigkeit, wo Platz ist, und verdecken einander nicht. Ganz nah hat auch an der dichtesten Stelle jede Institution Symbol und Namen; wie nah das ist, berechnet die Karte aus dem Bestand. Das gilt auch bei 1.500 Institutionen.
+Sterne wachsen dabei stufenlos zu Symbolen, wichtige Knotenpunkte zuerst. Ein Symbol wird nie größer, als der Platz zu wichtigeren Nachbarn erlaubt. Wo es eng ist, bleibt die Institution ein Stern, verschwindet aber nie. Beim Herangehen wird kein Symbol wieder kleiner. Neben Knotenpunkten bleibt Platz für ihren Namen frei, bis dahin warten die Sterne dort mit dem Wachsen. Ein Knotenpunkt wird selbst erst zum Symbol, wo sein Name neben wichtigeren Platz hat. Namen erscheinen nach Wichtigkeit, wo Platz ist, und verdecken einander nicht. Ganz nah hat auch an der dichtesten Stelle jede Institution Symbol und Namen; wie nah das ist, berechnet die Karte aus dem Bestand. Das gilt auch bei 1.500 Institutionen.
 
 Anteile stehen ab dem Vierfachen der Gesamtansicht auf höchstens zehn Linien nahe der Bildmitte, wenn mindestens ein Ende der Linie im Bild ist. Kleine Netze wie der historische Bestand zeigen Symbole, Namen und Anteile von Anfang an.
 

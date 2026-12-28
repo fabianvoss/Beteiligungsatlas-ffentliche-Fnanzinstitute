@@ -306,6 +306,15 @@ function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   return clouds;
 }
 
+/** The mean direction of those whose seat is known. */
+function around(ids: Set<string>, seat: (id: string) => Point | undefined) {
+  const known = [...ids].flatMap((id) => seat(id) ?? []);
+  if (!known.length) return;
+  const mean = (axis: "x" | "y") =>
+    known.reduce((sum, at) => sum + at[axis], 0) / known.length;
+  return { x: mean("x"), y: mean("y") };
+}
+
 /** `seat` gives the direction in which an institution has its seat. */
 export function sky(
   graph: Graph,
@@ -320,7 +329,7 @@ export function sky(
     ? arrange(
         list,
         neighbors,
-        list.map((s) => seat(s.id)),
+        list.map((s) => seat(s.id) ?? around(neighbors.get(s.id)!, seat)),
       )
     : Math.sqrt(all.length);
   const upright = aspect < 1;
