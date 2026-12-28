@@ -58,5 +58,9 @@ Alle vom 2026-12-23.
 - **2026-12-28**: Regel des Projektinhabers: Aufträge, die aufeinander aufbauen, beginnen erst, wenn die Voraussetzung auf `main` ist. Muss doch parallel gearbeitet werden, prüft eine Sitzung die Verträglichkeit nicht laufend, sondern führt `main` einmal am Ende zusammen und lässt dann alle Prüfungen laufen. Anlass: #146 begann, während #147 und #137 noch dieselbe Karte betrafen.
 - **2026-12-28**: Regel des Projektinhabers: Eine Pause betrifft Retro und Lint nicht, beide laufen weiter. Die seit dem 27.12. ausgesetzten Durchgänge werden nachgeholt, sobald die neue Karte (#146) online ist.
 - **2026-12-28**: Kosten nach Listenpreis: Karte mit fester Form (#146) 23,07 $, große Stufe mit hohem Denkaufwand; Tests aufteilen (#150) 1,10 $, mittlere Stufe.
+- **2026-12-28**: Zweiter Wiki-Lint (#151, 1. Lint: #103). Dabei geklärt:
+  - Modellwahl: Recherche und Umsetzung auf der mittleren Stufe. Die große Stufe mit hohem Denkaufwand bekommen Kartenaufträge und Änderungen an der Beteiligungsrechnung (Entscheidung des Projektinhabers). Der Vergleich Hessen/Thüringen ergab keinen Vorteil der großen Stufe bei der Erfassung.
+  - Retro zu #127, Empfehlung 1: Eine eigene Suchmatrix entfällt. `docs/agents/recherche.md` verlangt je offenem Punkt schon die Suchorte mit Ergebnis, und die Belegprüfung sucht jeden selbst.
+  - `ready-for-agent` heißt, dass ein Ticket fertig beschrieben ist, nicht, dass es freigegeben ist. Was beginnen darf, steht in der [Ausbaureihenfolge](ausbaureihenfolge.md).
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
