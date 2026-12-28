@@ -7133,8 +7133,8 @@
           "extract": "139 Sparkasse Gelsenkirchen Gelsenkirchen SVWL"
         },
         {
-          "source": "nw-quelle-92",
-          "location": "§ 2, S. 23 (PDF-S. 12)",
+          "source": "nw-quelle-93",
+          "location": "Lagebericht · PDF-S. 2",
           "extract": "Träger der Sparkasse ist die Stadt Gelsenkirchen."
         }
       ],
@@ -7174,8 +7174,8 @@
       "kind": "Kommune",
       "identity": [
         {
-          "source": "nw-quelle-92",
-          "location": "§ 2, S. 23 (PDF-S. 12)",
+          "source": "nw-quelle-93",
+          "location": "Lagebericht · PDF-S. 2",
           "extract": "Träger der Sparkasse ist die Stadt Gelsenkirchen."
         }
       ],
@@ -17298,6 +17298,11 @@
             "source": "nw-quelle-79",
             "location": "PDF-S. 2",
             "extract": "Der Zweckverband der Sparkasse Herford ist der Zusammenschluss der kommunalen Träger der Sparkasse, also des Kreises Herford und der Städte Bünde, Herford, Löhne und Vlotho."
+          },
+          {
+            "source": "nw-quelle-80",
+            "location": "§ 2 · PDF-S. 2 (Transkription)",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband im Kreis Herford."
           }
         ]
       },
@@ -19342,13 +19347,20 @@
       "id": "stadt-gelsenkirchen-sparkasse-gelsenkirchen",
       "source": "stadt-gelsenkirchen",
       "target": "sparkasse-gelsenkirchen",
-      "context": [],
+      "context": [
+        {
+          "source": "nw-quelle-92",
+          "location": "§ 2, S. 23 (PDF-S. 12)",
+          "extract": "Träger der Sparkasse ist die Stadt Gelsenkirchen.",
+          "asOf": "2016-01-15"
+        }
+      ],
       "role": {
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "nw-quelle-92",
-            "location": "§ 2, S. 23 (PDF-S. 12)",
+            "source": "nw-quelle-93",
+            "location": "Lagebericht · PDF-S. 2",
             "extract": "Träger der Sparkasse ist die Stadt Gelsenkirchen."
           }
         ]
@@ -19364,8 +19376,8 @@
         "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "nw-quelle-92",
-            "location": "§ 2, S. 23 (PDF-S. 12)",
+            "source": "nw-quelle-93",
+            "location": "Lagebericht · PDF-S. 2",
             "extract": "Träger der Sparkasse ist die Stadt Gelsenkirchen."
           },
           {
@@ -20385,7 +20397,7 @@
           {
             "source": "nw-quelle-104",
             "location": "Anhang zum 31.12.2025, S. 56 (PDF-S. 55)",
-            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 1,41 %."
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 1,41%."
           }
         ]
       }
@@ -21683,7 +21695,7 @@
           {
             "source": "nw-quelle-118",
             "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · PDF-S. 45",
-            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 0,94368 %."
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 0,94368%."
           }
         ]
       },
@@ -21693,7 +21705,7 @@
           {
             "source": "nw-quelle-118",
             "location": "Anhang, Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL) · PDF-S. 45",
-            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 0,94368 %."
+            "extract": "Die Sparkasse ist nach § 32 SpkG des Landes Nordrhein-Westfalen Mitglied des Sparkassenverbandes Westfalen-Lippe (SVWL). Der Anteil der Sparkasse am Stammkapital des Verbands beträgt zum Bilanzstichtag 0,94368%."
           }
         ]
       }
@@ -22558,7 +22570,9 @@
   "coverage": [
     {
       "region": "Nordrhein-Westfalen (Rheinland)",
-      "regions": ["nw"],
+      "regions": [
+        "nw"
+      ],
       "group": "Sparkassen und kommunale Träger",
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
@@ -22585,7 +22599,9 @@
     },
     {
       "region": "Nordrhein-Westfalen (Westfalen-Lippe)",
-      "regions": ["nw"],
+      "regions": [
+        "nw"
+      ],
       "group": "Sparkassen und kommunale Träger",
       "relationship": "Mitgliedschaft und Trägerschaft",
       "status": "teilweise erfasst",
