@@ -160,8 +160,18 @@ async function open({ width, height, count }: Survey) {
   /** Wherever a star can be hit. In a crowd it is no button. */
   function starOf(id: string, apart = 3) {
     const all: Point[] = [];
+    const { items, labels } = picture["last"]!;
+    const item = items.find((item) => item.id === id);
+    if (!item) return all;
+    // Only close to it, or on its name.
+    const name = labels.get(item);
+    const left = Math.min(item.x - 24, name?.left ?? Infinity),
+      right = Math.max(item.x + 24, name?.right ?? 0),
+      top = Math.min(item.y - 24, name?.top ?? Infinity),
+      bottom = Math.max(item.y + 24, name?.bottom ?? 0);
     for (let y = 0; y < height; y += apart)
       for (let x = 0; x < width; x += apart) {
+        if (x < left || x > right || y < top || y > bottom) continue;
         const hit = picture.hit({ x, y });
         if (hit && "institution" in hit && hit.institution === id)
           all.push({ x, y });
