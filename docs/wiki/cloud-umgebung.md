@@ -41,4 +41,6 @@
 - **2026-12-27** (#102): WebKit lädt eine Schrift nicht, nur weil ein Canvas sie nennt, und meldet kein `loadingdone`. Schriften für ein Canvas mit `document.fonts.load` laden und danach neu messen.
 - **2026-12-28** (Retro zu #146): Regel: lokal läuft nur ein voller Browserlauf zugleich, WebKit nicht parallel dazu. Bei parallelen Läufen stießen vier Tests an das Zeitlimit, vermutlich durch die Last, und solche Ausfälle sehen aus wie echte Leistungsfehler.
 
+- **2026-12-28** ([#152](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/152)): Regel für Browser-Tests: Keine Pausen nach echter Zeit. Wer eine Bewegung an einem bestimmten Punkt braucht, hält die Uhr der Seite an (`installClock` vor dem Laden, dann `freeze` und `page.clock.runFor` in `tests/controls.ts`); der Punkt liegt damit auch unter WebKit auf die Millisekunde fest. `tests/waiting.test.ts` lässt `waitForTimeout` fehlschlagen.
+
 Folgen für die Planung: [Ausbaureihenfolge](ausbaureihenfolge.md).
