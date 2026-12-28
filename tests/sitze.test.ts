@@ -25,8 +25,8 @@ test("Das Land folgt aus dem belegten Sitz", () => {
 });
 
 test("Ohne belegten Sitz bleibt das Land leer", () => {
-  assert.equal(atlas.profile("stadt-dresden").seats, undefined);
-  assert.deepEqual(atlas.profile("stadt-dresden").lands, []);
+  assert.equal(atlas.profile("sicherungssystem").seats, undefined);
+  assert.deepEqual(atlas.profile("sicherungssystem").lands, []);
 });
 
 test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {

@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "scope": "BayernLB und mittelbare Träger über die BayernLB Holding AG",
   "gaps": "Nennbeträge des Grundkapitals und der Anteile an der BayernLB Holding AG zum Stichtag sind offen. Die unmittelbare Bankbeteiligung ist exakt belegt.",
   "sources": [
@@ -78,6 +78,17 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-21",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
       "from": null,
       "to": null
     }
@@ -261,6 +272,16 @@
       "short": "Freistaat Bayern",
       "name": "Freistaat Bayern",
       "kind": "Land",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8616, Satzart 10",
+            "extract": "09 · Bayern · München"
+          }
+        ]
+      },
       "structure": "entfällt",
       "identity": [
         {
