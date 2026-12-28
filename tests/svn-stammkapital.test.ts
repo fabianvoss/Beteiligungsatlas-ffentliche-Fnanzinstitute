@@ -133,7 +133,10 @@ test("Beim SVN stehen seine Sparkassen, nicht deren Kommunen", () => {
   );
   for (const s of owners)
     assert.equal(s.share.total.bp, quotes[s.source] ?? null, s.source);
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+    above: [],
+    below: ["consal"],
+  });
   assert.equal(totals("svn")["svn > nordlb"], 888);
 });
 
