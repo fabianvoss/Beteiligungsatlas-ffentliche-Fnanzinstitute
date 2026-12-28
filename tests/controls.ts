@@ -46,16 +46,30 @@ export async function fingers(page: Page, net: Locator, y: number) {
 
 const steps = { in: 1.25, out: 0.8 };
 
-/** One step of the zoom: a button on a wide screen, two fingers on a phone. */
-export async function zoom(page: Page, direction: keyof typeof steps) {
+/**
+ * One step of the zoom: a button on a wide screen, two fingers on a phone. Toward
+ * a place in the net it takes the mouse wheel instead of the button.
+ */
+export async function zoom(
+  page: Page,
+  direction: keyof typeof steps,
+  place?: { x: number; y: number },
+) {
   if (!phone(page)) {
+    if (place) {
+      await page.mouse.move(place.x, place.y);
+      return page.mouse.wheel(0, direction === "in" ? -100 : 100);
+    }
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
     return page.getByRole("button", { name }).click();
   }
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const box = (await net.boundingBox())!;
-  const x = box.x + box.width / 2;
-  const touch = await fingers(page, net, box.y + box.height / 2);
+  const { x, y } = place ?? {
+    x: box.x + box.width / 2,
+    y: box.y + box.height / 2,
+  };
+  const touch = await fingers(page, net, y);
   const apart = 100 * steps[direction];
   await touch("touchStart", x - 100, x + 100);
   await touch("touchMove", x - apart, x + apart);

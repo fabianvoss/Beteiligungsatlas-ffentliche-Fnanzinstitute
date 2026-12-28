@@ -277,11 +277,10 @@ test("Auch nach der Gesamtansicht holt Heranzoomen an einer seiner Institutionen
         if (name?.startsWith("SRV GmbH")) return { x, y };
       }
   });
-  await page.mouse.move(star!.x, star!.y);
   const whole = async () =>
     (await way(page).count()) && (await onWay(page).count()) === 8;
   for (let i = 0; i < 20 && !(await whole()); i++) {
-    await page.mouse.wheel(0, -100);
+    await zoom(page, "in", star);
     await settled(page);
   }
   await expect(way(page)).toBeVisible();
