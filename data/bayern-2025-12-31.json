@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Bayern – Sparkassenpakete 1–8 und Förderinstitute Paket 9 unabhängig geprüft",
-  "gaps": "BayernLB-Töchter und VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Sparkassenpakete 1–8 und Förderinstitute Paket 9 unabhängig geprüft, BayernLB-Töchter Paket 10 erfasst",
+  "gaps": "Unabhängige Belegprüfung BayernLB-Töchter, VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -993,6 +993,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "by-dkb-hgb-2025",
+      "title": "DKB HGB-Jahresabschluss 2025",
+      "publisher": "Deutsche Kreditbank AG",
+      "url": "https://dok.dkb.de/pdf/gb_2025_hgb.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-dkb-gb-2025",
+      "title": "DKB Geschäftsbericht 2025",
+      "publisher": "Deutsche Kreditbank AG",
+      "url": "https://dok.dkb.de/pdf/gb_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -11576,6 +11598,78 @@
             "source": "by-svb-2025",
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dkb",
+      "short": "DKB",
+      "name": "Deutsche Kreditbank Aktiengesellschaft",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "by-dkb-hgb-2025",
+          "location": "S. 319 (PDF-S. 319) · Grundlagen zur Aufstellung",
+          "extract": "Die Deutsche Kreditbank Aktiengesellschaft (DKB), mit Sitz in Berlin",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 434 (PDF-S. 434) · Verbundene Unternehmen",
+          "extract": "Deutsche Kreditbank Aktiengesellschaft, Berlin · direkt · 100,0 · 4.029.656 · 296.235",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 319 (PDF-S. 319) · Grundlagen zur Aufstellung",
+            "extract": "Die Deutsche Kreditbank Aktiengesellschaft (DKB), mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 319 (PDF-S. 319) · Grundlagen zur Aufstellung",
+            "extract": "Die Deutsche Kreditbank Aktiengesellschaft (DKB), mit Sitz in Berlin",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 319 (PDF-S. 319) · Grundlagen zur Aufstellung",
+            "extract": "ist eine kapitalmarktorientierte, nicht börsennotierte Gesellschaft.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "33930000000",
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 335 (PDF-S. 335) · Eigenkapital",
+            "extract": "Das Grundkapital beträgt 339,3 Mio. EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 335 (PDF-S. 335) · Eigenkapital",
+            "extract": "Das Grundkapital beträgt 339,3 Mio. EUR.",
             "asOf": "2025-12-31"
           }
         ]
@@ -22658,6 +22752,198 @@
         ]
       },
       "quotePrecision": 1
+    },
+    {
+      "id": "bayernlb-dkb",
+      "source": "bayernlb",
+      "target": "dkb",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 434 (PDF-S. 434) · Verbundene Unternehmen",
+            "extract": "Deutsche Kreditbank Aktiengesellschaft, Berlin · direkt · 100,0 · 4.029.656 · 296.235",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 87 (PDF-S. 87)",
+            "extract": "Die Hauptversammlung gilt als Vollversammlung, da die BayernLB die alleinige Anteilseignerin und damit alleinig stimmberechtigt ist.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 434 (PDF-S. 434) · Verbundene Unternehmen",
+            "extract": "Deutsche Kreditbank Aktiengesellschaft, Berlin · direkt · 100,0 · 4.029.656 · 296.235",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 87 (PDF-S. 87)",
+            "extract": "Die Hauptversammlung gilt als Vollversammlung, da die BayernLB die alleinige Anteilseignerin und damit alleinig stimmberechtigt ist.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "dkb-qards",
+      "source": "dkb",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Deutsche Kreditbank AG (DKB) beteiligt mit 26,086 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 345 (PDF-S. 345) · Anteilsbesitz",
+            "extract": "qards GmbH, Saarbrücken […] · 26,1 · 39,0 · 12,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2610,
+        "evidence": [
+          {
+            "source": "by-dkb-hgb-2025",
+            "location": "S. 345 (PDF-S. 345) · Anteilsbesitz",
+            "extract": "qards GmbH, Saarbrücken […] · 26,1 · 39,0 · 12,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-kgg-gartenbau-bayern",
+      "source": "bayernlb",
+      "target": "kgg-gartenbau-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaus GmbH, München · direkt · 6,1 · 649 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 610,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaus GmbH, München · direkt · 6,1 · 649 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-kgg-handwerk-bayern",
+      "source": "bayernlb",
+      "target": "kgg-handwerk-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Handwerks GmbH, München · direkt · 9,9 · 4.846 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 990,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des bayerischen Handwerks GmbH, München · direkt · 9,9 · 4.846 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-kgg-hoga-bayern",
+      "source": "bayernlb",
+      "target": "kgg-hoga-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern GmbH, München · direkt · 6,9 · 4.359 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 690,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern GmbH, München · direkt · 6,9 · 4.359 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bayernlb-kgg-handel-bayern",
+      "source": "bayernlb",
+      "target": "kgg-handel-bayern",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern GmbH, München · direkt · 5,8 · 6.317 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 580,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "S. 437 (PDF-S. 437) · Beteiligungen",
+            "extract": "Kreditgarantiegemeinschaft für den Handel in Bayern GmbH, München · direkt · 5,8 · 6.317 · –",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -23102,6 +23388,30 @@
           "source": "by-lfa-2025",
           "location": "PDF-S. 87 · Nr. 26 Direkte Beteiligungen",
           "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 278,7 · 23,5 · + 9,4",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bayern",
+      "group": "Mehrheitstöchter BayernLB",
+      "relationship": "Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "BayernLB-Einzelabschluss 2025 S. 434–437 und DKB-Geschäftsbericht 2025 PDF-S. 393–394",
+      "reason": "DKB einzige qualifizierende Mehrheitstochter; BayernLabo gesondert als unselbstständige Einheit. Weitere Gesellschaften anhand Aufnahmekriterien abgegrenzt; unabhängige Belegprüfung ausstehend.",
+      "institutions": ["dkb"],
+      "evidence": [
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 434 (PDF-S. 434) · Verbundene Unternehmen",
+          "extract": "Deutsche Kreditbank Aktiengesellschaft, Berlin · direkt · 100,0 · 4.029.656 · 296.235",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-dkb-gb-2025",
+          "location": "S. 393 (PDF-S. 393) · (69) Anteilsbesitz",
+          "extract": "Zum 31. Dezember 2025 hat die DKB die folgenden Beteiligungsunternehmen:",
           "asOf": "2025-12-31"
         }
       ]
