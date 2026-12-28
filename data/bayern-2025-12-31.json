@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1 und 2 (Paket 1 geprüft und eingearbeitet, Paket 2 erfasst)",
+  "scope": "Bayern – Teilpakete 1 und 2 (beide geprüft und eingearbeitet)",
   "gaps": "41 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
@@ -226,10 +226,10 @@
     },
     {
       "id": "by-amb-zv",
-      "title": "Satzung des Zweckverbands Sparkasse Amberg-Sulzbach",
+      "title": "Satzung des Zweckverbandes Sparkasse Amberg-Sulzbach (Stand 01.05.2020)",
       "publisher": "Stadt Amberg",
-      "url": "https://amberg.de/fileadmin/Stadtrecht/Zweckverband_Sparkasse.pdf",
-      "version": null,
+      "url": "https://amberg.de/fileadmin/Stadtrecht/11101.pdf",
+      "version": "2020-05-01",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -3746,7 +3746,7 @@
           {
             "source": "by-amb-zv",
             "location": "§ 10 Abs. 2 · PDF-S. 8",
-            "extract": "kreisfreie Stadt Amberg · 34,0 v. H."
+            "extract": "kreisfreie Stadt Amberg . · 34,0 v. H."
           }
         ]
       }
@@ -3772,7 +3772,7 @@
           {
             "source": "by-amb-zv",
             "location": "§ 10 Abs. 2 · PDF-S. 8",
-            "extract": "Stadt Sulzbach-Rosenberg · 14,3 v. H."
+            "extract": "Stadt Sulzbach-Rosenberg . · 14,3 v. H."
           }
         ]
       }

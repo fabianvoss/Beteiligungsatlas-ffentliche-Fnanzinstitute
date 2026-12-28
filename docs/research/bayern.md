@@ -15,13 +15,13 @@
 | 1     |   16 | Kreissparkasse München Starnberg Ebersberg                  | München                 |      1 | geprüft |
 | 1     |  182 | Kreissparkasse Traunstein-Trostberg                         | Traunstein              |      5 | geprüft |
 | 1     |   45 | Sparkasse Allgäu                                            | Kempten                 |      2 | geprüft |
-| 2     |  164 | Sparkasse Altbayern                                         | Aichach                 |      4 | erfasst |
-| 2     |  146 | Sparkasse Altötting-Mühldorf                                | Mühldorf/Inn            |      4 | erfasst |
-| 2     |  217 | Sparkasse Amberg-Sulzbach                                   | Amberg                  |      5 | erfasst |
-| 2     |   74 | Sparkasse Ansbach                                           | Ansbach                 |      2 | erfasst |
-| 2     |   47 | Sparkasse Aschaffenburg Miltenberg                          | Aschaffenburg           |      2 | erfasst |
-| 2     |  252 | Sparkasse Bad Kissingen                                     | Bad Kissingen           |      6 | erfasst |
-| 2     |  260 | Sparkasse Bad Neustadt a.d. Saale                           | Bad Neustadt a.d. Saale |      6 | erfasst |
+| 2     |  164 | Sparkasse Altbayern                                         | Aichach                 |      4 | geprüft |
+| 2     |  146 | Sparkasse Altötting-Mühldorf                                | Mühldorf/Inn            |      4 | geprüft |
+| 2     |  217 | Sparkasse Amberg-Sulzbach                                   | Amberg                  |      5 | geprüft |
+| 2     |   74 | Sparkasse Ansbach                                           | Ansbach                 |      2 | geprüft |
+| 2     |   47 | Sparkasse Aschaffenburg Miltenberg                          | Aschaffenburg           |      2 | geprüft |
+| 2     |  252 | Sparkasse Bad Kissingen                                     | Bad Kissingen           |      6 | geprüft |
+| 2     |  260 | Sparkasse Bad Neustadt a.d. Saale                           | Bad Neustadt a.d. Saale |      6 | geprüft |
 | 3     |  163 | Sparkasse Bad Tölz-Wolfratshausen                           | Bad Tölz                |      4 | offen   |
 | 3     |   97 | Sparkasse Bamberg                                           | Bamberg                 |      3 | offen   |
 | 3     |  172 | Sparkasse Bayreuth                                          | Bayreuth                |      4 | offen   |
@@ -66,7 +66,7 @@
 
 ## Übergabe
 
-Nächster Schritt: unabhängige Belegprüfung Paket 2, danach Einarbeitung und Paket 3. Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
+Nächster Schritt: Erfassung Paket 3 (Bad Tölz-Wolfratshausen, Bamberg, Bayreuth, Berchtesgadener Land, Coburg-Lichtenfels, Dachau, Deggendorf). Identitäten vor jeder Erfassung über alle Dateien prüfen; SVB ist bereits `svb` in den BayernLB-Daten. Paketweise getrennte Erfassung, Belegprüfung, Einarbeitung. Danach Förderinstitute, BayernLB und VKB einschließlich relevanter Beteiligungen nach #1/#34. Keine Teilaktivierung und kein eigenständiger Kartenumbau.
 
 ## Paket 1 – ursprüngliche Erfassung und Belegprüfung
 
@@ -100,7 +100,7 @@ Paket 1 wurde unabhängig am Original geprüft und eingearbeitet. Die 19 GV100AD
 
 - Altbayern: [amtliche Genehmigung der neuen Satzung](https://lra-aic-fdb.de/wp-content/uploads/2024/12/Amtsblatt-12b-2024Jahrg.-79-Nr.-12b.pdf), PDF-S. 2, Fusion und Zweckverband zum Ablauf 31.12.2024, fünf beteiligte Kommunen. Vollständige Satzung/Gewinnschlüssel noch prüfen.
 - Altötting-Mühldorf: [Oberbayerisches Amtsblatt 13/2009](https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/amtliche_bekanntmachung/amtsblatt/13_030709.pdf), §§ 1–2 PDF-S. 1, § 12 Abs. 2 PDF-S. 4, Gewinn 50/50; Beteiligungsbericht 2024 des Landkreises Mühldorf PDF-S. 58 bestätigt Mitglieder und Werte. Doppelsitz.
-- Amberg-Sulzbach: [konsolidierte Verbandssatzung](https://amberg.de/fileadmin/Stadtrecht/Zweckverband_Sparkasse.pdf), §§ 1–2 PDF-S. 2, § 10 Abs. 2 PDF-S. 8, Gewinnschlüssel 51,7/34,0/14,3.
+- Amberg-Sulzbach: [konsolidierte Verbandssatzung](https://amberg.de/fileadmin/Stadtrecht/11101.pdf), §§ 1–2 PDF-S. 2, § 10 Abs. 2 PDF-S. 8, Gewinnschlüssel 51,7/34,0/14,3.
 - Ansbach: [Mittelfränkisches Amtsblatt 8/2016](https://www.regierung.mittelfranken.bayern.de/mam/service/rabl08_2016.pdf), §§ 1–2 PDF-S. 5, § 11 Abs. 2 PDF-S. 8, neun Gewinnanteile (35,79/33,33/8,76/7,12/3,76/3,65/2,53/2,53/2,53), Stadtbericht 2024 bestätigt 33,33. Weitere Prüfung vor Erfassung folgt.
 
 ### Paket 2 – Erfassungsstand und offene Punkte
@@ -116,3 +116,27 @@ Sieben weitere Trägerschaften und sämtliche in den Quellen genannten Mitglieds
 - Bad Neustadt: [amtliche Satzung vom 15.12.2020](https://www.regierung.unterfranken.bayern.de/mam/Bekanntmachungen/amtsblatt/2021/ausgabe_4_seiten_17-24.pdf), PDF-S.3 Mitglieder Rhön-Grabfeld und Stadt Ostheim, § 11 (2) S.21/PDF-S.5 Gewinn 14/15 und 1/15, § 14(1) Vermögen gleich. [Bank-Kurzbericht 2024](https://www.sparkasse-badneustadt.de/content/dam/myif/sk-bad-neustadt/work/dokumente/pdf/kurzbericht.pdf?stref=opener) enthält Bilanzsummen; [Amtsblattverzeichnis Landkreis Rhön-Grabfeld](https://www.rhoen-grabfeld.de/aktuelles/amtsblatt) zeigt 2025/2026 Sparkassenbekanntmachungen, aber Einzelkapitalanteile nicht in Liste ausgewiesen. Originalabschluss und genaue Bekanntmachungen unabhängig nachprüfen.
 
 Keine lückenlose Negativsuche aller Amtsblätter/RIS/Register behauptet; für fünf offene 2025er SVB-Klassenwerte und sieben offene Gewinnanteile ist insbesondere die getrennte Belegprüfung mit direkten Register- und kommunalen Quellen vorgesehen. Kein CAPTCHA gelöst. #161 bleibt getrennte Modellfrage. Nächster Schritt: unabhängige Belegprüfung dieser sieben und Einarbeitung, danach Paket 3.
+
+### Unabhängige Belegprüfung und Einarbeitung Paket 2 (28.12.2026)
+
+Alle sieben Identitäten und DSGV-Ranglisten-Einträge, 25 GV100AD-Zeilen (darunter 21 neue) und 19 Gewinnanteile am Original bestätigt. Damit sind 14 von 55 Sparkassen unabhängig geprüft und eingearbeitet; 33 Gewinnanteile und insgesamt 40 neue Ortsbelege erfasst.
+
+- Altötting-Mühldorf: § 12 Abs. 2, S. 104/PDF-S. 4, sowie Beteiligungsbericht Mühldorf 2025 PDF-S. 56 bestätigen 50/50 und die Satzungsänderung 30.04.2014. Der [aktuelle offizielle Bilanzdownload 2025](https://www.spkam.de/content/dam/myif/sk-altoetting-muehldorf/work/dokumente/pdf/Sparkasse/Presse-Center/2026/Bilanzpressekonferenz_2025_gesamt.pdf?stref=textbox) ist eine direkt geprüfte 37-seitige Pressepräsentation ohne Einzelkapitalanteile.
+- Amberg-Sulzbach: [aktuelle konsolidierte Satzung, Stand 01.05.2020](https://amberg.de/fileadmin/Stadtrecht/11101.pdf), direkt abrufbar (14 Seiten), ersetzt die alte 404-Adresse. §§ 1–2 PDF-S. 2 bestätigen Mitglieder, Trägerschaft und beide Verbandssitze; § 10 Abs. 2 PDF-S. 8 bestätigt 51,7/34,0/14,3 als Gewinnanteile, § 13 als Vermögenszuordnung bei Auflösung. Quellenfassung und Auszüge korrigiert.
+- Ansbach, Aschaffenburg Miltenberg und Bad Neustadt: Die bereits erfassten neun, drei bzw. zwei Gewinnanteile in den amtlichen Originalsatzungen, § 11 Abs. 2, jeweils S. 122/PDF-S. 8, S. 155/PDF-S. 9 und S. 21/PDF-S. 5, sind bestätigt. SVB I/II Ansbach 2,1/2,7 %, Aschaffenburg Miltenberg 2,53/3,17 %, beide Jahresabschlüsse 2025 S. 8/PDF-S. 12, getrennt im Kontext gemäß #161.
+- Altbayern: Genehmigungsbescheid 04.11.2024, veröffentlicht 11.12.2024, PDF-S. 2, im amtlichen Suchindex vollständig nachprüfbar, direkt weiterhin 404. Rainer Amtsblatt Nr. 52/2024 PDF-S. 7 direkt geprüft, bestätigt Rechtsnachfolge und Beitritt der bisherigen beiden Mitglieder. Keine direkt zugängliche vollständige neue Satzung mit Gewinnschlüssel oder Verbandssitz gefunden. Fünf Gewinnanteile und Sitz bleiben offen.
+- Bad Kissingen: Originalberichte 2021/2023 PDF-S. 8/6 bestätigen zwei Mitglieder und Trägerschaft; [Kreistagsbeschluss 24.03.2025](https://www.landkreis-badkissingen.de/media/www.landkreis-badkissingen.de/org/med_5403/37784_2025-03-24_kt.pdf#page=2) bestätigt fortbestehenden Zweckverband und Kreisvertretung. Amtliche Änderung 2013 betrifft nur Vorsitz; Grundsatzung vom 14.12.1995 und Änderung 2008 nicht vollständig zugänglich gefunden. Zwei Gewinnanteile (65/35 lediglich sekundär) und Verbandssitz bleiben offen.
+
+Unternehmensregister-Trefferlisten unabhängig live geprüft (Veröffentlichungen der Jahresabschlüsse 2025 und 2024):
+
+| Institut           | Register             | 2025       | 2024       |
+| ------------------ | -------------------- | ---------- | ---------- |
+| Altbayern          | HRA 13511 Augsburg   | 31.08.2026 | 13.08.2025 |
+| Altötting-Mühldorf | HRA 7271 Traunstein  | 20.08.2026 | 11.08.2025 |
+| Amberg-Sulzbach    | HRA 2187 Amberg      | 21.08.2026 | 26.08.2025 |
+| Bad Kissingen      | HRA 3618 Schweinfurt | 21.08.2026 | 12.09.2025 |
+| Bad Neustadt       | HRA 5398 Schweinfurt | 31.08.2026 | 21.10.2025 |
+
+Abruf des Bad-Neustadter Abschlusses 2025 führt zur Sicherheitsabfrage „Ich bin ein Mensch“, nicht gelöst oder umgangen. Bei den übrigen vier ausschließlich Trefferlisten geprüft. Alle fünf offenen SVB-Klassenwerte bleiben offen; keine Schätzung oder Fortführung historischer Werte. Gezielte amtliche und kommunale Nachsuche durchgeführt, keine vollständige Auswertung sämtlicher Amtsblätter/RIS behauptet.
+
+Paket 2 fachlich geprüft und eingearbeitet. Nächster Schritt: Paket 3 (Bad Tölz-Wolfratshausen, Bamberg, Bayreuth, Berchtesgadener Land, Coburg-Lichtenfels, Dachau, Deggendorf). Keine Teilaktivierung.
