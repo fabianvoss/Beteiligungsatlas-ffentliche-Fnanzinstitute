@@ -115,7 +115,7 @@ export function surroundingNet(
   });
   const spots = spotsOf(points);
   const { x, y } = spots;
-  const part = (a: number, b: number) => {
+  const pushApart = (a: number, b: number) => {
     if (held[a] && held[b]) return;
     let dx = x[b] - x[a],
       dy = y[b] - y[a];
@@ -142,7 +142,7 @@ export function surroundingNet(
       x[i] += (x[up] - x[i]) * pull;
       y[i] += (y[up] - y[i]) * pull;
     }
-    closePairs(spots, spacing, part);
+    closePairs(spots, spacing, pushApart);
     keepAll({ x, y, held }, clear);
   }
   // Every one has room for its name. Around the neighbors more, theirs stand

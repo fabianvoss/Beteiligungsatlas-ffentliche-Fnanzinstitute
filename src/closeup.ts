@@ -44,8 +44,8 @@ export function spots(
 export const sides = [2, 0, 1, 3, 4, 5, 6, 7];
 
 /**
- * No name reaches further to the side of its symbol. A longer one stands above
- * or below, or it would soon be cut off at the edge of a phone.
+ * No name reaches further to the side of its symbol when all have room. A longer
+ * one then stands above or below, or the edge of a phone would soon cut it off.
  */
 const widest = 138;
 /** So much stays free between a name and what is next to it. */
@@ -54,7 +54,7 @@ const margin = 1;
  * So far one can step aside for another, in units of the sky. Seen as a whole,
  * that is about a pixel.
  */
-export const aside = 0.6;
+const aside = 0.6;
 /** Stepping aside, two have room from a scale on that is this much smaller. */
 const gain = 1.02;
 
@@ -72,6 +72,8 @@ type Node = {
   reach: { x: number; y: number };
   near: Node[];
 };
+/** Where one stood and how far it could still step before it was moved. */
+type Moved = { node: Node; p: Point; left: number };
 
 /**
  * From which scale on `a`, fixed at `from`, and `b`, fixed at `to`, no longer
@@ -98,7 +100,10 @@ function clearFrom(from: Point, a: Rect, to: Point, b: Rect) {
   return end > start ? end : 0;
 }
 
-/** What can cover each other of two, each with its name on one side. */
+/**
+ * What can cover each other of two, each with its name on one side. `between`
+ * names the same three itself, because it runs millions of times.
+ */
 const parts = (a: Node, i: number, b: Node, j: number): [Rect, Rect][] => [
   [a.names[i], b.names[j]],
   [a.names[i], b.symbol],
@@ -122,9 +127,9 @@ function between(a: Node, i: number, b: Node, j: number) {
 }
 
 /** Whether two can be in each other's way at this scale at all. */
-const meet = (a: Node, b: Node, k: number, aside = 0) =>
-  (Math.abs(a.p.x - b.p.x) - aside) * k < a.reach.x + b.reach.x &&
-  (Math.abs(a.p.y - b.p.y) - aside) * k < a.reach.y + b.reach.y;
+const meet = (a: Node, b: Node, k: number, closer = 0) =>
+  (Math.abs(a.p.x - b.p.x) - closer) * k < a.reach.x + b.reach.x &&
+  (Math.abs(a.p.y - b.p.y) - closer) * k < a.reach.y + b.reach.y;
 
 /** The steps by which `b` gets clear of `a` at this scale, the smallest first. */
 function stepsFrom(a: Node, b: Node, k: number) {
@@ -245,6 +250,13 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
     }
     return false;
   };
+  /** Undoes all steps aside but the first so many. */
+  const putBack = (moved: Moved[], keep: number) => {
+    while (moved.length > keep) {
+      const { node, ...was } = moved.pop()!;
+      Object.assign(node, was);
+    }
+  };
   /**
    * Moves `b` out of the way of `a`, so that they have room from this scale on.
    * Whoever is in its way there moves on as well. Those moved are noted with
@@ -254,7 +266,7 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
     a: Node,
     b: Node,
     limit: number,
-    moved: { node: Node; p: Point; left: number }[],
+    moved: Moved[],
     deep: number,
   ): boolean => {
     const { p, left } = b;
@@ -277,10 +289,7 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
         inWay.every((c) => shove(b, c, limit, moved, deep - 1))
       )
         return true;
-      while (moved.length > mark) {
-        const { node, ...was } = moved.pop()!;
-        Object.assign(node, was);
-      }
+      putBack(moved, mark);
     }
     return false;
   };
@@ -295,7 +304,7 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
     const moved = new Map<Node, number>();
     if (!place(last, most, moved, 3)) {
       const { side } = last;
-      const parted: { node: Node; p: Point; left: number }[] = [];
+      const parted: Moved[] = [];
       const clear = last.near.every(
         (b) =>
           between(last, side, b, b.side) < most ||
@@ -303,6 +312,7 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
           shove(b, last, most / gain, parted, 2),
       );
       if (!clear) {
+        putBack(parted, 0);
         k = most;
         break;
       }

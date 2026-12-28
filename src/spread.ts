@@ -75,8 +75,8 @@ function near(items: Items, cell: number) {
 
 /**
  * Pushes the pairs that touch apart and marks them as moved. Looks only at those
- * of which one has moved since the last round, or no pair could touch now that
- * did not before. Returns how many touched.
+ * of which one has moved since the last round, because no other pair can touch
+ * anew. Returns how many touched.
  */
 function push(
   { x, y, half, top, bottom, held }: Items,

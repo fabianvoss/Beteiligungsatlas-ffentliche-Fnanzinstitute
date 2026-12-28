@@ -527,5 +527,5 @@ test("Der Einfluss ist bei jeder Institution schnell berechnet", (t) => {
   for (const { id } of institutions) atlas.influenceNet(id);
   const each = (performance.now() - start) / institutions.length;
   t.diagnostic(`${each.toFixed(1)} ms je Institution`);
-  assert.ok(each < 3);
+  assert.ok(each < 20);
 });

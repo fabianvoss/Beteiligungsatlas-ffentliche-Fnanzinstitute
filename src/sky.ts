@@ -1,5 +1,6 @@
 // The sky of all institutions. No shape is given: where each one stands follows
-// from the connections, and the Land of its seat gently pulls it its way.
+// from the connections, and the Land of its seat gently pulls it its way. Without
+// a seat it goes the way of those it is connected with.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
 import type { Point, Rect } from "./point.ts";
@@ -315,7 +316,7 @@ function mist(positions: Map<string, Point>, radius: number): Cloud[] {
 }
 
 /** The mean direction of those whose seat is known. */
-function around(ids: Set<string>, seat: (id: string) => Point | undefined) {
+function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
   const known = [...ids].flatMap((id) => seat(id) ?? []);
   if (!known.length) return;
   const mean = (axis: "x" | "y") =>
@@ -337,7 +338,7 @@ export function sky(
     ? arrange(
         list,
         neighbors,
-        list.map((s) => seat(s.id) ?? around(neighbors.get(s.id)!, seat)),
+        list.map((s) => seat(s.id) ?? meanSeat(neighbors.get(s.id)!, seat)),
       )
     : Math.sqrt(all.length);
   const upright = aspect < 1;
