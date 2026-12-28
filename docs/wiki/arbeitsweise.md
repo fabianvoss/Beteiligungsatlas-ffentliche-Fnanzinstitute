@@ -71,5 +71,6 @@ Alle vom 2026-12-23.
   3. Tickets (`to-tickets`) für je eine Sitzung, mit Abhängigkeiten. Nötiges Aufräumen ist das erste Ticket.
   4. Umsetzung der Reihe nach (`implement`). Die Leitung prüft gegen die Spec, auch den Aufbau. Weicht die Umsetzung davon ab, wird zuerst die Spec geändert.
   5. Für einen klar begrenzten Fehler reicht ein Ticket mit Ursache, Ziel und Abnahme.
+- **2026-12-28**: Kosten nach Listenpreis: Karte für den wachsenden Bestand (#155, große Stufe) 19,55 $, 3,5 Stunden. Regel: Umfang und Dauer vor dem Start nennen. Der Auftrag klang nach einem kleinen Fehler, hatte aber sechs Ursachen.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
