@@ -1,12 +1,16 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
+import { gap, type Point } from "../src/point.ts";
 import {
+  back,
   choose,
   fingers,
+  net,
   onWay,
+  openWay,
   phone,
   settled,
-  show,
+  title,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -18,49 +22,26 @@ const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 // Its star is large enough to be a button in the whole sky as well.
 const chosen = "Brandkasse Hannover";
 
-type Point = { x: number; y: number };
-const off = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const net = (page: Page) =>
-  page.getByRole("region", { name: "Beteiligungsnetz" });
-const title = (page: Page) => page.getByRole("heading", { level: 1 });
-const back = (page: Page) =>
-  page.getByRole("button", { name: "Zurück", exact: true });
-
-async function openWay(page: Page, from: string, to: string) {
-  await choose(page, from);
-  await show(page, "Vermögen");
-  const link = net(page).getByRole("button", { name: `${from} → ${to} · ` });
-  // Where many lines meet, only the net at its other end offers this one.
-  if (!(await link.count())) {
-    await choose(page, to);
-    await show(page, "Vermögen");
-  }
-  await link.dispatchEvent("click");
-  await settled(page);
-}
-const kinds = [
-  {
-    kind: "Fokus",
-    open: (page: Page) => choose(page, chosen),
-    isOpen: async (page: Page) => {
-      await expect(title(page)).toHaveText(chosen);
-      await expect(wayResult(page)).toHaveCount(0);
-    },
-    lit: async () => [chosen],
+const focus = {
+  open: (page: Page) => choose(page, chosen),
+  isOpen: async (page: Page) => {
+    await expect(title(page)).toHaveText(chosen);
+    await expect(wayResult(page)).toHaveCount(0);
   },
-  {
-    kind: "Weg",
-    open: (page: Page) => openWay(page, chosen, "VöV Rück"),
-    isOpen: async (page: Page) => {
-      await expect(wayResult(page)).toBeVisible();
-      await expect(onWay(page)).toHaveCount(8);
-    },
-    lit: (page: Page) =>
-      onWay(page).evaluateAll((all) =>
-        all.map((el) => el.getAttribute("aria-label")!),
-      ),
+  lit: async () => [chosen],
+};
+const way = {
+  open: (page: Page) => openWay(page, "Vermögen", chosen, "VöV Rück"),
+  isOpen: async (page: Page) => {
+    await expect(wayResult(page)).toBeVisible();
+    await expect(onWay(page)).toHaveCount(8);
   },
-];
+  lit: (page: Page) =>
+    onWay(page).evaluateAll((all) =>
+      all.map((el) => el.getAttribute("aria-label")!),
+    ),
+};
+const kinds = { Fokus: focus, Weg: way };
 const isLeft = async (page: Page) => {
   await expect(title(page)).toHaveText("Beziehungsnetz");
   await expect(wayResult(page)).toHaveCount(0);
@@ -105,8 +86,8 @@ async function faraway(page: Page) {
         at.y > y + 50 &&
         at.y < y + height - 50,
     )
-    .sort(([, a], [, b]) => off(b, from) - off(a, from));
-  expect(off(place, from)).toBeGreaterThan(150);
+    .sort(([, a], [, b]) => gap(b, from) - gap(a, from));
+  expect(gap(place, from)).toBeGreaterThan(150);
   return { name, place };
 }
 test.beforeEach(async ({ page }) => {
@@ -118,7 +99,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto(url);
 });
 
-for (const { kind, open, isOpen, lit } of kinds)
+for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
   test.describe(kind, () => {
     // Half way out the institutions already stand in the sky, but the selection
     // is not left yet. All the way out it is.
@@ -140,7 +121,7 @@ for (const { kind, open, isOpen, lit } of kinds)
           await steps(page, "in", 1, place);
           // Where many stand close, its star is no button for a while.
           const there = (await places(page)).get(name);
-          if (there) seen.push(Math.round(off(there, place)));
+          if (there) seen.push(Math.round(gap(there, place)));
         }
         expect(seen.length).toBeGreaterThan(2);
         expect(Math.max(...seen), name).toBeLessThan(10);
@@ -168,6 +149,33 @@ for (const { kind, open, isOpen, lit } of kinds)
       });
     }
 
+    test("Auch nach der Gesamtansicht öffnet Heranzoomen an der ausgewählten Institution sie wieder", async ({
+      page,
+    }) => {
+      await open(page);
+      // The same as "Gesamtansicht", which a phone only offers without a choice.
+      await page.getByRole("button", { name: /zur Startansicht$/ }).click();
+      await settled(page);
+      await isLeft(page);
+      const place = await selection(page);
+      await steps(page, "in", 5, place);
+      await isOpen(page);
+    });
+
+    test("Anderswo heran, wieder heraus und an der ausgewählten Institution heran: wieder geöffnet", async ({
+      page,
+    }) => {
+      await open(page);
+      await steps(page, "out", 4);
+      const { place } = await faraway(page);
+      await steps(page, "in", 1, place);
+      await isLeft(page);
+      await steps(page, "out", 2);
+      const there = await selection(page);
+      await steps(page, "in", 6, there);
+      await isOpen(page);
+    });
+
     test("Ein wenig heraus und wieder heran löst nichts, wo auch immer", async ({
       page,
     }) => {
@@ -179,7 +187,7 @@ for (const { kind, open, isOpen, lit } of kinds)
       const after = await places(page);
       for (const name of await lit(page)) expect(after.has(name)).toBe(true);
       for (const [name, place] of after)
-        expect(off(before.get(name) ?? place, place), name).toBeLessThan(2);
+        expect(gap(before.get(name) ?? place, place), name).toBeLessThan(2);
       await steps(page, "out", 2);
       const { x, y, width } = (await net(page).boundingBox())!;
       await steps(page, "in", 2, { x: x + width * 0.8, y: y + 120 });
@@ -208,7 +216,7 @@ for (const { kind, open, isOpen, lit } of kinds)
           return old ? [{ x: p.x - old.x, y: p.y - old.y }] : [];
         });
         const [first] = moved;
-        for (const m of moved) expect(off(m, first)).toBeLessThan(1);
+        for (const m of moved) expect(gap(m, first)).toBeLessThan(1);
       }
     });
   });
@@ -216,12 +224,12 @@ for (const { kind, open, isOpen, lit } of kinds)
 test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
   page,
 }) => {
-  await openWay(page, "Sparkasse Saarbrücken", "BBS Saarland");
+  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
   await expect(onWay(page)).toHaveCount(8);
   await steps(page, "out", 4);
   const all = await places(page);
   const place = all.get("SRV GmbH & Co. KG")!;
-  expect(off(place, all.get("Sparkasse Saarbrücken")!)).toBeGreaterThan(70);
+  expect(gap(place, all.get("Sparkasse Saarbrücken")!)).toBeGreaterThan(70);
   await steps(page, "in", 6, place);
   await isLeft(page);
 });
@@ -229,7 +237,7 @@ test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
 test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
   page,
 }) => {
-  await kinds[1].open(page);
+  await way.open(page);
   const { width, height, x, y } = (await net(page).boundingBox())!;
   for (const [u, v] of [
     [0.15, 0.2],
@@ -246,7 +254,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await openWay(page, chosen, "VöV Rück");
+  await way.open(page);
   await steps(page, "out", 9);
   await isLeft(page);
   const place = await selection(page);
@@ -256,5 +264,34 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
     await page.waitForTimeout(60);
   }
   await settled(page);
-  await kinds[1].isOpen(page);
+  await way.isOpen(page);
+});
+
+test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await focus.open(page);
+  await page.getByRole("button", { name: /zur Startansicht$/ }).click();
+  await page.waitForTimeout(250);
+  await steps(page, "out", 1);
+  await steps(page, "in", 6, await selection(page));
+  await focus.isOpen(page);
+});
+
+test("Auch im kleinen Netz: anderswo gelöst, nach der Gesamtansicht wieder zu öffnen", async ({
+  page,
+}) => {
+  await page.goto(`${url}?datenstand=nordlb-2025-12-31`);
+  await choose(page, "SVN");
+  await steps(page, "out", 2);
+  const all = await places(page);
+  const from = all.get("SVN")!;
+  const [place] = [...all.values()].sort((a, b) => gap(b, from) - gap(a, from));
+  await steps(page, "in", 3, place);
+  await isLeft(page);
+  await page.getByRole("button", { name: /zur Startansicht$/ }).click();
+  await settled(page);
+  await steps(page, "in", 4, (await places(page)).get("SVN")!);
+  await expect(title(page)).toHaveText("SVN");
 });

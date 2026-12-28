@@ -61,9 +61,9 @@ Alle übrigen Institutionen stehen von Anfang an blass um die Auswahl, jede gena
 
 Beim Herauszoomen gleiten alle Institutionen an ihren Platz im immer gleichen Himmel. Für den Fokus und den [Weg](#weg) gilt dieselbe Regel:
 
-- **Licht.** Im Himmel leuchten die Institutionen und Linien der Auswahl nur noch etwas heller. Ganz herausgezoomt ist sie aufgehoben.
+- **Licht.** Im Himmel leuchten die Institutionen und Linien der Auswahl nur noch etwas heller. Kurz vor der ganzen Ansicht ist sie aufgehoben.
 - **Anderswo heran.** Stehen die Institutionen schon an ihrem Platz im Himmel, löst Herangehen an anderer Stelle die Auswahl, auch wenn nicht ganz herausgezoomt war. Was unter dem Finger oder der Maus liegt, bleibt dort, und die Karte zeigt dort das normale Netz.
-- **An der Auswahl heran.** Wer an der ausgewählten Institution herangeht, hat die Auswahl wieder, beim Weg den ganzen Weg. An den übrigen Institutionen des Wegs gilt das nicht.
+- **An der Auswahl heran.** Wer an der ausgewählten Institution herangeht, hat die Auswahl wieder, beim Weg den ganzen Weg. An den übrigen Institutionen des Wegs gilt das nicht, soweit sie im Himmel deutlich getrennt davon stehen.
 - **Kleine Bewegungen.** Ein wenig heraus und wieder heran löst nichts, solange das Netz noch nicht in den Himmel übergegangen ist. Schieben löst nie etwas.
 
 „Zurück“ führt auch danach wieder zur Auswahl. Mausrad und Knöpfe zoomen gleitend, zwei Finger unmittelbar.

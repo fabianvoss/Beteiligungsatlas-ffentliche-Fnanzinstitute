@@ -5,7 +5,7 @@
 import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
-import { off, phoneWidth, type Point, type Rect } from "./point.ts";
+import { gap, off, phoneWidth, type Point, type Rect } from "./point.ts";
 import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import { boxOf, direction, neighborsOf, sky, type Sky } from "./sky.ts";
@@ -265,6 +265,8 @@ const hintHeight = 20;
 const nameWidth = 92;
 /** So much closer or further away it counts as zooming, not as a tremble. */
 const tremble = 1.05;
+/** Up to so many pixels away one still zooms at the same place. */
+const reach = 70;
 /** A figure takes the color of its line, a little lighter. */
 const figureColors = Object.fromEntries(
   Object.entries(relationshipColors).map(([kind, color]) => [
@@ -309,15 +311,17 @@ export class Picture {
   private released = false;
   /** Zooming in on the last selection opens it again. */
   private findable = false;
-  /** Where one zooms in, which is settled once until one zooms out again. */
-  private aimed?: "selection" | "elsewhere";
-  private aimedAt: Point = { x: 0, y: 0 };
+  /**
+   * Where one zooms in, and whether that is at the selection. It is settled
+   * once, until one zooms out again or, still in the sky, turns elsewhere.
+   */
+  private aimed?: { at: Point; selection: boolean };
   /** The least zoom before that is settled, the greatest since. */
   private turned = 0;
   /** What a step of the wheel or a button has still left to zoom, and where. */
   private zooming?: { left: number; on: Point; then: number };
   /** The institution that stays under the fingers while one zooms, and where. */
-  private grip?: { id: string; at: Point };
+  private grip?: { id: string; at: Point; closer: boolean };
   /** On the way out to the whole sky. */
   private going = false;
   /** 1 while the net stands around the selection, 0 once it is a mere light. */
@@ -509,13 +513,14 @@ export class Picture {
   }
 
   /**
-   * In multiples of the whole sky: up to where a selection is a mere light in
-   * it, from where on the net stands around it, and where that opens.
+   * In multiples of the whole sky: up to where nothing is selected any more and
+   * where a selection is a mere light in it, from where on the net stands
+   * around it, and where that opens.
    */
   private get zooms() {
     return this.close === 1
-      ? { sky: 1.05, net: 1.5, opens: 1.6 }
-      : { sky: 1.6, net: 3, opens: 5 };
+      ? { left: 1.05, sky: 1.05, net: 1.5, opens: 1.6 }
+      : { left: 1.25, sky: 1.6, net: 3, opens: 5 };
   }
   /** How far the net has left the sky for its place around the selection. */
   private morphAt(k: number) {
@@ -999,19 +1004,29 @@ export class Picture {
     if (this.going) {
       // Stopped on the way out: the selection is gone all the same.
       this.going = false;
-      this.leave();
+      this.glide();
+      this.release();
     }
     const ks = this.fit();
     const k = this.limit(camera.k * factor);
     this.settle(k, from);
-    const { mid, selection } = this;
+    const { mid } = this;
     let x = camera.x + (from.x - mid.x) / camera.k - (to.x - mid.x) / k;
     let y = camera.y + (from.y - mid.y) / camera.k - (to.y - mid.y) / k;
     if (k !== camera.k || active !== this.active) {
-      // What is under the finger stays there, however all of it parts or folds.
-      const drift = this.drift(from, to, k / camera.k, before, { x, y, k });
-      x += drift.x / k;
-      y += drift.y / k;
+      // What is under the finger stays there, however all of it parts or folds,
+      // as told by one institution. The net folds into the sky and comes back
+      // out of it around the selection.
+      const closer = k > camera.k;
+      const id =
+        this.active && (!closer || this.aimed?.selection)
+          ? this.active.id
+          : this.gripped(from, closer, before.stand);
+      this.grip = { id, at: to, closer };
+      const a = before.stand(id),
+        b = this.standing({ x, y, k }).stand(id);
+      x += (b.x - to.x) / k - (a.x - from.x) / camera.k;
+      y += (b.y - to.y) / k - (a.y - from.y) / camera.k;
     }
     const pull = (target: Point, t: number) => {
       x = mix(x, target.x, clamp(t));
@@ -1022,10 +1037,9 @@ export class Picture {
       Math.log(k / start) / (Math.log(end / start) || 1);
     if (k < camera.k) {
       const { zooms } = this;
-      const { opens } = selection ?? { opens: 0 };
       // Zooming out first ends with the whole way in the middle.
-      if (this.active?.way && k >= opens)
-        pull(this.detail(k), part(camera.k, opens));
+      if (this.active?.way && k >= this.active.opens)
+        pull(this.detail(k), part(camera.k, this.active.opens));
       else {
         // Then with the whole sky, but not before the net folds back into it.
         const start = this.active
@@ -1037,11 +1051,11 @@ export class Picture {
     // Zooming in on the selection brings all of it back into the picture.
     else if (
       this.active &&
-      this.aimed === "selection" &&
+      this.aimed?.selection &&
       k > camera.k &&
-      camera.k < selection!.opens
+      camera.k < this.active.opens
     )
-      pull(this.detail(k), part(camera.k, selection!.opens));
+      pull(this.detail(k), part(camera.k, this.active.opens));
     const { left, right, top, bottom } = this.active
       ? this.active.extent
       : this.opened(k)
@@ -1057,110 +1071,82 @@ export class Picture {
    * selection again or leaves it, depending on where one zooms in.
    */
   private settle(k: number, on: Point) {
-    const at = this.aimedAt;
+    if (!this.active && !(this.released && this.findable)) return;
     const zoom = k / this.fit();
-    if (this.released) {
-      if (zoom <= this.zooms.sky) this.aimed = undefined;
-      else if (!this.aimed && this.findable && k > this.camera.k) {
-        this.decide(on, zoom);
-        if (this.aimed === "elsewhere") return;
-        this.released = false;
-        this.report.focused(this.selection!.id);
-      }
-      return;
-    }
-    if (!this.active) return;
     const inSky = (zoom: number) => this.morphAt(zoom * this.fit()) < 0.5;
-    if (
-      zoom < (this.aimed ? this.turned / tremble : this.turned) ||
-      // Still in the sky, one may turn to another place.
-      (this.aimed && inSky(zoom) && Math.hypot(on.x - at.x, on.y - at.y) > 70)
-    )
+    const { aimed } = this;
+    const out = zoom < (aimed ? this.turned / tremble : this.turned);
+    // Still in the sky, one may turn to another place. Close by, a selection
+    // that one has left stays left.
+    const anew = aimed && inSky(zoom) && gap(on, aimed.at) > reach;
+    if (anew || (out && (!aimed || !this.released || inSky(zoom))))
       this.aimAnew(zoom);
     if (this.aimed) this.turned = Math.max(this.turned, zoom);
     else if (zoom > this.turned * tremble) {
-      const left = inSky(this.turned);
-      this.decide(on, zoom);
-      if (left && this.aimed === "elsewhere") {
-        this.leave();
+      // Further out they stand too close to tell which one is meant.
+      if (this.released && zoom <= this.zooms.sky) return;
+      const wasInSky = inSky(this.turned);
+      const selection = this.decide(on, zoom);
+      if (selection && this.released) {
+        this.released = false;
+        this.report.focused(this.selection!.id);
+      } else if (!selection && !this.released && wasInSky) {
+        this.leave(on);
         this.report.focused(undefined);
       }
     }
   }
   private decide(on: Point, zoom: number) {
-    this.aimed = this.isAt(on) ? "selection" : "elsewhere";
-    this.aimedAt = on;
+    const selection = this.isAt(on);
+    this.aimed = { at: on, selection };
     this.turned = zoom;
+    return selection;
   }
 
   private aimAnew(zoom = this.camera.k / this.fit()) {
     this.aimed = undefined;
     this.turned = zoom;
   }
-  /** Only a light of the selection remains, all else glides into the sky. */
-  private leave() {
-    this.glide();
+  /** Only a light of the selection remains, until one zooms in at it. */
+  private release() {
     this.released = this.findable = true;
-    this.aimed = "elsewhere";
+    this.aimAnew();
+  }
+  /** Releases the selection by zooming in here. All glides into the sky. */
+  private leave(at: Point) {
+    this.glide();
+    this.release();
+    this.aimed = { at, selection: false };
   }
   /**
    * Whether a point of the screen is at the selection, and not at another one
-   * that shines with it and stands clearly apart.
+   * that stands clearly apart.
    */
   private isAt(on: Point) {
-    const { id, members } = this.selection!;
     const { stand } = this.standing(this.camera);
-    const off = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-    const at = stand(id);
+    const at = stand(this.selection!.id);
     // A finger is less exact than a mouse.
-    const apart = this.narrow ? 44 : 22;
+    const apart = this.narrow ? 30 : 16;
     return (
-      off(at, on) < 70 &&
-      [...members.keys()].every((id) => {
+      gap(at, on) < reach &&
+      this.ids.every((id) => {
         const other = stand(id);
-        return off(other, on) >= off(at, on) || off(other, at) < apart;
+        return gap(other, on) >= gap(at, on) || gap(other, at) < apart;
       })
     );
   }
   /**
-   * How far what is at `from` would miss `to` when the picture is zoomed by a
-   * factor, as told by the institution next to it. The net folds into the sky
-   * and comes back out of it around the selection.
-   */
-  private drift(
-    from: Point,
-    to: Point,
-    factor: number,
-    before: Standing,
-    camera: Camera,
-  ): Point {
-    const { active, aimed } = this;
-    const id =
-      active && (factor < 1 || aimed === "selection")
-        ? active.id
-        : this.gripped(from, before.stand);
-    this.grip = { id, at: to };
-    const a = before.stand(id),
-      b = this.standing(camera).stand(id);
-    return {
-      x: b.x - to.x - (a.x - from.x) * factor,
-      y: b.y - to.y - (a.y - from.y) * factor,
-    };
-  }
-  /**
    * The institution closest to a point of the screen. In a crowd it stays the
-   * same one while the fingers stay, or the picture would slip away.
+   * same one while the fingers stay and don't turn back, or the picture would
+   * slip away.
    */
-  private gripped(on: Point, stand: Standing["stand"]) {
+  private gripped(on: Point, closer: boolean, stand: Standing["stand"]) {
     const { grip } = this;
-    const far = (id: string) => {
-      const { x, y } = stand(id);
-      return Math.hypot(x - on.x, y - on.y);
-    };
+    const far = (id: string) => gap(stand(id), on);
     if (
-      grip &&
-      Math.hypot(grip.at.x - on.x, grip.at.y - on.y) < 10 &&
-      far(grip.id) < 70
+      grip?.closer === closer &&
+      gap(grip.at, on) < 10 &&
+      far(grip.id) < reach
     )
       return grip.id;
     let best = Infinity,
@@ -1174,6 +1160,7 @@ export class Picture {
 
   private fly(to: Camera) {
     this.zooming = undefined;
+    this.aimAnew(to.k / this.fit());
     const time = still() ? 1 : 1100;
     this.flight = { from: this.camera, to, start: performance.now(), time };
     this.draw();
@@ -1455,11 +1442,10 @@ export class Picture {
     const ks = this.fit();
 
     // Zoomed out, the focus is left and nothing is selected any more.
-    if (this.active && !this.tween && camera.k < ks * this.zooms.sky) {
+    if (this.active && !this.tween && camera.k < ks * this.zooms.left) {
       if (!this.going) this.report.focused(undefined);
       this.going = false;
-      this.released = this.findable = true;
-      this.aimAnew();
+      this.release();
     }
     const { selection, active } = this;
     const ease = (from: number, to: number) => {
@@ -1474,7 +1460,7 @@ export class Picture {
       const elsewhere =
         this.released &&
         (this.findable
-          ? this.aimed === "elsewhere"
+          ? this.aimed?.selection === false
           : camera.k > ks * 2 &&
             Math.hypot(x - this.mid.x, y - this.mid.y) >
               Math.min(width, height) * 0.45);

@@ -79,24 +79,37 @@ for (const [name, view, parts] of [
       expect(found).toEqual([]);
     });
 
-test("Ganz herausgezoomt löst sich ein Weg auf, an jeder seiner Institutionen holt Heranzoomen ihn zurück", async ({
+test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
 }) => {
+  let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],
     ["Land Niedersachsen", "NORD/LB"],
   ] as const)
-    for (const step of [1.05, 1.5])
-      expect(
-        await page.evaluate(
-          async ([size, from, to, foot, step]) => {
-            const map = await window.openMap(size);
-            return map.dissolved(from, to, "assets", foot, step);
-          },
-          [wayScreen(page), from, to, result(page).foot, step] as const,
-        ),
-        `${from} → ${to}, ${step}`,
-      ).toEqual([]);
+    for (const step of [1.05, 1.5]) {
+      const { wrong, apart } = await page.evaluate(
+        async ([size, from, to, foot, step]) => {
+          const map = await window.openMap(size);
+          return map.dissolved(from, to, "assets", foot, step);
+        },
+        [wayScreen(page), from, to, result(page).foot, step] as const,
+      );
+      expect(wrong, `${from} → ${to}, ${step}`).toEqual([]);
+      others += apart - 1;
+    }
+  expect(others).toBeGreaterThan(4);
+});
+
+test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
+  page,
+}) => {
+  const { count, slipped } = await page.evaluate(
+    async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
+    screen(page),
+  );
+  expect(slipped).toEqual([]);
+  expect(count).toBeGreaterThan(1);
 });
 
 for (const count of [undefined, 1300])
