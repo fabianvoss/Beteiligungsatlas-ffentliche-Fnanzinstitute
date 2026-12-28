@@ -49,28 +49,6 @@
       "to": null
     },
     {
-      "id": "rp-bir-satzung",
-      "title": "Satzung des Landkreises Birkenfeld für die Kreissparkasse Birkenfeld (Birkenfelder Landesbank)",
-      "publisher": "Landkreis Birkenfeld",
-      "url": "https://www.landkreis-birkenfeld.de/city_info/display/dokument/show.cfm?id=354251&region_id=310",
-      "version": "2009-07-06",
-      "published": null,
-      "retrieved": "2026-12-28",
-      "from": null,
-      "to": null
-    },
-    {
-      "id": "rp-bir-impressum",
-      "title": "Impressum",
-      "publisher": "Kreissparkasse Birkenfeld",
-      "url": "https://www.ksk-birkenfeld.de/de/home/toolbar/impressum.html",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-28",
-      "from": null,
-      "to": null
-    },
-    {
       "id": "rp-aw-2025",
       "title": "Geschäftsbericht 2025 (Kurzfassung Jahresabschluss)",
       "publisher": "Kreissparkasse Ahrweiler",
@@ -417,7 +395,7 @@
           }
         ]
       },
-      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt."
+      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt; Vollabschluss 2025 im Unternehmensregister gelistet, Abruf durch Sicherheitsabfrage gesperrt. Siehe Recherchenotiz."
     },
     {
       "id": "landkreis-birkenfeld-kreissparkasse-birkenfeld",
@@ -488,7 +466,7 @@
           }
         ]
       },
-      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt."
+      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt; Vollabschluss 2025 im Unternehmensregister gelistet, Abruf durch Sicherheitsabfrage gesperrt. Siehe Recherchenotiz."
     },
     {
       "id": "eifelkreis-bitburg-pruem-kreissparkasse-bitburg-pruem",
@@ -706,7 +684,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 5 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 3 belegte Einzelanteile. Weitere Pakete und unabhängige Prüfung stehen aus.",
+      "reason": "Zwischenstand: 5 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 3 belegte Einzelanteile. Paket 1 unabhängig geprüft und eingearbeitet; weitere Pakete stehen aus.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",
