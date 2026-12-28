@@ -302,6 +302,28 @@
       ]
     },
     {
+      "id": "Auerbach i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10087, Satzart 60",
+          "extract": "09371113 · Auerbach i.d.OPf., St"
+        }
+      ]
+    },
+    {
+      "id": "Augsburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11987, Satzart 40",
+          "extract": "09772 · Augsburg · Augsburg"
+        }
+      ]
+    },
+    {
       "id": "Aurich",
       "land": "ni",
       "evidence": [
@@ -2172,6 +2194,17 @@
       ]
     },
     {
+      "id": "Erbendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10439, Satzart 60",
+          "extract": "09377116 · Erbendorf, St"
+        }
+      ]
+    },
+    {
       "id": "Erding",
       "land": "by",
       "evidence": [
@@ -2205,6 +2238,17 @@
       ]
     },
     {
+      "id": "Erlangen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10923, Satzart 60",
+          "extract": "09562000 · Erlangen"
+        }
+      ]
+    },
+    {
       "id": "Erndtebrück",
       "land": "nw",
       "evidence": [
@@ -2227,6 +2271,17 @@
       ]
     },
     {
+      "id": "Eschenbach i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10248, Satzart 60",
+          "extract": "09374117 · Eschenbach i.d.OPf., St"
+        }
+      ]
+    },
+    {
       "id": "Eschenburg",
       "land": "he",
       "evidence": [
@@ -2245,6 +2300,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4455",
           "extract": "06 · 6 · 36 · 0003 · 003 · Eschwege, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Eslarn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10249, Satzart 60",
+          "extract": "09374118 · Eslarn, M"
         }
       ]
     },
@@ -2381,6 +2447,17 @@
       ]
     },
     {
+      "id": "Floß",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10251, Satzart 60",
+          "extract": "09374121 · Floß, M"
+        }
+      ]
+    },
+    {
       "id": "Forchheim",
       "land": "by",
       "evidence": [
@@ -2498,6 +2575,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3957",
           "extract": "06 · 4 · 40 · 0008 · 008 · Friedberg (Hessen), Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Friedberg (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11969, Satzart 60",
+          "extract": "09771130 · Friedberg, St"
         }
       ]
     },
@@ -2810,6 +2898,17 @@
       ]
     },
     {
+      "id": "Grafenwöhr",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10254, Satzart 60",
+          "extract": "09374124 · Grafenwöhr, St"
+        }
+      ]
+    },
+    {
       "id": "Grasellenbach",
       "land": "he",
       "evidence": [
@@ -3059,6 +3158,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1532",
           "extract": "03 · 1 · 59 · 0016 · 016 · Göttingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Günzburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12103, Satzart 40",
+          "extract": "09774 · Günzburg · Günzburg"
         }
       ]
     },
@@ -3316,6 +3426,17 @@
       ]
     },
     {
+      "id": "Haßfurt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11553, Satzart 40",
+          "extract": "09674 · Haßberge · Haßfurt"
+        }
+      ]
+    },
+    {
       "id": "Heide",
       "land": "sh",
       "evidence": [
@@ -3543,6 +3664,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12725",
           "extract": "12 · 0 · 62 · 0224 · 224 · Herzberg (Elster), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Herzogenaurach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11066, Satzart 60",
+          "extract": "09572132 · Herzogenaurach, St"
         }
       ]
     },
@@ -4295,6 +4427,17 @@
       ]
     },
     {
+      "id": "Krumbach (Schwaben)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12142, Satzart 60",
+          "extract": "09774150 · Krumbach (Schwaben), St"
+        }
+      ]
+    },
+    {
       "id": "Kulmbach",
       "land": "by",
       "evidence": [
@@ -4324,6 +4467,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2908",
           "extract": "05 · 3 · 15 · 0000 · 000 · Köln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Königsberg i.Bay.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11582, Satzart 60",
+          "extract": "09674164 · Königsberg i.Bay., St"
         }
       ]
     },
@@ -4658,6 +4812,17 @@
       ]
     },
     {
+      "id": "Leipheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12144, Satzart 60",
+          "extract": "09774155 · Leipheim, St"
+        }
+      ]
+    },
+    {
       "id": "Leipzig",
       "land": "sn",
       "evidence": [
@@ -4797,6 +4962,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4095",
           "extract": "06 · 5 · 33 · 0009 · 009 · Limburg a. d. Lahn, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Lindau (Bodensee)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12216, Satzart 60",
+          "extract": "09776116 · Lindau (Bodensee), GKSt"
         }
       ]
     },
@@ -5230,6 +5406,17 @@
       ]
     },
     {
+      "id": "Memmingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11947, Satzart 60",
+          "extract": "09764000 · Memmingen"
+        }
+      ]
+    },
+    {
       "id": "Menden (Sauerland)",
       "land": "nw",
       "evidence": [
@@ -5358,6 +5545,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11638, Satzart 40",
           "extract": "09676 · Miltenberg · Miltenberg"
+        }
+      ]
+    },
+    {
+      "id": "Mindelheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12296, Satzart 40",
+          "extract": "09778 · Unterallgäu · Mindelheim"
         }
       ]
     },
@@ -5864,6 +6062,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11239, Satzart 60",
           "extract": "09575153 · Neustadt a.d.Aisch, St"
+        }
+      ]
+    },
+    {
+      "id": "Neustadt a.d.Waldnaab",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10263, Satzart 60",
+          "extract": "09374139 · Neustadt a.d.Waldnaab, St"
         }
       ]
     },
@@ -6561,6 +6770,17 @@
       ]
     },
     {
+      "id": "Pleystein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10267, Satzart 60",
+          "extract": "09374147 · Pleystein, St"
+        }
+      ]
+    },
+    {
       "id": "Plön",
       "land": "sh",
       "evidence": [
@@ -6623,6 +6843,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13206",
           "extract": "12 · 0 · 73 · 0452 · 452 · Prenzlau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pressath",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10269, Satzart 60",
+          "extract": "09374149 · Pressath, St"
         }
       ]
     },
@@ -7320,6 +7551,17 @@
       ]
     },
     {
+      "id": "Schwabmünchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12054, Satzart 60",
+          "extract": "09772200 · Schwabmünchen, St"
+        }
+      ]
+    },
+    {
       "id": "Schwalmstadt",
       "land": "he",
       "evidence": [
@@ -7360,6 +7602,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13213",
           "extract": "12 · 0 · 73 · 5051 · 532 · Schwedt/Oder, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schweinfurt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11343, Satzart 60",
+          "extract": "09662000 · Schweinfurt"
         }
       ]
     },
@@ -8002,6 +8255,17 @@
       ]
     },
     {
+      "id": "Thannhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12151, Satzart 60",
+          "extract": "09774185 · Thannhausen, St"
+        }
+      ]
+    },
+    {
       "id": "Thiersheim",
       "land": "by",
       "evidence": [
@@ -8266,6 +8530,17 @@
       ]
     },
     {
+      "id": "Vohenstrauß",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10278, Satzart 60",
+          "extract": "09374162 · Vohenstrauß, St"
+        }
+      ]
+    },
+    {
       "id": "Vreden",
       "land": "nw",
       "evidence": [
@@ -8306,6 +8581,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3274",
           "extract": "05 · 5 · 70 · 0048 · 048 · Wadersloh"
+        }
+      ]
+    },
+    {
+      "id": "Waidhaus",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10280, Satzart 60",
+          "extract": "09374164 · Waidhaus, M"
         }
       ]
     },
@@ -9021,6 +9307,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2195",
           "extract": "03 · 3 · 57 · 5408 · 057 · Zeven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ziemetshausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12156, Satzart 60",
+          "extract": "09774198 · Ziemetshausen, M"
         }
       ]
     },

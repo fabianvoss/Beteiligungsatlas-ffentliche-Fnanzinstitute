@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–7 geprüft",
-  "gaps": "6 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–7 geprüft, Teilpaket 8 erfasst",
+  "gaps": "Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -784,6 +784,83 @@
       "retrieved": "2026-12-28",
       "to": "2025-12-31",
       "from": "2025-12-31"
+    },
+    {
+      "id": "by-sbo-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Schwaben-Bodensee",
+      "publisher": "Regierung von Schwaben",
+      "url": "https://www.regierung.schwaben.bayern.de/mam/service/veroeff/rabl2024/amtsblatt_rvs_2024_10_-_bf.pdf",
+      "version": "2024-05-03",
+      "published": "2024-06-11",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-sw-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Schweinfurt-Haßberge",
+      "publisher": "Regierung von Unterfranken",
+      "url": "https://www.regierung.unterfranken.bayern.de/mam/Bekanntmachungen/amtsblatt/2017/nr23-17.pdf",
+      "version": "2017-12-12",
+      "published": "2017-12-18",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-erl-zv",
+      "title": "Satzung des Zweckverband Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "publisher": "Stadt Erlangen",
+      "url": "https://erlangen.de/uwao-api/faila/files/bypath/Dokumente/Stadtrecht/259.00_zv_stadt-_und_kreissparkasse.pdf?q=normal&s=list&tn=1",
+      "version": "2017-04-18",
+      "published": "2017-05-15",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-aug-bb23",
+      "title": "Beteiligungsbericht 2023",
+      "publisher": "Stadt Augsburg",
+      "url": "https://www.augsburg.de/fileadmin/user_upload/verwaltungswegweiser/beteiligungsberichte/Beteiligungsbericht_2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-aug-bb21",
+      "title": "Beteiligungsbericht 2020/2021",
+      "publisher": "Stadt Augsburg",
+      "url": "https://www.augsburg.de/fileadmin/user_upload/verwaltungswegweiser/beteiligungsberichte/BB_2020-2021_endg%C3%BCltige_Version.docx.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-sskm-satzung",
+      "title": "Satzung der Stadtsparkasse München",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/40.pdf",
+      "version": "2010-11-24",
+      "published": "2010-12-10",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-es-zv11",
+      "title": "Satzung zur Änderung der Satzung des Zweckverbands Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
+      "publisher": "Regierung der Oberpfalz",
+      "url": "https://www.regierung.oberpfalz.bayern.de/mam/service/regierungsamtsblatt/2011/regierungsamtsblatt_oberpfalz_2011_06.pdf",
+      "version": "2011-01-10",
+      "published": "2011-05-16",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -9686,6 +9763,1227 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 9954, Satzart 60",
             "extract": "09277145 · Simbach a.Inn, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schwaben-bodensee",
+      "short": "Sparkasse Schwaben-Bodensee",
+      "name": "Sparkasse Schwaben-Bodensee",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 23 · PDF-S. 1",
+          "extract": "Sparkasse Schwaben-Bodensee · Memmingen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Memmingen",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 23 · PDF-S. 1",
+            "extract": "Sparkasse Schwaben-Bodensee · Memmingen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-schwaben-bodensee",
+      "short": "Zweckverband Sparkasse Schwaben-Bodensee",
+      "name": "Zweckverband Sparkasse Schwaben-Bodensee",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 2 · S. 91 (PDF-S. 3)",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Günzburg-Krumbach mit der Sparkasse Schwaben-Bodensee umgebildeten Sparkasse Schwaben-Bodensee."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Memmingen",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 2 Abs. 2 · S. 91 (PDF-S. 3)",
+            "extract": "Er hat seinen Sitz in den Städten Memmingen, Augsburg, Lindau (Bodensee), Günzburg, Krumbach (Schwaben), Mindelheim und Schwabmünchen; seine Geschäftsstelle ist in der Stadt Memmingen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-augsburg",
+      "short": "Landkreis Augsburg",
+      "name": "Landkreis Augsburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Augsburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Augsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11987, Satzart 40",
+            "extract": "09772 · Augsburg · Augsburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-unterallgaeu",
+      "short": "Landkreis Unterallgäu",
+      "name": "Landkreis Unterallgäu",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Unterallgäu"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mindelheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12296, Satzart 40",
+            "extract": "09778 · Unterallgäu · Mindelheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-memmingen",
+      "short": "Stadt Memmingen",
+      "name": "Stadt Memmingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Memmingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Memmingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11947, Satzart 60",
+            "extract": "09764000 · Memmingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lindau-bodensee",
+      "short": "Stadt Lindau (Bodensee)",
+      "name": "Stadt Lindau (Bodensee)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Lindau (Bodensee)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lindau (Bodensee)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12216, Satzart 60",
+            "extract": "09776116 · Lindau (Bodensee), GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-guenzburg",
+      "short": "Landkreis Günzburg",
+      "name": "Landkreis Günzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Günzburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Günzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12103, Satzart 40",
+            "extract": "09774 · Günzburg · Günzburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-lindau-bodensee",
+      "short": "Landkreis Lindau (Bodensee)",
+      "name": "Landkreis Lindau (Bodensee)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Lindau (Bodensee)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lindau (Bodensee)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12197, Satzart 40",
+            "extract": "09776 · Lindau (Bodensee) · Lindau (Bodensee)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-guenzburg",
+      "short": "Stadt Günzburg",
+      "name": "Stadt Günzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Günzburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Günzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12135, Satzart 60",
+            "extract": "09774135 · Günzburg, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwabmuenchen",
+      "short": "Stadt Schwabmünchen",
+      "name": "Stadt Schwabmünchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Schwabmünchen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwabmünchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12054, Satzart 60",
+            "extract": "09772200 · Schwabmünchen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-krumbach-schwaben",
+      "short": "Stadt Krumbach (Schwaben)",
+      "name": "Stadt Krumbach (Schwaben)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Krumbach (Schwaben)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Krumbach (Schwaben)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12142, Satzart 60",
+            "extract": "09774150 · Krumbach (Schwaben), St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-leipheim",
+      "short": "Stadt Leipheim",
+      "name": "Stadt Leipheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Leipheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Leipheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12144, Satzart 60",
+            "extract": "09774155 · Leipheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mindelheim",
+      "short": "Stadt Mindelheim",
+      "name": "Stadt Mindelheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Mindelheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mindelheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12346, Satzart 60",
+            "extract": "09778173 · Mindelheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-thannhausen",
+      "short": "Stadt Thannhausen",
+      "name": "Stadt Thannhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Thannhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Thannhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12151, Satzart 60",
+            "extract": "09774185 · Thannhausen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-ziemetshausen",
+      "short": "Markt Ziemetshausen",
+      "name": "Markt Ziemetshausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sbo-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Markt Ziemetshausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ziemetshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12156, Satzart 60",
+            "extract": "09774198 · Ziemetshausen, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schweinfurt-hassberge",
+      "short": "Sparkasse Schweinfurt-Haßberge",
+      "name": "Sparkasse Schweinfurt-Haßberge",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 101 · PDF-S. 3",
+          "extract": "Sparkasse Schweinfurt-Haßberge · Schweinfurt · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schweinfurt",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 101 · PDF-S. 3",
+            "extract": "Sparkasse Schweinfurt-Haßberge · Schweinfurt · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-schweinfurt-hassberge",
+      "short": "Zweckverband Sparkasse Schweinfurt-Haßberge",
+      "name": "Zweckverband Sparkasse Schweinfurt-Haßberge",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-sw-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 14",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Ostunterfranken mit der Kreis- und Städt. Sparkasse Schweinfurt umgebildeten Sparkasse Schweinfurt-Haßberge."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Schweinfurt",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 14",
+            "extract": "Er hat seinen Sitz in der kreisfreien Stadt Schweinfurt und in der Stadt Haßfurt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-schweinfurt",
+      "short": "Landkreis Schweinfurt",
+      "name": "Landkreis Schweinfurt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sw-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 14",
+          "extract": "der Landkreis Schweinfurt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schweinfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11778, Satzart 40",
+            "extract": "09678 · Schweinfurt · Schweinfurt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hassberge",
+      "short": "Landkreis Haßberge",
+      "name": "Landkreis Haßberge",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sw-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 14",
+          "extract": "der Landkreis Haßberge"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Haßfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11553, Satzart 40",
+            "extract": "09674 · Haßberge · Haßfurt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schweinfurt",
+      "short": "Stadt Schweinfurt",
+      "name": "Stadt Schweinfurt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sw-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 14",
+          "extract": "die kreisfreie Stadt Schweinfurt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schweinfurt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11343, Satzart 60",
+            "extract": "09662000 · Schweinfurt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-koenigsberg-i-bay",
+      "short": "Stadt Königsberg i.Bay.",
+      "name": "Stadt Königsberg i.Bay.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sw-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 14",
+          "extract": "die Stadt Königsberg i.Bay."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Königsberg i.Bay.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11582, Satzart 60",
+            "extract": "09674164 · Königsberg i.Bay., St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "short": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "name": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 44 · PDF-S. 1",
+          "extract": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach · Erlangen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erlangen",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 44 · PDF-S. 1",
+            "extract": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach · Erlangen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "short": "Zweckverband Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "name": "Zweckverband Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-erl-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 2",
+          "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Höchstadt a. d. Aisch und der Stadt- und Kreissparkasse Erlangen umgebildeten Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Erlangen",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in Erlangen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-erlangen",
+      "short": "Stadt Erlangen",
+      "name": "Stadt Erlangen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erl-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Erlangen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erlangen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10923, Satzart 60",
+            "extract": "09562000 · Erlangen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-erlangen-hoechstadt",
+      "short": "Landkreis Erlangen-Höchstadt",
+      "name": "Landkreis Erlangen-Höchstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erl-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "der Landkreis Erlangen-Höchstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erlangen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11028, Satzart 40",
+            "extract": "09572 · Erlangen-Höchstadt · Erlangen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-herzogenaurach",
+      "short": "Stadt Herzogenaurach",
+      "name": "Stadt Herzogenaurach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-erl-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Herzogenaurach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Herzogenaurach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11066, Satzart 60",
+            "extract": "09572132 · Herzogenaurach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-augsburg",
+      "short": "Stadtsparkasse Augsburg",
+      "name": "Stadtsparkasse Augsburg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 36 · PDF-S. 1",
+          "extract": "Stadtsparkasse Augsburg · Augsburg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Augsburg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 36 · PDF-S. 1",
+            "extract": "Stadtsparkasse Augsburg · Augsburg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-augsburg",
+      "short": "Zweckverband Stadtsparkasse Augsburg-Friedberg",
+      "name": "Zweckverband Stadtsparkasse Augsburg-Friedberg",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-aug-bb23",
+          "location": "S. 273 (PDF-S. 273)",
+          "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Stadtsparkasse Augsburg."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Augsburg",
+        "evidence": [
+          {
+            "source": "by-aug-bb23",
+            "location": "S. 273 (PDF-S. 273)",
+            "extract": "Firmensitz: Halderstraße 1-5 86150 Augsburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-augsburg",
+      "short": "Stadt Augsburg",
+      "name": "Stadt Augsburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-aug-bb23",
+          "location": "S. 273 (PDF-S. 273)",
+          "extract": "Stadt Augsburg · 80,00 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Augsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11938, Satzart 60",
+            "extract": "09761000 · Augsburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-friedberg-bayern",
+      "short": "Stadt Friedberg",
+      "name": "Stadt Friedberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-aug-bb23",
+          "location": "S. 273 (PDF-S. 273)",
+          "extract": "Stadt Friedberg · 20,00 %"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Friedberg (Bayern)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11969, Satzart 60",
+            "extract": "09771130 · Friedberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadtsparkasse-muenchen",
+      "short": "Stadtsparkasse München",
+      "name": "Stadtsparkasse München",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 5 · PDF-S. 1",
+          "extract": "Stadtsparkasse München · München · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-sskm-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Die Sparkasse hat ihren Sitz in der Landeshauptstadt München."
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-sskm-satzung",
+            "location": "§ 3 · PDF-S. 1",
+            "extract": "Die Sparkasse ist ein kommunales Wirtschaftsunternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-muenchen",
+      "short": "Landeshauptstadt München",
+      "name": "Landeshauptstadt München",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-sskm-satzung",
+          "location": "§ 2 Abs. 2 · PDF-S. 1",
+          "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist die Landeshauptstadt München."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8623, Satzart 60",
+            "extract": "09162000 · München, Landeshauptstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-eschenbach-neustadt-vohenstrauss",
+      "short": "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß",
+      "name": "Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 271 · PDF-S. 7",
+          "extract": "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß · Neustadt · SVB",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-landtag-2017",
+          "location": "Nr. 23 · PDF-S. 5",
+          "extract": "Vereinigte Sparkassen Eschenbach i. d. OPf., Neustadt a. d. Waldnaab, Vohenstrauß"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Waldnaab",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 271 · PDF-S. 7",
+            "extract": "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß · Neustadt · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "short": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
+      "name": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "Nr. 23 · PDF-S. 5",
+          "extract": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.Opf., Neustadt a.d. Waldnaab, Vohenstrauß"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-neustadt-a-d-waldnaab",
+      "short": "Landkreis Neustadt a.d.Waldnaab",
+      "name": "Landkreis Neustadt a.d.Waldnaab",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Landkreis Neustadt a.d.Waldnaab"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Waldnaab",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10223, Satzart 40",
+            "extract": "09374 · Neustadt a.d.Waldnaab · Neustadt a.d.Waldnaab"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-auerbach-i-d-opf",
+      "short": "Stadt Auerbach i.d.OPf.",
+      "name": "Stadt Auerbach i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Auerbach i.d.OPf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Auerbach i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10087, Satzart 60",
+            "extract": "09371113 · Auerbach i.d.OPf., St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eschenbach-i-d-opf",
+      "short": "Stadt Eschenbach i.d.OPf.",
+      "name": "Stadt Eschenbach i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Eschenbach i.d.OPf."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eschenbach i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10248, Satzart 60",
+            "extract": "09374117 · Eschenbach i.d.OPf., St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-eslarn",
+      "short": "Markt Eslarn",
+      "name": "Markt Eslarn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Marktgemeinde Eslarn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eslarn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10249, Satzart 60",
+            "extract": "09374118 · Eslarn, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-erbendorf",
+      "short": "Stadt Erbendorf",
+      "name": "Stadt Erbendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Erbendorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Erbendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10439, Satzart 60",
+            "extract": "09377116 · Erbendorf, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-floss",
+      "short": "Markt Floß",
+      "name": "Markt Floß",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Marktgemeinde Floß"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Floß",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10251, Satzart 60",
+            "extract": "09374121 · Floß, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-grafenwoehr",
+      "short": "Stadt Grafenwöhr",
+      "name": "Stadt Grafenwöhr",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Grafenwöhr"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Grafenwöhr",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10254, Satzart 60",
+            "extract": "09374124 · Grafenwöhr, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-a-d-waldnaab",
+      "short": "Stadt Neustadt a.d.Waldnaab",
+      "name": "Stadt Neustadt a.d.Waldnaab",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Neustadt a.d.Waldnaab"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neustadt a.d.Waldnaab",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10263, Satzart 60",
+            "extract": "09374139 · Neustadt a.d.Waldnaab, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pleystein",
+      "short": "Stadt Pleystein",
+      "name": "Stadt Pleystein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Pleystein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pleystein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10267, Satzart 60",
+            "extract": "09374147 · Pleystein, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pressath",
+      "short": "Stadt Pressath",
+      "name": "Stadt Pressath",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Pressath"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pressath",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10269, Satzart 60",
+            "extract": "09374149 · Pressath, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-vohenstrauss",
+      "short": "Stadt Vohenstrauß",
+      "name": "Stadt Vohenstrauß",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Stadt Vohenstrauß"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vohenstrauß",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10278, Satzart 60",
+            "extract": "09374162 · Vohenstrauß, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-waidhaus",
+      "short": "Markt Waidhaus",
+      "name": "Markt Waidhaus",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-es-zv11",
+          "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+          "extract": "Marktgemeinde Waidhaus"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waidhaus",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10280, Satzart 60",
+            "extract": "09374164 · Waidhaus, M"
           }
         ]
       }
@@ -19010,6 +20308,1256 @@
         "evidence": []
       },
       "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-schwaben-bodensee-mitglied-svb",
+      "source": "sparkasse-schwaben-bodensee",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 23 · PDF-S. 1",
+            "extract": "Sparkasse Schwaben-Bodensee · Memmingen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-schwaben-bodensee-sparkasse-schwaben-bodensee",
+      "source": "zv-sparkasse-schwaben-bodensee",
+      "target": "sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 2 · S. 91 (PDF-S. 3)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Günzburg-Krumbach mit der Sparkasse Schwaben-Bodensee umgebildeten Sparkasse Schwaben-Bodensee."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-schwaben-bodensee-mitglied-svb",
+      "source": "zv-sparkasse-schwaben-bodensee",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 2 · S. 91 (PDF-S. 3)",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Günzburg-Krumbach mit der Sparkasse Schwaben-Bodensee umgebildeten Sparkasse Schwaben-Bodensee."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-augsburg-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "landkreis-augsburg",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Augsburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3013,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Augsburg · 30,13 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-unterallgaeu-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "landkreis-unterallgaeu",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Unterallgäu"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1651,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Unterallgäu · 16,51 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-memmingen-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-memmingen",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Memmingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1486,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Memmingen · 14,86 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lindau-bodensee-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-lindau-bodensee",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Lindau (Bodensee)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 792,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Lindau (Bodensee) · 7,92 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-guenzburg-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "landkreis-guenzburg",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Günzburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 634,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Günzburg · 6,34 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-lindau-bodensee-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "landkreis-lindau-bodensee",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Lindau (Bodensee)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 622,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Lindau (Bodensee) · 6,22 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-guenzburg-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-guenzburg",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Günzburg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 612,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Günzburg · 6,12 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwabmuenchen-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-schwabmuenchen",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Schwabmünchen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 431,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Schwabmünchen · 4,31 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-krumbach-schwaben-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-krumbach-schwaben",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Krumbach (Schwaben)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 276,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Krumbach (Schwaben) · 2,76 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-leipheim-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-leipheim",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Leipheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 180,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Leipheim · 1,80 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mindelheim-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-mindelheim",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Mindelheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 165,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Mindelheim · 1,65 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-thannhausen-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "stadt-thannhausen",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Thannhausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 83,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 8",
+            "extract": "die Stadt Thannhausen · 0,83 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-ziemetshausen-mitglied-zv-sparkasse-schwaben-bodensee",
+      "source": "markt-ziemetshausen",
+      "target": "zv-sparkasse-schwaben-bodensee",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Markt Ziemetshausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 55,
+        "evidence": [
+          {
+            "source": "by-sbo-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 8",
+            "extract": "der Markt Ziemetshausen · 0,55 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schweinfurt-hassberge-mitglied-svb",
+      "source": "sparkasse-schweinfurt-hassberge",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 101 · PDF-S. 3",
+            "extract": "Sparkasse Schweinfurt-Haßberge · Schweinfurt · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-schweinfurt-hassberge-sparkasse-schweinfurt-hassberge",
+      "source": "zv-sparkasse-schweinfurt-hassberge",
+      "target": "sparkasse-schweinfurt-hassberge",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 14",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Ostunterfranken mit der Kreis- und Städt. Sparkasse Schweinfurt umgebildeten Sparkasse Schweinfurt-Haßberge."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-schweinfurt-hassberge-mitglied-svb",
+      "source": "zv-sparkasse-schweinfurt-hassberge",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 14",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Sparkasse Ostunterfranken mit der Kreis- und Städt. Sparkasse Schweinfurt umgebildeten Sparkasse Schweinfurt-Haßberge."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-schweinfurt-mitglied-zv-sparkasse-schweinfurt-hassberge",
+      "source": "landkreis-schweinfurt",
+      "target": "zv-sparkasse-schweinfurt-hassberge",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 14",
+            "extract": "der Landkreis Schweinfurt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 4052,
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 16",
+            "extract": "der Landkreis Schweinfurt · 40,52 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-hassberge-mitglied-zv-sparkasse-schweinfurt-hassberge",
+      "source": "landkreis-hassberge",
+      "target": "zv-sparkasse-schweinfurt-hassberge",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 14",
+            "extract": "der Landkreis Haßberge"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2722,
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 16",
+            "extract": "der Landkreis Haßberge · 27,22 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schweinfurt-mitglied-zv-sparkasse-schweinfurt-hassberge",
+      "source": "stadt-schweinfurt",
+      "target": "zv-sparkasse-schweinfurt-hassberge",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 14",
+            "extract": "die kreisfreie Stadt Schweinfurt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2668,
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 16",
+            "extract": "die Stadt Schweinfurt · 26,68 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-koenigsberg-i-bay-mitglied-zv-sparkasse-schweinfurt-hassberge",
+      "source": "stadt-koenigsberg-i-bay",
+      "target": "zv-sparkasse-schweinfurt-hassberge",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 14",
+            "extract": "die Stadt Königsberg i.Bay."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 558,
+        "evidence": [
+          {
+            "source": "by-sw-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 16",
+            "extract": "die Stadt Königsberg i.Bay. · 5,58 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-erlangen-hoechstadt-herzogenaurach-mitglied-svb",
+      "source": "sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 44 · PDF-S. 1",
+            "extract": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach · Erlangen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "source": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "target": "sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Höchstadt a. d. Aisch und der Stadt- und Kreissparkasse Erlangen umgebildeten Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach-mitglied-svb",
+      "source": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Aufgabe des Zweckverbands ist nach Maßgabe des Sparkassengesetzes die Trägerschaft der durch die Vereinigung der Kreissparkasse Höchstadt a. d. Aisch und der Stadt- und Kreissparkasse Erlangen umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-erlangen-mitglied-zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "source": "stadt-erlangen",
+      "target": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Erlangen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 6300,
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Erlangen · 63,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-erlangen-hoechstadt-mitglied-zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "source": "landkreis-erlangen-hoechstadt",
+      "target": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Erlangen-Höchstadt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Landkreis Erlangen-Höchstadt · 30,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-herzogenaurach-mitglied-zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "source": "stadt-herzogenaurach",
+      "target": "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Herzogenaurach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 700,
+        "evidence": [
+          {
+            "source": "by-erl-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 6",
+            "extract": "Stadt Herzogenaurach · 7,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-augsburg-mitglied-svb",
+      "source": "sparkasse-augsburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 36 · PDF-S. 1",
+            "extract": "Stadtsparkasse Augsburg · Augsburg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-augsburg-sparkasse-augsburg",
+      "source": "zv-sparkasse-augsburg",
+      "target": "sparkasse-augsburg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-aug-bb23",
+            "location": "S. 273 (PDF-S. 273)",
+            "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Stadtsparkasse Augsburg."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-augsburg-mitglied-svb",
+      "source": "zv-sparkasse-augsburg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-aug-bb23",
+            "location": "S. 273 (PDF-S. 273)",
+            "extract": "Aufgabe des Zweckverbandes ist nach Maßgabe des Sparkassengesetzes die Trägerschaft für die Stadtsparkasse Augsburg."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-augsburg-mitglied-zv-sparkasse-augsburg",
+      "source": "stadt-augsburg",
+      "target": "zv-sparkasse-augsburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-aug-bb23",
+            "location": "S. 273 (PDF-S. 273)",
+            "extract": "Stadt Augsburg · 80,00 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 8000,
+        "evidence": [
+          {
+            "source": "by-aug-bb21",
+            "location": "PDF-S. 188",
+            "extract": "Stadt Augsburg: 80 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-friedberg-bayern-mitglied-zv-sparkasse-augsburg",
+      "source": "stadt-friedberg-bayern",
+      "target": "zv-sparkasse-augsburg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-aug-bb23",
+            "location": "S. 273 (PDF-S. 273)",
+            "extract": "Stadt Friedberg · 20,00 %"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "by-aug-bb21",
+            "location": "PDF-S. 188",
+            "extract": "Stadt Friedberg: 20 v.H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-muenchen-stadtsparkasse-muenchen",
+      "source": "stadt-muenchen",
+      "target": "stadtsparkasse-muenchen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-sskm-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist die Landeshauptstadt München."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "stadtsparkasse-muenchen-mitglied-svb",
+      "source": "stadtsparkasse-muenchen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 5 · PDF-S. 1",
+            "extract": "Stadtsparkasse München · München · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-muenchen-mitglied-svb",
+      "source": "stadt-muenchen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-sskm-satzung",
+            "location": "§ 2 Abs. 2 · PDF-S. 1",
+            "extract": "Kommunale Trägerkörperschaft (Art. 4 SpkG) der Sparkasse ist die Landeshauptstadt München."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-eschenbach-neustadt-vohenstrauss-mitglied-svb",
+      "source": "sparkasse-eschenbach-neustadt-vohenstrauss",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 271 · PDF-S. 7",
+            "extract": "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß · Neustadt · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-eschenbach-neustadt-vohenstrauss-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "target": "sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "Nr. 23 · PDF-S. 5",
+            "extract": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.Opf., Neustadt a.d. Waldnaab, Vohenstrauß"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-eschenbach-neustadt-vohenstrauss-mitglied-svb",
+      "source": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "Nr. 23 · PDF-S. 5",
+            "extract": "Zweckverband Vereinigte Sparkassen Eschenbach i.d.Opf., Neustadt a.d. Waldnaab, Vohenstrauß"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-neustadt-a-d-waldnaab-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "landkreis-neustadt-a-d-waldnaab",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Landkreis Neustadt a.d.Waldnaab"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1404,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Landkreis Neustadt a.d.Waldnaab · 14,04 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-auerbach-i-d-opf-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-auerbach-i-d-opf",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Auerbach i.d.OPf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1323,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Auerbach i.d.OPf. · 13,23 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eschenbach-i-d-opf-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-eschenbach-i-d-opf",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Eschenbach i.d.OPf."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1323,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Eschenbach i.d.OPf. · 13,23 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-eslarn-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "markt-eslarn",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Eslarn"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 212,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Eslarn · 2,12 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-erbendorf-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-erbendorf",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Erbendorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 693,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Erbendorf · 6,93 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-floss-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "markt-floss",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Floß"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 693,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Floß · 6,93 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-grafenwoehr-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-grafenwoehr",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Grafenwöhr"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 662,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Grafenwöhr · 6,62 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neustadt-a-d-waldnaab-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-neustadt-a-d-waldnaab",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Neustadt a.d.Waldnaab"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1110,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Neustadt a.d.Waldnaab · 11,10 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pleystein-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-pleystein",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Pleystein"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 212,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Pleystein · 2,12 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pressath-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-pressath",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Pressath"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 882,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Pressath · 8,82 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-vohenstrauss-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "stadt-vohenstrauss",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Vohenstrauß"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1274,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Stadt Vohenstrauß · 12,74 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-waidhaus-mitglied-zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "source": "markt-waidhaus",
+      "target": "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Waidhaus"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 212,
+        "evidence": [
+          {
+            "source": "by-es-zv11",
+            "location": "§ 10 Abs. 2 · S. 80 (PDF-S. 2)",
+            "extract": "Marktgemeinde Waidhaus · 2,12 %"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -19020,7 +21568,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "49 von 55 Sparkassen erfasst und unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "55 von 55 Sparkassen erfasst, davon 49 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -19355,7 +21903,53 @@
         "landkreis-rottal-inn",
         "stadt-eggenfelden",
         "stadt-pfarrkirchen",
-        "stadt-simbach-a-inn"
+        "stadt-simbach-a-inn",
+        "sparkasse-schwaben-bodensee",
+        "zv-sparkasse-schwaben-bodensee",
+        "landkreis-augsburg",
+        "landkreis-unterallgaeu",
+        "stadt-memmingen",
+        "stadt-lindau-bodensee",
+        "landkreis-guenzburg",
+        "landkreis-lindau-bodensee",
+        "stadt-guenzburg",
+        "stadt-schwabmuenchen",
+        "stadt-krumbach-schwaben",
+        "stadt-leipheim",
+        "stadt-mindelheim",
+        "stadt-thannhausen",
+        "markt-ziemetshausen",
+        "sparkasse-schweinfurt-hassberge",
+        "zv-sparkasse-schweinfurt-hassberge",
+        "landkreis-schweinfurt",
+        "landkreis-hassberge",
+        "stadt-schweinfurt",
+        "stadt-koenigsberg-i-bay",
+        "sparkasse-erlangen-hoechstadt-herzogenaurach",
+        "zv-sparkasse-erlangen-hoechstadt-herzogenaurach",
+        "stadt-erlangen",
+        "landkreis-erlangen-hoechstadt",
+        "stadt-herzogenaurach",
+        "sparkasse-augsburg",
+        "zv-sparkasse-augsburg",
+        "stadt-augsburg",
+        "stadt-friedberg-bayern",
+        "stadtsparkasse-muenchen",
+        "stadt-muenchen",
+        "sparkasse-eschenbach-neustadt-vohenstrauss",
+        "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+        "landkreis-neustadt-a-d-waldnaab",
+        "stadt-auerbach-i-d-opf",
+        "stadt-eschenbach-i-d-opf",
+        "markt-eslarn",
+        "stadt-erbendorf",
+        "markt-floss",
+        "stadt-grafenwoehr",
+        "stadt-neustadt-a-d-waldnaab",
+        "stadt-pleystein",
+        "stadt-pressath",
+        "stadt-vohenstrauss",
+        "markt-waidhaus"
       ],
       "evidence": [
         {
