@@ -131,3 +131,13 @@ Der tatsächliche Abruf des Rhein-Nahe-Abschlusses 2025 endet bei der Sicherheit
 Paket 3 fachlich abgenommen und eingearbeitet; keine Teilaktivierung. Nächster Schritt Paket 4 (Südpfalz, Südwestpfalz, Trier, Vorderpfalz, Westerwald-Sieg).
 
 Technische Zwischenstandsprüfung: Die neue belegte SVRP-Kapitalquote der KSK Kusel erweitert bereits das aktive Regionalverbandsnetz. Der bisherige Testfall „Ohne Glied dazwischen gibt es nichts auszublenden“ verwendet deshalb ein unverändertes Prüfziel mit synthetischer direkter 4,47-%-Beteiligung; die echte S-International-Saar-Pfalz-Quote von 4,47 % bleibt separat exakt geprüft. Keine Änderung der Berechnungslogik.
+
+## Paket 4 – laufender Erfassungsstand
+
+Primärquellen bereits identifiziert (noch nicht eingearbeitet):
+
+- Südpfalz: [Jahresabschluss 2025](https://www.sparkasse-suedpfalz.de/content/dam/myif/spk-suedliche-weinstrasse-landau/work/dokumente/suew/jahresbericht.pdf?stref=textbox), [Satzung 13.03.2026](https://ol.wittich.de/titel/132/ausgabe/12/2026/artikel/00000000000052520214-OL-132-2026-12-12-0), ältere [Nachhaltigkeitserklärung 2023](https://www.sparkasse-suedpfalz.de/content/dam/myif/spk-suedliche-weinstrasse-landau/work/dokumente/ihre-sparkasse/nachhaltigkeit/Nachhaltigkeitsbericht-2023.pdf?n=true). Sechs Mitglieder, 2025er Einzelanteil noch am Seitenbild prüfen.
+- Südwestpfalz: [Geschäftsbericht 2025](https://www.sparkasse-suedwestpfalz.de/content/dam/myif/spk-suedwestpfalz/work/dokumente/pdf/geschaeftsberichte/Gesch%C3%A4ftsbericht%202025.pdf?n=true), PDF-S.19 4,7 % SVRP, S.36 Träger aus Landkreis Südwestpfalz und Stadt Zweibrücken (nicht Stadt Pirmasens); [Verbandsordnung](https://www.lksuedwestpfalz.de/pdf/kreishandbuch/904.pdf?cid=hg) §2 und §11/12, 83/17.
+- Trier: [Geschäftsbericht 2025](https://www.sparkasse-trier.de/content/dam/myif/spk-trier/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsbericht%202025.pdf?n=true), PDF-S.3 Träger Landkreis Trier-Saarburg und Stadt Trier; S.49 6,62 % SVRP. Verbandsanteile noch zu ermitteln.
+- Vorderpfalz: [Stadtratsbeschluss Speyer 2013](https://buergerinfo.speyer.de/getfile.php?id=21961&type=do), PDF-S.4 Anteilsquoten 29,8/46,9/5,9/17,4 und [Bankmitteilung 2024](https://www.sparkasse-vorderpfalz.de/de/home/ihre-sparkasse/pressecenter/details.html?news=z5vuug2vqs) bestätigt Mitglieder. Aktuelle Satzungsfassung und Kapitalquote rechercherieren.
+- Westerwald-Sieg: [Verbandsordnung 2015](https://kreis-altenkirchen.de/media/custom/2154_278_1.PDF?1487322436=), §§1–2 und §11/13 gleichgeteilte Haftung/Überschüsse; [Beteiligungsbericht 2025](https://www.kreis-altenkirchen.de/media/custom/2333_5306_1.PDF?1765881294=), PDF-S.24. 2025er Regionalquote noch offen.
