@@ -151,7 +151,7 @@ for (const part of split(60, 5))
   });
 
 for (const [step, part] of [1.05, 1.5].flatMap((step) =>
-  split(6, 30).map((part) => [step, part] as const),
+  split(6, 40).map((part) => [step, part] as const),
 ))
   test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part.part + 1}`, async ({
     page,

@@ -148,8 +148,9 @@ export function surroundingNet(
   // Every one has room for its name. Around the neighbors more, theirs stand
   // beside them.
   // They stand closer than that yet, so all of them first move outward, the
-  // further the more there are.
-  const apart = Math.max(1.6, ids.length / 600);
+  // further the more there are. With too little of that, they take many rounds
+  // to push each other outward.
+  const apart = Math.max(1.6, ids.length / 450);
   points.forEach((p, i) => {
     if (held[i]) return;
     const inside = Math.hypot(x[i] / a, y[i] / b);
