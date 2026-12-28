@@ -16,7 +16,7 @@ Niemand ist an sich selbst beteiligt: Hält eine Tochter Anteile an ihrer Mutter
 
 ## Vermögen
 
-Die bisherige Rechnung durch Multiplikation mit den Endpunkten aus ADR-0007, neu mit einem Unterschied: Was ein Treuhänder hält, zählt beim Treugeber. Die Ansicht nennt, dass die Zahl ein rechnerischer Anteil ist und kein Anspruch auf Auszahlung.
+Die bisherige Rechnung durch Multiplikation mit den Endpunkten aus ADR-0007, neu mit einem Unterschied: Was ein Treuhänder hält, zählt beim Treugeber. Wechselseitige Beteiligungen rechnet die Ansicht seit dem 28.12.2026 zu Ende, die Regeln stehen in [ADR-0011](0011-wechselseitige-beteiligungen.md). Die Ansicht nennt, dass die Zahl ein rechnerischer Anteil ist und kein Anspruch auf Auszahlung.
 
 „mindestens“ steht auch dort, wo rechnerisch nichts mehr dazukommen kann, etwa beim Land Baden-Württemberg an der Austria Beteiligung: Sein weiterer Weg führt über Landesbeteiligungen BW, deren Anteil als eigener Endpunkt im Netz steht. „mindestens“ heißt dort nur, dass das Land auch auf diesem Weg beteiligt ist, nicht dass ein Anteil fehlt.
 
