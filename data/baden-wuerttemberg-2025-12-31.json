@@ -1,0 +1,1622 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-29",
+  "scope": "Baden-Württemberg – Paket 1, 3 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "gaps": "Zwei Trägerlisten nur aus älterer Registertext-Wiedergabe; drei aktuelle SVBW-Quoten sowie individuelle Mehrträger-Gewinnschlüssel offen. Restliche Institute und Förderer/Versicherer offen.",
+  "sources": [
+    {
+      "id": "bw-dsgv-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-svbw-satzung",
+      "title": "Satzung des Sparkassenverbands Baden-Württemberg, Änderung vom 21.07.2020",
+      "publisher": "Sparkassenverband Baden-Württemberg",
+      "url": "https://www.sv-bw.de/fileadmin/verband/dateien/publikationen/rechtliche-grundlagen/SVBW_Satzung_21-07-2020-22.07.2020-SEBINGER.PDF",
+      "version": "2020-07-21",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-spg-31",
+      "title": "Sparkassengesetz für Baden-Württemberg, § 31",
+      "publisher": "Land Baden-Württemberg",
+      "url": "https://www.landesrecht-bw.de/bsbw/?docId=jlr-NNLBW00007BDENN00000000054&query=JURISLINK%3A%22SparkG+BW+%C2%A7+31%22",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-rei-impressum",
+      "title": "Impressum",
+      "publisher": "Bezirkssparkasse Reichenau",
+      "url": "https://www.spk-reichenau.de/de/home/toolbar/impressum.html?n=true&stref=footer",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-rei-ja-2024",
+      "title": "Jahresabschluss 2024 (öffentliche Registertext-Wiedergabe, nicht Originaldokument)",
+      "publisher": "Bezirkssparkasse Reichenau / handelsregister.ai",
+      "url": "https://handelsregister.ai/de/o/bezirkssparkasse-reichenau-3ab4eeb6b2e54b8f9b122d88cfc2efb8",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-rei-allensbach",
+      "title": "Mitteilungsblatt Nr. 41 vom 15.10.2021",
+      "publisher": "Gemeinde Allensbach",
+      "url": "https://www.gemeinde-allensbach.de/fileadmin/Dateien/Website/Dateien/Mitteilungsblatt/2021/Nr._41_vom_15.10.2021.pdf",
+      "version": "2021-10-15",
+      "published": "2021-10-15",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-heg-2025",
+      "title": "Geschäftsbericht mit Lagebericht 2025",
+      "publisher": "Sparkasse Hegau-Bodensee",
+      "url": "https://www.sparkasse-hegau-bodensee.de/content/dam/myif/spk-hegau-bodensee/work/dokumente/pdf/preise-leistungen/Geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-sig-impressum",
+      "title": "Impressum",
+      "publisher": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen",
+      "url": "https://www.ksk-sigmaringen.de/de/home/toolbar/impressum.html?n=true&stref=footer",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sig-ja-2024",
+      "title": "Jahresabschluss 2024 (öffentliche Registertext-Wiedergabe, nicht Originaldokument)",
+      "publisher": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen / Fusionbase",
+      "url": "https://fusionbase.com/de/data/organization/364465966c1c9a5e806698fb1a3617e6/Hohenzollerische%20Landesbank%20Kreissparkasse%20Sigmaringen",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "gemeindeverzeichnis-gv100ad-2025",
+      "title": "Gemeindeverzeichnis-Informationssystem GV100AD, Gebietsstand 31.12.2025",
+      "publisher": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "bezirkssparkasse-reichenau",
+      "short": "Bezirkssparkasse Reichenau",
+      "name": "Bezirkssparkasse Reichenau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 261 · PDF-S. 6",
+          "extract": "Bezirkssparkasse Reichenau · Reichenau · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Reichenau",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 261 · PDF-S. 6",
+            "extract": "Bezirkssparkasse Reichenau · Reichenau · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8152, Satzart 60",
+            "extract": "08335066 · Reichenau"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-rei-impressum",
+            "location": "Herausgeber",
+            "extract": "Bezirkssparkasse Reichenau Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hegau-bodensee",
+      "short": "Sparkasse Hegau-Bodensee",
+      "name": "Sparkasse Hegau-Bodensee",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 132 · PDF-S. 3",
+          "extract": "Hegau-Bodensee · Singen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Singen (Hohentwiel)",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 132 · PDF-S. 3",
+            "extract": "Hegau-Bodensee · Singen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8153, Satzart 60",
+            "extract": "08335075 · Singen (Hohentwiel), Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "short": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen",
+      "name": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 243 · PDF-S. 6",
+          "extract": "Hohenzollerische Landesbk. Keisspark. Sigmaringen · Sigmaringen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Sigmaringen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 243 · PDF-S. 6",
+            "extract": "Hohenzollerische Landesbk. Keisspark. Sigmaringen · Sigmaringen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8609, Satzart 60",
+            "extract": "08437104 · Sigmaringen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-sig-impressum",
+            "location": "Herausgeber",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen Anstalt des Öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-allensbach",
+      "short": "Gemeinde Allensbach",
+      "name": "Gemeinde Allensbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8139, Satzart 60",
+          "extract": "08335002 · Allensbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Allensbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8139, Satzart 60",
+            "extract": "08335002 · Allensbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-reichenau",
+      "short": "Gemeinde Reichenau",
+      "name": "Gemeinde Reichenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8152, Satzart 60",
+          "extract": "08335066 · Reichenau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Reichenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8152, Satzart 60",
+            "extract": "08335066 · Reichenau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-singen-hohentwiel",
+      "short": "Stadt Singen (Hohentwiel)",
+      "name": "Stadt Singen (Hohentwiel)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8153, Satzart 60",
+          "extract": "08335075 · Singen (Hohentwiel), Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Singen (Hohentwiel)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8153, Satzart 60",
+            "extract": "08335075 · Singen (Hohentwiel), Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-radolfzell-am-bodensee",
+      "short": "Stadt Radolfzell am Bodensee",
+      "name": "Stadt Radolfzell am Bodensee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8151, Satzart 60",
+          "extract": "08335063 · Radolfzell am Bodensee, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Radolfzell am Bodensee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8151, Satzart 60",
+            "extract": "08335063 · Radolfzell am Bodensee, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-stockach",
+      "short": "Stadt Stockach",
+      "name": "Stadt Stockach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8155, Satzart 60",
+          "extract": "08335079 · Stockach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stockach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8155, Satzart 60",
+            "extract": "08335079 · Stockach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bodman-ludwigshafen",
+      "short": "Gemeinde Bodman-Ludwigshafen",
+      "name": "Gemeinde Bodman-Ludwigshafen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8160, Satzart 60",
+          "extract": "08335098 · Bodman-Ludwigshafen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bodman-Ludwigshafen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8160, Satzart 60",
+            "extract": "08335098 · Bodman-Ludwigshafen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eigeltingen",
+      "short": "Gemeinde Eigeltingen",
+      "name": "Gemeinde Eigeltingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8141, Satzart 60",
+          "extract": "08335021 · Eigeltingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eigeltingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8141, Satzart 60",
+            "extract": "08335021 · Eigeltingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gaienhofen",
+      "short": "Gemeinde Gaienhofen",
+      "name": "Gemeinde Gaienhofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8143, Satzart 60",
+          "extract": "08335025 · Gaienhofen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gaienhofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8143, Satzart 60",
+            "extract": "08335025 · Gaienhofen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-moos",
+      "short": "Gemeinde Moos",
+      "name": "Gemeinde Moos",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8148, Satzart 60",
+          "extract": "08335055 · Moos"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Moos",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8148, Satzart 60",
+            "extract": "08335055 · Moos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muehlingen",
+      "short": "Gemeinde Mühlingen",
+      "name": "Gemeinde Mühlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8149, Satzart 60",
+          "extract": "08335057 · Mühlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8149, Satzart 60",
+            "extract": "08335057 · Mühlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oehningen",
+      "short": "Gemeinde Öhningen",
+      "name": "Gemeinde Öhningen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8150, Satzart 60",
+          "extract": "08335061 · Öhningen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Öhningen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8150, Satzart 60",
+            "extract": "08335061 · Öhningen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-orsingen-nenzingen",
+      "short": "Gemeinde Orsingen-Nenzingen",
+      "name": "Gemeinde Orsingen-Nenzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8161, Satzart 60",
+          "extract": "08335099 · Orsingen-Nenzingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Orsingen-Nenzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8161, Satzart 60",
+            "extract": "08335099 · Orsingen-Nenzingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rielasingen-worblingen",
+      "short": "Gemeinde Rielasingen-Worblingen",
+      "name": "Gemeinde Rielasingen-Worblingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8162, Satzart 60",
+          "extract": "08335100 · Rielasingen-Worblingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rielasingen-Worblingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8162, Satzart 60",
+            "extract": "08335100 · Rielasingen-Worblingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-steisslingen",
+      "short": "Gemeinde Steißlingen",
+      "name": "Gemeinde Steißlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8154, Satzart 60",
+          "extract": "08335077 · Steißlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Steißlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8154, Satzart 60",
+            "extract": "08335077 · Steißlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-volkertshausen",
+      "short": "Gemeinde Volkertshausen",
+      "name": "Gemeinde Volkertshausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8157, Satzart 60",
+          "extract": "08335081 · Volkertshausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Volkertshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8157, Satzart 60",
+            "extract": "08335081 · Volkertshausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hohenfels",
+      "short": "Gemeinde Hohenfels",
+      "name": "Gemeinde Hohenfels",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8158, Satzart 60",
+          "extract": "08335096 · Hohenfels"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hohenfels",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8158, Satzart 60",
+            "extract": "08335096 · Hohenfels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-sigmaringen",
+      "short": "Landkreis Sigmaringen",
+      "name": "Landkreis Sigmaringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8582, Satzart 40",
+          "extract": "08437 · Sigmaringen · Sigmaringen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sigmaringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8582, Satzart 40",
+            "extract": "08437 · Sigmaringen · Sigmaringen"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "bezirkssparkasse-reichenau-mitglied-svbw",
+      "source": "bezirkssparkasse-reichenau",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 261 · PDF-S. 6",
+            "extract": "Bezirkssparkasse Reichenau · Reichenau · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Stichtagsbezogener Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; ältere Quoten nicht fortgeschrieben. Siehe Recherchenotiz."
+    },
+    {
+      "id": "sparkasse-hegau-bodensee-mitglied-svbw",
+      "source": "sparkasse-hegau-bodensee",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 132 · PDF-S. 3",
+            "extract": "Hegau-Bodensee · Singen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 144,
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "Höhe des Kapitalanteils […] Sparkassenverband Baden-Württemberg, Stuttgart · 1,44 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Kapitalanteil laut Anhang; Stammkapitalarten in § 3 Abs. 2 der SVBW-Satzung können unterschiedliche Stichtage haben. Keine Hochrechnung auf andere Klassen oder Ausschüttungsquoten."
+    },
+    {
+      "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen-mitglied-svbw",
+      "source": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 243 · PDF-S. 6",
+            "extract": "Hohenzollerische Landesbk. Keisspark. Sigmaringen · Sigmaringen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Stichtagsbezogener Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; ältere Quoten nicht fortgeschrieben. Siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-allensbach-bezirkssparkasse-reichenau",
+      "source": "gemeinde-allensbach",
+      "target": "bezirkssparkasse-reichenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-rei-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse sind die Gemeinden Allensbach und Reichenau.",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "bw-rei-allensbach",
+            "location": "PDF-S. 11",
+            "extract": "als aktuelle Vertreter der Trägergemeinden"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel. Vollständige aktuelle Satzung/2025er Originalabschluss nicht zugänglich; Trägerschaft aus älterer Registertext-Wiedergabe, siehe Notiz."
+    },
+    {
+      "id": "gemeinde-allensbach-mitglied-svbw",
+      "source": "gemeinde-allensbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-rei-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse sind die Gemeinden Allensbach und Reichenau.",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "bw-rei-allensbach",
+            "location": "PDF-S. 11",
+            "extract": "als aktuelle Vertreter der Trägergemeinden"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-reichenau-bezirkssparkasse-reichenau",
+      "source": "gemeinde-reichenau",
+      "target": "bezirkssparkasse-reichenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-rei-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse sind die Gemeinden Allensbach und Reichenau.",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "bw-rei-allensbach",
+            "location": "PDF-S. 11",
+            "extract": "als aktuelle Vertreter der Trägergemeinden"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel. Vollständige aktuelle Satzung/2025er Originalabschluss nicht zugänglich; Trägerschaft aus älterer Registertext-Wiedergabe, siehe Notiz."
+    },
+    {
+      "id": "gemeinde-reichenau-mitglied-svbw",
+      "source": "gemeinde-reichenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-rei-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse sind die Gemeinden Allensbach und Reichenau.",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "bw-rei-allensbach",
+            "location": "PDF-S. 11",
+            "extract": "als aktuelle Vertreter der Trägergemeinden"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-singen-hohentwiel-sparkasse-hegau-bodensee",
+      "source": "stadt-singen-hohentwiel",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "stadt-singen-hohentwiel-mitglied-svbw",
+      "source": "stadt-singen-hohentwiel",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-radolfzell-am-bodensee-sparkasse-hegau-bodensee",
+      "source": "stadt-radolfzell-am-bodensee",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+      "source": "stadt-radolfzell-am-bodensee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-stockach-sparkasse-hegau-bodensee",
+      "source": "stadt-stockach",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "stadt-stockach-mitglied-svbw",
+      "source": "stadt-stockach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Singen, Radolfzell und Stockach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bodman-ludwigshafen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-bodman-ludwigshafen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Bodman-Ludwigshafen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-bodman-ludwigshafen-mitglied-svbw",
+      "source": "gemeinde-bodman-ludwigshafen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Bodman-Ludwigshafen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eigeltingen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-eigeltingen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Eigeltingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-eigeltingen-mitglied-svbw",
+      "source": "gemeinde-eigeltingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Eigeltingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gaienhofen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-gaienhofen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Gaienhofen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-gaienhofen-mitglied-svbw",
+      "source": "gemeinde-gaienhofen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Gaienhofen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-moos-sparkasse-hegau-bodensee",
+      "source": "gemeinde-moos",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Moos",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-moos-mitglied-svbw",
+      "source": "gemeinde-moos",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Moos",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muehlingen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-muehlingen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Mühlingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-muehlingen-mitglied-svbw",
+      "source": "gemeinde-muehlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Mühlingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oehningen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-oehningen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Öhningen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-oehningen-mitglied-svbw",
+      "source": "gemeinde-oehningen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Öhningen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-orsingen-nenzingen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-orsingen-nenzingen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Orsingen-Nenzingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-orsingen-nenzingen-mitglied-svbw",
+      "source": "gemeinde-orsingen-nenzingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Orsingen-Nenzingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rielasingen-worblingen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-rielasingen-worblingen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Rielasingen-Worblingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-rielasingen-worblingen-mitglied-svbw",
+      "source": "gemeinde-rielasingen-worblingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Rielasingen-Worblingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-steisslingen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-steisslingen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Steißlingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-steisslingen-mitglied-svbw",
+      "source": "gemeinde-steisslingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Steißlingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-volkertshausen-sparkasse-hegau-bodensee",
+      "source": "gemeinde-volkertshausen",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Volkertshausen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-volkertshausen-mitglied-svbw",
+      "source": "gemeinde-volkertshausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Träger der Sparkasse sind […] die Gemeinden […] Volkertshausen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hohenfels-sparkasse-hegau-bodensee",
+      "source": "gemeinde-hohenfels",
+      "target": "sparkasse-hegau-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Ebenfalls zu den Trägern gehört die nicht zum Geschäftsbezirk gehörende Gemeinde Hohenfels.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-spg-31",
+          "location": "§ 31 Abs. 6",
+          "extract": "Bei Sparkassen mit mehreren Trägern kann der Überschuss […] nach dem in der Satzung bestimmten Verhältnis an die Träger abgeführt werden"
+        }
+      ],
+      "open": "Verhältnis der Ansprüche nach § 31 Abs. 6 SpG in individueller Sparkassensatzung; kein belegter Kapital-/Gewinnschlüssel."
+    },
+    {
+      "id": "gemeinde-hohenfels-mitglied-svbw",
+      "source": "gemeinde-hohenfels",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-heg-2025",
+            "location": "Lagebericht · PDF-S. 3",
+            "extract": "Ebenfalls zu den Trägern gehört die nicht zum Geschäftsbezirk gehörende Gemeinde Hohenfels.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "landkreis-sigmaringen-hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "source": "landkreis-sigmaringen",
+      "target": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-sig-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse ist der Landkreis Sigmaringen.",
+            "asOf": "2024-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true,
+      "open": " Vollständige aktuelle Satzung/2025er Originalabschluss nicht zugänglich; Trägerschaft aus älterer Registertext-Wiedergabe, siehe Notiz."
+    },
+    {
+      "id": "landkreis-sigmaringen-mitglied-svbw",
+      "source": "landkreis-sigmaringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-sig-ja-2024",
+            "location": "Lagebericht, Grundlagen (Registertext-Wiedergabe)",
+            "extract": "Träger der Sparkasse ist der Landkreis Sigmaringen.",
+            "asOf": "2024-12-31"
+          }
+        ]
+      },
+      "context": []
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Baden-Württemberg",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "50 SVBW-Sparkassen am 31.12.2025",
+      "reason": "3 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "institutions": [
+        "bezirkssparkasse-reichenau",
+        "sparkasse-hegau-bodensee",
+        "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+        "gemeinde-allensbach",
+        "gemeinde-reichenau",
+        "stadt-singen-hohentwiel",
+        "stadt-radolfzell-am-bodensee",
+        "stadt-stockach",
+        "gemeinde-bodman-ludwigshafen",
+        "gemeinde-eigeltingen",
+        "gemeinde-gaienhofen",
+        "gemeinde-moos",
+        "gemeinde-muehlingen",
+        "gemeinde-oehningen",
+        "gemeinde-orsingen-nenzingen",
+        "gemeinde-rielasingen-worblingen",
+        "gemeinde-steisslingen",
+        "gemeinde-volkertshausen",
+        "gemeinde-hohenfels",
+        "landkreis-sigmaringen"
+      ],
+      "evidence": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 261 · PDF-S. 6",
+          "extract": "Bezirkssparkasse Reichenau · Reichenau · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

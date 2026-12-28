@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": [
     {
       "id": "gemeindeverzeichnis-2025",
@@ -100,6 +100,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3995",
           "extract": "06 · 5 · 31 · 0001 · 001 · Allendorf (Lumda), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Allensbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8139, Satzart 60",
+          "extract": "08335002 · Allensbach"
         }
       ]
     },
@@ -1072,6 +1083,17 @@
       ]
     },
     {
+      "id": "Bodman-Ludwigshafen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8160, Satzart 60",
+          "extract": "08335098 · Bodman-Ludwigshafen"
+        }
+      ]
+    },
+    {
       "id": "Bogen",
       "land": "by",
       "evidence": [
@@ -2018,6 +2040,17 @@
       ]
     },
     {
+      "id": "Eigeltingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8141, Satzart 60",
+          "extract": "08335021 · Eigeltingen"
+        }
+      ]
+    },
+    {
       "id": "Einbeck",
       "land": "ni",
       "evidence": [
@@ -2685,6 +2718,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
           "extract": "09777129 · Füssen, St"
+        }
+      ]
+    },
+    {
+      "id": "Gaienhofen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8143, Satzart 60",
+          "extract": "08335025 · Gaienhofen"
         }
       ]
     },
@@ -3807,6 +3851,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10898, Satzart 60",
           "extract": "09479127 · Hohenberg a.d.Eger, St"
+        }
+      ]
+    },
+    {
+      "id": "Hohenfels",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8158, Satzart 60",
+          "extract": "08335096 · Hohenfels"
         }
       ]
     },
@@ -5637,6 +5692,17 @@
       ]
     },
     {
+      "id": "Moos",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8148, Satzart 60",
+          "extract": "08335055 · Moos"
+        }
+      ]
+    },
+    {
       "id": "Moosburg a.d.Isar",
       "land": "by",
       "evidence": [
@@ -5743,6 +5809,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3895",
           "extract": "06 · 4 · 38 · 0008 · 008 · Mühlheim am Main, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mühlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8149, Satzart 60",
+          "extract": "08335057 · Mühlingen"
         }
       ]
     },
@@ -6418,6 +6495,17 @@
       ]
     },
     {
+      "id": "Orsingen-Nenzingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8161, Satzart 60",
+          "extract": "08335099 · Orsingen-Nenzingen"
+        }
+      ]
+    },
+    {
       "id": "Oschersleben (Bode)",
       "land": "st",
       "evidence": [
@@ -6902,6 +6990,17 @@
       ]
     },
     {
+      "id": "Radolfzell am Bodensee",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8151, Satzart 60",
+          "extract": "08335063 · Radolfzell am Bodensee, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Rahden",
       "land": "nw",
       "evidence": [
@@ -7034,6 +7133,17 @@
       ]
     },
     {
+      "id": "Reichenau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8152, Satzart 60",
+          "extract": "08335066 · Reichenau"
+        }
+      ]
+    },
+    {
       "id": "Reinheim",
       "land": "he",
       "evidence": [
@@ -7107,6 +7217,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3239",
           "extract": "05 · 5 · 66 · 0076 · 076 · Rheine, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rielasingen-Worblingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8162, Satzart 60",
+          "extract": "08335100 · Rielasingen-Worblingen"
         }
       ]
     },
@@ -7793,6 +7914,22 @@
       ]
     },
     {
+      "id": "Sigmaringen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8609, Satzart 60",
+          "extract": "08437104 · Sigmaringen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8582, Satzart 40",
+          "extract": "08437 · Sigmaringen · Sigmaringen"
+        }
+      ]
+    },
+    {
       "id": "Simbach a.Inn",
       "land": "by",
       "evidence": [
@@ -7811,6 +7948,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 5298, Satzart 60",
           "extract": "07140144 · Simmern/ Hunsrück, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Singen (Hohentwiel)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8153, Satzart 60",
+          "extract": "08335075 · Singen (Hohentwiel), Stadt"
         }
       ]
     },
@@ -8046,6 +8194,17 @@
       ]
     },
     {
+      "id": "Steißlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8154, Satzart 60",
+          "extract": "08335077 · Steißlingen"
+        }
+      ]
+    },
+    {
       "id": "Stemmen",
       "land": "ni",
       "evidence": [
@@ -8075,6 +8234,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1795",
           "extract": "03 · 2 · 56 · 0030 · 030 · Steyerberg, Flecken"
+        }
+      ]
+    },
+    {
+      "id": "Stockach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8155, Satzart 60",
+          "extract": "08335079 · Stockach, Stadt"
         }
       ]
     },
@@ -8537,6 +8707,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10278, Satzart 60",
           "extract": "09374162 · Vohenstrauß, St"
+        }
+      ]
+    },
+    {
+      "id": "Volkertshausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8157, Satzart 60",
+          "extract": "08335081 · Volkertshausen"
         }
       ]
     },
@@ -9384,6 +9565,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3662",
           "extract": "06 · 4 · 31 · 0022 · 022 · Zwingenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Öhningen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8150, Satzart 60",
+          "extract": "08335061 · Öhningen"
         }
       ]
     }
