@@ -320,3 +320,9 @@ Alle sechs DSGV-Ranglisteneinträge und 34 Gewinnanteile amtlich unabhängig bes
 Fünf andere SVB-Klassenpaare aus Paket 8 und der Eschenbacher Verbandssitz bleiben offen; gezielte Quellen- und kommunale Nachsuche ohne belastbare neue Belege, keine vollständige Register- oder Amtsblattauswertung. Keine Sicherheitsabfrage umgangen.
 
 55 von 55 Sparkassen unabhängig geprüft und eingearbeitet, insgesamt 203 Gewinnanteile und 218 neue bayerische Ortsbelege. Nächster Schritt: getrennte sachliche Pakete LfA/BayernLabo/BB/MBG, BayernLB-Töchter und VKB nach #34/#1, danach Aktivierung, Gesamtprüfung und technische Abnahme. Keine Teilaktivierung.
+
+## Paket 9: Förderinstitute – Zwischenstand
+
+- LfA: [Geschäftsbericht 2025](https://geschaeftsbericht2025.lfa.de/wp-content/uploads/2026/04/LfA_Geschaeftsbericht_2025.pdf), direkt geprüft, PDF-S. 40 bestätigt Rechtsform, Sitz München und Freistaat als Gewährträger. PDF-S. 46/87 belegt BayBG 23,5 % und PDF-S. 87 BGG 18,7 % unmittelbar. Keine Garantie als Kapitalbeteiligung erfassen.
+- BayernLabo: rechtlich unselbstständige Anstalt innerhalb der BayernLB, Art. 19 BayLaBG sowie BayernLB Nachhaltigkeitsbericht 2025 PDF-S. 80. Entsprechend WIBank organisatorische Zuordnung statt Kapitalquote; Sitz München (amtliches Impressum der BayernLabo).
+- SVB [Jahresabschluss 2025](https://www.lobbyregister.bundestag.de/media/dc/1e/868821/Jahresabschluss-2025-SVB.pdf), PDF-S. 91: BayBG 9,35 % und BGG 4,63 %; diese unmittelbaren Beteiligungen sind nicht mit den getrennten SVB-Stammkapitalklassen der Sparkassen zu verwechseln. Weitere Gesellschafter und Bürgschaftsbank-Struktur werden geprüft.
