@@ -16,6 +16,8 @@ import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
 export type View = "direct" | "influence" | "assets";
+/** Every so many-th institution, dealt out to so many parts, and which part this is. */
+export type Part = { every: number; parts: number; part: number };
 export type Survey = {
   width: number;
   height: number;
@@ -169,6 +171,10 @@ async function open({ width, height, count }: Survey) {
 
   return {
     ids: full.institutions.map((n) => n.id),
+    some: ({ every, parts, part }: Part) =>
+      full.institutions
+        .map((n) => n.id)
+        .filter((_, i) => i % (every * parts) === every * part),
     /** Every net of these institutions in a view. */
     nets(ids: string[], view: View) {
       const found: string[] = [];
