@@ -507,9 +507,9 @@ export class Picture {
           to,
           texts,
         };
-      } else if (raised && !this.active) {
-        // Without a selection the head of the page is lower. What is under the
-        // finger stays there all the same.
+      } else if (raised && this.grip && !this.active) {
+        // Left by zooming, the selection takes a line of the head with it. What
+        // is under the finger stays there all the same.
         const { camera } = this;
         const home = this.home();
         const free = Math.max(
@@ -1140,9 +1140,11 @@ export class Picture {
       // What is under the finger stays there while the net around a selection
       // folds into the sky or comes back out of it, as told by one institution.
       const closer = k > camera.k;
+      // Stopped on the way out, the selection stays where it is as well.
+      const own = this.active ?? (closer ? undefined : active);
       const { id, within } =
-        this.active && (!closer || this.aimed?.selection)
-          ? { id: this.active.id, within: reach }
+        own && (!closer || this.aimed?.selection)
+          ? { id: own.id, within: reach }
           : this.gripped(from, closer, before.stand);
       this.grip = { id, within, at: to, closer };
       const a = before.stand(id),
