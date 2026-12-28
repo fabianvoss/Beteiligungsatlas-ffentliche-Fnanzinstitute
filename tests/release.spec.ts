@@ -5,12 +5,14 @@ import {
   back,
   choose,
   fingers,
+  freeze,
   net,
   onWay,
   openWay,
   phone,
   settled,
   title,
+  useClock,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -254,16 +256,20 @@ test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
 test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
+  await useClock(page);
+  await page.goto(url);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await way.open(page);
   await steps(page, "out", 9);
   await isLeft(page);
   const place = await selection(page);
   // One step follows the other while the net still comes out of the sky.
+  await freeze(page);
   for (let i = 0; i < 8; i++) {
     await zoom(page, "in", place);
-    await page.waitForTimeout(60);
+    await page.clock.runFor(60);
   }
+  await page.clock.resume();
   await settled(page);
   await way.isOpen(page);
 });
@@ -271,11 +277,17 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
 test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen", async ({
   page,
 }) => {
+  await useClock(page);
+  await page.goto(url);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await focus.open(page);
+  await freeze(page);
   await page.getByRole("button", { name: /zur Startansicht$/ }).click();
-  await page.waitForTimeout(250);
-  await steps(page, "out", 1);
+  // Part of the way out into the sky.
+  await page.clock.runFor(250);
+  await zoom(page, "out");
+  await page.clock.resume();
+  await settled(page);
   await steps(page, "in", 6, await selection(page));
   await focus.isOpen(page);
 });

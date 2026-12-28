@@ -92,6 +92,18 @@ export const toggleFilters = (page: Page) =>
   page.getByTitle("Beziehungen filtern").click();
 
 /**
+ * Puts the time of the page into the test's hands, which has to happen before it
+ * loads. Until `freeze` it passes as usual.
+ */
+export const useClock = (page: Page) => page.clock.install({ time: 0 });
+/**
+ * Stops the time of the page. From here on only `page.clock.runFor` moves it, so
+ * a movement is caught at the same point on every machine. It goes on with
+ * `page.clock.resume`, without which the net never comes to rest.
+ */
+export const freeze = (page: Page) => page.clock.pauseAt(10 * 60_000);
+
+/**
  * Waits until the net has come to rest. A movement may start only with the frame
  * after the click.
  */
