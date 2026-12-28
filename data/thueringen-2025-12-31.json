@@ -388,6 +388,18 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "helaba-he-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht des Landes Hessen 2025",
+      "publisher": "Hessisches Ministerium der Finanzen",
+      "url": "https://finanzen.hessen.de/sites/finanzen.hessen.de/files/2026-12/beteiligungsbericht_des_landes_hessen_2025.pdf#page=129",
+      "version": "2025-12-31",
+      "published": "2026-12-18",
+      "retrieved": "2026-12-21",
+      "from": "2025-12-31",
+      "to": "2025-12-31",
+      "announcement": "https://finanzen.hessen.de/presse/hessens-beteiligungen-erwirtschaften-2025-rund-zwei-milliarden-euro"
     }
   ],
   "institutions": [
@@ -2855,12 +2867,24 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Die Beteiligungsliste nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Jahresabschluss 2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "value": "Die Beteiligungsliste nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Jahresabschluss 2025 ohne eigenen Stand und gilt zum Stichtag. Sie bezieht sich laut Fußnote auf das Nettokapital (ohne eigene und eingezogene Anteile). Der Beteiligungsbericht 2025 des Landes Hessen nennt 512.000 Euro und 5,14 % vom gezeichneten Kapital; auf dieses beziehen sich auch die Quoten von Helaba und SV Leben.",
         "evidence": [
           {
             "source": "th-tab-gb",
             "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65",
             "extract": "Unmittelbare Beteiligung 5,2",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "th-tab-gb",
+            "location": "Beteiligungsliste an anderen Unternehmen · PDF-S. 65 · Fußnote",
+            "extract": "in Prozent vom Nettokapital (Gesamtkapital abzgl. eigener bzw. eingezogener Anteile)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218",
+            "extract": "Thüringer Aufbaubank 512.000,00 5,14",
             "asOf": "2025-12-31"
           }
         ]
@@ -3037,13 +3061,40 @@
         "value": true,
         "evidence": [
           {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218",
+            "extract": "SV Sparkassen Lebensversicherung 409.600,00 4,11",
+            "asOf": "2025-12-31"
+          },
+          {
             "source": "th-mbg-gesellschafter",
             "location": "Gesellschafter",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft, Stuttgart"
           }
         ]
       },
-      "open": "Die Quote ist in keiner gelesenen Unterlage genannt; die Gesellschafterliste trägt kein Datum."
+      "capital": {
+        "value": "40960000",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218",
+            "extract": "SV Sparkassen Lebensversicherung 409.600,00 4,11",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 411,
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218",
+            "extract": "SV Sparkassen Lebensversicherung 409.600,00 4,11",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-mittelthueringen-htsb",

@@ -1,0 +1,226 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-27",
+  "basis": "DSGV-Sparkassenrangliste 2025: alle Institute mit Verbandskürzel SGVHT und Sitz in Hessen. Gegenprobe: Mitgliedssparkassen im Jahresbericht 2025 des SGVHT (Stand 12.02.2026) und Strukturschaubild vom Januar 2026, beide mit 30 hessischen Sparkassen nach der Fusion von Darmstadt und Dieburg zum 01.01.2026.",
+  "sources": ["st-dsgv-rangliste-2025", "th-spk-liste", "th-sgvht-struktur"],
+  "entries": [
+    {
+      "id": "frankfurter-sparkasse",
+      "rank": 6,
+      "name": "Frankfurter Sparkasse",
+      "seat": "Frankfurt am Main",
+      "status": "erfasst"
+    },
+    {
+      "id": "nassauische-sparkasse",
+      "rank": 12,
+      "name": "Nassauische Sparkasse",
+      "seat": "Wiesbaden",
+      "status": "erfasst"
+    },
+    {
+      "id": "taunus-sparkasse",
+      "rank": 52,
+      "name": "Taunus-Sparkasse",
+      "seat": "Bad Homburg v.d.H.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-darmstadt",
+      "rank": 62,
+      "name": "Stadt- und Kreis-Sparkasse Darmstadt",
+      "seat": "Darmstadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "kasseler-sparkasse",
+      "rank": 65,
+      "name": "Kasseler Sparkasse",
+      "seat": "Kassel",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-oberhessen",
+      "rank": 68,
+      "name": "Sparkasse Oberhessen",
+      "seat": "Friedberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hanau",
+      "rank": 73,
+      "name": "Sparkasse Hanau",
+      "seat": "Hanau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-marburg-biedenkopf",
+      "rank": 99,
+      "name": "Sparkasse Marburg-Biedenkopf",
+      "seat": "Marburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-langen-seligenstadt",
+      "rank": 109,
+      "name": "Sparkasse Langen-Seligenstadt",
+      "seat": "Seligenstadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-fulda",
+      "rank": 117,
+      "name": "Sparkasse Fulda",
+      "seat": "Fulda",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-gross-gerau",
+      "rank": 126,
+      "name": "Kreissparkasse Groß-Gerau",
+      "seat": "Groß-Gerau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-dieburg",
+      "rank": 162,
+      "name": "Sparkasse Dieburg",
+      "seat": "Groß-Umstadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-wetzlar",
+      "rank": 183,
+      "name": "Sparkasse Wetzlar",
+      "seat": "Wetzlar",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-giessen",
+      "rank": 194,
+      "name": "Sparkasse Gießen",
+      "seat": "Gießen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-schwalm-eder",
+      "rank": 198,
+      "name": "Kreissparkasse Schwalm-Eder",
+      "seat": "Melsungen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-waldeck-frankenberg",
+      "rank": 200,
+      "name": "Sparkasse Waldeck-Frankenberg",
+      "seat": "Korbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-starkenburg",
+      "rank": 206,
+      "name": "Sparkasse Starkenburg",
+      "seat": "Heppenheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bensheim",
+      "rank": 221,
+      "name": "Sparkasse Bensheim",
+      "seat": "Bensheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bad-hersfeld-rotenburg",
+      "rank": 223,
+      "name": "Sparkasse Bad Hersfeld-Rotenburg",
+      "seat": "Bad Hersfeld",
+      "status": "erfasst"
+    },
+    {
+      "id": "staedtische-sparkasse-offenbach",
+      "rank": 245,
+      "name": "Städtische Sparkasse Offenbach am Main",
+      "seat": "Offenbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-werra-meissner",
+      "rank": 251,
+      "name": "Sparkasse Werra-Meißner",
+      "seat": "Eschwege",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-odenwaldkreis",
+      "rank": 253,
+      "name": "Sparkasse Odenwaldkreis",
+      "seat": "Erbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-limburg",
+      "rank": 254,
+      "name": "Kreissparkasse Limburg",
+      "seat": "Limburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-dillenburg",
+      "rank": 257,
+      "name": "Sparkasse Dillenburg",
+      "seat": "Dillenburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-gelnhausen",
+      "rank": 284,
+      "name": "Kreissparkasse Gelnhausen",
+      "seat": "Gelnhausen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-weilburg",
+      "rank": 288,
+      "name": "Kreissparkasse Weilburg",
+      "seat": "Weilburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-schluechtern",
+      "rank": 328,
+      "name": "Kreissparkasse Schlüchtern",
+      "seat": "Schlüchtern",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-borken-schwalmstadt",
+      "rank": 336,
+      "name": "Sparkasse Borken-Schwalmstadt",
+      "seat": "Borken (Hessen)",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-gruenberg",
+      "rank": 339,
+      "name": "Sparkasse Grünberg",
+      "seat": "Grünberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-laubach-hungen",
+      "rank": 341,
+      "name": "Sparkasse Laubach-Hungen",
+      "seat": "Laubach",
+      "status": "erfasst"
+    },
+    {
+      "id": "stadtsparkasse-grebenstein",
+      "rank": 342,
+      "name": "Stadtsparkasse Grebenstein",
+      "seat": "Grebenstein",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}
