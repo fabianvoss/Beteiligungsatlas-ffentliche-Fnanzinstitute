@@ -25,9 +25,21 @@ export type Survey = {
 const overlap = (a: Rect, b: Rect) =>
   Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
   Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+/** Whether two pictures differ by no more than computing leaves behind. */
+const same = (a: unknown, b: unknown): boolean =>
+  typeof a === "number" && typeof b === "number"
+    ? Math.abs(a - b) < 0.001
+    : a && b && typeof a === "object" && typeof b === "object"
+      ? [...new Set([...Object.keys(a), ...Object.keys(b)])].every((key) =>
+          same(a[key as never], b[key as never]),
+        )
+      : a === b;
 let queue: (() => void)[] = [];
 let now = 0;
-window.requestAnimationFrame = (f) => queue.push(() => f((now += 100)));
+/** So many milliseconds pass from one picture to the next. */
+let pace = 100;
+window.performance.now = () => now;
+window.requestAnimationFrame = (f) => queue.push(() => f((now += pace)));
 const later = window.setTimeout;
 function rest(act: () => void) {
   // Only what the map itself asks for runs on this clock.
@@ -117,6 +129,18 @@ async function open({ width, height, count }: Survey) {
         found.push(`${line.name} öffnet etwas anderes`);
     }
     return found;
+  }
+
+  /** Wherever a star can be hit. In a crowd it is no button. */
+  function starOf(id: string, apart = 3) {
+    const all: Point[] = [];
+    for (let y = 0; y < height; y += apart)
+      for (let x = 0; x < width; x += apart) {
+        const hit = picture.hit({ x, y });
+        if (hit && "institution" in hit && hit.institution === id)
+          all.push({ x, y });
+      }
+    return all;
   }
 
   return {
@@ -299,17 +323,6 @@ async function open({ width, height, count }: Survey) {
       };
       const middle = { x: width / 2, y: height / 2 };
       const wrong: string[] = [];
-      /** Wherever a star can be hit. In a crowd it is no button. */
-      const starOf = (id: string) => {
-        const all: Point[] = [];
-        for (let y = 0; y < height; y += 3)
-          for (let x = 0; x < width; x += 3) {
-            const hit = picture.hit({ x, y });
-            if (hit && "institution" in hit && hit.institution === id)
-              all.push({ x, y });
-          }
-        return all;
-      };
       /** So many stood apart from the others. */
       let apart = 0;
       for (const member of members) {
@@ -343,10 +356,9 @@ async function open({ width, height, count }: Survey) {
      * closer and goes to another net. Tells where coming back shows anything
      * other than before.
      */
-    returned(ids: string[], view: View) {
+    returned(ids: string[], view: View, foot: number) {
       const found: string[] = [];
       let count = 0;
-      const text = () => JSON.stringify([scene.institutions, scene.lines]);
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
         const steps = sight?.net.lines.find((l) => l.steps)?.steps;
@@ -359,30 +371,54 @@ async function open({ width, height, count }: Survey) {
             ? calculatedLines(sight.net)
             : recorded.filter((line) => touches(line, id)),
           calculated: !!sight,
-          way: steps && { lines: stepLines(steps), foot: 0 },
+          way: steps && { lines: stepLines(steps), foot },
         });
         rest(() => picture.show(chosen(), "home"));
         for (const factor of [1.25, 1.1])
           rest(() =>
             picture.move(factor, { x: width * 0.4, y: height * 0.45 }),
           );
-        const before = text();
+        const before = [scene.institutions, scene.lines];
         const place = picture.place();
         const other = ids[(ids.indexOf(id) + 1) % ids.length];
         const own = recorded.filter((line) => touches(line, other));
         rest(() => picture.show({ recorded, focus: other, own }, "home"));
         rest(() => picture.show(chosen(), place));
         count++;
-        if (text() !== before) found.push(short.get(id)!);
+        if (!same(before, [scene.institutions, scene.lines]))
+          found.push(short.get(id)!);
       }
       return { count, found };
+    },
+    /**
+     * Opens each of these nets and returns to the whole sky, with so many
+     * milliseconds from picture to picture. Tells after which of them the sky
+     * is another than at first.
+     */
+    left(ids: string[], paces: number[]) {
+      const found: string[] = [];
+      const before = scene.institutions;
+      for (const id of ids)
+        for (pace of paces) {
+          const own = recorded.filter((line) => touches(line, id));
+          rest(() => picture.show({ recorded, focus: id, own }, "home"));
+          rest(() => picture.show({ recorded, own: [] }, "home"));
+          if (!same(before, scene.institutions))
+            found.push(`${short.get(id)}, ${pace} ms`);
+        }
+      return found;
     },
     /**
      * Zooms out of the first way of each of these institutions until it
      * dissolves, then in again wherever the institution can be hit. Tells where
      * that does not bring the way back.
      */
-    regained(ids: string[], view: Exclude<View, "direct">, step: number) {
+    regained(
+      ids: string[],
+      view: Exclude<View, "direct">,
+      foot: number,
+      step: number,
+    ) {
       const lost: string[] = [];
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
@@ -390,7 +426,7 @@ async function open({ width, height, count }: Survey) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
         if (!net || !steps) continue;
-        const way = { lines: stepLines(steps), foot: 0 };
+        const way = { lines: stepLines(steps), foot };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
         let focus: string | undefined;
@@ -405,14 +441,7 @@ async function open({ width, height, count }: Survey) {
             rest(() => picture.move(0.8, middle));
         };
         out();
-        const isHit = (p: Point) => {
-          const hit = picture.hit(p);
-          return !!hit && "institution" in hit && hit.institution === id;
-        };
-        const spots: Point[] = [];
-        for (let y = 0; y < height; y += 9)
-          for (let x = 0; x < width; x += 9)
-            if (isHit({ x, y })) spots.push({ x, y });
+        const spots = starOf(id, 9);
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
@@ -471,7 +500,10 @@ async function open({ width, height, count }: Survey) {
         out();
         rest(() => picture.move(0.8, on));
         const under = star(beside);
-        if (!under) continue;
+        if (!under) {
+          slipped.push(short.get(beside)!);
+          continue;
+        }
         const before = gap(under, on);
         focus = id;
         let away = 0;
