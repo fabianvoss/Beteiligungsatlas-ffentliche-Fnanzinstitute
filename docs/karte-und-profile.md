@@ -59,7 +59,14 @@ Alle übrigen Institutionen stehen von Anfang an blass um die Auswahl, jede gena
 
 ### Herauszoomen
 
-Weit genug herausgezoomt fließt das Netz in den immer gleichen Himmel, und die Auswahl ist aufgehoben. Die zuletzt gewählte Institution und ihre Verbindungen leuchten dort noch etwas heller. Wer genau dort wieder herangeht, hat sie wieder ausgewählt. Geht man an anderer Stelle heran, erlischt das Licht.
+Beim Herauszoomen gleiten alle Institutionen an ihren Platz im immer gleichen Himmel. Für den Fokus und den [Weg](#weg) gilt dieselbe Regel:
+
+- **Licht.** Im Himmel leuchten die Institutionen und Linien der Auswahl nur noch etwas heller. Kurz vor der ganzen Ansicht ist sie aufgehoben.
+- **Anderswo heran.** Stehen die Institutionen schon an ihrem Platz im Himmel, löst Herangehen an anderer Stelle die Auswahl, auch wenn nicht ganz herausgezoomt war. Was unter dem Finger oder der Maus liegt, bleibt dort, und die Karte zeigt dort das normale Netz.
+- **An der Auswahl heran.** Wer an der ausgewählten Institution herangeht, hat die Auswahl wieder, beim Weg den ganzen Weg. An den übrigen Institutionen des Wegs gilt das nicht, soweit sie im Himmel deutlich getrennt davon stehen.
+- **Kleine Bewegungen.** Ein wenig heraus und wieder heran löst nichts, solange das Netz noch nicht in den Himmel übergegangen ist. Schieben löst nie etwas.
+
+„Zurück“ führt auch danach wieder zur Auswahl. Mausrad und Knöpfe zoomen gleitend, zwei Finger unmittelbar.
 
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
@@ -90,7 +97,7 @@ In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Inst
 - **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Fehlen von weitem Namen oder Zahlen, sagt das ein Hinweis, und Herangehen zeigt sie. Schieben ordnet nichts neu und wählt nichts.
 - **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Führt der Weg über einen Kreis, sagt ein Satz darüber, welchen Anteil eine Institution an sich selbst hält. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
 - **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
-- **Verlassen.** Ganz herausgezoomt löst sich der Weg im Himmel auf, seine Institutionen und Linien leuchten dort noch etwas heller. Wer an einer von ihnen wieder herangeht, hat ihn zurück, auch nach „Gesamtansicht“. Eine andere Ansicht schließt den Weg.
+- **Verlassen.** Der Weg löst sich beim [Herauszoomen](#herauszoomen) wie der Fokus. Zurück kommt er, wo man an der ausgewählten Institution herangeht, auch nach „Gesamtansicht“, und mit „Zurück“. Eine andere Ansicht schließt den Weg.
 
 `tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/picture.ts` (Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
 

@@ -80,7 +80,8 @@ declare global {
   }
 }
 
-test("Linien und Symbole bewegen sich gemeinsam", async ({ page }) => {
+/** From here on every frame is recorded, with movement. */
+async function record(page: Page) {
   await page.addInitScript(() => {
     window.drawnFrames = [];
     const proto = CanvasRenderingContext2D.prototype;
@@ -116,6 +117,52 @@ test("Linien und Symbole bewegen sich gemeinsam", async ({ page }) => {
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(url);
+}
+
+test("Ein Schritt von Knopf oder Mausrad gleitet, und die Auswahl darunter bleibt an ihrer Stelle", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1264, height: 585 });
+  await record(page);
+  await choose(page, "Land Niedersachsen");
+  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const star = net.getByRole("button", {
+    name: "Land Niedersachsen",
+    exact: true,
+  });
+  const on = (await star.boundingBox())!;
+  const box = (await net.boundingBox())!;
+  const at = { x: on.x + on.width / 2, y: on.y + on.height / 2 };
+  for (const step of [
+    () => page.getByRole("button", { name: "Vergrößern" }).click(),
+    // WebKit on a phone has no wheel to turn, but takes its event.
+    () =>
+      net.dispatchEvent("wheel", {
+        deltaY: -100,
+        clientX: at.x,
+        clientY: at.y,
+      }),
+  ]) {
+    await page.evaluate(() => (window.drawnFrames = []));
+    await step();
+    await settled(page);
+    const frames = await page.evaluate(() => window.drawnFrames);
+    const lengths = new Set<number>();
+    for (const { symbols, lines } of frames) {
+      const [[a, b]] = lines;
+      lengths.add(Math.round(Math.hypot(a.x - b.x, a.y - b.y)));
+      const off = symbols.map((s) =>
+        Math.hypot(s.x + box.x - at.x, s.y + box.y - at.y),
+      );
+      expect(Math.min(...off)).toBeLessThan(2);
+    }
+    // More than the beginning and the end, however slowly it is drawn.
+    expect(lengths.size).toBeGreaterThan(2);
+  }
+});
+
+test("Linien und Symbole bewegen sich gemeinsam", async ({ page }) => {
+  await record(page);
   await choose(page, "Land Niedersachsen");
   await page.evaluate(() => (window.drawnFrames = []));
   await show(page, "Vermögen");

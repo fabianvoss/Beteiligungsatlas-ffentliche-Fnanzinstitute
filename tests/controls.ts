@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import type { Point } from "../src/point.ts";
 
 /** Up to this width the atlas shows its controls for a phone. */
 export const phone = (page: Page) => page.viewportSize()!.width <= 760;
@@ -53,7 +54,7 @@ const steps = { in: 1.25, out: 0.8 };
 export async function zoom(
   page: Page,
   direction: keyof typeof steps,
-  place?: { x: number; y: number },
+  place?: Point,
 ) {
   if (!phone(page)) {
     if (place) {
@@ -70,8 +71,11 @@ export async function zoom(
     y: box.y + box.height / 2,
   };
   const touch = await fingers(page, net, y);
-  const apart = 100 * steps[direction];
-  await touch("touchStart", x - 100, x + 100);
+  // At the edge of the screen both fingers still have to be on it.
+  const room = Math.min(x, page.viewportSize()!.width - x) - 2;
+  const from = Math.min(100, room / Math.max(1, steps[direction]));
+  const apart = from * steps[direction];
+  await touch("touchStart", x - from, x + from);
   await touch("touchMove", x - apart, x + apart);
   await touch("touchEnd");
 }
@@ -122,6 +126,35 @@ export async function show(
     await button.click();
   }
   await expect(button).toHaveAccessibleName(wanted);
+  await settled(page);
+}
+
+export const net = (page: Page) =>
+  page.getByRole("region", { name: "Beteiligungsnetz" });
+/** The line of a net between these two, by its figure in a calculated view. */
+export const link = (page: Page, from: string, to: string) =>
+  net(page).getByRole("button", { name: `${from} → ${to} · ` });
+export const back = (page: Page) =>
+  page.getByRole("button", { name: "Zurück", exact: true });
+export const title = (page: Page) => page.getByRole("heading", { level: 1 });
+
+/** Opens the way of a line in a calculated view. */
+export async function openWay(
+  page: Page,
+  sight: "Einfluss" | "Vermögen",
+  from: string,
+  to: string,
+) {
+  await choose(page, from);
+  await show(page, sight);
+  // Where many lines meet, only the net at its other end offers this one.
+  if (!(await link(page, from, to).count())) {
+    await choose(page, to);
+    await show(page, sight);
+  }
+  // In a dense net another figure may lie above it.
+  await link(page, from, to).dispatchEvent("click");
+  await expect(wayResult(page)).toBeVisible();
   await settled(page);
 }
 

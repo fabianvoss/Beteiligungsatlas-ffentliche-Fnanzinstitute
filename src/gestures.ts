@@ -4,6 +4,8 @@ import type { Point } from "./point.ts";
 type Gestures = {
   /** Zoom by a factor while what is at `from` comes to `to`, from the top left. */
   move: (factor: number, from: Point, to: Point) => void;
+  /** Zoom by a turn of the wheel, which may come in large steps. */
+  turn: (factor: number, on: Point) => void;
   /**
    * What a tap there does. It is asked for as soon as the finger or button goes
    * down, so it is what stood there then, wherever things have gone since.
@@ -21,7 +23,7 @@ const slack = { mouse: 4, touch: 8 };
 
 export function listen(
   el: HTMLElement,
-  { move, press, hold, hover }: Gestures,
+  { move, turn, press, hold, hover }: Gestures,
 ): () => void {
   const pointers = new Map<number, Point>();
   /** The press that the next click belongs to. */
@@ -91,7 +93,7 @@ export function listen(
     // A pinch on a trackpad comes as a wheel with the control key.
     const factor = Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.002));
     const on = within({ x: e.clientX, y: e.clientY });
-    move(factor, on, on);
+    turn(factor, on);
   };
   /** A press elsewhere: the next click has nothing to do with the map. */
   const elsewhere = (e: PointerEvent) => {
