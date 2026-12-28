@@ -15,12 +15,44 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  test:
+  # Together the jobs run what `pnpm test` runs, and the iPhone on top. A step
+  # added to that script needs its place here.
+  check:
     # The same Ubuntu release as the cloud sessions, for the same browser
     # builds, FreeType and system fonts. Move both together.
     runs-on: ubuntu-24.04
-    # Usually 3 minutes. A slow package mirror has stretched a run to 22.
-    timeout-minutes: 25
+    # Usually 1 minute.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - run: pnpm test:domain
+      - run: pnpm build
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: dist
+
+  # The browser tests of this job and of `iphone` are split the same way, into
+  # four parts: all-nets.spec.ts, by far the slowest file, in two, and all other
+  # files in two. A new file lands in the latter without being named here.
+  # Playwright deals out whole files by their number of tests, except where a
+  # file runs its tests in parallel, as all-nets.spec.ts does.
+  browser:
+    name: browser (${{ matrix.files }}, ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    # A slow package mirror has stretched a run by 19 minutes.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        files: [all-nets, rest]
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -29,18 +61,19 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/2 --reporter=list
+        env:
+          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
-          name: test-results
+          name: test-results-browser-${{ matrix.files }}-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: dist
 
   iphone:
+    name: iphone (${{ matrix.files }}, ${{ matrix.shard }})
     runs-on: ubuntu-24.04
     # The image brings WebKit and its system packages, so no run waits for an
     # Ubuntu mirror. Its version is the project's Playwright version, which the
@@ -49,11 +82,11 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       # The runner's user, who owns the checkout and the home directory.
       options: --user 1001
-    # Usually 4 to 5 minutes.
-    timeout-minutes: 25
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
+        files: [all-nets, rest]
         shard: [1, 2]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -64,18 +97,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: pnpm build
-      - run: pnpm exec playwright test --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --reporter=list
+      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --reporter=list
         env:
+          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
           WEBKIT: "1"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
-          name: test-results-iphone-${{ matrix.shard }}
+          name: test-results-iphone-${{ matrix.files }}-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
 
   publish:
-    needs: [test, iphone]
+    needs: [check, browser, iphone]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Usually 10 seconds. deploy-pages gives up by itself after 10 minutes.
