@@ -176,7 +176,8 @@ export function Network({
         Math.sqrt(pixels / (width * height)),
       );
       const foot = covered(result?.current, el);
-      drawn.resize(width / scale, height / scale, ratio * scale, foot);
+      const top = el.offsetTop / scale;
+      drawn.resize(width / scale, height / scale, ratio * scale, foot, top);
     });
     observer.observe(el);
     const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });

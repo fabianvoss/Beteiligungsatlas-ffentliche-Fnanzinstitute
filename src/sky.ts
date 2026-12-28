@@ -3,6 +3,7 @@
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
 import type { Point, Rect } from "./point.ts";
+import { makeRoom } from "./spread.ts";
 
 /** A faint cloud where it is dense. */
 type Cloud = Point & {
@@ -371,6 +372,25 @@ export function sky(
     clouds: mist(positions, rms * 0.16),
     box: boxOf(positions),
   };
+}
+
+/**
+ * The same sky with everything that stands almost in the same place parted a
+ * little, once and for every zoom, or one would never get close enough to tell
+ * them apart. From afar that is hardly a pixel. All others stay where they are.
+ */
+export function separate(positions: Map<string, Point>) {
+  // In tenths, as room is made in steps of whole pixels.
+  const places = new Map(
+    [...positions].map(([id, p]) => [id, { x: p.x * 10, y: p.y * 10 }]),
+  );
+  // Side by side at least 1.8, or one above the other 1.2, about as a name is
+  // wider than high.
+  if (places.size)
+    makeRoom(places, () => ({ half: 7.5, top: 4.5, bottom: 4.5 }));
+  return new Map(
+    [...places].map(([id, p]) => [id, { x: p.x / 10, y: p.y / 10 }]),
+  );
 }
 
 export function boxOf(positions: Map<string, Point>) {

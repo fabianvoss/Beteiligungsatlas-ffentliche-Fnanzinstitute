@@ -124,7 +124,8 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
           if (there) seen.push(Math.round(gap(there, place)));
         }
         expect(seen.length).toBeGreaterThan(2);
-        expect(Math.max(...seen), name).toBeLessThan(10);
+        // Not even the head of the page, lower without a selection, shifts it.
+        expect(Math.max(...seen), name).toBeLessThan(5);
         await isLeft(page);
         // From the next institution it is one step back.
         await choose(page, "SV Saar");
