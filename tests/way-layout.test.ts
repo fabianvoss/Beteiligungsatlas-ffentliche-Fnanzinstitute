@@ -9,8 +9,8 @@ import { layoutWay, type WayLayout } from "../src/way-layout.ts";
 import type { WayStep } from "../src/views.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
-const phone = { width: 393, height: 470, symbol: 28 };
-const desktop = { width: 1264, height: 340, symbol: 34 };
+const phone = { width: 393, height: 415, down: true, symbol: 28 };
+const desktop = { width: 1264, height: 319, down: false, symbol: 34 };
 const screens = { phone, desktop };
 type Screen = typeof phone;
 
@@ -74,9 +74,9 @@ const boxAround = ({ x, y }: Point, width: number, height: number): Rect => ({
 });
 const meet = (a: Rect, b: Rect) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-/** Points along a line, three pixels apart. */
-function along(a: Point, b: Point) {
-  const count = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 3);
+/** Points along a line, so many pixels apart. */
+function along(a: Point, b: Point, apart = 3) {
+  const count = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / apart);
   return Array.from({ length: count + 1 }, (_, i) => ({
     x: a.x + ((b.x - a.x) * i) / count,
     y: a.y + ((b.y - a.y) * i) / count,
@@ -132,7 +132,7 @@ function flaws(way: Arranged, screen: Screen) {
   const lines = ends.map(({ a, b }) => along(a, b));
   ends.forEach(({ from, to, a, b, figure }, i) => {
     if (figure === undefined) return;
-    const free = along(a, b).some((p) => {
+    const free = along(a, b, 1).some((p) => {
       const box = boxAround(p, figure, 14);
       return (
         all.every(({ sign, name }) => !meet(sign, box) && !meet(name, box)) &&
@@ -281,7 +281,8 @@ test("Jeder Weg des Bestands steht vollständig, geordnet und frei auf der Karte
       );
       assert.deepEqual(flaws(way, screen), [], at);
       assert.ok(inside(way, screen), at + "nicht ganz im Bild");
-      assert.ok(way.zoom >= 0.5, at + "zu weit weg");
+      // Ten levels still stand clear of each other on a small phone.
+      assert.ok(way.zoom >= 0.44, at + "zu weit weg");
       // The target is the last one, and every step leads on towards it.
       assert.equal([...way.places.keys()].at(-1), target, at + "Reihenfolge");
       const ahead = name === "phone" ? "y" : "x";

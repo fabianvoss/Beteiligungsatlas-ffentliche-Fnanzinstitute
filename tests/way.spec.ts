@@ -232,7 +232,7 @@ test("Auch das Ende des Wegs zeigt sein Netz, statt den Weg noch einmal zu öffn
   await expect(title(page)).toHaveText("BBS Saarland");
 });
 
-test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Heranzoomen holt ihn zurück", async ({
+test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wieder", async ({
   page,
 }) => {
   await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
@@ -244,16 +244,10 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Heranzoomen holt ihn 
   await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
     0,
   );
-  // It leaves its light on its institutions, and zooming in finds it again.
-  const box = (await net(page)
-    .getByRole("button", { name: "SaarLB", exact: true })
-    .boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  for (let i = 0; i < 20 && !(await way(page).count()); i++) {
-    await page.mouse.wheel(0, -120);
-    await settled(page);
-  }
+  await open(page, "Helaba");
+  await back(page).click();
   await expect(way(page)).toBeVisible();
+  await settled(page);
   await expect(onWay(page)).toHaveCount(8);
 });
 

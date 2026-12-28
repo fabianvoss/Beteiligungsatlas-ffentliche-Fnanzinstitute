@@ -700,7 +700,11 @@ export class Picture {
         figure: line.value ? this.figureWidth(line) : undefined,
       })),
       // Below it stands how to see more, where something is missing.
-      { width: this.width, height: this.height - this.foot - hintHeight },
+      {
+        width: this.width,
+        height: this.height - this.foot - hintHeight,
+        down: this.width <= this.height,
+      },
     );
     const { x, y } = places.get(focus)!;
     const relative = (p: Point) => ({ x: p.x - x, y: p.y - y });
@@ -2162,16 +2166,7 @@ export class Picture {
   }
 
   private lines({ positions, clear, morph, labels }: Frame) {
-    const {
-      below: ctx,
-      width,
-      height,
-      camera,
-      focusing,
-      light,
-      selection,
-      active,
-    } = this;
+    const { below: ctx, camera, focusing, light, selection, active } = this;
     const ks = this.fit();
     const near =
       this.close === 1 ? 1 : smooth(Math.log(camera.k / ks) / Math.log(6));

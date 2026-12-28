@@ -8,7 +8,7 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
-import type { Rect } from "../src/point.ts";
+import type { Point, Rect } from "../src/point.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown } from "./graphs.ts";
 
@@ -54,8 +54,10 @@ async function open({ width, height, count }: Survey) {
   const picture = new Picture(below, above, full, {
     moving() {},
     rest: (next) => (scene = next),
-    focused() {},
+    focused: (id) => zoomed(id),
   });
+  /** What the page does when zooming leaves the selection or finds it again. */
+  let zoomed: (id?: string) => void = () => {};
   const sprites = await loadSprites();
   rest(() => {
     picture.show({ recorded, own: [] }, "home");
@@ -164,7 +166,12 @@ async function open({ width, height, count }: Survey) {
      * Every way that opens from the nets of these institutions. Between the
      * same two another way can lead in another net, so each net counts.
      */
-    ways(ids: string[], view: Exclude<View, "direct">, foot: number) {
+    ways(
+      ids: string[],
+      view: Exclude<View, "direct">,
+      /** What the result covers, and how much more with a sentence above it. */
+      result: { foot: number; sentence: number },
+    ) {
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -172,9 +179,11 @@ async function open({ width, height, count }: Survey) {
         const sight = sightNets(id, [])?.[view];
         if (!sight) continue;
         const own = calculatedLines(sight.net);
-        for (const { source, target, steps } of sight.net.lines) {
+        for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps) continue;
           count++;
+          const foot =
+            result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
           const lines = stepLines(steps);
           const all = new Set(steps.flatMap((s) => [s.from, s.to]));
@@ -226,6 +235,49 @@ async function open({ width, height, count }: Survey) {
         }
       }
       return { count, found };
+    },
+    /**
+     * Zooms out of a way until it dissolves, then in again at each of its
+     * institutions in the sky. Tells where that didn't bring it back.
+     */
+    dissolved(from: string, to: string, view: Exclude<View, "direct">) {
+      const id = full.institutions.find((n) => n.short === from)!.id;
+      const { net } = sightNets(id, [])![view]!;
+      const { steps } = net.lines.find((l) => short.get(l.target) === to)!;
+      const own = calculatedLines(net);
+      const way = { lines: stepLines(steps!), foot: 96 };
+      const members = [...new Set(steps!.flatMap((s) => [s.from, s.to]))];
+      const chosen = { recorded, focus: id, own, calculated: true, way };
+      let focus: string | undefined = id;
+      zoomed = (next) => {
+        focus = next;
+        picture.show(next ? chosen : { recorded, own: [] }, "here");
+      };
+      const middle = { x: width / 2, y: height / 2 };
+      const lost: string[] = [];
+      for (const member of members) {
+        rest(() => picture.show(chosen, "home"));
+        focus = id;
+        for (let i = 0; i < 30 && focus; i++)
+          rest(() => picture.move(0.8, middle));
+        if (focus) return ["löst sich nicht auf"];
+        let star: Point | undefined;
+        for (let y = 0; y < height && !star; y += 3)
+          for (let x = 0; x < width && !star; x += 3) {
+            const hit = picture.hit({ x, y });
+            if (hit && "institution" in hit && hit.institution === member)
+              star = { x, y };
+          }
+        const whole = () => {
+          const shown = new Map(scene.institutions.map((n) => [n.id, n]));
+          return !!focus && members.every((m) => shown.get(m)?.pale === false);
+        };
+        for (let i = 0; star && i < 12 && !whole(); i++)
+          rest(() => picture.move(1.25, star));
+        if (!whole()) lost.push(short.get(member)!);
+      }
+      zoomed = () => {};
+      return lost;
     },
     /** How many institutions the sky shows at first. */
     stars() {

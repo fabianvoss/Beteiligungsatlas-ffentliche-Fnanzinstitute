@@ -27,7 +27,12 @@ export type WayLayout = {
   /** What is in the middle of the picture then. */
   middle: Point;
 };
-type Area = { width: number; height: number };
+type Area = {
+  width: number;
+  height: number;
+  /** From top to bottom, otherwise from left to right. */
+  down: boolean;
+};
 
 const gap = 3;
 export const nameBox = (
@@ -194,7 +199,7 @@ const visible = 26;
 type State = { across: number[]; sides: Side[] };
 
 /**
- * Arranges a way for an area: from top to bottom on an upright one, from left
+ * Arranges a way for an area: from top to bottom on an upright screen, from left
  * to right on a wide one.
  */
 export function layoutWay(
@@ -202,7 +207,7 @@ export function layoutWay(
   edges: WayEdge[],
   area: Area,
 ): WayLayout {
-  const down = area.width <= area.height;
+  const { down } = area;
   const n = nodes.length;
   const ids = nodes.map((node) => node.id);
   const index = new Map(ids.map((id, i) => [id, i]));
@@ -214,16 +219,20 @@ export function layoutWay(
   /** Beside its symbol on an upright screen, below it on a wide one. */
   const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
 
-  function solve(level: Map<string, number>) {
+  function solve(level: Map<string, number>, apart: number) {
     const along = ids.map((id) => level.get(id)! * step);
     const first = start(ids, edges, level);
     const state: State = {
       across: ids.map(
-        (id) => Math.round((first.get(id)! * (down ? 78 : 62)) / grid) * grid,
+        (id) =>
+          Math.round((first.get(id)! * (down ? 78 : 62) * apart) / grid) * grid,
       ),
       sides: ids.map(() => (down ? 0 : 2)),
     };
-    /** About so far away the whole way is seen. */
+    /**
+     * About so far away the whole way is seen. It is judged from there: symbols
+     * and names keep their size, whatever the zoom.
+     */
     const zoom = Math.min(
       1,
       ((down ? area.height : area.width) - 80) /
@@ -238,8 +247,8 @@ export function layoutWay(
       for (let i = 0; i < n; i++) {
         const p = points[i];
         const { radius, width, height } = nodes[i];
-        p.x = down ? across[i] : along[i];
-        p.y = down ? along[i] : across[i];
+        p.x = (down ? across[i] : along[i]) * zoom;
+        p.y = (down ? along[i] : across[i]) * zoom;
         symbols[i] = {
           left: p.x - radius,
           right: p.x + radius,
@@ -266,7 +275,7 @@ export function layoutWay(
       }
       // What does not fit is seen from further away.
       const room = (down ? area.width : area.height) - 16;
-      sum += Math.max(0, high - low - room) * 3;
+      sum += Math.max(0, high - low - room) * 20;
       for (let e = 0; e < links.length; e++) {
         if (sum >= most) return sum;
         const [f, t] = links[e];
@@ -276,9 +285,7 @@ export function layoutWay(
         sum += off * 0.22 + (off * off) / 1200;
         // Where a long way stands close, its lines lean to stay visible.
         const seen =
-          Math.hypot(off, along[f] - along[t]) * zoom -
-          nodes[f].radius -
-          nodes[t].radius;
+          Math.hypot(a.x - b.x, a.y - b.y) - nodes[f].radius - nodes[t].radius;
         if (seen < visible) sum += (visible - seen) * 12;
         for (let i = 0; i < n; i++) {
           if (i === f || i === t) {
@@ -382,7 +389,11 @@ export function layoutWay(
       const key = ids.map((id) => level.get(id)).join();
       if (tried.has(key)) continue;
       tried.add(key);
-      const { state, along, best } = solve(level);
+      // From another start a long way finds another arrangement.
+      const { state, along, best } = [1, 0.5, 1.6]
+        .slice(0, new Set(level.values()).size > 6 ? 3 : 1)
+        .map((apart) => solve(level, apart))
+        .reduce((a, b) => (b.best < a.best ? b : a));
       const places = new Map(
         [...ids.keys()]
           .sort(
