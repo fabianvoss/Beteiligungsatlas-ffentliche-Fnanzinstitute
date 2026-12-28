@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-28",
-  "scope": "Bayern – Teilpakete 1–4 geprüft, Teilpaket 5 erfasst",
-  "gaps": "20 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Teilpakete 1–5 geprüft, Teilpaket 6 erfasst",
+  "gaps": "13 weitere Sparkassen, Förderinstitute und BayernLB/VKB ausstehend; offene Stichtagsanteile und Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -582,6 +582,94 @@
       "publisher": "Landkreis Neustadt a.d.Aisch-Bad Windsheim",
       "url": "https://www.kreis-nea.de/fileadmin/0_Kreis-Nea/Dokumente/Satzungen/zusammengefasster_HHplan_2025.pdf",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-mfs-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Mittelfranken-Süd",
+      "publisher": "Regierung von Mittelfranken",
+      "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/mfrabl_8_2025.pdf",
+      "version": "2025-07-08",
+      "published": "2025-07-22",
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-mfs-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Mittelfranken-Süd",
+      "url": "https://www.sparkasse-mittelfranken-sued.de/content/dam/myif/sk-mittelfranken-sued/work/dokumente/pdf/jahresabschluss/Jahresabschluss_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
+    },
+    {
+      "id": "by-nu-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Neu-Ulm-Illertissen",
+      "url": "https://www.sparkasse-neu-ulm-illertissen.de/content/dam/myif/spk-neu-ulm-illertissen/work/dokumente/pdf/allgemein/Jahresabschluss.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": "2025-12-31",
+      "from": "2025-12-31"
+    },
+    {
+      "id": "by-nm-hh2025",
+      "title": "Haushalt 2025",
+      "publisher": "Stadt Neumarkt i.d.OPf.",
+      "url": "https://www.neumarkt.de/media/10836/haushalt-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-nbm-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Straubing-Bogen-Dingolfing-Landau",
+      "publisher": "Regierung von Niederbayern",
+      "url": "https://regierung.niederbayern.bayern.de/mam/service/veroeffentlichungen/amtsblatt/rabl_rnb_2007_04.pdf",
+      "version": "2007-03-02",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-nord-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Nordschwaben",
+      "publisher": "Regierung von Schwaben",
+      "url": "https://www.regierung.schwaben.bayern.de/mam/service/veroeff/rabl2024/amtsblatt_rvs_2024_17-bf.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-nbg-zv",
+      "title": "Satzung des Zweckverbands Sparkasse Nürnberg",
+      "publisher": "Regierung von Mittelfranken",
+      "url": "https://www.regierung.mittelfranken.bayern.de/mam/service/rabl/rabl_2023_09.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "by-ob-zv",
+      "title": "Satzung des Zweckverbandes Sparkasse Oberland",
+      "publisher": "Regierung von Oberbayern",
+      "url": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/service/obabl/2022/15_270522.pdf",
+      "version": "2022-04-25",
       "published": null,
       "retrieved": "2026-12-28",
       "to": null,
@@ -6824,6 +6912,1678 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 11615, Satzart 60",
             "extract": "09675139 · Iphofen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued",
+      "short": "Sparkasse Mittelfranken-Süd",
+      "name": "Sparkasse Mittelfranken-Süd",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 75 · PDF-S. 2",
+          "extract": "Sparkasse Mittelfranken-Süd · Roth · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Roth",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 75 · PDF-S. 2",
+            "extract": "Sparkasse Mittelfranken-Süd · Roth · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-mittelfranken-sued",
+      "short": "Zweckverband Sparkasse Mittelfranken-Süd",
+      "name": "Zweckverband Sparkasse Mittelfranken-Süd",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 2 · S. 143 (PDF-S. 3)",
+          "extract": "Trägerschaft der durch die Vereinigung der Vereinigte Sparkassen Gunzenhausen mit der Sparkasse Mittelfranken-Süd umgebildeten Sparkasse Mittelfranken-Süd."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Roth",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 2 Abs. 2 · S. 144 (PDF-S. 4)",
+            "extract": "Er hat seinen Sitz in der Stadt Roth, der kreisfreien Stadt Schwabach, der Großen Kreisstadt Weißenburg i. Bay. und der Stadt Gunzenhausen; seine Geschäftsstelle ist in der Stadt Roth."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-roth",
+      "short": "Landkreis Roth",
+      "name": "Landkreis Roth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Roth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Roth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11252, Satzart 40",
+            "extract": "09576 · Roth · Roth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwabach",
+      "short": "Stadt Schwabach",
+      "name": "Stadt Schwabach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die kreisfreie Stadt Schwabach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwabach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10932, Satzart 60",
+            "extract": "09565000 · Schwabach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weissenburg-i-bay",
+      "short": "Stadt Weißenburg i.Bay.",
+      "name": "Stadt Weißenburg i.Bay.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Große Kreisstadt Weißenburg i. Bay."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weißenburg i.Bay.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11335, Satzart 60",
+            "extract": "09577177 · Weißenburg i.Bay., GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gunzenhausen",
+      "short": "Stadt Gunzenhausen",
+      "name": "Stadt Gunzenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Gunzenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gunzenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11319, Satzart 60",
+            "extract": "09577136 · Gunzenhausen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-weissenburg-gunzenhausen",
+      "short": "Landkreis Weißenburg-Gunzenhausen",
+      "name": "Landkreis Weißenburg-Gunzenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "der Landkreis Weißenburg-Gunzenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weißenburg i.Bay.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11295, Satzart 40",
+            "extract": "09577 · Weißenburg-Gunzenhausen · Weißenburg i.Bay."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roth",
+      "short": "Stadt Roth",
+      "name": "Stadt Roth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Roth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Roth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11286, Satzart 60",
+            "extract": "09576143 · Roth, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-treuchtlingen",
+      "short": "Stadt Treuchtlingen",
+      "name": "Stadt Treuchtlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Treuchtlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Treuchtlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11334, Satzart 60",
+            "extract": "09577173 · Treuchtlingen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-spalt",
+      "short": "Stadt Spalt",
+      "name": "Stadt Spalt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Spalt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Spalt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11287, Satzart 60",
+            "extract": "09576147 · Spalt, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pappenheim",
+      "short": "Stadt Pappenheim",
+      "name": "Stadt Pappenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Pappenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pappenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11327, Satzart 60",
+            "extract": "09577158 · Pappenheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-merkendorf",
+      "short": "Stadt Merkendorf",
+      "name": "Stadt Merkendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Merkendorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Merkendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10997, Satzart 60",
+            "extract": "09571177 · Merkendorf, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wolframs-eschenbach",
+      "short": "Stadt Wolframs-Eschenbach",
+      "name": "Stadt Wolframs-Eschenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Wolframs-Eschenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wolframs-Eschenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11026, Satzart 60",
+            "extract": "09571229 · Wolframs-Eschenbach, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-heidenheim",
+      "short": "Markt Heidenheim",
+      "name": "Markt Heidenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Marktgemeinde Heidenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heidenheim (Bayern)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11321, Satzart 60",
+            "extract": "09577140 · Heidenheim, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ellingen",
+      "short": "Stadt Ellingen",
+      "name": "Stadt Ellingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-mfs-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "die Stadt Ellingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ellingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11316, Satzart 60",
+            "extract": "09577125 · Ellingen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen",
+      "short": "Sparkasse Neu-Ulm-Illertissen",
+      "name": "Sparkasse Neu-Ulm-Illertissen",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 215 · PDF-S. 5",
+          "extract": "Sparkasse Neu-Ulm-Illertissen · Neu-Ulm · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neu-Ulm",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 215 · PDF-S. 5",
+            "extract": "Sparkasse Neu-Ulm-Illertissen · Neu-Ulm · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neu-ulm-illertissen",
+      "short": "Sparkassenzweckverband Sparkasse Neu-Ulm - Illertissen",
+      "name": "Sparkassenzweckverband Sparkasse Neu-Ulm - Illertissen",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nu-2025",
+          "location": "PDF-S. 34",
+          "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Sparkasse Neu-Ulm - Illertissen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-neu-ulm",
+      "short": "Landkreis Neu-Ulm",
+      "name": "Landkreis Neu-Ulm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nu-2025",
+          "location": "PDF-S. 34",
+          "extract": "Landkreis Neu-Ulm"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neu-Ulm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12159, Satzart 40",
+            "extract": "09775 · Neu-Ulm · Neu-Ulm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neu-ulm",
+      "short": "Stadt Neu-Ulm",
+      "name": "Stadt Neu-Ulm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nu-2025",
+          "location": "PDF-S. 34",
+          "extract": "die Große Kreisstadt Neu-Ulm"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neu-Ulm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12183, Satzart 60",
+            "extract": "09775135 · Neu-Ulm, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-illertissen",
+      "short": "Stadt Illertissen",
+      "name": "Stadt Illertissen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nu-2025",
+          "location": "PDF-S. 34",
+          "extract": "Stadt Illertissen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Illertissen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12180, Satzart 60",
+            "extract": "09775129 · Illertissen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-voehringen",
+      "short": "Stadt Vöhringen",
+      "name": "Stadt Vöhringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nu-2025",
+          "location": "PDF-S. 34",
+          "extract": "Stadt Vöhringen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vöhringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12191, Satzart 60",
+            "extract": "09775162 · Vöhringen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neumarkt-parsberg",
+      "short": "Sparkasse Neumarkt-Parsberg",
+      "name": "Sparkasse Neumarkt-Parsberg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 171 · PDF-S. 4",
+          "extract": "Sparkasse Neumarkt-Parsberg · Neumarkt Oberpf. · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neumarkt i.d.OPf.",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 171 · PDF-S. 4",
+            "extract": "Sparkasse Neumarkt-Parsberg · Neumarkt Oberpf. · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-neumarkt-parsberg",
+      "short": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg",
+      "name": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg",
+      "kind": "Verband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg"
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband"
+    },
+    {
+      "id": "landkreis-neumarkt-i-d-opf",
+      "short": "Landkreis Neumarkt i.d.OPf.",
+      "name": "Landkreis Neumarkt i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Landkreis Neumarkt i.d.OPf. (48,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neumarkt i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10186, Satzart 40",
+            "extract": "09373 · Neumarkt i.d.OPf. · Neumarkt i.d.OPf."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neumarkt-i-d-opf",
+      "short": "Stadt Neumarkt i.d.OPf.",
+      "name": "Stadt Neumarkt i.d.OPf.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Stadt Neumarkt i.d.OPf. (38,00 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neumarkt i.d.OPf.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10215, Satzart 60",
+            "extract": "09373147 · Neumarkt i.d.OPf., GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-parsberg",
+      "short": "Stadt Parsberg",
+      "name": "Stadt Parsberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Stadt Parsberg (9,33 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Parsberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10216, Satzart 60",
+            "extract": "09373151 · Parsberg, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-lupburg",
+      "short": "Markt Lupburg",
+      "name": "Markt Lupburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-landtag-2017",
+          "location": "PDF-S. 5",
+          "extract": "Markt Lupburg (4,67 %)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lupburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10213, Satzart 60",
+            "extract": "09373143 · Lupburg, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-niederbayern-mitte",
+      "short": "Sparkasse Niederbayern Mitte",
+      "name": "Sparkasse Niederbayern Mitte",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 85 · PDF-S. 2",
+          "extract": "Sparkasse Niederbayern Mitte · Straubing · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Straubing",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 85 · PDF-S. 2",
+            "extract": "Sparkasse Niederbayern Mitte · Straubing · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-niederbayern-mitte",
+      "short": "Zweckverband Sparkasse Straubing-Bogen-Dingolfing-Landau",
+      "name": "Zweckverband Sparkasse Straubing-Bogen-Dingolfing-Landau",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-nbm-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 2",
+          "extract": "Der Zweckverband ist Eigentümer der Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Straubing",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Er hat seinen Sitz in der Stadt Straubing, in der Stadt Bogen, in der Stadt Dingolfing und in der Stadt Landau."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-straubing",
+      "short": "Stadt Straubing",
+      "name": "Stadt Straubing",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbm-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Straubing,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Straubing",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9567, Satzart 60",
+            "extract": "09263000 · Straubing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dingolfing",
+      "short": "Stadt Dingolfing",
+      "name": "Stadt Dingolfing",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbm-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Dingolfing"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dingolfing",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10037, Satzart 60",
+            "extract": "09279112 · Dingolfing, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landau-a-d-isar",
+      "short": "Stadt Landau a.d.Isar",
+      "name": "Stadt Landau a.d.Isar",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbm-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Landau."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Landau a.d.Isar",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10041, Satzart 60",
+            "extract": "09279122 · Landau a.d.Isar, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bogen",
+      "short": "Stadt Bogen",
+      "name": "Stadt Bogen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbm-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "die Stadt Bogen,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bogen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9989, Satzart 60",
+            "extract": "09278118 · Bogen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-nordschwaben",
+      "short": "Sparkasse Nordschwaben",
+      "name": "Sparkasse Nordschwaben",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 144 · PDF-S. 4",
+          "extract": "Sparkasse Nordschwaben · Dillingen · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dillingen a.d.Donau",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 144 · PDF-S. 4",
+            "extract": "Sparkasse Nordschwaben · Dillingen · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-nordschwaben",
+      "short": "Zweckverband Sparkasse Nordschwaben",
+      "name": "Zweckverband Sparkasse Nordschwaben",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 3",
+          "extract": "Trägerschaft der durch die Vereinigung der Sparkasse Donauwörth mit der Sparkasse Dillingen-Nördlingen umgebildeten Sparkasse Nordschwaben."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Nördlingen",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 3",
+            "extract": "Er hat seinen Sitz in der Großen Kreisstadt Nördlingen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-donau-ries",
+      "short": "Landkreis Donau-Ries",
+      "name": "Landkreis Donau-Ries",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Landkreis Donau-Ries"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Donauwörth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12370, Satzart 40",
+            "extract": "09779 · Donau-Ries · Donauwörth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-donauwoerth",
+      "short": "Stadt Donauwörth",
+      "name": "Stadt Donauwörth",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Große Kreisstadt Donauwörth"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Donauwörth",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12398, Satzart 60",
+            "extract": "09779131 · Donauwörth, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dillingen-a-d-donau",
+      "short": "Stadt Dillingen a.d.Donau",
+      "name": "Stadt Dillingen a.d.Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Große Kreisstadt Dillingen a.d. Donau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dillingen a.d.Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12083, Satzart 60",
+            "extract": "09773125 · Dillingen a.d.Donau, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-noerdlingen",
+      "short": "Stadt Nördlingen",
+      "name": "Stadt Nördlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Große Kreisstadt Nördlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Nördlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12422, Satzart 60",
+            "extract": "09779194 · Nördlingen, GKSt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lauingen-donau",
+      "short": "Stadt Lauingen (Donau)",
+      "name": "Stadt Lauingen (Donau)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Lauingen (Donau)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauingen (Donau)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12090, Satzart 60",
+            "extract": "09773144 · Lauingen (Donau), St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gundelfingen-a-d-donau",
+      "short": "Stadt Gundelfingen a.d.Donau",
+      "name": "Stadt Gundelfingen a.d.Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Gundelfingen a.d. Donau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gundelfingen a.d.Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12085, Satzart 60",
+            "extract": "09773136 · Gundelfingen a.d.Donau, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oettingen-i-bay",
+      "short": "Stadt Oettingen i.Bay.",
+      "name": "Stadt Oettingen i.Bay.",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Oettingen i.Bay."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oettingen i.Bay.",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12424, Satzart 60",
+            "extract": "09779197 · Oettingen i.Bay., St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hoechstaedt-a-d-donau",
+      "short": "Stadt Höchstädt a.d.Donau",
+      "name": "Stadt Höchstädt a.d.Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Höchstädt a.d. Donau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Höchstädt a.d.Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12087, Satzart 60",
+            "extract": "09773139 · Höchstädt a.d.Donau, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dillingen-a-d-donau",
+      "short": "Landkreis Dillingen a.d.Donau",
+      "name": "Landkreis Dillingen a.d.Donau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Landkreis Dillingen a.d. Donau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dillingen a.d.Donau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12065, Satzart 40",
+            "extract": "09773 · Dillingen a.d.Donau · Dillingen a.d.Donau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wemding",
+      "short": "Stadt Wemding",
+      "name": "Stadt Wemding",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Wemding"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wemding",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12433, Satzart 60",
+            "extract": "09779228 · Wemding, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-harburg-schwaben",
+      "short": "Stadt Harburg (Schwaben)",
+      "name": "Stadt Harburg (Schwaben)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Harburg (Schwaben)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Harburg (Schwaben)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12406, Satzart 60",
+            "extract": "09779155 · Harburg (Schwaben), St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-monheim-bayern",
+      "short": "Stadt Monheim",
+      "name": "Stadt Monheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Monheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Monheim (Bayern)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12418, Satzart 60",
+            "extract": "09779186 · Monheim, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wertingen",
+      "short": "Stadt Wertingen",
+      "name": "Stadt Wertingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nord-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 3",
+          "extract": "Stadt Wertingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wertingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 12098, Satzart 60",
+            "extract": "09773182 · Wertingen, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-nuernberg",
+      "short": "Sparkasse Nürnberg",
+      "name": "Sparkasse Nürnberg",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 20 · PDF-S. 1",
+          "extract": "Sparkasse Nürnberg · Nürnberg · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Nürnberg",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 20 · PDF-S. 1",
+            "extract": "Sparkasse Nürnberg · Nürnberg · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-nuernberg",
+      "short": "Zweckverband Sparkasse Nürnberg",
+      "name": "Zweckverband Sparkasse Nürnberg",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 2 · PDF-S. 8",
+          "extract": "Trägerschaft für die durch Aufnahme der Kreissparkasse Nürnberg in die Sparkasse Nürnberg umgewandelte frühere Stadtsparkasse Nürnberg."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Nürnberg",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 2 Abs. 2 · PDF-S. 8",
+            "extract": "Er hat seinen Sitz in Nürnberg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-nuernberg",
+      "short": "Stadt Nürnberg",
+      "name": "Stadt Nürnberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "die Stadt Nürnberg,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Nürnberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 10929, Satzart 60",
+            "extract": "09564000 · Nürnberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-nuernberger-land",
+      "short": "Landkreis Nürnberger Land",
+      "name": "Landkreis Nürnberger Land",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "der Landkreis Nürnberger Land,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauf a.d.Pegnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11118, Satzart 40",
+            "extract": "09574 · Nürnberger Land · Lauf a.d.Pegnitz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hersbruck",
+      "short": "Stadt Hersbruck",
+      "name": "Stadt Hersbruck",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "die Stadt Hersbruck,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hersbruck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11163, Satzart 60",
+            "extract": "09574132 · Hersbruck, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lauf-a-d-pegnitz",
+      "short": "Stadt Lauf a.d.Pegnitz",
+      "name": "Stadt Lauf a.d.Pegnitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "die Stadt Lauf a. d. Pegnitz,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauf a.d.Pegnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11165, Satzart 60",
+            "extract": "09574138 · Lauf a.d.Pegnitz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roethenbach-a-d-pegnitz",
+      "short": "Stadt Röthenbach a.d.Pegnitz",
+      "name": "Stadt Röthenbach a.d.Pegnitz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "die Stadt Röthenbach a. d. Pegnitz,"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Röthenbach a.d.Pegnitz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11173, Satzart 60",
+            "extract": "09574152 · Röthenbach a.d.Pegnitz, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-schnaittach",
+      "short": "Markt Schnaittach",
+      "name": "Markt Schnaittach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-nbg-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 8",
+          "extract": "der Markt Schnaittach."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schnaittach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 11175, Satzart 60",
+            "extract": "09574155 · Schnaittach, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberland",
+      "short": "Sparkasse Oberland",
+      "name": "Sparkasse Oberland",
+      "kind": "Bank",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-dsgv-2025",
+          "location": "Rang 93 · PDF-S. 3",
+          "extract": "Sparkasse Oberland · Weilheim · SVB",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weilheim i.OB",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 93 · PDF-S. 3",
+            "extract": "Sparkasse Oberland · Weilheim · SVB",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "by-spkg-3",
+            "location": "Art. 3",
+            "extract": "Mit der Erteilung der Genehmigung der Aufsichtsbehörde wird die Sparkasse eine rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-oberland",
+      "short": "Zweckverband Sparkasse Oberland",
+      "name": "Zweckverband Sparkasse Oberland",
+      "kind": "Verband",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 2 · S. 185 (PDF-S. 7)",
+          "extract": "Trägerschaft der durch die Vereinigung der Kreissparkasse Garmisch-Partenkirchen und der Sparkasse Oberland umgebildeten Sparkasse."
+        }
+      ],
+      "context": [],
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Weilheim i.OB",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 2 Abs. 2 · S. 185 (PDF-S. 7)",
+            "extract": "Er hat seinen Sitz in Weilheim i.OB."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-garmisch-partenkirchen",
+      "short": "Landkreis Garmisch-Partenkirchen",
+      "name": "Landkreis Garmisch-Partenkirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "der Landkreis Garmisch-Partenkirchen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Garmisch-Partenkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9003, Satzart 40",
+            "extract": "09180 · Garmisch-Partenkirchen · Garmisch-Partenkirchen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weilheim-i-ob",
+      "short": "Stadt Weilheim i.OB",
+      "name": "Stadt Weilheim i.OB",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "die Stadt Weilheim i.OB"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weilheim i.OB",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9554, Satzart 60",
+            "extract": "09190157 · Weilheim i.OB, St"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-weilheim-schongau",
+      "short": "Landkreis Weilheim-Schongau",
+      "name": "Landkreis Weilheim-Schongau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "der Landkreis Weilheim-Schongau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weilheim i.OB",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9504, Satzart 40",
+            "extract": "09190 · Weilheim-Schongau · Weilheim i.OB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-murnau-a-staffelsee",
+      "short": "Markt Murnau a.Staffelsee",
+      "name": "Markt Murnau a.Staffelsee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "der Markt Murnau a. Staffelsee"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Murnau a.Staffelsee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9030, Satzart 60",
+            "extract": "09180124 · Murnau a.Staffelsee, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-peissenberg",
+      "short": "Markt Peißenberg",
+      "name": "Markt Peißenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "der Markt Peißenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Peißenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9541, Satzart 60",
+            "extract": "09190139 · Peißenberg, M"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-penzberg",
+      "short": "Stadt Penzberg",
+      "name": "Stadt Penzberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "by-ob-zv",
+          "location": "§ 1 Abs. 1 · PDF-S. 7",
+          "extract": "die Stadt Penzberg."
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Penzberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 9543, Satzart 60",
+            "extract": "09190141 · Penzberg, St"
           }
         ]
       }
@@ -13302,6 +15062,1799 @@
           }
         ]
       }
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued-mitglied-svb",
+      "source": "sparkasse-mittelfranken-sued",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-mfs-2025",
+          "location": "Anhang, PDF-S. 13",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,557",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-mfs-2025",
+          "location": "Anhang, PDF-S. 13",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,163",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 75 · PDF-S. 2",
+            "extract": "Sparkasse Mittelfranken-Süd · Roth · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+    },
+    {
+      "id": "zv-sparkasse-mittelfranken-sued-sparkasse-mittelfranken-sued",
+      "source": "zv-sparkasse-mittelfranken-sued",
+      "target": "sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 2 · S. 143 (PDF-S. 3)",
+            "extract": "Trägerschaft der durch die Vereinigung der Vereinigte Sparkassen Gunzenhausen mit der Sparkasse Mittelfranken-Süd umgebildeten Sparkasse Mittelfranken-Süd."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-mittelfranken-sued-mitglied-svb",
+      "source": "zv-sparkasse-mittelfranken-sued",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 2 · S. 143 (PDF-S. 3)",
+            "extract": "Trägerschaft der durch die Vereinigung der Vereinigte Sparkassen Gunzenhausen mit der Sparkasse Mittelfranken-Süd umgebildeten Sparkasse Mittelfranken-Süd."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-roth-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "landkreis-roth",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Roth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2886,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Landkreis Roth · 28,86 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwabach-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-schwabach",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die kreisfreie Stadt Schwabach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1634,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Kreisfreie Stadt Schwabach · 16,34 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weissenburg-i-bay-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-weissenburg-i-bay",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Große Kreisstadt Weißenburg i. Bay."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1403,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Große Kreisstadt Weißenburg i. Bay. · 14,03 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gunzenhausen-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-gunzenhausen",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Gunzenhausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 875,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Gunzenhausen · 8,75 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-weissenburg-gunzenhausen-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "landkreis-weissenburg-gunzenhausen",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Weißenburg-Gunzenhausen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 788,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Landkreis Weißenburg-Gunzenhausen · 7,88 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roth-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-roth",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Roth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 653,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Roth · 6,53 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-treuchtlingen-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-treuchtlingen",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Treuchtlingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 505,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Treuchtlingen · 5,05 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-spalt-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-spalt",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Spalt"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 272,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Spalt · 2,72 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pappenheim-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-pappenheim",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Pappenheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 252,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Pappenheim · 2,52 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-merkendorf-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-merkendorf",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Merkendorf"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 175,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Merkendorf · 1,75 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wolframs-eschenbach-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-wolframs-eschenbach",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Wolframs-Eschenbach"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 175,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Wolframs-Eschenbach · 1,75 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-heidenheim-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "markt-heidenheim",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Marktgemeinde Heidenheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 175,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Marktgemeinde Heidenheim · 1,75 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ellingen-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "stadt-ellingen",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "die Stadt Ellingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 168,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Stadt Ellingen · 1,68 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ansbach-mitglied-zv-sparkasse-mittelfranken-sued",
+      "source": "landkreis-ansbach",
+      "target": "zv-sparkasse-mittelfranken-sued",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "der Landkreis Ansbach."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 39,
+        "evidence": [
+          {
+            "source": "by-mfs-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "Landkreis Ansbach · 0,39 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen-mitglied-svb",
+      "source": "sparkasse-neu-ulm-illertissen",
+      "target": "svb",
+      "context": [
+        {
+          "source": "by-nu-2025",
+          "location": "Anhang, PDF-S. 12",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-nu-2025",
+          "location": "Anhang, PDF-S. 12",
+          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,9",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 215 · PDF-S. 5",
+            "extract": "Sparkasse Neu-Ulm-Illertissen · Neu-Ulm · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+    },
+    {
+      "id": "zv-sparkasse-neu-ulm-illertissen-sparkasse-neu-ulm-illertissen",
+      "source": "zv-sparkasse-neu-ulm-illertissen",
+      "target": "sparkasse-neu-ulm-illertissen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Sparkasse Neu-Ulm - Illertissen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-neu-ulm-illertissen-mitglied-svb",
+      "source": "zv-sparkasse-neu-ulm-illertissen",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "Träger der Sparkasse ist der Sparkassenzweckverband Sparkasse Neu-Ulm - Illertissen.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-neu-ulm-mitglied-zv-sparkasse-neu-ulm-illertissen",
+      "source": "landkreis-neu-ulm",
+      "target": "zv-sparkasse-neu-ulm-illertissen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "Landkreis Neu-Ulm"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-neu-ulm-mitglied-zv-sparkasse-neu-ulm-illertissen",
+      "source": "stadt-neu-ulm",
+      "target": "zv-sparkasse-neu-ulm-illertissen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "die Große Kreisstadt Neu-Ulm"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-illertissen-mitglied-zv-sparkasse-neu-ulm-illertissen",
+      "source": "stadt-illertissen",
+      "target": "zv-sparkasse-neu-ulm-illertissen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "Stadt Illertissen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-voehringen-mitglied-zv-sparkasse-neu-ulm-illertissen",
+      "source": "stadt-voehringen",
+      "target": "zv-sparkasse-neu-ulm-illertissen",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 34",
+            "extract": "Stadt Vöhringen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-neumarkt-parsberg-mitglied-svb",
+      "source": "sparkasse-neumarkt-parsberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 171 · PDF-S. 4",
+            "extract": "Sparkasse Neumarkt-Parsberg · Neumarkt Oberpf. · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-neumarkt-parsberg-sparkasse-neumarkt-parsberg",
+      "source": "zv-sparkasse-neumarkt-parsberg",
+      "target": "sparkasse-neumarkt-parsberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-neumarkt-parsberg-mitglied-svb",
+      "source": "zv-sparkasse-neumarkt-parsberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Zweckverband Sparkasse Neumarkt i.d. Opf. - Parsberg"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-neumarkt-i-d-opf-mitglied-zv-sparkasse-neumarkt-parsberg",
+      "source": "landkreis-neumarkt-i-d-opf",
+      "target": "zv-sparkasse-neumarkt-parsberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Landkreis Neumarkt i.d.OPf. (48,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-neumarkt-i-d-opf-mitglied-zv-sparkasse-neumarkt-parsberg",
+      "source": "stadt-neumarkt-i-d-opf",
+      "target": "zv-sparkasse-neumarkt-parsberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Stadt Neumarkt i.d.OPf. (38,00 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "stadt-parsberg-mitglied-zv-sparkasse-neumarkt-parsberg",
+      "source": "stadt-parsberg",
+      "target": "zv-sparkasse-neumarkt-parsberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Stadt Parsberg (9,33 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "markt-lupburg-mitglied-zv-sparkasse-neumarkt-parsberg",
+      "source": "markt-lupburg",
+      "target": "zv-sparkasse-neumarkt-parsberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-landtag-2017",
+            "location": "PDF-S. 5",
+            "extract": "Markt Lupburg (4,67 %)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": null,
+        "evidence": []
+      },
+      "open": "Gewinn- oder Vermögensbezugsrecht zum Stichtag nicht abschließend belegt."
+    },
+    {
+      "id": "sparkasse-niederbayern-mitte-mitglied-svb",
+      "source": "sparkasse-niederbayern-mitte",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 85 · PDF-S. 2",
+            "extract": "Sparkasse Niederbayern Mitte · Straubing · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-niederbayern-mitte-sparkasse-niederbayern-mitte",
+      "source": "zv-sparkasse-niederbayern-mitte",
+      "target": "sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Der Zweckverband ist Eigentümer der Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-niederbayern-mitte-mitglied-svb",
+      "source": "zv-sparkasse-niederbayern-mitte",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 2",
+            "extract": "Der Zweckverband ist Eigentümer der Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dingolfing-landau-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "landkreis-dingolfing-landau",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Dingolfing-Landau,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 3680,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "der Landkreis Dingolfing-Landau · 36,8 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-straubing-bogen-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "landkreis-straubing-bogen",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "der Landkreis Straubing-Bogen,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2750,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "der Landkreis Straubing-Bogen · 27,5 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-straubing-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "stadt-straubing",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Straubing,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2040,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "die Stadt Straubing · 20,4 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dingolfing-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "stadt-dingolfing",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Dingolfing"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 610,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "die Stadt Dingolfing · 6,1 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-landau-a-d-isar-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "stadt-landau-a-d-isar",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Landau."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 610,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "die Stadt Landau · 6,1 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bogen-mitglied-zv-sparkasse-niederbayern-mitte",
+      "source": "stadt-bogen",
+      "target": "zv-sparkasse-niederbayern-mitte",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 2",
+            "extract": "die Stadt Bogen,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 310,
+        "evidence": [
+          {
+            "source": "by-nbm-zv",
+            "location": "§ 12 Abs. 2 · PDF-S. 5",
+            "extract": "die Stadt Bogen · 3,1 v. H."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-nordschwaben-mitglied-svb",
+      "source": "sparkasse-nordschwaben",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 144 · PDF-S. 4",
+            "extract": "Sparkasse Nordschwaben · Dillingen · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-nordschwaben-sparkasse-nordschwaben",
+      "source": "zv-sparkasse-nordschwaben",
+      "target": "sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 3",
+            "extract": "Trägerschaft der durch die Vereinigung der Sparkasse Donauwörth mit der Sparkasse Dillingen-Nördlingen umgebildeten Sparkasse Nordschwaben."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-nordschwaben-mitglied-svb",
+      "source": "zv-sparkasse-nordschwaben",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 3",
+            "extract": "Trägerschaft der durch die Vereinigung der Sparkasse Donauwörth mit der Sparkasse Dillingen-Nördlingen umgebildeten Sparkasse Nordschwaben."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-donau-ries-mitglied-zv-sparkasse-nordschwaben",
+      "source": "landkreis-donau-ries",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Landkreis Donau-Ries"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1704,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Donau-Ries · 17,04 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-donauwoerth-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-donauwoerth",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Große Kreisstadt Donauwörth"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1183,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Große Kreisstadt Donauwörth · 11,83 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-dillingen-a-d-donau-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-dillingen-a-d-donau",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Große Kreisstadt Dillingen a.d. Donau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1154,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Große Kreisstadt Dillingen a.d. Donau · 11,54 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-noerdlingen-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-noerdlingen",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Große Kreisstadt Nördlingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1036,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Große Kreisstadt Nördlingen · 10,36 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lauingen-donau-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-lauingen-donau",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Lauingen (Donau)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 894,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Lauingen (Donau) · 8,94 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gundelfingen-a-d-donau-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-gundelfingen-a-d-donau",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Gundelfingen a.d. Donau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 894,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Gundelfingen a.d. Donau · 8,94 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oettingen-i-bay-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-oettingen-i-bay",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Oettingen i.Bay."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 816,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Oettingen i. Bay. · 8,16 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hoechstaedt-a-d-donau-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-hoechstaedt-a-d-donau",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Höchstädt a.d. Donau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 722,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Höchstädt a.d. Donau · 7,22 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-dillingen-a-d-donau-mitglied-zv-sparkasse-nordschwaben",
+      "source": "landkreis-dillingen-a-d-donau",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Landkreis Dillingen a.d. Donau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 610,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "der Landkreis Dillingen a.d. Donau · 6,10 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wemding-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-wemding",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Wemding"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 490,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Wemding · 4,90 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-harburg-schwaben-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-harburg-schwaben",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Harburg (Schwaben)"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 204,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 7",
+            "extract": "die Stadt Harburg (Schwaben) · 2,04 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-monheim-bayern-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-monheim-bayern",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Monheim"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 204,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 8",
+            "extract": "die Stadt Monheim · 2,04 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wertingen-mitglied-zv-sparkasse-nordschwaben",
+      "source": "stadt-wertingen",
+      "target": "zv-sparkasse-nordschwaben",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Stadt Wertingen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 89,
+        "evidence": [
+          {
+            "source": "by-nord-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 8",
+            "extract": "die Stadt Wertingen · 0,89 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-nuernberg-mitglied-svb",
+      "source": "sparkasse-nuernberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 20 · PDF-S. 1",
+            "extract": "Sparkasse Nürnberg · Nürnberg · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-nuernberg-sparkasse-nuernberg",
+      "source": "zv-sparkasse-nuernberg",
+      "target": "sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 8",
+            "extract": "Trägerschaft für die durch Aufnahme der Kreissparkasse Nürnberg in die Sparkasse Nürnberg umgewandelte frühere Stadtsparkasse Nürnberg."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-nuernberg-mitglied-svb",
+      "source": "zv-sparkasse-nuernberg",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 2 · PDF-S. 8",
+            "extract": "Trägerschaft für die durch Aufnahme der Kreissparkasse Nürnberg in die Sparkasse Nürnberg umgewandelte frühere Stadtsparkasse Nürnberg."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-nuernberg-mitglied-zv-sparkasse-nuernberg",
+      "source": "stadt-nuernberg",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "die Stadt Nürnberg,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 7400,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Stadt Nürnberg · 74,00 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-nuernberger-land-mitglied-zv-sparkasse-nuernberg",
+      "source": "landkreis-nuernberger-land",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "der Landkreis Nürnberger Land,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1170,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Landkreis Nürnberger Land · 11,70 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hersbruck-mitglied-zv-sparkasse-nuernberg",
+      "source": "stadt-hersbruck",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "die Stadt Hersbruck,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 455,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Stadt Hersbruck · 4,55 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lauf-a-d-pegnitz-mitglied-zv-sparkasse-nuernberg",
+      "source": "stadt-lauf-a-d-pegnitz",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "die Stadt Lauf a. d. Pegnitz,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 455,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Stadt Lauf a.d. Pegnitz · 4,55 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-roethenbach-a-d-pegnitz-mitglied-zv-sparkasse-nuernberg",
+      "source": "stadt-roethenbach-a-d-pegnitz",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "die Stadt Röthenbach a. d. Pegnitz,"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 260,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Stadt Röthenbach a.d. Pegnitz · 2,60 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-schnaittach-mitglied-zv-sparkasse-nuernberg",
+      "source": "markt-schnaittach",
+      "target": "zv-sparkasse-nuernberg",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 8",
+            "extract": "der Markt Schnaittach."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 260,
+        "evidence": [
+          {
+            "source": "by-nbg-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 11",
+            "extract": "Markt Schnaittach · 2,60 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-oberland-mitglied-svb",
+      "source": "sparkasse-oberland",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-dsgv-2025",
+            "location": "Rang 93 · PDF-S. 3",
+            "extract": "Sparkasse Oberland · Weilheim · SVB",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      },
+      "open": "Kapitalanteile Stammkapital I und II offen; siehe Recherchenotiz."
+    },
+    {
+      "id": "zv-sparkasse-oberland-sparkasse-oberland",
+      "source": "zv-sparkasse-oberland",
+      "target": "sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 2 · S. 185 (PDF-S. 7)",
+            "extract": "Trägerschaft der durch die Vereinigung der Kreissparkasse Garmisch-Partenkirchen und der Sparkasse Oberland umgebildeten Sparkasse."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-oberland-mitglied-svb",
+      "source": "zv-sparkasse-oberland",
+      "target": "svb",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 2 · S. 185 (PDF-S. 7)",
+            "extract": "Trägerschaft der durch die Vereinigung der Kreissparkasse Garmisch-Partenkirchen und der Sparkasse Oberland umgebildeten Sparkasse."
+          },
+          {
+            "source": "by-spkg-22",
+            "location": "Art. 22 Abs. 1",
+            "extract": "Die Träger der Sparkassen und die Sparkassen bilden zur gemeinsamen Förderung des Sparkassenwesens einen Verband, den Sparkassenverband Bayern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-garmisch-partenkirchen-mitglied-zv-sparkasse-oberland",
+      "source": "landkreis-garmisch-partenkirchen",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "der Landkreis Garmisch-Partenkirchen"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2790,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Landkreis Garmisch-Partenkirchen · 27,9 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weilheim-i-ob-mitglied-zv-sparkasse-oberland",
+      "source": "stadt-weilheim-i-ob",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "die Stadt Weilheim i.OB"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2780,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Weilheim i.OB · 27,8 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-weilheim-schongau-mitglied-zv-sparkasse-oberland",
+      "source": "landkreis-weilheim-schongau",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "der Landkreis Weilheim-Schongau"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 2160,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Landkreis Weilheim-Schongau · 21,6 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-murnau-a-staffelsee-mitglied-zv-sparkasse-oberland",
+      "source": "markt-murnau-a-staffelsee",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "der Markt Murnau a. Staffelsee"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 1010,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Markt Murnau a. Staffelsee · 10,1 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markt-peissenberg-mitglied-zv-sparkasse-oberland",
+      "source": "markt-peissenberg",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "der Markt Peißenberg"
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 760,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Markt Peißenberg · 7,6 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-penzberg-mitglied-zv-sparkasse-oberland",
+      "source": "stadt-penzberg",
+      "target": "zv-sparkasse-oberland",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 1 Abs. 1 · PDF-S. 7",
+            "extract": "die Stadt Penzberg."
+          }
+        ]
+      },
+      "associationShare": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "by-ob-zv",
+            "location": "§ 11 Abs. 2 · PDF-S. 10",
+            "extract": "Stadt Penzberg · 5,0 %"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -13312,7 +16865,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "55 SVB-Sparkassen am 31.12.2025",
-      "reason": "35 von 55 Sparkassen erfasst und unabhängig geprüft; 110 belegte Gewinnanteile, getrennte SVB-Kapitalgruppen als Kontext.",
+      "reason": "42 von 55 Sparkassen erfasst, davon 35 unabhängig geprüft; getrennte SVB-Kapitalgruppen als Kontext.",
       "institutions": [
         "kreis-und-stadtsparkasse-erding-dorfen",
         "kreis-und-stadtsparkasse-wasserburg",
@@ -13546,7 +17099,71 @@
         "stadt-kitzingen",
         "stadt-lohr-am-main",
         "stadt-ochsenfurt",
-        "stadt-iphofen"
+        "stadt-iphofen",
+        "sparkasse-mittelfranken-sued",
+        "zv-sparkasse-mittelfranken-sued",
+        "landkreis-roth",
+        "stadt-schwabach",
+        "stadt-weissenburg-i-bay",
+        "stadt-gunzenhausen",
+        "landkreis-weissenburg-gunzenhausen",
+        "stadt-roth",
+        "stadt-treuchtlingen",
+        "stadt-spalt",
+        "stadt-pappenheim",
+        "stadt-merkendorf",
+        "stadt-wolframs-eschenbach",
+        "markt-heidenheim",
+        "stadt-ellingen",
+        "sparkasse-neu-ulm-illertissen",
+        "zv-sparkasse-neu-ulm-illertissen",
+        "landkreis-neu-ulm",
+        "stadt-neu-ulm",
+        "stadt-illertissen",
+        "stadt-voehringen",
+        "sparkasse-neumarkt-parsberg",
+        "zv-sparkasse-neumarkt-parsberg",
+        "landkreis-neumarkt-i-d-opf",
+        "stadt-neumarkt-i-d-opf",
+        "stadt-parsberg",
+        "markt-lupburg",
+        "sparkasse-niederbayern-mitte",
+        "zv-sparkasse-niederbayern-mitte",
+        "stadt-straubing",
+        "stadt-dingolfing",
+        "stadt-landau-a-d-isar",
+        "stadt-bogen",
+        "sparkasse-nordschwaben",
+        "zv-sparkasse-nordschwaben",
+        "landkreis-donau-ries",
+        "stadt-donauwoerth",
+        "stadt-dillingen-a-d-donau",
+        "stadt-noerdlingen",
+        "stadt-lauingen-donau",
+        "stadt-gundelfingen-a-d-donau",
+        "stadt-oettingen-i-bay",
+        "stadt-hoechstaedt-a-d-donau",
+        "landkreis-dillingen-a-d-donau",
+        "stadt-wemding",
+        "stadt-harburg-schwaben",
+        "stadt-monheim-bayern",
+        "stadt-wertingen",
+        "sparkasse-nuernberg",
+        "zv-sparkasse-nuernberg",
+        "stadt-nuernberg",
+        "landkreis-nuernberger-land",
+        "stadt-hersbruck",
+        "stadt-lauf-a-d-pegnitz",
+        "stadt-roethenbach-a-d-pegnitz",
+        "markt-schnaittach",
+        "sparkasse-oberland",
+        "zv-sparkasse-oberland",
+        "landkreis-garmisch-partenkirchen",
+        "stadt-weilheim-i-ob",
+        "landkreis-weilheim-schongau",
+        "markt-murnau-a-staffelsee",
+        "markt-peissenberg",
+        "stadt-penzberg"
       ],
       "evidence": [
         {
