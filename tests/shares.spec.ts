@@ -509,7 +509,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
       [
         ["Investor", "Holding", "50/100"],
         ["Holding", "Bank", "100/100"],
-        ["Verband", "Tochter", "40/100"],
+        ["Verband", "Tochter", null],
         ["Holding", "Tochter", "60/100"],
         ["Fonds", "Firma", "50/100"],
         ["Stadt", "Firma", "50/100"],
@@ -558,7 +558,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await expect(result).toContainText(
     "Tochter an Verband (Anteil am Verband 33,33 %)",
   );
-  await expect(result).toContainText("Verband an Tochter (40,00 %)");
+  await expect(result).toContainText("Verband an Tochter (offen)");
   // Only a Zweckverband is known to share out profit and assets that way.
   await expect(result).toContainText("Den Anteil legt die Satzung fest.");
   await expect(result).not.toContainText("Gewinn");

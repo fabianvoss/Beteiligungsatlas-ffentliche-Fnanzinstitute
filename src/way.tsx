@@ -97,9 +97,17 @@ export function WayResult({
   );
 }
 
-/** What a circle on the way does to the share. */
-const circleSentences = ({ own, deducted, source }: ViewStake) =>
-  own.map((part) => ownSentence(part, deducted ? source : undefined));
+/** What a circle on the way does to the share, each circle named once. */
+const circleSentences = ({ own, deducted, source }: ViewStake) => [
+  ...new Map(
+    [...own]
+      .reverse()
+      .map((part) => [
+        [part.at, ...part.through].sort().join(" "),
+        ownSentence(part, deducted ? source : undefined),
+      ]),
+  ).values(),
+];
 
 /** Where the share counts if a trustee holds it. */
 function trustSentence({ source, via, principals }: ViewStake) {

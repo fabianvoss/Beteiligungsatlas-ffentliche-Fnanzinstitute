@@ -920,18 +920,20 @@ export function capitalShares(
       (!greater(whole, own.value) || !greater(whole, own.max));
     const grown = own.state === "berechnet" && !closed ? growth(own) : wholly;
     const part: OwnPart[] =
-      own.state === "berechnet" && !closed && own.value.numerator > 0n
+      own.state === "berechnet" && own.value.numerator > 0n
         ? [
             {
               at: id,
               through: [...reach(id, below)].filter(
                 (other) => other !== id && circle.has(other),
               ),
-              share: own,
+              share: closed ? wholly : own,
               except: [],
-              open: [...backs.values()].some(
-                (back) => back.total.state !== "berechnet",
-              ),
+              open:
+                !closed &&
+                [...backs.values()].some(
+                  (back) => back.total.state !== "berechnet",
+                ),
             },
           ]
         : [];

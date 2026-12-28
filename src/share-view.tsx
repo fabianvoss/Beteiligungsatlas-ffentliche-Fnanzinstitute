@@ -10,7 +10,14 @@ import {
   percent,
   stakeOf,
 } from "./model.ts";
-import type { CapitalShare, OpenReason, OwnPart, Share } from "./shares.ts";
+import {
+  equal,
+  whole,
+  type CapitalShare,
+  type OpenReason,
+  type OwnPart,
+  type Share,
+} from "./shares.ts";
 import { Proof } from "./evidence.tsx";
 import { Name, type Select } from "./links.tsx";
 
@@ -129,8 +136,10 @@ export function ownSentence(
   deducted?: string,
 ) {
   const held = `${short(at)} hält über ${names(through)} ${open ? "mindestens " : ""}${figure(share)} an sich selbst`;
+  if (share.state === "berechnet" && equal(share.value, whole))
+    return `${held}, außerhalb dieses Kreises ist kein Eigentümer bekannt.`;
   if (deducted)
-    return `${held}, dieser Teil zählt bei ${short(deducted)} nicht mit.`;
+    return `${held}, dieser Teil zählt bei ${short(deducted)} nicht mit und verteilt sich auf alle Eigentümer.`;
   return except.length
     ? `${held}, Wege über ${names(except)} nicht mitgezählt.`
     : `${held}, das erhöht den Anteil der übrigen Eigentümer.`;
