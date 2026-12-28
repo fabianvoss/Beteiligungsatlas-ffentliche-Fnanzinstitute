@@ -6,6 +6,8 @@ Stand der Recherche: 24.12.2026. Ticket #99. Die Belege mit Seite und Auszug ste
 
 16 Sparkassen, alle im SGVHT: DSGV-Rangliste 2025 und die Mitgliedssparkassen im Jahresbericht 2025 des SGVHT. Abgleich in `data/universe/sparkassen-thueringen-2025-12-31.json`. Die hessischen Sparkassen desselben Verbandes kommen mit #33.
 
+Nachtrag 2026-12-28: Die hessischen Sparkassen sind mit #131 (`7a6570d`) erfasst, siehe [Hessen](hessen.md).
+
 Fusionen: Um den Stichtag wurde keine gefunden (beide Listen, Websuche).
 
 ## Aufnahme
