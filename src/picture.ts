@@ -314,6 +314,8 @@ export class Picture {
   private aimedAt: Point = { x: 0, y: 0 };
   /** The least zoom before that is settled, the greatest since. */
   private turned = 0;
+  /** What a step of the wheel or a button has still left to zoom, and where. */
+  private zooming?: { left: number; on: Point; then: number };
   /** The institution that stays under the fingers while one zooms, and where. */
   private grip?: { id: string; at: Point };
   /** On the way out to the whole sky. */
@@ -550,11 +552,13 @@ export class Picture {
   private home(): Camera {
     return { ...this.middle(), k: this.fit() };
   }
-  private detail(): Camera {
-    const { id, k0, opens, way } = this.selection!;
-    const { x, y } = this.at(id, opens);
-    if (!way) return { x, y, k: opens };
-    return { x: x + way.middle.x / k0, y: y + way.middle.y / k0, k: opens };
+  private detail(k = this.selection!.opens): Camera {
+    const { id, k0, way } = this.selection!;
+    const { x, y } = this.at(id, k);
+    if (!way) return { x, y, k };
+    // While it folds into the sky, its middle comes to the selection.
+    const w = this.morphAt(k) / k0;
+    return { x: x + way.middle.x * w, y: y + way.middle.y * w, k };
   }
   private get active() {
     return this.released ? undefined : this.selection;
@@ -571,6 +575,7 @@ export class Picture {
       };
     else this.camera = this.active ? this.detail() : this.home();
     this.aimAnew();
+    this.zooming = undefined;
   }
 
   /** Where the camera stands, to come back to it. */
@@ -956,6 +961,38 @@ export class Picture {
 
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
+    this.zooming = undefined;
+    this.zoom(factor, from, to);
+  }
+  /** Zooms by a step of the wheel or a button, gliding there. */
+  zoomBy(factor: number, on = this.mid) {
+    const { zooming } = this;
+    const step = Math.log(factor);
+    // A trackpad already comes in small steps.
+    if (still() || (!zooming && Math.abs(step) < Math.log(tremble)))
+      return this.move(factor, on);
+    const left = zooming && zooming.left * step > 0 ? zooming.left : 0;
+    this.zooming = {
+      left: left + step,
+      on,
+      then: zooming?.then ?? performance.now(),
+    };
+    this.draw();
+  }
+  /** Zooms on by what the last step has left. */
+  private approach(now: number) {
+    const { zooming } = this;
+    if (!zooming) return false;
+    const { left, on, then } = zooming;
+    const part = left * (1 - Math.exp(-Math.max(0, now - then) / 90));
+    const done = Math.abs(left - part) < 0.003;
+    zooming.left -= part;
+    zooming.then = now;
+    if (done) this.zooming = undefined;
+    this.zoom(Math.exp(done ? left : part), on, on);
+    return true;
+  }
+  private zoom(factor: number, from: Point, to: Point) {
     if (!this.width) return;
     const { camera, active } = this;
     const before = this.standing(camera);
@@ -985,9 +1022,10 @@ export class Picture {
       Math.log(k / start) / (Math.log(end / start) || 1);
     if (k < camera.k) {
       const { zooms } = this;
-      const whole = this.active?.way && this.detail();
+      const { opens } = selection ?? { opens: 0 };
       // Zooming out first ends with the whole way in the middle.
-      if (whole && k >= whole.k) pull(whole, part(camera.k, whole.k));
+      if (this.active?.way && k >= opens)
+        pull(this.detail(k), part(camera.k, opens));
       else {
         // Then with the whole sky, but not before the net folds back into it.
         const start = this.active
@@ -1003,7 +1041,7 @@ export class Picture {
       k > camera.k &&
       camera.k < selection!.opens
     )
-      pull(this.detail(), part(camera.k, selection!.opens));
+      pull(this.detail(k), part(camera.k, selection!.opens));
     const { left, right, top, bottom } = this.active
       ? this.active.extent
       : this.opened(k)
@@ -1024,8 +1062,7 @@ export class Picture {
     if (this.released) {
       if (zoom <= this.zooms.sky) this.aimed = undefined;
       else if (!this.aimed && this.findable && k > this.camera.k) {
-        this.aimed = this.isAt(on) ? "selection" : "elsewhere";
-        this.turned = zoom;
+        this.decide(on, zoom);
         if (this.aimed === "elsewhere") return;
         this.released = false;
         this.report.focused(this.selection!.id);
@@ -1043,15 +1080,19 @@ export class Picture {
     if (this.aimed) this.turned = Math.max(this.turned, zoom);
     else if (zoom > this.turned * tremble) {
       const left = inSky(this.turned);
-      this.aimed = this.isAt(on) ? "selection" : "elsewhere";
-      this.aimedAt = on;
-      this.turned = zoom;
+      this.decide(on, zoom);
       if (left && this.aimed === "elsewhere") {
         this.leave();
         this.report.focused(undefined);
       }
     }
   }
+  private decide(on: Point, zoom: number) {
+    this.aimed = this.isAt(on) ? "selection" : "elsewhere";
+    this.aimedAt = on;
+    this.turned = zoom;
+  }
+
   private aimAnew(zoom = this.camera.k / this.fit()) {
     this.aimed = undefined;
     this.turned = zoom;
@@ -1081,14 +1122,10 @@ export class Picture {
       })
     );
   }
-  zoomBy(factor: number) {
-    this.move(factor, this.mid);
-  }
-
   /**
    * How far what is at `from` would miss `to` when the picture is zoomed by a
-   * factor, as told by the institution next to it. Folding back into the sky,
-   * the net does so around the selection.
+   * factor, as told by the institution next to it. The net folds into the sky
+   * and comes back out of it around the selection.
    */
   private drift(
     from: Point,
@@ -1097,9 +1134,11 @@ export class Picture {
     before: Standing,
     camera: Camera,
   ): Point {
-    const { active } = this;
+    const { active, aimed } = this;
     const id =
-      active && factor < 1 ? active.id : this.gripped(from, before.stand);
+      active && (factor < 1 || aimed === "selection")
+        ? active.id
+        : this.gripped(from, before.stand);
     this.grip = { id, at: to };
     const a = before.stand(id),
       b = this.standing(camera).stand(id);
@@ -1134,6 +1173,7 @@ export class Picture {
   }
 
   private fly(to: Camera) {
+    this.zooming = undefined;
     const time = still() ? 1 : 1100;
     this.flight = { from: this.camera, to, start: performance.now(), time };
     this.draw();
@@ -1410,7 +1450,7 @@ export class Picture {
     const calm = still();
     const step = calm ? 1 : clamp((now - this.drawnAt) / 130, 0.02, 1);
     this.drawnAt = now;
-    let moving = this.travel(now);
+    let moving = this.approach(now) || this.travel(now);
     const { camera, width, height } = this;
     const ks = this.fit();
 

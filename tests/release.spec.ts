@@ -241,3 +241,20 @@ test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
     await steps(page, "out", 4);
   }
 });
+
+test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openWay(page, chosen, "VöV Rück");
+  await steps(page, "out", 9);
+  await isLeft(page);
+  const place = await selection(page);
+  // One step follows the other while the net still comes out of the sky.
+  for (let i = 0; i < 8; i++) {
+    await zoom(page, "in", place);
+    await page.waitForTimeout(60);
+  }
+  await settled(page);
+  await kinds[1].isOpen(page);
+});
