@@ -277,10 +277,6 @@ main {
 .viewport:active {
   cursor: grabbing;
 }
-.space {
-  position: absolute;
-  inset: 0;
-}
 /* The map is drawn on a canvas. Above it lie unseen buttons wherever something
    can be opened, for keyboards and screen readers. */
 .overlay {
@@ -335,185 +331,6 @@ main {
 }
 .viewport[aria-busy="true"] .glint {
   visibility: hidden;
-}
-.way .links {
-  position: absolute;
-  overflow: visible;
-  pointer-events: none;
-  /* A layer of its own: otherwise the light travelling along the lines has
-     WebKit repaint every symbol above them in each frame. */
-  will-change: transform;
-  contain: paint;
-}
-.way .edge {
-  cursor: pointer;
-  pointer-events: visiblePainted;
-}
-.way .edge,
-.way .quote {
-  transition: opacity 0.25s;
-}
-.way .planet,
-.way .quote {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  border-radius: 100%;
-}
-.way .planet {
-  --tint: #c1c5ff;
-  --soft: color-mix(in srgb, var(--tint) 35%, transparent);
-  --haze: color-mix(in srgb, var(--tint) 15%, transparent);
-  background:
-    radial-gradient(ellipse at 42% 0%, var(--soft), transparent 72%), #0c0e1b;
-  box-shadow:
-    inset 0 0 14px var(--soft),
-    0 0 10px var(--soft),
-    0 0 36px var(--haze),
-    0 0 65px var(--haze);
-  border: 1px solid var(--tint);
-  color: var(--tint);
-  height: clamp(54px, 7.8vh, 70px);
-  aspect-ratio: 1;
-
-  transition:
-    opacity 0.25s,
-    box-shadow 0.3s,
-    background-color 0.3s;
-}
-.way .planet svg {
-  width: 42%;
-  height: 42%;
-}
-.way .planet:before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid var(--soft);
-  opacity: 0.65;
-  pointer-events: none;
-}
-.way .planet span {
-  position: absolute;
-  width: max-content;
-  max-width: var(--room);
-  line-height: 1.25;
-  text-wrap: balance;
-  transform: translate(-50%, -50%);
-  font-size: clamp(15px, 1.22vw, 19px);
-  font-weight: 500;
-  color: white;
-  letter-spacing: -0.2px;
-  text-shadow: 0 1px 5px black;
-}
-.way .planet[aria-pressed="true"],
-.way .planet:hover {
-  box-shadow:
-    inset 0 0 19px var(--soft),
-    0 0 30px var(--soft),
-    0 0 75px var(--soft);
-  background-color: #1c223c;
-}
-.way .quote {
-  font-size: 14px;
-  line-height: 1.3;
-  padding: 4px 10px;
-  white-space: nowrap;
-  border-radius: 20px;
-  color: var(--tint);
-  background: #06101e;
-  border: 1px solid color-mix(in srgb, var(--tint) 28%, transparent);
-}
-.way .quote:hover {
-  border-color: var(--tint);
-}
-.way .quote.unlabeled {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-.way .quote.unlabeled:focus-visible {
-  z-index: 3;
-}
-.way .quote.unlabeled:focus-visible::after {
-  content: attr(aria-label);
-  position: absolute;
-  bottom: calc(100% + 6px);
-  width: max-content;
-  max-width: 210px;
-  white-space: normal;
-  padding: 4px 10px;
-  border: 1px solid var(--tint);
-  border-radius: 12px;
-  background: #06101e;
-  color: var(--tint);
-  pointer-events: none;
-}
-.way .space button[aria-pressed="true"] {
-  z-index: 2;
-}
-.way .space button[aria-pressed="true"]:before {
-  border: 2px solid var(--tint);
-  opacity: 1;
-}
-.way .space .planet.listed:not([aria-pressed="true"]) {
-  height: 44px;
-  box-shadow: inset 0 0 10px var(--soft);
-}
-.way .space .planet.listed:not([aria-pressed="true"]):before {
-  display: none;
-}
-.way .space .planet.listed > span {
-  max-width: var(--room);
-  font-size: 14px;
-  line-height: 17px;
-  letter-spacing: 0;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-.way .space .planet.listed[aria-pressed="true"] > span {
-  padding: 0 4px;
-  border-radius: 8px;
-  background: #06101ee6;
-}
-.way .space .quote.listed:not(.unlabeled) {
-  font-size: 12px;
-  line-height: 15px;
-  padding: 0 6px;
-  z-index: 1;
-}
-@media (max-width: 880px) {
-  .way .space .planet.listed:not([aria-pressed="true"]) {
-    height: 40px;
-  }
-  .way .space .planet.listed > span {
-    font-size: 12px;
-    line-height: 14px;
-  }
-  .way .space .quote.listed:not(.unlabeled) {
-    font-size: 11px;
-    line-height: 14px;
-  }
-}
-@media (max-width: 540px) {
-  .way .space .planet.listed:not([aria-pressed="true"]) {
-    height: 36px;
-  }
-}
-@media (max-width: 360px) {
-  .way .space .planet.listed:not([aria-pressed="true"]) {
-    height: 32px;
-  }
-  .way .space .planet.listed > span {
-    font-size: 11.5px;
-  }
-}
-/* A tap on it opens its line, even where it lies under a name. */
-.way .space .quote.listed.unlabeled {
-  z-index: 3;
 }
 .dense-hint {
   position: absolute;
@@ -683,9 +500,6 @@ details {
   .zoom button {
     padding: 8px;
   }
-  .way .planet span {
-    font-size: 14px;
-  }
 }
 @media (max-width: 880px) {
   .legend {
@@ -703,20 +517,6 @@ details {
   }
   .resources {
     gap: 12px;
-  }
-  .way .planet {
-    height: 48px;
-  }
-  .way .planet span {
-    max-width: 122px;
-    font-size: 14px;
-    text-shadow:
-      0 0 3px #030a16,
-      0 0 5px #030a16;
-  }
-  .way .quote {
-    font-size: 13px;
-    padding: 3px 7px;
   }
 }
 @media (max-width: 760px) {
@@ -810,34 +610,13 @@ details {
   .date {
     gap: 5px;
   }
-  .way .planet {
-    height: 39px;
-  }
-  .way .planet span {
-    font-size: 12px;
-  }
-  .way .planet:before {
-    inset: -4px;
-  }
-  .way .quote {
-    font-size: 11px;
-    padding: 3px 5px;
-  }
   .viewport {
     min-height: 460px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .space {
-    animation: appear 0.55s ease-out;
-  }
   dialog[open] {
     animation: slide 0.24s ease-out;
-  }
-  @keyframes appear {
-    from {
-      opacity: 0;
-    }
   }
   @keyframes slide {
     from {
@@ -869,19 +648,6 @@ details {
 @media (min-width: 761px) {
   dialog {
     width: min(570px, 48vw);
-  }
-}
-@media (max-width: 360px) {
-  .way .planet {
-    height: 34px;
-  }
-  .way .planet span {
-    font-size: 11.5px;
-  }
-
-  .way .quote {
-    padding: 3px 4px;
-    font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1090,13 +856,15 @@ details {
   }
 }
 
+/* What the bar below the map takes up. */
 .map main {
-  padding-bottom: 50px;
+  --below: 50px;
+  padding-bottom: var(--below);
 }
 @media (min-width: 761px) and (max-width: 1050px) {
   /* Room for three lines of the legend and a note above them. */
   .map main {
-    padding-bottom: 64px;
+    --below: 64px;
   }
 }
 .date i,
@@ -1491,7 +1259,7 @@ h2 .name {
 @media (max-width: 760px) {
   /* No legend and zoom below the map. */
   .map main {
-    padding-bottom: 0;
+    --below: 0px;
   }
   .coverage {
     width: 44px;
@@ -1502,7 +1270,7 @@ h2 .name {
     display: none;
   }
   .map main:has(.coverage.historical) {
-    padding-bottom: 44px;
+    --below: 44px;
   }
   .coverage.below {
     left: 12px;
@@ -1528,6 +1296,7 @@ h2 .name {
   .legend,
   .zoom,
   .coverage.below,
+  .way,
   .panel {
     zoom: var(--large);
   }

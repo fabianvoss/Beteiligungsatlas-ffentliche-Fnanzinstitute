@@ -2,16 +2,17 @@ import { useRef, useState } from "react";
 import { sights, type Sight } from "./model.ts";
 import type { Aim, Place } from "./picture.ts";
 
-export type View = {
-  focus?: string;
+/** A way opened in one of the calculated views. */
+export type Way = { source: string; target: string };
+/** What is chosen: an institution, and maybe a way that stands in its net. */
+type Choice = { focus?: string; way?: Way };
+export type View = Choice & {
   /** Where the map goes with it. */
   aim: Aim;
 };
-type Stop = { focus?: string; place?: Place };
+/** Where "Zurück" leads. A way belongs to the view of the net it stands in. */
+type Stop = Choice & { place?: Place; sight?: Sight };
 const overview: View = { aim: "home" };
-
-/** A way opened in one of the calculated views. */
-export type Way = { source: string; target: string };
 
 export function useNavigation() {
   const [view, change] = useState(overview);
@@ -22,49 +23,61 @@ export function useNavigation() {
     if (next.aim !== "here") standing.current = undefined;
     change(next);
   }
+  /** What the net around the focus shows. Only a way brings its own back. */
+  const [sight, setSight] = useState<Sight>("direct");
   const [history, setHistory] = useState<Stop[]>([]);
-  /** The focus that zooming out left. "Zurück" leads to it from the next one. */
-  const left = useRef<string>(undefined);
-  /** Stands above the focus, so "Zurück" leaves it first. */
-  const [way, setWay] = useState<Way>();
+  /** What zooming out left. "Zurück" leads to it from the next focus. */
+  const left = useRef<Choice>(undefined);
+  /** The view as a stop to come back to. */
+  const stop = ({ focus, way }: Choice, place?: Place): Stop => ({
+    focus,
+    way,
+    place,
+    sight: way && sight,
+  });
   function focus(id: string) {
-    setWay(undefined);
     const { current } = standing;
-    if (!view.focus && left.current) {
-      if (left.current !== id)
-        setHistory([...history, { focus: left.current }]);
-    } else if (view.focus !== id || current?.away)
-      setHistory([...history, { focus: view.focus, place: current?.place }]);
+    const { current: last } = left;
+    if (!view.focus && last) {
+      if (last.focus !== id || last.way) setHistory([...history, stop(last)]);
+    } else if (view.focus !== id || view.way || current?.away)
+      setHistory([...history, stop(view, current?.place)]);
     visit({ focus: id, aim: "home" });
   }
+  /** Opens a way in the net around the focus. */
+  function openWay({ source, target }: Way) {
+    setHistory([...history, stop(view, standing.current?.place)]);
+    visit({ focus: view.focus, way: { source, target }, aim: "home" });
+  }
   function back() {
-    if (way) return setWay(undefined);
     const last = history.at(-1);
-    visit({ focus: last?.focus, aim: last?.place ?? "home" });
+    visit({ focus: last?.focus, way: last?.way, aim: last?.place ?? "home" });
+    if (last?.sight) setSight(last.sight);
     setHistory(history.slice(0, -1));
   }
   /** Gives up the focus, but stays at its place in the net. */
   function release() {
-    setWay(undefined);
     visit({ aim: "here" });
     setHistory([]);
   }
   function reset() {
-    setWay(undefined);
     visit({ aim: "home" });
     setHistory([]);
   }
   /** Zooming left the focus, or found the last one again. */
   function zoomed(focus: string | undefined) {
-    setWay(undefined);
-    const last = view.focus;
-    visit({ focus, aim: "here" });
-    if (!focus) left.current = last;
+    const { current: last } = left;
+    const { focus: before, way } = view;
+    visit({
+      focus,
+      way: last?.focus === focus ? last?.way : undefined,
+      aim: "here",
+    });
+    if (!focus) left.current = { focus: before, way };
   }
-  /** What the net around the focus shows. Independent of the history. */
-  const [sight, setSight] = useState<Sight>("direct");
   function nextSight() {
-    setWay(undefined);
+    // In another view, the way is another one.
+    if (view.way) back();
     setSight(sights[(sights.indexOf(sight) + 1) % sights.length]);
   }
   return {
@@ -78,8 +91,7 @@ export function useNavigation() {
     zoomed,
     sight,
     nextSight,
-    way,
-    openWay: setWay,
+    openWay,
   };
 }
 export type Navigation = ReturnType<typeof useNavigation>;

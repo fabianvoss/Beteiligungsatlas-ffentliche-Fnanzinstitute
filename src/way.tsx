@@ -1,14 +1,5 @@
-import {
-  Fragment,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-import { ArrowRight, ChevronRight, Maximize, Minus, Plus } from "lucide-react";
+import { useEffect, useRef, type Ref } from "react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import {
   associationLabel,
   atlas,
@@ -38,283 +29,33 @@ const listing = new Intl.ListFormat("de");
 const figure = (share: Share) =>
   share.state === "berechnet" ? percent(share.bp) : "offen";
 
-const font = (size: number) => `500 ${size}px Plex, Arial, sans-serif`;
-const measure = (text: string, size: number) => textWidth(text, font(size));
-
-/** The way as a path, its bends rounded. */
-function pathOf(points: Point[]) {
-  const toward = (from: Point, to: Point) => {
-    const length = Math.hypot(to.x - from.x, to.y - from.y);
-    const t = Math.min(0.5, 10 / (length || 1));
-    return `${from.x + (to.x - from.x) * t} ${from.y + (to.y - from.y) * t}`;
-  };
-  const bends = points
-    .slice(1, -1)
-    .map(
-      (p, i) =>
-        ` L ${toward(p, points[i])} Q ${p.x} ${p.y} ${toward(p, points[i + 2])}`,
-    );
-  const end = points.at(-1)!;
-  return `M ${points[0].x} ${points[0].y}${bends.join("")} L ${end.x} ${end.y}`;
-}
-
-/** The institutions on a way and its steps, arranged like a piece of the map. */
-function WayMap({
-  steps,
-  focused,
-  select,
-  focus,
-}: {
-  steps: WayStep[];
-  focused: string;
-  select: Select;
-  focus: (id: string) => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [area, resize] = useState({ width: 0, height: 0 });
-  useLayoutEffect(() => {
-    const el = ref.current!;
-    const observer = new ResizeObserver(() =>
-      resize({ width: el.clientWidth, height: el.clientHeight }),
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  // Names are measured, so arrange again once their font is there.
-  const [fonts, loaded] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => {
-    document.fonts.addEventListener("loadingdone", loaded);
-    return () => document.fonts.removeEventListener("loadingdone", loaded);
-  }, []);
-  const layout = useMemo(() => {
-    if (!area.width) return undefined;
-    const ids = [...new Set(steps.flatMap((s) => [s.from, s.to]))];
-    return layoutWay(
-      ids.map((id) => ({ id, name: hyphenated(short(id)) })),
-      steps.map((s) => ({
-        from: s.from,
-        to: s.to,
-        figure: s.share ? stepFigure(s) : undefined,
-      })),
-      area,
-      measure,
-    );
-  }, [steps, area, fonts]);
-  // Only a way that fits nowhere is moved and zoomed, without moving the net.
-  const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
-  const fits = !layout || layout.fits;
-  /** Zoom while what is at `from` comes to `to`, seen from the middle. */
-  const zoom = (factor: number, from: Point = { x: 0, y: 0 }, to = from) =>
-    setView((current) => {
-      const zoom = Math.max(0.15, Math.min(4, current.zoom * factor));
-      const ratio = zoom / current.zoom;
-      return {
-        zoom,
-        x: to.x + (current.x - from.x) * ratio,
-        y: to.y + (current.y - from.y) * ratio,
-      };
-    });
-  useEffect(() => {
-    const el = ref.current!;
-    if (fits) return;
-    const inside = ({ x, y }: Point) => ({
-      x: x - el.clientWidth / 2,
-      y: y - el.clientHeight / 2,
-    });
-    return listen(el, {
-      move: (factor, from, to) => zoom(factor, inside(from), inside(to)),
-    });
-  }, [fits]);
-  /** Top down or from left to right, as the arrows run. */
-  const order = layout
-    ? [...layout.symbols].sort(([, a], [, b]) =>
-        layout.direction === "down"
-          ? a.y - b.y || a.x - b.x
-          : a.x - b.x || a.y - b.y,
-      )
-    : [];
-  const drawn = layout?.lines.map((line, i) => {
-    const step = steps[i];
-    const relationship = atlas.relationship(step.id);
-    // A step that is not proven is drawn as what it would rest on.
-    const kind = step.share
-      ? (lineKind(relationship) ??
-        basisKinds[atlas.profile(step.to).stakes.basis])
-      : "Treuhand";
-    const caption = step.share ? stepFigure(step) : "";
-    const title = `${short(step.from)} → ${short(step.to)} · ${kind}`;
-    const association =
-      step.share && relationship.bp === null && relationship.associationBp
-        ? associationLabel(step.to) + " "
-        : "";
-    return {
-      ...line,
-      key: step.from + " " + step.to,
-      kind,
-      caption,
-      title,
-      name: title + (caption ? " · " + association + caption : ""),
-      open: () => select({ kind: "relationship", id: step.id }),
-    };
-  });
-  return (
-    <div className="way-map" data-fits={fits} ref={ref}>
-      {layout && (
-        <div
-          className="space"
-          style={{
-            left: (area.width - layout.width) / 2,
-            top: (area.height - layout.height) / 2,
-            width: layout.width,
-            height: layout.height,
-            transform: fits
-              ? undefined
-              : `translate(${view.x}px,${view.y}px) scale(${view.zoom})`,
-          }}
-        >
-          <svg
-            className="links"
-            width={layout.width}
-            height={layout.height}
-            aria-hidden="true"
-          >
-            <Markers set="way" />
-            {drawn!.map((line, i) => (
-              <Edge
-                key={line.key}
-                set="way"
-                kind={line.kind}
-                path={pathOf(line.points)}
-                title={line.title}
-                open={line.open}
-                glint={-i * 1.37}
-              />
-            ))}
-          </svg>
-          {drawn!.map((line) => {
-            const at = line.figure ?? line.target;
-            return (
-              at && (
-                <button
-                  key={line.key}
-                  className={"quote listed" + (line.figure ? "" : " unlabeled")}
-                  style={
-                    {
-                      left: at.x,
-                      top: at.y,
-                      "--tint": relationshipColors[line.kind],
-                    } as CSSProperties
-                  }
-                  title={line.title}
-                  aria-label={line.name}
-                  onClick={line.open}
-                >
-                  {line.figure && line.caption}
-                </button>
-              )
-            );
-          })}
-          {order.map(([id, at]) => {
-            const { Icon, color } = category(id);
-            const name = layout.names.get(id)!;
-            return (
-              <button
-                key={id}
-                className="planet listed"
-                style={
-                  {
-                    left: at.x,
-                    top: at.y,
-                    "--tint": color,
-                    "--symbol": layout.symbol + "px",
-                  } as CSSProperties
-                }
-                aria-label={short(id)}
-                aria-pressed={id === focused}
-                onClick={() => focus(id)}
-              >
-                <Icon strokeWidth={1.6} />
-                <span
-                  style={{
-                    left: `calc(50% + ${name.x - at.x}px)`,
-                    top: `calc(50% + ${name.y - at.y}px)`,
-                    textAlign: name.align,
-                  }}
-                >
-                  {name.lines.map((text, i) => (
-                    <Fragment key={i}>
-                      {i > 0 && <br />}
-                      {text}
-                    </Fragment>
-                  ))}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-      {!fits && (
-        <div className="zoom glass moved">
-          <button
-            aria-label="Verkleinern"
-            title="Verkleinern"
-            onClick={() => zoom(0.8)}
-          >
-            <Minus size={17} />
-          </button>
-          <button
-            aria-label="Vergrößern"
-            title="Vergrößern"
-            onClick={() => zoom(1.25)}
-          >
-            <Plus size={17} />
-          </button>
-          <button
-            aria-label="Ganzer Weg"
-            title="Ganzer Weg"
-            onClick={() => setView({ x: 0, y: 0, zoom: 1 })}
-          >
-            <Maximize size={16} />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** The way from one institution down to another, instead of the net. */
-export function Way({
+/**
+ * What a way comes to, below it on the map, and what leads on to its
+ * calculation.
+ */
+export function WayResult({
   sight,
-  line: { source, target, stake, value, before, after, steps = [] },
-  focused,
-  select,
-  focus,
+  line: { source, target, stake, value, before, after },
+  ref,
   open,
   close,
 }: {
   sight: Calculated;
   line: TotalLine;
-  /** The institution the net stands around. */
-  focused: string;
-  select: Select;
-  focus: (id: string) => void;
+  /** The map leaves it free. */
+  ref: Ref<HTMLElement>;
   /** The calculation, or the relationship if there is nothing to calculate. */
   open: () => void;
   close: () => void;
 }) {
   const elsewhere = stake?.elsewhere ?? [];
   const onward = useRef<HTMLButtonElement>(null);
+  // Whoever came by keyboard goes on from here into the way.
+  useEffect(() => onward.current!.focus({ preventScroll: true }), []);
+  const leave = useRef(close);
   useEffect(() => {
-    // Whoever came by keyboard stays with it, here and back in the net.
-    const before = document.activeElement as HTMLElement | SVGElement | null;
-    onward.current!.focus({ preventScroll: true });
-    return () => {
-      // Also from the arrow that led back, but not from the search.
-      const now = document.activeElement;
-      if (now === document.body || now?.matches(".preview .back"))
-        before?.focus({ preventScroll: true });
-    };
-  }, []);
+    leave.current = close;
+  });
   useEffect(() => {
     function escape(e: KeyboardEvent) {
       // A sheet above closes itself, and the search clears what was typed.
@@ -323,45 +64,42 @@ export function Way({
         !document.querySelector("dialog") &&
         !(e.target as Element).closest(".search")
       )
-        close();
+        leave.current();
     }
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
-  }, [close]);
+  }, []);
   return (
     <section
       className="way"
+      ref={ref}
       aria-label={`Weg von ${short(source)} zu ${short(target)}`}
     >
-      <div className="way-foot">
-        {elsewhere.length > 0 && (
-          <p>
-            Die Zahl im Netz gilt ohne den Teil über{" "}
-            {listing.format(elsewhere.map(short))}, der dort eigens steht.
-          </p>
-        )}
-        <div>
-          <p className="way-result">
-            <span>
-              {stake
-                ? sight === "influence"
-                  ? "Einfluss insgesamt"
-                  : "Gesamtanteil"
-                : "Trägerschaft"}
-              {after && `, ${after}`}
-            </span>
-            <strong>
-              {before && <small>{before} </small>}
-              {value}
-            </strong>
-          </p>
-          <button className="outline" ref={onward} onClick={open}>
-            {stake ? "Rechenweg" : "Beziehung"}
-          </button>
-        </div>
+      {elsewhere.length > 0 && (
+        <p>
+          Die Zahl im Netz gilt ohne den Teil über{" "}
+          {listing.format(elsewhere.map(short))}, der dort eigens steht.
+        </p>
+      )}
+      <div>
+        <p className="way-result">
+          <span>
+            {stake
+              ? sight === "influence"
+                ? "Einfluss insgesamt"
+                : "Gesamtanteil"
+              : "Trägerschaft"}
+            {after && `, ${after}`}
+          </span>
+          <strong>
+            {before && <small>{before} </small>}
+            {value}
+          </strong>
+        </p>
+        <button className="outline" ref={onward} onClick={open}>
+          {stake ? "Rechenweg" : "Beziehung"}
+        </button>
       </div>
-      {/* After the result, so that Tab leads on from the button into the way. */}
-      <WayMap steps={steps} focused={focused} select={select} focus={focus} />
     </section>
   );
 }

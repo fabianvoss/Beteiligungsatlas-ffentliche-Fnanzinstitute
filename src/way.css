@@ -1,66 +1,26 @@
-/* The way between two institutions, in the place of the net. The net keeps its
-   size beneath, unseen, and with it where it was zoomed and moved to. */
+/* What a way comes to stands on the map below it. The map measures it and
+   leaves it free. */
 .net-area {
   display: contents;
 }
-.net-area:has(> .way) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-.net-area:has(> .way) > :not(.way) {
-  visibility: hidden;
-}
 .way {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-}
-/* As much of the net's place as the result below leaves. */
-.way-map {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow: clip;
-  user-select: none;
-}
-.way-map[data-fits="false"] {
-  touch-action: none;
-  cursor: grab;
-}
-.way .space {
-  inset: auto;
-}
-/* Sizes and breaks come from way-layout.ts. */
-.way .space .planet.listed.planet {
-  height: var(--symbol);
-}
-.way .space .planet.listed > span {
-  max-width: none;
-  padding: 0;
-  white-space: nowrap;
-  text-wrap: nowrap;
-  hyphens: manual;
-  background: none;
-}
-.way-foot {
-  order: 1;
-  flex: none;
+  z-index: 1;
+  inset: auto 0 var(--below);
   padding: 4px 12px 8px;
   text-align: center;
+  pointer-events: none;
 }
-.way-foot p {
+.way p {
   margin: 0;
 }
-.way-foot > p {
+.way > p {
   font-size: 12px;
   line-height: 15px;
   color: var(--muted);
   margin-bottom: 4px;
 }
-.way-foot > div {
+.way > div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -85,8 +45,16 @@
   font-size: 13px;
   font-weight: 450;
 }
-.way-foot button {
+.way button {
   flex: none;
+  pointer-events: auto;
+}
+@media (max-width: 760px) {
+  /* Above the note on what the figures mean. */
+  .way {
+    bottom: calc(var(--below) + 28px);
+    padding-bottom: 4px;
+  }
 }
 .sentences {
   list-style: none;

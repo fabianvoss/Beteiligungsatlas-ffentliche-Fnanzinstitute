@@ -3,8 +3,10 @@
 import type { Graph, Institution, RelationshipKind } from "./atlas.ts";
 import type { Member, Sort } from "./circle.ts";
 import type { TotalLine, TotalNet } from "./holdings.tsx";
-import { associationLabel, percent } from "./model.ts";
+import { associationLabel, atlas, percent, stepFigure } from "./model.ts";
+import { basisKinds } from "./shares.ts";
 import { lineKind } from "./symbols.ts";
+import type { WayStep } from "./views.ts";
 
 /** A line between two institutions, with all it says and opens. */
 export type Line = {
@@ -85,6 +87,37 @@ export function calculatedLines({ lines }: TotalNet): Line[] {
       name: line.title,
       recorded: line.recorded,
       share,
+    };
+  });
+}
+
+/** The steps of a way, each with the share it rests on. */
+export function stepLines(steps: WayStep[]): Line[] {
+  return steps.map((step) => {
+    const { from, to, id } = step;
+    const relationship = atlas.relationship(id);
+    // A step that is not proven is drawn as what it would rest on.
+    const kind = step.share
+      ? (lineKind(relationship) ?? basisKinds[atlas.profile(to).stakes.basis])
+      : "Treuhand";
+    const value = step.share ? stepFigure(step) : undefined;
+    const association =
+      value && relationship.bp === null && relationship.associationBp
+        ? associationLabel(to) + " "
+        : "";
+    const [source, target] = [from, to].map((id) => atlas.profile(id).short);
+    return {
+      id: `step ${from} ${to}`,
+      source: from,
+      target: to,
+      kind,
+      style: "recorded",
+      value,
+      name:
+        `${source} → ${target} · ${kind}` +
+        (value ? " · " + association + value : ""),
+      recorded: id,
+      share: null,
     };
   });
 }

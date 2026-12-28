@@ -50,6 +50,31 @@ for (const [name, view, parts] of views)
       expect(flaws).toEqual([]);
     });
 
+/** So much the result below a way covers at most. */
+const foot = 96;
+for (const [name, view, parts] of [
+  ["Einfluss", "influence", 4],
+  ["Vermögen", "assets", 4],
+] as const)
+  for (let part = 0; part < parts; part++)
+    test(`Jeder Weg steht vollständig und lesbar in der Karte: ${name}, Teil ${part + 1}`, async ({
+      page,
+    }) => {
+      const { count, found } = await page.evaluate(
+        async ([size, view, part, parts, foot]) => {
+          const map = await window.openMap(size);
+          return map.ways(
+            map.ids.filter((_, i) => i % parts === part),
+            view,
+            foot,
+          );
+        },
+        [screen(page), view, part, parts, foot] as const,
+      );
+      expect(count).toBeGreaterThan(300);
+      expect(found).toEqual([]);
+    });
+
 for (const count of [undefined, 1300])
   test(`Ganz nah hat jede Institution Zeichen und Namen${count ? ", auch wenn es 1.300 sind" : ""}`, async ({
     page,
