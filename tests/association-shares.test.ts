@@ -362,3 +362,16 @@ test("Gerundete Verbandsanteile dürfen nur um die gerundete Stelle von 100 % ab
     /Verbandsanteile ergeben nicht 100 %/,
   );
 });
+
+test("Bei 33,3 % je Mitglied gilt die gedruckte Nachkommastelle auch auf dem Weg zur Sparkasse", () => {
+  const members = ["Kreis", "Stadt A", "Stadt B"].map((name) => ({
+    ...member(name, "Verband", 3330),
+    roundedShare: true,
+    quotePrecision: 10,
+  }));
+  const atlas = network([...members, holder("Verband", "Bank", true)]);
+  assert.equal(atlas.profile("Verband").association?.complete, true);
+  const share = atlas.capitalShare("Kreis", "Bank").total;
+  assert.equal(share.bp, 3330);
+  assert.deepEqual(share.range, { from: 3325, to: 3335 });
+});

@@ -135,7 +135,7 @@ function reasons(stake: ViewStake) {
   const { source, target, total, known, reasons } = stake;
   const { held, counted, blocked, openOver } = reasons!;
   const sentences = [
-    "Wer mehr als 50 % an einer Gesellschaft hat, dem zählen deren Anteile voll, zusammen mit den eigenen.",
+    "Wer mehr als 50 % an einer Gesellschaft hat, dem zählen deren Anteile voll, zusammen mit den eigenen. Eine belegte fehlende Stimmenmehrheit am Zweckverband verhindert die Zurechnung.",
   ];
   const trust = trustSentence(stake);
   if (trust) sentences.push(trust);
@@ -170,12 +170,14 @@ function reasons(stake: ViewStake) {
     if (total.state === "offen")
       sentences.push("Das ist mindestens belegt, der Rest ist offen.");
   }
-  for (const { at, share } of blocked)
+  for (const { at, share, noVotingMajority } of blocked)
     if (share.state === "berechnet")
       sentences.push(
-        equal(share.value, half)
-          ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
-          : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
+        noVotingMajority
+          ? `Über ${short(at)} kommt nichts dazu: Trotz Mehrheitsanteil besteht keine belegte Stimmenmehrheit.`
+          : equal(share.value, half)
+            ? `Über ${short(at)} kommt nichts dazu: Genau 50 % sind keine Mehrheit.`
+            : `Über ${short(at)} kommt nichts dazu: ${figure(share)} sind keine Mehrheit.`,
       );
   for (const id of openOver)
     sentences.push(

@@ -1,6 +1,9 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
+import { atlas } from "../src/model.ts";
+import { direction, separate, sky } from "../src/sky.ts";
+import { gap } from "../src/point.ts";
 
 const historicalUrl = new URL(
   process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
@@ -300,37 +303,91 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     all.map((el) => el.getAttribute("aria-label")!),
   );
   expect(hubs.length).toBeGreaterThan(4);
-  expect(hubs.length).toBeLessThan(40);
+  // The number of names depends on the usable area, not on a fixed dataset.
+  const screen = await graph.evaluate((el) => ({
+    width: el.clientWidth,
+    height: el.clientHeight,
+  }));
+  const scale = Math.min(
+    2,
+    Math.max(1, Math.min(screen.width / 1500, screen.height / 800)),
+  );
+  const width = screen.width / scale,
+    height = screen.height / scale;
+  expect(hubs.length).toBeLessThanOrEqual(Math.round((width * height) / 17000));
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
   for (const hub of ["Helaba", "NORD/LB", "SVN"]) expect(hubs).toContain(hub);
   // Since Hessen more institutions are better connected than the DSGV, and a
   // phone has no room for its name.
   if (!phone(page)) expect(hubs).toContain("DSGV e.V.");
   // The largest shines widest. Next to the middle of a star all are bright.
-  const light = (name: string) =>
-    graph.evaluate((net, name) => {
+  // Stars need not carry names: growing data can use the entire name budget
+  // before reaching a smaller isolated hub. Project the whole current sky
+  // into the actual canvas, and pick a genuinely isolated lower-ranked star
+  // independent of which names fit. Sample the rendered canvas, not the model.
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
+    direction(atlas.landsOf(id)),
+  );
+  const { left, right, top, bottom } = map.box;
+  const fit = Math.min(
+    (width - 28) / (right - left),
+    (height - 28) / (bottom - top),
+  );
+  const all = [...separate(map.positions)].map(([id, p]) => ({
+    id,
+    degree: map.neighbors.get(id)!.size,
+    x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
+    y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
+  }));
+  const largest = all.find((s) => atlas.profile(s.id).short === hubs[0])!;
+  const center = await named.first().evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const canvas = el
+      .closest(".viewport")!
+      .querySelectorAll("canvas")[1]
+      .getBoundingClientRect();
+    return {
+      x: box.x + box.width / 2 - canvas.x,
+      y: box.y + box.height / 2 - canvas.y,
+    };
+  });
+  expect(gap(center, largest)).toBeLessThan(1);
+  const apart = (star: typeof largest) =>
+    Math.min(...all.filter((s) => s.id !== star.id).map((s) => gap(s, star)));
+  const lone = all
+    .filter(
+      (s) =>
+        s.degree >= 6 &&
+        s.degree * 2 <= largest.degree &&
+        s.x > 14 &&
+        s.x < screen.width - 14 &&
+        s.y > 22 &&
+        s.y < screen.height - 22 &&
+        apart(s) > 28,
+    )
+    .sort((a, b) => b.degree - a.degree)[0];
+  expect(lone, "A lower-ranked, isolated star in the picture").toBeDefined();
+  expect(lone.degree).toBeLessThan(largest.degree);
+  expect(apart(lone)).toBeGreaterThan(28);
+  const light = (at: { x: number; y: number }) =>
+    graph.evaluate((net, at) => {
       const canvas = net.querySelectorAll("canvas")[1];
       const box = canvas.getBoundingClientRect();
-      const star = net
-        .querySelector(`[aria-label="${name}"]`)!
-        .getBoundingClientRect();
       const ratio = canvas.width / box.width;
       const size = Math.round(24 * ratio);
       const { data } = canvas
         .getContext("2d")!
         .getImageData(
-          (star.x + star.width / 2 - box.x) * ratio - size / 2,
-          (star.y + star.height / 2 - box.y) * ratio - size / 2,
+          at.x * ratio - size / 2,
+          at.y * ratio - size / 2,
           size,
           size,
         );
       return data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0);
-    }, name);
-  // They stand in the order of their connections. The smaller one for the
-  // comparison stands alone, as the light of a crowd would add to it.
-  const lone = "Sparkassenstützungsfonds";
-  expect(hubs.indexOf(lone)).toBeGreaterThan(0);
-  expect(await light(hubs[0])).toBeGreaterThan(1.4 * (await light(lone)));
+    }, at);
+  const faint = await light(lone);
+  expect(faint).toBeGreaterThan(0);
+  expect(await light(center)).toBeGreaterThan(1.4 * faint);
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   page,

@@ -5,6 +5,7 @@ import {
   associationLabel,
   associationNote,
   atlas,
+  percent,
 } from "./model.ts";
 import type { Connection, ProfileData } from "./atlas.ts";
 import { Chart, colors } from "./capital.tsx";
@@ -24,6 +25,10 @@ export function Association({
   const heading = useId();
   const [active, hover] = useState<Connection>();
   const title = associationLabel(id).replace("Anteil", "Anteile");
+  const sum =
+    complete && rows.every((r) => r.roundedShare)
+      ? rows.reduce((total, r) => total + r.associationBp!, 0)
+      : 10000;
   // The members are often named together in one place of the statutes.
   const evidence = [
     ...new Map(
@@ -98,11 +103,12 @@ export function Association({
           <tfoot>
             <tr>
               <th>Summe</th>
-              <td>100 %</td>
+              <td>{sum === 10000 ? "100 %" : percent(sum)}</td>
             </tr>
           </tfoot>
         )}
       </table>
+      {sum !== 10000 && <p>Die Anteile sind gerundet.</p>}
       <p>{associationNote(id)}</p>
       {evidence.length > 0 && (
         <Proof items={evidence} label="Nachweise zu den Anteilen" />

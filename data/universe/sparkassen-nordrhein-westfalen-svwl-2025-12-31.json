@@ -1,0 +1,321 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-27",
+  "basis": "DSGV-Sparkassenrangliste 2025, alle Zeilen mit SVWL · Jahreszahlen 2025 des SVWL und Mitgliederkarte zum 01.08.2026 mit Abgleich der Fusionen",
+  "sources": ["nw-dsgv-2025", "nw-svwl-zahlen", "nw-svwl-karte"],
+  "entries": [
+    {
+      "rank": 15,
+      "name": "Sparkasse Münsterland Ost",
+      "seat": "Münster",
+      "id": "sparkasse-muensterland-ost",
+      "status": "erfasst"
+    },
+    {
+      "rank": 22,
+      "name": "Sparkasse Dortmund",
+      "seat": "Dortmund",
+      "id": "sparkasse-dortmund",
+      "status": "erfasst"
+    },
+    {
+      "rank": 27,
+      "name": "Sparkasse Paderborn-Detmold-Höxter",
+      "seat": "Detmold",
+      "id": "sparkasse-paderborn-detmold-hoexter",
+      "status": "erfasst"
+    },
+    {
+      "rank": 28,
+      "name": "Sparkasse Westmünsterland",
+      "seat": "Ahaus",
+      "id": "sparkasse-westmuensterland",
+      "status": "erfasst"
+    },
+    {
+      "rank": 38,
+      "name": "Sparkasse Bochum",
+      "seat": "Bochum",
+      "id": "sparkasse-bochum",
+      "status": "erfasst"
+    },
+    {
+      "rank": 48,
+      "name": "Kreissparkasse Steinfurt",
+      "seat": "Ibbenbüren",
+      "id": "kreissparkasse-steinfurt",
+      "status": "erfasst"
+    },
+    {
+      "rank": 49,
+      "name": "Sparkasse Bielefeld",
+      "seat": "Bielefeld",
+      "id": "sparkasse-bielefeld",
+      "status": "erfasst"
+    },
+    {
+      "rank": 50,
+      "name": "Sparkasse Vest Recklinghausen",
+      "seat": "Recklinghausen",
+      "id": "sparkasse-vest-recklinghausen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 70,
+      "name": "Sparkasse Herford",
+      "seat": "Herford",
+      "id": "sparkasse-herford",
+      "status": "erfasst"
+    },
+    {
+      "rank": 76,
+      "name": "Sparkasse an Volme und Ruhr",
+      "seat": "Hagen",
+      "id": "sparkasse-an-volme-und-ruhr",
+      "status": "erfasst"
+    },
+    {
+      "rank": 88,
+      "name": "Kreissparkasse Halle-Wiedenbrück",
+      "seat": "Rheda-Wiedenbrück",
+      "id": "kreissparkasse-halle-wiedenbrueck",
+      "status": "erfasst"
+    },
+    {
+      "rank": 95,
+      "name": "Sparkasse Hellweg-Lippe",
+      "seat": "Lippstadt",
+      "id": "sparkasse-hellweg-lippe",
+      "status": "erfasst"
+    },
+    {
+      "rank": 102,
+      "name": "Sparkasse Mitten im Sauerland",
+      "seat": "Meschede",
+      "id": "sparkasse-mitten-im-sauerland",
+      "status": "erfasst"
+    },
+    {
+      "rank": 107,
+      "name": "Sparkasse Siegen",
+      "seat": "Siegen",
+      "id": "sparkasse-siegen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 137,
+      "name": "Sparkasse Lemgo",
+      "seat": "Lemgo",
+      "id": "sparkasse-lemgo",
+      "status": "erfasst"
+    },
+    {
+      "rank": 139,
+      "name": "Sparkasse Gelsenkirchen",
+      "seat": "Gelsenkirchen",
+      "id": "sparkasse-gelsenkirchen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 140,
+      "name": "Kreis- und Stadtsparkasse Unna-Kamen",
+      "seat": "Unna",
+      "id": "kreis-und-stadtsparkasse-unna-kamen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 145,
+      "name": "Sparkasse Gütersloh-Rietberg-Versmold",
+      "seat": "Gütersloh",
+      "id": "sparkasse-guetersloh-rietberg-versmold",
+      "status": "erfasst"
+    },
+    {
+      "rank": 156,
+      "name": "Sparkasse Minden-Lübbecke",
+      "seat": "Minden",
+      "id": "sparkasse-minden-luebbecke",
+      "status": "erfasst"
+    },
+    {
+      "rank": 190,
+      "name": "Sparkasse an Ennepe und Ruhr",
+      "seat": "Gevelsberg",
+      "id": "sparkasse-an-ennepe-und-ruhr",
+      "status": "erfasst"
+    },
+    {
+      "rank": 195,
+      "name": "Sparkasse Witten",
+      "seat": "Witten",
+      "id": "sparkasse-witten",
+      "status": "erfasst"
+    },
+    {
+      "rank": 203,
+      "name": "Sparkasse an der Lippe",
+      "seat": "Lünen",
+      "id": "sparkasse-an-der-lippe",
+      "status": "erfasst"
+    },
+    {
+      "rank": 212,
+      "name": "Sparkasse Hamm",
+      "seat": "Hamm",
+      "id": "sparkasse-hamm",
+      "status": "erfasst"
+    },
+    {
+      "rank": 229,
+      "name": "Herner Sparkasse",
+      "seat": "Herne",
+      "id": "herner-sparkasse",
+      "status": "erfasst"
+    },
+    {
+      "rank": 238,
+      "name": "Vereinigte Sparkasse im Märkischen Kreis",
+      "seat": "Plettenberg",
+      "id": "vereinigte-sparkasse-im-maerkischen-kreis",
+      "status": "erfasst"
+    },
+    {
+      "rank": 239,
+      "name": "Sparkasse Iserlohn",
+      "seat": "Iserlohn",
+      "id": "sparkasse-iserlohn",
+      "status": "erfasst"
+    },
+    {
+      "rank": 269,
+      "name": "Sparkasse Bad Oeynhausen - Porta Westfalica",
+      "seat": "Bad Oeynhausen",
+      "id": "sparkasse-bad-oeynhausen-porta-westfalica",
+      "status": "erfasst"
+    },
+    {
+      "rank": 272,
+      "name": "Stadtsparkasse Rheine",
+      "seat": "Rheine",
+      "id": "stadtsparkasse-rheine",
+      "status": "erfasst"
+    },
+    {
+      "rank": 278,
+      "name": "Stadtsparkasse Bocholt",
+      "seat": "Bocholt",
+      "id": "stadtsparkasse-bocholt",
+      "status": "erfasst"
+    },
+    {
+      "rank": 279,
+      "name": "Stadtsparkasse Bottrop",
+      "seat": "Bottrop",
+      "id": "stadtsparkasse-bottrop",
+      "status": "erfasst"
+    },
+    {
+      "rank": 280,
+      "name": "Sparkasse Schwelm-Sprockhövel",
+      "seat": "Schwelm",
+      "id": "sparkasse-schwelm-sprockhoevel",
+      "status": "erfasst"
+    },
+    {
+      "rank": 287,
+      "name": "Sparkasse Märkisches Sauerland Hemer - Menden",
+      "seat": "Hemer",
+      "id": "sparkasse-maerkisches-sauerland-hemer-menden",
+      "status": "erfasst"
+    },
+    {
+      "rank": 291,
+      "name": "Sparkasse Olpe-Drolshagen-Wenden",
+      "seat": "Olpe / Biggesee",
+      "id": "sparkasse-olpe-drolshagen-wenden",
+      "status": "erfasst"
+    },
+    {
+      "rank": 295,
+      "name": "Sparkasse Attendorn Lennestadt Kirchhundem",
+      "seat": "Attendorn",
+      "id": "sparkasse-attendorn-lennestadt-kirchhundem",
+      "status": "erfasst"
+    },
+    {
+      "rank": 305,
+      "name": "Sparkasse Hattingen",
+      "seat": "Hattingen Ruhr",
+      "id": "sparkasse-hattingen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 308,
+      "name": "Sparkasse Wittgenstein",
+      "seat": "Bad Berleburg",
+      "id": "sparkasse-wittgenstein",
+      "status": "erfasst"
+    },
+    {
+      "rank": 312,
+      "name": "Stadtsparkasse Gladbeck",
+      "seat": "Gladbeck",
+      "id": "stadtsparkasse-gladbeck",
+      "status": "erfasst"
+    },
+    {
+      "rank": 317,
+      "name": "Sparkasse Kierspe-Meinerzhagen",
+      "seat": "Kierspe",
+      "id": "sparkasse-kierspe-meinerzhagen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 318,
+      "name": "Sparkasse Burbach-Neunkirchen",
+      "seat": "Burbach",
+      "id": "sparkasse-burbach-neunkirchen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 330,
+      "name": "Sparkasse Bergkamen-Bönen",
+      "seat": "Bergkamen",
+      "id": "sparkasse-bergkamen-boenen",
+      "status": "erfasst"
+    },
+    {
+      "rank": 332,
+      "name": "Stadtsparkasse Rahden",
+      "seat": "Rahden",
+      "id": "stadtsparkasse-rahden",
+      "status": "erfasst"
+    },
+    {
+      "rank": 334,
+      "name": "Stadtsparkasse Lengerich",
+      "seat": "Lengerich",
+      "id": "stadtsparkasse-lengerich",
+      "status": "erfasst"
+    },
+    {
+      "rank": 340,
+      "name": "Sparkasse Geseke",
+      "seat": "Geseke Westf",
+      "id": "sparkasse-geseke",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": [
+    {
+      "name": "Stadtsparkasse Lengerich",
+      "reason": "Zum Stichtag eigenständig. Fusion mit der Kreissparkasse Steinfurt zum 01.01.2026.",
+      "source": "nw-steinfurt-fusion"
+    },
+    {
+      "name": "Stadtsparkasse Rheine",
+      "reason": "Zum Stichtag eigenständig. Fusion mit der Kreissparkasse Steinfurt zum 01.08.2026.",
+      "source": "nw-steinfurt-fusion"
+    }
+  ]
+}

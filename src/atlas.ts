@@ -153,8 +153,10 @@ const relationship = z
       .optional(),
     /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
     associationShare: fact(associationShare.nullable()).optional(),
-    /** The source prints the Verbandsanteil rounded to two decimals of a percent. */
+    /** The source prints the Verbandsanteil rounded to the given quotePrecision. */
     roundedShare: z.literal(true).optional(),
+    /** A documented financial majority in a Sparkassenzweckverband without a majority of votes (ADR-0009). */
+    noVotingMajority: fact(z.literal(true)).optional(),
     /** The evidence of the Trägerschaft names this holder as the only one. */
     soleHolder: z.literal(true).optional(),
     note: fact(text).optional(),
@@ -304,6 +306,21 @@ function validate(data: Snapshot) {
       )
     )
       throw Error("Verbandsanteil ohne Mitgliedschaft: " + r.id);
+    if (r.noVotingMajority) {
+      const share = r.associationShare?.value;
+      if (
+        !share ||
+        share.numerator * 2n <= share.denominator ||
+        !r.roles.some((role) => role.value === "Mitgliedschaft") ||
+        !institutions.some(
+          (i) => i.id === r.target && i.type === "Sparkassenzweckverband",
+        )
+      )
+        throw Error(
+          "Stimmenmehrheitsausnahme ohne belegten Mehrheitsanteil am Sparkassenzweckverband: " +
+            r.id,
+        );
+    }
     if (r.soleHolder) {
       if (units.has(r.target))
         throw Error("Unselbstständige Einheit mit alleinigem Träger: " + r.id);
@@ -371,6 +388,7 @@ function validate(data: Snapshot) {
       r.quote,
       r.combined,
       r.associationShare,
+      r.noVotingMajority,
     ])
       checkFact(value);
     check(r.note?.evidence, true);
@@ -518,14 +536,14 @@ function associationShares(
   if (incoming.some((r) => r.capital || r.quote || r.capitalParticipation))
     throw Error("Verbandsanteil neben Kapitalbeteiligung: " + target.id);
   const known = stated.flatMap((r) => r.associationShare?.value ?? []);
-  // Rounded shares need not add up: half a basis point either way for each.
+  // Allow half the published step either way for each rounded share.
   const spread = stated.map((r) => {
     const value = r.associationShare?.value;
     if (!value || !r.roundedShare) return value;
-    const { min, max } = rounded(
-      Number(quote(value.numerator, value.denominator)),
-      1,
-    );
+    const bp = Number(quote(value.numerator, value.denominator));
+    if (bp % r.quotePrecision !== 0)
+      throw Error("Ungültige Rundungsgenauigkeit des Verbandsanteils: " + r.id);
+    const { min, max } = rounded(bp, r.quotePrecision);
     return { min: reduce(min, 20000n), max: reduce(max, 20000n) };
   });
   const low = add(spread.flatMap((s) => (s ? ["min" in s ? s.min : s] : [])));
