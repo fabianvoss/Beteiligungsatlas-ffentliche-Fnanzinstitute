@@ -9,6 +9,7 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
+import { hubDegree } from "../src/stars.ts";
 import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
@@ -453,6 +454,71 @@ async function open({ width, height, count }: Survey) {
         }
       }
       return { wrong, count: whole.size };
+    },
+    /**
+     * Zooms in the open sky at each of these institutions. Tells which symbols
+     * turn back into stars meanwhile.
+     */
+    shrunk(ids: string[]) {
+      const found: string[] = [];
+      for (const id of ids) {
+        rest(() => picture.show({ recorded, own: [] }, "home"));
+        const on = { ...picture["last"]!.positions.get(id)! };
+        const symbols = new Set<string>();
+        for (let i = 0; i < 45; i++) {
+          rest(() => picture.move(1.08, on));
+          const now = new Set(
+            scene.institutions.filter((n) => n.symbol).map((n) => n.id),
+          );
+          for (const [other, { x, y }] of picture["last"]!.positions) {
+            if (now.has(other)) symbols.add(other);
+            else if (
+              symbols.delete(other) &&
+              x > 10 &&
+              y > 10 &&
+              x < width - 10 &&
+              y < height - 10
+            )
+              found.push(`${short.get(other)}, bei ${short.get(id)}`);
+          }
+        }
+      }
+      return found;
+    },
+    /**
+     * Zooms in the open sky at every hub. Tells how many hubs have a symbol on
+     * the way, well within the picture, and which of them have no name there.
+     */
+    hubs() {
+      const nameless: string[] = [];
+      let count = 0;
+      for (const { id } of full.institutions) {
+        if (picture["degree"](id) < hubDegree) continue;
+        rest(() => picture.show({ recorded, own: [] }, "home"));
+        const on = { ...picture["last"]!.positions.get(id)! };
+        for (let i = 0; i < 8; i++) {
+          rest(() => picture.move(1.4, on));
+          for (const n of scene.institutions) {
+            if (!n.symbol || picture["degree"](n.id) < hubDegree) continue;
+            if (n.x < 110 || n.x > width - 110) continue;
+            if (n.y < 70 || n.y > height - 70) continue;
+            count++;
+            if (!n.name) nameless.push(short.get(n.id)!);
+          }
+        }
+      }
+      return { count, nameless };
+    },
+    /** Opens each of these nets and lets go of it. Tells who then has no name. */
+    nameless(ids: string[]) {
+      return ids
+        .filter((id) => {
+          const own = recorded.filter((line) => touches(line, id));
+          rest(() => picture.show({ recorded, focus: id, own }, "home"));
+          rest(() => picture.show({ recorded, own: [] }, "here"));
+          return !scene.institutions.find((n) => n.id === id)?.name;
+        })
+        .map((id) => short.get(id)!);
     },
     /** How far the lines around one institution differ once another was chosen. */
     trace(name: string, chosen: string) {

@@ -1,14 +1,37 @@
 // How the stars of the open sky grow into symbols while one comes closer: the
 // important ones first, and none larger than there is room.
-import { smooth, type Point } from "./point.ts";
+import { sides, spots, type Body } from "./closeup.ts";
+import {
+  clamp,
+  mix,
+  overlaps,
+  smooth,
+  square,
+  type Point,
+  type Rect,
+} from "./point.ts";
 
 export type Star = Point & {
   id: string;
   degree: number;
   /** The diameter of its symbol at this zoom in pixels, 0 for a mere star. */
   size: number;
+  /** The side of its symbol that is kept free for its name, if it is a hub. */
+  side?: number;
   /** More important ones close to it, and how far away they are. */
   above: { star: Star; apart: number }[];
+};
+
+type Sky = {
+  /** So many pixels to a unit when the whole sky is in the picture. */
+  fit: number;
+  /** The diameter of a symbol. */
+  small: number;
+  /** So many times the whole sky is the closest one gets. */
+  end: number;
+  /** How large the name of an institution is, and its side from close up. */
+  name: (id: string) => Omit<Body, "radius">;
+  home: (id: string) => number;
 };
 
 /** From so many connections on, an institution is a hub. */
@@ -51,11 +74,85 @@ export function byWeight(
   return stars;
 }
 
+/** So much closer each step is at which the sizes are worked out. */
+const step = 1.05;
+/** A star grows by no more than so many pixels from one step to the next. */
+const fastest = 5.5;
+
+/** Works out how the stars grow, and sets their sizes for any zoom. */
+export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
+  const hubs = stars.filter((s) => s.degree >= hubDegree);
+  const sideOf = new Map(hubs.map((hub) => [hub, home(hub.id)]));
+  const steps: { sizes: number[]; named: (number | undefined)[] }[] = [];
+  // From close up outwards, so that a name keeps the side it has in the end.
+  for (let i = Math.ceil(Math.log(end) / Math.log(step)); i >= 0; i--) {
+    const zoom = step ** i,
+      k = zoom * fit;
+    grow(stars, zoom, k, small);
+    // Others wait to grow until there is room beside the name of a hub.
+    const taken: Rect[] = [];
+    const symbols = hubs.flatMap((hub): [Star, Rect][] =>
+      hub.size > symbolFrom ? [[hub, square(at(hub, k), hub.size / 2)]] : [],
+    );
+    const named = hubs.map((hub) => {
+      if (hub.size < symbolFull) return;
+      const { width, height } = name(hub.id);
+      const all = spots(at(hub, k), hub.size / 2, width, height);
+      for (const side of new Set([sideOf.get(hub)!, ...sides])) {
+        const [left, top] = all[side];
+        const box = { left, top, right: left + width, bottom: top + height };
+        if (taken.some((t) => overlaps(box, t))) continue;
+        if (symbols.some(([o, symbol]) => o !== hub && overlaps(box, symbol)))
+          continue;
+        taken.push(box);
+        sideOf.set(hub, side);
+        return side;
+      }
+    });
+    const after = steps.at(-1)?.sizes;
+    const sizes = stars.map((star, j) => {
+      let { size } = star;
+      if (size && star.degree < hubDegree) {
+        const x = star.x * k,
+          y = star.y * k;
+        for (const box of taken) size = Math.min(size, room(x, y, box));
+      }
+      // Next to a more important one that grows faster, a star would shrink
+      // again. It rather waits as well.
+      return Math.min(size, after?.[j] ?? Infinity);
+    });
+    steps.push({ sizes, named });
+  }
+  steps.reverse();
+  // Where the name of a hub no longer stands in the way, none jumps up at once.
+  for (let i = 1; i < steps.length; i++)
+    steps[i].sizes = steps[i].sizes.map((size, j) =>
+      Math.min(size, steps[i - 1].sizes[j] + fastest),
+    );
+  return (zoom: number) => {
+    const t = clamp(Math.log(zoom) / Math.log(step), 0, steps.length - 1);
+    const low = steps[Math.floor(t)],
+      high = steps[Math.ceil(t)];
+    stars.forEach((star, j) => {
+      star.size = mix(low.sizes[j], high.sizes[j], t % 1);
+      star.side = low.named[j];
+    });
+  };
+}
+const at = ({ x, y }: Point, k: number) => ({ x: x * k, y: y * k });
+/** The diameter of a symbol that still has room beside a name. */
+function room(x: number, y: number, box: Rect) {
+  const dx = Math.max(box.left - x, 0, x - box.right),
+    dy = Math.max(box.top - y, 0, y - box.bottom);
+  // The room of a symbol is a square.
+  return Math.max(0, 2 * Math.max(dx, dy) - 1);
+}
+
 /**
  * Sets the size of every star for this many times the whole sky, at so many
- * pixels to a unit of it.
+ * pixels to a unit of it, as far as there is room.
  */
-export function grow(stars: Star[], zoom: number, k: number, small: number) {
+function grow(stars: Star[], zoom: number, k: number, small: number) {
   const hubs = smooth(Math.log(zoom / 1.15) / Math.log(1.9)),
     others = smooth(Math.log(zoom / 1.7) / Math.log(2.2));
   for (const star of stars) {

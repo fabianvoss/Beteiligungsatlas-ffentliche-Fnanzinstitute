@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
-import { byWeight, grow, hubDegree, symbolFrom } from "../src/stars.ts";
+import { byWeight, growing, hubDegree, symbolFrom } from "../src/stars.ts";
 import { grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -23,10 +23,17 @@ for (const [stock, net] of [
       (id) => neighbors.get(id)!.size,
     );
     const fit = width / (box.right - box.left);
+    const grow = growing(stars, {
+      fit,
+      small,
+      end: zooms.at(-1)!,
+      name: () => ({ width: 80, height: 30 }),
+      home: () => 2,
+    });
 
     test(`Kein Zeichen ragt beim Wachsen in ein anderes: ${stock}, ${format}`, () => {
       for (const zoom of zooms) {
-        grow(stars, zoom, zoom * fit, small);
+        grow(zoom);
         const symbols = stars.filter((s) => s.size > symbolFrom);
         symbols.forEach((a, i) => {
           for (const b of symbols.slice(i + 1)) {
@@ -41,21 +48,22 @@ for (const [stock, net] of [
     });
 
     test(`Sterne wachsen stufenlos, Knotenpunkte zuerst: ${stock}, ${format}`, () => {
-      grow(stars, 1, fit, small);
+      grow(1);
       assert.ok(stars.every((s) => s.size === 0));
       let before = stars.map((s) => s.size);
       for (const zoom of zooms.slice(1)) {
-        grow(stars, zoom, zoom * fit, small);
-        stars.forEach((s, i) =>
-          assert.ok(Math.abs(s.size - before[i]) < 5, `${s.id}, ${zoom}`),
-        );
+        grow(zoom);
+        stars.forEach((s, i) => {
+          assert.ok(s.size - before[i] < 5, `${s.id}, ${zoom}`); // Coming closer, none shrinks again.
+          assert.ok(s.size >= before[i] - 1e-9, `${s.id}, ${zoom}`);
+        });
         before = stars.map((s) => s.size);
       }
       const mean = (hub: boolean) => {
         const all = stars.filter((s) => s.degree >= hubDegree === hub);
         return all.reduce((sum, s) => sum + s.size, 0) / all.length;
       };
-      grow(stars, 1.8, 1.8 * fit, small);
+      grow(1.8);
       assert.ok(mean(true) > 10);
       assert.ok(mean(false) < 1);
     });

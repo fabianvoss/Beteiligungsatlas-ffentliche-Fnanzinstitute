@@ -156,6 +156,37 @@ for (const count of [undefined, 1500]) {
   });
 }
 
+test("Beim Heranzoomen wird kein Zeichen wieder zum Stern", async ({
+  page,
+}) => {
+  const found = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.shrunk(map.ids.filter((_, i) => i % 40 === 0));
+  }, screen(page));
+  expect(found).toEqual([]);
+});
+
+test("Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen", async ({
+  page,
+}) => {
+  const { count, nameless } = await page.evaluate(
+    async (size) => (await window.openMap(size)).hubs(),
+    screen(page),
+  );
+  expect(count).toBeGreaterThan(150);
+  expect(nameless.length / count, nameless.join(", ")).toBeLessThan(0.05);
+});
+
+test("Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da", async ({
+  page,
+}) => {
+  const found = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.nameless(map.ids.filter((_, i) => i % 9 === 0));
+  }, screen(page));
+  expect(found).toEqual([]);
+});
+
 test("Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen", async ({
   page,
 }) => {

@@ -9,9 +9,12 @@ import { closeUp, sides, spots } from "./closeup.ts";
 import {
   clamp,
   gap,
+  mix,
   off,
+  overlaps,
   phoneWidth,
   smooth,
+  square,
   type Point,
   type Rect,
 } from "./point.ts";
@@ -30,7 +33,7 @@ import { glow, type Sprites } from "./sprites.tsx";
 import {
   byWeight,
   fullSize,
-  grow,
+  growing,
   hubDegree,
   symbolFrom,
   symbolFull,
@@ -189,15 +192,6 @@ type Frame = {
   morph: number;
 };
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const overlaps = (a: Rect, b: Rect) =>
-  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-const square = ({ x, y }: Point, r: number): Rect => ({
-  left: x - r,
-  top: y - r,
-  right: x + r,
-  bottom: y + r,
-});
 const holds = (b: Rect, { x, y }: Point) =>
   x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
 /** How far the nearest other point is, by the longer of both directions. */
@@ -339,6 +333,8 @@ export class Picture {
    * symbol and name, and the side where the name stands then.
    */
   private close = 1;
+  /** Lets every star have the size of its symbol at this zoom. */
+  private grow = (_zoom: number) => {};
   private nameSides = new Map<string, number>();
   private openFor = "";
   /** The selection was left: only a faint light of it remains. */
@@ -536,6 +532,18 @@ export class Picture {
     }
     this.spread = boxOf(this.places);
     this.stars = byWeight(this.places, (id) => this.degree(id));
+    const { small } = this.sizes;
+    // In a sparse sky all are symbols from the start.
+    if (this.sparse) for (const star of this.stars) star.size = small;
+    this.grow = this.sparse
+      ? () => {}
+      : growing(this.stars, {
+          fit: ks,
+          small,
+          end: this.closest,
+          name: (id) => this.body(id),
+          home: (id) => this.nameSides.get(id)!,
+        });
   }
   /** What symbol and name of an institution take up in the open sky. */
   private body(id: string) {
@@ -941,6 +949,10 @@ export class Picture {
 
   /* Camera */
 
+  /** So many times the whole sky one gets in the open sky. */
+  private get closest() {
+    return this.sparse ? 4 : Math.max(12, this.close * 1.25);
+  }
   private limit(k: number) {
     const ks = this.fit();
     const { selection } = this;
@@ -948,7 +960,7 @@ export class Picture {
       k,
       ks,
       Math.max(
-        ks * (this.sparse ? 4 : Math.max(12, this.close * 1.25)),
+        ks * this.closest,
         selection ? selection.k0 * Math.max(2.4, selection.roomy * 1.2) : 0,
       ),
     );
@@ -1624,7 +1636,7 @@ export class Picture {
       items.push({ id, alpha, rank, clear: told, size: 0, ...p });
     }
 
-    this.grow(camera.k);
+    this.grow(camera.k / this.fit());
     // Away from the selection, what one has brought to the middle tells its
     // shares, without a tap.
     let hub: Item | undefined;
@@ -1689,69 +1701,83 @@ export class Picture {
   private budget(zoom: number) {
     return Math.round(((this.width * this.height) / 17000) * zoom ** 1.5);
   }
-  /** Lets every star have the size of its symbol in the open sky at this zoom. */
-  private grow(k: number) {
-    const { small } = this.sizes;
-    if (this.sparse) for (const star of this.stars) star.size = small;
-    else grow(this.stars, k / this.fit(), k, small);
-  }
-
   /**
    * Gives out names in the open sky: whoever has room, the important first. None
-   * covers another. What stands under the name of a hub stays a star.
+   * covers another or a symbol, except that of the last selection.
    */
   private name(items: Item[]) {
     const { camera, width, height } = this;
     const zoom = camera.k / this.fit();
-    const sizes = new Map(this.stars.map((s) => [s.id, s.size]));
+    const stars = new Map(this.stars.map((s) => [s.id, s]));
     const labels = new Map<Item, Label>();
     const taken: Rect[] = [];
     const names: Rect[] = [];
     const boxes = new Map<Item, Rect>();
     for (const item of items) {
-      item.size = sizes.get(item.id)!;
+      item.size = stars.get(item.id)!.size;
       if (item.size > symbolFrom) boxes.set(item, square(item, item.size / 2));
     }
-    taken.push(...boxes.values());
     // Left on the way, the last selection still stands there by name.
-    const left = items.find(
-      ({ id, size }) => id === this.selection?.id && size >= symbolFull,
-    );
-    const hubs = items.filter(
-      (item) => item === left || this.degree(item.id) >= hubDegree,
-    );
+    const left =
+      zoom > this.zooms.sky &&
+      items.find(({ id }) => id === this.selection?.id);
     // At first only the largest stars carry names, more with every step closer.
     // Those leave each other's stars free.
     let spare = this.budget(zoom);
-    const largest = items.slice(0, 24).filter((item) => !boxes.has(item));
-    const free = (box: Rect, item: Item, all: Rect[]) =>
+    const largest = items.flatMap((o): [Item, Rect][] =>
+      this.degree(o.id) >= hubDegree && !boxes.has(o)
+        ? [[o, square(o, 5)]]
+        : [],
+    );
+    const free = (box: Rect) =>
       box.left >= 2 &&
       box.top >= 2 &&
       box.right <= width - 2 &&
       box.bottom <= height - this.foot - 2 &&
-      // Slanting beside it, a name reaches into the corner of its own symbol.
-      !all.some((t) => t !== boxes.get(item) && overlaps(box, t)) &&
-      !largest.some((o) => o !== item && overlaps(box, square(o, 5)));
-    const place = (item: Item, order: number[], over?: Rect[]) => {
+      !taken.some((t) => overlaps(box, t));
+    /** Whom a name would cover, or only the first of them. */
+    const under = (box: Rect, item: Item, all: boolean) => {
+      const found: Item[] = [];
+      for (const list of [boxes, largest])
+        for (const [other, room] of list) {
+          // Slanting beside it, a name reaches into the corner of its own symbol.
+          if (other === item || !overlaps(box, room)) continue;
+          found.push(other);
+          if (!all) return found;
+        }
+      return found;
+    };
+    const place = (item: Item, order: number[], over = false) => {
       const radius = Math.max(5, item.size / 2);
       const lines = this.nameOf(item.id),
         rows = this.rowsAt(item.id);
       const w = this.widthOf(lines, rows),
         h = textOf({ lines, rows });
       const all = spots(item, radius, w, h);
+      let best: { i: number; label: Label; hidden: Item[] } | undefined;
       for (const i of order) {
         const [left, top, align] = all[i];
         const box = { left, top, right: left + w, bottom: top + h };
-        if (!free(box, item, over ?? taken)) continue;
-        taken.push(box);
-        names.push(box);
-        labels.set(item, { ...box, lines, rows, align });
-        const seen = this.seen.get(item.id);
-        if (seen) seen.side = i;
-        else this.seen.set(item.id, { size: 0, label: 0, side: i });
-        return true;
+        if (!free(box)) continue;
+        const hidden = under(box, item, over);
+        if (hidden.length && !over) continue;
+        if (best && best.hidden.length <= hidden.length) continue;
+        best = { i, label: { ...box, lines, rows, align }, hidden };
+        if (!hidden.length) break;
       }
-      return false;
+      if (!best) return false;
+      const { i, label, hidden } = best;
+      for (const other of hidden) {
+        other.size = 0;
+        boxes.delete(other);
+      }
+      taken.push(label);
+      names.push(label);
+      labels.set(item, label);
+      const seen = this.seen.get(item.id);
+      if (seen) seen.side = i;
+      else this.seen.set(item.id, { size: 0, label: 0, side: i });
+      return true;
     };
     const home = (item: Item) => this.nameSides.get(item.id) ?? sides[0];
     // Close enough, all have their room, whatever else is cut off at the edge.
@@ -1761,7 +1787,7 @@ export class Picture {
       if (labels.has(item)) continue;
       const symbol = item.size >= symbolFull;
       if (!symbol) {
-        if (spare <= 0 || this.degree(item.id) < 6) continue;
+        if (item !== left && (spare <= 0 || this.degree(item.id) < 6)) continue;
         // Without its star a name would belong to nobody.
         const star = square(item, 5);
         if (names.some((n) => overlaps(star, n))) continue;
@@ -1771,24 +1797,26 @@ export class Picture {
       const seen = this.seen.get(item.id);
       const first =
         zoom > 1.1 && seen && seen.label > 0.5 ? [seen.side ?? home(item)] : [];
-      const order = [...new Set([...first, home(item), ...sides])];
+      // Beside a hub one is kept free for it.
+      const { side } = stars.get(item.id)!;
+      const order = [
+        ...new Set([
+          ...(side === undefined ? first : [side]),
+          home(item),
+          ...sides,
+        ]),
+      ];
       let found = place(item, order);
-      if (!found && !near && hubs.includes(item)) {
-        // Others wait to grow until there is room beside the name of a hub.
-        const over = hubs.flatMap((o) => boxes.get(o) ?? []);
-        found = place(item, order, [...names, ...over]);
-        const label = labels.get(item);
-        for (const [other, box] of label ? boxes : [])
-          if (overlaps(box, label!) && other !== item) {
-            other.size = 0;
-            boxes.delete(other);
-          }
+      if (!found && item === left) {
+        // It was just the selection, so others make room for its name.
+        found = place(item, order, true);
       }
       if (!found || symbol) continue;
       spare--;
       taken.push(square(item, 5));
     }
     const symbols = new Set(items.filter((item) => item.size >= symbolFull));
+    taken.push(...boxes.values());
     return { symbols, labels, names, taken, steps: [] };
   }
 
@@ -2064,7 +2092,7 @@ export class Picture {
     for (const item of others) label(item);
     for (const item of symbols)
       item.size = isOwn(item)
-        ? 2 * radiusOf(item)
+        ? mix(small, 2 * radiusOf(item), morph)
         : // On the way back into the sky they shrink to what they are there.
           mix(sizes.get(item.id)!, small, morph);
     return { symbols, labels, names, taken, steps };
