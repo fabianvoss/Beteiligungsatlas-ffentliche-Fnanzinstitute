@@ -18,7 +18,7 @@ Before briefing or doing research or a Belegprüfung on `data/`, read `docs/agen
 
 ### Code design
 
-Any change that adds behaviour to `src/` follows the `codebase-design` skill: load it before deciding where the new code goes. New behaviour with its own reason to change gets its own module with a small interface, not another section in an existing file. If it must go into a file of more than 1,000 lines, say why in the PR body. `code-review` checks this as a repo standard. Splitting existing files is a separate task, never part of a bug fix.
+New features and larger changes start from a spec that names the modules and their interfaces; the order of steps is in `docs/wiki/arbeitsweise.md`. Any change that adds behaviour to `src/` follows the `codebase-design` skill: load it before deciding where the new code goes. New behaviour with its own reason to change gets its own module with a small interface, not another section in an existing file. If it must go into a file of more than 1,000 lines, say why in the PR body. `code-review` checks this as a repo standard. Splitting existing files is a separate task, never part of a bug fix.
 
 ### Prototypes
 

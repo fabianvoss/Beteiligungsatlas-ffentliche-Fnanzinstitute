@@ -65,5 +65,12 @@ Alle vom 2026-12-23.
 - **2026-12-28**: Retro zu #133 und #146. Beauftragt: verlässlicher Fokus nach dem Weg und Unterbrechungstests mit fester Uhr ([#152](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/152)). Vorgemerkt vor dem nächsten großen Kartenauftrag: `src/picture.ts` aufteilen und ein Vergleichswerkzeug einchecken ([#153](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/153)), weil das Lesen dieser Datei in beiden Sitzungen den größten Aufwand machte. Regel: Vor jedem Merge muss der Branch den Stand von `main` enthalten (`git merge-base --is-ancestor origin/main <branch>`). Verworfen wurde ein Schutz von `main` mit Pflichtprüfungen, weil er direkte Dokumentations-Pushes verhindert.
 - **2026-12-28**: Kosten nach Listenpreis, alle mittlere Stufe: Fokus und Uhr in den Tests (#152) 2,07 $, Wiki-Lint 1,33 $, Retro 1,16 $.
 - **2026-12-28**: `codebase-design` gilt für jede Änderung, die `src/` um Verhalten erweitert; die Regel steht in `AGENTS.md`, damit `code-review` sie prüft. Anlass: `src/picture.ts` entstand am 2026-12-27 bei #102 als eine Datei mit knapp 2.000 Zeilen und wuchs innerhalb eines Tages über #128, #133 (samt Nachbesserung #147) und #146 auf 2.776 (`072697e`). `/implement` ruft den Skill nicht selbst auf, `tdd` nur, wenn die Schnittstelle fraglich ist, und die Aufträge der Leitung nannten ihn nicht.
+- **2026-12-28**: Regel des Projektinhabers: Erst planen, dann beauftragen. Der Aufbau des Codes wird in Spec und Tickets festgelegt, nicht nebenbei in der Umsetzung. Für neue Funktionen und größere Umbauten gilt:
+  1. Fragerunde (`grilling`), wo nötig mit Prototyp.
+  2. Spec (`to-spec`) mit den Bausteinen, ihren Schnittstellen nach `codebase-design` und den Teststellen. Der Projektinhaber bekommt davon eine kurze Fassung ohne Technik und gibt sie frei.
+  3. Tickets (`to-tickets`) für je eine Sitzung, mit Abhängigkeiten. Nötiges Aufräumen ist das erste Ticket.
+  4. Umsetzung der Reihe nach (`implement`). Die Leitung prüft gegen die Spec, auch den Aufbau. Weicht die Umsetzung davon ab, wird zuerst die Spec geändert.
+  5. Für einen klar begrenzten Fehler reicht ein Ticket mit Ursache, Ziel und Abnahme.
+     Anlass: Die neue Karte (#102) wurde ohne solche Spec beauftragt. #128, #133 und #146 bauten nacheinander in dieselbe Datei, und #146 ersetzte einen Teil von #102 wieder. Zusammen kosteten die vier Aufträge nach Listenpreis rund 125 $.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
