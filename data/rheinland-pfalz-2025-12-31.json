@@ -259,11 +259,11 @@
     },
     {
       "id": "rp-rn-basis",
-      "title": "Basisprospekt 2018",
+      "title": "Basisprospekt vom 29. März 2019",
       "publisher": "Sparkasse Rhein-Nahe",
       "url": "https://www.sparkasse-rhein-nahe.de/content/dam/myif/spk-rhein-nahe/work/dokumente/pdf/allgemein/Basisprospekt_Inhaberschuldverschreibungen.pdf?n=true",
-      "version": null,
-      "published": null,
+      "version": "2019-03-29",
+      "published": "2019-03-29",
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
@@ -296,6 +296,28 @@
       "publisher": "Landkreis Cochem-Zell",
       "url": "https://www.cochem-zell.de/politik/kreisrecht/zweckverband-sparkasse/satzung-des-landkreises-bernkastel-wittlich-fuer-die-zweckverbandssparkasse-mittelmosel-eifel-mosel-hunsrueck/2011-5-13-satzung-zweckverband-7751barrierefrei.pdf?cid=6p4",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-emh-kreis-ja-2024",
+      "title": "Jahresabschluss 2024 – Anhang",
+      "publisher": "Landkreis Bernkastel-Wittlich",
+      "url": "https://bernkastel-wittlich.gremien.info/api.php?document_type_id=13&id=69&inline=1&submission_attachment_id=250910100217%7C20251104122332-3.pdf%7C",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2024-12-31",
+      "to": "2024-12-31"
+    },
+    {
+      "id": "rp-rn-mainz-bingen-2024",
+      "title": "Öffentliche Bekanntmachung der Kreistagssitzung am 30.08.2024",
+      "publisher": "Landkreis Mainz-Bingen",
+      "url": "https://www.mainz-bingen.de/default-wAssets/docs/Verwaltung/Bekanntmachungen/2024/Tagesordnungen/oeffBekm-KT-30.08.2024.pdf",
+      "version": "2024-08-30",
       "published": null,
       "retrieved": "2026-12-28",
       "from": null,
@@ -1221,6 +1243,12 @@
           "source": "rp-emh-vo-2011",
           "location": "§ 2 Abs. 1 · PDF-S. 1",
           "extract": "Sparkasse Mittelmosel – Eifel Mosel Hunsrück"
+        },
+        {
+          "source": "rp-emh-kreis-ja-2024",
+          "location": "PDF-S. 5",
+          "extract": "Sitz und Hauptstelle der Sparkasse ist die Stadt Bernkastel-Kues.",
+          "asOf": "2024-12-31"
         }
       ],
       "structure": "nicht erfasst",
@@ -1629,7 +1657,7 @@
       "identity": [
         {
           "source": "rp-rn-basis",
-          "location": "S. 31 (PDF-S. 32)",
+          "location": "S. 30 (PDF-S. 30)",
           "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
         }
       ],
@@ -1641,7 +1669,7 @@
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "hat seinen Sitz in Bad Kreuznach."
           }
         ]
@@ -1655,7 +1683,7 @@
       "identity": [
         {
           "source": "rp-rn-basis",
-          "location": "S. 31 (PDF-S. 32)",
+          "location": "S. 30 (PDF-S. 30)",
           "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
         }
       ],
@@ -1680,7 +1708,7 @@
       "identity": [
         {
           "source": "rp-rn-basis",
-          "location": "S. 31 (PDF-S. 32)",
+          "location": "S. 30 (PDF-S. 30)",
           "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
         }
       ],
@@ -2960,7 +2988,14 @@
       "id": "landkreis-bernkastel-wittlich-zv-sparkasse-mittelmosel",
       "source": "landkreis-bernkastel-wittlich",
       "target": "zv-sparkasse-mittelmosel",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-emh-kreis-ja-2024",
+          "location": "PDF-S. 5",
+          "extract": "Im Innenverhältnis haftet das Verbandsmitglied Landkreis Bernkastel-Wittlich mit 72%, das Verbandsmitglied Landkreis Cochem-Zell mit 28% für Verbindlichkeiten des Zweckverbandes.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -2986,7 +3021,14 @@
       "id": "landkreis-cochem-zell-zv-sparkasse-mittelmosel",
       "source": "landkreis-cochem-zell",
       "target": "zv-sparkasse-mittelmosel",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-emh-kreis-ja-2024",
+          "location": "PDF-S. 5",
+          "extract": "Im Innenverhältnis haftet das Verbandsmitglied Landkreis Bernkastel-Wittlich mit 72%, das Verbandsmitglied Landkreis Cochem-Zell mit 28% für Verbindlichkeiten des Zweckverbandes.",
+          "asOf": "2024-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -3322,7 +3364,7 @@
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
           }
         ]
@@ -3339,7 +3381,7 @@
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "Träger der Sparkasse Rhein-Nahe im Sinne von § 1.1 Sparkassengesetz für Rheinland-Pfalz ist der Zweckverband Sparkasse Rhein-Nahe."
           },
           {
@@ -3360,7 +3402,7 @@
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
           }
         ]
@@ -3371,13 +3413,19 @@
       "id": "landkreis-mainz-bingen-zv-sparkasse-rhein-nahe",
       "source": "landkreis-mainz-bingen",
       "target": "zv-sparkasse-rhein-nahe",
-      "context": [],
+      "context": [
+        {
+          "source": "rp-rn-mainz-bingen-2024",
+          "location": "PDF-S. 2, TOP 12.1",
+          "extract": "Zweckverband Sparkasse Rhein-Nahe; […] Wahl der Vertreterinnen und Vertreter des Landkreises Mainz-Bingen für die Verbandsversammlung"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
           }
         ]
@@ -3394,7 +3442,7 @@
         "evidence": [
           {
             "source": "rp-rn-basis",
-            "location": "S. 31 (PDF-S. 32)",
+            "location": "S. 30 (PDF-S. 30)",
             "extract": "Er setzt sich aus Landkreis Bad Kreuznach, dem Landkreis Mainz-Bingen und der Stadt Bad Kreuznach zusammen."
           }
         ]
@@ -3410,7 +3458,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-28",
       "universe": "20 SVRP-Sparkassen am 31.12.2025",
-      "reason": "Zwischenstand: 15 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 6 belegte Einzelanteile. Pakete 1 und 2 unabhängig geprüft; Paket 3 wartet auf Belegprüfung.",
+      "reason": "Zwischenstand: 15 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 6 belegte Einzelanteile. Pakete 1–3 unabhängig geprüft und eingearbeitet.",
       "institutions": [
         "kreissparkasse-ahrweiler",
         "landkreis-ahrweiler",

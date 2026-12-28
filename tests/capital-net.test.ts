@@ -60,19 +60,25 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
     snapshotOf([
       ["A", "B", "50/100"],
       ["C", "B", "10/100"],
+      ["D", "E", "447/10000"],
     ]),
   );
   const none = { above: [], below: [] };
   assert.deepEqual(capitalNet("B").skipped, none);
   assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
-  // Kusel has no through-chain but holds 4.47% of S-International Saar Pfalz.
-  const kusel = atlas.capitalNet("ksk-kusel");
-  assert.deepEqual(totals(kusel), {
-    "ksk-kusel > s-international-saar-pfalz": 447,
-  });
-  assert.deepEqual(kusel.skipped, none);
-  assert.deepEqual(kusel.supported, []);
-  assert.equal(kusel.differs, false);
+  // A standalone direct holding has no through-chain. Kusel now also has a
+  // belegter SVRP-Anteil; the absence of a chain is a separate synthetic case.
+  const direct = capitalNet("D");
+  assert.deepEqual(totals(direct), { "D > E": 447 });
+  assert.deepEqual(direct.skipped, none);
+  assert.deepEqual(direct.supported, []);
+  assert.equal(direct.differs, false);
+  assert.equal(
+    totals(atlas.capitalNet("ksk-kusel"))[
+      "ksk-kusel > s-international-saar-pfalz"
+    ],
+    447,
+  );
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {

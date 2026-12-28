@@ -1,6 +1,6 @@
 # Rheinland-Pfalz (#33)
 
-**Zwischenstand 28.12.2026: Grundgesamtheit abgeglichen; Pakete 1 und 2 erfasst, unabhängig geprüft und eingearbeitet; übrige Pakete offen.** Stichtag 31.12.2025. Nicht zur Veröffentlichung vorgesehen, solange die vollständige Erfassung und unabhängige Belegprüfung fehlen.
+**Zwischenstand 28.12.2026: Grundgesamtheit abgeglichen; Pakete 1–3 erfasst, unabhängig geprüft und eingearbeitet; übrige Pakete offen.** Stichtag 31.12.2025. Nicht zur Veröffentlichung vorgesehen, solange die vollständige Erfassung und unabhängige Belegprüfung fehlen.
 
 ## Grundgesamtheit
 
@@ -18,11 +18,11 @@ Die [DSGV-Rangliste 2025](https://www.dsgv.de/uploads/Sparkassenrangliste_2025_f
 | 2     |   63 | Rheinhessen Sparkasse                      | Worms                  |      2 | geprüft, eingearbeitet |
 | 2     |  277 | Sparkasse Donnersberg                      | Rockenhausen           |      7 | geprüft, eingearbeitet |
 | 2     |   82 | Sparkasse Kaiserslautern                   | Kaiserslautern         |      2 | geprüft, eingearbeitet |
-| 3     |   79 | Sparkasse Koblenz                          | Koblenz                |      2 | erfasst, Prüfung offen |
-| 3     |  158 | Sparkasse Mittelmosel Eifel Mosel Hunsrück | Bernkastel-Kues        |      4 | erfasst, Prüfung offen |
-| 3     |  188 | Sparkasse Neuwied                          | Neuwied                |      5 | erfasst, Prüfung offen |
-| 3     |  108 | Sparkasse Rhein-Haardt                     | Bad Dürkheim           |      3 | erfasst, Prüfung offen |
-| 3     |   96 | Sparkasse Rhein-Nahe                       | Bad Kreuznach          |      3 | erfasst, Prüfung offen |
+| 3     |   79 | Sparkasse Koblenz                          | Koblenz                |      2 | geprüft, eingearbeitet |
+| 3     |  158 | Sparkasse Mittelmosel Eifel Mosel Hunsrück | Bernkastel-Kues        |      4 | geprüft, eingearbeitet |
+| 3     |  188 | Sparkasse Neuwied                          | Neuwied                |      5 | geprüft, eingearbeitet |
+| 3     |  108 | Sparkasse Rhein-Haardt                     | Bad Dürkheim           |      3 | geprüft, eingearbeitet |
+| 3     |   96 | Sparkasse Rhein-Nahe                       | Bad Kreuznach          |      3 | geprüft, eingearbeitet |
 | 4     |   84 | Sparkasse Südpfalz                         | Landau                 |      2 | offen                  |
 | 4     |  177 | Sparkasse Südwestpfalz                     | Pirmasens              |      5 | offen                  |
 | 4     |   83 | Sparkasse Trier                            | Trier                  |      2 | offen                  |
@@ -31,7 +31,7 @@ Die [DSGV-Rangliste 2025](https://www.dsgv.de/uploads/Sparkassenrangliste_2025_f
 
 ## Einarbeitung und Übergabe
 
-Vier bereits im Saarland-Paket vorhandene Identitäten wiederverwenden: `kreissparkasse-birkenfeld`, `ksk-kusel` (Regionalverbandsdaten, bereits im Saarland referenziert), `sparkasse-donnersberg`, `sparkasse-kaiserslautern`. Nassauische Sparkasse (`nassauische-sparkasse`) bleibt im Hessen-Paket erfasst. Vor jeder neuen Institution alle Daten nach Namen, Kurzname, Alias und Sitz prüfen. Weitere Pakete: oben Paket 2–4, anschließend ISB, Bürgschaftsbank, MBG. Quellen, Belege und offene Suchorte je Institut dokumentieren. Unvollständige Fassung nicht in composeSnapshot einbinden; erst vollständige Grundgesamtheit, separate unabhängige Belegprüfung, Einarbeitung und Codeprüfung, grüne CI und Merge. Nächster Schritt: Paket 3 erheben (Koblenz, Mittelmosel Eifel Mosel Hunsrück, Neuwied, Rhein-Haardt, Rhein-Nahe), danach getrennte Belegprüfung und Einarbeitung.
+Vier bereits im Saarland-Paket vorhandene Identitäten wiederverwenden: `kreissparkasse-birkenfeld`, `ksk-kusel` (Regionalverbandsdaten, bereits im Saarland referenziert), `sparkasse-donnersberg`, `sparkasse-kaiserslautern`. Nassauische Sparkasse (`nassauische-sparkasse`) bleibt im Hessen-Paket erfasst. Vor jeder neuen Institution alle Daten nach Namen, Kurzname, Alias und Sitz prüfen. Weitere Pakete: oben Paket 2–4, anschließend ISB, Bürgschaftsbank, MBG. Quellen, Belege und offene Suchorte je Institut dokumentieren. Unvollständige Fassung nicht in composeSnapshot einbinden; erst vollständige Grundgesamtheit, separate unabhängige Belegprüfung, Einarbeitung und Codeprüfung, grüne CI und Merge. Nächster Schritt: Paket 4 erheben (Südpfalz, Südwestpfalz, Trier, Vorderpfalz, Westerwald-Sieg), danach getrennte Belegprüfung und Einarbeitung.
 
 ## Paket 1
 
@@ -95,7 +95,7 @@ Paket 2 fachlich abgenommen und eingearbeitet; keine Teilaktivierung. Nächster 
 - Mittelmosel: [Verbandsordnung 12.05.2011](https://www.cochem-zell.de/politik/kreisrecht/zweckverband-sparkasse/verbandsordnung-des-zweckverbandes-sparkasse-mittelmosel-eifel-mosel-hunsrueck/2011-05-12verbandsordnung-7753-barrierefrei.pdf?cid=6oa), PDF-S. 1 §§ 1–2: Zweckverband Sparkasse Mittelmosel – Eifel Mosel Hunsrück, Sitz Bernkastel-Kues, Landkreise Bernkastel-Wittlich 72 %, Cochem-Zell 28 %. § 10 Abs. 2 PDF-S. 3: Überschüsse entsprechend § 2 Abs. 2, vorbehaltlich Fusionsvertrag. [Kreis-RIS Jahresabschluss 2024](https://www.bernkastel-wittlich.de/ratsinfo/vorlage/-Ck6VmeOaqTIXOk6/jahresabschluss-der-sparkasse-mittelmosel-eifel-mosel-hunsrueck-fuer-das-geschaeftsjahr-2024/), Vorlage 2025/315; Jahresabschluss 2025 und SVRP-Quote noch gezielt suchen.
 - Rhein-Haardt: [Verbandsordnung](https://www.frankenthal.de/stadt-frankenthal/de/rathaus/verwaltung/ortsrecht/dateien-ortsrecht/8-05-verbandsverordnung-des-zweckverbandes-sparkasse-rhein-haardt.pdf?cid=9a), PDF-S. 1 §§ 1–2: Landkreis Bad Dürkheim 63,2 %, Stadt Neustadt an der Weinstraße 16,8 %, Stadt Frankenthal (Pfalz) 20,0 %. § 11 Abs. 2 PDF-S. 4 regelt Überschüsse entsprechend. [Nichtfinanzieller Bericht 2024](https://www.sparkasse-rhein-haardt.de/content/dam/myif/spk-rhein-haardt/work/dokumente/pdf/EigeneDateien/Offenlegungsbericht/Sparkasse%20Rhein%20Haardt_Nichtfinanzieller%20Bericht%202024.pdf?stref=textbox), S. 7 bestätigt Zweckverband, Sitz Bad Dürkheim und Mitglieder; keine regionale Quote in der Tabelle. Aktueller Bericht noch prüfen.
 - Neuwied: [Offenlegungsbericht 2020](https://www.sparkasse-neuwied.de/content/dam/myif/sk-neuwied/work/dokumente/pdf/allgemein/Offenlegungsbericht%202020.pdf?n=true), PDF-S. 6 erwähnt Zweckverband als Träger und Kreis/Stadt Neuwied als entsendende Träger. Aktuelle Satzung, Mitgliedschaftsquoten und 2025er Abschluss noch gezielt recherchieren.
-- Rhein-Nahe: [Basisprospekt 2018](https://www.sparkasse-rhein-nahe.de/content/dam/myif/spk-rhein-nahe/work/dokumente/pdf/allgemein/Basisprospekt_Inhaberschuldverschreibungen.pdf?n=true), S. 31 (PDF-S. 32), nennt Zweckverband Sparkasse Rhein-Nahe, Sitz Bad Kreuznach, Landkreise Bad Kreuznach und Mainz-Bingen sowie Stadt Bad Kreuznach. [DNK 2021](https://datenbank2.deutscher-nachhaltigkeitskodex.de/Profile/CompanyProfile/13497/de/2021/dnk?AspxAutoDetectCookieSupport=1) bestätigt diese drei Mitglieder. Aktuelle Verbandsordnung/Quoten und 2025er Abschluss noch suchen.
+- Rhein-Nahe: [Basisprospekt vom 29. März 2019](https://www.sparkasse-rhein-nahe.de/content/dam/myif/spk-rhein-nahe/work/dokumente/pdf/allgemein/Basisprospekt_Inhaberschuldverschreibungen.pdf?n=true), S. 30 (PDF-S. 30), nennt Zweckverband Sparkasse Rhein-Nahe, Sitz Bad Kreuznach, Landkreise Bad Kreuznach und Mainz-Bingen sowie Stadt Bad Kreuznach. [DNK 2021](https://datenbank2.deutscher-nachhaltigkeitskodex.de/Profile/CompanyProfile/13497/de/2021/dnk?AspxAutoDetectCookieSupport=1) bestätigt diese drei Mitglieder. Aktuelle Verbandsordnung/Quoten und 2025er Abschluss noch suchen.
 
 Zwischenstand der Erstfunde; nachstehend die Ergänzungen der Erfassung.
 
@@ -108,4 +108,26 @@ Zwischenstand der Erstfunde; nachstehend die Ergänzungen der Erfassung.
 - Rhein-Nahe: [Impressum](https://www.sparkasse-rhein-nahe.de/de/home/toolbar/impressum.html?n=true&stref=footer) nennt zwei Sitze Bad Kreuznach und Bingen; Rangliste nennt Bad Kreuznach, daher Kartenort Bad Kreuznach und zweiter Sitz im Kontext. [Geschäftsbericht unter aktuellem Link](https://www.sparkasse-rhein-nahe.de/content/dam/myif/spk-rhein-nahe/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) weist im Dokument ausdrücklich Geschäftsjahr 2024 aus. Gezielte Suche städtische Beteiligungsberichte Bad Kreuznach, Kreis Bad Kreuznach und Mainz-Bingen ohne aktuelle Zweckverbandsschlüssel. [Bekanntmachungsarchiv Mainz-Bingen](https://www.mainz-bingen.de/de/Politik-Verwaltung/oeffentliche-Ausschreibungen-Finanzen/archiv.php) zeigt andere Zweckverbände, keine passende Satzung gefunden. Drei Mitgliedsanteile und aktuelle SVRP-Quote offen; Register HRA 3085 und weitere RIS, Amtsblätter sowie Beteiligungsberichte gezielt nachprüfen.
 - Koblenz: 7,3 % SVRP in Nachhaltigkeitsbericht 2025 PDF-S. 8 direkt aus Original-PDF mit pdftotext bestätigt. § 12 Abs. 2 der Verbandsordnung verweist für Überschüsse und Umlagen auf den hälftigen Haftungsschlüssel. Mittelmosel-Schlüssel nach § 10 Abs. 2 mit Vorbehalt Fusionsvertrag.
 
-Paket 3 erfasst, unabhängige Belegprüfung und Einarbeitung ausstehend; keine Teilaktivierung. Danach Paket 4 (Südpfalz, Südwestpfalz, Trier, Vorderpfalz, Westerwald-Sieg).
+### Unabhängige Belegprüfung und Einarbeitung Paket 3 (28.12.2026)
+
+Alle fünf DSGV-Ranglisten-Einträge, Träger, sieben Zweckverbandsanteile, zwei regionalen Kapitalanteile und elf GV100AD-Zeilen (acht neue Orte) am Original bestätigt. Koblenz 7,3 % SVRP und 50/50 Haftungs- und Überschussverhältnis; Rhein-Haardt 6,6 % SVRP und 63,2/16,8/20,0 bestätigt. Mittelmosel 72/28 nach Verbandsordnung 2011; [Kreis-Jahresabschluss 2024](https://bernkastel-wittlich.gremien.info/api.php?document_type_id=13&id=69&inline=1&submission_attachment_id=250910100217%7C20251104122332-3.pdf%7C) PDF-S. 5 bestätigt auch Haftungsverhältnis und Sitz. Der dort abweichende Stimmschlüssel ist nicht Gegenstand der Erfassung; Vorbehalt des Fusionsvertrags für Überschussverteilung bleibt bestehen.
+
+Rhein-Nahe: Original-Basisprospekt trägt auf PDF-S. 1 das Datum 29. März 2019, alle Träger-, Mitglieder- und Sitzbelege stehen auf S. 30 (PDF-S. 30); korrigiert. Das Unternehmensregister bezeichnet die Bank als „Sparkasse Rhein-Nahe, Bad Kreuznach und Bingen“. Bad Kreuznach bleibt kartierter DSGV-Sitz, Bingen zweiter Sitz im Kontext. [Amtliche Bekanntmachung vom 30.08.2024](https://www.mainz-bingen.de/default-wAssets/docs/Verwaltung/Bekanntmachungen/2024/Tagesordnungen/oeffBekm-KT-30.08.2024.pdf), PDF-S. 2, TOP 12.1, bestätigt die fortbestehende Mitgliedschaft des Landkreises Mainz-Bingen.
+
+[Unternehmensregister](https://www.unternehmensregister.de/) – Trefferlisten unabhängig geprüft:
+
+| Institut    | Register                  | Veröffentlichung JA 2025 | Veröffentlichung JA 2024 |
+| ----------- | ------------------------- | ------------------------ | ------------------------ |
+| Mittelmosel | AG Wittlich HRA 20770     | 21.07.2026               | 23.07.2025               |
+| Neuwied     | AG Montabaur HRA 12152    | 17.06.2026               | 02.07.2025               |
+| Rhein-Nahe  | AG Bad Kreuznach HRA 3085 | 31.07.2026               | 18.08.2025               |
+
+Der tatsächliche Abruf des Rhein-Nahe-Abschlusses 2025 endet bei der Sicherheitsabfrage „Ich bin ein Mensch“, nicht gelöst. Für Mittelmosel und Neuwied nur Trefferlisten geprüft. Keine Quote aus älteren Abschlüssen fortgeschrieben. Gezielte amtliche und kommunale Suchen, keine vollständige Ausgabe-für-Ausgabe-Auswertung der Amtsblätter.
+
+- Mittelmosel: [Kreistag vom 14.12.2026](https://www.bernkastel-wittlich.de/ratsinfo/sitzungstermin/LThJxPeN7s3ruL29/sitzung-des-kreistages-des-landkreises-bernkastel-wittlich/) nennt den Abschluss 2025 unter TOP 4.2 im amtlichen Suchindex; direkter Abruf HTTP 404. SVRP-Quote offen.
+- Neuwied: Offenlegungsbericht 2020 und Destatis 2024 bestätigt. [Kreis-Hauptsatzung vom 08.07.2024](https://www.kreis-neuwied.de/kv_neuwied/Home/Wir%20%C3%BCber%20uns/Kreisrecht/15%20Hauptsatzung%20LK%20NR%202024.pdf), PDF-S. 3, verweist auf Verbandsordnung § 4 und Sparkassenzweckverband (in unabhängiger Prüfung bestätigt, erneuter direkter Abruf bei Einarbeitung HTTP 404). [Aktuelle Kreisverwaltung](https://www.kreis-neuwied.de/ueber-uns/landrat/) bestätigt alternierenden Vorsitz mit der Stadt Neuwied. Zwei Mitgliedsquoten, SVRP-Quote und Verbandssitz offen.
+- Rhein-Nahe: Weitere kommunale Fundstellen bestätigen die Gremienstruktur, nicht die drei Beteiligungsquoten. Öffentlich verlinkter Geschäftsbericht betrifft 2024. SVRP-Quote und drei Zweckverbandsanteile offen.
+
+Paket 3 fachlich abgenommen und eingearbeitet; keine Teilaktivierung. Nächster Schritt Paket 4 (Südpfalz, Südwestpfalz, Trier, Vorderpfalz, Westerwald-Sieg).
+
+Technische Zwischenstandsprüfung: Die neue belegte SVRP-Kapitalquote der KSK Kusel erweitert bereits das aktive Regionalverbandsnetz. Der bisherige Testfall „Ohne Glied dazwischen gibt es nichts auszublenden“ verwendet deshalb ein unverändertes Prüfziel mit synthetischer direkter 4,47-%-Beteiligung; die echte S-International-Saar-Pfalz-Quote von 4,47 % bleibt separat exakt geprüft. Keine Änderung der Berechnungslogik.
