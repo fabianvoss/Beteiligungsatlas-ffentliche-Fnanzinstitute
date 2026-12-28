@@ -10,7 +10,7 @@ import {
   percent,
   stakeOf,
 } from "./model.ts";
-import type { CapitalShare, OpenReason, Share } from "./shares.ts";
+import type { CapitalShare, OpenReason, OwnPart, Share } from "./shares.ts";
 import { Proof } from "./evidence.tsx";
 import { Name, type Select } from "./links.tsx";
 
@@ -119,6 +119,23 @@ export function IndirectShares({ id, select }: { id: string; select: Select }) {
   );
 }
 
+/** Whether a circle changes anything, given what is proven. */
+const isKnown = ({ share }: OwnPart) =>
+  share.state === "berechnet" && share.value.numerator > 0n;
+/** Why a circle moves the result away from the product of the steps. */
+export function ownSentence(
+  { at, through, share, except, open }: OwnPart,
+  /** The owner in the circle that this part is taken off. */
+  deducted?: string,
+) {
+  const held = `${short(at)} hält über ${names(through)} ${open ? "mindestens " : ""}${figure(share)} an sich selbst`;
+  if (deducted)
+    return `${held}, dieser Teil zählt bei ${short(deducted)} nicht mit.`;
+  return except.length
+    ? `${held}, Wege über ${names(except)} nicht mitgezählt.`
+    : `${held}, das erhöht den Anteil der übrigen Eigentümer.`;
+}
+
 const stake = ({ source, target }: { source: string; target: string }) =>
   `${short(source)} an ${short(target)}`;
 type Step = Path["steps"][number];
@@ -148,7 +165,7 @@ function reasonText(open: OpenReason) {
       const { basis, label, value } = stakeOf(r)!;
       return `${stake(r)} (${basis === "Kapitalquote" ? "" : label + " "}${value})`;
     });
-    return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Wie sich das auf den Gesamtanteil auswirkt, ist ungeklärt.`;
+    return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Nicht jeder Anteil darin ist belegt oder eindeutig zuzurechnen, deshalb ist der Kreis nur so weit gerechnet, wie die Belege reichen.`;
   }
   const r = atlas.relationship(open.connection);
   if (!isCapital(r))
@@ -439,6 +456,7 @@ function PathCard({
 }) {
   const { steps } = path;
   const [first] = steps;
+  const own = path.own.filter(isKnown);
   const overlaps = share.open.some(
     (o) => o.reason === "Überschneidung" && o.connection === first.id,
   );
@@ -448,7 +466,9 @@ function PathCard({
         ? "Unmittelbar und zugerechnet"
         : overlaps
           ? "Unmittelbar, Umfang ungeklärt"
-          : "Unmittelbar"
+          : own.length
+            ? "Unmittelbar und über den Kreis"
+            : "Unmittelbar"
       : "Mittelbar über " + names(steps.slice(1).map((s) => s.source));
   return (
     <li className="share-path" aria-label={title}>
@@ -571,16 +591,22 @@ function PathCard({
           </div>
         );
       })}
-      {steps.length > 1 && path.share.state === "berechnet" && (
+      {steps.length + own.length > 1 && path.share.state === "berechnet" && (
         <p>
-          {steps.map((s) => fractionOf(s) ?? figure(s.share)).join(" × ")}{" "}
+          {steps.map((s) => fractionOf(s) ?? figure(s.share)).join(" × ")}
+          {own.map((o) => ` ÷ (100 % − ${figure(o.share)})`)}{" "}
           {equals(
-            steps.map((s) => !!fractionOf(s) || isPlain(s.share)),
+            [
+              ...steps.map((s) => !!fractionOf(s) || isPlain(s.share)),
+              ...own.map((o) => isPlain(o.share)),
+            ],
             path.share,
           )}{" "}
           <strong>{figure(path.share)}</strong>
         </p>
       )}
+      {path.share.state === "berechnet" &&
+        own.map((o) => <p key={o.at}>{ownSentence(o)}</p>)}
       {end && (
         <p>
           Im Netz um {short(share.target)} gehört dieser Teil zum Anteil von{" "}
@@ -712,6 +738,8 @@ function Calculation({
           <p className="note">
             Entlang einer Kette werden die Anteile multipliziert, die Pfade
             danach addiert. Gerundet wird erst das Ergebnis.
+            {paths.some((p) => p.own.some(isKnown)) &&
+              " Was eine Institution über einen Kreis an sich selbst hält, verteilt sich im Verhältnis ihrer Anteile auf die übrigen Eigentümer."}
             {known.state === "berechnet" &&
               !known.exact &&
               " Für mindestens eine Beteiligung liegt nur eine veröffentlichte Prozentzahl vor. Das Ergebnis ist so genau wie diese Angabe."}

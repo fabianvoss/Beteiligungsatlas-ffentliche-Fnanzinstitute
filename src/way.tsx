@@ -9,7 +9,7 @@ import {
   stepFigure,
 } from "./model.ts";
 import { Name, type Select } from "./links.tsx";
-import { ShareCalculation, brief } from "./share-view.tsx";
+import { ShareCalculation, brief, ownSentence } from "./share-view.tsx";
 import type { Calculated, TotalLine } from "./holdings.tsx";
 import { equal, half, type Share } from "./shares.ts";
 import type { ViewStake } from "./views.ts";
@@ -73,6 +73,7 @@ export function WayResult({
           {listing.format(elsewhere.map(short))}, der dort eigens steht.
         </p>
       )}
+      {stake && circleSentences(stake).map((text) => <p key={text}>{text}</p>)}
       <div>
         <p className="way-result">
           <span>
@@ -95,6 +96,10 @@ export function WayResult({
     </section>
   );
 }
+
+/** What a circle on the way does to the share. */
+const circleSentences = ({ own, deducted, source }: ViewStake) =>
+  own.map((part) => ownSentence(part, deducted ? source : undefined));
 
 /** Where the share counts if a trustee holds it. */
 function trustSentence({ source, via, principals }: ViewStake) {
@@ -221,6 +226,7 @@ export function WayCalculation({
 }) {
   if (sight === "influence") return <Influence stake={stake} select={select} />;
   const { source, target, via } = stake;
+  const { least, value } = brief(stake);
   /** What the source holds itself, and what its trustees hold for it. */
   const from = [
     ...(atlas.capitalShare(source, target).paths.length ? [source] : []),
@@ -232,6 +238,12 @@ export function WayCalculation({
         {sightNames.assets}: {sightNotes.assets}
       </p>
       {via.length > 0 && <p>{trustSentence(stake)}</p>}
+      {stake.deducted && (
+        <p>
+          Im Netz um {short(target)}: {least && "mindestens "}
+          {value}. {circleSentences(stake).join(" ")}
+        </p>
+      )}
       {from.map((holder) => (
         <ShareCalculation
           key={holder}

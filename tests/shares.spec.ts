@@ -168,10 +168,12 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   await fromNet(page, "FIDES Gamma", "NORD/LB");
   await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
   // The Helaba and the SGVHT own shares in each other, by way of the
-  // Frankfurter Sparkasse. The open sum is explained instead.
+  // Frankfurter Sparkasse. What the Helaba so holds in itself is explained.
   await fromNet(page, "FIDES Alpha", "Helaba");
-  await expect(result).toContainText(
-    "Helaba, SGVHT und Frankfurter Sparkasse sind wechselseitig aneinander beteiligt",
+  await expect(result).toContainText("Gesamt, soweit erfasst4,45 %");
+  await expect(result).toContainText("Unmittelbar4,11 %");
+  await expect(paths).toContainText(
+    "4,11 % ÷ (100 % − 7,77 %) ≈ 4,45 %Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst, das erhöht den Anteil der übrigen Eigentümer.",
   );
   await expect(result).toContainText(
     "FIDES Alpha handelt für Sparkassenstützungsfonds als Treuhänder.",
@@ -306,11 +308,11 @@ const disputed = {
 };
 const synthetic = snapshotOf(
   [
-    // Mutual holdings
+    // Mutual holdings, not all of them published
     ["Kreis A", "Kreis C", "10/100"],
     ["Kreis A", "Kreis B", "50/100"],
     ["Kreis B", "Kreis C", "40/100"],
-    ["Kreis C", "Kreis B", "20/100"],
+    ["Kreis C", "Kreis B", null],
     // A summary below a proven single share
     ["Gruppe A", "Gruppe C", "30"],
     ["Gruppe A", "Gruppe B", "100/100"],
@@ -328,7 +330,7 @@ const synthetic = snapshotOf(
     ["Umweg A", "Umweg B", "50/100"],
     ["Umweg B", "Umweg C", "20"],
     ["Umweg B", "Umweg D", "10/100"],
-    ["Umweg D", "Umweg B", "10/100"],
+    ["Umweg D", "Umweg B", null],
   ] satisfies Stake[],
   {
     relationships: [
@@ -357,7 +359,7 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await calculate("Kreis");
   await expect(result).toContainText("Mindestens belegt30,00 %");
   await expect(result).toContainText(
-    "sind wechselseitig aneinander beteiligt: Kreis B an Kreis C (40,00 %) und Kreis C an Kreis B (20,00 %)",
+    "sind wechselseitig aneinander beteiligt: Kreis B an Kreis C (40,00 %) und Kreis C an Kreis B (offen)",
   );
   await expect(openStep).toHaveCount(1);
   await expect(openStep).toContainText("Offene Stelle");

@@ -514,8 +514,10 @@ function Help() {
       <p>
         <strong>{sightNames.assets}</strong> fragt, wem welcher Teil rechnerisch
         zuzurechnen ist. Entlang einer Kette werden die Anteile multipliziert.
-        Wer nachweislich alleiniger Träger ist, zählt mit 100 %.{" "}
-        {sightNotes.assets} Besonderheiten stehen im Profil, wo sie belegt sind.
+        Wer nachweislich alleiniger Träger ist, zählt mit 100 %. Hält eine
+        Institution über einen Kreis Anteile an sich selbst, verteilen sie sich
+        auf die übrigen Eigentümer. {sightNotes.assets} Besonderheiten stehen im
+        Profil, wo sie belegt sind.
       </p>
       <p>
         In beiden Ansichten zählt eine belegte Treuhand beim Treugeber. Den
