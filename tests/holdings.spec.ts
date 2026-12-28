@@ -473,7 +473,8 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
   }
 });
 
-// Two tests, so that a slow machine stays within the time for one.
+// Each group and screen gets its own test, so that a growing net on a slow
+// phone stays within the default timeout. The same names, sizes and views run.
 for (const names of [
   [
     "BayernLB",
@@ -484,22 +485,25 @@ for (const names of [
   ],
   ["Zweckverband LeerWittmund", "LBBW", "Helaba", "SVN", "Deutsche Rück"],
 ])
-  test(`Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliedern im Bild, ab ${names[0]}`, async ({
-    page,
-  }, info) => {
-    await page.goto(url);
-    await page.evaluate(() => document.fonts.ready);
-    const { choose, toggle, node } = parts(page);
-    for (const [width, height] of info.project.use.hasTouch
-      ? [
-          [393, 852],
-          [393, 660],
-          [360, 740],
-        ]
-      : [
-          [1400, 900],
-          [1000, 700],
-        ]) {
+  for (const screen of [0, 1, 2])
+    test(`Namen überdecken keine Prozentwerte und bleiben mit ausgeblendeten Gliedern im Bild, ab ${names[0]}, Bildschirm ${screen + 1}`, async ({
+      page,
+    }, info) => {
+      const sizes = info.project.use.hasTouch
+        ? [
+            [393, 852],
+            [393, 660],
+            [360, 740],
+          ]
+        : [
+            [1400, 900],
+            [1000, 700],
+          ];
+      test.skip(screen >= sizes.length, "Dritter Bildschirm nur am Handy");
+      const [width, height] = sizes[screen];
+      await page.goto(url);
+      await page.evaluate(() => document.fonts.ready);
+      const { choose, toggle, node } = parts(page);
       await page.setViewportSize({ width, height });
       for (const name of names) {
         await choose(name);
@@ -540,8 +544,7 @@ for (const names of [
           expect(covered, `${name} ${width}×${height} ${sight}`).toEqual([]);
         }
       }
-    }
-  });
+    });
 
 test("Auf dem Handy ist der Knopf ein Zeichen, der Hinweis steht am unteren Rand", async ({
   page,
