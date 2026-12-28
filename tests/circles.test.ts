@@ -4,7 +4,12 @@ import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
 import { atlas } from "../src/model.ts";
 import type { NetView } from "../src/views.ts";
-import { combinedStake, snapshotOf, type Stake } from "./example.ts";
+import {
+  combinedStake,
+  groupValue,
+  snapshotOf,
+  type Stake,
+} from "./example.ts";
 
 const network = (...input: Parameters<typeof snapshotOf>) =>
   loadAtlas(snapshotOf(...input));
@@ -370,4 +375,81 @@ test("Im ganzen Bestand entspricht jeder belegte Gesamtanteil der endlosen Kette
         assert.equal(down.total.bp, total.bp, `${holder} an ${id}`);
     }
   assert.ok(compared > 500, String(compared));
+});
+
+test("Eine nur zugerechnete Quote im Kreis zählt auch im Netz nicht zum Eigenanteil", () => {
+  const { assetsNet, capitalShare } = network(
+    [
+      ["X", "Bank", "50/100"],
+      ["V", "Bank", "50/100"],
+      ["Y", "V", "70/100"],
+    ],
+    {
+      ...combinedStake("Bank", "V", 3000, "zugerechnete Anteile"),
+      structure: { Bank: full, V: full },
+    },
+  );
+  // Of the V only the 70 % of the Y are certain to be somebody else's.
+  assert.deepEqual(owners(assetsNet("Bank"), "Bank"), {
+    X: "mindestens 5000",
+    V: "mindestens 3500",
+  });
+  assert.equal(capitalShare("X", "Bank").known.bp, 5000);
+});
+
+test("Kann eine Quote den Weg über den Ausgangspunkt schon enthalten, bleibt der Kreis offen", () => {
+  const { capitalShare } = network(
+    [
+      ["C", "D", "50/100"],
+      ["D", "B", "20/100"],
+      ["B", "C", "40/100"],
+    ],
+    combinedStake("C", "B", 3000, "ungeklärt"),
+  );
+  const share = capitalShare("D", "C");
+  assert.equal(share.total.state, "offen");
+  // 20 % × 40 %. If the quote includes the way over the D it is 8,70 %.
+  assert.equal(share.known.bp, 800);
+  assert.deepEqual(
+    share.open.map((o) => o.reason),
+    ["Kreis"],
+  );
+});
+
+test("Kann eine Quote den Weg über das Ziel schon enthalten, wächst der Anteil nicht", () => {
+  const { capitalShare } = network(
+    [
+      ["C", "A", "24/100"],
+      ["B", "A", "14/100"],
+      ["A", "B", "55/100"],
+    ],
+    combinedStake("C", "B", 2300, "ungeklärt"),
+  );
+  const share = capitalShare("C", "A");
+  assert.equal(share.total.state, "offen");
+  // 24 % + 23 % × 14 %. If the quote includes the way over the A it is 27,49 %.
+  assert.equal(share.known.bp, 2722);
+  assert.deepEqual(
+    share.open.map((o) => o.reason),
+    ["Kreis"],
+  );
+});
+
+test("Hinter einem gelösten Kreis tritt ein Gruppenwert wieder an die Stelle offener Anteile", () => {
+  const { capitalShare } = network(
+    [
+      ["A", "P", "90/100"],
+      ["R", "P", "10/100"],
+      ["P", "R", "20/100"],
+      ["W", "R", "80/100"],
+      ["A", "Q", "4500/4900"],
+      ["Y", "Q", "400/4900"],
+      ["P", "Ziel", null],
+      ["Q", "Ziel", null],
+      ["Z", "Ziel", "40.00"],
+    ],
+    { groups: [groupValue("Gruppe", ["P", "Q"], 6000, "Ziel")] },
+  );
+  // 90 % ÷ 98 % = 45/49 of the P and as much of the Q, of 60 % together.
+  assert.equal(capitalShare("A", "Ziel").total.bp, 5510);
 });

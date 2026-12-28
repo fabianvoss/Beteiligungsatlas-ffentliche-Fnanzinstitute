@@ -302,6 +302,18 @@ export function capitalShares(
     const down = reach(id, below);
     return new Set([...reach(id, above)].filter((other) => down.has(other)));
   });
+  /** Whether a quote may already include another way of its holder, over the given institution if any. */
+  const mayRepeat = (r: Connection, over?: string) =>
+    !!combined(r) &&
+    stakes.some((other) => {
+      if (other === r || other.source !== r.source) return false;
+      const reached = reach(other.target, below, r.source);
+      return (
+        reached.has(r.target) &&
+        (!over ||
+          (reached.has(over) && reach(over, below, r.source).has(r.target)))
+      );
+    });
   /**
    * What an institution holds in itself, not counting the ways over those left
    * out. A share that is unknown or may be counted twice adds nothing, so what
@@ -324,17 +336,7 @@ export function capitalShares(
     const among = stakes.filter(
       (r) => ids.includes(r.source) && ids.includes(r.target),
     );
-    const isCertain = (r: Connection) =>
-      !openReason(r, true) &&
-      !(
-        combined(r) &&
-        among.some(
-          (other) =>
-            other !== r &&
-            other.source === r.source &&
-            reach(other.target, within(below), r.source).has(r.target),
-        )
-      );
+    const isCertain = (r: Connection) => !openReason(r, true) && !mayRepeat(r);
     const certain = among.filter(isCertain);
     const back = (bound: "value" | "min" | "max") =>
       returning(
@@ -356,7 +358,11 @@ export function capitalShares(
       open: !settled || certain.length < among.length,
     };
   }
-  function path(chain: Connection[]) {
+  function path(
+    chain: Connection[],
+    /** A quote may include some of the ways already, so what circles add is left out. */
+    repeated = false,
+  ) {
     const steps = chain.map((r, i) => {
       const reason = openReason(r, i > 0);
       const conflicted = reason === "Quellenkonflikt";
@@ -374,18 +380,21 @@ export function capitalShares(
      * Going up from the target, each circle is worked out where the path first
      * meets it. The ways back over those already passed are counted there.
      */
-    const own = chain.flatMap(
-      (r, i) =>
-        ownPart(
-          r.target,
-          chain[0].source,
-          chain.slice(i + 1).map((later) => later.target),
-        ) ?? [],
-    );
+    const own = chain.flatMap((r, i) => {
+      const part = ownPart(
+        r.target,
+        chain[0].source,
+        chain.slice(i + 1).map((later) => later.target),
+      );
+      if (!part) return [];
+      return repeated ? { ...part, share: nothing, open: true } : part;
+    });
     /** The product of the steps alone. */
-    const plain = steps.some((s) => s.reason)
-      ? open
-      : product(steps.map((s) => s.share));
+    const plain =
+      steps.some((s) => s.reason) ||
+      chain.slice(1).some((r) => mayRepeat(r, chain[0].source))
+        ? open
+        : product(steps.map((s) => s.share));
     return {
       steps,
       own,
@@ -661,13 +670,13 @@ export function capitalShares(
     }));
   }
   function calculate(source: string, target: string, visited: string[] = []) {
-    const recorded = chains(source, target)
-      .sort((a, b) => a.length - b.length)
-      .map(path);
+    const ways = chains(source, target).sort((a, b) => a.length - b.length);
+    const repeated = ways.some((chain) => chain.some((r) => mayRepeat(r)));
+    const recorded = ways.map((chain) => path(chain, repeated));
     const mutual = circles(source, target);
     const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
-    const circular = mutual.filter((ids) =>
-      openParts.some((o) => ids.includes(o.at)),
+    const circular = mutual.filter(
+      (ids) => repeated || openParts.some((o) => ids.includes(o.at)),
     );
     const passed = recorded.flatMap((p) => p.steps);
     /** Where the circle opens on the way to the target, or else where the target itself is part of it. */
@@ -682,7 +691,10 @@ export function capitalShares(
     const overlaps = overlapping(recorded);
     const dropped = uncounted(overlaps);
     const groups =
-      !recorded.length || mutual.length || visited.includes(target)
+      !recorded.length ||
+      circular.length ||
+      isCircular(target) ||
+      visited.includes(target)
         ? []
         : summaries(source, target, recorded, !overlaps.length, [
             ...visited,
@@ -898,7 +910,16 @@ export function capitalShares(
     const backs = new Map(
       shares
         .filter((s) => circle.has(s.source))
-        .map((s) => [s.source, calculate(id, s.source)]),
+        .map((s) => {
+          const back = calculate(id, s.source);
+          if (!back.attributed) return [s.source, back];
+          /** Attributed shares belong to others, so they do not surely come back. */
+          const certain = back.paths
+            .filter((p) => p.counted && !attributed(p))
+            .map((p) => p.share)
+            .filter((share) => share.state === "berechnet");
+          return [s.source, { known: sum(certain), total: open }];
+        }),
     );
     /** From these shares, not from the circle: So all of them add up to the whole. */
     const own = sum(
