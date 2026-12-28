@@ -137,6 +137,15 @@ type Item = Point & {
   /** How much of the net around it is told, when it is not a neighbor. */
   clear: number;
 };
+/** Where everything stands on the screen, without what still glides there. */
+type Standing = {
+  /** How far the net has left the sky for its place around the selection. */
+  morph: number;
+  /** The zoom of that net, and where the selection stands. */
+  z: number;
+  focus?: Point;
+  stand: (id: string) => Point;
+};
 type Frame = {
   camera: Camera;
   positions: Map<string, Point>;
@@ -254,8 +263,8 @@ const textFor = (line: Line) =>
 const hintHeight = 20;
 /** How wide a name may get in pixels before it breaks. */
 const nameWidth = 92;
-/** Out of this many times the whole sky, the focus is left. */
-const leaving = 1.25;
+/** So much closer or further away it counts as zooming, not as a tremble. */
+const tremble = 1.05;
 /** A figure takes the color of its line, a little lighter. */
 const figureColors = Object.fromEntries(
   Object.entries(relationshipColors).map(([kind, color]) => [
@@ -300,9 +309,16 @@ export class Picture {
   private released = false;
   /** Zooming in on the last selection opens it again. */
   private findable = false;
+  /** Where one zooms in, which is settled once until one zooms out again. */
+  private aimed?: "selection" | "elsewhere";
+  private aimedAt: Point = { x: 0, y: 0 };
+  /** The least zoom before that is settled, the greatest since. */
+  private turned = 0;
+  /** The institution that stays under the fingers while one zooms, and where. */
+  private grip?: { id: string; at: Point };
   /** On the way out to the whole sky. */
   private going = false;
-  /** 1 while the selection has the focus. */
+  /** 1 while the net stands around the selection, 0 once it is a mere light. */
   private focusing = 0;
   /** How bright the light of the last selection still is. */
   private light = 0;
@@ -490,6 +506,21 @@ export class Picture {
     );
   }
 
+  /**
+   * In multiples of the whole sky: up to where a selection is a mere light in
+   * it, from where on the net stands around it, and where that opens.
+   */
+  private get zooms() {
+    return this.close === 1
+      ? { sky: 1.05, net: 1.5, opens: 1.6 }
+      : { sky: 1.6, net: 3, opens: 5 };
+  }
+  /** How far the net has left the sky for its place around the selection. */
+  private morphAt(k: number) {
+    const { sky, net } = this.zooms;
+    return smooth(Math.log(k / this.fit() / sky) / Math.log(net / sky));
+  }
+
   /** Where an institution stands in the sky at this zoom. */
   private at(id: string, k: number, w = this.opened(k)): Point {
     const p = this.sky.positions.get(id)!,
@@ -539,6 +570,7 @@ export class Picture {
         k: this.limit(aim.zoom * this.fit()),
       };
     else this.camera = this.active ? this.detail() : this.home();
+    this.aimAnew();
   }
 
   /** Where the camera stands, to come back to it. */
@@ -633,7 +665,7 @@ export class Picture {
         : { own: this.selection!.own, way: this.selection!.way?.lines };
     const members = membersOf(this.graph, id, own);
     const { places, net: around } = this.netAround(id, own, members);
-    const opens = this.fit() * (this.close === 1 ? 1.6 : 5);
+    const opens = this.fit() * this.zooms.opens;
     const way = steps && this.wayFrom(id, steps, around);
     const net = way?.net ?? around;
     const k0 = opens / (way?.zoom ?? 1);
@@ -925,118 +957,180 @@ export class Picture {
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
     if (!this.width) return;
+    const { camera, active } = this;
+    const before = this.standing(camera);
     if (this.going) {
       // Stopped on the way out: the selection is gone all the same.
-      this.glide();
       this.going = false;
-      this.released = this.findable = true;
+      this.leave();
     }
-    const { camera, active, selection } = this;
     const ks = this.fit();
     const k = this.limit(camera.k * factor);
-    const { mid } = this;
+    this.settle(k, from);
+    const { mid, selection } = this;
     let x = camera.x + (from.x - mid.x) / camera.k - (to.x - mid.x) / k;
     let y = camera.y + (from.y - mid.y) / camera.k - (to.y - mid.y) / k;
-    // What is under the finger stays there while the places part around it.
-    const parted = this.opened(k) - this.opened(camera.k);
-    if (parted && !active) {
-      const drift = this.drift(from);
-      x += drift.x * parted;
-      y += drift.y * parted;
-    }
-    if (active?.way) {
-      const [was, is] = [camera.k, k].map((k) => this.at(active.id, k));
-      x += is.x - was.x;
-      y += is.y - was.y;
+    if (k !== camera.k || active !== this.active) {
+      // What is under the finger stays there, however all of it parts or folds.
+      const drift = this.drift(from, to, k / camera.k, before, { x, y, k });
+      x += drift.x / k;
+      y += drift.y / k;
     }
     const pull = (target: Point, t: number) => {
-      x = mix(x, target.x, t);
-      y = mix(y, target.y, t);
+      x = mix(x, target.x, clamp(t));
+      y = mix(y, target.y, clamp(t));
     };
-    // On the way there the middle of what opens moves with the focus.
-    const whole = active?.way && this.detail();
-    if (whole && k < camera.k && k >= whole.k)
+    /** How much of the way from one zoom to another this is. */
+    const part = (start: number, end: number) =>
+      Math.log(k / start) / (Math.log(end / start) || 1);
+    if (k < camera.k) {
+      const { zooms } = this;
+      const whole = this.active?.way && this.detail();
       // Zooming out first ends with the whole way in the middle.
-      pull(whole, Math.log(camera.k / k) / (Math.log(camera.k / whole.k) || 1));
-    // Zooming out ends with the whole sky in the middle.
-    else if (k < camera.k)
-      pull(
-        this.middle(),
-        clamp(Math.log(camera.k / k) / (Math.log(camera.k / ks) || 1)),
-      );
-    // Zooming in on the selection brings it back to the middle.
-    else if (
-      selection &&
-      (active || this.findable) &&
-      k > camera.k &&
-      camera.k < selection.opens
-    ) {
-      const focus = whole ?? this.at(selection.id, k);
-      const near = Math.hypot(
-        (focus.x - camera.x) * camera.k + mid.x - to.x,
-        (focus.y - camera.y) * camera.k + mid.y - to.y,
-      );
-      // From below its zoom a way always comes whole into the picture. As a
-      // mere light it stays under the finger, until it opens there.
-      if (whole || (!selection.way && near < 70))
-        pull(
-          focus,
-          clamp(Math.log(k / camera.k) / Math.log(selection.opens / camera.k)),
-        );
+      if (whole && k >= whole.k) pull(whole, part(camera.k, whole.k));
+      else {
+        // Then with the whole sky, but not before the net folds back into it.
+        const start = this.active
+          ? Math.min(camera.k, ks * zooms.net)
+          : camera.k;
+        if (k < start) pull(this.middle(), part(start, ks));
+      }
     }
-    const { left, right, top, bottom } = active
-      ? active.extent
+    // Zooming in on the selection brings all of it back into the picture.
+    else if (
+      this.active &&
+      this.aimed === "selection" &&
+      k > camera.k &&
+      camera.k < selection!.opens
+    )
+      pull(this.detail(), part(camera.k, selection!.opens));
+    const { left, right, top, bottom } = this.active
+      ? this.active.extent
       : this.opened(k)
         ? this.spread
         : this.sky.box;
     this.camera = { x: clamp(x, left, right), y: clamp(y, top, bottom), k };
     this.flight = undefined;
-    // Zooming in exactly at the last selection opens it again.
-    if (
-      this.released &&
-      this.findable &&
-      selection &&
-      factor > 1 &&
-      k > ks * leaving
-    ) {
-      if (this.toLight(to) < 70 && this.light > 0.5) {
-        this.released = false;
-        this.report.focused(selection.id);
-      }
-    }
     this.draw();
   }
-  /** How far a point of the screen is from the selection, or from all of its way. */
-  private toLight(on: Point, positions?: Map<string, Point>) {
-    const { id, way, members } = this.selection!;
-    const lit = way ? [id, ...members.keys()] : [id];
-    return Math.min(
-      ...lit.map((id) => {
-        const p =
-          positions?.get(id) ?? this.onScreen(this.at(id, this.camera.k));
-        return Math.hypot(p.x - on.x, p.y - on.y);
-      }),
+
+  /**
+   * Once the institutions stand in the sky, zooming in either opens the last
+   * selection again or leaves it, depending on where one zooms in.
+   */
+  private settle(k: number, on: Point) {
+    const at = this.aimedAt;
+    const zoom = k / this.fit();
+    if (this.released) {
+      if (zoom <= this.zooms.sky) this.aimed = undefined;
+      else if (!this.aimed && this.findable && k > this.camera.k) {
+        this.aimed = this.isAt(on) ? "selection" : "elsewhere";
+        this.turned = zoom;
+        if (this.aimed === "elsewhere") return;
+        this.released = false;
+        this.report.focused(this.selection!.id);
+      }
+      return;
+    }
+    if (!this.active) return;
+    const inSky = (zoom: number) => this.morphAt(zoom * this.fit()) < 0.5;
+    if (
+      zoom < (this.aimed ? this.turned / tremble : this.turned) ||
+      // Still in the sky, one may turn to another place.
+      (this.aimed && inSky(zoom) && Math.hypot(on.x - at.x, on.y - at.y) > 70)
+    )
+      this.aimAnew(zoom);
+    if (this.aimed) this.turned = Math.max(this.turned, zoom);
+    else if (zoom > this.turned * tremble) {
+      const left = inSky(this.turned);
+      this.aimed = this.isAt(on) ? "selection" : "elsewhere";
+      this.aimedAt = on;
+      this.turned = zoom;
+      if (left && this.aimed === "elsewhere") {
+        this.leave();
+        this.report.focused(undefined);
+      }
+    }
+  }
+  private aimAnew(zoom = this.camera.k / this.fit()) {
+    this.aimed = undefined;
+    this.turned = zoom;
+  }
+  /** Only a light of the selection remains, all else glides into the sky. */
+  private leave() {
+    this.glide();
+    this.released = this.findable = true;
+    this.aimed = "elsewhere";
+  }
+  /**
+   * Whether a point of the screen is at the selection, and not at another one
+   * that shines with it and stands clearly apart.
+   */
+  private isAt(on: Point) {
+    const { id, members } = this.selection!;
+    const { stand } = this.standing(this.camera);
+    const off = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+    const at = stand(id);
+    // A finger is less exact than a mouse.
+    const apart = this.narrow ? 44 : 22;
+    return (
+      off(at, on) < 70 &&
+      [...members.keys()].every((id) => {
+        const other = stand(id);
+        return off(other, on) >= off(at, on) || off(other, at) < apart;
+      })
     );
   }
   zoomBy(factor: number) {
     this.move(factor, this.mid);
   }
 
-  /** How the institutions at a point of the screen move as they part. */
-  private drift(on: Point): Point {
-    let x = 0,
-      y = 0,
-      total = 0;
-    for (const item of this.last?.items ?? []) {
-      const d = (item.x - on.x) ** 2 + (item.y - on.y) ** 2;
-      if (d > 120 ** 2) continue;
-      const weight = 1 / (d + 100) ** 1.5;
-      const apart = this.apart.get(item.id)!;
-      x += apart.x * weight;
-      y += apart.y * weight;
-      total += weight;
+  /**
+   * How far what is at `from` would miss `to` when the picture is zoomed by a
+   * factor, as told by the institution next to it. Folding back into the sky,
+   * the net does so around the selection.
+   */
+  private drift(
+    from: Point,
+    to: Point,
+    factor: number,
+    before: Standing,
+    camera: Camera,
+  ): Point {
+    const { active } = this;
+    const id =
+      active && factor < 1 ? active.id : this.gripped(from, before.stand);
+    this.grip = { id, at: to };
+    const a = before.stand(id),
+      b = this.standing(camera).stand(id);
+    return {
+      x: b.x - to.x - (a.x - from.x) * factor,
+      y: b.y - to.y - (a.y - from.y) * factor,
+    };
+  }
+  /**
+   * The institution closest to a point of the screen. In a crowd it stays the
+   * same one while the fingers stay, or the picture would slip away.
+   */
+  private gripped(on: Point, stand: Standing["stand"]) {
+    const { grip } = this;
+    const far = (id: string) => {
+      const { x, y } = stand(id);
+      return Math.hypot(x - on.x, y - on.y);
+    };
+    if (
+      grip &&
+      Math.hypot(grip.at.x - on.x, grip.at.y - on.y) < 10 &&
+      far(grip.id) < 70
+    )
+      return grip.id;
+    let best = Infinity,
+      found = this.ids[0];
+    for (const id of this.ids) {
+      const d = far(id);
+      if (d < best) [best, found] = [d, id];
     }
-    return total ? { x: x / total, y: y / total } : { x: 0, y: 0 };
+    return found;
   }
 
   private fly(to: Camera) {
@@ -1321,10 +1415,11 @@ export class Picture {
     const ks = this.fit();
 
     // Zoomed out, the focus is left and nothing is selected any more.
-    if (this.active && !this.tween && camera.k < ks * leaving) {
+    if (this.active && !this.tween && camera.k < ks * this.zooms.sky) {
       if (!this.going) this.report.focused(undefined);
       this.going = false;
       this.released = this.findable = true;
+      this.aimAnew();
     }
     const { selection, active } = this;
     const ease = (from: number, to: number) => {
@@ -1332,15 +1427,20 @@ export class Picture {
       moving = true;
       return calm ? to : from + clamp(to - from, -step / 3, step / 3);
     };
-    // The light of the last selection goes out once one looks elsewhere.
+    // The light of the last selection goes out once one zooms in elsewhere, or
+    // looks elsewhere after giving it up.
     if (selection) {
+      const { x, y } = this.onScreen(this.at(selection.id, camera.k));
       const elsewhere =
         this.released &&
-        camera.k > ks * 2 &&
-        this.toLight(this.mid) > Math.min(width, height) * 0.45;
+        (this.findable
+          ? this.aimed === "elsewhere"
+          : camera.k > ks * 2 &&
+            Math.hypot(x - this.mid.x, y - this.mid.y) >
+              Math.min(width, height) * 0.45);
       this.light = ease(this.light, elsewhere ? 0 : 1);
     } else this.light = 0;
-    this.focusing = ease(this.focusing, active ? 1 : 0);
+    this.focusing = ease(this.focusing, active ? this.morphAt(camera.k) : 0);
 
     const frame = this.compose(now);
     if (this.tween) moving = true;
@@ -1350,12 +1450,33 @@ export class Picture {
     else this.resting = window.setTimeout(this.rest, 90);
   };
 
-  private onScreen({ x, y }: Point): Point {
-    const { camera, mid } = this;
+  private onScreen({ x, y }: Point, camera = this.camera): Point {
+    const { mid } = this;
     return {
       x: (x - camera.x) * camera.k + mid.x,
       y: (y - camera.y) * camera.k + mid.y,
     };
+  }
+
+  /** Where everything stands on the screen for a camera, once it has got there. */
+  private standing(camera: Camera): Standing {
+    const { active } = this;
+    const opened = this.opened(camera.k);
+    const inSky = (id: string) =>
+      this.onScreen(this.at(id, camera.k, opened), camera);
+    if (!active) return { morph: 0, z: 0, stand: inSky };
+    const morph = this.morphAt(camera.k);
+    const z = camera.k / active.k0;
+    const focus = inSky(active.id);
+    const stand = (id: string) => {
+      const at = inSky(id);
+      const to = active.net.get(id)!;
+      return {
+        x: mix(at.x, focus.x + to.x * z, morph),
+        y: mix(at.y, focus.y + to.y * z, morph),
+      };
+    };
+    return { morph, z, focus, stand: morph ? stand : inSky };
   }
 
   /** Where everything stands in this frame, and what gets symbol and name. */
@@ -1365,17 +1486,9 @@ export class Picture {
     const small = Math.min(width, height);
     const { mid } = this;
 
-    // How far the net has left the sky for its place around the selection.
-    let morph = 0,
-      z = 0,
-      explore = 0;
-    let focus: Point | undefined;
-    if (active) {
-      focus = this.onScreen(this.at(active.id, camera.k));
-      z = camera.k / active.k0;
-      const start = Math.log(ks * leaving);
-      const end = Math.log(Math.min(ks * 3, active.opens * 0.95));
-      morph = smooth((Math.log(camera.k) - start) / (end - start));
+    const { morph, z, focus, stand } = this.standing(camera);
+    let explore = 0;
+    if (active && focus) {
       // Away from the selection, what is in the middle gets told. A way stays
       // alone, however close one comes to it.
       const { way } = active;
@@ -1404,17 +1517,7 @@ export class Picture {
         );
     }
 
-    const positions = new Map<string, Point>();
-    const opened = this.opened(camera.k);
-    for (const id of this.ids) {
-      const at = this.onScreen(this.at(id, camera.k, opened));
-      if (active && focus && morph > 0) {
-        const to = active.net.get(id)!;
-        at.x = mix(at.x, focus.x + to.x * z, morph);
-        at.y = mix(at.y, focus.y + to.y * z, morph);
-      }
-      positions.set(id, at);
-    }
+    const positions = new Map(this.ids.map((id) => [id, stand(id)]));
     if (this.tween) {
       const t = smooth((now - this.tween.start) / 650);
       for (const [id, p] of positions) {
@@ -2143,22 +2246,20 @@ export class Picture {
     names: Rect[],
     swell: number,
   ) {
-    const { ctx, active, width, height } = this;
+    const { ctx, active, selection, focusing, width, height } = this;
     const { small, large } = this.sizes;
     const { x, y, id } = item;
     // Nothing is cut off hard at the top and bottom.
     const alpha = item.alpha * smooth(Math.min(y, height - y) / 22);
     const { symbol } = this.seen.get(id)!;
     const { kind } = this.byId.get(id)!;
-    const chosen = id === active?.id;
-    const own = chosen || !!active?.members.has(id);
+    const chosen = id === selection?.id;
+    const own = active && (chosen || active.members.has(id));
     const degree = this.degree(id);
-    // Those of the last selection stay a little brighter.
+    // In the sky those of the selection are only a little brighter.
     const lit =
-      this.released &&
-      (id === this.selection!.id || this.selection!.members.has(id))
-        ? this.light
-        : 0;
+      chosen || selection?.members.has(id) ? this.light * (1 - focusing) : 0;
+    const size = chosen ? mix(small, large, focusing) : small;
     const dot = 1 - symbol;
     // Around a selection, no pale point stands on a name. The sky shows all.
     const covered = () => {
@@ -2167,14 +2268,13 @@ export class Picture {
       return names.some((name) => overlaps(box, name));
     };
     if (dot > 0 && (own || !covered())) {
-      const r =
-        own && morph > 0.5 && !chosen
-          ? 7
-          : Math.min(14, 3 + 1.3 * Math.sqrt(degree)) *
-            swell *
-            clamp(width / 500, 0.95, 1.15) *
-            (this.graph.institutions.length > 900 ? 0.8 : 1) *
-            (1 + 0.5 * lit);
+      const star =
+        Math.min(14, 3 + 1.3 * Math.sqrt(degree)) *
+        swell *
+        clamp(width / 500, 0.95, 1.15) *
+        (this.graph.institutions.length > 900 ? 0.8 : 1) *
+        (1 + 0.5 * lit);
+      const r = own && !chosen ? mix(star, 7, morph) : star;
       const light = sprites.stars.get(kind)!;
       // The less connected shine less from afar.
       ctx.globalAlpha = alpha * dot * (degree <= 1 && !own ? 0.75 : 1);
@@ -2185,7 +2285,7 @@ export class Picture {
       }
     }
     if (symbol > 0) {
-      const d = (chosen ? large : small) * glow * (0.6 + 0.4 * symbol);
+      const d = size * glow * (0.6 + 0.4 * symbol);
       ctx.globalAlpha = alpha * symbol;
       ctx.drawImage(sprites.symbols.get(kind)!, x - d / 2, y - d / 2, d, d);
     }
@@ -2198,9 +2298,9 @@ export class Picture {
       ctx.stroke();
       ctx.setLineDash([]);
     };
-    if (chosen) {
-      ctx.globalAlpha = 1;
-      ring((full ? large / 2 : 8) + 4, []);
+    if (chosen && focusing > 0) {
+      ctx.globalAlpha = focusing;
+      ring((full ? size / 2 : 8) + 4, []);
     } else if (active && id === this.shown.previous) {
       ctx.globalAlpha = 0.6 * alpha;
       ring((full ? small / 2 : 7) + 4, [3, 4]);
