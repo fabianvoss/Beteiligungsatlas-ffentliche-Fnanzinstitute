@@ -61,10 +61,10 @@ for (const [stock, net] of stocks)
           bodyOf(n.short, fullSize(whole.neighbors.get(n.id)!.size, size) / 2),
         ]),
       );
-      const { k, sides } = closeUp(positions, bodies);
+      const { k, sides, places } = closeUp(positions, bodies);
       for (const scale of [k, k * 1.07, k * 1.25, k * 2]) {
         const boxes: { id: string; symbol: Rect; name: Rect }[] = [];
-        for (const [id, p] of positions) {
+        for (const [id, p] of places) {
           const at: Point = { x: p.x * scale, y: p.y * scale };
           const { radius: r, width, height } = bodies.get(id)!;
           const [left, top] = spots(at, r, width, height)[sides.get(id)!];
@@ -91,13 +91,41 @@ for (const [stock, net] of stocks)
       }
       // Close enough to use. How close depends on who stands next to each other
       // by chance, so there is room for other seats and institutions.
-      const { left, right, top, bottom } = boxOf(positions);
+      const { left, right, top, bottom } = boxOf(places);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
       const fit = Math.min(width / (right - left), height / (bottom - top));
       const most = 1.65 * Math.sqrt(net.institutions.length);
       assert.ok(k / fit < most, `${k / fit}-fach`);
+      // For that, hardly more than a pixel of the whole sky aside, and most
+      // stay exactly where they stood.
+      const moved = [...places].map(([id, p]) => {
+        const from = whole.positions.get(id)!;
+        return Math.hypot(p.x - from.x, p.y - from.y);
+      });
+      assert.ok(Math.max(...moved) < (right - left) / 100);
+      assert.ok(moved.filter((way) => way < 1e-6).length > moved.length / 2);
     });
   }
+
+test("Wo es am engsten ist, rücken Institutionen beiseite, statt dass man viel näher heranmuss", () => {
+  // A dense row, in which no side is free for the names in the middle.
+  const spot = (x: number, y: number) => ({ x, y });
+  const places = new Map([
+    ["a", spot(0, 0)],
+    ["b", spot(1.8, 0)],
+    ["c", spot(0, 1.2)],
+    ["d", spot(1.8, 1.2)],
+    ["e", spot(40, 40)],
+  ]);
+  const bodies = new Map(
+    [...places.keys()].map((id) => [id, bodyOf("Ein Name in drei Zeilen", 14)]),
+  );
+  const { k, places: found } = closeUp(places, bodies);
+  const fixed = (14 * 2 + 1) / 1.2;
+  assert.ok(k < fixed, `${k} statt mindestens ${fixed}`);
+  assert.deepEqual(found.get("e"), places.get("e"));
+  assert.deepEqual(places.get("a"), spot(0, 0));
+});
 
 test("Auch eine einzelne oder gar keine Institution hat Platz", () => {
   for (const ids of [[], ["a"]]) {

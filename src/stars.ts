@@ -39,6 +39,8 @@ export const hubDegree = 8;
 /** Growing beyond this size a star turns into a symbol, and here it is one. */
 export const symbolFrom = 9;
 export const symbolFull = 17;
+/** So far from its middle a hub takes up room while it is a star. */
+export const hubStar = 5;
 /** So much larger is the symbol of a hub. */
 const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */
@@ -103,6 +105,8 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       for (const box of taken) star.size = Math.min(star.size, room(x, y, box));
     };
     const boxes = hubs.map((hub) => square(at(hub, k), hub.size / 2));
+    // No name covers a hub, not even while that is a star.
+    const points = hubs.map((hub) => square(at(hub, k), hubStar));
     const named = hubs.map((hub, j) => {
       if (hub.size) waits(hub);
       let side: number | undefined;
@@ -116,7 +120,10 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
         const free = [...new Set([sideOf.get(hub)!, ...sides])].filter(
           (side) => {
             const box = boxOf(side);
-            return ![...taken, ...symbols].some((t) => overlaps(box, t));
+            return (
+              ![...taken, ...symbols].some((t) => overlaps(box, t)) &&
+              !points.some((point, i) => i !== j && overlaps(box, point))
+            );
           },
         );
         // Best where it covers none of the hubs to come either.

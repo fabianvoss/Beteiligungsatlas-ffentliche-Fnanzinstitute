@@ -35,6 +35,7 @@ import {
   fullSize,
   growing,
   hubDegree,
+  hubStar,
   symbolFrom,
   symbolFull,
   type Star,
@@ -619,10 +620,9 @@ export class Picture {
   }
   /** What symbol and name of an institution take up in the open sky. */
   private closeUp() {
-    const places = separate(this.sky.positions);
     const bodies = new Map(this.ids.map((id) => [id, this.body(id)]));
-    const stars = byWeight(places, (id) => this.degree(id));
-    return { places, stars, ...closeUp(places, bodies) };
+    const near = closeUp(separate(this.sky.positions), bodies);
+    return { ...near, stars: byWeight(near.places, (id) => this.degree(id)) };
   }
   private body(id: string) {
     const lines = this.nameOf(id);
@@ -1870,7 +1870,7 @@ export class Picture {
     let spare = this.budget(zoom);
     const largest = items.flatMap((o): [Item, Rect][] =>
       this.degree(o.id) >= hubDegree && !boxes.has(o)
-        ? [[o, square(o, 5)]]
+        ? [[o, square(o, hubStar)]]
         : [],
     );
     const free = (box: Rect) =>
