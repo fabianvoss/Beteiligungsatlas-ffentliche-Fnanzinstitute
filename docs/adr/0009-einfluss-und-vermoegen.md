@@ -38,6 +38,8 @@ Zuvor stand hier zuerst eine Liste von oben nach unten (#94), dann ein eigenes B
 
 Die Anordnung rechnet `src/way-layout.ts` je nach Weg und Fläche, am Handy von oben nach unten, am Rechner von links nach rechts. Kein Schritt führt zurück; die versetzten Reihen des alten Bilds sind verworfen, weil die Reihenfolge darin nicht auf einen Blick zu sehen war. Verworfen bleibt auch, den Weg in der Anordnung des Netzes zu zeigen: Es stellt Nachbarn um eine Institution, ein Weg hat eine Richtung. Die ausgewählte Institution bleibt dieselbe, damit „Zurück“ zum selben Ausschnitt führt. Tests prüfen über alle Wege im Bestand bei beiden Bildschirmgrößen, dass sich nichts überdeckt und keine Linie durch einen fremden Namen läuft.
 
+Beim Herauszoomen löst sich der Weg nach derselben Regel wie der Fokus ([#133](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/133)), beschrieben in [Karte und Profile](../karte-und-profile.md#herauszoomen). Zuerst kam er unterhalb seines Maßstabs immer ganz ins Bild und öffnete sich an jeder seiner Institutionen wieder. Das ist verworfen: Heranzoomen führte dann zurück zum Weg statt an die Stelle, auf die man zielt, und an seinen Institutionen war das normale Netz nicht zu erreichen.
+
 Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten Institution mit belegtem Anteil; auf Träger dahinter weist nichts eigens hin. Steht ein Teil des Anteils im Netz bei einem anderen Endpunkt, sagt der Weg das selbst, denn der Rechenweg enthält bei „Vermögen“ alle Ketten und ergibt dann mehr als die Zahl im Netz.
 
 ## Folgen
