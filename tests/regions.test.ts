@@ -7,7 +7,7 @@ import countries from "../data/universe/laender-2025-12-31.json" with { type: "j
 import institutes from "../data/universe/landesbanken-regionalverbaende-2025-12-31.json" with { type: "json" };
 
 // The Länder in the preamble of the Grundgesetz are the independent reference.
-test("Die Länderübersicht erschließt alle 16 Länder und dieselben Rechtsträger des Beziehungsnetzes", () => {
+test("Der Länderabgleich erschließt alle 16 Länder und dieselben Rechtsträger des Beziehungsnetzes", () => {
   assert.deepEqual(
     regionalOverview?.regions.map((r) => r.id),
     [
