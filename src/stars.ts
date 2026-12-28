@@ -98,15 +98,19 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       stars.forEach((star, j) => (star.size = Math.min(star.size, after[j])));
     // Others wait to grow until there is room beside the name of a hub. A less
     // important hub does so as well, or the more important one goes nameless.
-    const taken: Rect[] = [];
-    const symbols: Rect[] = [];
+    const taken = new Boxes();
+    const symbols = new Boxes();
     const waits = (star: Star) => {
-      const { x, y } = at(star, k);
-      for (const box of taken) star.size = Math.min(star.size, room(x, y, box));
+      const p = at(star, k);
+      // Names further away leave it all the room it wants.
+      for (const { box } of taken.near(square(p, star.size / 2 + 1)))
+        star.size = Math.min(star.size, room(p.x, p.y, box));
     };
-    const boxes = hubs.map((hub) => square(at(hub, k), hub.size / 2));
+    const boxes = new Boxes(
+      hubs.map((hub) => square(at(hub, k), hub.size / 2)),
+    );
     // No name covers a hub, not even while that is a star.
-    const points = hubs.map((hub) => square(at(hub, k), hubStar));
+    const points = new Boxes(hubs.map((hub) => square(at(hub, k), hubStar)));
     const named = hubs.map((hub, j) => {
       if (hub.size) waits(hub);
       let side: number | undefined;
@@ -121,25 +125,24 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
           (side) => {
             const box = boxOf(side);
             return (
-              ![...taken, ...symbols].some((t) => overlaps(box, t)) &&
-              !points.some((point, i) => i !== j && overlaps(box, point))
+              !taken.covered(box) &&
+              !symbols.covered(box) &&
+              !points.covered(box, (i) => i !== j)
             );
           },
         );
         // Best where it covers none of the hubs to come either.
         side =
-          free.find((side) => {
-            const box = boxOf(side);
-            return !boxes.some((o, i) => i > j && overlaps(box, o));
-          }) ?? free[0];
+          free.find((side) => !boxes.covered(boxOf(side), (i) => i > j)) ??
+          free[0];
         // Where it is too narrow for its name, a hub stays a star.
         if (side === undefined) hub.size = Math.min(hub.size, symbolFrom);
         else {
-          taken.push(boxOf(side));
+          taken.add(boxOf(side));
           sideOf.set(hub, side);
         }
       }
-      if (hub.size > symbolFrom) symbols.push(square(at(hub, k), hub.size / 2));
+      if (hub.size > symbolFrom) symbols.add(square(at(hub, k), hub.size / 2));
       return side;
     });
     for (const star of stars)
@@ -163,6 +166,42 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
     });
   };
 }
+
+/** Boxes by where they are, so that only those nearby are looked at. */
+class Boxes {
+  private cells = new Map<number, { box: Rect; i: number }[]>();
+  private count = 0;
+  constructor(boxes: Rect[] = []) {
+    for (const box of boxes) this.add(box);
+  }
+  add(box: Rect) {
+    const entry = { box, i: this.count++ };
+    for (const cell of cellsOf(box)) {
+      const there = this.cells.get(cell);
+      if (there) there.push(entry);
+      else this.cells.set(cell, [entry]);
+    }
+  }
+  /** Those that can touch this box, some of them more than once. */
+  near(box: Rect) {
+    return cellsOf(box).flatMap((cell) => this.cells.get(cell) ?? []);
+  }
+  /** Whether one overlaps this box, among those that count. */
+  covered(box: Rect, counts: (i: number) => boolean = () => true) {
+    return cellsOf(box).some((cell) =>
+      this.cells.get(cell)?.some((o) => counts(o.i) && overlaps(box, o.box)),
+    );
+  }
+}
+function cellsOf({ left, right, top, bottom }: Rect) {
+  const size = 100;
+  const cells: number[] = [];
+  for (let x = Math.floor(left / size); x <= right / size; x++)
+    for (let y = Math.floor(top / size); y <= bottom / size; y++)
+      cells.push(x * 1e6 + y);
+  return cells;
+}
+
 const at = ({ x, y }: Point, k: number) => ({ x: x * k, y: y * k });
 /** The diameter of a symbol that still has room beside a name. */
 function room(x: number, y: number, box: Rect) {
@@ -197,7 +236,9 @@ function nearest(a: Star, stars: Star[], start: number, end: number) {
   const sorted = () => near.sort((p, q) => p.apart - q.apart).slice(0, most);
   for (let j = start; j < end; j++) {
     const star = stars[j];
-    const apart = Math.hypot(a.x - star.x, a.y - star.y);
+    const x = a.x - star.x,
+      y = a.y - star.y;
+    const apart = Math.sqrt(x * x + y * y);
     if (apart >= reach) continue;
     near.push({ star, apart });
     if (near.length < 2 * most) continue;
