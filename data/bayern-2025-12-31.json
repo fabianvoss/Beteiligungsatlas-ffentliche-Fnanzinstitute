@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Bayern – Sparkassenpakete 1–8 und Förderinstitute Paket 9 unabhängig geprüft, BayernLB-Töchter Paket 10 erfasst",
-  "gaps": "Unabhängige Belegprüfung BayernLB-Töchter, VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
+  "scope": "Bayern – Sparkassen, Förderinstitute, BayernLB-Töchter unabhängig geprüft; Versicherungskammer Bayern Paket 11 erfasst",
+  "gaps": "Unabhängige Belegprüfung VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, VBG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
     {
       "id": "by-dsgv-2025",
@@ -1015,6 +1015,83 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-konzern-2025",
+      "title": "Geschäftsbericht 2025 – Konzern Versicherungskammer",
+      "publisher": "Konzern Versicherungskammer",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3A4471dd0f-6cd6-406d-bdd0-35d7e2721621/VKB_GB25_Konzern.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-bl-2025",
+      "title": "Geschäftsbericht 2025 – Bayern-Versicherung Lebensversicherung AG",
+      "publisher": "Bayern-Versicherung Lebensversicherung AG",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3A2af0ee5c-936b-48e2-86e6-81d5c8a93de8/VKB_GB25_BL.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-sfcr-2025",
+      "title": "SFCR 2025 – Versicherungskammer Bayern",
+      "publisher": "Versicherungskammer Bayern",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3A06fd9fe5-bdd9-495d-88d1-fae51402c86b/VKB-SFCR-2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-bvv-2025",
+      "title": "Geschäftsbericht 2025 – Bayerischer Versicherungsverband",
+      "publisher": "Bayerischer Versicherungsverband VersicherungsAG",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3Ae5979c17-b750-4701-9fe1-f59549c86bb4/VKB_GB25_BVV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-bvv-sfcr-2025",
+      "title": "SFCR 2025 – Bayerischer Versicherungsverband",
+      "publisher": "Bayerischer Versicherungsverband VersicherungsAG",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3Add76f855-6488-4ef7-b683-ee622acca60b/BVV-SFCR-2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "by-vkb-dvnog",
+      "title": "Versicherungsanstalten-Verordnung (DVNOG)",
+      "publisher": "Freistaat Bayern",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayOeRVNeuODV-2",
+      "version": "2018-07-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-gvb-impressum",
+      "title": "Impressum",
+      "publisher": "Genossenschaftsverband Bayern e.V.",
+      "url": "https://www.gv-bayern.de/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -11670,6 +11747,390 @@
             "source": "by-dkb-hgb-2025",
             "location": "S. 335 (PDF-S. 335) · Eigenkapital",
             "extract": "Das Grundkapital beträgt 339,3 Mio. EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayerischer-versicherungsverband",
+      "short": "Bayerischer Versicherungsverband",
+      "name": "Bayerischer Versicherungsverband VersicherungsAG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+          "extract": "Bayerischer Versicherungsverband Versicherungsaktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerischer Versicherungsverband Versicherungsaktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerischer Versicherungsverband Versicherungsaktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-konzern-rueck",
+      "short": "VKB Konzern-Rück",
+      "name": "Versicherungskammer Bayern Konzern-Rückversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Versicherungskammer Bayern Konzern-Rückversicherung Aktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Konzern-Rückversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Konzern-Rückversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayerische-landesbrandversicherung",
+      "short": "Bayerische Landesbrandversicherung",
+      "name": "Bayerische Landesbrandversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+          "extract": "Bayerische Landesbrandversicherung Aktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerische Landesbrandversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerische Landesbrandversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bavariadirekt",
+      "short": "BavariaDirekt",
+      "name": "BavariaDirekt Versicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+          "extract": "BavariaDirekt Versicherung AG · Berlin · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "BavariaDirekt Versicherung AG · Berlin · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "BavariaDirekt Versicherung AG · Berlin · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayerische-beamtenkrankenkasse",
+      "short": "Bayerische Beamtenkrankenkasse",
+      "name": "Bayerische Beamtenkrankenkasse AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+          "extract": "Bayerische Beamtenkrankenkasse Aktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerische Beamtenkrankenkasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
+            "extract": "Bayerische Beamtenkrankenkasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "union-krankenversicherung",
+      "short": "UKV",
+      "name": "Union Krankenversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Union Krankenversicherung Aktiengesellschaft · Saarbrücken · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Saarbrücken",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Union Krankenversicherung Aktiengesellschaft · Saarbrücken · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Union Krankenversicherung Aktiengesellschaft · Saarbrücken · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "union-reiseversicherung",
+      "short": "URV",
+      "name": "Union Reiseversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Union Reiseversicherung Aktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Union Reiseversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Union Reiseversicherung Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "genossenschaftsverband-bayern",
+      "short": "GVB",
+      "name": "Genossenschaftsverband Bayern e.V.",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "Genossenschaftsverband Bayern e.V. · 25,00 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "by-gvb-impressum",
+          "location": "Impressum",
+          "extract": "Genossenschaftsverband Bayern e.V. […] 80333 München"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-gvb-impressum",
+            "location": "Impressum",
+            "extract": "Genossenschaftsverband Bayern e.V. […] 80333 München"
+          }
+        ]
+      },
+      "form": {
+        "value": "eingetragener Verein",
+        "evidence": [
+          {
+            "source": "by-gvb-impressum",
+            "location": "Impressum",
+            "extract": "Genossenschaftsverband Bayern e.V. […] 80333 München"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-pensionskasse",
+      "short": "VKB Pensionskasse",
+      "name": "Versicherungskammer Bayern Pensionskasse AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-rechtsschutz-service",
+      "short": "VKB Rechtsschutz Service",
+      "name": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
             "asOf": "2025-12-31"
           }
         ]
@@ -22944,6 +23405,1901 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "vkb-bayerischer-versicherungsverband",
+      "source": "vkb",
+      "target": "bayerischer-versicherungsverband",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerischer Versicherungsverband VersicherungsAG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerischer Versicherungsverband VersicherungsAG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-vkb-konzern-rueck",
+      "source": "vkb",
+      "target": "vkb-konzern-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Versicherungskammer Bayern Konzern-Rückversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Versicherungskammer Bayern Konzern-Rückversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-bayerische-landesbrandversicherung",
+      "source": "vkb",
+      "target": "bayerische-landesbrandversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Landesbrandversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Landesbrandversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-bavariadirekt",
+      "source": "vkb",
+      "target": "bavariadirekt",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "BavariaDirekt Versicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "BavariaDirekt Versicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "consal-bayerische-beamtenkrankenkasse",
+      "source": "consal",
+      "target": "bayerische-beamtenkrankenkasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Beamtenkrankenkasse AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Beamtenkrankenkasse AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "consal-union-krankenversicherung",
+      "source": "consal",
+      "target": "union-krankenversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Union Krankenversicherung AG · 90,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 9000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Union Krankenversicherung AG · 90,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "consal-union-reiseversicherung",
+      "source": "consal",
+      "target": "union-reiseversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Union Reiseversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Union Reiseversicherung AG · 100,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+      "source": "bayerische-beamtenkrankenkasse",
+      "target": "union-krankenversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Beamtenkrankenkasse AG → Union Krankenversicherung AG · 10,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayerische Beamtenkrankenkasse AG → Union Krankenversicherung AG · 10,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-bayern-versicherung-leben",
+      "source": "vkb",
+      "target": "bayern-versicherung-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7500,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "genossenschaftsverband-bayern-bayern-versicherung-leben",
+      "source": "genossenschaftsverband-bayern",
+      "target": "bayern-versicherung-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Genossenschaftsverband Bayern e.V. → Bayern-Versicherung Lebensversicherung AG · 25,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2500,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Genossenschaftsverband Bayern e.V. → Bayern-Versicherung Lebensversicherung AG · 25,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-vkb-pensionskasse",
+      "source": "vkb",
+      "target": "vkb-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Fußnote *",
+            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbarer rechtlicher Halter nicht eindeutig belegt."
+    },
+    {
+      "id": "vkb-vkb-rechtsschutz-service",
+      "source": "vkb",
+      "target": "vkb-rechtsschutz-service",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-bvv-sfcr-2025",
+            "location": "PDF-S. 9 · Geschäftstätigkeit",
+            "extract": "Der Bayerischer Versicherungsverband hat im Geschäftsjahr 2025 seine Beteiligung an der Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH konzernintern an die Versicherungskammer Bayern verkauft.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-bvv-sfcr-2025",
+            "location": "PDF-S. 9 · Geschäftstätigkeit",
+            "extract": "Der Bayerischer Versicherungsverband hat im Geschäftsjahr 2025 seine Beteiligung an der Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH konzernintern an die Versicherungskammer Bayern verkauft.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vkb-rechtsschutz-service-oerag",
+      "source": "vkb-rechtsschutz-service",
+      "target": "oerag",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · 25,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2510,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · 25,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "bayerischer-versicherungsverband-deutsche-rueck",
+      "source": "bayerischer-versicherungsverband",
+      "target": "deutsche-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 58 (PDF-S. 58) · Anteilsbesitz",
+            "extract": "Deutsche Rückversicherung Aktiengesellschaft · Düsseldorf · 25,10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2510,
+        "evidence": [
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 58 (PDF-S. 58) · Anteilsbesitz",
+            "extract": "Deutsche Rückversicherung Aktiengesellschaft · Düsseldorf · 25,10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "bayern-versicherung-leben-baybg",
+      "source": "bayern-versicherung-leben",
+      "target": "baybg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-bl-2025",
+            "location": "S. 59 (PDF-S. 59) · Anteilsbesitz",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH · München · 6,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 680,
+        "evidence": [
+          {
+            "source": "by-vkb-bl-2025",
+            "location": "S. 59 (PDF-S. 59) · Anteilsbesitz",
+            "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH · München · 6,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-erding-dorfen-vbg",
+      "source": "kreis-und-stadtsparkasse-erding-dorfen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-wasserburg-vbg",
+      "source": "kreis-und-stadtsparkasse-wasserburg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-kelheim-vbg",
+      "source": "kreissparkasse-kelheim",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-miesbach-tegernsee-vbg",
+      "source": "kreissparkasse-miesbach-tegernsee",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-muenchen-starnberg-ebersberg-vbg",
+      "source": "kreissparkasse-muenchen-starnberg-ebersberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-traunstein-trostberg-vbg",
+      "source": "kreissparkasse-traunstein-trostberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-allgaeu-vbg",
+      "source": "sparkasse-allgaeu",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-altbayern-vbg",
+      "source": "sparkasse-altbayern",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-altoetting-muehldorf-vbg",
+      "source": "sparkasse-altoetting-muehldorf",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-amberg-sulzbach-vbg",
+      "source": "sparkasse-amberg-sulzbach",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-ansbach-vbg",
+      "source": "sparkasse-ansbach",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-ans-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 1,8",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 180,
+        "evidence": [
+          {
+            "source": "by-ans-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 1,8",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg-vbg",
+      "source": "sparkasse-aschaffenburg-miltenberg",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 2,24",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 224,
+        "evidence": [
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 2,24",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sparkasse-bad-kissingen-vbg",
+      "source": "sparkasse-bad-kissingen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-bad-neustadt-vbg",
+      "source": "sparkasse-bad-neustadt",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-bad-toelz-wolfratshausen-vbg",
+      "source": "sparkasse-bad-toelz-wolfratshausen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-bamberg-vbg",
+      "source": "sparkasse-bamberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-bayreuth-vbg",
+      "source": "sparkasse-bayreuth",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-berchtesgadener-land-vbg",
+      "source": "sparkasse-berchtesgadener-land",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-coburg-lichtenfels-vbg",
+      "source": "sparkasse-coburg-lichtenfels",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-dachau-vbg",
+      "source": "sparkasse-dachau",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-deggendorf-vbg",
+      "source": "sparkasse-deggendorf",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-forchheim-vbg",
+      "source": "sparkasse-forchheim",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-freising-moosburg-vbg",
+      "source": "sparkasse-freising-moosburg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-freyung-grafenau-vbg",
+      "source": "sparkasse-freyung-grafenau",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-fuerstenfeldbruck-vbg",
+      "source": "sparkasse-fuerstenfeldbruck",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-fuerth-vbg",
+      "source": "sparkasse-fuerth",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-hochfranken-vbg",
+      "source": "sparkasse-hochfranken",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-im-landkreis-cham-vbg",
+      "source": "sparkasse-im-landkreis-cham",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim-vbg",
+      "source": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-im-landkreis-schwandorf-vbg",
+      "source": "sparkasse-im-landkreis-schwandorf",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-ingolstadt-eichstaett-vbg",
+      "source": "sparkasse-ingolstadt-eichstaett",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-kulmbach-kronach-vbg",
+      "source": "sparkasse-kulmbach-kronach",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-landsberg-diessen-vbg",
+      "source": "sparkasse-landsberg-diessen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-landshut-vbg",
+      "source": "sparkasse-landshut",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-mainfranken-wuerzburg-vbg",
+      "source": "sparkasse-mainfranken-wuerzburg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued-vbg",
+      "source": "sparkasse-mittelfranken-sued",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-mfs-2025",
+          "location": "PDF-S. 13",
+          "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 2,261",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Dreistellige veröffentlichte Prozentquote im Kontext; Modell der ganzzahligen Basispunkte bildet sie nicht exakt ab."
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen-vbg",
+      "source": "sparkasse-neu-ulm-illertissen",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 1,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 110,
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 12",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, München · 1,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-neumarkt-parsberg-vbg",
+      "source": "sparkasse-neumarkt-parsberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-niederbayern-mitte-vbg",
+      "source": "sparkasse-niederbayern-mitte",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-nordschwaben-vbg",
+      "source": "sparkasse-nordschwaben",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-nuernberg-vbg",
+      "source": "sparkasse-nuernberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-oberland-vbg",
+      "source": "sparkasse-oberland",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-oberpfalz-nord-vbg",
+      "source": "sparkasse-oberpfalz-nord",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-regensburg-vbg",
+      "source": "sparkasse-regensburg",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-reg-nf-2025",
+          "location": "PDF-S. 10",
+          "extract": "VBG Versicherungsbeteiligungsgesellschaft GmbH & Co. KG · 2,019",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Dreistellige veröffentlichte Prozentquote im Kontext; Modell der ganzzahligen Basispunkte bildet sie nicht exakt ab."
+    },
+    {
+      "id": "sparkasse-passau-vbg",
+      "source": "sparkasse-passau",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-pfaffenhofen-vbg",
+      "source": "sparkasse-pfaffenhofen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-regen-viechtach-vbg",
+      "source": "sparkasse-regen-viechtach",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-rosenheim-bad-aibling-vbg",
+      "source": "sparkasse-rosenheim-bad-aibling",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-rottal-inn-vbg",
+      "source": "sparkasse-rottal-inn",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-schwaben-bodensee-vbg",
+      "source": "sparkasse-schwaben-bodensee",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-schweinfurt-hassberge-vbg",
+      "source": "sparkasse-schweinfurt-hassberge",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-erlangen-hoechstadt-herzogenaurach-vbg",
+      "source": "sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-augsburg-vbg",
+      "source": "sparkasse-augsburg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "stadtsparkasse-muenchen-vbg",
+      "source": "stadtsparkasse-muenchen",
+      "target": "vbg",
+      "context": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-sskm-fdb-2026",
+            "location": "S./PDF-S. 423",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 779,
+        "evidence": [
+          {
+            "source": "by-sskm-fdb-2026",
+            "location": "S./PDF-S. 423",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sparkasse-eschenbach-neustadt-vohenstrauss-vbg",
+      "source": "sparkasse-eschenbach-neustadt-vohenstrauss",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-ahrweiler-vbg",
+      "source": "kreissparkasse-ahrweiler",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-birkenfeld-vbg",
+      "source": "kreissparkasse-birkenfeld",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-bitburg-pruem-vbg",
+      "source": "kreissparkasse-bitburg-pruem",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-mayen-vbg",
+      "source": "kreissparkasse-mayen",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-rhein-hunsrueck-vbg",
+      "source": "kreissparkasse-rhein-hunsrueck",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "kreissparkasse-vulkaneifel-vbg",
+      "source": "kreissparkasse-vulkaneifel",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "rheinhessen-sparkasse-vbg",
+      "source": "rheinhessen-sparkasse",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-donnersberg-vbg",
+      "source": "sparkasse-donnersberg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-kaiserslautern-vbg",
+      "source": "sparkasse-kaiserslautern",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-koblenz-vbg",
+      "source": "sparkasse-koblenz",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-mittelmosel-vbg",
+      "source": "sparkasse-mittelmosel",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-neuwied-vbg",
+      "source": "sparkasse-neuwied",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-rhein-haardt-vbg",
+      "source": "sparkasse-rhein-haardt",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-rhein-nahe-vbg",
+      "source": "sparkasse-rhein-nahe",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-suedpfalz-vbg",
+      "source": "sparkasse-suedpfalz",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-suedwestpfalz-vbg",
+      "source": "sparkasse-suedwestpfalz",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-trier-vbg",
+      "source": "sparkasse-trier",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-vorderpfalz-vbg",
+      "source": "sparkasse-vorderpfalz",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "sparkasse-westerwald-sieg-vbg",
+      "source": "sparkasse-westerwald-sieg",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
+    },
+    {
+      "id": "ksk-kusel-vbg",
+      "source": "ksk-kusel",
+      "target": "vbg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Individuelle Festkapitalquote nicht belegt; Zugehörigkeit zur vollständigen regionalen Sparkassengrundgesamtheit."
     }
   ],
   "coverage": [
@@ -23412,6 +25768,53 @@
           "source": "by-dkb-gb-2025",
           "location": "S. 393 (PDF-S. 393) · (69) Anteilsbesitz",
           "extract": "Zum 31. Dezember 2025 hat die DKB die folgenden Beteiligungsunternehmen:",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bayern",
+      "group": "Versicherungskammer Bayern und Versicherungstöchter",
+      "relationship": "Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Konzern Versicherungskammer 2025 S. 11 und S. 202; 81 Sparkassen in drei Ländern bei VBG",
+      "reason": "Direkte Gruppenpfade nach Organigramm; VBG-Quoten, unmittelbarer Pensionskassenhalter sowie Einzelheiten der zugerechneten Beteiligungen offen. Unabhängige Prüfung folgt.",
+      "institutions": [
+        "vkb",
+        "vbg",
+        "consal",
+        "bayern-versicherung-leben",
+        "saarland-feuerversicherung",
+        "feuersozietaet-bb",
+        "bayerischer-versicherungsverband",
+        "vkb-konzern-rueck",
+        "bayerische-landesbrandversicherung",
+        "bavariadirekt",
+        "bayerische-beamtenkrankenkasse",
+        "union-krankenversicherung",
+        "union-reiseversicherung",
+        "vkb-pensionskasse",
+        "vkb-rechtsschutz-service",
+        "genossenschaftsverband-bayern"
+      ],
+      "evidence": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
+          "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
           "asOf": "2025-12-31"
         }
       ]
