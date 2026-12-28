@@ -107,6 +107,92 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
   expect(others).toBeGreaterThan(4);
 });
 
+const chapters = [
+  ...views.map(([name, view]) => [name, view, false] as const),
+  ["Vermögen, mit Bewegung", "assets", true] as const,
+].flatMap((chapter) => [0, 1, 2].map((part) => [...chapter, part] as const));
+for (const [name, view, motion, part] of chapters)
+  test(`Zurück zeigt genau das Bild von vorher: ${name}, Teil ${part + 1}`, async ({
+    page,
+  }) => {
+    if (motion) await page.emulateMedia({ reducedMotion: "no-preference" });
+    const { count, found } = await page.evaluate(
+      async ([size, view, foot, part]) => {
+        const map = await window.openMap(size);
+        return map.returned(
+          map.ids.filter((_, i) => i % 18 === part * 6),
+          view,
+          foot,
+        );
+      },
+      [wayScreen(page), view, result(page).foot, part] as const,
+    );
+    expect(count).toBeGreaterThan(8);
+    expect(found).toEqual([]);
+  });
+
+test("Ins ganze Netz zurück zeigt den Himmel vom Öffnen, ob der Rechner schnell zeichnet oder langsam", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const found = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.left(
+      map.ids.filter((_, i) => i % 60 === 0),
+      [16, 90, 400],
+    );
+  }, screen(page));
+  expect(found).toEqual([]);
+});
+
+for (const [step, part] of [1.05, 1.5].flatMap((step) =>
+  [0, 1, 2, 3].map((part) => [step, part] as const),
+))
+  test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part + 1}`, async ({
+    page,
+  }) => {
+    const { count, lost } = await page.evaluate(
+      async ([size, step, foot, part]) => {
+        const map = await window.openMap(size);
+        return map.regained(
+          map.ids.filter((_, i) => i % 24 === part * 6),
+          "assets",
+          foot,
+          step,
+        );
+      },
+      [wayScreen(page), step, result(page).foot, part] as const,
+    );
+    expect(count).toBeGreaterThan(8);
+    expect(lost).toEqual([]);
+  });
+
+test("Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt", async ({
+  page,
+}) => {
+  const { count, wrong } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.dragged(
+      map.ids.filter((_, i) => i % 12 === 0),
+      "assets",
+    );
+  }, screen(page));
+  expect(wrong).toEqual([]);
+  expect(count.back).toBeGreaterThan(5);
+  expect(count.away).toBeGreaterThan(5);
+});
+
+test("In einer anderen Ansicht zurück stehen die Namen wie dort üblich", async ({
+  page,
+}) => {
+  const { count, found } = await page.evaluate(async (size) => {
+    const map = await window.openMap(size);
+    return map.switched(map.ids.filter((_, i) => i % 12 === 0));
+  }, screen(page));
+  expect(count).toBeGreaterThan(10);
+  expect(found).toEqual([]);
+});
+
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }) => {

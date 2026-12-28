@@ -26,9 +26,21 @@ export type Survey = {
 const overlap = (a: Rect, b: Rect) =>
   Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
   Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+/** Whether two pictures differ by no more than computing leaves behind. */
+const same = (a: unknown, b: unknown): boolean =>
+  typeof a === "number" && typeof b === "number"
+    ? Math.abs(a - b) < 0.001
+    : a && b && typeof a === "object" && typeof b === "object"
+      ? [...new Set([...Object.keys(a), ...Object.keys(b)])].every((key) =>
+          same(a[key as never], b[key as never]),
+        )
+      : a === b;
 let queue: (() => void)[] = [];
 let now = 0;
-window.requestAnimationFrame = (f) => queue.push(() => f((now += 100)));
+/** So many milliseconds pass from one picture to the next. */
+let pace = 100;
+window.performance.now = () => now;
+window.requestAnimationFrame = (f) => queue.push(() => f((now += pace)));
 const later = window.setTimeout;
 function rest(act: () => void) {
   // Only what the map itself asks for runs on this clock.
@@ -141,6 +153,18 @@ async function open({ width, height, count }: Survey) {
         found.push(`${line.name} öffnet etwas anderes`);
     }
     return found;
+  }
+
+  /** Wherever a star can be hit. In a crowd it is no button. */
+  function starOf(id: string, apart = 3) {
+    const all: Point[] = [];
+    for (let y = 0; y < height; y += apart)
+      for (let x = 0; x < width; x += apart) {
+        const hit = picture.hit({ x, y });
+        if (hit && "institution" in hit && hit.institution === id)
+          all.push({ x, y });
+      }
+    return all;
   }
 
   return {
@@ -323,17 +347,6 @@ async function open({ width, height, count }: Survey) {
       };
       const middle = { x: width / 2, y: height / 2 };
       const wrong: string[] = [];
-      /** Wherever a star can be hit. In a crowd it is no button. */
-      const starOf = (id: string) => {
-        const all: Point[] = [];
-        for (let y = 0; y < height; y += 3)
-          for (let x = 0; x < width; x += 3) {
-            const hit = picture.hit({ x, y });
-            if (hit && "institution" in hit && hit.institution === id)
-              all.push({ x, y });
-          }
-        return all;
-      };
       /** So many stood apart from the others. */
       let apart = 0;
       for (const member of members) {
@@ -363,6 +376,209 @@ async function open({ width, height, count }: Survey) {
       return { wrong, apart };
     },
     /**
+     * Opens the first way of each of these institutions, or its net, comes
+     * closer and goes to another net. Tells where coming back shows anything
+     * other than before.
+     */
+    returned(ids: string[], view: View, foot: number) {
+      const found: string[] = [];
+      let count = 0;
+      for (const id of ids) {
+        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        const steps = sight?.net.lines.find((l) => l.steps)?.steps;
+        if (view !== "direct" && !steps) continue;
+        // The page draws up the lines of a net anew each time.
+        const chosen = () => ({
+          recorded,
+          focus: id,
+          own: sight
+            ? calculatedLines(sight.net)
+            : recorded.filter((line) => touches(line, id)),
+          calculated: !!sight,
+          way: steps && { lines: stepLines(steps), foot },
+        });
+        rest(() => picture.show(chosen(), "home"));
+        for (const factor of [1.25, 1.1])
+          rest(() =>
+            picture.move(factor, { x: width * 0.4, y: height * 0.45 }),
+          );
+        const before = [scene.institutions, scene.lines];
+        const place = picture.place();
+        const other = ids[(ids.indexOf(id) + 1) % ids.length];
+        const own = recorded.filter((line) => touches(line, other));
+        // The other net can have more or less above it, so the map changes its
+        // height, and changes it back right after coming back.
+        rest(() => {
+          picture.show({ recorded, focus: other, own }, "home");
+          picture.resize(width, height + 6, 1);
+        });
+        rest(() => {
+          picture.show(chosen(), place);
+          picture.resize(width, height, 1);
+        });
+        count++;
+        if (!same(before, [scene.institutions, scene.lines]))
+          found.push(short.get(id)!);
+      }
+      return { count, found };
+    },
+    /**
+     * Opens each of these nets and returns to the whole sky, with so many
+     * milliseconds from picture to picture. Tells after which of them the sky
+     * is another than at first.
+     */
+    left(ids: string[], paces: number[]) {
+      const found: string[] = [];
+      const before = scene.institutions;
+      for (const id of ids)
+        for (pace of paces) {
+          const own = recorded.filter((line) => touches(line, id));
+          rest(() => {
+            picture.show({ recorded, focus: id, own }, "home");
+            picture.resize(width, height + 6, 1);
+          });
+          rest(() => {
+            picture.show({ recorded, own: [] }, "home");
+            picture.resize(width, height, 1);
+          });
+          if (!same(before, scene.institutions))
+            found.push(`${short.get(id)}, ${pace} ms`);
+        }
+      return found;
+    },
+    /**
+     * Zooms out of the first way of each of these institutions until it
+     * dissolves, then in again wherever the institution can be hit. Tells where
+     * that does not bring the way back.
+     */
+    regained(
+      ids: string[],
+      view: Exclude<View, "direct">,
+      foot: number,
+      step: number,
+    ) {
+      const lost: string[] = [];
+      let count = 0;
+      const middle = { x: width / 2, y: height / 2 };
+      for (const id of ids) {
+        const net = sightNets(id, [])?.[view]?.net;
+        const steps = net?.lines.find((l) => l.steps)?.steps;
+        if (!net || !steps) continue;
+        const way = { lines: stepLines(steps), foot };
+        const own = calculatedLines(net);
+        const chosen = { recorded, focus: id, own, calculated: true, way };
+        let focus: string | undefined;
+        zoomed = (next) => {
+          focus = next;
+          picture.show(next ? chosen : { recorded, own: [] }, "here");
+        };
+        const out = () => {
+          rest(() => picture.show(chosen, "home"));
+          focus = id;
+          for (let i = 0; i < 30 && focus; i++)
+            rest(() => picture.move(0.8, middle));
+        };
+        out();
+        const spots = starOf(id, 9);
+        // In a crowd it cannot be hit. The first and the last are at its edge.
+        for (const on of new Set([spots[0], spots.at(-1)])) {
+          if (!on) continue;
+          out();
+          if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
+          count++;
+          for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
+            rest(() => picture.move(step, on));
+          if (!focus) lost.push(short.get(id)!);
+        }
+      }
+      zoomed = () => {};
+      return { count, lost };
+    },
+    /**
+     * Leaves the first way of each of these institutions, zooms in a little in
+     * the middle, drags another institution there and zooms on. Tells where it
+     * did not count what then stood in the middle.
+     */
+    dragged(ids: string[], view: Exclude<View, "direct">) {
+      const wrong: string[] = [];
+      const count = { back: 0, away: 0 };
+      const middle = { x: width / 2, y: height / 2 };
+      const star = (id: string) => picture["last"]!.positions.get(id)!;
+      for (const id of ids) {
+        const net = sightNets(id, [])?.[view]?.net;
+        const steps = net?.lines.find((l) => l.steps)?.steps;
+        if (!net || !steps) continue;
+        const way = { lines: stepLines(steps), foot: 0 };
+        const own = calculatedLines(net);
+        const chosen = { recorded, focus: id, own, calculated: true, way };
+        let focus: string | undefined;
+        zoomed = (next) => {
+          focus = next;
+          picture.show(next ? chosen : { recorded, own: [] }, "here");
+        };
+        const others = () =>
+          full.institutions
+            .map((n) => n.id)
+            .filter((other) => gap(star(other), star(id)) > 40)
+            .sort((a, b) => gap(star(a), star(id)) - gap(star(b), star(id)));
+        for (const to of ["back", "away"] as const) {
+          rest(() => picture.show(chosen, "home"));
+          focus = id;
+          for (let i = 0; i < 30 && focus; i++)
+            rest(() => picture.move(0.8, middle));
+          // First what is aimed at then, and at last what is dragged there.
+          const bring = (id: string) =>
+            rest(() => picture.move(1, star(id), middle));
+          bring(to === "back" ? others()[0] : id);
+          rest(() => picture.move(1.1, middle));
+          const last = to === "back" ? id : others()[0];
+          bring(last);
+          const hit = picture.hit(middle);
+          // In a crowd another one is hit.
+          if (!hit || !("institution" in hit) || hit.institution !== last)
+            continue;
+          count[to]++;
+          for (let i = 0; i < 40 && picture.place().zoom < 3; i++)
+            rest(() => picture.move(1.1, middle));
+          if ((to === "back") !== !!focus)
+            wrong.push(`${short.get(id)}, ${to}`);
+        }
+      }
+      zoomed = () => {};
+      return { count, wrong };
+    },
+    /**
+     * Comes back to a place of one view in the other. Tells where the texts
+     * stand elsewhere than without having been there.
+     */
+    switched(ids: string[]) {
+      const found: string[] = [];
+      let count = 0;
+      for (const id of ids) {
+        const sight = sightNets(id, [])?.assets;
+        if (!sight) continue;
+        count++;
+        const direct = {
+          recorded,
+          focus: id,
+          own: recorded.filter((line) => touches(line, id)),
+        };
+        const own = calculatedLines(sight.net);
+        const assets = { recorded, focus: id, own, calculated: true };
+        rest(() => picture.show(direct, "home"));
+        const place = picture.place();
+        const [there, plain] = [place, { ...place, texts: undefined }].map(
+          (aim) => {
+            rest(() => picture.show({ recorded, own: [] }, "home"));
+            rest(() => picture.show(assets, aim));
+            return [scene.institutions, scene.lines];
+          },
+        );
+        if (!same(there, plain)) found.push(short.get(id)!);
+      }
+      return { count, found };
+    },
+    /**
      * Zooms half way out of the net of an institution, then in again at the
      * same place right beside it. Tells which stars did not stay there.
      */
@@ -380,14 +596,16 @@ async function open({ width, height, count }: Survey) {
       };
       const slipped: string[] = [];
       let count = 0;
-      const star = (id: string) => scene.institutions.find((n) => n.id === id);
+      // Without room for its name a star is drawn all the same, but the scene
+      // doesn't list it. So this asks for its place itself.
+      const star = (id: string) => picture["last"]!.positions.get(id)!;
       const out = () => {
         rest(() => picture.show(chosen, "home"));
         for (let i = 0; i < 3; i++)
           rest(() => picture.move(0.8, { x: width / 2, y: height / 2 }));
       };
       out();
-      const at = { ...star(id)! };
+      const at = star(id);
       const around = scene.institutions
         .filter((n) => n.id !== id && gap(n, at) > 30 && gap(n, at) < 150)
         .sort((a, b) => gap(a, at) - gap(b, at))
@@ -396,29 +614,26 @@ async function open({ width, height, count }: Survey) {
       for (const beside of around) {
         // Where the star comes to stand under the finger.
         out();
-        let on = { ...star(beside)! };
+        let on = star(beside);
         for (let i = 0; i < 2; i++) {
           out();
           rest(() => picture.move(0.8, on));
-          on = { ...star(beside)! };
+          on = star(beside);
         }
         out();
         rest(() => picture.move(0.8, on));
-        const under = star(beside)!;
-        const before = gap(under, on);
+        const before = gap(star(beside), on);
         focus = id;
         let away = 0;
         for (let i = 1; i <= 8; i++) {
           rest(() => picture.move(1.25, on));
-          const now = star(under.id);
           // It moves off no more than all the net grows.
-          if (now) away = Math.max(away, gap(now, on) / 1.25 ** i);
-          else if (i === 8) away = Infinity;
+          away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
         // Too close to it, the selection comes back.
         if (focus) continue;
         count++;
-        if (away > before + 8) slipped.push(short.get(under.id)!);
+        if (away > before + 8) slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
       return { count, slipped };
