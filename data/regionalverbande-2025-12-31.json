@@ -356,7 +356,10 @@
       ],
       "structure": "vollständig",
       "context": [],
-      "aliases": ["Landesbank Berlin Holding AG", "LBBH"],
+      "aliases": [
+        "Landesbank Berlin Holding AG",
+        "LBBH"
+      ],
       "form": {
         "value": "Aktiengesellschaft",
         "evidence": [
@@ -674,7 +677,7 @@
           "extract": "Sparkassenverband Rheinland-Pfalz"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "context": [],
       "aliases": [],
       "form": {
@@ -1046,6 +1049,27 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 286,
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Anhang, S. 11 (PDF-S. 15)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 2,86",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -1372,7 +1396,9 @@
           "extract": "Träger der Berliner Sparkasse […] wird als Zweigniederlassung der Gesellschaft geführt"
         }
       ],
-      "institutions": ["bsk1818"]
+      "institutions": [
+        "bsk1818"
+      ]
     },
     {
       "region": "Berlin",
@@ -1402,7 +1428,9 @@
           "asOf": "2025-12-31"
         }
       ],
-      "institutions": ["bsk1818"]
+      "institutions": [
+        "bsk1818"
+      ]
     },
     {
       "region": "Bundesweit",

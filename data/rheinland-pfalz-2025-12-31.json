@@ -1,0 +1,732 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-28",
+  "scope": "Rheinland-Pfalz – Zwischenstand Paket 1 von 5; nicht veröffentlicht",
+  "gaps": "15 Sparkassen und Förderinstitute stehen noch aus; die 2025er Einzelquoten Ahrweiler und Birkenfeld sind nicht primär belegt.",
+  "sources": [
+    {
+      "id": "rp-dsgv-2025",
+      "title": "Sparkassenrangliste 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-svrp-liste",
+      "title": "Die Sparkassen in Rheinland-Pfalz",
+      "publisher": "Sparkassenverband Rheinland-Pfalz",
+      "url": "https://www.sv-rlp.de/s-finanzgruppe/sparkassen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-ministerium",
+      "title": "Sparkassen in Rheinland-Pfalz",
+      "publisher": "Ministerium für Wirtschaft, Tourismus, Energie und Klima Rheinland-Pfalz",
+      "url": "https://mwtek.rlp.de/themen/wirtschaftszweige/sparkassen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-aw-satzung",
+      "title": "Satzung des Landkreises Ahrweiler für die Kreissparkasse Ahrweiler in der Fassung vom 08.07.2009",
+      "publisher": "Landkreis Ahrweiler",
+      "url": "https://kreis-ahrweiler.de/wp-content/uploads/2021/03/Satzung_Kreissparkassen.pdf",
+      "version": "2009-07-08",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-bir-satzung",
+      "title": "Satzung des Landkreises Birkenfeld für die Kreissparkasse Birkenfeld (Birkenfelder Landesbank)",
+      "publisher": "Landkreis Birkenfeld",
+      "url": "https://www.landkreis-birkenfeld.de/city_info/display/dokument/show.cfm?id=354251&region_id=310",
+      "version": "2009-07-06",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-bir-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Birkenfeld",
+      "url": "https://www.ksk-birkenfeld.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-aw-2025",
+      "title": "Geschäftsbericht 2025 (Kurzfassung Jahresabschluss)",
+      "publisher": "Kreissparkasse Ahrweiler",
+      "url": "https://www.kreissparkasse-ahrweiler.de/content/dam/myif/ksk-ahrweiler/work/dokumente/pdf/allgemein/GB%202025_finale%20Version.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-bit-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Kreissparkasse Bitburg-Prüm",
+      "url": "https://www.kskbitburg-pruem.de/content/dam/myif/sk-bitburg-pruem/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "rp-may-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Kreissparkasse Mayen",
+      "url": "https://www.kskmayen.de/content/dam/myif/ksk-mayen/work/dokumente/pdf/preise-leistungen/Ver%C3%B6ffentlichung%20Jahresabschluss%202025%20KSK%20Mayen.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "kreissparkasse-ahrweiler",
+      "short": "Kreissparkasse Ahrweiler",
+      "name": "Kreissparkasse Ahrweiler",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 189 · PDF-S. 5",
+          "extract": "Kreissparkasse Ahrweiler · Bad Neuenahr-Ahrweiler · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Neuenahr-Ahrweiler",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 189 · PDF-S. 5",
+            "extract": "Kreissparkasse Ahrweiler · Bad Neuenahr-Ahrweiler · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-ministerium",
+            "location": "Sparkassen in Rheinland-Pfalz",
+            "extract": "Sparkassen sind Anstalten des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ahrweiler",
+      "short": "Landkreis Ahrweiler",
+      "name": "Landkreis Ahrweiler",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-aw-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die von dem Landkreis Ahrweiler errichtete Sparkasse führt den Namen „Kreissparkasse Ahrweiler\"."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bad Neuenahr-Ahrweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4485, Satzart 40",
+            "extract": "07131 · Ahrweiler · Bad Neuenahr-Ahrweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-birkenfeld",
+      "short": "Landkreis Birkenfeld",
+      "name": "Landkreis Birkenfeld",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-bir-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die vom Landkreis Birkenfeld errichtete Sparkasse führt den Namen Kreissparkasse Birkenfeld (Birkenfelder Landesbank)."
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Birkenfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4818, Satzart 40",
+            "extract": "07134 · Birkenfeld · Birkenfeld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-bitburg-pruem",
+      "short": "Kreissparkasse Bitburg-Prüm",
+      "name": "Kreissparkasse Bitburg-Prüm",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 255 · PDF-S. 6",
+          "extract": "Kreissparkasse Bitburg-Prüm · Bitburg · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bitburg",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 255 · PDF-S. 6",
+            "extract": "Kreissparkasse Bitburg-Prüm · Bitburg · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-bit-2025",
+            "location": "Lagebericht S. 1 (PDF-S. 32)",
+            "extract": "Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eifelkreis-bitburg-pruem",
+      "short": "Eifelkreis Bitburg-Prüm",
+      "name": "Eifelkreis Bitburg-Prüm",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-bit-2025",
+          "location": "Lagebericht S. 1 (PDF-S. 32)",
+          "extract": "Träger der Sparkasse ist der Eifelkreis Bitburg-Prüm.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bitburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5790, Satzart 40",
+            "extract": "07232 · Eifelkreis Bitburg-Prüm · Bitburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kusel",
+      "short": "Landkreis Kusel",
+      "name": "Landkreis Kusel",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "svrp-ksk-kusel-2025",
+          "location": "Lagebericht S. 2 (PDF-S. 28)",
+          "extract": "Träger der Sparkasse ist der Landkreis Kusel.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kusel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6603, Satzart 40",
+            "extract": "07336 · Kusel · Kusel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-mayen",
+      "short": "Kreissparkasse Mayen",
+      "name": "Kreissparkasse Mayen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "Rang 193 · PDF-S. 5",
+          "extract": "Kreissparkasse Mayen · Mayen · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mayen",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 193 · PDF-S. 5",
+            "extract": "Kreissparkasse Mayen · Mayen · SVRP",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-may-2025",
+            "location": "Lagebericht S. 2 (PDF-S. 28)",
+            "extract": "Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mayen-koblenz",
+      "short": "Landkreis Mayen-Koblenz",
+      "name": "Landkreis Mayen-Koblenz",
+      "kind": "Kommune",
+      "identity": [
+        {
+          "source": "rp-may-2025",
+          "location": "Lagebericht S. 2 (PDF-S. 28)",
+          "extract": "Träger der Kreissparkasse ist der Landkreis Mayen-Koblenz.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 5013, Satzart 40",
+            "extract": "07137 · Mayen-Koblenz · Koblenz"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "landkreis-ahrweiler-kreissparkasse-ahrweiler",
+      "source": "landkreis-ahrweiler",
+      "target": "kreissparkasse-ahrweiler",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-aw-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die von dem Landkreis Ahrweiler errichtete Sparkasse führt den Namen „Kreissparkasse Ahrweiler\"."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-ahrweiler-svrp",
+      "source": "landkreis-ahrweiler",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-aw-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die von dem Landkreis Ahrweiler errichtete Sparkasse führt den Namen „Kreissparkasse Ahrweiler\"."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ahrweiler-mitglied-svrp",
+      "source": "kreissparkasse-ahrweiler",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 189 · PDF-S. 5",
+            "extract": "Kreissparkasse Ahrweiler · Bad Neuenahr-Ahrweiler · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt."
+    },
+    {
+      "id": "landkreis-birkenfeld-kreissparkasse-birkenfeld",
+      "source": "landkreis-birkenfeld",
+      "target": "kreissparkasse-birkenfeld",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-bir-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die vom Landkreis Birkenfeld errichtete Sparkasse führt den Namen Kreissparkasse Birkenfeld (Birkenfelder Landesbank)."
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-birkenfeld-svrp",
+      "source": "landkreis-birkenfeld",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-bir-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die vom Landkreis Birkenfeld errichtete Sparkasse führt den Namen Kreissparkasse Birkenfeld (Birkenfelder Landesbank)."
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-birkenfeld-mitglied-svrp",
+      "source": "kreissparkasse-birkenfeld",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 249 · PDF-S. 6",
+            "extract": "Kreissparkasse Birkenfeld · Idar-Oberstein · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelanteil zum 31.12.2025 nicht primär belegt."
+    },
+    {
+      "id": "eifelkreis-bitburg-pruem-kreissparkasse-bitburg-pruem",
+      "source": "eifelkreis-bitburg-pruem",
+      "target": "kreissparkasse-bitburg-pruem",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-bit-2025",
+            "location": "Lagebericht S. 1 (PDF-S. 32)",
+            "extract": "Träger der Sparkasse ist der Eifelkreis Bitburg-Prüm.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "eifelkreis-bitburg-pruem-svrp",
+      "source": "eifelkreis-bitburg-pruem",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-bit-2025",
+            "location": "Lagebericht S. 1 (PDF-S. 32)",
+            "extract": "Träger der Sparkasse ist der Eifelkreis Bitburg-Prüm.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-bitburg-pruem-mitglied-svrp",
+      "source": "kreissparkasse-bitburg-pruem",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 255 · PDF-S. 6",
+            "extract": "Kreissparkasse Bitburg-Prüm · Bitburg · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 232,
+        "evidence": [
+          {
+            "source": "rp-bit-2025",
+            "location": "Anhang, S. 12 (PDF-S. 18)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 2,32",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-kusel-ksk-kusel",
+      "source": "landkreis-kusel",
+      "target": "ksk-kusel",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Lagebericht S. 2 (PDF-S. 28)",
+            "extract": "Träger der Sparkasse ist der Landkreis Kusel.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-kusel-svrp",
+      "source": "landkreis-kusel",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Lagebericht S. 2 (PDF-S. 28)",
+            "extract": "Träger der Sparkasse ist der Landkreis Kusel.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-mayen-koblenz-kreissparkasse-mayen",
+      "source": "landkreis-mayen-koblenz",
+      "target": "kreissparkasse-mayen",
+      "context": [],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "rp-may-2025",
+            "location": "Lagebericht S. 2 (PDF-S. 28)",
+            "extract": "Träger der Kreissparkasse ist der Landkreis Mayen-Koblenz.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-mayen-koblenz-svrp",
+      "source": "landkreis-mayen-koblenz",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-may-2025",
+            "location": "Lagebericht S. 2 (PDF-S. 28)",
+            "extract": "Träger der Kreissparkasse ist der Landkreis Mayen-Koblenz.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-mayen-mitglied-svrp",
+      "source": "kreissparkasse-mayen",
+      "target": "svrp",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "rp-dsgv-2025",
+            "location": "Rang 193 · PDF-S. 5",
+            "extract": "Kreissparkasse Mayen · Mayen · SVRP",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svrp-satzung",
+            "location": "§ 3 Abs. 1",
+            "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 290,
+        "evidence": [
+          {
+            "source": "rp-may-2025",
+            "location": "Anhang, S. 10 (PDF-S. 14)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 2,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Rheinland-Pfalz",
+      "group": "Sparkassen und kommunale Träger",
+      "relationship": "Mitgliedschaft und Trägerschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-28",
+      "universe": "20 SVRP-Sparkassen am 31.12.2025",
+      "reason": "Zwischenstand: 5 von 20 unmittelbare Trägerschaften und Verbandsmitgliedschaften, 3 belegte Einzelanteile. Weitere Pakete und unabhängige Prüfung stehen aus.",
+      "institutions": [
+        "kreissparkasse-ahrweiler",
+        "landkreis-ahrweiler",
+        "kreissparkasse-birkenfeld",
+        "landkreis-birkenfeld",
+        "kreissparkasse-bitburg-pruem",
+        "eifelkreis-bitburg-pruem",
+        "ksk-kusel",
+        "landkreis-kusel",
+        "kreissparkasse-mayen",
+        "landkreis-mayen-koblenz"
+      ],
+      "evidence": [
+        {
+          "source": "rp-dsgv-2025",
+          "location": "PDF-S. 5, Rang 189",
+          "extract": "Kreissparkasse Ahrweiler · Bad Neuenahr-Ahrweiler · SVRP",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}

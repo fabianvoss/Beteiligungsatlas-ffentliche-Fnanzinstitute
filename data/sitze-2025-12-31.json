@@ -324,6 +324,17 @@
       ]
     },
     {
+      "id": "Bad Neuenahr-Ahrweiler",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4500, Satzart 60",
+          "extract": "07131007 · Bad Neuenahr-Ahrweiler, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Oeynhausen",
       "land": "nw",
       "evidence": [
@@ -654,6 +665,17 @@
       ]
     },
     {
+      "id": "Birkenfeld",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4832, Satzart 60",
+          "extract": "07134002 · Birkenfeld, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bischoffen",
       "land": "he",
       "evidence": [
@@ -661,6 +683,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4034",
           "extract": "06 · 5 · 32 · 0002 · 002 · Bischoffen"
+        }
+      ]
+    },
+    {
+      "id": "Bitburg",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5814, Satzart 60",
+          "extract": "07232018 · Bitburg, Stadt"
         }
       ]
     },
@@ -3151,6 +3184,17 @@
       ]
     },
     {
+      "id": "Koblenz",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4484, Satzart 60",
+          "extract": "07111000 · Koblenz, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Korbach",
       "land": "he",
       "evidence": [
@@ -3796,6 +3840,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3472",
           "extract": "05 · 9 · 58 · 0024 · 024 · Marsberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mayen",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5054, Satzart 60",
+          "extract": "07137068 · Mayen, Stadt"
         }
       ]
     },
