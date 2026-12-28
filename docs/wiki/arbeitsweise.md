@@ -63,5 +63,6 @@ Alle vom 2026-12-23.
   - Retro zu #127, Empfehlung 1: Eine eigene Suchmatrix entfällt. `docs/agents/recherche.md` verlangt je offenem Punkt schon die Suchorte mit Ergebnis, und die Belegprüfung sucht jeden selbst.
   - `ready-for-agent` heißt, dass ein Ticket fertig beschrieben ist, nicht, dass es freigegeben ist. Was beginnen darf, steht in der [Ausbaureihenfolge](ausbaureihenfolge.md).
 - **2026-12-28**: Retro zu #133 und #146. Beauftragt: verlässlicher Fokus nach dem Weg und Unterbrechungstests mit fester Uhr ([#152](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/152)). Vorgemerkt vor dem nächsten großen Kartenauftrag: `src/picture.ts` aufteilen und ein Vergleichswerkzeug einchecken ([#153](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/153)), weil das Lesen dieser Datei in beiden Sitzungen den größten Aufwand machte. Regel: Vor jedem Merge muss der Branch den Stand von `main` enthalten (`git merge-base --is-ancestor origin/main <branch>`). Verworfen wurde ein Schutz von `main` mit Pflichtprüfungen, weil er direkte Dokumentations-Pushes verhindert.
+- **2026-12-28**: Kosten nach Listenpreis, alle mittlere Stufe: Fokus und Uhr in den Tests (#152) 2,07 $, Wiki-Lint 1,33 $, Retro 1,16 $.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
