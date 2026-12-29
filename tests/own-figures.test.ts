@@ -178,3 +178,52 @@ test("Eine eigene Linie ohne angeforderte Zeile erhält keine Ersatzzahl", () =>
   assert.ok(placed.symbols.has("neighbor"));
   assert.ok(!placed.figures.some((f) => f.line === share));
 });
+
+test("Offene Trägerschaft ohne Namen bleibt als Linie erreichbar, ohne neue Ersatzzahl", () => {
+  const unknown: Line = {
+    ...share,
+    kind: "Trägerschaft",
+    value: "offen",
+    share: null,
+  };
+  const wants = [
+    ownWant("focus", 260, 100, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 45, 136, { rows: rowsOf(unknown) }),
+  ];
+  const open = [{ line: unknown, own: true, from: wants[0], to: wants[1] }];
+  const placed = textFor(wants, open);
+  assert.ok(!placed.labels.has("neighbor"));
+  assert.ok(placed.symbols.has("neighbor"));
+  assert.ok(!placed.figures.some((f) => f.line === unknown));
+});
+
+test("Eine offene bereits platzierte Nachbarzeile bleibt sichtbar", () => {
+  const unknown: Line = {
+    ...share,
+    kind: "Trägerschaft",
+    value: "offen",
+    share: null,
+  };
+  const wants = [
+    ownWant("focus", 260, 100, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 65, 50, { rows: rowsOf(unknown) }),
+  ];
+  const open = [{ line: unknown, own: true, from: wants[0], to: wants[1] }];
+  const placed = textFor(wants, open);
+  assert.ok(
+    placed.labels.get("neighbor")?.rows.some((r) => r.line === unknown),
+  );
+  assert.ok(!placed.figures.some((f) => f.line === unknown));
+});
+
+test("Auch eine nachgewiesene Quote null Prozent kann auf ihrer Linie stehen", () => {
+  const zero: Line = { ...share, value: "0,00 %", share: 0 };
+  const wants = [
+    ownWant("focus", 260, 100, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 45, 136, { rows: rowsOf(zero) }),
+  ];
+  const open = [{ line: zero, own: true, from: wants[0], to: wants[1] }];
+  const placed = textFor(wants, open);
+  assert.ok(!placed.labels.has("neighbor"));
+  assert.equal(placed.figures.find((f) => f.line === zero)?.text, "0,00 %");
+});
