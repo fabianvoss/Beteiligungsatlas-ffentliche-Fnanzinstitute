@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Mecklenburg-Vorpommern mit unmittelbaren Trägern · Anteile an OSV und SZV, soweit veröffentlicht · LFI M-V · Bürgschaftsbank und MBG",
   "gaps": "In Mecklenburg-Vorpommern sind die Anteile an zwei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
   "sources": [
@@ -1253,6 +1253,16 @@
             "source": "mbg-mv-gb-2025",
             "location": "Lagebericht · PDF-S. 4",
             "extract": "Die Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH, Schwerin"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stilles und offenes Beteiligungskapital für kleine und mittlere Unternehmen",
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "S. 7 (PDF-S. 4) · Lagebericht, Aufgaben und Ziele",
+            "extract": "Aufgabe der MBG MV ist es, kleinen und mittleren Unternehmen der gewerblichen Wirtschaft Nachrangkapital in Form von typisch stillen Beteiligungen sowie Eigenkapital in Form von offenen Beteiligungen mit Gesellschafterdarlehen zur Verfügung zu stellen."
           }
         ]
       }

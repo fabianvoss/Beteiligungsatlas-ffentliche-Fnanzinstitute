@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "LBBW und ihre satzungsmäßigen Träger, Landesbeteiligungen BW, BW-Bank, Berlin Hyp und Sparkasse Leipzig; gemeinsame Beteiligungen von LBBW und L-Bank an Austria Beteiligungsgesellschaft und BWK",
   "gaps": "Einzelne Beiträge der SVBW-Mitgliedssparkassen zum LBBW-Stammkapital, die exakten Beteiligungsbeträge bei der Landesbeteiligungen BW GmbH und die Vollerhebung der Sparkassen- und Beteiligungsbeziehungen bleiben offen.",
   "sources": [
@@ -198,6 +198,28 @@
       "version": "2026-12-28",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-bwk-zahlen-fakten",
+      "title": "Zahlen & Fakten – BWK",
+      "publisher": "BWK GmbH Unternehmensbeteiligungsgesellschaft",
+      "url": "https://www.bwk.de/unternehmen/zahlen-fakten",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hypo-vorarlberg-eigentuemer",
+      "title": "Eigentümer & Beteiligungen – Hypo Vorarlberg",
+      "publisher": "Hypo Vorarlberg Bank AG",
+      "url": "https://www.hypovbg.at/hypo-vorarlberg/unternehmensstruktur/eigentuemer-beteiligungen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -629,6 +651,21 @@
             "extract": "Die Aktiengesellschaft hat ein in Aktien zerlegtes Grundkapital."
           }
         ]
+      },
+      "function": {
+        "value": "Verbleibende Gesellschaft der Berlin Hyp nach Übertragung des Bankgeschäfts an LBBW",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden",
+            "extract": "Am 1. August 2025 hat die LBBW Berlin Beteiligungs-AG (ehemals firmierend als Berlin Hyp AG), eine 100%ige Tochtergesellschaft der LBBW (Bank), im Rahmen einer Abspaltung zur Aufnahme nach dem Umwandlungsgesetz ihr Vermögen rückwirkend zum 1. April 2025 nahezu vollständig auf die LBBW (Bank) übertragen."
+          },
+          {
+            "source": "lbbw-bericht2025",
+            "location": "PDF-S. 195 · B. Unternehmensgruppe",
+            "extract": "Zum 1. August 2025 übernahm die LBBW im Zuge einer partiellen Gesamtrechtsnachfolge rückwirkend zum 1. April 2025 sämtliche mit einer Gläubiger- oder Schuldnerstellung verbundenen Verhältnisse der Berlin Hyp AG. Das Tochterunternehmen wurde in diesem Zusammenhang umfirmiert in LBBW Berlin Beteiligungs-AG."
+          }
+        ]
       }
     },
     {
@@ -766,6 +803,16 @@
             "extract": "Austria Beteiligungsgesellschaft mbH · Stuttgart · 33,33 [Anteile in %]"
           }
         ]
+      },
+      "function": {
+        "value": "Hält für LBBW und L-Bank eine Beteiligung an der Hypo Vorarlberg",
+        "evidence": [
+          {
+            "source": "funktion-hypo-vorarlberg-eigentuemer",
+            "location": "Eigentümer & Beteiligungen",
+            "extract": "Die restlichen Stimmrechte (23,1268 %) hält die Austria Beteiligungsgesellschaft mbH. Diese befindet sich im Besitz der Landesbank Baden-Württemberg (15,4179 %) und der Landeskreditbank Baden-Württemberg – Förderbank (7,7089 %)."
+          }
+        ]
       }
     },
     {
@@ -813,6 +860,21 @@
             "source": "lbbw-lbank-bericht2025",
             "location": "S. 219 · Nr. 4",
             "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+          }
+        ]
+      },
+      "function": {
+        "value": "Langfristiges Beteiligungskapital für den Mittelstand im deutschsprachigen Raum",
+        "evidence": [
+          {
+            "source": "funktion-bwk-zahlen-fakten",
+            "location": "Zahlen & Fakten",
+            "extract": "Als zuverlässiger Partner des Mittelstandes unterstützen wir Unternehmer im deutschsprachigen Raum mit Beteiligungskapital."
+          },
+          {
+            "source": "funktion-bwk-zahlen-fakten",
+            "location": "Zahlen & Fakten",
+            "extract": "Im Gegensatz zu anderen Private Equity-Häusern haben wir keinen festgelegten Anlagehorizont, denn wir investieren nicht aus einem Fonds mit begrenzter Laufzeit, sondern das dauerhaft zur Verfügung stehende Kapital unserer Gesellschafter."
           }
         ]
       }

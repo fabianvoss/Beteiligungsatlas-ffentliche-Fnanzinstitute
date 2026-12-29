@@ -301,6 +301,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-wfb-jahresbericht-2025",
+      "title": "Das Jahr 2025 – Ein Rückblick der WFB Wirtschaftsförderung Bremen GmbH",
+      "publisher": "WFB Wirtschaftsförderung Bremen GmbH",
+      "url": "https://www.wfb-bremen.de/sixcms/media.php/49/WFB-Jahresbericht-25_digital.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -648,6 +659,16 @@
             "source": "wfb-anteilsbesitz-2026",
             "location": "PDF-S. 1 · Schaubild",
             "extract": "K: 102.250 T€"
+          }
+        ]
+      },
+      "function": {
+        "value": "Wirtschaftsförderung, Flächenmanagement, Standortmarketing und Tourismus für Bremen",
+        "evidence": [
+          {
+            "source": "funktion-wfb-jahresbericht-2025",
+            "location": "PDF-S. 8 · Wer wir sind",
+            "extract": "In zwei Geschäftsbereichen bündeln wir eine Vielzahl an Aufgaben: von klassischer Wirtschaftsförderung über Flächen- und Immobilienmanagement bis hin zu Marketing und Tourismus."
           }
         ]
       }
