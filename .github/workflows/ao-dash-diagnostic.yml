@@ -16,13 +16,13 @@ jobs:
       matrix:
         stock: [main, full]
     env:
-      COMMON: 388b955c9bf234fddfe4b76d9a8e88aa8d70f36d
+      COMMON: 82e15522f73c9811cc78aac610a74112da47adcd
       STOCK: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
       MODE: ${{ matrix.stock }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ matrix.stock == 'full' && 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560' || '388b955c9bf234fddfe4b76d9a8e88aa8d70f36d' }}
+          ref: ${{ matrix.stock == 'full' && 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560' || '82e15522f73c9811cc78aac610a74112da47adcd' }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
