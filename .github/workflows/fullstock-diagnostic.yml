@@ -54,7 +54,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: pnpm build
-      - run: pnpm exec playwright test all-nets.spec map-readability.spec --project=iPhone --grep 'Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil (20|39)$|Die höchsten Anteile bekommen auch im vollen Kreis einen Namen|Fullstock Diagnose Auswahl' --workers=1 --reporter=list
+      - run: |
+          pnpm exec playwright test all-nets.spec map-readability.spec --project=iPhone --grep 'Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil (20|39)$|Die höchsten Anteile bekommen auch im vollen Kreis einen Namen|Fullstock Diagnose Auswahl' --workers=1 --reporter=list
         env:
           WEBKIT: "1"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
