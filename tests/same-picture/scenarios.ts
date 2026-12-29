@@ -154,6 +154,10 @@ const scenarios = {
       yield size("gedreht", height, width, 2);
       yield* zoom({ x: height / 2, y: width / 2 }, [1.3]);
       yield size("zurückgedreht", width, height, 1);
+      // Both are wide, but only on one of them all is smaller, as on a phone.
+      yield size("Fenster breit", 800, 420, 1);
+      yield size("Fenster schmal", 740, 420, 1);
+      yield size("Fenster wie zuvor", width, height, 1);
       yield ["Schrift fehlt", () => stage.font(false)];
       yield* zoom(middle, [1.2]);
       yield ["Schrift da", () => stage.font(true)];
@@ -275,11 +279,14 @@ export function units(all: boolean, count: number): Unit[] {
   add("Auswahl", views, all ? [12, 4] : [200, 1]);
   add("Wege", calculated, all ? [12, 4] : [280, 1]);
   add("Verlassen", views, all ? [60, 2] : [400, 1]);
-  for (const pace of [16, 90, 400])
+  const more = { count: 2000 };
+  for (const pace of [16, 90, 400]) {
+    // The made-up institutions have no calculated nets.
+    if (all) add("Bewegung", ["direct"], [400, 1], { ...more, pace });
     add("Bewegung", all ? views : ["influence"], [all ? 200 : count, 1], {
       pace,
     });
-  const more = { count: 2000 };
+  }
   add("Himmel", ["direct"], all ? [4, 1] : [24, 1], more);
   if (all) {
     add("Auswahl", ["direct"], [100, 1], more);

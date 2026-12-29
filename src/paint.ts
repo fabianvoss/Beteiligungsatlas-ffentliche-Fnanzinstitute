@@ -10,7 +10,7 @@ import {
   type Item,
 } from "./frame.ts";
 import { figureFont, lineHeight, nameFont, rowBox } from "./lettering.ts";
-import { isFew, type OpenSky } from "./open-sky.ts";
+import { isFew } from "./open-sky.ts";
 import {
   center,
   clamp,
@@ -26,27 +26,6 @@ import type { Sprites } from "./sprites.tsx";
 import { symbolFrom, symbolFull, symbolSizes } from "./stars.ts";
 import type { Line } from "./surroundings.ts";
 import { glow, relationshipColors } from "./symbols.ts";
-
-/** All that painting needs to know of a frame. */
-export type Painting = Pick<
-  Frame,
-  | "screen"
-  | "institutions"
-  | "shown"
-  | "lanes"
-  | "camera"
-  | "selection"
-  | "active"
-  | "focusing"
-  | "light"
-  | "morph"
-  | "positions"
-  | "items"
-  | "labels"
-  | "names"
-  | "figures"
-  | "clear"
-> & { sky: Pick<OpenSky, "clouds" | "degree" | "fit" | "sparse"> };
 
 /** A figure takes the color of its line, a little lighter. */
 const figureColors = Object.fromEntries(
@@ -135,7 +114,7 @@ export class Painter {
    * Draws a frame and says whether something still fades in or out. In one
    * step, that gets on by this part of its whole way at most.
    */
-  paint(frame: Painting, step: number) {
+  paint(frame: Frame, step: number) {
     const { below, above, sprites } = this;
     const { items, labels, figures } = frame;
     const { width, height } = frame.screen;
@@ -200,7 +179,7 @@ export class Painter {
   }
 
   /** Clouds where the sky is dense, fading as one comes closer. */
-  private haze({ camera, screen, sky, morph }: Painting, { clouds }: Sprites) {
+  private haze({ camera, screen, sky, morph }: Frame, { clouds }: Sprites) {
     const { below } = this;
     const zoom = camera.k / sky.fit;
     const haze = sky.sparse
@@ -222,7 +201,7 @@ export class Painter {
   }
 
   /** Names and figures. */
-  private texts({ labels, figures }: Painting) {
+  private texts({ labels, figures }: Frame) {
     const { above: ctx } = this;
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
@@ -265,7 +244,7 @@ export class Painter {
     }
   }
 
-  private star(item: Item, frame: Painting, sprites: Sprites, swell: number) {
+  private star(item: Item, frame: Frame, sprites: Sprites, swell: number) {
     const { above: ctx } = this;
     const { sky, institutions, selection, focusing, morph, names } = frame;
     const { width, height } = frame.screen;
@@ -330,7 +309,7 @@ export class Painter {
     }
   }
 
-  private lines(frame: Painting) {
+  private lines(frame: Frame) {
     const { below: ctx } = this;
     const { camera, clear, labels, morph, positions, screen, shown, sky } =
       frame;

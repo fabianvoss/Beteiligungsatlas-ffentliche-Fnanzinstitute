@@ -54,7 +54,7 @@ export type Placed = Point & {
   size: number;
   /** Neither the focus nor one of its neighbors or its way, and not looked at. */
   pale: boolean;
-  name?: Rect & { lines: string[]; align: CanvasTextAlign };
+  name?: Rect & { lines: readonly string[]; align: CanvasTextAlign };
 };
 export type Drawn = {
   line: Line;

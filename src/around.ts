@@ -20,7 +20,7 @@ export function surroundingNet(
   focus: string,
   members: Map<string, Point>,
   space: Room,
-  sky: Map<string, Point>,
+  sky: ReadonlyMap<string, Point>,
   extent: (id: string) => Extent,
 ) {
   const places = new Map<string, Point>([[focus, { x: 0, y: 0 }], ...members]);

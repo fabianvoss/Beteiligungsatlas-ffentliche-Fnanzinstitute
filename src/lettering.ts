@@ -1,5 +1,6 @@
 // How wide names are and where they break.
-import type { Label } from "./frame.ts";
+import type { Label, Row } from "./frame.ts";
+import type { Block, Measure } from "./open-sky.ts";
 import type { Rect } from "./point.ts";
 
 /** Only made to measure, so that the rest works without a browser. */
@@ -21,9 +22,19 @@ export const rowBox = (label: Label, i: number): Rect => {
   return { ...label, top, bottom: top + lineHeight.figure };
 };
 
-export class Lettering {
+/** How wide a name may get in pixels before it breaks. */
+export const nameWidth = 92;
+
+/** Measures texts in the font of the map, as the browser draws them. */
+export class Lettering implements Measure {
+  /** The name of an institution, with soft hyphens. */
+  private name: (id: string) => string;
   private widths = new Map<string, number>();
   private broken = new Map<string, string[]>();
+
+  constructor(name: (id: string) => string) {
+    this.name = name;
+  }
 
   /** Measures anew, once the font is there. */
   forget() {
@@ -31,7 +42,24 @@ export class Lettering {
     this.broken.clear();
   }
 
-  measure(text: string, font = nameFont) {
+  block(id: string, rows: readonly Row[] = [], wrap = nameWidth): Block {
+    const lines = this.wrap(this.name(id), wrap);
+    const widths = [
+      ...lines.map((line) => this.measure(line)),
+      ...rows.map((row) => this.row(row)),
+    ];
+    return {
+      lines,
+      rows,
+      width: Math.max(...widths) + 4,
+      height: lines.length * lineHeight.name + rows.length * lineHeight.figure,
+    };
+  }
+  row({ text }: Row) {
+    return this.measure(text, figureFont);
+  }
+
+  private measure(text: string, font = nameFont) {
     const key = font + text;
     let width = this.widths.get(key);
     if (width === undefined) {
@@ -45,7 +73,7 @@ export class Lettering {
    * A long name in as few lines as fit into the width, at most three, broken
    * behind spaces, hyphens and soft hyphens. No word is ever cut elsewhere.
    */
-  wrap(name: string, max: number): string[] {
+  private wrap(name: string, max: number): string[] {
     const key = max + name;
     let lines = this.broken.get(key);
     if (!lines) {

@@ -36,7 +36,7 @@ Nicht verglichen werden das Aussehen der Zeichen und Sterne (`src/sprites.tsx`),
 
 ## Stand vom 29.12.2026
 
-Gegen sich selbst ist der Vergleich leer: im Ausschnitt mit 22 Abläufen (52 s in einer Cloud-Sitzung mit vier Kernen) und ganz mit 88 Abläufen und 45.586 Bildern je Stand (9 Minuten, in der CI 16). Schon der Ausschnitt meldet jeden dieser Fehler:
+Gegen sich selbst ist der Vergleich leer: im Ausschnitt mit 22 Abläufen (52 s in einer Cloud-Sitzung mit vier Kernen) und ganz mit 88 Abläufen und 45.586 Bildern je Stand (9 Minuten, in der CI 16). Seit #168 sind es mit 2.000 Institutionen in Bewegung 94 Abläufe und 52.761 Bilder (13 Minuten). Schon der Ausschnitt meldet jeden dieser Fehler:
 
 | Eingebauter Fehler                                                   | meldende Abläufe von 22 |
 | -------------------------------------------------------------------- | ----------------------- |
@@ -50,3 +50,7 @@ Gegen sich selbst ist der Vergleich leer: im Ausschnitt mit 22 Abläufen (52 s i
 | Einblenden der Namen in 140 statt 130 ms                             | 4                       |
 
 Der freigehaltene Platz am Weg entscheidet nur selten etwas. Damit der Vergleich ihn trotzdem prüft, enthält jeder Lauf einen Weg, bei dem 2 px zählen. Er steht als `tight` in `scenarios.ts`.
+
+## Bekannte Abweichung aus #168
+
+Beim offenen Himmel hängt die Nahansicht nicht mehr davon ab, was gerade ausgewählt ist. Vorher fehlte darin der Platz für „noch ohne erfasste Beziehungen“, wenn der Himmel neu berechnet wurde (Schrift trifft ein, Bildschirm gedreht), während eine Institution ohne erfasste, aber mit berechneten Beziehungen offen war. Das betrifft fünf Institutionen. In einem eigenen Versuch mit allen fünf auf beiden Bildschirmen wichen nur die Abläufe der SRV Beteiligungs-GmbH am Rechner ab: Einige Namen stehen danach auf einer anderen Seite. Die Abläufe des Werkzeugs berühren den Fall nicht.

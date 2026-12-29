@@ -1,9 +1,20 @@
 // The sky with nothing chosen: where each institution stands at every zoom, how
-// large it is, and which side is kept for its name. These are the types that
-// the modules of the map agree on (ADR 0012). The map itself still works it out.
-import type { Row } from "./frame.ts";
+// large it is, and which side is kept for its name.
+import type { Graph } from "./atlas.ts";
+import { closeUp } from "./closeup.ts";
+import { loneNote, type Row } from "./frame.ts";
+import { atlas } from "./model.ts";
 import type { Point, Rect } from "./point.ts";
-import type { Cloud } from "./sky.ts";
+import {
+  boxOf,
+  direction,
+  separate,
+  sky as arrange,
+  type Cloud,
+  type Sky,
+} from "./sky.ts";
+import { makeRoom, type Extent } from "./spread.ts";
+import { byWeight, fullSize, growing, symbolSizes } from "./stars.ts";
 
 /** The part of the page that the map has, in pixels. */
 export type Screen = Readonly<{
@@ -75,9 +86,165 @@ export type OpenSky = Readonly<{
   /** Changes nothing: asked twice, it tells the same. */
   at(zoom: number): ReadonlyMap<string, Grown>;
 }>;
+
+const seat = (id: string) => direction(atlas.landsOf(id));
+/** What stands under a name, as far as the sky keeps room for it. */
+const figure: Row[] = [{ text: "100,00 %" }];
+const note: Row[] = loneNote.map((text) => ({ text }));
+
+/** What symbol, name and figure of an institution take up. */
+export function extentOf(
+  id: string,
+  { degree }: Pick<OpenSky, "degree">,
+  measure: Measure,
+): Extent {
+  const { width, height } = measure.block(id, degree(id) ? figure : note);
+  return { half: Math.max(18, width / 2), top: 18, bottom: 20 + height };
+}
+
 /** Works out the sky for each screen, and remembers what it can of that. */
-export type Skies = {
-  for(screen: Screen): OpenSky;
+export class Skies {
+  private graph: Graph;
+  private measure: Measure;
+  /** Arranged once for upright and once for wide screens. */
+  private shape?: Sky & { upright: boolean };
+  /** From close up all needs the same room, however large the whole sky is. */
+  private near?: ReturnType<Skies["closeUp"]>;
+  /** The last one told. */
+  private last?: { narrow: boolean; sky: OpenSky };
+
+  /** All institutions with all their relationships. */
+  constructor(graph: Graph, measure: Measure) {
+    this.graph = graph;
+    this.measure = measure;
+  }
+
   /** Measures all texts anew, once the font is there. */
-  forget(): void;
-};
+  forget() {
+    this.near = this.last = undefined;
+  }
+
+  for(screen: Screen): OpenSky {
+    const upright = screen.width <= screen.height;
+    if (this.shape?.upright !== upright) {
+      const shape = arrange(this.graph, upright ? 0.75 : 1.8, seat);
+      this.shape = { ...shape, upright };
+      this.forget();
+    }
+    const { narrow } = screen;
+    if (this.last?.narrow !== narrow) this.forget();
+    // Often the height of the map changes without the sky getting any larger.
+    const fit = this.fit(this.shape!, screen);
+    if (this.last?.sky.fit !== fit)
+      this.last = { narrow, sky: this.open(this.shape!, fit, narrow) };
+    return this.last!.sky;
+  }
+
+  private get few() {
+    return isFew(this.graph.institutions.length);
+  }
+  private fit({ box }: Sky, { width, height, narrow }: Screen) {
+    const { left, right, top, bottom } = box;
+    const { few } = this;
+    // The names of a small net need room at its edge.
+    const [x, y] = few ? [narrow ? 100 : 220, 130] : [28, 28];
+    return Math.min(
+      (width - x) / Math.max(1, right - left),
+      (height - y) / Math.max(1, bottom - top),
+      few ? 180 : Infinity,
+    );
+  }
+
+  /** Settles where everything stands, and how it grows. */
+  private open(shape: Sky, fit: number, narrow: boolean): OpenSky {
+    const { positions, neighbors, box, clouds } = shape;
+    const degree = (id: string) => neighbors.get(id)!.size;
+    const extent = (id: string) => extentOf(id, { degree }, this.measure);
+    const { small } = symbolSizes(narrow);
+    const { left, right, top, bottom } = box;
+    let taken = 0;
+    for (const id of positions.keys()) {
+      const e = extent(id);
+      taken += 2 * e.half * (e.top + e.bottom);
+    }
+    const room = (right - left) * (bottom - top) * fit * fit;
+    // Few stand evenly, among many some places are crowded.
+    const sparse = (this.few ? 1.2 : 3) * taken <= Math.max(1, room);
+    const same = {
+      origins: positions,
+      middle: { x: (left + right) / 2, y: (top + bottom) / 2 },
+      clouds,
+      fit,
+      sparse,
+      degree,
+    };
+    if (sparse) {
+      const pixels = new Map(
+        [...positions].map(([id, p]) => [id, { x: p.x * fit, y: p.y * fit }]),
+      );
+      makeRoom(pixels, extent);
+      const places = new Map(
+        [...pixels].map(([id, p]) => [id, { x: p.x / fit, y: p.y / fit }]),
+      );
+      // All are symbols from the start.
+      const all = new Map(
+        [...places.keys()].map((id) => [id, { size: small }]),
+      );
+      return {
+        ...same,
+        places,
+        spread: boxOf(places),
+        closest: 4,
+        near: 1,
+        sides: new Map(),
+        zooms: { left: 1.05, sky: 1.05, net: 1.5, opens: 1.6 },
+        at: () => all,
+      };
+    }
+    this.near ??= this.closeUp(positions, degree, small);
+    const { k, places, sides, stars, bodies } = this.near;
+    const near = k / fit;
+    const closest = Math.max(12, near * 1.25);
+    const grow = growing(stars, {
+      fit,
+      small,
+      end: closest,
+      name: (id) => bodies.get(id)!,
+      home: (id) => sides.get(id)!,
+    });
+    return {
+      ...same,
+      places,
+      spread: boxOf(places),
+      closest,
+      near,
+      sides,
+      zooms: { left: 1.25, sky: 1.6, net: 3, opens: 5 },
+      at: (zoom) => {
+        // The stars are only where it is worked out. Nobody else sees them.
+        grow(zoom);
+        return new Map(stars.map(({ id, size, side }) => [id, { size, side }]));
+      },
+    };
+  }
+
+  /** What it is like from close up, where all have their symbol and name. */
+  private closeUp(
+    positions: Map<string, Point>,
+    degree: (id: string) => number,
+    small: number,
+  ) {
+    const bodies = new Map(
+      [...positions.keys()].map((id) => {
+        const { width, height } = this.measure.block(
+          id,
+          degree(id) ? [] : note,
+        );
+        const radius = fullSize(degree(id), small) / 2;
+        return [id, { radius, width, height }];
+      }),
+    );
+    const near = closeUp(separate(positions), bodies);
+    return { ...near, bodies, stars: byWeight(near.places, degree) };
+  }
+}

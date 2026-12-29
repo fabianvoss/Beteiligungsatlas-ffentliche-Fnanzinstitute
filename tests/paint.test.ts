@@ -3,8 +3,8 @@
 // das Vergleichswerkzeug, siehe docs/kartenvergleich.md.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { Item, Label, Selection } from "../src/frame.ts";
-import { Painter, type Painting } from "../src/paint.ts";
+import type { Frame, Item, Label, Selection } from "../src/frame.ts";
+import { Painter } from "../src/paint.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import type { Line } from "../src/surroundings.ts";
 
@@ -49,7 +49,7 @@ function painting() {
     painter,
     below: below.calls,
     above: above.calls,
-    paint(frame: Painting, step = 1) {
+    paint(frame: Frame, step = 1) {
       below.calls.length = above.calls.length = 0;
       return painter.paint(frame, step);
     },
@@ -77,7 +77,7 @@ const name = ({ id, x, y }: Item): Label => ({
   align: "center",
 });
 /** The open sky with these stars, and names for some of them. */
-function sky(items: Item[], named: Item[] = [], more: Partial<Painting> = {}) {
+function sky(items: Item[], named: Item[] = [], more: Partial<Frame> = {}) {
   const labels = new Map(named.map((item) => [item, name(item)]));
   return {
     screen: { width: 400, height: 600, foot: 0, narrow: true },
@@ -99,7 +99,7 @@ function sky(items: Item[], named: Item[] = [], more: Partial<Painting> = {}) {
     figures: [],
     clear: new Map(),
     ...more,
-  } as Painting;
+  } as Frame;
 }
 const texts = (calls: Call[]) =>
   calls

@@ -111,7 +111,7 @@ const waiting = units(options.all, count).filter((unit) =>
 );
 const total = waiting.length;
 if (!total) throw Error(`Kein Ablauf heißt so: ${words.join(" ")}`);
-let [steps, pictures, wrong] = [0, 0, 0];
+let [done, steps, pictures, wrong] = [0, 0, 0, 0];
 /** One core is left for the browser itself, and for whoever works beside it. */
 const pages = Math.max(1, Math.min(total, availableParallelism() - 1));
 await Promise.all(
@@ -127,6 +127,10 @@ await Promise.all(
       steps += outcome.steps;
       pictures += outcome.pictures;
       const { found } = outcome;
+      done++;
+      // Playing all takes minutes, so tell how far it has got.
+      if (options.all && !found)
+        console.log(`✓ ${done}/${total} ${nameOf(unit)}`);
       if (!found) continue;
       wrong++;
       console.log(`\n✗ ${nameOf(unit)}`);

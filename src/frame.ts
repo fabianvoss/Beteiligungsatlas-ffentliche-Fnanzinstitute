@@ -66,8 +66,8 @@ export type Selection = {
 /** A line of small text under a name, a figure if it belongs to a line. */
 export type Row = { text: string; line?: Line };
 export type Label = Rect & {
-  lines: string[];
-  rows: Row[];
+  lines: readonly string[];
+  rows: readonly Row[];
   align: CanvasTextAlign;
 };
 export type Figure = Rect & { text: string; line: Line };
