@@ -7,7 +7,7 @@ import type { Point, Rect } from "./point.ts";
 import { makeRoom } from "./spread.ts";
 
 /** A faint cloud where it is dense. */
-type Cloud = Point & {
+export type Cloud = Point & {
   r: number;
   alpha: number;
   warm?: boolean;
