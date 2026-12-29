@@ -24,6 +24,10 @@ Before briefing or doing research or a Belegprüfung on `data/`, read `docs/agen
 
 New features and larger changes start from a spec that names the modules and their interfaces; the order of steps is in `docs/wiki/arbeitsweise.md`. Any change that adds behaviour to `src/` follows the `codebase-design` skill: load it before deciding where the new code goes. New behaviour with its own reason to change gets its own module with a small interface, not another section in an existing file. If it must go into a file of more than 1,000 lines, say why in the PR body. `code-review` checks this as a repo standard. Splitting existing files is a separate task, never part of a bug fix.
 
+### Waiting and local checks
+
+A subagent waits at most 270 seconds per tool call (`timeout 270 …`, then ask again). After five minutes without a call its whole history is processed anew, which costs far more than another look. Locally run the domain tests and the browser specs the change touches; the whole `all-nets.spec.ts` and the full map comparison (`--all`) belong to CI. Research packages follow `docs/agents/recherche.md`.
+
 ### Prototypes
 
 A prototype shows one aspect and is thrown away. Build it as one self-contained HTML page on a throwaway branch, with only the data and behaviour the question needs. Never merge it into `main`, `build.ts` or GitHub Pages, and run no CI for it. The project lead hands it to the user as a private artifact.

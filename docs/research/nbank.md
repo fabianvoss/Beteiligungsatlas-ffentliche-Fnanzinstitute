@@ -26,7 +26,7 @@ Seitenzahlen sind die gedruckten. 2025: gleich der PDF-Seite. 2005 und 2007: PDF
 
 Die Bilanz weist 5.000 Euro Beteiligungen und 50.000 Euro Anteile an verbundenen Unternehmen aus.
 
-Erfasst: **Servicegesellschaft für Förderbanken mbH** (FöServ), Mainz, 20 %. Aufnahmegrund ist das erste Kriterium aus #1: Sie verbindet untersuchte Institutionen, als Zusammenschluss von fünf Förderbanken zur gemeinsamen Beschaffung.
+Erfasst: **Servicegesellschaft für Förderbanken mbH** (FöServ), Mainz, 20 %. Aufnahmegrund ist das erste Kriterium unter [Umfang und Aufnahmekriterien](../umfang.md#weitere-gesellschaften): Sie verbindet untersuchte Institutionen, als Zusammenschluss von fünf Förderbanken zur gemeinsamen Beschaffung.
 
 - [ISB-Geschäftsbericht 2025](https://isb.rlp.de/fileadmin/Geschaeftsberichte/2025/ISB_GB_2025.pdf), S. 51: 20 %, Gründung in 2025.
 - [IFB-Hamburg-Jahresbericht 2025](https://www.ifbhh.de/resource/blob/13272/da7eef133b3d31d77283481fd506d831/jahresbericht-2025-data.pdf), S. 82: 5 T€ an einer Servicegesellschaft von fünf Förderbanken. Der Name steht dort nicht, die Zuordnung ist geschlossen.
