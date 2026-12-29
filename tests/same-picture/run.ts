@@ -1,6 +1,7 @@
 // Compares the map of the working tree with that of an older state. See
 // docs/kartenvergleich.md.
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { availableParallelism, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -81,9 +82,14 @@ const scripts = await (async () => {
 })();
 const style = await bundle({ entryPoints: ["src/style.css"] });
 
+/** Cloud sessions bring one along, which Playwright doesn't look for. */
+const installed = "/opt/pw-browsers/chromium";
+const channel = process.env.CHROME_CHANNEL;
 const browser = await chromium.launch({
-  channel: process.env.CHROME_CHANNEL,
-  executablePath: process.env.CHROMIUM_PATH,
+  channel,
+  executablePath:
+    process.env.CHROMIUM_PATH ??
+    (!channel && existsSync(installed) ? installed : undefined),
 });
 const open = async () => {
   const page = await browser.newPage();

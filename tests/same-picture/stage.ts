@@ -63,12 +63,12 @@ export class Stage {
   private played = 0;
   private short: Record<string, string>;
   private recorded;
+  private side: State;
+  readonly setting: Setting;
 
-  constructor(
-    private side: State,
-    sprites: Sprites,
-    readonly setting: Setting,
-  ) {
+  constructor(side: State, sprites: Sprites, setting: Setting) {
+    this.side = side;
+    this.setting = setting;
     const { count, pace } = setting;
     this.clock = new Clock(pace ?? 100, () => {
       const layers = this.layers.map(({ width, height }) => ({

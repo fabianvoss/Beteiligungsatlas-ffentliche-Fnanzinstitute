@@ -61,7 +61,7 @@ pnpm exec playwright install chromium
 pnpm test
 ```
 
-`pnpm test` prüft die Typen und die Formatierung, führt die Fachtests aus, baut die Datei und prüft sie auf Desktop- und Handybreite bei deaktiviertem Netz. Einzelaufrufe sind `pnpm typecheck`, `pnpm format:check`, `pnpm test:domain`, `pnpm build` und `pnpm test:browser`. Mit installiertem Chrome kann der Browserdownload entfallen (`CHROME_CHANNEL=chrome pnpm test`).
+`pnpm check` prüft die Typen und die Formatierung, führt die Fachtests aus und baut die Datei. `pnpm test` prüft sie danach auch auf Desktop- und Handybreite bei deaktiviertem Netz. Einzelaufrufe sind `pnpm typecheck`, `pnpm format:check`, `pnpm test:domain`, `pnpm build` und `pnpm test:browser`. Mit installiertem Chrome kann der Browserdownload entfallen (`CHROME_CHANNEL=chrome pnpm test`).
 
 `pnpm belege [Datendatei …]` gleicht die Belegauszüge mit den Originalen im Netz ab. Der Lauf braucht `pdftotext` und gehört nicht zur CI, siehe [Recherche](docs/agents/recherche.md#prüfungen-vor-dem-push).
 

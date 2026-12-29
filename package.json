@@ -11,7 +11,8 @@
     "belege": "node --use-env-proxy scripts/check-evidence.ts",
     "vergleich": "node tests/same-picture/run.ts",
     "test:browser": "playwright test",
-    "test": "pnpm typecheck && pnpm format:check && pnpm test:domain && pnpm build && pnpm test:browser"
+    "check": "pnpm typecheck && pnpm format:check && pnpm test:domain && pnpm build",
+    "test": "pnpm check && pnpm test:browser"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",

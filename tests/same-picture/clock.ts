@@ -7,12 +7,14 @@ export class Clock {
   private last = 0;
   private frames = new Map<number, Act>();
   private timers = new Map<number, Act>();
+  private pace: number;
+  /** After each picture. */
+  private drawn: () => void;
 
-  constructor(
-    private pace: number,
-    /** After each picture. */
-    private drawn: () => void,
-  ) {}
+  constructor(pace: number, drawn: () => void) {
+    this.pace = pace;
+    this.drawn = drawn;
+  }
   /** Takes over the clock of the page. */
   run() {
     const { frames, timers } = this;

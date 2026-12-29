@@ -87,6 +87,16 @@ type Texts = {
 /** Where the camera goes with it. */
 export type Aim = "opening" | "home" | "here" | Place;
 
+/** What the map tells the page. */
+type Report = {
+  /** The picture begins to move. */
+  moving: () => void;
+  /** It has come to rest. */
+  rest: (scene: Scene) => void;
+  /** The focus was left by zooming out, or found again by zooming in. */
+  focused: (id: string | undefined) => void;
+};
+
 /** Where everything stands on the screen, without what still glides there. */
 type Standing = {
   /** How far the net has left the sky for its place around the selection. */
@@ -170,6 +180,7 @@ export class Picture {
   private quiet = true;
   private held = false;
   private text: Lettering;
+  private report: Report;
 
   constructor(
     /** Lights can travel along the lines between the two. */
@@ -177,15 +188,9 @@ export class Picture {
     above: HTMLCanvasElement,
     /** All institutions with all their relationships. The sky never changes. */
     graph: Graph,
-    private report: {
-      /** The picture begins to move. */
-      moving: () => void;
-      /** It has come to rest. */
-      rest: (scene: Scene) => void;
-      /** The focus was left by zooming out, or found again by zooming in. */
-      focused: (id: string | undefined) => void;
-    },
+    report: Report,
   ) {
+    this.report = report;
     this.painter = new Painter(
       below.getContext("2d")!,
       above.getContext("2d")!,

@@ -11,9 +11,9 @@ pnpm vergleich --all Wege assets  # nur Abläufe, in deren Namen beides steht
 pnpm vergleich --base main~3      # gegen einen anderen Stand
 ```
 
-Ohne `--base` gilt der Stand, an dem der Branch von `origin/main` abzweigt; vorher also `git fetch origin main`. Verglichen wird der Arbeitsstand, auch ohne Commit. Nur `src/` kommt aus der Basis, Daten und Abläufe kommen aus dem Arbeitsstand. In Cloud-Sitzungen `CHROMIUM_PATH` setzen, siehe [Cloud-Umgebung](wiki/cloud-umgebung.md).
+Ohne `--base` gilt der Stand, an dem der Branch von `origin/main` abzweigt; vorher also `git fetch origin main`. Verglichen wird der Arbeitsstand, auch ohne Commit. Nur `src/` kommt aus der Basis, Daten und Abläufe kommen aus dem Arbeitsstand. Ohne `CHROMIUM_PATH` nimmt das Werkzeug in Cloud-Sitzungen den Browser unter `/opt/pw-browsers/chromium`.
 
-In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein PR den Code der Karte berührt. PRs, die nur Daten bringen, starten ihn nicht, und die Veröffentlichung wartet nicht auf ihn. Soll ein PR das Bild ändern, ist der Workflow zu Recht rot. Der PR nennt dann, welche Abweichungen gewollt sind.
+In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein PR den Code der Karte berührt, auch am Entwurfs-PR. Lokal genügt `pnpm vergleich`. PRs, die nur Daten bringen, starten ihn nicht, und die Veröffentlichung wartet nicht auf ihn. Soll ein PR das Bild ändern, ist der Workflow zu Recht rot. Der PR nennt dann, welche Abweichungen gewollt sind.
 
 ## Meldung lesen
 
@@ -28,7 +28,7 @@ Ablauf, letzter Schritt, Bild nach diesem Schritt, dann höchstens drei Untersch
 ## In jedem Ticket des Umbaus
 
 1. Zwei bis drei kleine Fehler in den verschobenen Code einbauen, jeden einzeln, und nachsehen, dass das Werkzeug ihn meldet. Meldet es ihn nicht, fehlt ein Ablauf in `scenarios.ts`. Die Fehler nicht einchecken.
-2. Vor dem Push `pnpm vergleich`, die CI übernimmt den Rest.
+2. Vor dem Push `pnpm vergleich`; `--all` läuft in der CI des Entwurfs-PR.
 
 Die Abläufe benutzen nur öffentliche Methoden der Karte. Bekommt eine davon eine neue Form, muss `stage.ts` beide Stände bedienen können. Zeichnet die Karte mit einem Befehl, den das Werkzeug nicht kennt, bricht es mit dessen Namen ab; er gehört dann nach `recording.ts`, Teile eines Pfads nach `segments` in `difference.ts`.
 
