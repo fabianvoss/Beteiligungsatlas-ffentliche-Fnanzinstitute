@@ -82,17 +82,6 @@
       "to": null
     },
     {
-      "id": "verbund-fi-gb-2008",
-      "title": "Finanz Informatik Geschäftsbericht 2008",
-      "publisher": "Finanz Informatik GmbH & Co. KG",
-      "url": "https://www.f-i.de/content/download/76716/994150/file/FI_Geschaeftsbericht_2008.pdf",
-      "version": "2008-12-31",
-      "published": null,
-      "retrieved": "2026-12-29",
-      "from": null,
-      "to": null
-    },
-    {
       "id": "verbund-fi-muenchen-2025",
       "title": "Finanzdaten- und Beteiligungsbericht 2025 der Landeshauptstadt München",
       "publisher": "Landeshauptstadt München",
@@ -109,6 +98,17 @@
       "publisher": "Landeshauptstadt München",
       "url": "https://stadt.muenchen.de/dam/jcr%3Ad8bba180-ed08-4ac6-9be0-5b74db5b9e73/FDB_2026_Internet.pdf",
       "version": "2026-06-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-sk-kompass-2025-2026",
+      "title": "Sparkassen-Kompass 2025/2026",
+      "publisher": "Sparkassenverband Rheinland-Pfalz",
+      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/relaunch/Dateien/Newsroom/Publikationen/SK_Kompass_WEB.pdf",
+      "version": "2025-06-30",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -510,6 +510,90 @@
           "location": "S. 62 (PDF-S. 62) · Impressum",
           "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik",
+          "extract": "Kommanditeinlagen: 15,15 Mio. €",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "3,1 % Hanseatischer Sparkassen- und Giroverband",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "16,5 % SBG Bayern mbH & Co. KG*",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "7,9 % Landesbank Berlin AG",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "8,6 % Ostdeutscher Sparkassenverband",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "12,2 % Rheinischer Sparkassen- und Giroverband",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "16,5 % SI-BW Beteiligungsgesellschaft mbH & Co. KG**",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "7,2 % Sparkassen- und Giroverband Hessen-Thüringen",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 144 (PDF-S. 144) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "4,3 % Sparkassenverband Rheinland-Pfalz",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 145 (PDF-S. 145) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "2,6 % Sparkassen- und Giroverband für Schleswig-Holstein",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 145 (PDF-S. 145) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "8,6 % Sparkassenverband Niedersachsen",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 145 (PDF-S. 145) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "1,6 % Sparkassenverband Saar",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 145 (PDF-S. 145) · Finanz Informatik · Beteiligungsstruktur",
+          "extract": "10,9 % Sparkassenverband Westfalen-Lippe",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 5 (PDF-S. 5)",
+          "extract": "Alle Zahlenangaben im Sparkassen-Kompass beziehen sich auf den Stichtag 31.12.2024.",
+          "asOf": "2024-12-31"
         }
       ],
       "form": {
@@ -590,12 +674,6 @@
           "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
           "extract": "Bei der Finanz Informatik Verwaltungsgesellschaft mbH sind neben obigen Institutionen der Sparkassenverband Baden-Württemberg (anstelle der SI-BW Beteiligungsgesellschaft mbH & Co. KG) und der Sparkassenverband Bayern (anstelle der SBG Bayern mbH & Co. KG.) Gesellschafter.",
           "asOf": "2026-12-29"
-        },
-        {
-          "source": "verbund-fi-gb-2008",
-          "location": "S. 76 (PDF-S. 76) · Gesellschaftsdaten · Gesellschafter",
-          "extract": "Bei der Finanz Informatik Verwaltungsgesellschaft mbH sind neben obigen Institutionen der Sparkassenverband Baden-Württemberg (anstelle der SI-BW Beteiligungsgesellschaft mbH & Co. KG) und der Sparkassenverband Bayern (anstelle der IZB SOFTVerwaltungs-GmbH & Co. KG) Gesellschafter.",
-          "asOf": "2008-12-31"
         },
         {
           "source": "verbund-fi-gesellschaftsstruktur",
@@ -1252,11 +1330,23 @@
             "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
             "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der Deka Erwerbsgesellschaft mbH & Co. KG und der Deka Anteilseigner GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe. Zum 31. Dezember 2025",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "note": {
-        "value": "Zumindest die Beteiligung der Sparkasse Bremen wird treuhänderisch über den HSGV gehalten; der vollständige unmittelbare Anteil des HSGV und die Zuordnung weiterer Unterbeteiligungen bleiben offen.",
+        "value": "HSGV hält Beteiligungen für Mitgliedssparkassen; zusätzlich nennt der Jahresbericht 2025 ausdrücklich Treuhand an der Deka Erwerbsgesellschaft für zwei Sparkassen. Der vollständige unmittelbare Anteil des HSGV und die Zuordnung weiterer Unterbeteiligungen bleiben offen.",
         "evidence": [
           {
             "source": "sb-gb-2025",
@@ -1274,6 +1364,18 @@
             "source": "sb-gb-2025",
             "location": "PDF-S. 56 · Beteiligungsbesitz",
             "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 0,5",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der Deka Erwerbsgesellschaft mbH & Co. KG und der Deka Anteilseigner GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Darüber hinaus hält der HSGV für zwei Sparkassen treuhänderisch Anteile an der Deka Erwerbsgesellschaft sowie an der Deutsche Sparkassen Leasing AG & Co. KG.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1318,11 +1420,23 @@
             "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
             "extract": "Deka Anteilseigner GmbH, Neuhardenberg",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der Deka Erwerbsgesellschaft mbH & Co. KG und der Deka Anteilseigner GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe. Zum 31. Dezember 2025",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "note": {
-        "value": "Die Beteiligung der Sparkasse Bremen wird treuhänderisch über den HSGV gehalten; kein zusätzlicher direkter Anteil der Sparkasse Bremen angesetzt.",
+        "value": "HSGV hält an der GmbH für Mitgliedssparkassen; Bremen bestätigt die über HSGV gehaltene Beteiligung. Der im HSGV-Bericht ausdrücklich genannte zusätzliche Treuhandfall betrifft die KG, nicht ausdrücklich die GmbH. Kein zusätzlicher direkter Anteil der Sparkasse Bremen angesetzt.",
         "evidence": [
           {
             "source": "sb-gb-2025",
@@ -1340,6 +1454,18 @@
             "source": "sb-gb-2025",
             "location": "PDF-S. 56 · Beteiligungsbesitz",
             "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 0,6",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der Deka Erwerbsgesellschaft mbH & Co. KG und der Deka Anteilseigner GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Darüber hinaus hält der HSGV für zwei Sparkassen treuhänderisch Anteile an der Deka Erwerbsgesellschaft sowie an der Deutsche Sparkassen Leasing AG & Co. KG.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1590,6 +1716,37 @@
         ]
       },
       "open": "Die exakte publizierte Quote 2,686 % steht im Beleg; numerisches Quotenfeld kann sie nicht exakt abbilden."
+    },
+    {
+      "id": "lbs-sued-si-bw-kg",
+      "source": "lbs-sued",
+      "target": "si-bw-kg",
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "Die LBS Süd hält zum 31. Dezember 2025 folgende Beteiligungen und Anteile an verbundenen Unternehmen:",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 150,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+            "extract": "SI-BW · 1,5 · 0,22 · 14,5 · 0,1",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+            "extract": "Die LBS Süd hält zum 31. Dezember 2025 folgende Beteiligungen und Anteile an verbundenen Unternehmen:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -1600,7 +1757,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "DekaBank Jahresabschluss 2025 · Rechtliche Struktur, Beteiligungsvertrag vom 08.11.2021, Anteilsbesitz der Regionalverbände und publizierte 12er-Regionalgliederung (Kontext März 2025/März 2026/Oktober 2026)",
-      "reason": "Drei nominelle DekaBank-Halter identifiziert; wirksame Quoten 50/50 und null bei ruhenden Eigenanteilen. DekaBank und DSGV ö. K. bereits im Bestand, drei neue Gesellschaften. KG und Anteilseigner-GmbH: je SVB und BSK 1818 AG beziffert, HSGV treuhänderisch ohne unmittelbare Quote. Die veröffentlichten Stimmrechtswerte sind keine nachgewiesenen Stichtagskapitalquoten; vollständige direkte Gesellschafterliste/Quoten bleiben offen. Unterbeteiligungen der Sparkasse Bremen und HASPA nicht als zusätzliche direkte Kapitalquoten.",
+      "reason": "Drei nominelle DekaBank-Halter identifiziert; wirksame Quoten 50/50 und null bei ruhenden Eigenanteilen. DekaBank und DSGV ö. K. bereits im Bestand, drei neue Gesellschaften. KG und Anteilseigner-GmbH: je SVB und BSK 1818 AG beziffert, HSGV ohne unmittelbare Quote, Beteiligungen für Mitgliedssparkassen und zusätzliche Treuhand an der KG. Die veröffentlichten Stimmrechtswerte sind keine nachgewiesenen Stichtagskapitalquoten; vollständige direkte Gesellschafterliste/Quoten bleiben offen. Unterbeteiligungen der Sparkasse Bremen und HASPA nicht als zusätzliche direkte Kapitalquoten.",
       "institutions": [
         "dekabank",
         "dsgv-oek",
@@ -1690,7 +1847,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Finanz Informatik Jahresbericht 2025, SVB Jahresabschluss 2025, BSK 1818 AG Anteilsbesitzliste 2025, HSGV 2025 und historische/aktuelle publizierte 12er-Gesellschaftergliederung",
-      "reason": "KG und Verwaltungsgesellschaft sowie SBG Bayern KG/Verwaltungs-GmbH und SI-BW KG identifiziert. BSK, SVB, HSGV, einzelne bayerische Sparkassen, LBBW und SV Leben stichtagsbelegt. Die benannte regionale 12er-Struktur aus früheren und späteren Datenständen ist Kontext; genaue direkte Anteilseigner am Stichtag und Festkapital der KG sind teilweise offen. Komplementärstellung ohne wirtschaftliche Kapitalquote.",
+      "reason": "KG und Verwaltungsgesellschaft sowie SBG Bayern KG/Verwaltungs-GmbH und SI-BW KG identifiziert. BSK, SVB, HSGV, einzelne bayerische Sparkassen, LBBW, SV Leben und LBS Süd stichtagsbelegt. Die regionale 12er-Struktur (einschließlich der Quoten und der Kommanditeinlagen laut Sparkassen-Kompass zum 31.12.2024) aus früheren und späteren Datenständen ist Kontext; genaue direkte Anteilseigner am Stichtag und Festkapital der KG sind teilweise offen. Komplementärstellung ohne wirtschaftliche Kapitalquote.",
       "institutions": [
         "finanz-informatik",
         "finanz-informatik-verwaltung",
@@ -1757,6 +1914,18 @@
           "source": "lbbw-hgb2025",
           "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
           "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "SI-BW · 1,5 · 0,22 · 14,5 · 0,1",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "Die LBS Süd hält zum 31. Dezember 2025 folgende Beteiligungen und Anteile an verbundenen Unternehmen:",
           "asOf": "2025-12-31"
         }
       ]
