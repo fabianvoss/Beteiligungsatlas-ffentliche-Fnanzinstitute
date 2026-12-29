@@ -92,6 +92,8 @@ export type Ground = Readonly<{
   growing?: boolean;
   /** The open sky is close enough that its plan promises every name. */
   nearSky?: boolean;
+  /** At rest, a documented compact label may rescue a still missing full name. */
+  compactSky?: boolean;
   /** So many times the whole sky. */
   zoom: number;
   /** So few institutions that all of their lines tell their figures. */
@@ -120,6 +122,8 @@ export type Memory = Readonly<{
   slots: ReadonlyMap<string, number>;
 }>;
 
+export type CompactCandidate = Readonly<{ id: string; label: Label }>;
+
 export type Placed = Readonly<{
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
@@ -129,6 +133,8 @@ export type Placed = Readonly<{
   unfoldingSizes?: ReadonlyMap<string, number>;
   /** The names by institution. */
   labels: ReadonlyMap<string, Label>;
+  /** Rare alternatives, still to be checked against the actual tap targets. */
+  compactCandidates?: readonly CompactCandidate[];
   figures: readonly Figure[];
   /** Names and figures that no star may shine through. */
   names: readonly Rect[];
@@ -178,7 +184,15 @@ export function placeTexts(
   lateSkyNames(wants, board, stars.symbols);
   const names = [...labels.values(), ...steps, ...fallback];
   const figures = [...steps, ...loose, ...fallback];
-  return { ...stars, labels, figures, names, memory: { sides, slots } };
+  const compactCandidates = lateCompactNames(wants, board, stars.symbols);
+  return {
+    ...stars,
+    labels,
+    figures,
+    names,
+    memory: { sides, slots },
+    ...(compactCandidates?.length ? { compactCandidates } : {}),
+  };
 }
 
 /** Rescue a still missing numeric neighbor on a narrow screen without moving
@@ -318,6 +332,83 @@ function lateSkyNames(
       }
       if (found) break;
     }
+  }
+}
+
+/** Only after every full-name attempt. Keep the board untouched until the
+ * actual frame has proved that adding one candidate preserves its tap targets. */
+function lateCompactNames(
+  wants: readonly Want[],
+  board: Board,
+  symbols: ReadonlySet<string>,
+): CompactCandidate[] | undefined {
+  const { ground, measure } = board;
+  if (
+    !measure.compactBlock ||
+    !ground.compactSky ||
+    !ground.nearSky ||
+    !ground.screen ||
+    ground.growing ||
+    ground.net ||
+    ground.unfolding ||
+    ground.sparse
+  )
+    return;
+  for (const want of wants) {
+    if (
+      !want.name ||
+      want.role ||
+      want.promised === undefined ||
+      !symbols.has(want.id) ||
+      want.rows.some(({ line }) => line) ||
+      board.labels.has(want.id)
+    )
+      continue;
+    if (
+      !measure.compactBlock(want.id, want.rows) ||
+      measure.block(want.id, want.rows).height < 84
+    )
+      continue;
+    const sides = [
+      ...new Set([...board.order(want, true), 8, 9, 10, 11, 12, 13, 14, 15]),
+    ];
+    const candidates: CompactCandidate[] = [];
+    const seen = new Set<string>();
+    for (const wrap of [nameWidth, 106, 120, 138, 150]) {
+      const block = measure.compactBlock(want.id, want.rows, wrap)!;
+      const at = labelAt(want, want.size / 2, block);
+      for (const side of sides) {
+        const box = at(side);
+        const key = JSON.stringify(box);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (
+          !board.inside(box) ||
+          !board.free(box) ||
+          wants.some(
+            (other) => other !== want && overlaps(box, square(other, 9)),
+          )
+        )
+          continue;
+        // A foreign tap must not be captured even just beside its stroke.
+        const room = {
+          left: box.left - 14,
+          top: box.top - 14,
+          right: box.right + 14,
+          bottom: box.bottom + 14,
+        };
+        if (
+          ground.open.some(
+            ({ line, from, to }) =>
+              !touches(line, want.id) && crosses(from, to, room),
+          )
+        )
+          continue;
+        candidates.push({ id: want.id, label: box });
+        if (candidates.length === 8) return candidates;
+      }
+    }
+    if (candidates.length) return candidates;
   }
 }
 

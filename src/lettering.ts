@@ -30,6 +30,11 @@ export class Lettering implements Measure {
   /** The name of an institution, with soft hyphens. */
   private name: (id: string) => string;
   private readonly width: (text: string, font: string) => number;
+  readonly compactBlock?: (
+    id: string,
+    rows?: readonly Row[],
+    wrap?: number,
+  ) => Block | undefined;
   /** Every width that was ever told, by font and text. */
   private widths = {
     [nameFont]: new Map<string, number>(),
@@ -40,9 +45,15 @@ export class Lettering implements Measure {
   constructor(
     name: (id: string) => string,
     width: (text: string, font: string) => number = textWidth,
+    compact?: (id: string) => string | undefined,
   ) {
     this.name = name;
     this.width = width;
+    if (compact)
+      this.compactBlock = (id, rows = [], wrap = nameWidth) => {
+        const name = compact(id);
+        if (name) return this.blockOf(name, rows, wrap);
+      };
   }
 
   /**
@@ -64,7 +75,10 @@ export class Lettering implements Measure {
   }
 
   block(id: string, rows: readonly Row[] = [], wrap = nameWidth): Block {
-    const lines = this.wrap(this.name(id), wrap);
+    return this.blockOf(this.name(id), rows, wrap);
+  }
+  private blockOf(name: string, rows: readonly Row[], wrap: number): Block {
+    const lines = this.wrap(name, wrap);
     const widths = [
       ...lines.map((line) => this.measure(line)),
       ...rows.map((row) => this.row(row)),

@@ -10,6 +10,7 @@ import {
   tellsLines,
   visible,
   type Frame,
+  type Label,
   type Open,
 } from "./frame.ts";
 import { lineHeight, rowBox } from "./lettering.ts";
@@ -17,6 +18,7 @@ import type { OpenSky, Screen } from "./open-sky.ts";
 import {
   byLength,
   center,
+  crosses,
   holds,
   mix,
   off,
@@ -265,6 +267,78 @@ export function sceneOf(frame: Tappable): Scene {
     away: frame.away,
     foot: screen.foot,
   };
+}
+
+/** Accept a rare late label only where the actual existing targets survive.
+ * Nothing is rearranged, and the same hit oracle is used before and after. */
+export function chooseCompact(
+  frame: Tappable,
+  candidates: readonly { id: string; label: Label }[],
+) {
+  if (!candidates.length || frame.active || frame.morph > 0) return;
+  const old = sceneOf(frame);
+  const targets = [
+    ...old.institutions.flatMap((i) => (i.name ? [i, center(i.name)] : [i])),
+    ...old.lines.map((l) => center(l.box)),
+  ].flatMap((p) => {
+    const before = hit(frame, p);
+    return before ? [{ p, before }] : [];
+  });
+  const same = (a: Hit, b: Hit | undefined) =>
+    b &&
+    ("line" in a
+      ? "line" in b && a.line === b.line
+      : "institution" in b && a.institution === b.institution);
+  for (const candidate of candidates) {
+    const { id, label } = candidate;
+    const item = frame.items.find((i) => i.id === id);
+    if (!item || frame.labels.has(item)) continue;
+    const room = {
+      left: label.left - 14,
+      top: label.top - 14,
+      right: label.right + 14,
+      bottom: label.bottom + 14,
+    };
+    const affected = frame.open.filter(({ from, to }) =>
+      crosses(from, to, room),
+    );
+    if (affected.some(({ line }) => line.source !== id && line.target !== id))
+      continue;
+    const next = {
+      ...frame,
+      labels: new Map([...frame.labels, [item, label]]),
+    };
+    if (!same({ institution: id }, hit(next, center(label)))) continue;
+    if (targets.some(({ p, before }) => !same(before, hit(next, p)))) continue;
+    if (affected.some((o) => !keepsTapRoom(frame, next, o))) continue;
+    const lines = new Set(sceneOf(next).lines.map(({ line }) => line));
+    if (old.lines.some(({ line }) => !lines.has(line))) continue;
+    return candidate;
+  }
+}
+
+/** A line that loses some pixels to its own name must retain useful room.
+ * For an already tiny hit interval, retain at least as much as it had. */
+function keepsTapRoom(before: Tappable, after: Tappable, o: Open) {
+  const part = inside(o, before.screen);
+  if (part.length <= 0) return true;
+  const count = Math.min(1000, Math.max(1, Math.ceil(part.length / 2)));
+  const unit = part.length / count;
+  const longest = (frame: Tappable) => {
+    let run = 0,
+      best = 0;
+    for (let i = 0; i <= count; i++) {
+      const t = mix(part.start, part.end, i / count);
+      const found = hit(frame, {
+        x: mix(o.from.x, o.to.x, t),
+        y: mix(o.from.y, o.to.y, t),
+      });
+      run = found && "line" in found && found.line === o.line ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return Math.max(0, best - 1) * unit;
+  };
+  return longest(after) >= Math.min(14, longest(before));
 }
 
 /** The part of a line that is in the picture. */
