@@ -65,7 +65,9 @@ const clean=l=>l.trimEnd().replace(/\u00ad$/,'-').replaceAll('\u00ad','');
 function wrap(name,max){name=name.replace(/(?<=\p{L}{4})(versicherung|gesellschaft|beteiligung|stützungsfonds|bürgschaft|sparkasse|brandkasse|kammer|verband)/gu,w=>'\u00ad'+w).replace('stützungsfonds',max<84?'stützungs\u00adfonds':'stützungsfonds').replace('STADT+','STADT+\u200b');
  const lines=[];let line='';for(const part of name.split(/(?<=[ \-\/\u00ad\u200b])/)){if(line&&measure(clean(line+part))>max){lines.push(clean(line));line=part}else line+=part}lines.push(clean(line));return lines.map(l=>l.replace('\u200b',''))}
 /** Der Name mit seinem Platzbedarf unter dem Zeichen. */
-function lettering(i,fig,max,plain){const lines=wrap(plain?D.n[i][0].replace(/^(Gemeinde|Stadt) /,''):D.n[i][0],max);return{lines,fig,w:Math.max(...lines.map(l=>measure(l)),fig?measure(fig,FIG):0)/2+3,h:lines.length*14+(fig?13:0)+3}}
+const letterings=new Map();
+function lettering(i,fig,max,plain){const key=i+'|'+fig+'|'+max+'|'+!!plain;let t=letterings.get(key);if(!t)letterings.set(key,t=setText(i,fig,max,plain));return t}
+function setText(i,fig,max,plain){const lines=wrap(plain?D.n[i][0].replace(/^(Gemeinde|Stadt) /,''):D.n[i][0],max);return{lines,fig,w:Math.max(...lines.map(l=>measure(l)),fig?measure(fig,FIG):0)/2+3,h:lines.length*14+(fig?13:0)+3}}
 
 /* ---------- Der Himmel: alle an ihrem festen Platz ---------- */
 function layoutSky(){const upright=W<=H,P=D.p[upright?0:1],xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
@@ -95,9 +97,7 @@ const hits=(a,b)=>a.l<b.r&&b.l<a.r&&a.t<b.b&&b.t<a.b;
 const LARGE=5;
 function layoutNet(){const R=phone?13:14,members=D.f[focus].map(([i,owner,share,sort,ls])=>({i,owner:!!owner,share,sort,ls,fig:ls.find(l=>l[2])?.[2]??''}));
  net={r:R,members,of:new Map(members.map(m=>[m.i,m])),clouds:[],boxes:[],x:new Float64Array(N),y:new Float64Array(N)};
- const put=(m,x,y,max)=>{m.x=x;m.y=y;m.sign=true;m.text=lettering(m.i,m.fig,max);net.boxes.push(boxOf(m,2))};
- const low=layoutLow(members.filter(m=>!m.owner),put),height=area.b-area.t;net.up=height-low.height;
- net.home={x:0,y:area.t+net.up-mid.y};low.place();layoutTop(members.filter(m=>m.owner),put);
+ layoutParts(members);
  for(const m of members){m.text??=lettering(m.i,m.fig,phone?96:112,true);net.x[m.i]=m.x;net.y[m.i]=m.y}
  surround();
  const rest=[...D.n.keys()].filter(i=>i!==focus&&!net.of.has(i)).sort((a,b)=>deg[b]-deg[a]||a-b),signs=members.filter(m=>m.sign).sort((a,b)=>(b.share??0)-(a.share??0)),stars=members.filter(m=>!m.sign).sort((a,b)=>a.turn-b.turn);
@@ -106,81 +106,96 @@ function layoutNet(){const R=phone?13:14,members=D.f[focus].map(([i,owner,share,
  grow(net.order,i=>net.x[i],i=>net.y[i],net.space,net.name,net.text,new Set(signs.map(m=>m.i)));net.name[focus]=0;
  for(const m of signs)net.name[m.i]=Math.min(net.name[m.i],.9);
  const all=stars.map(m=>net.name[m.i]).sort((a,b)=>a-b);net.max=Math.max(3,(all[Math.floor(all.length*.86)]??0)*1.15);for(const m of stars)net.name[m.i]=clamp(net.name[m.i],1.5,net.max*.97);
+ // Eine Aufschrift weicht beim Heranzoomen, sobald an ihrer Stelle ein Name erscheint.
+ for(const {label:l} of net.clouds){const half=measure(l.n+' '+l.name,HEAD)/2;l.until=Math.min(1e9,...stars.map(m=>{const z=net.name[m.i],y=(l.y-m.y)*z;return Math.abs(l.x-m.x)*z<half+m.text.w+4&&y>-net.r-10&&y<net.r+m.text.h+10?z:1e9}))}
  net.links=D.l.filter(l=>net.of.has(l[0])&&net.of.has(l[1]));arrowheads(signs,stars)}
 const boxOf=(m,pad)=>({l:m.x-Math.max(m.text.w,net.r)-pad,r:m.x+Math.max(m.text.w,net.r)+pad,t:m.y-net.r-pad,b:m.y+net.r+m.text.h+pad});
-/** Unten stehen Zeichen in versetzten Reihen. Nur was dort keinen Platz hat, wird zur kleinen Wolke. */
-function layoutLow(list,put){const groups=bySort(list),wide=phone?W-6:Math.min(1180,W-60);let items=groups.flatMap(g=>g.list.map(m=>({m})));
- if(phone&&items.length>12){const big=[...groups].sort((a,b)=>b.list.length-a.list.length)[0];items=groups.flatMap(g=>g===big?[{g}]:g.list.map(m=>({m})))}
- const size=(it,max)=>it.m?lettering(it.m.i,it.m.fig,max):{w:measure(it.g.list.length+' '+sortName(it.g.sort),HEAD)/2+4,h:34};
- const plan=per=>{const rows=[];for(let at=0,r=0;at<items.length;r++){const c=Math.min(Math.max(1,per-r%2),items.length-at);rows.push(items.slice(at,at+c));at+=c}return rows};
- const cellOf=row=>Math.min(phone?112:132,wide/row.length),fits=row=>{const c=cellOf(row),t=row.map(it=>size(it,c-8));return t.every((q,i)=>!i||q.w+t[i-1].w<=c+5)&&Math.max(t[0].w,t.at(-1).w)<=W/2-(row.length-1)*c/2+2};
- let per=phone?4:items.length<=9?Math.max(1,items.length):Math.max(7,Math.ceil((items.length+1)/2));if(phone&&plan(5).length<plan(4).length&&plan(5).every(fits))per=5;
- const rows=plan(per),y0=phone?78:rows.length>1?84:100,step=phone?86:82;
- const tall=rows.length?Math.max(...rows.at(-1).map(it=>size(it,cellOf(rows.at(-1))-8).h))+net.r:0,at=rows.map(row=>row.map((_,i)=>(i-(row.length-1)/2)*cellOf(row)));
- // Jede Linie läuft durch die Lücken der Reihen davor.
- const gaps=at.map((xs,r)=>{const c=cellOf(rows[r]),g=xs.slice(1).map((x,i)=>(x+xs[i])/2);if(xs[0]-c/2>-W/2+4)g.push(xs[0]-c/2,xs.at(-1)+c/2);return g});
- return{height:rows.length?y0+(rows.length-1)*step+tall+(phone?4:14):60,place(){rows.forEach((row,r)=>row.forEach((it,i)=>{
-  const X=at[r][i],Y=y0+r*step-(r?0:Math.abs(X)/(phone?20:22)*(rows.length>1?.55:1)),via=[];
-  let x=X;for(let q=r-1;q>=0;q--){x=gaps[q].reduce((b,g)=>Math.abs(g-x*.96)<Math.abs(b-x*.96)?g:b);via.push({x,y:y0+q*step+8},{x,y:y0+q*step-16})}
-  if(it.m){put(it.m,X,Y,cellOf(row)-8);it.m.path=soft(it.m,via)}else cluster(it.g,X,Y,via)}))}}}
-function bezier(a,b,c,d,n){const out=[];for(let i=1;i<=n;i++){const t=i/n,u=1-t;out.push({x:u*u*u*a.x+3*u*u*t*b.x+3*u*t*t*c.x+t*t*t*d.x,y:u*u*u*a.y+3*u*u*t*b.y+3*u*t*t*c.y+t*t*t*d.y})}return out}
-/** Von der Auswahl aus gelesen, weich um die Reihen herum. */
-function soft(m,via){if(!via.length)return null;const line=[{x:0,y:0}];for(const p of [...via].reverse().concat({x:m.x,y:m.y})){const q=line.at(-1),h=(q.y+p.y)/2,start=line.length===1;line.push(...bezier(q,{x:start?p.x*.45:q.x,y:start?p.y*.45:h},{x:p.x,y:h},p,8))}return line}
-/** Eine kleine Wolke unter den Zeichen. */
-function cluster(g,x,y,via){const n=g.list.length,size=n+' '+sortName(g.sort),seed=n*7;g.list.forEach((m,j)=>{const w=j*2.4+chance(seed+j)*.5,r=(phone?20:26)*Math.sqrt((j+.35)/n);m.x=x+Math.cos(w)*r*1.15;m.y=y+4+Math.sin(w)*r*.8;m.turn=j/n;m.path=soft(m,via)});
- const w=measure(size,HEAD)/2+2;net.clouds.push({g,x,y:y+4,rx:46,ry:36,label:{x,y:y+32,n,name:sortName(g.sort)},kind:D.n[g.list[0].i][1]});net.boxes.push({l:x-Math.max(w,30),r:x+Math.max(w,30),t:y-26,b:y+42})}
-
-/** Oben teilen sich die Arten den Halbkreis. Der Platz entscheidet, ob Zeichen oder Sterne. */
-function layoutTop(list,put){const groups=bySort(list);if(!groups.length)return;
- const a=phone?W/2-7:Math.min(W/2-40,600),b=net.up-(phone?6:8),pow=phone?3.2:2.5,inner=phone?58:74;let reach=phone?1.72:1.62;
- const rim=w=>1/((Math.abs(Math.sin(w))/a)**pow+(Math.abs(Math.cos(w))/b)**pow)**(1/pow);
- // Winkel nach der Fläche dahinter, damit jede Art so viel Platz bekommt, wie sie braucht.
- const steps=400;let sum;const span=(e=1.25)=>{sum=[0];for(let i=0;i<steps;i++){const w=-reach+2*reach*(i+.5)/steps,r=rim(w);sum.push(sum[i]+(r**e-inner**e)/e*2*reach/steps)}};span(2);let all=sum[steps];
- const turn=u=>{let lo=0,hi=steps;while(hi-lo>1){const m=lo+hi>>1;sum[m]<=u?lo=m:hi=m}return -reach+2*reach*(lo+(u-sum[lo])/(sum[hi]-sum[lo]||1))/steps};
- const max=phone?96:104,star=phone?170:260;for(const g of groups){g.cell=g.list.reduce((s,m)=>{const t=lettering(m.i,m.fig,max);return s+(Math.max(t.w*2,2*net.r)+12)*(t.h+2*net.r+10)},0);g.need=g.list.length*star+(phone?5200:7000)}
- const total0=all,base=net.boxes.length,full=reach;let parts;
- // Die kleinsten Gruppen zuerst: solange alles hineinpasst, bleiben sie Zeichen mit Namen.
- for(const g of [...groups].sort((p,q)=>p.list.length-q.list.length)){g.more=!phone&&g.list.length<=3?2:1.1;const others=groups.reduce((s,o)=>s+(o===g?0:o.sign?o.cell*1.4:o.need),0);if(g.list.length<=3||others+g.cell*1.7<=total0)g.sign=true}
- for(let tries=0;tries<16;tries++){net.boxes.length=base;for(const m of list){m.sign=false;m.text=null}
-  // Wenige brauchen nicht den ganzen Halbkreis.
-  const want=groups.reduce((s,g)=>s+(g.sign?g.cell*1.3*g.more:g.need*1.5),0);reach=Math.max(1.2,full*Math.min(1,want/total0*1.35));span();all=sum[steps];
-  // Nebeneinander stehende Zeichen teilen sich einen Abschnitt.
-  parts=[];for(const g of groups){const last=parts.at(-1),need=g.sign?g.cell*g.more:g.need;if(g.sign&&last?.sign){last.list.push(...g.list);last.of.push(g);last.need+=need}else parts.push({sign:g.sign,g,of:[g],list:[...g.list],need})}
-  const total=parts.reduce((s,p)=>s+p.need**.92,0),lane=all*(phone?.035:.03),room=all-lane*(parts.length-1);let u=0;
-  for(const p of parts){const len=room*p.need**.92/total;p.w0=turn(u);p.w1=turn(u+len);u+=len+lane}
-  const tight=parts.filter(p=>p.sign&&!signsIn(p,rim,inner,max,put));if(!tight.length)break;
-  // Zu eng: erst mehr Platz geben, dann wird die größte Gruppe zu Sternen.
-  for(const p of tight){const g=[...p.of].sort((q,o)=>o.list.length-q.list.length)[0];if(p.of[0].more<(p.list.length<4?3:2.2))for(const o of p.of)o.more*=1.25;else g.sign=false}}
- const clouds=parts.filter(p=>!p.sign);for(const p of clouds)cloudIn(p,rim,inner,put);for(const p of clouds)labelFor(p,clouds)}
 /** Läuft die Linie von hier zur Auswahl durch diesen Kasten? */
-function cuts(p,o){for(let i=1;i<24;i++){const x=p.x*i/24,y=p.y*i/24;if(x>o.l&&x<o.r&&y>o.t&&y<o.b)return true}return false}
-/** Zeichen auf Bögen wie heute, so weit auseinander, wie der Abschnitt erlaubt. */
-function signsIn(p,rim,inner,max,put){const list=p.list,text=list.map(m=>lettering(m.i,m.fig,max)),w=Math.max(...text.map(t=>Math.max(t.w,net.r)))*2+6,h=Math.max(...text.map(t=>t.h))+2*net.r+4,down=Math.max(...text.map(t=>t.h))+net.r;let best=[];
- for(let more=2.4;more>.6;more-=.04){const spots=[];for(let f=1;f>.3&&spots.length<list.length;f-=.02)for(let i=0;i<=40&&spots.length<list.length;i++){const q=p.w0+(p.w1-p.w0)*i/40,r=rim(q)*f;if(r<inner+8)continue;let x=clamp(Math.sin(q)*r,-W/2+w/2+2,W/2-w/2-2),y=Math.max(-Math.cos(q)*r,-net.up+net.r+4);if(y>(phone?18:22))continue;
-   if(Math.abs(x)<w/2+34&&y+down>-34)continue;
-   const box={l:x-w/2,r:x+w/2,t:y-net.r,b:y+down};if(spots.every(o=>(Math.abs(o.x-x)>=w*Math.min(more,1.5)||Math.abs(o.y-y)>=h*more)&&!cuts(o,box)&&!cuts({x,y},o.box)))spots.push({x,y,box})}
-  if(spots.length>best.length)best=spots;if(best.length>=list.length)break}
- if(best.length<list.length)return false;
- best.sort((s,t)=>Math.atan2(s.x,-s.y)-Math.atan2(t.x,-t.y));list.forEach((m,i)=>{put(m,best[i].x,best[i].y,max)});return true}
+function cuts(p,o){let a=.04,b=.96;for(const [d,lo,hi] of [[p.x,o.l,o.r],[p.y,o.t,o.b]]){if(Math.abs(d)<1e-6){if(lo>=0||hi<=0)return false;continue}
+  const u=lo/d,v=hi/d;a=Math.max(a,Math.min(u,v));b=Math.min(b,Math.max(u,v));if(a>=b)return false}return true}
+/** Der Platz geht allein nach der Anzahl, oben wie unten: Jede Art bekommt so viel Fläche, wie sie braucht,
+ * und freier Raum geht an alle. Die kleinsten Arten zuerst werden Zeichen mit Namen, solange die Sterne
+ * der übrigen locker stehen. */
+function layoutParts(members){const height=area.b-area.t,halves=[1,-1].map(dir=>({dir,groups:bySort(members.filter(m=>m.owner===(dir<0)))})),all=halves.flatMap(h=>h.groups.map(g=>Object.assign(g,{dir:h.dir})));
+ const loose=phone?150:360,widths=phone?[74,82,90,98]:[92,104,116,128],focusBox={l:-36,r:36,t:-38,b:46};
+ for(const g of all){g.cell=Math.min(...widths.map(max=>g.list.reduce((s,m)=>{const t=lettering(m.i,m.fig,max);return s+(Math.max(t.w,net.r)*2+4)*(t.h+2*net.r+5)},0)));g.big=g.list.filter(m=>m.share>=LARGE).reduce((s,m)=>{const t=lettering(m.i,m.fig,phone?88:104);return s+(Math.max(t.w,net.r)*2+16)*(t.h+2*net.r+14)},0)}
+ /** `least` ist die Fläche, die jeder Stern mindestens behält. */
+ const attempt=(least,quick)=>{let good=null;for(const g of all){g.knot=!g.sign&&g.dir>0;g.more=1.12;g.star=g.list.length*least*1.15+g.big*1.25+(phone?3600:5600)}
+  for(let tries=0;tries<26;tries++){const need=g=>g.knot?7600*g.more:g.sign?g.cell*g.more:g.star,sum=h=>h.groups.reduce((s,g)=>s+need(g),0)+(h.groups.length?W*(phone?24:20):0);
+   const low=sum(halves[0]),top=sum(halves[1]);if(low+top>height*W*1.6)return good;
+   const floor=h=>h.groups.length?Math.max(phone?112:118,...h.groups.filter(g=>g.sign).map(g=>58+2*net.r+Math.min(...g.list.map(m=>lettering(m.i,m.fig,widths[3]).h)))):50;
+   net.up=clamp(height*top/(low+top),floor(halves[1]),height-floor(halves[0]));net.down=height-net.up;net.boxes=[focusBox];
+   const parts=halves.flatMap(h=>sectors(h,need)),fill=rough=>{net.boxes=[focusBox];return parts.filter(p=>p.sign&&!signsIn(p,widths,rough))};
+   // Erst grob prüfen, ob alles hineinpasst, dann erst sorgfältig stellen.
+   let tight=fill(true);if(!tight.length&&!quick)tight=fill(false);
+   if(!tight.length){let air=loose*3.4;for(const p of parts)if(!p.sign){const c=cellsIn(p,phone?8:10);const each=(c.length*p.grid**2-p.g.big)/p.list.length;air=Math.min(air,each);if(each<least)tight.push(p)}
+    if(!tight.length){const signs=parts.filter(p=>p.sign),score=Math.min(1,air/loose/1.5)*2+air/loose*.18-signs.reduce((s,p)=>s+p.hidden,0)/Math.max(1,signs.reduce((s,p)=>s+p.list.length,0))*.8;
+     if(!good||score>good.score)good={parts,up:net.up,score};if(quick)return good;tight=tries<9?parts.filter(p=>p.sign&&p.hidden>p.list.length*.3):[];if(!tight.length)return good}}
+   for(const p of tight)for(const g of p.of)if(g.sign||g.knot)g.more*=1.1;else g.star*=1.08}return good};
+ const best=()=>{let least=loose*3.4;while(least>loose*.4&&!attempt(least,true))least*=.85;let top=null;for(let i=0,found=0;i<16&&found<3;i++,least*=.95){const good=attempt(least);if(good){found++;if(!top||good.score>top.score)top=good}}return top};
+ const few=all.filter(g=>g.list.length<=3);for(const g of few)g.sign=true;
+ for(const g of all.filter(g=>!few.includes(g)).sort((p,q)=>p.list.length*(p.dir>0?.5:1)-q.list.length*(q.dir>0?.5:1))){g.sign=true;if(!attempt(loose,true))g.sign=false}
+ let good=best();while(!good){few.pop().sign=false;good=best()}
+ const parts=good.parts;net.up=good.up;net.down=height-net.up;
+ net.home={x:0,y:area.t+net.up-mid.y};
+ const knots=[];for(const p of parts)if(p.sign)p.list.forEach((m,i)=>{const s=p.spots[i];if(m.knot)return knots.push([m,s]);m.x=s.x;m.y=s.y;m.sign=true;m.text=lettering(m.i,m.fig,p.max)});
+ net.boxes=[focusBox];for(const k of knots)knotIn(...k);stagger(members.filter(m=>m.sign));for(const m of members)if(m.sign)net.boxes.push(boxOf(m,2));
+ const clouds=parts.filter(p=>!p.sign);for(const p of clouds)cloudIn(p);for(const p of clouds)labelFor(p,clouds)}
+/** Platzbedarf unter dem Zeichen. Eine kleine Wolke unten zählt wie ein einzelnes Zeichen. */
+const sizeOf=(m,max)=>m.knot?{w:44,h:58}:lettering(m.i,m.fig,max);
+function knotIn(g,s){const n=g.list.length,half=measure(n+' '+sortName(g.sort),HEAD)/2+2;g.list.forEach((m,j)=>{const w=j*2.4+chance(n*7+j)*.5,r=(phone?22:28)*Math.sqrt((j+.35)/n);m.x=s.x+Math.cos(w)*r*1.25;m.y=s.y+12+Math.sin(w)*r*.85;m.turn=(j+.5)/n});
+ net.clouds.push({g,x:s.x,y:s.y+12,rx:50,ry:40,label:{x:s.x,y:s.y+61,n,name:sortName(g.sort)},kind:D.n[g.list[0].i][1]});net.boxes.push({l:s.x-38,r:s.x+38,t:s.y-13,b:s.y+52},{l:s.x-half,r:s.x+half,t:s.y+52,b:s.y+70})}
+/** Teilt eine Hälfte in Abschnitte um die Auswahl. Winkel 0 zeigt gerade nach oben oder unten. */
+function sectors(h,need){const {dir}=h;if(!h.groups.length)return[];
+ // Zeichen stehen an den Seiten, damit sie keine Wolke zerteilen.
+ const solid=g=>g.sign||g.knot,items=g=>g.knot?[g]:g.list,cloud=h.groups.findIndex(g=>!solid(g)),left=h.groups.filter((g,i)=>solid(g)&&(dir>0||i<cloud||cloud<0)),groups=[...left,...h.groups.filter(g=>!solid(g)),...h.groups.filter(g=>solid(g)&&!left.includes(g))];
+ const deep=dir<0?net.up:net.down,other=dir<0?net.down:net.up,reach=dir<0?(other<150?1.74:1.64):1.36,A=W/2-(phone?4:Math.max(16,W/2-610)),inner=phone?50:60;
+ const edge=w=>Math.min(A/Math.max(1e-6,Math.abs(Math.sin(w))),(Math.cos(w)>0?deep:44)/Math.max(1e-6,Math.abs(Math.cos(w)))),steps=360,sum=[0];
+ for(let i=0;i<steps;i++){const w=-reach+2*reach*(i+.5)/steps;sum.push(sum[i]+Math.max(0,edge(w)**2-inner**2))}
+ const turn=u=>{let lo=0,hi=steps;while(hi-lo>1){const m=lo+hi>>1;sum[m]<=u?lo=m:hi=m}return -reach+2*reach*(lo+(u-sum[lo])/(sum[hi]-sum[lo]||1))/steps};
+ const parts=[];for(const g of groups){const last=parts.at(-1);if(solid(g)&&last?.sign){last.list.push(...items(g));last.of.push(g);last.need+=need(g)}else parts.push({sign:solid(g),g,of:[g],list:[...items(g)],need:need(g),dir,deep,edge,inner,A})}
+ const total=parts.reduce((s,p)=>s+p.need,0);let u=0;for(const p of parts){p.w0=u?turn(u):-9;u+=sum[steps]*p.need/total;p.w1=p===parts.at(-1)?9:turn(u);p.reach=reach}return parts}
+/** Plätze für Zeichen in versetzten Reihen, so weit auseinander, wie der Abschnitt erlaubt. */
+function signsIn(p,widths,quick){const n=p.list.length,{dir,deep,A}=p,angle=(x,y)=>Math.atan2(x,y*dir);let best=null;
+ for(const max of widths){const text=p.list.map(m=>sizeOf(m,max)),half=Math.max(net.r,...text.map(t=>t.w))+2,h=Math.max(...text.map(t=>t.h)),pitch=2*net.r+h+4,from=dir<0?-deep+net.r+(phone?3:11):deep-net.r-h-3,to=dir<0?-16:phone?50:72,most=Math.floor(Math.abs(to-from)/pitch)+1;
+  for(let rows=1;rows<=most;rows++)for(const wide of quick?[1]:[1,1.25,1.6]){const step=pitch*wide;if((rows-1)*step>Math.abs(to-from)||rows===1&&wide>1)continue;
+   const runs=[];let room=0;for(let r=0;r<rows;r++){const y0=from-dir*r*step,bend=dir*-Math.min(phone?10:18,Math.max(0,(Math.abs(to-from)-(rows-1)*step)));let run=null;
+    for(let x=-A+half;x<=A-half+.1;x+=6){const y=y0+bend*(x/A)**2,box={l:x-half,r:x+half,t:y-net.r,b:y+net.r+h},ok=(p.w0<-8||angle(x-half*.8,y)>p.w0&&angle(x,y)>p.w0)&&(p.w1>8||angle(x+half*.8,y)<p.w1&&angle(x,y)<p.w1)&&!net.boxes.some(o=>hits(o,box));
+     if(ok){if(!run)runs.push(run={l:x,r:x,y0,bend,row:r});run.r=x}else run=null}}
+   for(const q of runs){q.most=Math.floor((q.r-q.l)/(2*half))+1;room+=q.most}
+   if(room<n)continue;
+   // Erst alle Reihen gleich dicht füllen, dann gleichmäßig verteilen.
+   for(const tilt of quick||rows<2?[0]:[0,.3,.5]){const size=q=>(q.r-q.l+2*half)*(1-tilt*q.row/(rows-1||1))/(q.n+1);for(const q of runs)q.n=0;for(let i=0;i<n;i++)runs.filter(q=>q.n<q.most).reduce((a,b)=>size(b)>size(a)+1e-6?b:a).n++;
+   for(const shift of quick||rows<2?[0]:[0,.14,-.14,.25,-.25]){const spots=[];let gap=1e9;
+    for(const q of runs){const full=q.r-q.l+2*half,each=full/Math.max(1,q.n);if(q.n)gap=Math.min(gap,each/(2*half));const slack=(each-2*half)/2,move=clamp(each*shift*(q.row%2?-1:1),-slack,slack);for(let i=0;i<q.n;i++){const x=clamp(q.l-half+each*(i+.5)+move,q.l,q.r);spots.push({x,y:q.y0+q.bend*(x/A)**2})}}
+    let hidden=0;if(!quick){const boxes=spots.map(s=>({l:s.x-half,r:s.x+half,t:s.y-net.r,b:s.y+net.r+h}));for(const s of spots)for(let j=0;j<spots.length;j++)if(spots[j]!==s&&cuts(s,boxes[j]))hidden++}
+    const cost=hidden/n*2.4-Math.min(gap,1.5)*.6-Math.min(wide,1.3)*.4+Math.abs(max-widths[2])*.004;
+    if(!best||cost<best.cost)best={cost,spots,max,hidden}}}}}
+ if(!best)return false;p.max=best.max;p.hidden=best.hidden;p.spots=best.spots.sort((s,t)=>(angle(s.x,s.y)-angle(t.x,t.y))||s.y-t.y);
+ p.list.forEach((m,i)=>{const s=p.spots[i],t=sizeOf(m,p.max);net.boxes.push({l:s.x-t.w-2,r:s.x+t.w+2,t:s.y-net.r-2,b:s.y+net.r+t.h+2})});return true}
+/** Rückt Zeichen in ihrer Reihe ein wenig zur Seite, wo dadurch weniger Linien verdeckt sind. */
+function stagger(signs){const free=(m,b)=>b.l>=-W/2+2&&b.r<=W/2-2&&net.boxes.every(o=>!hits(o,b))&&signs.every(o=>o===m||!hits(boxOf(o,2),b)),price=(m,x)=>{let c=0;const b=boxOf(m,1);for(const o of signs)if(o!==m)c+=(cuts(m,boxOf(o,1))?1:0)+(cuts(o,b)?1:0);return c+Math.abs(m.x-x)*.006};
+ for(let pass=0;pass<3;pass++)for(const m of signs){const x=m.x;let at=x,least=price(m,x);for(let d=-78;d<=78;d+=6){m.x=x+d;if(!free(m,boxOf(m,2)))continue;const c=price(m,x);if(c<least-1e-6){least=c;at=m.x}}m.x=at}}
+/** Freie Stellen für die Sterne eines Abschnitts, innen zuerst. */
+function cellsIn(p,grid=phone?4:5){const {dir,deep,inner,A}=p,seed=p.list.length*131+p.g.sort.length*17,w0=Math.max(p.w0,-p.reach),w1=Math.min(p.w1,p.reach),wm=(w0+w1)/2,dw=(w1-w0)/2,B=deep-(dir<0?24:20),pow=phone?4.5:3.4,cells=[],lane=phone?5:9;
+ const rim=w=>1/((Math.abs(Math.sin(w))/A)**pow+(Math.abs(Math.cos(w))/B)**pow)**(1/pow),wave=(x,y)=>Math.sin(x*.031+seed)*.5+Math.sin(y*.043+seed*1.7)*.5+Math.sin((x+y)*.057+seed*.6)*.35;
+ for(let v=-40;v<B;v+=grid)for(let x=-A+3;x<A-3;x+=grid){const q=Math.atan2(x,v),r=Math.hypot(x,v);if(r<inner||(q-w0)*r<lane||(w1-q)*r<lane)continue;const e=rim(q),y=v*dir;if(r>e||net.boxes.some(o=>x>o.l-4&&x<o.r+4&&y>o.t-4&&y<o.b+4))continue;
+  const s=Math.abs((q-wm)/dw),d=Math.abs((r-mix(inner,e,.55))/(e-inner)*2);cells.push({x,y,out:(s**3+d**3)**(1/3)+.13*wave(x,y)})}
+ p.grid=grid;p.seed=seed;return cells.sort((s,t)=>s.out-t.out)}
 /** Die Aufschrift dicht an ihrer Wolke, wo weder Sterne noch Namen noch Linien stehen. */
-function labelFor(p,clouds){const n=p.list.length,name=sortName(p.g.sort),half=measure(n+' '+name,HEAD)/2+4,own=p.list.filter(m=>!m.sign),all=clouds.flatMap(c=>c.list).filter(m=>!m.sign),top=Math.min(...own.map(m=>m.y)),mx=own.reduce((s,m)=>s+m.x,0)/own.length;let best,least=1e9;
- const tries=[],mine=new Set(own);for(let y=-net.up+9;y<34;y+=6)for(let x=-W/2+half+3;x<=W/2-half-3;x+=phone?8:14){const box={l:x-half,r:x+half,t:y-9,b:y+9};tries.push({x,y,box,cost:net.boxes.filter(o=>hits(o,box)).length*900+(Math.hypot(x,y)<half+30?900:0)+Math.abs(x-mx)*.12+Math.max(0,y-top)*.5})}
+function labelFor(p,clouds){const n=p.list.length,name=sortName(p.g.sort),half=measure(n+' '+name,HEAD)/2+4,own=p.list.filter(m=>!m.sign),stars=clouds.flatMap(c=>c.list).filter(m=>!m.sign),far=Math.min(...own.map(m=>m.y*p.dir*-1)),mx=own.reduce((s,m)=>s+m.x,0)/own.length;let best,least=1e9;
+ const tries=[],mine=new Set(own),list=new Set(p.list);for(let y=p.dir<0?-net.up+(phone?15:17):40;y<(p.dir<0?22:net.down-8);y+=6)for(let x=-W/2+half+3;x<=W/2-half-3;x+=phone?8:14){const box={l:x-half,r:x+half,t:y-9,b:y+9};tries.push({x,y,box,cost:net.boxes.filter(o=>hits(o,box)).length*900+Math.abs(x-mx)*.12+Math.max(0,-y*p.dir-far)*.5})}
  tries.sort((s,t)=>s.cost-t.cost);
- for(const c of tries){if(c.cost>=least)break;let near=1e9,cost=c.cost;for(const m of all){const d=Math.hypot(Math.max(0,Math.abs(m.x-c.x)-half),Math.max(0,Math.abs(m.y-c.y)-9));if(d<4)cost+=60;if(d<near&&mine.has(m))near=d}
-  cost+=near*2.2;if(cost>=least)continue;for(const m of all)if(cuts(m,c.box))cost+=9;for(const m of net.members)if(m.sign&&m.owner&&cuts(m,c.box))cost+=120;if(cost<least){least=cost;best=c}}
+ for(const c of tries){if(c.cost>=least)break;let near=1e9,other=1e9,cost=c.cost;for(const m of net.members)if(m.owner===(p.dir<0)&&!mine.has(m)&&!list.has(m))other=Math.min(other,Math.hypot(Math.max(0,Math.abs(m.x-c.x)-half),Math.max(0,Math.abs(m.y-c.y)-9)));for(const m of stars){const d=Math.hypot(Math.max(0,Math.abs(m.x-c.x)-half),Math.max(0,Math.abs(m.y-c.y)-9));if(d<4)cost+=60;if(d<near&&mine.has(m))near=d}
+  cost+=near*2.2+(other<near?130:0);if(cost>=least)continue;for(const m of stars)if(cuts(m,c.box))cost+=9;for(const m of net.members)if(m.sign&&cuts(m,c.box))cost+=60;if(cost<least){least=cost;best=c}}
  net.clouds.find(c=>c.g===p.g).label={x:best.x,y:best.y,n,name};net.boxes.push(best.box)}
-/** Eine lockere Wolke: jeder neue Stern rückt dorthin, wo am meisten Platz ist.
- * So sind auch die ersten Sterne schon gleichmäßig über die Wolke verteilt. */
-function cloudIn(p,rim,inner,put){const list=p.list,n=list.length,seed=n*131+p.g.sort.length*17,wm=(p.w0+p.w1)/2,dw=(p.w1-p.w0)/2,large=list.filter(m=>m.share>=LARGE).slice(0,phone?3:5),cells=[],grid=phone?4:5;
- const wave=(x,y)=>Math.sin(x*.031+seed)*.5+Math.sin(y*.043+seed*1.7)*.5+Math.sin((x+y)*.057+seed*.6)*.35;
- for(let y=-net.up+(phone?27:27);y<(phone?26:20);y+=grid)for(let x=-W/2+6;x<W/2-6;x+=grid){const q=Math.atan2(x,-y),r=Math.hypot(x,y);if(q<p.w0||q>p.w1)continue;const edge=rim(q);if(r>edge||r<inner)continue;
-  const s=Math.abs((q-wm)/dw),d=Math.abs((r-mix(inner,edge,.55))/(edge-inner)*2);cells.push({x,y,out:(s**2.6+d**2.6)**(1/2.6)+.13*wave(x,y)})}
- cells.sort((s,t)=>s.out-t.out);const roomy=(phone?23:30)**2,take=Math.min(cells.length*.84,Math.max(30,n*roomy/grid**2)),spots=cells.slice(0,take|0),free=s=>net.boxes.every(o=>(s.x<o.l-3||s.x>o.r+3||s.y<o.t-3||s.y>o.b+3)&&!cuts(s,o));
+/** Eine lockere Wolke: jeder neue Stern rückt dorthin, wo am meisten Platz ist. */
+function cloudIn(p){const list=p.list,cells=cellsIn(p),{grid,seed}=p,wm=(Math.max(p.w0,-p.reach)+Math.min(p.w1,p.reach))/2,large=list.filter(m=>m.share>=LARGE),max=phone?88:104,roomy=(phone?28:44)**2,take=Math.min(cells.length*.94,Math.max(30,list.length*roomy/grid**2));
  // Große Anteile zuerst, am äußeren Rand, damit wenige Linien hinter ihren Namen laufen.
- for(const m of large){m.text=lettering(m.i,m.fig,phone?88:104);let best=null,most=-1e9;for(const s of spots){m.x=s.x;m.y=s.y;const box=boxOf(m,4);if(box.l<-W/2+2||box.r>W/2-2||box.t<-net.up||Math.hypot(clamp(0,box.l,box.r),clamp(0,box.t,box.b))<44||net.boxes.some(o=>hits(o,box)||cuts(s,o))||list.some(o=>o.sign&&cuts(o,box)))continue;
-   const near=Math.min(140,...large.filter(o=>o!==m&&o.sign).map(o=>Math.hypot(o.x-s.x,o.y-s.y)));const v=near*.6+Math.hypot(s.x,s.y)*1.1+Math.abs(Math.atan2(s.x,-s.y)-wm)/dw*(phone?30:60);if(v>most){most=v;best=s}}
-  if(best)put(m,best.x,best.y,phone?88:104)}
- const rest=list.filter(m=>!m.sign),kept=cells.filter(free),open=kept.length>rest.length?kept.slice(0,Math.max(rest.length*2,take)|0):cells.filter(c=>net.boxes.every(o=>c.x<o.l||c.x>o.r||c.y<o.t||c.y>o.b)),placed=[];const near=new Float64Array(open.length).fill(1e9);
+ for(const m of large){m.text=lettering(m.i,m.fig,max);let best=null,most=-1e9;for(const s of cells){m.x=s.x;m.y=s.y;const box=boxOf(m,4),away=[-1,1].some(e=>{const q=Math.atan2(m.x+e*m.text.w*.8,m.y*p.dir);return q<p.w0||q>p.w1});if(box.l<-W/2+2||box.r>W/2-2||box.t<-net.up||box.b>net.down||net.boxes.some(o=>hits(o,box)))continue;
+   const v=Math.min(140,...large.filter(o=>o!==m&&o.sign).map(o=>Math.hypot(o.x-s.x,o.y-s.y)))*.6+Math.hypot(s.x,s.y)*1.1+Math.abs(Math.atan2(s.x,s.y*p.dir)-wm)*60-(away?400:0);if(v>most){most=v;best=s}}
+  if(best){m.x=best.x;m.y=best.y;m.sign=true;net.boxes.push(boxOf(m,2))}else m.text=null}
+ const rest=list.filter(m=>!m.sign),open=cells.slice(0,take|0).filter(s=>net.boxes.every(o=>s.x<o.l-4||s.x>o.r+4||s.y<o.t-4||s.y>o.b+4)),placed=[],near=new Float64Array(open.length).fill(1e9);
  for(let j=0;j<rest.length;j++){let at=0,most=-1;for(let c=0;c<open.length;c++){const v=near[c]*(1.25-.62*clamp(open[c].out)**2)*(.72+.56*chance(seed+c*7));if(v>most){most=v;at=c}}
   if(!j)at=open.length>>4;const s=open[at],x=s.x+(chance(seed+j*3)-.5)*grid,y=s.y+(chance(seed+j*3+1)-.5)*grid;placed.push({x,y,turn:(j+.5)/rest.length});for(let c=0;c<open.length;c++){const d=(open[c].x-x)**2+(open[c].y-y)**2;if(d<near[c])near[c]=d}}
  // Wer im Himmel links steht, steht auch hier links: Beim Zurückfahren kreuzen sich die Wege kaum.
@@ -193,7 +208,7 @@ function surround(){const F=sky.P[focus],a=W/2,b=(area.b-area.t)/2,cy=b-net.up,r
  rest.sort((p,q)=>p.d-q.d);const own=net.members.filter(m=>!m.sign);
  rest.forEach((p,j)=>{let f=1.13+1.7*Math.sqrt(j/rest.length),x,y;for(let t=0;t<30;t++,f+=.07){x=Math.cos(p.w)*a*f;y=cy+Math.sin(p.w)*b*f;if(!net.boxes.some(o=>x>o.l-8&&x<o.r+8&&y>o.t-8&&y<o.b+8)&&(f>1.5||own.every(m=>Math.hypot(m.x-x,m.y-y)>16)))break}net.x[p.i]=x;net.y[p.i]=y})}
 /** An der Auswahl stehen nur so viele Pfeilspitzen, wie nebeneinander passen. */
-function arrowheads(signs,stars){const taken=[],gap=phone?.36:.32;net.heads=[];const angle=m=>{const p=m.path?m.path[2]:m;return Math.atan2(p.y,p.x)},free=w=>taken.every(o=>Math.abs(Math.atan2(Math.sin(o-w),Math.cos(o-w)))>gap);
+function arrowheads(signs,stars){const taken=[],gap=phone?.36:.32;net.heads=[];const angle=m=>Math.atan2(m.y,m.x),free=w=>taken.every(o=>Math.abs(Math.atan2(Math.sin(o-w),Math.cos(o-w)))>gap);
  for(const m of [...signs.filter(m=>m.owner),...stars.filter(m=>m.owner)]){const w=angle(m);if(m.sign||free(w)){taken.push(w);net.heads.push(m)}}
  // Alle Linien der Sterne sind immer da: je mehr es sind, desto blasser aus der Ferne.
  const sets=new Map;stars.forEach((m,j)=>{const key=relOf(m)+j%4;if(!sets.has(key))sets.set(key,{rel:relOf(m),list:[]});sets.get(key).list.push(m)});net.sets=[...sets.values()];
@@ -250,23 +265,23 @@ function paint(now){queued=false;let again=false;const step=Math.min(60,now-last
   skyLines.stroke();ctx.globalAlpha=inSky*mix(.09,.14,smooth((rel-1)/2));ctx.drawImage(c,0,0,W,H)}
  // Feine Einzellinien der Sterne: von fern angedeutet, deutlicher, sobald sie Platz haben.
  const al=mix(net.quiet,mix(net.faint,.42,smooth(Math.log(Math.max(1,z/1.5))/Math.log(5))),m)*shine*dim;ctx.lineWidth=phone?.8:.9;
- for(const s of net.sets){ctx.globalAlpha=al*t;ctx.strokeStyle=REL[s.rel];ctx.beginPath();for(const n of s.list){const x=X[n.i],y=Y[n.i];if((x<0&&fx<0)||(x>W&&fx>W)||(y<0&&fy<0)||(y>H&&fy>H))continue;trace(n,v,x,y)}ctx.stroke()}
+ for(const s of net.sets){ctx.globalAlpha=al*t;ctx.strokeStyle=REL[s.rel];ctx.beginPath();for(const n of s.list){const x=X[n.i],y=Y[n.i];if((x<0&&fx<0)||(x>W&&fx>W)||(y<0&&fy<0)||(y>H&&fy>H))continue;ctx.moveTo(fx,fy);ctx.lineTo(x,y)}ctx.stroke()}
  // Linien der Zeichen
  const R=net.r*clamp(Math.sqrt(z),.55,1.25),RF=(phone?21:24)*mix(.62,1,m);
- for(const n of net.members)if(n.sign){ctx.globalAlpha=mix(.3,.72,m)*shine*dim*t;ctx.strokeStyle=REL[relOf(n)];ctx.lineWidth=mix(.9,1.4,m);ctx.beginPath();trace(n,v,X[n.i],Y[n.i]);if(!n.owner&&m>.6){const p=n.path?.at(-2),w=p?Math.atan2(n.y-p.y,n.x-p.x):Math.atan2(Y[n.i]-fy,X[n.i]-fx);chevron(X[n.i]-Math.cos(w)*(R+4),Y[n.i]-Math.sin(w)*(R+4),w,5.5)}ctx.stroke()}
+ for(const n of net.members)if(n.sign){ctx.globalAlpha=mix(.3,.72,m)*shine*dim*t;ctx.strokeStyle=REL[relOf(n)];ctx.lineWidth=mix(.9,1.4,m);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(X[n.i],Y[n.i]);if(!n.owner&&m>.6){const w=Math.atan2(Y[n.i]-fy,X[n.i]-fx);chevron(X[n.i]-Math.cos(w)*(R+4),Y[n.i]-Math.sin(w)*(R+4),w,5.5)}ctx.stroke()}
  // Pfeilspitzen an der Auswahl
  if(m>.02){ctx.lineWidth=1.5;for(const n of net.heads){const w=Math.atan2(fy-Y[n.i],fx-X[n.i]);ctx.globalAlpha=m*(n.sign?.9:.75)*dim*t;ctx.strokeStyle=REL[relOf(n)];ctx.beginPath();chevron(fx-Math.cos(w)*(RF+6),fy-Math.sin(w)*(RF+6),w,5);ctx.stroke()}}
  // Aus der Nähe trägt jede Linie ihre Richtung am Zeichen.
  const tips=smooth((z-1.6)/1.2)*m;if(tips>.02){ctx.lineWidth=1.3;for(const s of net.sets){ctx.strokeStyle=REL[s.rel];ctx.globalAlpha=.75*tips*dim;ctx.beginPath();for(const n of s.list){const x=X[n.i],y=Y[n.i];if(x<-40||x>W+40||y<-40||y>H+40)continue;const r=grown(n.i,z);if(r<9)continue;const w=Math.atan2(fy-y,fx-x),d=Math.min(r,R)+(n.owner?13:5);chevron(x+Math.cos(w)*d,y+Math.sin(w)*d,n.owner?w:w+Math.PI,4.5)}ctx.stroke()}}
  // Antippen: die eigene Linie und was sonst an diesem Nachbarn hängt
  const also=new Set;if(mine&&!out){if(picked>=0)for(const [a,b,r] of net.links)if(a===act||b===act){also.add(a===act?b:a);line(X[a],Y[a],X[b],Y[b],REL[D.rk[r]],.9,1.4,R)}
-  ctx.globalAlpha=picked>=0?1:.85;ctx.strokeStyle='#fff';ctx.lineWidth=picked>=0?2:1.4;ctx.beginPath();trace(mine,v,X[act],Y[act]);ctx.stroke();ctx.beginPath();if(mine.owner){const w=Math.atan2(fy-Y[act],fx-X[act]);for(const f of [0,.5])chevron(mix(fx-Math.cos(w)*(RF+6),X[act],f),mix(fy-Math.sin(w)*(RF+6),Y[act],f),w,7)}else{const p=mine.path?.at(-2),w=p&&m>.6?Math.atan2(mine.y-p.y,mine.x-p.x):Math.atan2(Y[act]-fy,X[act]-fx);chevron(X[act]-Math.cos(w)*(R+4),Y[act]-Math.sin(w)*(R+4),w,7)}ctx.stroke()}
+  ctx.globalAlpha=picked>=0?1:.85;ctx.strokeStyle='#fff';ctx.lineWidth=picked>=0?2:1.4;ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(X[act],Y[act]);ctx.stroke();ctx.beginPath();if(mine.owner){const w=Math.atan2(fy-Y[act],fx-X[act]);for(const f of [0,.5])chevron(mix(fx-Math.cos(w)*(RF+6),X[act],f),mix(fy-Math.sin(w)*(RF+6),Y[act],f),w,7)}else{const w=Math.atan2(Y[act]-fy,X[act]-fx);chevron(X[act]-Math.cos(w)*(R+4),Y[act]-Math.sin(w)*(R+4),w,7)}ctx.stroke()}
  // Sterne und Zeichen, die wichtigen zuletzt
  const names=[],open=smooth(Math.log(rel)/Math.log(5));
  for(let j=N-1;j>=0;j--){const i=net.order[j],x=X[i],y=Y[i];if(x<-60||x>W+60||y<-60||y>H+60)continue;const n=net.of.get(i),me=i===focus,kind=D.n[i][1];
   const least=.85+.42*Math.sqrt(Math.min(deg[i],40)),far=clamp(sky.space[i]*k*.43,least,Math.max(least,mix(3.4,13,open))),vary=.72+.6*chance(i*5+1);
   let r=far;if(m){const own=me?RF:n?.sign?R:grown(i,z)*mix(n?vary:vary*.7,1,smooth((z-1.2)/.8));r=mix(far,own,m)}if(me)r=Math.max(r,mix(7,RF,shine));
-  let al=n||me?mix(1,mix(.95,1,m),shine):mix(mix(.95,.6,shine),.4,m);if(n&&!n.sign&&m)al*=mix(1,.82+.18*vary,m);if(picked>=0&&i!==act&&!me&&!also.has(i))al*=.5;
+  let al=n||me?mix(1,mix(.95,1,m),shine):mix(mix(.95,.6,shine),.4,m);if(n&&!n.sign&&m)al*=mix(1,Math.min(1,.82+.18*vary),m);if(picked>=0&&i!==act&&!me&&!also.has(i))al*=.5;
   const sym=me||n?.sign&&m>.99?1:smooth((r-4.6)/3.2);
   if(sym<1){const q=r*(n?mix(2.5,2,inSky*shine):2.35);ctx.globalAlpha=al*(1-sym);ctx.drawImage(sprites.stars[kind],x-q,y-q,2*q,2*q)}
   if(sym>0){const q=r*1.5;ctx.globalAlpha=al*sym;ctx.drawImage(sprites.symbols[kind],x-q,y-q,2*q,2*q)}
@@ -275,13 +290,11 @@ function paint(now){queued=false;let again=false;const step=Math.min(60,now-last
   let na=Math.max(a1,a2);if(i===act)na=1;else if(picked>=0&&!me)na*=also.has(i)&&also.size<9?1:.4;if(na>.02&&t>.7)names.push([a1>=a2||i===act&&m>.5?net.text[i]:sky.text[i],x,y,r,na*smooth((t-.7)/.3),i===act||me])}
  for(const [text,x,y,r,al,strong] of names){ctx.globalAlpha=al;letters(text,x,y,r,strong)}
  // Aufschriften der Wolken
- const told=smooth((m-.55)/.45)*(picked>=0?.55:1)*smooth((t-.6)/.4);if(told>.02)for(const c of net.clouds){const x=ox+c.label.x*z,y=oy+c.label.y*z,a=c.label.n+' ',b=c.label.name,w=measure(a+b,HEAD);if(x<-90||x>W+90||y<-20||y>H+20)continue;ctx.globalAlpha=told;ctx.font=HEAD;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#050a14d0';const l=x-w/2,q=measure(a,HEAD);ctx.strokeText(a+b,l,y);ctx.fillStyle='#fff';ctx.fillText(a,l,y);ctx.fillStyle=KIND[D.kinds[c.kind]];ctx.fillText(b,l+q,y)}
+ const told=smooth((m-.55)/.45)*(picked>=0?.55:1)*smooth((t-.6)/.4);if(told>.02)for(const c of net.clouds){const x=ox+c.label.x*z,y=oy+c.label.y*z,a=c.label.n+' ',b=c.label.name,w=measure(a+b,HEAD);if(x<-90||x>W+90||y<-20||y>H+20)continue;const here=told*(1-smooth((z/c.label.until-.8)/.12));if(here<.02)continue;ctx.globalAlpha=here;ctx.font=HEAD;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#050a14d0';const l=x-w/2,q=measure(a,HEAD);ctx.strokeText(a+b,l,y);ctx.fillStyle='#fff';ctx.fillText(a,l,y);ctx.fillStyle=KIND[D.kinds[c.kind]];ctx.fillText(b,l+q,y)}
  $('#titel').style.opacity=shine;$('#ganz').hidden=!!flight||!out&&Math.abs(Math.log(cam.k/k0))<.03&&Math.hypot(cam.x-start().x,cam.y-start().y)*z<12;
  ctx.globalAlpha=1;canvas.dataset.busy=again;if(again)draw()}
 /** Ein Stern der Auswahl: am Anfang klein, beim Heranzoomen ein Zeichen, sobald sein Platz reicht. */
 const grown=(i,z)=>{const q=net.space[i],first=clamp(q*.2,1.4,3.4);return Math.min(net.r*1.25,Math.max(first*Math.min(1.5,Math.sqrt(z)),Math.min(q*z*.38,first*z**2.1)))};
-/** Die Linie eines Nachbarn. Im Himmel gerade, um die Reihen herum gebogen. */
-function trace(n,v,x,y){ctx.moveTo(v.fx,v.fy);const bend=smooth((v.m-.45)/.5);if(n.path&&bend>0&&!from){const L=n.path.length-1;for(let j=1;j<L;j++){const p=n.path[j],q=j/L;ctx.lineTo(mix(mix(v.fx,x,q),v.fx+p.x*v.z,bend),mix(mix(v.fy,y,q),v.fy+p.y*v.z,bend))}}ctx.lineTo(x,y)}
 function line(x1,y1,x2,y2,col,al,w,R){ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);const a=Math.atan2(y2-y1,x2-x1);chevron(x2-Math.cos(a)*(R+4),y2-Math.sin(a)*(R+4),a,5.5);ctx.stroke()}
 
 /* ---------- Bedienung ---------- */
@@ -321,6 +334,6 @@ function size(first){const w=innerWidth,h=innerHeight;if(!first&&w===W&&h===H)re
  // Blendet der Browser nur seine Leiste ein oder aus, bleibt alles stehen.
  if(keep)return draw();area={t:phone?104:100,b:H-(phone?10:14)};mid={x:W/2,y:(area.t+H-6)/2};net=null;sky=layoutSky();ks=sky.k*1.6;kn=sky.k*3;k0=sky.k*5;choose(focus,false)}
 (async()=>{const m=/^#(?:[A-D]-)?(\w+)/i.exec(location.hash);focus=D.o.find(i=>D.n[i][0].toLowerCase()===m?.[1].toLowerCase())??focus;
- [sprites]=await Promise.all([makeSprites(),document.fonts.load(NAME),document.fonts.load(HEAD),document.fonts.load(FIG)]);size(true);addEventListener('resize',()=>size(false))})();
+ [sprites]=await Promise.all([makeSprites(),document.fonts.load(NAME),document.fonts.load(HEAD),document.fonts.load(FIG)]);widths.clear();letterings.clear();size(true);addEventListener('resize',()=>size(false))})();
 
 </script></body></html>
