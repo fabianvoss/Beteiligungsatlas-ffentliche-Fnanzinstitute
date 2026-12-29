@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – alle 50 Sparkassen, Förder-/Garantiegesellschaften und qualifizierende LBBW-Mehrheitstöchter unabhängig geprüft; Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
-  "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen, Förder-/Garantiegesellschaften und qualifizierende LBBW-Mehrheitstöchter unabhängig geprüft; Versicherungsbeteiligungen Paket 10 in Recherche; nicht aktiviert.",
+  "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz. SVB-Zwischenstufen und exakte Aktienbruchteile in Recherche.",
   "sources": [
     {
       "id": "bw-dsgv-2025",
@@ -922,6 +922,28 @@
       "title": "Geschäftsbericht der MMV Bank 2025",
       "publisher": "MMV Bank GmbH",
       "url": "https://mmv.de/wp-content/uploads/2026/11/403_MMV_Geschaeftsbericht_2025_PS-1.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-sv-leben-2025",
+      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Lebensversicherung AG",
+      "publisher": "SV SparkassenVersicherung Lebensversicherung AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:18337474-adc8-43b8-8275-0061d6f3764c/SV_Lebensversicherung_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-sv-gebaeude-2025",
+      "title": "Geschäftsbericht 2025 der SV SparkassenVersicherung Gebäudeversicherung AG",
+      "publisher": "SV SparkassenVersicherung Gebäudeversicherung AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:f45dbf0f-6a6e-4b8e-8510-c09d2863e97e/SV_Gebaeudeversicherung_2025.pdf",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
@@ -15024,6 +15046,393 @@
             "source": "bw-mmv-2025",
             "location": "S. 27 (PDF-S. 27) · Jahresbilanz Passiva, Eigenkapital",
             "extract": "Gezeichnetes Kapital · 20.000.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-1",
+      "short": "SVB Nr. 1",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-boe-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-boe-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-boe-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-2",
+      "short": "SVB Nr. 2",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-gp-2025",
+          "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-3",
+      "short": "SVB Nr. 3",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-hd-2025",
+          "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-4",
+      "short": "SVB Nr. 4",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-bib-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bib-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-bib-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-5",
+      "short": "SVB Nr. 5",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-heg-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-7",
+      "short": "SVB Nr. 7",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-p6-ra-2025",
+          "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-8",
+      "short": "SVB Nr. 8",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-bbg-2025",
+          "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-9",
+      "short": "SVB Nr. 9",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-bbg-2025",
+          "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-10",
+      "short": "SVB Nr. 10",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-heg-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
             "asOf": "2025-12-31"
           }
         ]
@@ -37377,6 +37786,1688 @@
         ]
       },
       "quotePrecision": 1
+    },
+    {
+      "id": "kreissparkasse-boeblingen-svb-versicherungsbeteiligung-nr-1",
+      "source": "kreissparkasse-boeblingen",
+      "target": "svb-versicherungsbeteiligung-nr-1",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-boe-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1628,
+        "evidence": [
+          {
+            "source": "bw-boe-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-boe-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hegau-bodensee-svb-versicherungsbeteiligung-nr-5",
+      "source": "sparkasse-hegau-bodensee",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1052,
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hegau-bodensee-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-hegau-bodensee",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1599,
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-heg-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-freudenstadt-svb-versicherungsbeteiligung-nr-5",
+      "source": "kreissparkasse-freudenstadt",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 42 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,39 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1039,
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 42 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,39 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 42 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,39 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-biberach-svb-versicherungsbeteiligung-nr-4",
+      "source": "kreissparkasse-biberach",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bib-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1302,
+        "evidence": [
+          {
+            "source": "bw-bib-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bib-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-reutlingen-svb-versicherungsbeteiligung-nr-4",
+      "source": "kreissparkasse-reutlingen",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 25) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,21",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2021,
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 25) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,21",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 25) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,21",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-heilbronn-svb-versicherungsbeteiligung-nr-1",
+      "source": "kreissparkasse-heilbronn",
+      "target": "svb-versicherungsbeteiligung-nr-1",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "Anhang · PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 18,25 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1825,
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "Anhang · PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 18,25 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "Anhang · PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 18,25 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-goeppingen-svb-versicherungsbeteiligung-nr-2",
+      "source": "kreissparkasse-goeppingen",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1519,
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-heidenheim-svb-versicherungsbeteiligung-nr-5",
+      "source": "kreissparkasse-heidenheim",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "Anlage 1 S. 16 (PDF-S. 16) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,6 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1060,
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "Anlage 1 S. 16 (PDF-S. 16) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,6 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "Anlage 1 S. 16 (PDF-S. 16) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,6 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bonndorf-stuehlingen-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-bonndorf-stuehlingen",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 41 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1597,
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 41 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 41 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-rottweil-svb-versicherungsbeteiligung-nr-5",
+      "source": "kreissparkasse-rottweil",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung-Beteiligungs-GmbH Nr. 5, Stuttgart · 12,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1210,
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung-Beteiligungs-GmbH Nr. 5, Stuttgart · 12,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung-Beteiligungs-GmbH Nr. 5, Stuttgart · 12,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bodensee-svb-versicherungsbeteiligung-nr-4",
+      "source": "sparkasse-bodensee",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 60 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2010,
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 60 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 60 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-tuebingen-svb-versicherungsbeteiligung-nr-4",
+      "source": "kreissparkasse-tuebingen",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 18,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1850,
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 18,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 18,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-baden-baden-gaggenau",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1105,
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-baden-baden-gaggenau",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1627,
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-heidelberg-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-heidelberg",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1996,
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-heidelberg-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-heidelberg",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,12",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1112,
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,12",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,12",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-freiburg-noerdlicher-breisgau-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-freiburg-noerdlicher-breisgau",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-freiburg-2025",
+            "location": "PDF-S. 44 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,61 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1961,
+        "evidence": [
+          {
+            "source": "bw-freiburg-2025",
+            "location": "PDF-S. 44 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,61 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-freiburg-2025",
+            "location": "PDF-S. 44 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,61 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-engen-gottmadingen-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-engen-gottmadingen",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 15,83 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1583,
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 15,83 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 15,83 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hanauerland-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-hanauerland",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 12,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1250,
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 12,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 12,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hochrhein-svb-versicherungsbeteiligung-nr-5",
+      "source": "sparkasse-hochrhein",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1028,
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-buehl-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-buehl",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 14,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1458,
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 14,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 14,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hochschwarzwald-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-hochschwarzwald",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "S. 13 (PDF-S. 18) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,32 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1032,
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "S. 13 (PDF-S. 18) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,32 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "S. 13 (PDF-S. 18) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,32 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neckartal-odenwald-svb-versicherungsbeteiligung-nr-5",
+      "source": "sparkasse-neckartal-odenwald",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 11,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1130,
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 11,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 11,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-markgraeflerland-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-markgraeflerland",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 19 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 15,44 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1544,
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 19 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 15,44 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 19 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 15,44 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-loerrach-rheinfelden-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-loerrach-rheinfelden",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 26 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 18,12 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1812,
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 26 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 18,12 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 26 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 18,12 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kraichgau-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-kraichgau",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 12,1 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1210,
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 12,1 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 12,1 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kinzigtal-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-kinzigtal",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,23%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1023,
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,23%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,23%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kinzigtal-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-kinzigtal",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,77%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1577,
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,77%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,77%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-karlsruhe-svb-versicherungsbeteiligung-nr-1",
+      "source": "sparkasse-karlsruhe",
+      "target": "svb-versicherungsbeteiligung-nr-1",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,38 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1638,
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,38 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,38 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-karlsruhe-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-karlsruhe",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,64 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1064,
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,64 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,64 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-salem-heiligenberg-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-salem-heiligenberg",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 51 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 13,70",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1370,
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 51 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 13,70",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 51 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 13,70",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rastatt-gernsbach-svb-versicherungsbeteiligung-nr-7",
+      "source": "sparkasse-rastatt-gernsbach",
+      "target": "svb-versicherungsbeteiligung-nr-7",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 3514,
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-pfullendorf-messkirch-svb-versicherungsbeteiligung-nr-7",
+      "source": "sparkasse-pfullendorf-messkirch",
+      "target": "svb-versicherungsbeteiligung-nr-7",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 10,11 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1011,
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 10,11 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 10,11 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-pforzheim-calw-svb-versicherungsbeteiligung-nr-1",
+      "source": "sparkasse-pforzheim-calw",
+      "target": "svb-versicherungsbeteiligung-nr-1",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 48 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 24,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2497,
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 48 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 24,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 48 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 24,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-wolfach-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-wolfach",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 14,04 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1404,
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 14,04 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 14,04 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-wiesental-svb-versicherungsbeteiligung-nr-9",
+      "source": "sparkasse-wiesental",
+      "target": "svb-versicherungsbeteiligung-nr-9",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,92 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1192,
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,92 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 11,92 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-wiesental-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-wiesental",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 10,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1030,
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 10,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 10,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-tauberfranken-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-tauberfranken",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 10,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1000,
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 10,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 10,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-st-blasien-svb-versicherungsbeteiligung-nr-10",
+      "source": "sparkasse-st-blasien",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 36 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 11,06 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1106,
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 36 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 11,06 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 36 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 11,06 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svbw-sv-leben",
+      "source": "svbw",
+      "target": "sv-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,007",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
+      "note": {
+        "value": "2/26.771 vinkulierte Stückaktien; gedruckt 0,007 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,007",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvht-sv-leben",
+      "source": "sgvht",
+      "target": "sv-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,004",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
+      "note": {
+        "value": "1/26.771 vinkulierte Stückaktien; gedruckt 0,004 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,004",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svbw-sv-gebaeude",
+      "source": "svbw",
+      "target": "sv-gebaeude",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
+      "note": {
+        "value": "2/9.502.641 vinkulierte Stückaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sgvht-sv-gebaeude",
+      "source": "sgvht",
+      "target": "sv-gebaeude",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
+      "note": {
+        "value": "1/9.502.641 vinkulierte Stückaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
