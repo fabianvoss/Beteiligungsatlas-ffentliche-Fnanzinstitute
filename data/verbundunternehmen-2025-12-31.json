@@ -828,6 +828,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-assistance-partner-rolle",
+      "title": "assistance partner – Unternehmensprofil",
+      "publisher": "assistance partner GmbH & Co. KG",
+      "url": "https://www.assistancepartner.de/assistance-partner",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -4502,7 +4513,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Organisiert Pannen- und Unfallhilfe im Auftrag von Versicherern und Mobilitätsanbietern",
+        "evidence": [
+          {
+            "source": "funktion-assistance-partner-rolle",
+            "location": "assistance partner",
+            "extract": "Deutlich über 500 Partnerbetriebe sorgen mit mehr als 2.300 silbernen Einsatzfahrzeugen für mehr Sicherheit und schnelle Hilfe auf unseren Straßen und leisten Pannen- und Unfallhilfe vom Fahrrad bis zum 40-Tonner."
+          },
+          {
+            "source": "funktion-assistance-partner-rolle",
+            "location": "assistance partner",
+            "extract": "Im Auftrag und Namen renommierter Versicherungsunternehmen, großer Automobilhersteller und führender Mobilitätsanbieter sind wir täglich tausendfach"
+          }
+        ]
+      }
     },
     {
       "id": "assistance-partner-verwaltung",
@@ -4544,7 +4570,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin der assistance partner GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-assistance-partner-impressum",
+            "location": "Impressum",
+            "extract": "Komplementär: assistance partner Verwaltungs-GmbH, München"
+          }
+        ]
+      }
     },
     {
       "id": "ivv",

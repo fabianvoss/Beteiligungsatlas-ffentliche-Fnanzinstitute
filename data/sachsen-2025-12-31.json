@@ -366,6 +366,17 @@
       "retrieved": "2026-12-29",
       "to": null,
       "from": null
+    },
+    {
+      "id": "funktion-sn-mbg-aufgaben",
+      "title": "Aufgaben – MBG Sachsen",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Sachsen mbH",
+      "url": "https://mbg-sn.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1344,6 +1355,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Trägerin zweier sächsischer Sparkassen, bündelt deren Geschäftstätigkeit",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "PDF-S. 5 · 2.1 Öffentlicher/gesellschaftlicher Auftrag",
+            "extract": "Sie wurde im Jahr 2003 gegründet und bündelt die Geschäftstätigkeit von zwei regionalen Sparkassen (Ostsächsische Sparkasse Dresden und Sparkasse Mittelsachsen, kurz: SFG-Sparkassen)."
+          },
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "PDF-S. 5 · 2.1 Öffentlicher/gesellschaftlicher Auftrag",
+            "extract": "Die Verbundsparkassen befinden sich jeweils zu 100 Prozent in Trägerschaft der Sachsen-Finanzgruppe."
+          }
+        ]
       }
     },
     {
@@ -1371,6 +1397,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung der sächsischen Sparkassen an S.V. Holding AG",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %."
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München."
+          }
+        ]
       }
     },
     {
@@ -1396,6 +1437,16 @@
             "location": "Anhang · PDF-S. 43",
             "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Versicherungsholding für die beiden sächsischen Versicherer und SV pojišťovna",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Unter dem Dach der S.V. Holding AG (im weiteren Verlauf als SVH bezeichnet) bestehen die Sparkassen-Versicherung Sachsen Lebensversicherung AG (im weiteren Verlauf als SLS bezeichnet), die Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG (im weiteren Verlauf als SAS bezeichnet) und die SV pojišťovna a.s. (im weiteren Verlauf als SVP bezeichnet)."
           }
         ]
       }
@@ -1769,6 +1820,21 @@
             "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
             "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stille und direkte Beteiligungen zur Eigenkapitalstärkung sächsischer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-sn-mbg-aufgaben",
+            "location": "Profil · Aufgaben",
+            "extract": "Dazu übernehmen wir Beteiligungen an Start-ups sowie etablierten Unternehmen mit Sitz oder Investitionsort in Sachsen."
+          },
+          {
+            "source": "funktion-sn-mbg-aufgaben",
+            "location": "Was ist die Aufgabe der Mittelständische Beteiligungsgesellschaft Sachsen mbH (MBG)?",
+            "extract": "Die MBG übernimmt stille und/oder direkte Beteiligungen zur Verbesserung der Eigenmittelbasis für Existenzgründer und bestehende Unternehmen"
           }
         ]
       }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Schleswig-Holstein mit Trägern und Aktionären · Anteile am Stammkapital des SGVSH · IB.SH · öffentliche Versicherer mit Sitz in Kiel",
   "gaps": "In Schleswig-Holstein sind nachgeordnete Zweckverbände nur teilweise und mehrere Verbandssatzungen nicht gefunden.",
   "sources": [
@@ -433,8 +433,7 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
-    }
-,
+    },
     {
       "id": "zv-garding-spo-satzung-2014",
       "title": "Satzung für den Zweckverband Sparkasse Garding/Sankt Peter-Ording (Stand 1. August 2014)",
@@ -499,6 +498,17 @@
       "published": null,
       "retrieved": "2026-12-29",
       "from": "2024-08-30",
+      "to": null
+    },
+    {
+      "id": "funktion-sh-rendsburg-beteiligungen",
+      "title": "Eigenbetriebe & Städtische Beteiligungen – Rendsburg",
+      "publisher": "Stadt Rendsburg",
+      "url": "https://www.rendsburg.de/politik-verwaltung/stadtverwaltung/eigenbetriebe-staedtische-beteiligungen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
       "to": null
     }
   ],
@@ -2121,7 +2131,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Strom-, Gas-, Wasser- und Wärmeversorgung; Betrieb von Hallen- und Freibad",
+        "evidence": [
+          {
+            "source": "funktion-sh-rendsburg-beteiligungen",
+            "location": "Stadtwerke Rendsburg GmbH · Zweck des Unternehmens",
+            "extract": "Strom-, Gas-, Wasser- und Wärmeversorgung, Betrieb v. Hallen- u. Freibad"
+          }
+        ]
+      }
     },
     {
       "id": "wirtschaftsverein-bordesholmer-sparkasse",
@@ -2148,7 +2168,22 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Hält und verwaltet Anteile an der Bordesholmer Sparkasse AG; fördert die regionale kreditwirtschaftliche Versorgung",
+        "evidence": [
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "Der Verein nimmt seine Aufgabe durch das Halten und Verwalten der Anteile an der Bordesholmer Sparkasse AG wahr."
+          },
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "die angemessene und ausreichende Versorgung aller Bevölkerungskreise und insbesondere der mittelständischen Wirtschaft mit geld- und kreditwirtschaftlichen Leistungen"
+          }
+        ]
+      }
     },
     {
       "id": "ibsh",
@@ -2455,6 +2490,21 @@
             "source": "mbg-sh-impressum",
             "location": "Impressum · PDF-S. 1",
             "extract": "24103 Kiel"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stärkt das Eigenkapital schleswig-holsteinischer KMU durch Beteiligungskapital",
+        "evidence": [
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "MBG",
+            "extract": "Die Aufgabe der MBG besteht darin, die Eigenkapitalbasis der mittelständischen Unternehmen in Schleswig-Holstein zu stärken"
+          },
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "MBG",
+            "extract": "Die MBG beteiligt sich mit stillen und offenen Beteiligungen an kleinen und mittelständischen Unternehmen."
           }
         ]
       }
