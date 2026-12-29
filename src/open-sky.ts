@@ -113,8 +113,15 @@ export class Skies {
   private shape?: Sky & { upright: boolean };
   /** From close up all needs the same room, however large the whole sky is. */
   private near?: ReturnType<Skies["closeUp"]>;
-  /** The last one told. */
-  private last?: { narrow: boolean; sky: OpenSky };
+  /** The three most recently requested exact scales, including rotations.
+   * Keep the shared close-up geometry with each so that an earlier scale can
+   * be used again without recreating either the shape or the font rooms. */
+  private recent: {
+    shape: Sky & { upright: boolean };
+    narrow: boolean;
+    near?: ReturnType<Skies["closeUp"]>;
+    sky: OpenSky;
+  }[] = [];
 
   /** All institutions with all their relationships. */
   constructor(graph: Graph, measure: Measure) {
@@ -124,23 +131,42 @@ export class Skies {
 
   /** Measures all texts anew, once the font is there. */
   forget() {
-    this.near = this.last = undefined;
+    this.near = undefined;
+    this.recent = [];
   }
 
   for(screen: Screen): OpenSky {
     const upright = screen.width <= screen.height;
     if (this.shape?.upright !== upright) {
-      const shape = arrange(this.graph, upright ? 0.75 : 1.8, seat);
-      this.shape = { ...shape, upright };
-      this.forget();
+      this.shape = this.recent.find(({ shape }) => shape.upright === upright)
+        ?.shape ?? {
+        ...arrange(this.graph, upright ? 0.75 : 1.8, seat),
+        upright,
+      };
     }
+    const shape = this.shape;
     const { narrow } = screen;
-    if (this.last?.narrow !== narrow) this.forget();
     // Often the height of the map changes without the sky getting any larger.
-    const fit = this.fit(this.shape!, screen);
-    if (this.last?.sky.fit !== fit)
-      this.last = { narrow, sky: this.open(this.shape!, fit, narrow) };
-    return this.last!.sky;
+    // The physical scale matters, not a bucket of approximately equal fits.
+    const fit = this.fit(shape, screen);
+    const sameShape = (entry: (typeof this.recent)[number]) =>
+      entry.shape === shape && entry.narrow === narrow;
+    const index = this.recent.findIndex(
+      (entry) => sameShape(entry) && entry.sky.fit === fit,
+    );
+    if (index >= 0) {
+      const [entry] = this.recent.splice(index, 1);
+      this.recent.unshift(entry);
+      this.near = entry.near;
+      return entry.sky;
+    }
+    this.near = this.recent.find(
+      (entry) => sameShape(entry) && entry.near,
+    )?.near;
+    const sky = this.open(shape, fit, narrow);
+    this.recent.unshift({ shape, narrow, sky, near: this.near });
+    this.recent.splice(3);
+    return sky;
   }
 
   private get few() {
