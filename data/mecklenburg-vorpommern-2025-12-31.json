@@ -301,6 +301,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitz-zv-ospa-satzung-2014",
+      "title": "Verbandssatzung des Sparkassenzweckverbandes für die OstseeSparkasse Rostock",
+      "publisher": "Hansestadt Rostock",
+      "url": "https://rathaus.rostock.de/sixcms/media.php/rostock_01.a.11071.de/datei/20140924.pdf",
+      "version": "2014-05-19",
+      "published": "2014-09-24",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -753,6 +764,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rostock",
+        "evidence": [
+          {
+            "source": "sitz-zv-ospa-satzung-2014",
+            "location": "§ 1 Abs. 2 · Städtischer Anzeiger vom 24.09.2014 · PDF-S. 9",
+            "extract": "Er hat seinen Sitz in der Hansestadt Rostock."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "function": {

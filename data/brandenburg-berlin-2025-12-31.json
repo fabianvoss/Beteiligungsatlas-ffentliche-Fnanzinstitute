@@ -322,6 +322,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitz-zv-mbs-tf-mitgliedschaftsbericht-2017",
+      "title": "Übersicht der Mitgliedschaften des Landkreises Teltow-Fläming",
+      "publisher": "Landkreis Teltow-Fläming",
+      "url": "https://sitzungsdienst.teltow-flaeming.de/buergerinfo/getfile.asp?id=63265&type=do",
+      "version": "2017-01-26",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitz-zv-mbs-behoerdenverzeichnis-2025",
+      "title": "Behördenverzeichnis: Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam",
+      "publisher": "Land Brandenburg",
+      "url": "https://service.brandenburg.de/service/de/adressen/behoerdenverzeichnis/ansicht/~12-121463018381256-85-zweckverband-fuer-die-mittelbrandenburgische-sparkasse-in-potsdam",
+      "version": "2025-12-15",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -891,6 +913,23 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "sitz-zv-mbs-tf-mitgliedschaftsbericht-2017",
+            "location": "Mitgliedschaftsübersicht · PDF-S. 1 · Stand 26.01.2017",
+            "extract": "Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam Sitz: Potsdam",
+            "asOf": "2017-01-26"
+          },
+          {
+            "source": "sitz-zv-mbs-behoerdenverzeichnis-2025",
+            "location": "Standort · PLZ Ort · Zuletzt aktualisiert: 15.12.2025",
+            "extract": "Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam […] 14478 Potsdam",
+            "asOf": "2025-12-15"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {

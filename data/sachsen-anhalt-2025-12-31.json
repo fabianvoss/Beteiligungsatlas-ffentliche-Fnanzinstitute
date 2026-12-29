@@ -344,6 +344,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitz-zv-magdeburg-satzung-2023",
+      "title": "Verbandssatzung des Sparkassenzweckverbandes für die Sparkasse MagdeBurg",
+      "publisher": "Landeshauptstadt Magdeburg",
+      "url": "https://www.magdeburg.de/PDF/Amtsblatt_03_2024.PDF?Ext=PDF&ObjID=19419&ObjLa=1&ObjSvrID=698&WTR=1&_ts=1707988931",
+      "version": "2023-12-01",
+      "published": "2024-02-16",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1189,6 +1200,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Magdeburg",
+        "evidence": [
+          {
+            "source": "sitz-zv-magdeburg-satzung-2023",
+            "location": "§ 1 Abs. 3 · Amtsblatt Nr. 03/2024 S. 96 · PDF-S. 31",
+            "extract": "Er hat seinen Sitz in der Landeshauptstadt Magdeburg."
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {
