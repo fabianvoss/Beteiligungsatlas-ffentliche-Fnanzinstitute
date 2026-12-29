@@ -232,7 +232,19 @@ export function layoutWay(
   /** Beside its symbol on an upright screen, below it on a wide one. */
   const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
 
-  function solve(level: Map<string, number>, apart: number) {
+  const extents = nodes.map(({ radius, width, height }) =>
+    ([0, 1, 2, 3] as const).map((side) => {
+      const name = nameBox({ x: 0, y: 0 }, side, radius, width, height);
+      return {
+        left: Math.max(-name.left, radius + 6),
+        right: Math.max(name.right, radius + 6),
+        top: Math.max(-name.top, radius + 6),
+        bottom: Math.max(name.bottom, radius + 6),
+      };
+    }),
+  );
+
+  function solve(level: Map<string, number>, apart: number, fit = false) {
     const along = ids.map((id) => level.get(id)! * step);
     const first = start(ids, edges, level);
     const state: State = {
@@ -257,11 +269,40 @@ export function layoutWay(
     /** Gives up as soon as it is no better than `most`. */
     const cost = ({ across, sides }: State, most = Infinity) => {
       let sum = 0;
+      let scale = zoom;
+      if (fit) {
+        const xs = down ? across : along,
+          ys = down ? along : across;
+        const xMin = Math.min(...xs),
+          xMax = Math.max(...xs);
+        const yMin = Math.min(...ys),
+          yMax = Math.max(...ys);
+        let l = 0,
+          r = 0,
+          t = 0,
+          b = 0;
+        for (let i = 0; i < n; i++) {
+          const e = extents[i][sides[i]];
+          l = Math.max(l, xMin - xs[i] + e.left);
+          r = Math.max(r, xs[i] + e.right - xMax);
+          t = Math.max(t, yMin - ys[i] + e.top);
+          b = Math.max(b, ys[i] + e.bottom - yMax);
+        }
+        scale = Math.max(
+          0.2,
+          Math.min(
+            1,
+            (area.width - 10 - l - r) / Math.max(1, xMax - xMin),
+            (area.height - 10 - t - b) / Math.max(1, yMax - yMin),
+          ),
+        );
+      }
+      if (fit) sum += (1 / scale - 1) * 900;
       for (let i = 0; i < n; i++) {
         const p = points[i];
         const { radius, width, height } = nodes[i];
-        p.x = (down ? across[i] : along[i]) * zoom;
-        p.y = (down ? along[i] : across[i]) * zoom;
+        p.x = (down ? across[i] : along[i]) * scale;
+        p.y = (down ? along[i] : across[i]) * scale;
         symbols[i] = {
           left: p.x - radius,
           right: p.x + radius,
@@ -332,6 +373,12 @@ export function layoutWay(
           if (crossing(a, b, points[g], points[u])) sum += 170;
         }
       }
+      if (fit && sum < most) {
+        const places = new Map(
+          ids.map((id, i) => [id, { ...points[i], side: sides[i] }]),
+        );
+        sum += flawsOf(places, nodes, edges).length * 1000;
+      }
       return sum;
     };
 
@@ -393,39 +440,85 @@ export function layoutWay(
     return { state, along, best };
   }
 
-  let found: (WayLayout & { cost: number }) | undefined;
+  let found:
+    | (WayLayout & {
+        cost: number;
+        faults: number;
+        mapFaults: number;
+        tooFar: number;
+      })
+    | undefined;
   const tried = new Set<string>();
-  for (const most of [Infinity, 3, 2, 1])
-    for (const late of [false, true]) {
-      const early = levelsOf(ids, edges, late);
-      const level = most === Infinity ? early : spread(early, most);
-      const key = ids.map((id) => level.get(id)).join();
-      if (tried.has(key)) continue;
-      tried.add(key);
-      // From another start a long way finds another arrangement.
-      const { state, along, best } = [1, 0.5, 1.6]
-        .slice(0, most === Infinity && new Set(level.values()).size > 6 ? 3 : 1)
-        .map((apart) => solve(level, apart))
-        .reduce((a, b) => (b.best < a.best ? b : a));
-      const places = new Map(
-        [...ids.keys()]
-          .sort(
-            (a, b) => along[a] - along[b] || state.across[a] - state.across[b],
+  for (const fit of [false, true]) {
+    if (
+      found &&
+      (n > 14 ||
+        (found.mapFaults === 0 && found.faults === 0 && found.zoom >= 0.44))
+    )
+      break;
+    tried.clear();
+    for (const most of [Infinity, 3, 2, 1])
+      for (const late of [false, true]) {
+        const early = levelsOf(ids, edges, late);
+        const level = most === Infinity ? early : spread(early, most);
+        const key = ids.map((id) => level.get(id)).join();
+        if (tried.has(key)) continue;
+        tried.add(key);
+        // From another start a long way finds another arrangement.
+        const { state, along, best } = [1, 0.5, 1.6]
+          .slice(
+            0,
+            fit || (most === Infinity && new Set(level.values()).size > 6)
+              ? 3
+              : 1,
           )
-          .map((i) => [
-            ids[i],
-            {
-              x: down ? state.across[i] : along[i],
-              y: down ? along[i] : state.across[i],
-              side: state.sides[i],
-            },
-          ]),
-      );
-      const layout = grown(places);
-      const cost = best + (1 / layout.zoom - 1) * 900;
-      if (!found || cost < found.cost) found = { ...layout, cost };
-    }
-  const { cost: _, ...layout } = found!;
+          .map((apart) => solve(level, apart, fit))
+          .reduce((a, b) => (b.best < a.best ? b : a));
+        const places = new Map(
+          [...ids.keys()]
+            .sort(
+              (a, b) =>
+                along[a] - along[b] || state.across[a] - state.across[b],
+            )
+            .map((i) => [
+              ids[i],
+              {
+                x: down ? state.across[i] : along[i],
+                y: down ? along[i] : state.across[i],
+                side: state.sides[i],
+              },
+            ]),
+        );
+        const layout = grown(places);
+        const cost = best + (1 / layout.zoom - 1) * 900;
+        const mapFaults = flawsOf(layout.places, nodes, edges).length;
+        const faults =
+          layout.zoom === 1
+            ? mapFaults
+            : flawsOf(displayedPlaces(layout), nodes, edges).length;
+        const tooFar = layout.zoom < 0.44 ? 1 : 0;
+        // Preserve the original full-size geometry guarantee as well as the
+        // displayed one. Among equally sound candidates, prefer the existing
+        // cost rule.
+        if (
+          !found ||
+          mapFaults < found.mapFaults ||
+          (mapFaults === found.mapFaults &&
+            (tooFar < found.tooFar ||
+              (tooFar === found.tooFar &&
+                (faults < found.faults ||
+                  (faults === found.faults && cost < found.cost)))))
+        )
+          found = { ...layout, cost, faults, mapFaults, tooFar };
+      }
+  }
+  const {
+    cost: _,
+    faults: __,
+    mapFaults: ___,
+    tooFar: ____,
+    ...layout
+  } = found!;
   return layout;
 
   /** Larger, until every figure has its place too. */
@@ -516,25 +609,48 @@ function measured(
   box.top = middle.top - top;
   box.bottom = middle.bottom + bottom;
   const margin = 5;
-  const zoom = Math.min(
-    1,
-    (area.width - 2 * margin - left - right) /
-      Math.max(1, middle.right - middle.left),
-    (area.height - 2 * margin - top - bottom) /
-      Math.max(1, middle.bottom - middle.top),
+  const zoom = Math.max(
+    0.2,
+    Math.min(
+      1,
+      (area.width - 2 * margin - left - right) /
+        Math.max(1, middle.right - middle.left),
+      (area.height - 2 * margin - top - bottom) /
+        Math.max(1, middle.bottom - middle.top),
+    ),
   );
+  // Centre on the actual displayed extents. A name that is still inside
+  // the outermost points at zoom 1 can project beyond them when zoomed out.
+  let l = Infinity,
+    r = -Infinity,
+    t = Infinity,
+    b = -Infinity;
+  for (const { id, radius, width, height } of nodes) {
+    const p = places.get(id)!;
+    const x = p.x * zoom,
+      y = p.y * zoom;
+    const name = nameBox({ x, y }, p.side, radius, width, height);
+    l = Math.min(l, name.left, x - radius - 6);
+    r = Math.max(r, name.right, x + radius + 6);
+    t = Math.min(t, name.top, y - radius - 6);
+    b = Math.max(b, name.bottom, y + radius + 6);
+  }
   return {
     places,
     box,
-    zoom: Math.max(0.2, zoom),
-    middle: {
-      x: (middle.left + middle.right) / 2 + (right - left) / 2 / zoom,
-      y: (middle.top + middle.bottom) / 2 + (bottom - top) / 2 / zoom,
-    },
+    zoom,
+    middle: { x: (l + r) / 2 / zoom, y: (t + b) / 2 / zoom },
   };
 }
 
-/** What stands in the way of another at zoom 1. */
+/** Physical signs, names, figures do not shrink with the positions. */
+function displayedPlaces({ places, zoom }: WayLayout): WayLayout["places"] {
+  return new Map(
+    [...places].map(([id, p]) => [id, { ...p, x: p.x * zoom, y: p.y * zoom }]),
+  );
+}
+
+/** What stands in the way of another at the given positions. */
 function flawsOf(
   places: WayLayout["places"],
   nodes: WayNode[],

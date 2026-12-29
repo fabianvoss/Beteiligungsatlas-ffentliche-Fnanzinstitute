@@ -167,6 +167,23 @@ function inside(way: Arranged, screen: Screen) {
   );
 }
 
+/** Geometry at the actual opening zoom: names and symbols keep their size. */
+function displayed(way: Arranged): Arranged {
+  return {
+    ...way,
+    places: new Map(
+      [...way.places].map(([id, p]) => [
+        id,
+        {
+          ...p,
+          x: (p.x - way.middle.x) * way.zoom,
+          y: (p.y - way.middle.y) * way.zoom,
+        },
+      ]),
+    ),
+  };
+}
+
 /** How often two lines cross that share no end. */
 function crossings({ edges, places }: Pick<Arranged, "edges" | "places">) {
   const turn = (a: Point, b: Point, c: Point) =>
@@ -355,4 +372,51 @@ test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat kei
     assert.deepEqual(flaws(arranged, screen), [], name);
     assert.equal(crossings(arranged), 0, name);
   }
+});
+
+test("Ein verzweigter Weg bleibt bei der angezeigten Nähe lesbar", () => {
+  const members = [
+    "Handwerk",
+    "Handel",
+    "Industrie Verkehr Gastgewerbe",
+    "Freie Berufe",
+    "Gartenbau",
+  ];
+  const steps = [
+    { from: "A", to: "Z", figure: "10,00 %" },
+    ...members.flatMap((id) => [
+      { from: "A", to: id, figure: "10,00 %" },
+      { from: id, to: "B", figure: "offen" },
+    ]),
+    { from: "B", to: "Z", figure: "offen" },
+  ];
+  const way = arrange(steps, phone, (id) =>
+    id === "B"
+      ? "Bürgschaftsbank Testland-West"
+      : id === "Z"
+        ? "Beteiligung Testland-West"
+        : id === "A"
+          ? "Bank"
+          : "KGG " + id + " BW",
+  );
+  assert.deepEqual(flaws(way, phone), []);
+  assert.deepEqual(flaws(displayed(way), phone), []);
+  assert.ok(way.zoom >= 0.44, "zu weit weg");
+  assert.ok(inside(way, phone), "nicht ganz im Bild");
+});
+
+test("Auch bei der kleinsten Nähe liegt der Weg mittig", () => {
+  const way = arrange(chain(30), phone, (id) =>
+    id === "n0" ? "Ein ungewöhnlich langer Name" : id,
+  );
+  assert.equal(way.zoom, 0.2);
+  const boxes = boxesOf(displayed(way), phone.symbol).flatMap(
+    ({ sign, name }) => [sign, name],
+  );
+  const left = Math.min(...boxes.map((b) => b.left)),
+    right = Math.max(...boxes.map((b) => b.right));
+  const top = Math.min(...boxes.map((b) => b.top)),
+    bottom = Math.max(...boxes.map((b) => b.bottom));
+  assert.ok(Math.abs(left + right) <= 6, "nicht horizontal zentriert");
+  assert.ok(Math.abs(top + bottom) <= 6, "nicht vertikal zentriert");
 });
