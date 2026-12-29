@@ -18,8 +18,8 @@ const incomingCapital = (target: string) =>
   );
 
 test("Verbundunternehmen: neue Identitäten sind eindeutig und nur im aktuellen Stand", () => {
-  assert.equal(data.institutions.length, 59);
-  assert.equal(data.relationships.length, 150);
+  assert.equal(data.institutions.length, 68);
+  assert.equal(data.relationships.length, 163);
   for (const i of data.institutions) {
     assert.equal(
       atlas.graph.institutions.filter((e) => e.id === i.id).length,
@@ -133,5 +133,45 @@ test("Gemeinsame Gesellschaften: unmittelbare Quoten und getrennte kumulierte Pf
   assert.deepEqual(
     Object.values(oev).sort((a, b) => (a ?? 0) - (b ?? 0)),
     [null, null, null, 193, 419, 700, 966, 981, 1554],
+  );
+});
+
+test("Schlussnachtrag: direkte Quoten, zeitlich offene und gruppenbezogene Angaben getrennt", () => {
+  for (const [s, t, bp] of [
+    ["dekabank", "s-broker", 10000],
+    ["dekabank", "swiat", 3050],
+    ["lbbw", "swiat", 3050],
+    ["bsk1818", "s-servicepartner-deutschland", 4500],
+    ["bsk1818", "s-servicepartner-berlin", 7000],
+    ["s-servicepartner-deutschland", "s-servicepartner-berlin", 3000],
+    ["svb", "s-schufa-pooling", 418],
+    ["svb", "schufa-holding", 3],
+    ["bsk1818", "schufa-holding", 539],
+  ] as const)
+    assert.equal(r(s, t).bp, bp, s + " → " + t);
+  assert.equal(share("bsk1818", "s-servicepartner-berlin").total.bp, 8350);
+  assert.equal(
+    share("bsk1818", "s-servicepartner-berlin").paths.filter((p) => p.counted)
+      .length,
+    2,
+  );
+  assert.equal(atlas.profile("s-schufa-pooling").capital?.value, 66091700n);
+  assert.equal(atlas.profile("schufa-holding").capital?.value, 541087600n);
+  for (const [s, t] of [
+    ["finanz-informatik", "finmas"],
+    ["hypoport", "finmas"],
+    ["sparkasse-dortmund", "s-schufa-pooling"],
+  ] as const)
+    assert.equal(share(s, t).direct.state, "offen", s + " → " + t);
+  assert.ok(
+    !atlas.graph.relationships.some(
+      (e) =>
+        e.id === "dekabank-s-broker-management" ||
+        e.id === "s-broker-management-s-broker" ||
+        e.id === "s-schufa-pooling-schufa-holding",
+    ),
+  );
+  assert.ok(
+    data.relationships.some((e) => e.id === "s-broker-management-s-broker"),
   );
 });

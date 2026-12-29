@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister; P4f abschließender gemeinsamer Versicherungsdienstleister-Abgleich",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: sechs belegte unmittelbare Anteile zusammen 48,13 %; drei Halter laut undatierter Liste ohne aktuelle unmittelbare Stichtagsquote. VKB 23,25 % und Provinzial Holding 28,41 % schließen zugerechnete Anteile ein; keine zusätzliche Quote oder Restquote abgeleitet. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen. ivv: fünf in undatierter Verbundtabelle genannte Halter, genaue unmittelbare Stichtagsquoten offen; LH 95,89 % zusammengefasst. ÖVX und idf: aktuelle Gruppenquoten 50/50 belegt, unmittelbarer Rechtsträger bzw. isolierte Stichtagsquote teilweise offen. S-VM: SV Informatik 20 %, SLS 5 % belegt; VKB40, PH20 und LH15 als veröffentlichter Kontext mit ungeklärter unmittelbarer Zuordnung. Kein Restansatz.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister; P4f abschließender gemeinsamer Versicherungsdienstleister-Abgleich; begrenzter Schlussnachtrag nach Gesamtprüfung (fünf bereits abgegrenzte Kandidatengruppen)",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: sechs belegte unmittelbare Anteile zusammen 48,13 %; drei Halter laut undatierter Liste ohne aktuelle unmittelbare Stichtagsquote. VKB 23,25 % und Provinzial Holding 28,41 % schließen zugerechnete Anteile ein; keine zusätzliche Quote oder Restquote abgeleitet. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen. ivv: fünf in undatierter Verbundtabelle genannte Halter, genaue unmittelbare Stichtagsquoten offen; LH 95,89 % zusammengefasst. ÖVX und idf: aktuelle Gruppenquoten 50/50 belegt, unmittelbarer Rechtsträger bzw. isolierte Stichtagsquote teilweise offen. S-VM: SV Informatik 20 %, SLS 5 % belegt; VKB40, PH20 und LH15 als veröffentlichter Kontext mit ungeklärter unmittelbarer Zuordnung. Kein Restansatz. Schlussnachtrag: S Broker Management AG 100 % mittelbar bei Deka, genauer unmittelbarer Inhaber und taggenauer Komplementärnachweis offen. SWIAT Deka und LBBW je 30,50 %; zwei weitere Gesellschafter in September-2025-Meldung genannt, Rechtsinhaberschaft/Einzelquoten zum Stichtag offen. S-Servicepartner Deutschland 45,00 % gerundet (45 % minus ein Anteil), Rest offen; S-Servicepartner Berlin am Stichtag 70/30, danach 100 % BSK. FINMAS gesetzte Gemeinschaftspartner, 50/50 2020 sowie 2025 Hypoport-Konzernquote 50 %; unmittelbare Stichtagsquoten offen. S-SCHUFA Pooling und SCHUFA Holding getrennt, unmittelbare Poolingquote Dortmund und weitere Halter offen; keine vermutete Kante zwischen den Gesellschaften.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -682,6 +682,116 @@
       "url": "https://www.voev.de/site/assets/files/2346/20241108_pm_beteiligung_inverso.pdf",
       "version": "2024-11-08",
       "published": "2024-11-08",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-sbroker-profil",
+      "title": "Über uns: Wer wir sind und was wir bieten",
+      "publisher": "S Broker AG & Co. KG",
+      "url": "https://www.sbroker.de/s-broker/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-sbroker-bundesbank-2025",
+      "title": "Verzeichnis der Kreditinstitute und ihrer Verbände 2025",
+      "publisher": "Deutsche Bundesbank",
+      "url": "https://www.bundesbank.de/resource/blob/955792/0eb627df62838910555d41f6f1bc14ce/472B63F073F071307366337C94F8C870/verzeichnis-der-kreditinstitute-und-ihrer-verbaende-2025-data.pdf",
+      "version": "2025-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-swiat-pm-2025",
+      "title": "Regulated Layer One launch press release (29 September 2025)",
+      "publisher": "SWIAT GmbH",
+      "url": "https://www.swiat.io/media/2025-09-26_final_ver-_-_rl1_press_release_for_29-sept.pdf",
+      "version": "2025-09-29",
+      "published": "2025-09-29",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-swiat-kfw-pm-2025",
+      "title": "Regulated Layer One (29. September 2025)",
+      "publisher": "KfW",
+      "url": "https://www.kfw.de/%C3%9Cber-die-KfW/Newsroom/Aktuelles/News-Details_864832.html",
+      "version": "2025-09-29",
+      "published": "2025-09-29",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-finmas-hypoport-ja-2025",
+      "title": "Hypoport SE annual report for 2025",
+      "publisher": "Hypoport SE",
+      "url": "https://www.hypoport.com/wp-content/uploads/2026/03/Hypoport-2025-Q4-Annual-report-English.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-finmas-hypoport-pm-2020",
+      "title": "Finanz Informatik acquires Ostdeutscher Sparkassenverband’s equity investment in FINMAS",
+      "publisher": "Hypoport SE",
+      "url": "https://www.hypoport.com/wp-content/uploads/2020/06/20200604-Hypoport-PR-New-Partner-Finmas.pdf",
+      "version": "2020-06-04",
+      "published": "2020-06-04",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-finmas-profil",
+      "title": "Plattformökonomie Sparkasse",
+      "publisher": "Finmas GmbH",
+      "url": "https://finmas.de/plattformoekonomie-sparkasse/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-finmas-fi-profil",
+      "title": "Die FI-Gruppe",
+      "publisher": "Finanz Informatik GmbH & Co. KG",
+      "url": "https://www.f-i.de/unternehmen/das-sind-wir/die-fi-gruppe",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-finmas-esg-2025",
+      "title": "Hypoport SE non-financial report 2025",
+      "publisher": "Hypoport SE",
+      "url": "https://www.hypoport.com/wp-content/uploads/2026/03/ESG-Bericht_2025_ENG_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-pooling-dortmund-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "Sparkasse Dortmund",
+      "url": "https://www.sparkasse-dortmund.de/content/dam/myif/spk-dortmund/work/dokumente/pdf/allgemein/jahresabschluss-2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
@@ -4698,6 +4808,563 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "s-broker",
+      "short": "S Broker",
+      "name": "S Broker AG & Co. KG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Anhang · Aufstellung gemäß § 285 Nr. 11 HGB · Anteile an verbundenen Unternehmen",
+          "extract": "S Broker AG & Co. KG, Wiesbaden 7) · 100,00 · 69.670,8 · –14.377,9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-sbroker-bundesbank-2025",
+          "location": "S. 51 (PDF-S. 53) · Kreditinstitute",
+          "extract": "S Broker AG & Co. KG · 65203 Wiesbaden",
+          "asOf": "2025-01-01"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-sbroker-profil",
+          "location": "Das ist der S Broker",
+          "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft: Einzige Kommanditistin ist die DekaBank Deutsche Girozentrale Anstalt des öffentlichen Rechts (100%)."
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 295 (PDF-S. 296) · Fußnote 1–7",
+          "extract": "Wenn nicht anders vermerkt, entstammen die Angaben den Jahresabschlüssen per 31. Dezember 2024.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "AG & Co. KG",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Anhang · Aufstellung gemäß § 285 Nr. 11 HGB · Anteile an verbundenen Unternehmen",
+            "extract": "S Broker AG & Co. KG, Wiesbaden 7) · 100,00 · 69.670,8 · –14.377,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Anhang · Aufstellung gemäß § 285 Nr. 11 HGB · Anteile an verbundenen Unternehmen",
+            "extract": "S Broker AG & Co. KG, Wiesbaden 7) · 100,00 · 69.670,8 · –14.377,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig",
+      "function": {
+        "value": "Online-Broker der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-sbroker-profil",
+            "location": "Das ist der S Broker",
+            "extract": "Der S Broker ist der Online-Broker der Sparkassen-Finanzgruppe und ein Tochterunternehmen der DekaBank, dem Wertpapierhaus der Sparkassen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-broker-management",
+      "short": "S Broker Management",
+      "name": "S Broker Management AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Mittelbare Anteile an verbundenen Unternehmen",
+          "extract": "S Broker Management AG, Wiesbaden · 100,00 · 1.070,8 · 314,0",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-sbroker-profil",
+          "location": "Das ist der S Broker",
+          "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft: Einzige Kommanditistin ist die DekaBank Deutsche Girozentrale Anstalt des öffentlichen Rechts (100%)."
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 486 (PDF-S. 486) · S Broker AG & Co. KG · Geschäftsführung",
+          "extract": "S Broker Management AG",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 295 (PDF-S. 296) · Fußnote 1–7",
+          "extract": "Wenn nicht anders vermerkt, entstammen die Angaben den Jahresabschlüssen per 31. Dezember 2024.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Mittelbare Anteile an verbundenen Unternehmen",
+            "extract": "S Broker Management AG, Wiesbaden · 100,00 · 1.070,8 · 314,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Mittelbare Anteile an verbundenen Unternehmen",
+            "extract": "S Broker Management AG, Wiesbaden · 100,00 · 1.070,8 · 314,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "swiat",
+      "short": "SWIAT",
+      "name": "SWIAT GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Beteiligungen",
+          "extract": "SWIAT GmbH, Frankfurt am Main · 30,50 · 5.487,3 · –3.814,2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 47 (PDF-S. 47) · Anteilsbesitz · Nr. 143",
+          "extract": "SWIAT GmbH 27 · Frankfurt am Main · 30,50 · EUR · 9.301,51 · – 4.660,09",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-swiat-pm-2025",
+          "location": "PDF-S. 4 · About SWIAT GmbH",
+          "extract": "SWIAT shareholders are DekaBank, LBBW, SC Ventures (Standard Chartered Bank) and the fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "verbund-swiat-kfw-pm-2025",
+          "location": "Über SWIAT",
+          "extract": "Gesellschafter von SWIAT sind die DekaBank, LBBW, SC Ventures (Standard Chartered Bank) sowie das Fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 295 (PDF-S. 296) · Fußnote 1–7",
+          "extract": "Wenn nicht anders vermerkt, entstammen die Angaben den Jahresabschlüssen per 31. Dezember 2024.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 50 (PDF-S. 50) · Fußnote 27",
+          "extract": "Die Angaben basieren auf dem letzten vorliegenden Jahresabschluss per 31.12.2023.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Beteiligungen",
+            "extract": "SWIAT GmbH, Frankfurt am Main · 30,50 · 5.487,3 · –3.814,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Beteiligungen",
+            "extract": "SWIAT GmbH, Frankfurt am Main · 30,50 · 5.487,3 · –3.814,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Gemeinsame Tokenisierungsplattform für Finanzmarktinfrastruktur",
+        "evidence": [
+          {
+            "source": "verbund-deka-gruppe-gb-2025",
+            "location": "PDF-S. 23 · Geschäftsmodell",
+            "extract": "SWIAT ist eine Blockchain-basierte dezentrale Finanzinfrastruktur.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-servicepartner-deutschland",
+      "short": "S-Servicepartner Deutschland",
+      "name": "S-Servicepartner Deutschland GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 28",
+          "extract": "S-Servicepartner Deutschland GmbH, Berlin 4) · 45,00 · 8.903 · 1.135",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "An letztgenannter ist die BSK mit 45 % minus einem Anteil beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "Anteile wurden von der BSK zum 01. Januar 2026 erworben. Seitdem hält die BSK alle Anteile an der Gesellschaft."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 28",
+            "extract": "S-Servicepartner Deutschland GmbH, Berlin 4) · 45,00 · 8.903 · 1.135",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 28",
+            "extract": "S-Servicepartner Deutschland GmbH, Berlin 4) · 45,00 · 8.903 · 1.135",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "s-servicepartner-berlin",
+      "short": "S-Servicepartner Berlin",
+      "name": "S-Servicepartner Berlin GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 6",
+          "extract": "S-Servicepartner Berlin GmbH, Berlin 1) 4) · 70,00 · 2.100 · 0",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 8 · Lagebericht",
+          "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK. Weitere 30 % wurden von der S-Servicepartner Deutschland GmbH gehalten.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "Anteile wurden von der BSK zum 01. Januar 2026 erworben. Seitdem hält die BSK alle Anteile an der Gesellschaft."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 6",
+            "extract": "S-Servicepartner Berlin GmbH, Berlin 1) 4) · 70,00 · 2.100 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 6",
+            "extract": "S-Servicepartner Berlin GmbH, Berlin 1) 4) · 70,00 · 2.100 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
+    },
+    {
+      "id": "finmas",
+      "short": "FINMAS",
+      "name": "FINMAS GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "PDF-S. 37 · Joint ventures",
+          "extract": "FINMAS GmbH, Berlin · 50.00 · 50.00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "S. 10 (PDF-S. 6) · Group management report",
+          "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, the central IT service provider and digitalisation partner of the Savings Banks Finance Group, digitalises and connects the savings banks’ property related services by using the segment’s platforms.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Finanz Informatik GmbH & Co. KG (FI), which is the central IT service provider in the Savings Banks Finance Group, is acquiring OSV’s 50 per cent stake in FINMAS.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Hypoport continues to hold the other 50 per cent of the shares in the joint venture.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-profil",
+          "location": "Struktur",
+          "extract": "Finmas ist ein Joint Venture der Finanz Informatik und der Hypoport SE."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "PDF-S. 37 · Joint ventures",
+            "extract": "FINMAS GmbH, Berlin · 50.00 · 50.00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "PDF-S. 37 · Joint ventures",
+            "extract": "FINMAS GmbH, Berlin · 50.00 · 50.00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Zentraler digitaler Finanzmarktplatz für die Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-finmas-fi-profil",
+            "location": "FINMAS GmbH",
+            "extract": "Digitale Finanzmarktplätze für Baufinanzierungen und Ratenkredite für die Mitglieder der Sparkassen-Finanzgruppe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hypoport",
+      "short": "Hypoport",
+      "name": "Hypoport SE",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "PDF-S. 35 · Legal and economic background",
+          "extract": "Hypoport SE (hereinafter also referred to as Hypoport), with its registered office in Lübeck, Germany, is entered in the commercial register of the Local Court (Amtsgericht) of Lübeck under number HRB 19859 HL.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Hypoport continues to hold the other 50 per cent of the shares in the joint venture.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-profil",
+          "location": "Struktur",
+          "extract": "Finmas ist ein Joint Venture der Finanz Informatik und der Hypoport SE."
+        }
+      ],
+      "form": {
+        "value": "SE",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "PDF-S. 35 · Legal and economic background",
+            "extract": "Hypoport SE (hereinafter also referred to as Hypoport), with its registered office in Lübeck, Germany, is entered in the commercial register of the Local Court (Amtsgericht) of Lübeck under number HRB 19859 HL.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Lübeck",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "PDF-S. 35 · Legal and economic background",
+            "extract": "Hypoport SE (hereinafter also referred to as Hypoport), with its registered office in Lübeck, Germany, is entered in the commercial register of the Local Court (Amtsgericht) of Lübeck under number HRB 19859 HL.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "s-schufa-pooling",
+      "short": "S-SCHUFA Pooling",
+      "name": "S-SCHUFA Poolinggesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-pooling-dortmund-2025",
+          "location": "PDF-S. 14 · Lagebericht",
+          "extract": "24,4 Mio. EUR (7,9 %) auf die Beteiligung an der S-SCHUFA Poolinggesellschaft mbH & Co. KG",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "66091700",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "schufa-holding",
+      "short": "SCHUFA Holding",
+      "name": "SCHUFA Holding AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 102 · Anteilsbesitz · Nr. 30",
+          "extract": "SCHUFA Holding AG, Wiesbaden 4) · 5,39 · 164.900 · 54.826",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Wiesbaden",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "541087600",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominalkapital",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -8425,6 +9092,347 @@
         "evidence": []
       },
       "open": "Eigene Liste umfasst abhängige Gesellschaften; unmittelbarer Anteil nicht isoliert belegt."
+    },
+    {
+      "id": "dekabank-s-broker",
+      "source": "dekabank",
+      "target": "s-broker",
+      "context": [
+        {
+          "source": "verbund-sbroker-profil",
+          "location": "Das ist der S Broker",
+          "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft: Einzige Kommanditistin ist die DekaBank Deutsche Girozentrale Anstalt des öffentlichen Rechts (100%)."
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 295 (PDF-S. 296) · Fußnote 1–7",
+          "extract": "Wenn nicht anders vermerkt, entstammen die Angaben den Jahresabschlüssen per 31. Dezember 2024.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Anhang · Aufstellung gemäß § 285 Nr. 11 HGB · Anteile an verbundenen Unternehmen",
+            "extract": "S Broker AG & Co. KG, Wiesbaden 7) · 100,00 · 69.670,8 · –14.377,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-broker-management-s-broker",
+      "source": "s-broker-management",
+      "target": "s-broker",
+      "context": [
+        {
+          "source": "verbund-sbroker-profil",
+          "location": "Das ist der S Broker",
+          "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft: Einzige Kommanditistin ist die DekaBank Deutsche Girozentrale Anstalt des öffentlichen Rechts (100%)."
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 486 (PDF-S. 486) · S Broker AG & Co. KG · Geschäftsführung",
+          "extract": "S Broker Management AG",
+          "asOf": "2026-03-01"
+        }
+      ],
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": []
+      },
+      "open": "Eigene undatierte Beschreibung und Deka-Geschäftsführung zum 01.03.2026 belegen die Komplementärrolle, aber kein isolierter 31.12.2025-Nachweis. Kein Kapitalanteil daraus abgeleitet."
+    },
+    {
+      "id": "dekabank-swiat",
+      "source": "dekabank",
+      "target": "swiat",
+      "context": [
+        {
+          "source": "verbund-swiat-pm-2025",
+          "location": "PDF-S. 4 · About SWIAT GmbH",
+          "extract": "SWIAT shareholders are DekaBank, LBBW, SC Ventures (Standard Chartered Bank) and the fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 295 (PDF-S. 296) · Fußnote 1–7",
+          "extract": "Wenn nicht anders vermerkt, entstammen die Angaben den Jahresabschlüssen per 31. Dezember 2024.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 3050,
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Beteiligungen",
+            "extract": "SWIAT GmbH, Frankfurt am Main · 30,50 · 5.487,3 · –3.814,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-swiat",
+      "source": "lbbw",
+      "target": "swiat",
+      "context": [
+        {
+          "source": "verbund-swiat-pm-2025",
+          "location": "PDF-S. 4 · About SWIAT GmbH",
+          "extract": "SWIAT shareholders are DekaBank, LBBW, SC Ventures (Standard Chartered Bank) and the fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 50 (PDF-S. 50) · Fußnote 27",
+          "extract": "Die Angaben basieren auf dem letzten vorliegenden Jahresabschluss per 31.12.2023.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 3050,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 47 (PDF-S. 47) · Anteilsbesitz · Nr. 143",
+            "extract": "SWIAT GmbH 27 · Frankfurt am Main · 30,50 · EUR · 9.301,51 · – 4.660,09",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-s-servicepartner-deutschland",
+      "source": "bsk1818",
+      "target": "s-servicepartner-deutschland",
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "An letztgenannter ist die BSK mit 45 % minus einem Anteil beteiligt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 4500,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 28",
+            "extract": "S-Servicepartner Deutschland GmbH, Berlin 4) · 45,00 · 8.903 · 1.135",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "note": {
+        "value": "Gerundete veröffentlichte Quote 45,00 %; der Lagebericht präzisiert 45 % minus einen Anteil. Zahl und Nennbetrag der Anteile nicht belegt.",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "An letztgenannter ist die BSK mit 45 % minus einem Anteil beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-s-servicepartner-berlin",
+      "source": "bsk1818",
+      "target": "s-servicepartner-berlin",
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "Anteile wurden von der BSK zum 01. Januar 2026 erworben. Seitdem hält die BSK alle Anteile an der Gesellschaft."
+        }
+      ],
+      "quote": {
+        "value": 7000,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 6",
+            "extract": "S-Servicepartner Berlin GmbH, Berlin 1) 4) · 70,00 · 2.100 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 8 · Lagebericht",
+            "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK. Weitere 30 % wurden von der S-Servicepartner Deutschland GmbH gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-servicepartner-deutschland-s-servicepartner-berlin",
+      "source": "s-servicepartner-deutschland",
+      "target": "s-servicepartner-berlin",
+      "context": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "Anteile wurden von der BSK zum 01. Januar 2026 erworben. Seitdem hält die BSK alle Anteile an der Gesellschaft."
+        }
+      ],
+      "quote": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 8 · Lagebericht",
+            "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK. Weitere 30 % wurden von der S-Servicepartner Deutschland GmbH gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finanz-informatik-finmas",
+      "source": "finanz-informatik",
+      "target": "finmas",
+      "context": [
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Finanz Informatik GmbH & Co. KG (FI), which is the central IT service provider in the Savings Banks Finance Group, is acquiring OSV’s 50 per cent stake in FINMAS.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-profil",
+          "location": "Struktur",
+          "extract": "Finmas ist ein Joint Venture der Finanz Informatik und der Hypoport SE."
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "S. 10 (PDF-S. 6) · Group management report",
+            "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, the central IT service provider and digitalisation partner of the Savings Banks Finance Group, digitalises and connects the savings banks’ property related services by using the segment’s platforms.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-finmas-esg-2025",
+            "location": "PDF-S. 8 · Strategy, business model and value chain",
+            "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, digitalises and connects, using the segment’s platforms, the real estate related services of the Savings Banks Finance Group.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbare Beteiligung als Gemeinschaftsunternehmen mit FI im Berichtsjahr 2025 belegt, genaue FI-Quote am Stichtag nicht isoliert veröffentlicht. Erwerb 50 % 2020 und heutige gemeinsame Struktur belegt; keine Fortschreibung aus der 2025er Hypoport-Konzernquote."
+    },
+    {
+      "id": "hypoport-finmas",
+      "source": "hypoport",
+      "target": "finmas",
+      "context": [
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Hypoport continues to hold the other 50 per cent of the shares in the joint venture.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "PDF-S. 37 · Joint ventures",
+          "extract": "FINMAS GmbH, Berlin · 50.00 · 50.00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "S. 10 (PDF-S. 6) · Group management report",
+            "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, the central IT service provider and digitalisation partner of the Savings Banks Finance Group, digitalises and connects the savings banks’ property related services by using the segment’s platforms.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-finmas-profil",
+            "location": "Struktur",
+            "extract": "Finmas ist ein Joint Venture der Finanz Informatik und der Hypoport SE."
+          }
+        ]
+      },
+      "open": "Gemeinsame Rechtsträger durch Veröffentlichung der Gesellschaft bestätigt; 50 % 2020 ausdrücklich Hypoport SE, 2025er 50 % Konzernquote, unmittelbare numerische Quote der SE zum Stichtag nicht isoliert belegt."
+    },
+    {
+      "id": "svb-s-schufa-pooling",
+      "source": "svb",
+      "target": "s-schufa-pooling",
+      "context": [],
+      "quote": {
+        "value": 418,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-dortmund-s-schufa-pooling",
+      "source": "sparkasse-dortmund",
+      "target": "s-schufa-pooling",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-pooling-dortmund-2025",
+            "location": "PDF-S. 14 · Lagebericht",
+            "extract": "24,4 Mio. EUR (7,9 %) auf die Beteiligung an der S-SCHUFA Poolinggesellschaft mbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "24,4 Mio. EUR Buchwert; 7,9 % beziehen sich auf das bilanzielle Beteiligungsvolumen der Sparkasse, nicht auf den Kapitalanteil am Ziel."
+    },
+    {
+      "id": "svb-schufa-holding",
+      "source": "svb",
+      "target": "schufa-holding",
+      "context": [],
+      "quote": {
+        "value": 3,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-schufa-holding",
+      "source": "bsk1818",
+      "target": "schufa-holding",
+      "context": [],
+      "quote": {
+        "value": 539,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 102 · Anteilsbesitz · Nr. 30",
+            "extract": "SCHUFA Holding AG, Wiesbaden 4) · 5,39 · 164.900 · 54.826",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -9705,6 +10713,174 @@
           "location": "PDF-S. 1 · Technologiepartnerschaft",
           "extract": "Die Inverso betreibt im Auftrag der S-VM GmbH den S-Versicherungsmanager (S-VM) und entwickelt diesen weiter.",
           "asOf": "2024-11-08"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Schlussnachtrag zentrale Verbund- und Beteiligungsgesellschaften",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "DekaBank, LBBW, BSK, SVB und Sparkasse Dortmund JA 2025, Bundesbank Kreditinstitutsverzeichnis 01.01.2025, eigene SWIAT Meldung 29.09.2025, Hypoport JA/ESG 2025 und Erwerbsmeldung 04.06.2020",
+      "reason": "Die fünf in früheren Notizen ausdrücklich benannten Kandidatengruppen erfüllen die Kriterien aus #1. Direkte Quoten nur wo am Stichtag ausdrücklich belegt, aktuelle und historische Halterangaben getrennt. Keine weitere private Eigentümererhebung.",
+      "institutions": [
+        "s-broker",
+        "s-broker-management",
+        "swiat",
+        "s-servicepartner-deutschland",
+        "s-servicepartner-berlin",
+        "finmas",
+        "hypoport",
+        "s-schufa-pooling",
+        "schufa-holding"
+      ],
+      "evidence": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Anhang · Aufstellung gemäß § 285 Nr. 11 HGB · Anteile an verbundenen Unternehmen",
+          "extract": "S Broker AG & Co. KG, Wiesbaden 7) · 100,00 · 69.670,8 · –14.377,9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Mittelbare Anteile an verbundenen Unternehmen",
+          "extract": "S Broker Management AG, Wiesbaden · 100,00 · 1.070,8 · 314,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-sbroker-profil",
+          "location": "Das ist der S Broker",
+          "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft: Einzige Kommanditistin ist die DekaBank Deutsche Girozentrale Anstalt des öffentlichen Rechts (100%)."
+        },
+        {
+          "source": "verbund-sbroker-bundesbank-2025",
+          "location": "S. 51 (PDF-S. 53) · Kreditinstitute",
+          "extract": "S Broker AG & Co. KG · 65203 Wiesbaden",
+          "asOf": "2025-01-01"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Beteiligungen",
+          "extract": "SWIAT GmbH, Frankfurt am Main · 30,50 · 5.487,3 · –3.814,2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 47 (PDF-S. 47) · Anteilsbesitz · Nr. 143",
+          "extract": "SWIAT GmbH 27 · Frankfurt am Main · 30,50 · EUR · 9.301,51 · – 4.660,09",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-swiat-pm-2025",
+          "location": "PDF-S. 4 · About SWIAT GmbH",
+          "extract": "SWIAT shareholders are DekaBank, LBBW, SC Ventures (Standard Chartered Bank) and the fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "verbund-swiat-kfw-pm-2025",
+          "location": "Über SWIAT",
+          "extract": "Gesellschafter von SWIAT sind die DekaBank, LBBW, SC Ventures (Standard Chartered Bank) sowie das Fintech Comyno.",
+          "asOf": "2025-09-29"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 6",
+          "extract": "S-Servicepartner Berlin GmbH, Berlin 1) 4) · 70,00 · 2.100 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 28",
+          "extract": "S-Servicepartner Deutschland GmbH, Berlin 4) · 45,00 · 8.903 · 1.135",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 8 · Lagebericht",
+          "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK. Weitere 30 % wurden von der S-Servicepartner Deutschland GmbH gehalten.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "Anteile wurden von der BSK zum 01. Januar 2026 erworben. Seitdem hält die BSK alle Anteile an der Gesellschaft."
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Lagebericht",
+          "extract": "An letztgenannter ist die BSK mit 45 % minus einem Anteil beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "S. 10 (PDF-S. 6) · Group management report",
+          "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, the central IT service provider and digitalisation partner of the Savings Banks Finance Group, digitalises and connects the savings banks’ property related services by using the segment’s platforms.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-finmas-esg-2025",
+          "location": "PDF-S. 8 · Strategy, business model and value chain",
+          "extract": "Finmas GmbH, a joint venture with Finanz Informatik GmbH & Co. KG, digitalises and connects, using the segment’s platforms, the real estate related services of the Savings Banks Finance Group.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "PDF-S. 37 · Joint ventures",
+          "extract": "FINMAS GmbH, Berlin · 50.00 · 50.00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Finanz Informatik GmbH & Co. KG (FI), which is the central IT service provider in the Savings Banks Finance Group, is acquiring OSV’s 50 per cent stake in FINMAS.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-hypoport-pm-2020",
+          "location": "PDF-S. 1 · Press release",
+          "extract": "Hypoport continues to hold the other 50 per cent of the shares in the joint venture.",
+          "asOf": "2020-01-01"
+        },
+        {
+          "source": "verbund-finmas-profil",
+          "location": "Struktur",
+          "extract": "Finmas ist ein Joint Venture der Finanz Informatik und der Hypoport SE."
+        },
+        {
+          "source": "verbund-finmas-fi-profil",
+          "location": "FINMAS GmbH",
+          "extract": "Digitale Finanzmarktplätze für Baufinanzierungen und Ratenkredite für die Mitglieder der Sparkassen-Finanzgruppe"
+        },
+        {
+          "source": "verbund-finmas-hypoport-ja-2025",
+          "location": "PDF-S. 35 · Legal and economic background",
+          "extract": "Hypoport SE (hereinafter also referred to as Hypoport), with its registered office in Lübeck, Germany, is entered in the commercial register of the Local Court (Amtsgericht) of Lübeck under number HRB 19859 HL.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "S-SCHUFA Poolinggesellschaft mbH & Co. KG, Düsseldorf · 660.917,00 · 4,18 · 55.219,00 · 0,00 · 0,00 · 55.219,00 · 262.295,00 · 234.685,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 102 · Anteilsbesitz · Nr. 30",
+          "extract": "SCHUFA Holding AG, Wiesbaden 4) · 5,39 · 164.900 · 54.826",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-pooling-dortmund-2025",
+          "location": "PDF-S. 14 · Lagebericht",
+          "extract": "24,4 Mio. EUR (7,9 %) auf die Beteiligung an der S-SCHUFA Poolinggesellschaft mbH & Co. KG",
+          "asOf": "2025-12-31"
         }
       ]
     }
