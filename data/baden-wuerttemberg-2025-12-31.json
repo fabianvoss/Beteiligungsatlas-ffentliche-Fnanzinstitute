@@ -302,11 +302,11 @@
       "to": "2025-12-31"
     },
     {
-      "id": "bw-wn-offenlegung-2021",
-      "title": "Offenlegungsbericht 2021",
+      "id": "bw-wn-offenlegung-2024",
+      "title": "Offenlegungsbericht 2024",
       "publisher": "Kreissparkasse Waiblingen",
-      "url": "https://www.kskwn.de/content/dam/myif/ksk-waiblingen/work/dokumente/pdf/sparkasse/zahlenfakten/Offenlegungsbericht_Kreissparkasse_Waiblingen_2021.pdf?n=true#page=25",
-      "version": "2021-12-31",
+      "url": "https://www.kskwn.de/content/dam/myif/sk-waiblingen/work/dokumente/pdf/sparkasse/zahlenfakten/Offenlegungsbericht_Kreissparkasse_Waiblingen_2024.pdf?n=true",
+      "version": "2024-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -5050,15 +5050,15 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "bw-wn-offenlegung-2021",
-            "location": "PDF-S. 25",
-            "extract": "Träger der Kreissparkasse Waiblingen ist der Rems-Murr-Kreis."
+            "source": "bw-wn-offenlegung-2024",
+            "location": "PDF-S. 30",
+            "extract": "Die Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch den Rems-Murr-Kreis als Träger der Sparkasse entsandt."
           }
         ]
       },
       "context": [],
       "soleHolder": true,
-      "open": "Offizielle 2021er PDF-Fundstelle im Suchindex, direkter Abruf 404; 2024er Registertext-Wiedergabe bestätigt. Aktueller Originalabschluss offen."
+      "open": "Original-Offenlegungsbericht 2024 bestätigt den Rems-Murr-Kreis als Träger; aktueller vollständiger Originalabschluss 2025 offen."
     },
     {
       "id": "rems-murr-kreis-mitglied-svbw",
@@ -5073,9 +5073,9 @@
             "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
           },
           {
-            "source": "bw-wn-offenlegung-2021",
-            "location": "PDF-S. 25",
-            "extract": "Träger der Kreissparkasse Waiblingen ist der Rems-Murr-Kreis."
+            "source": "bw-wn-offenlegung-2024",
+            "location": "PDF-S. 30",
+            "extract": "Die Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch den Rems-Murr-Kreis als Träger der Sparkasse entsandt."
           }
         ]
       },
@@ -6132,7 +6132,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "21 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "21 von 50 Instituten unabhängig geprüft und eingearbeitet; verbleibende Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",

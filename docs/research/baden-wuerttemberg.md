@@ -111,7 +111,7 @@ Drei SVBW-Quoten und sechs dynamische Gewinnanteile Heilbronn offen. Suchindex z
 
 **Nächste Übergabe: Paket 3** Rottweil, Tuttlingen, Tübingen, Waiblingen, Baden-Baden Gaggenau, Bodensee, Bonndorf-Stühlingen. Keine Teilaktivierung.
 
-## Paket 3 – sieben Institute, Prüfung ausstehend
+## Paket 3 – sieben Institute
 
 - Rottweil: [Geschäftsbericht 2025](https://www.sparkasse-rottweil.de/content/dam/myif/ksk-rottweil/work/dokumente/pdf/ksk_rw/Gesch%C3%A4ftsbericht/Gesch%C3%A4ftsbericht_2025.pdf?stref=iconbox) PDF-S. 7 Landkreis als Träger, PDF-S. 52 SVBW 1,5 %, LBBW 0,1 %, SVB Nr. 5 12,1 %. [Satzung](https://www.sparkasse-rottweil.de/content/dam/myif/ksk-rottweil/work/dokumente/pdf/ksk_rw/Satzung_KSK%20Rottweil.pdf?stref=iconbox) PDF-S. 3 bestätigt Alleinträgerschaft.
 - Tuttlingen: [Bank-Satzung ab 01.01.2021](https://www.ksk-tut.de/content/dam/myif/ksk-tuttlingen/work/dokumente/pdf/preise-leistungen/satzung-ksk-tut-zum-01-01-2021-if.pdf), PDF-S. 2, Landkreis allein. [2025er Jahresbericht](https://www.jahresbericht-ksk-tut.de/) verweist auf vollständigen Abschluss im Unternehmensregister; Registerindex meldet Veröffentlichung 20.08.2026, frei abrufbarer Anhang bei Bank-/Kreis-/Register-Suchindex nicht gefunden. Quote offen.
@@ -123,4 +123,14 @@ Drei SVBW-Quoten und sechs dynamische Gewinnanteile Heilbronn offen. Suchindex z
 
 Sechs 2025er Original-/Satzungs-PDFs und weitere Bankunterlagen direkt geprüft; 5 neue publizierte SVBW-Gesamtquoten, zwei offen. Kommunale Träger auch SVBW-Mitglieder ohne Kapitalquote. Die weiteren LBBW-/SVB-Quoten sind Ansatzpunkte für späteren LBBW-/Versicherungsblock, noch nicht aktiviert. Die Gemeinde-/Kreis-/RIS-, Amtsblatt- und Registerrecherchen waren gezielt, nicht vollständige Auswertung sämtlicher Veröffentlichungen; insbesondere aktuelle Waiblingen-Primärfassung und Gewinnschlüssel Baden-Baden/Bonndorf unabhängig nachprüfen. Keine CAPTCHA umgangen.
 
-Nächster Block nach unabhängiger Prüfung und Einarbeitung: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald.
+Nächster Block: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald.
+
+## Unabhängige Belegprüfung Paket 3
+
+- Acht Original-PDFs erneut direkt heruntergeladen und bytegenau bestätigt. Alle 1.373 GV100AD-Belege des gestapelten Bestandes gegen die amtliche Originalzeile geprüft, keine Abweichung. Sämtliche 24 kommunalen Trägerschaften und ihre SVBW-Mitgliedschaften bestätigt.
+- Fünf unaufgeschlüsselte SVBW-Kapitalquoten zum 31.12.2025 bestätigt: Rottweil 1,5 % (PDF-S. 52), Tübingen 2,9 % (PDF-S. 17), Baden-Baden Gaggenau 0,93 % (PDF-S. 17), Bodensee 3,21 % (PDF-S. 60), Bonndorf-Stühlingen 0,17 % (PDF-S. 41). Die bereits dokumentierten LBBW-/SVB-Quoten derselben Tabellen stimmen; keine klassenspezifische Ableitung.
+- Waiblingen: [Original-Offenlegungsbericht 2024](https://www.kskwn.de/content/dam/myif/sk-waiblingen/work/dokumente/pdf/sparkasse/zahlenfakten/Offenlegungsbericht_Kreissparkasse_Waiblingen_2024.pdf?n=true), PDF-S. 30, direkt abrufbar, bestätigt Rems-Murr-Kreis als Träger und ersetzt den im Suchindex belegten, direkt nicht mehr abrufbaren 2021er Bericht. Die 2025er Quote bzw. der vollständig zugängliche Originalabschluss bleiben offen. Tuttlingen: Originalsatzung § 2 Abs. 1 PDF-S. 2 bestätigt Landkreis allein, aktueller Jahresbericht verweist auf das Unternehmensregister; aktuelle Quote offen.
+- Bodensee: § 2 Abs. 3 und 7 PDF-S. 2–3 bestätigt dynamische Haftungsquote aus Einwohnerzahl und Steuerkraft sowie Anwendung auf Überschussabführungen; keine festen Gewinnanteile ableiten. Bonndorf-Stühlingen: [Original-Änderungssatzung 20.05.2025](https://www.sparkasse-bonndorf-stuehlingen.de/content/dam/myif/sk-bonndorf-stuehlingen/work/dokumente/geschaeftsbericht/Aenderungssatzung%2005202025.pdf?n=true), PDF-S. 1–2 direkt geladen und OCR-geprüft, ändert ab 26.08.2025 nur §§ 3, 4 und 6, nicht Träger- oder Gewinnschlüssel. Baden-Baden: [Beteiligungsbericht Kuppenheim 2018](https://www.kuppenheim.de/startseite/unsere%2Bstadt/staedtische%2Bunternehmensbeteiligungen%2Bim%2Bjahr%2B2018.html) bestätigt historische Gewährträgerstellung, aktueller Bankbericht alle vier Träger; kein belastbarer Gewinnschlüssel.
+- Zwei SVBW-Quoten und 20 mögliche Gewinnanteile bleiben im Paket offen. Gezielte kommunale, Bank- und Registerindex-Suchen, keine vollständige Register- oder Amtsblattauswertung. Keine CAPTCHA umgangen.
+
+**Nächste Übergabe: Paket 4** Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald. Paket 3 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
