@@ -5,6 +5,7 @@
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
 import type { Point, Rect } from "./point.ts";
+import { denseWay } from "./way-dense-layout.ts";
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {
@@ -449,6 +450,7 @@ export function layoutWay(
       })
     | undefined;
   const tried = new Set<string>();
+  let original: (WayLayout & { cost: number }) | undefined;
   for (const fit of [false, true]) {
     if (
       found &&
@@ -456,6 +458,22 @@ export function layoutWay(
         (found.mapFaults === 0 && found.faults === 0 && found.zoom >= 0.44))
     )
       break;
+    if (fit && found && n >= 5 && edges.length >= n && n <= 14) {
+      const alternative = denseWay(nodes, edges, area, original ?? found);
+      if (alternative) {
+        const layout = measured(alternative, nodes, area);
+        if (
+          layout.zoom >= 0.44 &&
+          flawsOf(layout.places, nodes, edges).length === 0 &&
+          flawsOf(displayedPlaces(layout), nodes, edges).length === 0
+        )
+          return layout;
+      }
+      // A dense way needs a different arrangement, not another expensive
+      // sweep of the same level layout. Keep the existing candidate visible
+      // to the geometry checks if no better one was found.
+      if (edges.length > n + 4) break;
+    }
     tried.clear();
     for (const most of [Infinity, 3, 2, 1])
       for (const late of [false, true]) {
@@ -491,6 +509,7 @@ export function layoutWay(
         );
         const layout = grown(places);
         const cost = best + (1 / layout.zoom - 1) * 900;
+        if (!original || cost < original.cost) original = { ...layout, cost };
         const mapFaults = flawsOf(layout.places, nodes, edges).length;
         const faults =
           layout.zoom === 1

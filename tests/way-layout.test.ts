@@ -420,3 +420,42 @@ test("Auch bei der kleinsten Nähe liegt der Weg mittig", () => {
   assert.ok(Math.abs(left + right) <= 6, "nicht horizontal zentriert");
   assert.ok(Math.abs(top + bottom) <= 6, "nicht vertikal zentriert");
 });
+
+// A densely branched path with long multi-line names and 14 figures.
+test("Ein verzweigter Weg mit sechs Zwischenstationen bleibt am Handy vollständig lesbar", () => {
+  const nodes = [
+    { id: "n0", radius: 14, width: 42.04, height: 14 },
+    { id: "n1", radius: 14, width: 88.12, height: 28 },
+    { id: "n2", radius: 14, width: 93.52000000000001, height: 28 },
+    { id: "n3", radius: 14, width: 115.84, height: 42 },
+    { id: "n4", radius: 14, width: 83.92, height: 28 },
+    { id: "n5", radius: 14, width: 92.92000000000002, height: 70 },
+    { id: "n6", radius: 14, width: 76.6, height: 28 },
+    { id: "n7", radius: 14, width: 94.48000000000002, height: 28 },
+    { id: "n8", radius: 14, width: 92.44000000000001, height: 28 },
+  ];
+  const edges = [
+    { from: "n0", to: "n1", figure: 45.82 },
+    { from: "n0", to: "n2", figure: 45.82 },
+    { from: "n2", to: "n3", figure: 35.37 },
+    { from: "n3", to: "n1", figure: 35.37 },
+    { from: "n0", to: "n4", figure: 45.82 },
+    { from: "n4", to: "n3", figure: 35.37 },
+    { from: "n0", to: "n5", figure: 52.529999999999994 },
+    { from: "n5", to: "n3", figure: 35.37 },
+    { from: "n0", to: "n6", figure: 45.82 },
+    { from: "n6", to: "n3", figure: 35.37 },
+    { from: "n0", to: "n7", figure: 45.82 },
+    { from: "n7", to: "n3", figure: 35.37 },
+    { from: "n0", to: "n8", figure: 52.529999999999994 },
+    { from: "n8", to: "n3", figure: 35.37 },
+  ];
+  const way = { ...layoutWay(nodes, edges, phone), nodes, edges };
+  assert.deepEqual(flaws(way, phone), []);
+  assert.deepEqual(flaws(displayed(way), phone), []);
+  assert.ok(inside(way, phone));
+  assert.ok(way.zoom >= 0.44);
+  assert.ok(crossings(way) <= 5);
+  for (const { from, to } of edges)
+    assert.ok(way.places.get(from)!.y < way.places.get(to)!.y);
+});
