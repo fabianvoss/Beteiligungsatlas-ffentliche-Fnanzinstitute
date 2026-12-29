@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV und Provinzial, keine Teilaktivierung",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial und Gemeinschaftsversicherer (laufend), keine Teilaktivierung",
   "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen. BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend. Provinzial: Gemeinschaftsunternehmen und einzelne ältere Bestandsfragmente folgen in Paket 3 bzw. unabhängiger Einarbeitung.",
   "sources": [
     {
@@ -212,6 +212,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "versicherer-gvv-gb-2025",
+      "title": "Geschäftsbericht 2025 GVV Kommunal",
+      "publisher": "GVV Kommunalversicherung VVaG",
+      "url": "https://gvv-kommunal.de/fileadmin/user_upload/gvv-kommunal/Berichte/Geschaeftsbericht_GVV_Kommunal_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-oerag-gb-2025",
+      "title": "Geschäftsbericht 2025 ÖRAG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/dam/jcr:33cf0a26-cc8b-4bf3-ab3e-bc0354e01df8/oerag-geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -1120,6 +1142,95 @@
           }
         ]
       }
+    },
+    {
+      "id": "gvv-kommunalversicherung",
+      "name": "GVV Kommunalversicherung VVaG",
+      "short": "GVV Kommunal",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-gvv-gb-2025",
+          "location": "S. 54 (PDF-S. 55)",
+          "extract": "Die GVV Kommunalversicherung, Versicherungsverein auf Gegenseitigkeit (GVV Kommunal), mit Sitz in Köln",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-gvv-gb-2025",
+          "location": "S. 54 (PDF-S. 55)",
+          "extract": "wird beim Amtsgericht Köln unter der Nummer HRB 732 geführt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "offen",
+      "form": {
+        "value": "Versicherungsverein auf Gegenseitigkeit",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 54 (PDF-S. 55)",
+            "extract": "Die GVV Kommunalversicherung, Versicherungsverein auf Gegenseitigkeit (GVV Kommunal), mit Sitz in Köln",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 54 (PDF-S. 55)",
+            "extract": "Die GVV Kommunalversicherung, Versicherungsverein auf Gegenseitigkeit (GVV Kommunal), mit Sitz in Köln",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-assistance-versicherung",
+      "name": "Deutsche Assistance Versicherung AG",
+      "short": "Deutsche Assistance",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "PDF-S. 26",
+          "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "PDF-S. 8",
+          "extract": "Die ÖRAG ist zu 100 % beteiligt an der Deutsche Assistance Versicherung AG sowie weiteren Service- und Immobiliengesellschaften.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "PDF-S. 26",
+            "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "PDF-S. 26",
+            "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1908,6 +2019,144 @@
           }
         ]
       }
+    },
+    {
+      "id": "provinzial-next-oerag",
+      "source": "provinzial-next",
+      "target": "oerag",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "55,60 % · Provinzial Next AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5560,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "55,60 % · Provinzial Next AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "gvv-kommunalversicherung-oerag",
+      "source": "gvv-kommunalversicherung",
+      "target": "oerag",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "0,80 % · GVV-Kommunalversicherung VVaG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 80,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "0,80 % · GVV-Kommunalversicherung VVaG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "capital": {
+        "value": "5153800",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 70 (PDF-S. 71)",
+            "extract": "33.132 Euro eingezahlten Aktien der ÖRAG von nominal 51.538 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominalbetrag, davon 33.132 Euro eingezahlt und 18.406 Euro ausstehend; die SFCR-Quote ist gerundet.",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "0,80 % · GVV-Kommunalversicherung VVaG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-allgemeine-oerag",
+      "source": "sv-sachsen-allgemeine",
+      "target": "oerag",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "0,50 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "0,50 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "oerag-deutsche-assistance-versicherung",
+      "source": "oerag",
+      "target": "deutsche-assistance-versicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG ist zu 100 % beteiligt an der Deutsche Assistance Versicherung AG sowie weiteren Service- und Immobiliengesellschaften.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG ist zu 100 % beteiligt an der Deutsche Assistance Versicherung AG sowie weiteren Service- und Immobiliengesellschaften.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     }
   ],
   "coverage": [
