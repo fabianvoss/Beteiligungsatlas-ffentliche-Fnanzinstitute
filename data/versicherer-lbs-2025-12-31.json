@@ -1,0 +1,614 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-29",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV-Gruppe, keine Teilaktivierung",
+  "gaps": [
+    "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen.",
+    "BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen.",
+    "Weitere bundesweite Versicherer- und LBS-Pakete ausstehend."
+  ],
+  "sources": [
+    {
+      "id": "versicherer-bgv-gb-2025",
+      "title": "Geschäftsbericht 2025 Badischer Gemeinde-Versicherungs-Verband",
+      "publisher": "Badischer Gemeinde-Versicherungs-Verband",
+      "url": "https://media.bgv.de/cmsmedia/cmsmedia-www21/ueber-den-bgv/unternehmen/geschaeftsberichte/2025/badischer-gemeinde-versicherungs-verband.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-bgv-ag-gb-2025",
+      "title": "Geschäftsbericht 2025 BGV-Versicherung AG",
+      "publisher": "BGV-Versicherung AG",
+      "url": "https://media.bgv.de/cmsmedia/cmsmedia-www21/ueber-den-bgv/unternehmen/geschaeftsberichte/2025/bgv-versicherung-ag.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-brv-gb-2025",
+      "title": "Geschäftsbericht 2025 Badische Rechtsschutzversicherung AG",
+      "publisher": "Badische Rechtsschutzversicherung AG",
+      "url": "https://media.bgv.de/cmsmedia/cmsmedia-www21/ueber-den-bgv/unternehmen/geschaeftsberichte/2025/badische-rechtsschutzversicherung-ag.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-bgv-konzern-sfcr-2025",
+      "title": "SFCR BGV Konzern 31.12.2025",
+      "publisher": "Badischer Gemeinde-Versicherungs-Verband",
+      "url": "https://media.bgv.de/cmsmedia/cmsmedia-www21/ueber-den-bgv/unternehmen/geschaeftsberichte/2025/sfcr-bgv-konzern-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-bgv-jahresbericht-2025",
+      "title": "BGV Jahresbericht 2025",
+      "publisher": "Badischer Gemeinde-Versicherungs-Verband",
+      "url": "https://media.bgv.de/cmsmedia/cmsmedia-www21/ueber-den-bgv/unternehmen/geschaeftsberichte/2025/jahresbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-karlsruhe-beteiligungen-2025",
+      "title": "Beteiligungsbericht 2025 Stadt Karlsruhe",
+      "publisher": "Stadt Karlsruhe",
+      "url": "https://web2.karlsruhe.de/ris/oparl/bodies/0001/downloadfiles/00679436.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "bgv",
+      "short": "BGV",
+      "name": "Badischer Gemeinde-Versicherungs-Verband",
+      "kind": "Versicherer",
+      "aliases": [
+        "BGV Badische Versicherungen",
+        "Badischer Gemeinde-Versicherungs-Verband (BGV)"
+      ],
+      "identity": [
+        {
+          "source": "versicherer-bgv-gb-2025",
+          "location": "PDF-S. 3",
+          "extract": "Der Badische Gemeinde-Versicherungs-Verband (BGV) wurde am 27. März 1923 in Mannheim gegründet.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-bgv-jahresbericht-2025",
+          "location": "PDF-S. 15",
+          "extract": "Alle badischen Kommunen sind freiwillige Mitglieder des BGV",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-jahresbericht-2025",
+          "location": "PDF-S. 6",
+          "extract": "697 · kommunale Mitglieder",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-gb-2025",
+          "location": "PDF-S. 37",
+          "extract": "der Neuberechnung auf Grundlage der jährlichen Beiträge pro Mitglied",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Seit 1924 ist der Sitz des Verbandes in Karlsruhe. Der BGV ist eine Körperschaft des öffentlichen Rechts nach dem Gesetz über kommunale Zusammenarbeit vom 16. September 1974.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Seit 1924 ist der Sitz des Verbandes in Karlsruhe. Der BGV ist eine Körperschaft des öffentlichen Rechts nach dem Gesetz über kommunale Zusammenarbeit vom 16. September 1974.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Gesetz über kommunale Zusammenarbeit",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Seit 1924 ist der Sitz des Verbandes in Karlsruhe. Der BGV ist eine Körperschaft des öffentlichen Rechts nach dem Gesetz über kommunale Zusammenarbeit vom 16. September 1974.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherung für Mitglieder",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Versicherungen in der Schaden- und Unfallversicherung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "100625000",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 24",
+            "extract": "Stammkapital · 1.006.250,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 24",
+            "extract": "Stammkapital · 1.006.250,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgv-versicherung",
+      "short": "BGV-Versicherung",
+      "name": "BGV-Versicherung Aktiengesellschaft",
+      "kind": "Versicherer",
+      "aliases": [
+        "BGV AG",
+        "BGV-Versicherung AG"
+      ],
+      "identity": [
+        {
+          "source": "versicherer-bgv-ag-gb-2025",
+          "location": "PDF-S. 3",
+          "extract": "Die BGV-Versicherung Aktiengesellschaft (BGV AG) wurde am 16. Juli 2009 in Karlsruhe als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV) mit Sitz in Karlsruhe notariell gegründet.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-bgv-ag-gb-2025",
+          "location": "PDF-S. 42",
+          "extract": "Die übrigen Anteile werden von ehemaligen Mitgliedern des BGV gehalten",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-konzern-sfcr-2025",
+          "location": "PDF-S. 4",
+          "extract": "Zum Stichtag 1.1.2016 wurde eine Umwandlung der Badischen Allgemeinen im Wege der Verschmelzung durch Aufnahme",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die BGV-Versicherung Aktiengesellschaft (BGV AG) wurde am 16. Juli 2009 in Karlsruhe als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV) mit Sitz in Karlsruhe notariell gegründet.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die BGV-Versicherung Aktiengesellschaft (BGV AG) wurde am 16. Juli 2009 in Karlsruhe als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV) mit Sitz in Karlsruhe notariell gegründet.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "7839100000",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 28",
+            "extract": "Gezeichnetes Kapital · 78.391.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 42",
+            "extract": "Das Grundkapital beträgt 78,4 Mio. EUR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "badische-rechtsschutzversicherung",
+      "short": "Badische Rechtsschutz",
+      "name": "Badische Rechtsschutzversicherung Aktiengesellschaft",
+      "kind": "Versicherer",
+      "aliases": [
+        "BRV",
+        "Badische Rechtsschutzversicherung AG"
+      ],
+      "identity": [
+        {
+          "source": "versicherer-brv-gb-2025",
+          "location": "PDF-S. 3",
+          "extract": "Die Badische Rechtsschutzversicherung Aktiengesellschaft (BRV) wurde am 17. Juli 1996 als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV), Karlsruhe, mit Sitz in Karlsruhe gegründet.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Badische Rechtsschutzversicherung Aktiengesellschaft (BRV) wurde am 17. Juli 1996 als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV), Karlsruhe, mit Sitz in Karlsruhe gegründet.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Badische Rechtsschutzversicherung Aktiengesellschaft (BRV) wurde am 17. Juli 1996 als Tochterunternehmen des Badischen Gemeinde-Versicherungs-Verbandes (BGV), Karlsruhe, mit Sitz in Karlsruhe gegründet.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "350000000",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 18",
+            "extract": "Gezeichnetes Kapital · 3.500.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 18",
+            "extract": "Gezeichnetes Kapital · 3.500.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "stadt-karlsruhe-bgv",
+      "source": "stadt-karlsruhe",
+      "target": "bgv",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-jahresbericht-2025",
+            "location": "PDF-S. 15",
+            "extract": "Alle badischen Kommunen sind freiwillige Mitglieder des BGV",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-karlsruhe-beteiligungen-2025",
+            "location": "PDF-S. 13",
+            "extract": "Badischer Gemeinde-Versicherungs-Verband (BGV) · 32.350,00 · 32.350,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-karlsruhe-beteiligungen-2025",
+            "location": "PDF-S. 13",
+            "extract": "Badischer Gemeinde-Versicherungs-Verband (BGV) · 32.350,00 · 32.350,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3235000",
+        "evidence": [
+          {
+            "source": "versicherer-karlsruhe-beteiligungen-2025",
+            "location": "PDF-S. 13",
+            "extract": "Badischer Gemeinde-Versicherungs-Verband (BGV) · 32.350,00 · 32.350,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgv-bgv-versicherung",
+      "source": "bgv",
+      "target": "bgv-versicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 42",
+            "extract": "Der Anteil des BGV am gezeichneten Kapital beträgt 99,7 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "BGV-Versicherung AG, Karlsruhe · 99,7 · 2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 9970,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 42",
+            "extract": "Der Anteil des BGV am gezeichneten Kapital beträgt 99,7 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "BGV-Versicherung AG, Karlsruhe · 99,7 · 2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "open": "Die übrigen Anteile halten ehemalige Mitglieder; einzelne Halter und Beträge fehlen. Undatierte VöV-Tabelle nennt 99,72 %, mit 99,7 % im Abschluss vereinbar; Stichtagspräzision nicht erhöhen."
+    },
+    {
+      "id": "bgv-badische-rechtsschutzversicherung",
+      "source": "bgv",
+      "target": "badische-rechtsschutzversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-konzern-sfcr-2025",
+            "location": "PDF-S. 4",
+            "extract": "Alleiniger Aktionär der Gesellschaft ist der Badische Gemeinde-Versicherungs-Verband.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Badische Rechtsschutzversicherung AG, Karlsruhe · 100,0 · 2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-konzern-sfcr-2025",
+            "location": "PDF-S. 4",
+            "extract": "Alleiniger Aktionär der Gesellschaft ist der Badische Gemeinde-Versicherungs-Verband.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Badische Rechtsschutzversicherung AG, Karlsruhe · 100,0 · 2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "bgv-deutsche-rueck",
+      "source": "bgv",
+      "target": "deutsche-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf · 2,5 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf · 2,5 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "open": "Anteil laut Anteilsbesitz der BGV-Einzelbilanz 2025; Geschäftsjahr 2024 der noch nicht aktualisierten Zielabschlussangaben. Direktquote im Gemeinschaftsblock zusätzlich gegen den Zielabschluss prüfen."
+    },
+    {
+      "id": "bgv-consal",
+      "source": "bgv",
+      "target": "consal",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Consal Beteiligungsgesellschaft AG, München · 0,5 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Consal Beteiligungsgesellschaft AG, München · 0,5 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "open": "Anteilsbesitz der BGV-Einzelbilanz 2025; Geschäftsjahr 2024 der noch nicht aktualisierten Zielabschlussangaben."
+    },
+    {
+      "id": "bgv-voev-rueck",
+      "source": "bgv",
+      "target": "voev-rueck",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 43",
+            "extract": "Der BGV haftet als Mitglied der VöV Rückversicherung KöR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 43",
+            "extract": "Anteile von 39.130 EUR an dessen Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3913000",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-gb-2025",
+            "location": "PDF-S. 43",
+            "extract": "Anteile von 39.130 EUR an dessen Stammkapital von nominal 13,0 Mio. EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bgv-versicherung-voev-rueck",
+      "source": "bgv-versicherung",
+      "target": "voev-rueck",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 49",
+            "extract": "Die BGV AG haftet als Mitglied der VöV Rückversicherung KöR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 49",
+            "extract": "Anteile von 0,2 Mio. EUR an dessen Stammkapital",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Nur gerundete Angabe 0,2 Mio. EUR im Einzelabschluss; exakter Nennbetrag und Quote offen."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Baden-Württemberg",
+      "group": "Badischer Gemeinde-Versicherungs-Verband",
+      "relationship": "Identität, Trägerschaft und Kapital",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "VöV-Unternehmensporträt 2025, BGV-Konzerngeschäftsbericht und SFCR 2025: drei Versicherungsrechtsträger",
+      "reason": "Alle drei Versicherer erfasst. Direkte 99,7 % an BGV AG und 100 % an BRV, Stammkapital des BGV sowie konkret belegter kommunaler Anteil der Stadt Karlsruhe. Übrige Mitgliedernamen und Kapitalanteile offen; restliche Aktionäre BGV AG nicht einzeln identifiziert.",
+      "institutions": [
+        "bgv",
+        "bgv-versicherung",
+        "badische-rechtsschutzversicherung"
+      ],
+      "evidence": [
+        {
+          "source": "versicherer-bgv-konzern-sfcr-2025",
+          "location": "PDF-S. 4",
+          "extract": "Die genannten Versicherungsunternehmen betreiben die Schaden- und Unfallversicherung.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-jahresbericht-2025",
+          "location": "PDF-S. 6",
+          "extract": "697 · kommunale Mitglieder",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
