@@ -63,3 +63,6 @@ export function grown(base: Graph, to: number): Graph {
 export function stressCount(length: number, floor: 1500 | 2000) {
   return Math.max(floor, Math.ceil(length * (floor === 1500 ? 1.25 : 1.5)));
 }
+
+/** The permitted greatest zoom grows with the square root of the stock. */
+export const closeUpZoomLimit = (count: number) => 1.65 * Math.sqrt(count);

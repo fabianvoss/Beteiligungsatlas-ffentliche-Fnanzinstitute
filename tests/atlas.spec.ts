@@ -137,6 +137,21 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(dialog).toContainText("Magdeburg");
   await page.keyboard.press("Escape");
+});
+
+test("Vom NORD/LB-Profil zurück in den Himmel und zu den Beteiligten", async ({
+  page,
+}) => {
+  // Start at the same historical net as the preceding directed-line test.
+  // Repeat the profile round trip so this test stands alone in any CI shard.
+  await page.goto(historicalUrl.href);
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const dialog = page.getByRole("dialog");
+  await expect(graph).toBeVisible();
+  await graph.getByRole("button", { name: "NORD/LB", exact: true }).click();
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  await expect(dialog).toContainText("Magdeburg");
+  await page.keyboard.press("Escape");
   await zoom(page, "in");
   await wholeNet(page);
   for (const name of [

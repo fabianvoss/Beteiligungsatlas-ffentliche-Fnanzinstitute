@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
-import { stressCount } from "./graphs.ts";
+import { closeUpZoomLimit, stressCount } from "./graphs.ts";
 import { sampleWayIds, waySurvey } from "./stock.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -247,7 +247,9 @@ for (const count of [
       { ...screen(page), count },
     );
     expect(found).toEqual([]);
-    expect(zoom).toBeLessThan(count ? 80 : 40);
+    expect(zoom).toBeLessThan(
+      closeUpZoomLimit(count ?? atlas.graph.institutions.length),
+    );
   });
 
   for (const [index, at] of [

@@ -5,7 +5,7 @@ import { atlas } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { fullSize } from "../src/sizes.ts";
-import { graph, grown, stressCount } from "./graphs.ts";
+import { closeUpZoomLimit, graph, grown, stressCount } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
 const stocks = [
@@ -101,7 +101,7 @@ for (const [stock, net] of stocks)
       const { left, right, top, bottom } = boxOf(places);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
       const fit = Math.min(width / (right - left), height / (bottom - top));
-      const most = 1.65 * Math.sqrt(net.institutions.length);
+      const most = closeUpZoomLimit(net.institutions.length);
       assert.ok(k / fit < most, `${k / fit}-fach`);
       // For that, hardly more than a pixel of the whole sky aside, and most
       // stay exactly where they stood.
