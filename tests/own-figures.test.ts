@@ -167,3 +167,14 @@ test("Ohne eindeutigen Platz bleibt die Linie unbeschriftet", () => {
   assert.ok(!placed.figures.some((f) => f.line === share));
   assert.ok(placed.symbols.has("neighbor"));
 });
+
+test("Eine eigene Linie ohne angeforderte Zeile erhält keine Ersatzzahl", () => {
+  const wants = [
+    ownWant("focus", 260, 100, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 45, 136),
+  ];
+  const open = [{ line: share, own: true, from: wants[0], to: wants[1] }];
+  const placed = textFor(wants, open);
+  assert.ok(placed.symbols.has("neighbor"));
+  assert.ok(!placed.figures.some((f) => f.line === share));
+});

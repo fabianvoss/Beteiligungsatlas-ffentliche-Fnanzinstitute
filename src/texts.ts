@@ -1075,13 +1075,21 @@ function ownFigures(
     ...given.map(({ line }) => line),
     ...[...labels.values()].flatMap(({ rows }) => rows.map(({ line }) => line)),
   ]);
+  // Only a figure requested under an actual neighbor's name can fall back
+  // onto its line. An open own line alone does not request a figure here.
+  const requested = new Set(
+    wants
+      .filter(({ role, name }) => role === "neighbor" && name)
+      .flatMap(({ rows }) => rows.map(({ line }) => line)),
+  );
   const points = wants
     .filter(({ role }) => role === "chosen" || role === "neighbor")
     .map((want) => square(want, 9));
   const found: Figure[] = [];
   for (const step of open) {
     const { line, own, from, to } = step;
-    if (!own || !line.value || written.has(line)) continue;
+    if (!own || !line.value || !requested.has(line) || written.has(line))
+      continue;
     const place = figurePlace(
       from,
       to,
