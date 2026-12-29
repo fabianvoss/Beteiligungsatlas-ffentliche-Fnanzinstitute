@@ -170,10 +170,89 @@ export function placeTexts(
   const { steps, ...stars } = given;
   const loose = looseFigures(board);
   const fallback = ownFigures(wants, board, [...steps, ...loose]);
+  lateNeighborName(wants, board, stars.symbols, [
+    ...steps,
+    ...loose,
+    ...fallback,
+  ]);
   lateSkyNames(wants, board, stars.symbols);
   const names = [...labels.values(), ...steps, ...fallback];
   const figures = [...steps, ...loose, ...fallback];
   return { ...stars, labels, figures, names, memory: { sides, slots } };
+}
+
+/** Rescue a still missing numeric neighbor on a narrow screen without moving
+ * symbols or taking away any name, figure or line already given room. */
+function lateNeighborName(
+  wants: readonly Want[],
+  board: Board,
+  symbols: ReadonlySet<string>,
+  figures: readonly Figure[],
+) {
+  const { ground, labels, measure, sides } = board;
+  if (
+    !ground.screen?.narrow ||
+    !ground.net ||
+    ground.net.way ||
+    ground.unfolding ||
+    ground.growing
+  )
+    return;
+  const written = new Set([
+    ...figures.map(({ line }) => line),
+    ...[...labels.values()].flatMap(({ rows }) => rows.map(({ line }) => line)),
+  ]);
+  const own = new Set(
+    ground.open.filter(({ own }) => own).map(({ line }) => line),
+  );
+  // One bounded attempt for the highest ranked omitted numeric neighbor.
+  const want = wants.find((want) => {
+    const line = want.rows[0]?.line;
+    return (
+      want.role === "neighbor" &&
+      want.name &&
+      symbols.has(want.id) &&
+      !labels.has(want.id) &&
+      want.rows.length === 1 &&
+      line &&
+      line.share !== null &&
+      line.value &&
+      own.has(line) &&
+      touches(line, want.id) &&
+      !written.has(line) &&
+      measure.block(want.id, want.rows).lines.length === 1
+    );
+  });
+  if (!want) return;
+  const usual = measure.block(want.id, want.rows);
+  const order = [
+    ...new Set([...board.order(want, true), 8, 9, 10, 11, 12, 13, 14, 15]),
+  ];
+  for (const wrap of focusWidths.slice(1)) {
+    const block = measure.block(want.id, want.rows, wrap);
+    if (block.lines.length <= 1 || block.width >= usual.width) continue;
+    const at = labelAt(want, halfSymbol(false, ground.screen.narrow), block);
+    for (const side of order) {
+      const box = at(side);
+      if (!board.inside(box) || !board.free(box)) continue;
+      if (
+        wants.some((other) => other !== want && overlaps(box, square(other, 9)))
+      )
+        continue;
+      if (
+        ground.open.some(
+          ({ line, from, to }) =>
+            !touches(line, want.id) && crosses(from, to, box),
+        )
+      )
+        continue;
+      const prior = sides.get(want.id);
+      board.write(want, side, [box]);
+      if (prior === undefined) sides.delete(want.id);
+      else sides.set(want.id, prior);
+      return;
+    }
+  }
 }
 
 /** After every existing name, symbol and figure has its room, rescue a tall
