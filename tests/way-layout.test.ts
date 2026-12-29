@@ -7,6 +7,7 @@ import { atlas, hyphenated, stepFigure } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { layoutWay } from "../src/way-layout.ts";
 import { figureFaults } from "../src/way-figures.ts";
+import { sharedThreeHubFan } from "../src/way-dense-layout.ts";
 import type { WayStep } from "../src/views.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
@@ -582,4 +583,18 @@ test("Weganteile belegen ihre neun möglichen Plätze gemeinsam", () => {
   assert.deepEqual(figureFaults(places, edges, occupied, frame), [
     "Zahl c → d ohne Platz",
   ]);
+});
+
+// The two-hub fan is tractable with the current screen-space search; the
+// shared three-hub fan still requires an alternate geometry strategy (#192).
+test("Die Suche unterscheidet zwei und drei gemeinsame Endpunkte", () => {
+  const fan = (count: number, sources: string[], targets: string[]) =>
+    Array.from({ length: count }, (_, i) => [
+      ...sources.map((from) => ({ from, to: `m${i}` })),
+      ...targets.map((to) => ({ from: `m${i}`, to })),
+    ]).flat();
+  assert.equal(sharedThreeHubFan(fan(6, ["a"], ["z"])), false);
+  assert.equal(sharedThreeHubFan(fan(3, ["a", "b"], ["z"])), false);
+  assert.equal(sharedThreeHubFan(fan(4, ["a", "b"], ["z"])), true);
+  assert.equal(sharedThreeHubFan(fan(6, ["a", "b"], ["z"])), true);
 });

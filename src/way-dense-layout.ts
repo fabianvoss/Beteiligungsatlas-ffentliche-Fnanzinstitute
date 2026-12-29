@@ -10,6 +10,32 @@ type Node = { id: string; radius: number; width: number; height: number };
 type Edge = { from: string; to: string; figure?: number };
 type Area = { width: number; height: number; down: boolean };
 type Position = { x: number; y: number; side: Side };
+/** The current alternate search cannot resolve four or more peers each
+ * linked to the same two owners and the same holding. Leave those ways to
+ * the stable solver rather than spending another fruitless search (#192).
+ * This is a dispatch condition, not a proof that the geometry cannot fit. */
+export function sharedThreeHubFan(edges: readonly Edge[]) {
+  const incoming = new Map<string, Set<string>>();
+  const outgoing = new Map<string, Set<string>>();
+  for (const { from, to } of edges) {
+    if (!incoming.has(to)) incoming.set(to, new Set());
+    if (!outgoing.has(from)) outgoing.set(from, new Set());
+    incoming.get(to)!.add(from);
+    outgoing.get(from)!.add(to);
+  }
+  const groups = new Map<string, number>();
+  for (const [id, owners] of incoming) {
+    const holdings = outgoing.get(id);
+    if (owners.size !== 2 || holdings?.size !== 1) continue;
+    if (new Set([...owners, ...holdings]).size !== 3) continue;
+    const key = JSON.stringify([[...owners].sort(), [...holdings].sort()]);
+    const count = (groups.get(key) ?? 0) + 1;
+    if (count >= 4) return true;
+    groups.set(key, count);
+  }
+  return false;
+}
+
 // An alternative ordering for dense ways. The search uses screen pixels, so
 // symbols and names do not shrink. Its result is only offered if constrained
 // by the caller's independent geometry oracle.

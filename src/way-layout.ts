@@ -5,7 +5,7 @@
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
 import type { Point, Rect } from "./point.ts";
-import { denseWay } from "./way-dense-layout.ts";
+import { denseWay, sharedThreeHubFan } from "./way-dense-layout.ts";
 import { figureFaults } from "./way-figures.ts";
 
 /** An institution with half its symbol and what its name takes up. */
@@ -442,6 +442,7 @@ export function layoutWay(
 
   // A candidate is a replacement only after its complete geometry has been
   // checked in the actual frame. A failed search leaves the stable way intact.
+  if (sharedThreeHubFan(edges)) return layout;
   const alternative = denseWay(nodes, edges, area, layout);
   if (alternative) {
     const candidate = measured(alternative, nodes, area);
