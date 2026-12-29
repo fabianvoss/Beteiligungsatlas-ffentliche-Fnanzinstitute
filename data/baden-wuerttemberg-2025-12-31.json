@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – alle 50 Sparkassen und Förder-/Garantiegesellschaften unabhängig geprüft, weitere LBBW- und Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen, Förder-/Garantiegesellschaften und qualifizierende LBBW-Mehrheitstöchter unabhängig geprüft; Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -37954,7 +37954,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Anteilsbesitz LBBW zum 31.12.2025, HGB S. 44–50 und Konzern S. 295–301",
-      "reason": "MMV Bank als unmittelbare 100%-Tochter erfasst; bestehende BW-Bank und Berlin Hyp bleiben unselbstständige Einheiten; Abgrenzungsfälle und offene Prüfung siehe Recherchenotiz.",
+      "reason": "MMV Bank als unmittelbare 100%-Tochter erfasst und unabhängig am Original bestätigt; bestehende BW-Bank und Berlin Hyp bleiben unselbstständige Einheiten; alle 235 Positionen abgeglichen, weiterer Abgrenzungsfall KE offen; siehe Recherchenotiz.",
       "institutions": [
         "lbbw",
         "mmv-bank",
