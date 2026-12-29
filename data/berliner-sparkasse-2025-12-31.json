@@ -121,6 +121,30 @@
           "location": "§ 2 Abs. 1 · PDF-S. 3",
           "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
           "asOf": "2026-04-24"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Anteilseigner der DekaBank (Stand: 1. März 2025) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / Landesbank Berlin · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Anteilseigner der DekaBank (Stand: 1. März 2026) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / BSK 1818 AG · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2026-03-01"
         }
       ],
       "form": {
@@ -174,7 +198,29 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "capital": {
+        "value": "16460115288",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "Anlage 5 · Entwicklung der Beteiligungen und Stiftungen · PDF-S. 91",
+            "extract": "Deutscher Sparkassen- und Giroverband Körperschaft des öffentlichen Rechts, Berlin · 164.601.152,88 · 12,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital des DSGV ö. K.",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "Anlage 5 · Entwicklung der Beteiligungen und Stiftungen · PDF-S. 91",
+            "extract": "Deutscher Sparkassen- und Giroverband Körperschaft des öffentlichen Rechts, Berlin · 164.601.152,88 · 12,63",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sondervermoegen-berlin",

@@ -1,6 +1,6 @@
 # Gemeinsame Verbundunternehmen – Stichtag 31.12.2025 (#28)
 
-Stand: 29.12.2026. Gestapelt auf #163, alle Länder und #26; bis zur abschließenden unabhängigen Belegprüfung keine Aktivierung und keine Zusammenführung.
+Stand: 29.12.2026. Gestapelt auf #163, alle Länder und #26; nach abschließender unabhängiger Belegprüfung in den Entwurf #164 aktiviert, noch nicht zusammengeführt.
 
 ## P1 – DekaBank und ihre Eigentümer
 
@@ -320,3 +320,15 @@ Die Belegprüfung P4e hat vier eindeutig gruppenübergreifende Rechtsträger (iv
 Schlussabgleich: DekaBank, Finanz Informatik, Deutsche Leasing, SaarLB-Mehrheitsbestand und S-International sowie zentrale gemeinsame Verbundunternehmen sind im vorgesehenen Rahmen geprüft. Die noch offenen unmittelbaren Halter und Quoten sind als solche mit Primärquellenlage dokumentiert. Keine zusätzliche Recherchewelle; weitere Erweiterungen benötigen eine neue konkrete Abgrenzung. Die Aktivierung folgt erst nach unabhängiger Schlussprüfung.
 
 P4f Schlussstand: striktes tatsächliches Modell mit #163-Bestand und vorgemerkten P1-/DFB-/Regionalverbandsgesellschaft-Änderungen im Speicher bestanden: 2.188 Institutionen und 3.338 aktive Beziehungen. BSK→Deka 346 bp, FI 785 bp, DL 386 bp unverändert. VöV Rück→ÖBAV 10.000 bp, SVH→SV Informatik 10.000 bp, SV Informatik→S-VM 2.000 bp, SLS→S-VM 500 bp, VKB→ÖVX offen. Kumuliert 59 neue Institutionen / 150 Beziehungen / 62 lokale Quellen / 940 Belegverweise (375 unterschiedliche Nachweise einschließlich Datum, 106 referenzierte Quellen-IDs), 13 Abdeckungszeilen. Keine Teilaktivierung, Karte oder Main-Merge; abschließende unabhängige P4f-Belegprüfung und Einarbeitung, dann Gesamtaktivierung.
+
+### Unabhängige Belegprüfung P4f und Gesamtaktivierung
+
+Geprüfter Stand `a558ae00745af7dc5e04d0144fab153610a61e2a`: PASS, alle 29 neuen unterschiedlichen Fundstellen (93 neue Belegverweise) bestätigt, einschließlich indexierter eigener Originalberichte zu ÖVX. Kumuliert 940 Belegverweise, 375 unterschiedliche Nachweise, 106 Quellen-IDs. Striktes Modell 2.188 Institutionen / 3.338 aktive Beziehungen; VöV Rück → ÖBAV 100 %, SVH → SV Informatik 100 %, SVI → S-VM 20 %, SLS → S-VM 5 %; VKB → ÖVX ohne hinreichend isolierte Quote. Alle sieben neuen Sitze bereits amtlich belegt. Keine zwingenden Korrekturen und kein weiteres Recherchepaket erforderlich.
+
+Die vollständige Datendatei mit 59 Institutionen, 150 Beziehungen (nur zum Stichtag ausreichend belegte Beziehungen aktiv), 62 lokalen Quellen und 13 Abdeckungszeilen ist in den aktuellen Modellstand aufgenommen. Vorgemerkte Altbestandsänderungen eingearbeitet: DekaBank wirksame Kapitalbasis und DSGV ö. K. Nominalbasis, DFB KG vollständige unmittelbare Halter und aktuelle Belege, Regionalverbandsgesellschaft Stammkapital und Sitz. Luxemburg als Auslandssitz ergänzt; keine erfundene deutsche Sitzzuordnung. Kein Kartenumbau, keine Zusammenführung mit Main.
+
+Die maschinelle Belegprüfung der Gesamtdatei hat einen wörtlichen Schreibfehler im historischen Inverso-Kontext festgestellt: Die original abgerufene Pressemitteilung PDF-S. 1 lautet „und entwickelt diesen weiter.“ (nicht „entwickeln“); beide Belegverweise sind berichtigt. Die übrigen sieben maschinell nicht gefundenen Verweise betreffen die bereits unabhängig geprüften DSV-Grafikabschrift, RSU-Logos und OEV-Eigentümerliste (fünf Verweise); diese grafischen bzw. indexierten Quellen bleiben als datierter Kontext gekennzeichnet. Bei keinem Beleg wurde eine andere Seite gefunden.
+
+Die erneute maschinelle Prüfung nach der wörtlichen Korrektur: 940 Belegverweise aus 106 Quellen, 845 bestätigt, 0 andere Seite, 7 nicht gefunden (die genannten grafischen bzw. indexierten Kontexte), 88 nicht lesbar (Abruf-/Darstellungsgrenzen, unabhängige Prüfung der Originale in den Teilpaketen). Gesamter gestapelter Datenbestand: 15.926 Belegverweise und 1.057 eindeutige Quellen-IDs, keine fehlenden Quellen oder widersprüchlichen URL-/Fassungszuordnungen. Alle 2.620 GV100AD-Auszüge am Original-ZIP einschließlich der 426 bewusst 12-stelligen Alteinträge geprüft, keine Abweichung. Das amtliche ZIP hat den SHA256-Wert `49124c58335828395f60d2fd738abf7b9954c19e67e0d9547de0a5ee11900b8a`.
+
+Die fünf neuen Fachtests prüfen Identität und Aktivierung, die tatsächlichen wirksamen Deka-Anteile, öffentliche Trägerpfade (BSK Holding), ausdrücklich offene HSGV-Pfade, DFB und repräsentative weitere direkte und mittelbare Quoten. Alte Domänen-Sollwerte für DFB und SVN wurden um die nachgewiesenen neuen Halter/Wege ergänzt; bei SIZ bleiben offene Werte offen. SKP Re (Rückversicherer laut eigenen Quellen) und S-VM (gemeinsamer Dienstleister, kein Versicherer) sind namentlich begründete Ausnahmen der bisherigen Klassifikationsheuristik. Keine Änderung von UI-Tests oder Layoutregeln.

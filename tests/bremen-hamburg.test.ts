@@ -131,6 +131,8 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
   assert.deepEqual(holders("deutsche-factoring-bank"), [
     // Outside the two cities, recorded with Berlin.
     ["bsk1818", 1200],
+    ["deutsche-factoring-gmbh", null], // Komplementärstellung, kein Kapital
+    ["deutsche-leasing-kg", 5300],
     ["freie-sparkassen-beteiligungsgesellschaft", 3500],
   ]);
   assert.deepEqual(holders("mbg-hamburg"), [

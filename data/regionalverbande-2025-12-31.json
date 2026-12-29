@@ -595,6 +595,34 @@
             "source": "gmbhg-stammkapital",
             "location": "§ 5 Abs. 3",
             "extract": "Die Summe der Nennbeträge aller Geschäftsanteile muss mit dem Stammkapital übereinstimmen."
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neuhardenberg",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
           }
         ]
       }

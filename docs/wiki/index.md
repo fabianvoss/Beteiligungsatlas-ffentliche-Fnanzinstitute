@@ -51,4 +51,5 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
 - [Versicherer und Landesbausparkassen](../research/versicherer-lbs.md): acht Versicherergruppen, fünf LBS, gemeinsame Versicherer und VBG (#26)
+- [Gemeinsame Verbundunternehmen](../research/verbundunternehmen.md): DekaBank, Finanz Informatik, Deutsche Leasing, SaarLB, gemeinsame Gesellschaften und Stichtagsgrenzen (#28)
 - [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte und offene Sitze (#102, #124)

@@ -33,6 +33,7 @@ test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
   const abroad = new Set([
     "Prag",
     "Luxemburg-Findel",
+    "Luxemburg",
     "Zürich",
     "Bertrange",
     "Linz",

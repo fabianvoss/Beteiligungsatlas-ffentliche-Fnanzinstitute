@@ -428,6 +428,8 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
       "ao-beteiligungsgesellschaft",
       "norddeutsche-gesellschaft-vermoegensanlagen",
       "consal",
+      "deutsche-assistance-service",
+      "assistance-partner",
     ],
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
@@ -456,7 +458,12 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
   );
   assert.deepEqual(atlas.capitalNet("svn").skipped, {
     above: [],
-    below: ["consal"],
+    below: [
+      "siz",
+      "consal",
+      "deutsche-assistance-service",
+      "assistance-partner",
+    ],
   });
 });
 
@@ -468,15 +475,18 @@ test("Jeder Versicherer ist als solcher gekennzeichnet; aktive Rückversicherer 
     "bgv-versicherung",
     "badische-rechtsschutzversicherung",
     "andsafe",
+    "skp-re", // Rückversicherer laut SVL GB 2025 und SKP eigenem Bericht
   ]);
+  const nonInsurers = new Set(["s-vm"]); // gemeinsamer IT-Versicherungsmanager, kein Versicherer
   for (const { id } of atlas.graph.institutions) {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
       actualInsurers.has(id) ||
-        (/versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
-          name ?? "",
-        ) &&
+        (!nonInsurers.has(id) &&
+          /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
+            name ?? "",
+          ) &&
           !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
             name ?? "",
           )),
