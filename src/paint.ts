@@ -10,6 +10,7 @@ import {
   type Item,
 } from "./frame.ts";
 import { figureFont, lineHeight, nameFont, rowBox } from "./lettering.ts";
+import type { Line } from "./lines.ts";
 import {
   center,
   clamp,
@@ -23,7 +24,6 @@ import {
 } from "./point.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolFrom, symbolFull, symbolSizes } from "./stars.ts";
-import type { Line } from "./lines.ts";
 import { glow, relationshipColors } from "./symbols.ts";
 
 /** A figure takes the color of its line, a little lighter. */

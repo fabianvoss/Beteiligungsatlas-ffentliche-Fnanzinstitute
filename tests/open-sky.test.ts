@@ -7,39 +7,15 @@ import type { Graph } from "../src/atlas.ts";
 import { spots } from "../src/closeup.ts";
 import { loneNote } from "../src/frame.ts";
 import { atlas } from "../src/model.ts";
-import { Skies, type Measure, type OpenSky } from "../src/open-sky.ts";
+import { Skies, type OpenSky } from "../src/open-sky.ts";
 import { overlaps, square } from "../src/point.ts";
 import { symbolFrom, symbolFull } from "../src/stars.ts";
 import { graph, grown } from "./graphs.ts";
+import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
 const laptop = { width: 1264, height: 418, foot: 0, narrow: false };
 
-/** About what a text takes up, in letters that wide. */
-function letters(net: Graph) {
-  const names = new Map(net.institutions.map((n) => [n.id, n.short]));
-  const font = { letter: 6.5 };
-  const measure: Measure = {
-    block(id, rows = [], wrap = 92) {
-      const lines = [""];
-      for (const part of names.get(id)!.split(/(?<=[ -])/)) {
-        const longer = lines.at(-1) + part;
-        if (lines.length < 3 && longer.length * font.letter > wrap)
-          lines.push(part);
-        else lines[lines.length - 1] = longer;
-      }
-      const texts = [...lines, ...rows.map(({ text }) => text)];
-      return {
-        lines,
-        rows,
-        width: Math.max(...texts.map((t) => t.length)) * font.letter + 4,
-        height: 14 * lines.length + 13 * rows.length,
-      };
-    },
-    row: ({ text }) => text.length * font.letter,
-  };
-  return { font, measure };
-}
 const skiesOf = (net: Graph) => new Skies(net, letters(net).measure);
 
 /** From the whole sky to as close as one gets. */
@@ -157,6 +133,7 @@ test("Wenige sind von Anfang an alle Zeichen und haben Platz", () => {
   );
   const sky = skiesOf(net).for(phone);
   assert.equal(sky.sparse, true);
+  assert.equal(sky.few, true);
   assert.equal(sky.near, 1);
   assert.deepEqual(ids.map(sky.degree), [3, 1, 1, 1]);
   for (const zoom of zooms(sky))
