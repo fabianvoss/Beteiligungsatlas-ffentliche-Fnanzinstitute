@@ -33,3 +33,20 @@ Ablauf, letzter Schritt, Bild nach diesem Schritt, dann höchstens drei Untersch
 Die Abläufe benutzen nur öffentliche Methoden der Karte. Bekommt eine davon eine neue Form, muss `stage.ts` beide Stände bedienen können. Zeichnet die Karte mit einem Befehl, den das Werkzeug nicht kennt, bricht es mit dessen Namen ab; er gehört dann nach `recording.ts`, Teile eines Pfads nach `segments` in `difference.ts`.
 
 Nicht verglichen werden das Aussehen der Zeichen und Sterne (`src/sprites.tsx`), Knöpfe und Texte außerhalb der Karte (`src/network.tsx`) und die Geschwindigkeit. Dafür bleiben die Browsertests zuständig.
+
+## Stand vom 29.12.2026
+
+Gegen sich selbst ist der Vergleich leer: im Ausschnitt mit 22 Abläufen (52 s in einer Cloud-Sitzung mit vier Kernen) und ganz mit 88 Abläufen und 45.586 Bildern je Stand (9 Minuten, in der CI 16). Schon der Ausschnitt meldet jeden dieser Fehler:
+
+| Eingebauter Fehler                                                   | meldende Abläufe von 22 |
+| -------------------------------------------------------------------- | ----------------------- |
+| Seite des Namens gemerkt ab Zoom 1,2 statt 1,1                       | 13                      |
+| Wachstum der Sterne 5,4 statt 5,5                                    | 21                      |
+| Zahl an der Linie weicht aus der Mitte zuerst nach 0,6 statt 0,4 aus | 4                       |
+| Freigehaltener Platz am Weg 2 px höher                               | 1                       |
+| Weg: Abstand der Linie zum Zeichen 1 px größer                       | 11                      |
+| Kamera: Spielraum am Rand beim Zoomen 2 % kleiner                    | 4                       |
+| Berührung: Umkreis eines Sterns 13 statt 14 px                       | 22                      |
+| Einblenden der Namen in 140 statt 130 ms                             | 4                       |
+
+Der freigehaltene Platz am Weg entscheidet nur selten etwas. Damit der Vergleich ihn trotzdem prüft, enthält jeder Lauf einen Weg, bei dem 2 px zählen. Er steht als `tight` in `scenarios.ts`.
