@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 import { spots } from "../src/closeup.ts";
 import { atlas } from "../src/model.ts";
 import { Skies } from "../src/open-sky.ts";
-import { hubDegree, symbolFull } from "../src/stars.ts";
+import { hubDegree, symbolFull } from "../src/sizes.ts";
 import { placeTexts, type Memory, type Want } from "../src/texts.ts";
 import { grown } from "./graphs.ts";
 import { letters } from "./letters.ts";

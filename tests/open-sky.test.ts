@@ -9,7 +9,7 @@ import { loneNote } from "../src/frame.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type OpenSky } from "../src/open-sky.ts";
 import { overlaps, square } from "../src/point.ts";
-import { symbolFrom, symbolFull } from "../src/stars.ts";
+import { symbolFrom, symbolFull } from "../src/sizes.ts";
 import { graph, grown } from "./graphs.ts";
 import { letters } from "./letters.ts";
 

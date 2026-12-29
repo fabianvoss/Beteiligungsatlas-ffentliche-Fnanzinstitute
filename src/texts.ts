@@ -26,15 +26,13 @@ import {
   type Point,
   type Rect,
 } from "./point.ts";
-import { roomUnder } from "./selection.ts";
 import {
   halfSymbol,
   hubDegree,
-  hubStar,
-  roomBeside,
+  roomUnder,
   symbolFrom,
   symbolFull,
-} from "./stars.ts";
+} from "./sizes.ts";
 import { figurePlace, within } from "./way-layout.ts";
 
 /** An institution in the picture that may get a symbol and a name. */
@@ -131,6 +129,8 @@ const below = 2;
 const starNamed = 6;
 /** So far from its middle a mere star takes up room beside its name. */
 const star = 5;
+/** So far from its middle a hub takes up room while it is a star. */
+const hubStar = 5;
 /** So much stays free at the edge of the picture. */
 const margin = 2;
 /** How wide the name of a neighbor may get where there is room. */
@@ -289,6 +289,18 @@ function meet(a: Room, b: Room) {
     below &&= b[i].bottom <= a[i].top - bend;
   }
   return !(left || right || above || below);
+}
+
+/**
+ * The diameters of a symbol that still has room beside a name, here and a step
+ * closer, on the same side of it.
+ */
+function roomBeside(at: readonly Point[], room: readonly Rect[]) {
+  // The room of a symbol is a square.
+  const x = at.map((p, i) => Math.max(room[i].left - p.x, p.x - room[i].right)),
+    y = at.map((p, i) => Math.max(room[i].top - p.y, p.y - room[i].bottom));
+  const wider = Math.min(...x) > Math.min(...y) ? x : y;
+  return wider.map((apart) => Math.max(0, 2 * apart - 1));
 }
 
 /** Rooms by where they are, so that only those nearby are looked at. */

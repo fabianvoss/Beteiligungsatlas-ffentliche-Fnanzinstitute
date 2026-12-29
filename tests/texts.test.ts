@@ -10,7 +10,7 @@ import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { crosses, overlaps, square, type Point } from "../src/point.ts";
 import { Nets } from "../src/selection.ts";
-import { symbolFrom } from "../src/stars.ts";
+import { symbolFrom } from "../src/sizes.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import {
   placeTexts,

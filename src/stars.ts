@@ -1,8 +1,9 @@
 // How the stars of the open sky grow into symbols while one comes closer: the
 // important ones first, and none larger than there is room.
 import { sides, type Body } from "./closeup.ts";
-import { clamp, mix, smooth, type Point, type Rect } from "./point.ts";
+import { clamp, mix, smooth, type Point } from "./point.ts";
 import type { Measure } from "./open-sky.ts";
+import { fullSize, hubDegree } from "./sizes.ts";
 import { placeTexts, type Want } from "./texts.ts";
 
 export type Star = Point & {
@@ -28,31 +29,8 @@ type Sky = {
   home: (id: string) => number;
 };
 
-/** From so many connections on, an institution is a hub. */
-export const hubDegree = 8;
-/** Growing beyond this size a star turns into a symbol, and here it is one. */
-export const symbolFrom = 9;
-export const symbolFull = 17;
-/** So far from its middle a hub takes up room while it is a star. */
-export const hubStar = 5;
-/** So much larger is the symbol of a hub. */
-const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */
 const most = 16;
-
-/** The diameters of a symbol, and of that of the selection. */
-export const symbolSizes = (narrow: boolean) =>
-  narrow ? { small: 28, large: 40 } : { small: 34, large: 48 };
-
-/** Half a symbol with the ring that the selection has around it. */
-export function halfSymbol(chosen: boolean, narrow: boolean) {
-  const { small, large } = symbolSizes(narrow);
-  return chosen ? large / 2 + 4 : small / 2;
-}
-
-/** The diameter of a symbol where there is room for it. */
-export const fullSize = (degree: number, small: number) =>
-  degree >= hubDegree ? small + extra : small;
 
 /** All stars, those with the most connections first. */
 export function byWeight(
@@ -174,18 +152,6 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       star.side = low.sides.get(star.id);
     });
   };
-}
-
-/**
- * The diameters of a symbol that still has room beside a name, here and a step
- * closer, on the same side of it.
- */
-export function roomBeside(at: readonly Point[], room: readonly Rect[]) {
-  // The room of a symbol is a square.
-  const x = at.map((p, i) => Math.max(room[i].left - p.x, p.x - room[i].right)),
-    y = at.map((p, i) => Math.max(room[i].top - p.y, p.y - room[i].bottom));
-  const wider = Math.min(...x) > Math.min(...y) ? x : y;
-  return wider.map((apart) => Math.max(0, 2 * apart - 1));
 }
 
 /**

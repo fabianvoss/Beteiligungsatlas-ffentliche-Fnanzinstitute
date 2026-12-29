@@ -23,7 +23,7 @@ import {
   type Rect,
 } from "./point.ts";
 import type { Sprites } from "./sprites.tsx";
-import { symbolFrom, symbolFull, symbolSizes } from "./stars.ts";
+import { symbolFrom, symbolFull, symbolSizes } from "./sizes.ts";
 import { glow, relationshipColors } from "./symbols.ts";
 
 /** A figure takes the color of its line, a little lighter. */

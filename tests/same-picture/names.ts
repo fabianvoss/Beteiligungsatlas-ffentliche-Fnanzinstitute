@@ -1,6 +1,6 @@
 // Where a change of the picture is wanted, only names may differ: what has to
 // stay as it was, and which names are new, on another side or gone.
-import { hubDegree } from "../../src/stars.ts";
+import { hubDegree } from "../../src/sizes.ts";
 import { overlaps, type Rect } from "../../src/point.ts";
 import type { Entry, Item, Path } from "./difference.ts";
 import type { Stage } from "./stage.ts";

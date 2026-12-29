@@ -9,7 +9,7 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
-import { hubDegree } from "../src/stars.ts";
+import { hubDegree } from "../src/sizes.ts";
 import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";

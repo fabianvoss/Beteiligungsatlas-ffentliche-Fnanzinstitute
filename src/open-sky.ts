@@ -5,6 +5,7 @@ import { closeUp } from "./closeup.ts";
 import { loneNote, type Row } from "./frame.ts";
 import { atlas } from "./model.ts";
 import type { Point, Rect } from "./point.ts";
+import { fullSize, symbolSizes } from "./sizes.ts";
 import {
   boxOf,
   direction,
@@ -14,7 +15,7 @@ import {
   type Sky,
 } from "./sky.ts";
 import { makeRoom, type Extent } from "./spread.ts";
-import { byWeight, fullSize, growing, symbolSizes } from "./stars.ts";
+import { byWeight, growing } from "./stars.ts";
 
 /** The part of the page that the map has, in pixels. */
 export type Screen = Readonly<{

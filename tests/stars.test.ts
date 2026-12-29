@@ -2,13 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
-import {
-  byWeight,
-  growing,
-  hubDegree,
-  symbolFrom,
-  symbolFull,
-} from "../src/stars.ts";
+import { hubDegree, symbolFrom, symbolFull } from "../src/sizes.ts";
+import { byWeight, growing } from "../src/stars.ts";
 import { grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));

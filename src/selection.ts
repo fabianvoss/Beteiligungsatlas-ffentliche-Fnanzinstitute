@@ -4,7 +4,7 @@ import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph } from "./atlas.ts";
 import { room, split } from "./circle.ts";
 import { spots } from "./closeup.ts";
-import { hintHeight, type Row } from "./frame.ts";
+import { hintHeight } from "./frame.ts";
 import { figureWidth, rowsOf, wording, type Line } from "./lines.ts";
 import {
   extentOf,
@@ -14,8 +14,7 @@ import {
 } from "./open-sky.ts";
 import { crosses, square, type Point, type Rect } from "./point.ts";
 import { neighborsOf } from "./sky.ts";
-import type { Extent } from "./spread.ts";
-import { halfSymbol, symbolSizes } from "./stars.ts";
+import { halfSymbol, roomUnder, symbolSizes } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
 import { layoutWay, nameBox, type Side, type WayLayout } from "./way-layout.ts";
 
@@ -69,22 +68,6 @@ export type Selection = Readonly<{
   /** The sides of the selection from the one that the fewest lines pass. */
   sides: readonly number[];
 }>;
-
-/** What a neighbor takes up with its name and figures under its symbol. */
-export function roomUnder(
-  id: string,
-  rows: readonly Row[],
-  measure: Measure,
-  narrow: boolean,
-): Extent {
-  const { width, height } = measure.block(id, rows);
-  const { small } = symbolSizes(narrow);
-  return {
-    half: Math.max(small / 2 + 1, width / 2),
-    top: small / 2 + 1,
-    bottom: small / 2 + 3 + height,
-  };
-}
 
 type Places = Map<string, Point>;
 type Figures = Selection["figures"];

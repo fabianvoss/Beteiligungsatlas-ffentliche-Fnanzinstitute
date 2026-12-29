@@ -43,7 +43,7 @@ import { lanesOf, rowsOf, wording, type Line } from "./lines.ts";
 import { hyphenated } from "./model.ts";
 import { Nets, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
-import { symbolSizes } from "./stars.ts";
+import { symbolSizes } from "./sizes.ts";
 import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
 import { placeTexts, type Ground, type Memory, type Want } from "./texts.ts";
 
