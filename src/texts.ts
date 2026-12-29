@@ -103,6 +103,9 @@ export type Ground = Readonly<{
     /** Other lines tell their figures as well. */
     figures: boolean;
   }>;
+  /** A dense sky gradually unfolds into its selected net. Both requests
+   * refer to the same current points, not positions from different frames. */
+  unfolding?: Readonly<{ sky: readonly Want[]; part: number }>;
   /** While the picture moves: where the texts will stand in the end. */
   goal?: Partial<Memory>;
 }>;
@@ -120,6 +123,8 @@ export type Placed = Readonly<{
   symbols: ReadonlySet<string>;
   /** How large the symbols still are that make room for a name, here and `also`. */
   shrunk: ReadonlyMap<string, readonly number[]>;
+  /** Actual diameters in the unfolding picture, between the two plans. */
+  unfoldingSizes?: ReadonlyMap<string, number>;
   /** The names by institution. */
   labels: ReadonlyMap<string, Label>;
   figures: readonly Figure[];
@@ -156,7 +161,9 @@ export function placeTexts(
   measure: Measure,
 ): Placed {
   const board = new Board(ground, memory, measure);
-  const given = (ground.net ? aroundSelection : inSky)(wants, board);
+  const given = ground.unfolding
+    ? unfolding(wants, board)
+    : (ground.net ? aroundSelection : inSky)(wants, board);
   const { labels, sides, slots } = board;
   const { steps, ...stars } = given;
   const names = [...labels.values(), ...steps];
@@ -167,6 +174,7 @@ export function placeTexts(
 type Given = {
   symbols: Set<string>;
   shrunk: Map<string, number[]>;
+  unfoldingSizes?: Map<string, number>;
   /** The figures of a way. */
   steps: Figure[];
 };
@@ -526,6 +534,167 @@ function inSky(all: readonly Want[], board: Board): Given {
   }
   const symbols = new Set(wants.filter(isSymbol).map(({ id }) => id));
   return { symbols, shrunk, steps: [] };
+}
+
+/**
+ * Between the sky and its unfolded net, keep one board of rooms. Both endpoint
+ * plans are computed by this module at the current positions. Diameters move
+ * continuously between the plans. Names take the new plan at staggered points
+ * of the movement, only if they fit among the actual symbols and each other.
+ * This avoids switching the complete set of symbols/names at the onset of the
+ * movement, when the geometry is still that of the sky.
+ */
+function unfolding(wants: readonly Want[], board: Board): Given {
+  const { ground, measure } = board;
+  const { sky, part } = ground.unfolding!;
+  const from = new Board(
+    { ...ground, net: undefined, unfolding: undefined },
+    {
+      sides: board.sides,
+      slots: board.slots,
+    },
+    measure,
+  );
+  const to = new Board(
+    { ...ground, unfolding: undefined },
+    {
+      sides: board.sides,
+      slots: board.slots,
+    },
+    measure,
+  );
+  const a = inSky(sky, from);
+  const b = aroundSelection(wants, to);
+  const old = new Map(sky.map((want) => [want.id, want]));
+  const sizeOf = new Map(
+    wants.map((want) => {
+      const start = a.shrunk.get(want.id)?.[0] ?? old.get(want.id)!.size;
+      return [
+        want.id,
+        mix(start, b.symbols.has(want.id) ? want.size : 0, part),
+      ];
+    }),
+  );
+  // Both endpoint plans have room. If the interpolation encounters a close
+  // pair, both diameters give way continuously and symmetrically.
+  const places = new Places<Want>();
+  for (const want of wants) places.add([square(want, 0)], want);
+  const sizes = new Map<string, number>();
+  for (const want of wants) {
+    const size = sizeOf.get(want.id)!;
+    let ratio = 1;
+    for (const other of places.near([square(want, 48)])) {
+      if (other === want) continue;
+      const sum = size + sizeOf.get(other.id)!;
+      if (size >= symbolFull && sizeOf.get(other.id)! >= symbolFull)
+        ratio = Math.min(ratio, (2 * gap(want, other)) / sum);
+    }
+    sizes.set(want.id, size * ratio);
+  }
+  const symbols = new Set<string>();
+  for (const want of wants) {
+    const size = sizes.get(want.id)!;
+    if (size >= symbolFull) symbols.add(want.id);
+  }
+  // Store symbol rooms separately because a diagonal name may reach into
+  // the corner of its own symbol, never another one's.
+  const signs = new Places<string>();
+  for (const want of wants) {
+    const size = sizes.get(want.id)!;
+    const radius = Math.max(
+      want.degree >= hubDegree ? hubStar * (1 - part) : 0,
+      size > symbolFrom ? size / 2 : 0,
+    );
+    if (radius) signs.add([square(want, radius)], want.id);
+  }
+  const fromOrder = new Map(
+    [...new Set([...from.labels.keys(), ...sky.map((w) => w.id)])].map(
+      (id, i) => [id, i],
+    ),
+  );
+  const toOrder = new Map(
+    [...new Set([...to.labels.keys(), ...wants.map((w) => w.id)])].map(
+      (id, i) => [id, i],
+    ),
+  );
+  const order = [...wants].sort(
+    (a, b) =>
+      mix(fromOrder.get(a.id)!, toOrder.get(a.id)!, part) -
+      mix(fromOrder.get(b.id)!, toOrder.get(b.id)!, part),
+  );
+  // Introduce changes from the important institutions outward, distributing
+  // only the names whose endpoint plans differ over this movement.
+  const changed = wants.filter(({ id }) => {
+    const a = from.labels.get(id),
+      b = to.labels.get(id);
+    return (
+      !!a !== !!b ||
+      (a &&
+        b &&
+        (from.sides.get(id) !== to.sides.get(id) ||
+          a.lines.join("\n") !== b.lines.join("\n") ||
+          a.rows.map((r) => r.text).join("\n") !==
+            b.rows.map((r) => r.text).join("\n")))
+    );
+  });
+  const switchAt = new Map(
+    changed.map(({ id }, i) => [id, (i + 1) / (changed.length + 1)]),
+  );
+  board.hint = part >= 0.5 ? to.hint : from.hint;
+  const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
+  for (const want of order) {
+    const first = part >= (switchAt.get(want.id) ?? 0.5) ? to : from;
+    const other = first === to ? from : to;
+    if (!first.labels.has(want.id)) continue;
+    const size = sizes.get(want.id)!;
+    const radius =
+      Math.max(star, size / 2) + (want.role === "chosen" ? 4 * part : 0);
+    for (const plan of [first, other]) {
+      const label = plan.labels.get(want.id),
+        side = plan.sides.get(want.id);
+      if (!label || side === undefined) continue;
+      // Use the chosen plan's actual body (including rows and line breaks);
+      // only the changing radius moves it away from its own point.
+      const box = labelAt(want, radius, {
+        lines: label.lines,
+        rows: label.rows,
+        width: label.right - label.left,
+        height: label.bottom - label.top,
+      })(side);
+      const fits = (room: Label) =>
+        board.inside(room) &&
+        board.free(room) &&
+        !signs.cover([room], (id) => id !== want.id) &&
+        !way.some(
+          ({ line, from, to }) =>
+            (side !== want.first || !touches(line, want.id)) &&
+            crosses(from, to, room),
+        );
+      const apart = Math.hypot(
+        Math.max(label.left - want.x, 0, want.x - label.right),
+        Math.max(label.top - want.y, 0, want.y - label.bottom),
+      );
+      const room = fits(box)
+        ? box
+        : apart >= radius && fits(label)
+          ? label
+          : undefined;
+      if (!room) continue;
+      board.write(want, side, [room]);
+      if (!symbols.has(want.id)) board.take([square(want, star)]);
+      break;
+    }
+  }
+  for (const want of wants) {
+    const size = sizes.get(want.id)!;
+    if (size > symbolFrom) board.take([square(want, size / 2)]);
+  }
+  return {
+    symbols,
+    shrunk: new Map(),
+    unfoldingSizes: sizes,
+    steps: stepFigures(way, board),
+  };
 }
 
 /**

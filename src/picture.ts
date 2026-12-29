@@ -638,6 +638,22 @@ export class Picture {
     const wants = netNames
       ? this.netWants(netNames, items, camera, standings, shares, hub)
       : this.skyWants(items, camera, grown);
+    const unfolding =
+      netNames && !sky.sparse && morph < 1
+        ? {
+            sky: this.skyWants(
+              [...items].sort(
+                (a, b) =>
+                  sky.degree(b.id) - sky.degree(a.id) ||
+                  (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+              ),
+              camera,
+              grown,
+              false,
+            ),
+            part: morph,
+          }
+        : undefined;
     const placed = placeTexts(
       wants,
       {
@@ -646,6 +662,7 @@ export class Picture {
         sparse: this.sky.sparse,
         open,
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
+        unfolding,
         goal,
       },
       memory,
@@ -656,7 +673,8 @@ export class Picture {
     for (const item of items) {
       const { id } = item;
       const { size } = grown.get(id)!;
-      if (!netNames) item.size = placed.shrunk.get(id)?.[0] ?? size;
+      if (placed.unfoldingSizes) item.size = placed.unfoldingSizes.get(id)!;
+      else if (!netNames) item.size = placed.shrunk.get(id)?.[0] ?? size;
       else if (placed.symbols.has(id))
         item.size =
           id === netNames.id
@@ -700,11 +718,12 @@ export class Picture {
     items: Item[],
     camera: Camera,
     grown: ReadonlyMap<string, Grown>,
+    leftName = true,
   ): Want[] {
     const { sky, selection } = this;
     const zoom = camera.k / sky.fit;
     // Left on the way, the last selection still stands there by name.
-    const left = zoom > sky.zooms.sky ? selection?.id : undefined;
+    const left = leftName && zoom > sky.zooms.sky ? selection?.id : undefined;
     return items.map(({ id, x, y, alpha }) => {
       const { size, side } = grown.get(id)!;
       return {

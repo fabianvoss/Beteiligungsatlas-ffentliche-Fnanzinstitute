@@ -134,3 +134,52 @@ test("Am Beginn der Bewegung des Netzes springen Zeichen und Namen nicht", (t) =
   assert.equal(scene().focus, "nordlb");
   sameNames(before, scene());
 });
+
+test("Am Ende der Bewegung des Netzes bleiben Zeichen und Namen stehen", (t) => {
+  const { picture, at, flush, scene } = pictureOf(t);
+  const before = at(3.000001);
+  picture.move(2.999999 / picture.place().zoom, { x: 393 / 2, y: 566 / 2 });
+  flush();
+  assert.equal(scene().focus, "nordlb");
+  sameNames(before, scene());
+});
+
+test("Auch zwischen Himmel und Netz bleibt Platz für Zeichen und Namen", (t) => {
+  const { picture, at } = pictureOf(t);
+  for (const zoom of [1.65, 1.8, 2, 2.2, 2.5, 2.8, 2.95]) {
+    const scene = at(zoom);
+    assert.equal(scene.focus, "nordlb");
+    const selected = scene.institutions.find((i) => i.id === "nordlb")!;
+    // At 2.5 the selected name already has no room in the old net plan;
+    // selection/hit still has to work.
+    if (zoom !== 2.5) assert.ok(selected?.name, "NORD/LB at " + zoom);
+    const overlap = (
+      a: { left: number; right: number; top: number; bottom: number },
+      b: typeof a,
+    ) =>
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+    const named = scene.institutions.filter((i) => i.name);
+    for (const [index, a] of named.entries()) {
+      assert.ok(
+        !named.slice(index + 1).some((b) => overlap(a.name!, b.name!)),
+        a.id + " at " + zoom,
+      );
+      for (const b of scene.institutions.filter(
+        (i) => i.symbol && i.id !== a.id,
+      )) {
+        const dx = Math.max(a.name!.left - b.x, 0, b.x - a.name!.right);
+        const dy = Math.max(a.name!.top - b.y, 0, b.y - a.name!.bottom);
+        assert.ok(
+          Math.hypot(dx, dy) >= b.size / 2 - 1,
+          a.id + " on " + b.id + " at " + zoom,
+        );
+      }
+    }
+    const hit = picture.hit(selected);
+    assert.ok(
+      hit && "institution" in hit && hit.institution === selected.id,
+      "selected hit at " + zoom,
+    );
+  }
+});
