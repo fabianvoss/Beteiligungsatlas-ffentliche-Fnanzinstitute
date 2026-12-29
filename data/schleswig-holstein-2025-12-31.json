@@ -434,6 +434,18 @@
       "from": null,
       "to": null
     }
+,
+    {
+      "id": "zv-garding-spo-satzung-2014",
+      "title": "Satzung für den Zweckverband Sparkasse Garding/Sankt Peter-Ording (Stand 1. August 2014)",
+      "publisher": "Zweckverband Sparkasse Garding/Sankt Peter-Ording",
+      "url": "https://www.amt-eiderstedt.de/media/custom/1840_2410_1.PDF?1415864093=",
+      "version": "2014-08-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2014-08-01",
+      "to": null
+    }
   ],
   "institutions": [
     {
@@ -1460,7 +1472,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Garding",
+        "evidence": [
+          {
+            "source": "zv-garding-spo-satzung-2014",
+            "location": "§ 1 Abs. 1 · S. 3 (PDF-S. 3)",
+            "extract": "Er hat seinen Sitz in Garding."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-flensburg",

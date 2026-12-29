@@ -4066,6 +4066,17 @@
       ]
     },
     {
+      "id": "Garding",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 331, Satzart 60",
+          "extract": "01054036 · Garding, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Garmisch-Partenkirchen",
       "land": "by",
       "evidence": [
