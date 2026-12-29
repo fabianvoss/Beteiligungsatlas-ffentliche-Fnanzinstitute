@@ -4,7 +4,7 @@ import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
 import { hubDegree, symbolFrom, symbolFull } from "../src/sizes.ts";
 import { byWeight, growing } from "../src/stars.ts";
-import { grown } from "./graphs.ts";
+import { grown, stressCount } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
 /** From the whole sky to as close as one gets. */
@@ -12,8 +12,14 @@ const zooms = Array.from({ length: 120 }, (_, i) => 1.035 ** i);
 
 for (const [stock, net] of [
   ["heute", atlas.graph],
-  ["1.500 Institutionen", grown(atlas.graph, 1500)],
-  ["2.000 Institutionen", grown(atlas.graph, 2000)],
+  [
+    "größerer Bestand",
+    grown(atlas.graph, stressCount(atlas.graph.institutions.length, 1500)),
+  ],
+  [
+    "großer Bestand",
+    grown(atlas.graph, stressCount(atlas.graph.institutions.length, 2000)),
+  ],
 ] as const)
   for (const [format, aspect, width, small] of [
     ["hoch", 0.75, 365, 28],

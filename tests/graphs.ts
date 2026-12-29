@@ -58,3 +58,8 @@ export function grown(base: Graph, to: number): Graph {
   }
   return { institutions, relationships };
 }
+
+/** Distinct stress sizes even once the recorded net exceeds the old fixtures. */
+export function stressCount(length: number, floor: 1500 | 2000) {
+  return Math.max(floor, Math.ceil(length * (floor === 1500 ? 1.25 : 1.5)));
+}

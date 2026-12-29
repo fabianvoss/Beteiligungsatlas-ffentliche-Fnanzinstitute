@@ -1,0 +1,62 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadAtlas } from "../src/atlas.ts";
+import { example, snapshotOf } from "./example.ts";
+import { assetExpectation, assetWay, omitted } from "./stock.ts";
+import { graph, grown, stressCount } from "./graphs.ts";
+
+test("Der Prüfdatenbestand wächst auch jenseits der alten Obergrenzen", () => {
+  for (const size of [1093, 1500, 2197]) {
+    const base = graph(
+      Array.from({ length: size }, (_, i) => String(i)),
+      [],
+    );
+    const small = stressCount(size, 1500),
+      large = stressCount(size, 2000);
+    assert.ok(small > size && large > small);
+    assert.equal(grown(base, small).institutions.length, small);
+    assert.equal(grown(base, large).institutions.length, large);
+    // Mutant: a fixed-size stress case has silently stopped growing.
+    if (size === 2197)
+      assert.notEqual(grown(base, 1500).institutions.length, small);
+  }
+});
+test("Die ausgelassenen Glieder werden genau und nicht mit festem Zähler bezeichnet", () => {
+  assert.equal(omitted([]), "");
+  assert.equal(omitted(["A"]), "Ohne A.");
+  assert.equal(omitted(["A", "B"]), "Ohne A und B.");
+  assert.equal(omitted(["A", "B", "C"]), "Ohne A und 2 weitere.");
+  assert.equal(
+    omitted(["A".repeat(46), "B"]),
+    "Ohne " + "A".repeat(46) + " und eine weitere.",
+  );
+  assert.notEqual(omitted(["A", "B", "C", "D"]), "Ohne A und 2 weitere.");
+});
+test("Die Sollwerte für das Netz stammen aus einer bekannten Beteiligungskette", () => {
+  const net = loadAtlas(example);
+  const expected = assetExpectation(net, "Bank A");
+  assert.deepEqual(expected.stakeValues, ["100 %"]);
+  assert.deepEqual(expected.members.sort(), ["Bank A", "Land"]);
+  assert.equal(expected.owners, 1);
+  assert.equal(expected.figures, 1);
+  assert.equal(expected.lines, 1);
+  assert.equal(expected.without, "Ohne Holding.");
+  // A missing relationship or retained intermediate must fail the exact oracle.
+  assert.notDeepEqual(expected.members.sort(), ["Bank A", "Holding", "Land"]);
+  assert.notEqual(expected.lines, 0);
+});
+test("Ein ersetzter Weg muss mindestens die gleiche Zahl verschiedener Stationen haben", () => {
+  const net = loadAtlas(
+    snapshotOf([
+      ["Land", "Holding A", "1/1"],
+      ["Holding A", "Holding B", "1/1"],
+      ["Holding B", "Ziel", "1/1"],
+      ["Land", "Kurzes Ziel", "1/1"],
+    ]),
+  );
+  assert.deepEqual(assetWay(net, "Land", "Kurzes Ziel", 4), {
+    target: "Ziel",
+    members: 4,
+  });
+  assert.throws(() => assetWay(net, "Land", "Kurzes Ziel", 5));
+});

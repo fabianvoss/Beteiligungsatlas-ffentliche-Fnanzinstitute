@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
+import { stressCount } from "./graphs.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -28,22 +29,31 @@ test.beforeEach(async ({ page }) => {
 const screen = (page: Page) =>
   phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 };
 
-const institutions = (page: Page) =>
-  page.evaluate(
-    async (size) => (await window.openMap(size)).ids.length,
-    screen(page),
-  );
-
 /**
  * Deals out every so many-th institution to tests of about so many each. With
  * more institutions there are more tests, and none of them takes much longer.
  */
-function split(every: number, each: number): Part[] {
-  const { length } = atlas.graph.institutions;
+function split(
+  every: number,
+  each: number,
+  length = atlas.graph.institutions.length,
+): Part[] {
   const parts = Math.ceil(length / every / each);
   return Array.from({ length: parts }, (_, part) => ({ every, parts, part }));
 }
 
+const idsOf = ({ every, parts, part }: Part) =>
+  atlas.graph.institutions
+    .filter((_, i) => i % (every * parts) === every * part)
+    .map((n) => n.id);
+const canSwitch = (id: string) =>
+  atlas.assetsNet(id).differs || atlas.influenceNet(id).differs;
+const waysOf = (id: string, view: "assets" | "influence") => {
+  if (!canSwitch(id)) return 0;
+  const result =
+    view === "assets" ? atlas.assetsNet(id) : atlas.influenceNet(id);
+  return result.stakes.length + result.supported.filter((s) => s.open).length;
+};
 const views = [
   ["Unmittelbar", "direct", 40],
   ["Einfluss", "influence", 80],
@@ -71,8 +81,8 @@ const wayScreen = (page: Page) =>
 const result = (page: Page) =>
   phone(page) ? { foot: 103, sentence: 34 } : { foot: 79, sentence: 19 };
 for (const [name, view, each] of [
-  ["Einfluss", "influence", 100],
-  ["Vermögen", "assets", 75],
+  ["Einfluss", "influence", 40],
+  ["Vermögen", "assets", 25],
 ] as const)
   for (const part of split(1, each))
     test(`Jeder Weg steht vollständig und lesbar in der Karte: ${name}, Teil ${part.part + 1}`, async ({
@@ -85,7 +95,11 @@ for (const [name, view, each] of [
         },
         [wayScreen(page), view, part, result(page)] as const,
       );
-      expect(count).toBeGreaterThan(100);
+      const expected = idsOf(part).reduce(
+        (sum, id) => sum + waysOf(id, view),
+        0,
+      );
+      expect(count).toBe(expected);
       expect(found).toEqual([]);
     });
 
@@ -131,7 +145,10 @@ for (const [name, view, motion, part] of chapters)
       },
       [wayScreen(page), view, result(page).foot, part] as const,
     );
-    expect(count).toBeGreaterThan(8);
+    expect(count).toBe(
+      idsOf(part).filter((id) => view === "direct" || waysOf(id, view) > 0)
+        .length,
+    );
     expect(found).toEqual([]);
   });
 
@@ -194,7 +211,7 @@ for (const part of split(12, 36))
       },
       [screen(page), part] as const,
     );
-    expect(count).toBeGreaterThan(10);
+    expect(count).toBe(idsOf(part).filter(canSwitch).length);
     expect(found).toEqual([]);
   });
 
@@ -209,8 +226,11 @@ test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger lieg
   expect(count).toBeGreaterThan(1);
 });
 
-for (const count of [undefined, 1500]) {
-  const many = count ? ", auch wenn es 1.500 sind" : "";
+for (const count of [
+  undefined,
+  stressCount(atlas.graph.institutions.length, 1500),
+]) {
+  const many = count ? `, auch wenn es ${count} sind` : "";
   test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
   }) => {
@@ -223,16 +243,16 @@ for (const count of [undefined, 1500]) {
     expect(zoom).toBeLessThan(count ? 80 : 40);
   });
 
-  test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
-    page,
-  }) => {
-    for (const at of [
-      { x: 0.5, y: 0.5 },
-      { x: 0.3, y: 0.7 },
-      { x: 0.62, y: 0.35 },
-      // Nothing stands here.
-      { x: 0.02, y: 0.03 },
-    ]) {
+  for (const [index, at] of [
+    { x: 0.5, y: 0.5 },
+    { x: 0.3, y: 0.7 },
+    { x: 0.62, y: 0.35 },
+    // Nothing stands here.
+    { x: 0.02, y: 0.03 },
+  ].entries())
+    test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}, Punkt ${index + 1}`, async ({
+      page,
+    }) => {
       const { wrong, count: stars } = await page.evaluate(
         async ([size, at]) =>
           (await window.openMap(size)).shape(
@@ -242,9 +262,8 @@ for (const count of [undefined, 1500]) {
         [{ ...screen(page), count }, at] as const,
       );
       expect(wrong).toEqual([]);
-      expect(stars).toBe(count ?? (await institutions(page)));
-    }
-  });
+      expect(stars).toBe(count ?? atlas.graph.institutions.length);
+    });
 }
 
 for (const part of split(40, 12))
@@ -261,23 +280,28 @@ for (const part of split(40, 12))
     expect(found).toEqual([]);
   });
 
-for (const [stock, count, part, parts] of [
-  ["", undefined, 0, 1],
-  [", auch wenn es 2.000 Institutionen sind, Teil 1", 2000, 0, 3],
-  [", auch wenn es 2.000 Institutionen sind, Teil 2", 2000, 1, 3],
-  [", auch wenn es 2.000 Institutionen sind, Teil 3", 2000, 2, 3],
-] as const)
-  test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
-    page,
-  }) => {
-    const { count: symbols, nameless } = await page.evaluate(
-      async ([size, part, parts]) =>
-        (await window.openMap(size)).hubs(part, parts),
-      [{ ...screen(page), count }, part, parts] as const,
-    );
-    expect(symbols).toBeGreaterThan(150);
-    expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
-  });
+for (const count of [
+  undefined,
+  stressCount(atlas.graph.institutions.length, 2000),
+])
+  for (const { part, parts } of split(
+    1,
+    count ? Math.ceil(2000 / 3) : 1093,
+    count ?? atlas.graph.institutions.length,
+  )) {
+    const stock = `, ${count ?? atlas.graph.institutions.length} Institutionen, Teil ${part + 1}`;
+    test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
+      page,
+    }) => {
+      const { count: symbols, nameless } = await page.evaluate(
+        async ([size, part, parts]) =>
+          (await window.openMap(size)).hubs(part, parts),
+        [{ ...screen(page), count }, part, parts] as const,
+      );
+      expect(symbols).toBeGreaterThan(150);
+      expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
+    });
+  }
 
 for (const part of split(9, 24))
   test(`Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da, Teil ${part.part + 1}`, async ({
@@ -300,7 +324,8 @@ test("Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen", asy
     const map = await window.openMap(size);
     return { stars: map.stars(), all: map.ids.length };
   }, screen(page));
-  expect(stars).toBe(all);
+  expect(all).toBe(atlas.graph.institutions.length);
+  expect(stars).toBe(atlas.graph.institutions.length);
 });
 
 test("Auch eine blasse Linie im Umfeld lässt sich öffnen, wo sie allein liegt", async ({

@@ -5,13 +5,19 @@ import { atlas } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { fullSize } from "../src/sizes.ts";
-import { graph, grown } from "./graphs.ts";
+import { graph, grown, stressCount } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
 const stocks = [
   ["heute", atlas.graph],
-  ["1.500 Institutionen", grown(atlas.graph, 1500)],
-  ["2.000 Institutionen", grown(atlas.graph, 2000)],
+  [
+    "größerer Bestand",
+    grown(atlas.graph, stressCount(atlas.graph.institutions.length, 1500)),
+  ],
+  [
+    "großer Bestand",
+    grown(atlas.graph, stressCount(atlas.graph.institutions.length, 2000)),
+  ],
 ] as const;
 const screens = [
   ["hoch", 0.75, 28],

@@ -16,7 +16,7 @@ import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, type Point } from "../src/point.ts";
 import { Nets } from "../src/selection.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
-import { grown, plain } from "./graphs.ts";
+import { grown, plain, stressCount } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
@@ -120,7 +120,15 @@ class Drive {
 
 for (const [stock, map] of [
   ["heute", today],
-  ["2.000 Institutionen", mapOf(grown(plain(atlas.graph), 2000))],
+  [
+    "großer Bestand",
+    mapOf(
+      grown(
+        plain(atlas.graph),
+        stressCount(atlas.graph.institutions.length, 2000),
+      ),
+    ),
+  ],
 ] as const)
   for (const [format, screen] of [
     ["Handy", phone],

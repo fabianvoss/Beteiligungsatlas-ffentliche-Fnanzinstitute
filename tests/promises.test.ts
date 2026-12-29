@@ -11,7 +11,7 @@ import { atlas } from "../src/model.ts";
 import { Skies } from "../src/open-sky.ts";
 import { hubDegree, symbolFull } from "../src/sizes.ts";
 import { placeTexts, type Memory, type Want } from "../src/texts.ts";
-import { grown } from "./graphs.ts";
+import { grown, stressCount } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const formats = {
@@ -30,7 +30,10 @@ const known = [
 
 const stocks = [
   ["heute", atlas.graph],
-  ["2.000 Institutionen", grown(atlas.graph, 2000)],
+  [
+    "großer Bestand",
+    grown(atlas.graph, stressCount(atlas.graph.institutions.length, 2000)),
+  ],
 ] as [string, typeof atlas.graph][];
 const other = process.env.BESTAND;
 if (other) {

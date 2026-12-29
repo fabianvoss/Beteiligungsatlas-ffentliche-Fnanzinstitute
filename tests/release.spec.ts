@@ -17,12 +17,16 @@ import {
   zoom,
 } from "./controls.ts";
 import { places } from "./map.ts";
+import { atlas } from "../src/model.ts";
+import { assetWay } from "./stock.ts";
 
 // Fokus und Weg lösen sich beim Herauszoomen nach derselben Regel (#133).
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 // Its star is large enough to be a button in the whole sky as well.
 const chosen = "Brandkasse Hannover";
+const selectedWay = assetWay(atlas, chosen, "VöV Rück", 8);
+const saarWay = assetWay(atlas, "Sparkasse Saarbrücken", "BBS Saarland", 8);
 
 const focus = {
   open: (page: Page) => choose(page, chosen),
@@ -33,10 +37,10 @@ const focus = {
   lit: async () => [chosen],
 };
 const way = {
-  open: (page: Page) => openWay(page, "Vermögen", chosen, "VöV Rück"),
+  open: (page: Page) => openWay(page, "Vermögen", chosen, selectedWay.target),
   isOpen: async (page: Page) => {
     await expect(wayResult(page)).toBeVisible();
-    await expect(onWay(page)).toHaveCount(8);
+    await expect(onWay(page)).toHaveCount(selectedWay.members);
   },
   lit: (page: Page) =>
     onWay(page).evaluateAll((all) =>
@@ -258,8 +262,8 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
 test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
-  await expect(onWay(page)).toHaveCount(8);
+  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", saarWay.target);
+  await expect(onWay(page)).toHaveCount(saarWay.members);
   await steps(page, "out", 4);
   const all = await places(page);
   const place = all.get("SRV GmbH & Co. KG")!;

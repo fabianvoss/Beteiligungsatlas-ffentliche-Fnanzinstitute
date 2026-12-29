@@ -19,7 +19,7 @@ import {
   type Placed,
   type Want,
 } from "../src/texts.ts";
-import { graph, grown } from "./graphs.ts";
+import { graph, grown, stressCount } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
@@ -192,8 +192,11 @@ const order = ({ symbols, labels }: Placed) => [[...symbols], [...labels]];
 for (const [format, screen] of Object.entries(screens)) {
   const stocks = {
     "Himmel, heute": () => skies(atlas.graph, screen),
-    "Himmel, 2.000 Institutionen": () =>
-      skies(grown(atlas.graph, 2000), screen),
+    "Himmel, großer Bestand": () =>
+      skies(
+        grown(atlas.graph, stressCount(atlas.graph.institutions.length, 2000)),
+        screen,
+      ),
     "Netze und ein Weg": () => nets(screen),
   };
   for (const [stock, all] of Object.entries(stocks))
