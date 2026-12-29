@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 7, 49 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 7 unabhängig geprüft, 49 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -879,6 +879,17 @@
       "publisher": "Deutsche Bundesbank",
       "url": "https://www.bundesbank.de/resource/blob/955792/0eb627df62838910555d41f6f1bc14ce/472B63F073F071307366337C94F8C870/verzeichnis-der-kreditinstitute-und-ihrer-verbaende-2025-data.pdf",
       "version": "2025-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-ulz-stadt",
+      "title": "Satzung des Zweckverbandes Sparkasse Ulm (konsolidierte Fassung)",
+      "publisher": "Stadt Ulm",
+      "url": "https://www.ulm.de/-/media/ulm/zdv/downloads/satzungen/oeffentliche-einrichtungen-und-wirtschaftsfoerderung/us720.pdf",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -36084,7 +36095,17 @@
           "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
         }
       ],
-      "open": "Hälftige interne Haftung und hälftiges restliches Auflösungsvermögen belegt; kein laufender individueller Gewinn-/Kapitalanteil belegt."
+      "open": "Verbandsanteil aufgrund der hälftigen Verteilung des verbleibenden Zweckverbandsvermögens bei Auflösung; laufender Gewinnanteil, individuelle Kapitalquote und Stimmrechtsanteil nicht belegt.",
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "bw-p7-ulz-stadt",
+            "location": "§ 10 Abs. 2 (PDF-S. 3)",
+            "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
+          }
+        ]
+      }
     },
     {
       "id": "alb-donau-kreis-mitglied-zv-sparkasse-ulm",
@@ -36118,7 +36139,17 @@
           "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
         }
       ],
-      "open": "Hälftige interne Haftung und hälftiges restliches Auflösungsvermögen belegt; kein laufender individueller Gewinn-/Kapitalanteil belegt."
+      "open": "Verbandsanteil aufgrund der hälftigen Verteilung des verbleibenden Zweckverbandsvermögens bei Auflösung; laufender Gewinnanteil, individuelle Kapitalquote und Stimmrechtsanteil nicht belegt.",
+      "associationShare": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "bw-p7-ulz-stadt",
+            "location": "§ 10 Abs. 2 (PDF-S. 3)",
+            "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -36129,7 +36160,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "49 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "49 von 50 Institute unabhängig geprüft und eingearbeitet; Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
