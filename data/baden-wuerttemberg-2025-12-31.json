@@ -3928,7 +3928,7 @@
         {
           "source": "bw-fre-fakten",
           "location": "Zahlen und Fakten",
-          "extract": "Freiburg und Emmendingen"
+          "extract": "FinanzZentrum Freiburg · FinanzZentrum Emmendingen"
         },
         {
           "source": "gemeindeverzeichnis-gv100ad-2025",
@@ -13912,7 +13912,7 @@
         {
           "source": "bw-p7-bb",
           "location": "PDF-S. 92",
-          "extract": "Sparkasse Schwäbisch Hall-Crailsheim · Schwäbisch Hall · Weiterer juristischer Sitz: Crailsheim"
+          "extract": "Sparkasse Schwäbisch Hall-Crailsheim · 74523 Schwäbisch Hall · Weiterer juristischer Sitz: · 74564 Crailsheim"
         },
         {
           "source": "gemeindeverzeichnis-gv100ad-2025",
@@ -13990,7 +13990,7 @@
         {
           "source": "bw-p7-bb",
           "location": "PDF-S. 93",
-          "extract": "Sparkasse Staufen - Breisach · Staufen im Breisgau · Weiterer juristischer Sitz: Breisach am Rhein"
+          "extract": "Sparkasse Staufen - Breisach · 79219 Staufen im Breisgau · Weiterer juristischer Sitz: · 79206 Breisach am Rhein"
         },
         {
           "source": "gemeindeverzeichnis-gv100ad-2025",
@@ -14986,7 +14986,7 @@
         {
           "source": "bw-bb-mbg-2025",
           "location": "S. 90 (PDF-S. 90) · Gesellschafter",
-          "extract": "Bürgschaftsbank Baden-Württemberg GmbH, treuhänderisch für den LFB Landesverband der Freien Berufe Baden-Württemberg e. V.",
+          "extract": "Bürgschaftsbank Baden-Württemberg GmbH, treuhänderisch für den LFB Landesverband der Freien Berufe Baden-Württemberg",
           "asOf": "2025-12-31"
         }
       ],
@@ -18362,8 +18362,8 @@
         "evidence": [
           {
             "source": "bw-rw-2025",
-            "location": "PDF-S. 52",
-            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,5 %",
+            "location": "PDF-S. 52 · Anteilsbesitz (%-Spalte)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,5",
             "asOf": "2025-12-31"
           }
         ]
@@ -19431,8 +19431,8 @@
         "evidence": [
           {
             "source": "bw-bon-2025",
-            "location": "PDF-S. 41",
-            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,17 %",
+            "location": "PDF-S. 41 · Anteilsbesitz (%-Spalte)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,17",
             "asOf": "2025-12-31"
           }
         ]
@@ -22091,8 +22091,8 @@
         "evidence": [
           {
             "source": "bw-hd-2025",
-            "location": "PDF-S. 52",
-            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,93 %",
+            "location": "PDF-S. 52 · Anteilsbesitz (%-Spalte)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,93",
             "asOf": "2025-12-31"
           }
         ]
@@ -30481,8 +30481,8 @@
         "evidence": [
           {
             "source": "bw-p6-pf-2025",
-            "location": "PDF-S. 48",
-            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 6,55 %",
+            "location": "PDF-S. 48 · Anteilsbesitz (%-Spalte)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 6,55",
             "asOf": "2025-12-31"
           }
         ]
@@ -31699,8 +31699,8 @@
         "evidence": [
           {
             "source": "bw-p6-sa-2025",
-            "location": "PDF-S. 51",
-            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,30 %",
+            "location": "PDF-S. 51 · Anteilsbesitz (%-Spalte)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,30",
             "asOf": "2025-12-31"
           }
         ]
