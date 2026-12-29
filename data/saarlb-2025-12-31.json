@@ -124,6 +124,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitze-176-rlp-lt-2017",
+      "title": "Antwort auf die Große Anfrage: Finanzielle Transaktionen zwischen Land und landeseigenen Gesellschaften und Institutionen (LT-Drs. 17/3534)",
+      "publisher": "Landtag Rheinland-Pfalz / Ministerium der Finanzen",
+      "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/3534-17.pdf#page=18",
+      "version": "2017-07-13",
+      "published": "2017-07-13",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -317,7 +328,20 @@
       },
       "seats": {
         "value": "Saarbrücken",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "saarland-beteiligungsbericht-2022",
+            "location": "S. 189 (PDF-S. 192) · B.8.3 · Tätigkeit und Gegenstand des Unternehmens",
+            "extract": "SRV GmbH & Co. KG mit Sitz in Saarbrücken (Holdingfunktion).",
+            "asOf": null
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 (PDF-S. 164) · SRV GmbH & Co. KG · Allgemeine Angaben (Bestandsstichtag 30.09.2025)",
+            "extract": "Adresse: Europaallee 3, 66113 Saarbrücken",
+            "asOf": "2025-09-30"
+          }
+        ]
       },
       "function": {
         "value": "Halten und Verwalten von Anteilen am Stammkapital der SaarLB",
@@ -433,7 +457,14 @@
       },
       "seats": {
         "value": "Saarbrücken",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "sitze-176-rlp-lt-2017",
+            "location": "S. 18 (PDF-S. 18) · Antwort 92",
+            "extract": "SRV Beteiligungs-GmbH, Saarbrücken",
+            "asOf": "2017-07-13"
+          }
+        ]
       },
       "function": {
         "value": "Beteiligungsgesellschaft der SRV GmbH & Co. KG, Kommanditistin",
@@ -498,7 +529,14 @@
       },
       "seats": {
         "value": "Saarbrücken",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 (PDF-S. 164) · Beteiligungsgesellschaften · Firma, Sitz und Gegenstand des Unternehmens (Bestandsstichtag 30.09.2025)",
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH · Sitz: Saarbrücken",
+            "asOf": "2025-09-30"
+          }
+        ]
       },
       "function": {
         "value": "Persönlich haftende Gesellschafterin und Geschäftsführung der SRV GmbH & Co. KG",
@@ -551,7 +589,20 @@
       },
       "seats": {
         "value": "Saarbrücken",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "regionalverband-saarbruecken-bericht-2023",
+            "location": "S. 75 (PDF-S. 75) · Gesellschaft (Stand 31.12.2023)",
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken",
+            "asOf": "2023-12-31"
+          },
+          {
+            "source": "sitze-176-rlp-lt-2017",
+            "location": "S. 18 (PDF-S. 18) · Antwort 95",
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken",
+            "asOf": "2017-07-13"
+          }
+        ]
       },
       "context": [
         {

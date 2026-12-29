@@ -2819,7 +2819,18 @@
           "extract": "Sitz: Budenheim"
         }
       ],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz gemäß § 285 Nr. 11 HGB · Gesellschaft",
+            "extract": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG), Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "vc-rhein-neckar",
@@ -3048,7 +3059,18 @@
           "asOf": "2024-12-31"
         }
       ],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-tr-2025",
+            "location": "S. 59 (PDF-S. 59) · Prüfung des Jahresabschlusses zum 31.12.2024",
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
+            "asOf": "2024-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
