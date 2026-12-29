@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { closeUp, spots, type Body } from "../src/closeup.ts";
-import { atlas } from "../src/model.ts";
+import { atlas, hyphenated } from "../src/model.ts";
+import { loneNote } from "../src/frame.ts";
+import { Lettering } from "../src/lettering.ts";
+import { closestZoom } from "../src/open-sky.ts";
+import { plexWidth, plexSource } from "./plex-widths.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { fullSize } from "../src/sizes.ts";
@@ -23,14 +29,14 @@ const screens = [
   ["hoch", 0.75, 28],
   ["quer", 1.8, 34],
 ] as const;
-/** About what a name in up to three lines takes up. */
-const bodyOf = (name: string, radius: number): Body => {
-  const lines = Math.min(3, Math.ceil(name.length / 14));
-  return {
-    radius,
-    width: Math.min(92, 6.5 * Math.ceil(name.length / lines) + 4),
-    height: 14 * lines,
-  };
+/** The browser's wrapping and line bodies, measured with bundled font advances. */
+const lettering = new Lettering(hyphenated, plexWidth);
+const bodyOf = (name: string, radius: number, alone = false): Body => {
+  const { width, height } = lettering.block(
+    name,
+    alone ? loneNote.map((text) => ({ text })) : [],
+  );
+  return { radius, width, height };
 };
 const overlap = (a: Rect, b: Rect) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -65,7 +71,11 @@ for (const [stock, net] of stocks)
       const bodies = new Map(
         net.institutions.map((n) => [
           n.id,
-          bodyOf(n.short, fullSize(whole.neighbors.get(n.id)!.size, size) / 2),
+          bodyOf(
+            n.short,
+            fullSize(whole.neighbors.get(n.id)!.size, size) / 2,
+            !whole.neighbors.get(n.id)!.size,
+          ),
         ]),
       );
       const { k, sides, places } = closeUp(positions, bodies);
@@ -100,9 +110,16 @@ for (const [stock, net] of stocks)
       // by chance, so there is room for other seats and institutions.
       const { left, right, top, bottom } = boxOf(places);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
-      const fit = Math.min(width / (right - left), height / (bottom - top));
+      const fit = Math.min(
+        width / (whole.box.right - whole.box.left),
+        height / (whole.box.bottom - whole.box.top),
+      );
       const most = closeUpZoomLimit(net.institutions.length);
-      assert.ok(k / fit < most, `${k / fit}-fach`);
+      const closest = closestZoom(k / fit);
+      assert.ok(
+        closest < most,
+        `${closest}-fach (ab ${k / fit} frei; höchstens ${most})`,
+      );
       // For that, hardly more than a pixel of the whole sky aside, and most
       // stay exactly where they stood.
       const moved = [...places].map(([id, p]) => {
@@ -144,4 +161,21 @@ test("Auch eine einzelne oder gar keine Institution hat Platz", () => {
     assert.ok(k > 0 && Number.isFinite(k));
     assert.equal(sides.size, ids.length);
   }
+});
+
+test("Ein langer Name ohne zulässige Trennstelle wird nicht abgeschnitten", () => {
+  const body = bodyOf("WWWWWWWWWWWWWWWWWWWW", 14);
+  assert.ok(body.width > 92, `${body.width}`);
+  assert.equal(body.height, 14);
+});
+
+test("Die gemessenen Zeichenbreiten gehören zur eingebetteten Schrift", () => {
+  const file = new URL(
+    "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
+    import.meta.url,
+  );
+  assert.equal(
+    createHash("sha256").update(readFileSync(file)).digest("hex"),
+    plexSource,
+  );
 });

@@ -29,6 +29,7 @@ export const nameWidth = 92;
 export class Lettering implements Measure {
   /** The name of an institution, with soft hyphens. */
   private name: (id: string) => string;
+  private readonly width: (text: string, font: string) => number;
   /** Every width that was ever told, by font and text. */
   private widths = {
     [nameFont]: new Map<string, number>(),
@@ -36,8 +37,12 @@ export class Lettering implements Measure {
   };
   private broken = new Map<string, string[]>();
 
-  constructor(name: (id: string) => string) {
+  constructor(
+    name: (id: string) => string,
+    width: (text: string, font: string) => number = textWidth,
+  ) {
     this.name = name;
+    this.width = width;
   }
 
   /**
@@ -49,7 +54,7 @@ export class Lettering implements Measure {
     let changed = false;
     for (const [font, widths] of Object.entries(this.widths))
       for (const [text, before] of widths) {
-        const width = textWidth(text, font);
+        const width = this.width(text, font);
         if (width === before) continue;
         widths.set(text, width);
         changed = true;
@@ -82,15 +87,17 @@ export class Lettering implements Measure {
     const widths = this.widths[font];
     let width = widths.get(text);
     if (width === undefined) {
-      width = textWidth(text, font);
+      width = this.width(text, font);
       widths.set(text, width);
     }
     return width;
   }
 
   /**
-   * A long name in as few lines as fit into the width, at most three, broken
-   * behind spaces, hyphens and soft hyphens. No word is ever cut elsewhere.
+   * A long name in as few lines as fit into the width, broken behind spaces,
+   * hyphens and soft hyphens. Prefer the familiar balanced one to three lines;
+   * use further lines when necessary rather than let a long name overflow.
+   * No word is ever cut elsewhere.
    */
   private wrap(name: string, max: number): string[] {
     const key = max + name;
@@ -123,6 +130,21 @@ export class Lettering implements Measure {
     for (let i = 1; i < length - 1; i++)
       for (let j = i + 1; j < length; j++)
         consider([text(0, i), text(i, j), text(j, length)]);
-    return best;
+    // Keep the balanced layout unless further lines can actually reduce its
+    // width. An indivisible word may itself be wider than the desired width.
+    const needed = Math.max(
+      max,
+      ...parts.map((_, i) => this.measure(text(i, i + 1))),
+    );
+    if (wide(best) <= needed) return best;
+    const wrapped: string[] = [];
+    let from = 0;
+    for (let to = 1; to <= length; to++) {
+      if (this.measure(text(from, to)) <= needed || to === from + 1) continue;
+      wrapped.push(text(from, to - 1));
+      from = to - 1;
+    }
+    wrapped.push(text(from, length));
+    return wrapped;
   }
 }

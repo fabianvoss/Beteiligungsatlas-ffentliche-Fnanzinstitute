@@ -5,12 +5,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Graph } from "../src/atlas.ts";
 import { touches, type Line } from "../src/lines.ts";
-import { atlas } from "../src/model.ts";
+import { atlas, hyphenated } from "../src/model.ts";
+import { Lettering } from "../src/lettering.ts";
+import { placeTexts, type Want } from "../src/texts.ts";
+import { plexWidth } from "./plex-widths.ts";
+
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, overlaps, type Point, type Rect } from "../src/point.ts";
 import { Nets, type Chosen, type Selection } from "../src/selection.ts";
-import { recordedLines, stepLines } from "../src/surroundings.ts";
-import { reversed } from "./graphs.ts";
+import { namedCircle, outwardSides } from "../src/selection-names.ts";
+import { membersOf, recordedLines, stepLines } from "../src/surroundings.ts";
+import { room, split } from "../src/circle.ts";
+import { graph, reversed } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
@@ -205,4 +211,111 @@ test("Nach dem Verlassen und einer neuen Größe öffnet der Weg sein Netz mit d
     { foot: 28, way },
   );
   assert.equal(moved(expected, reopened), 0);
+});
+
+// A dense net in which all owners crowd the inner circle. The chosen name
+// needs its own space as well; every neighbor must keep its place. The same
+// placement seam as Picture uses tests the opening at a phone's dimensions.
+test("Auch der Mittelpunkt eines Netzes mit 54 bis 69 Linien trägt seinen vollständigen Namen", () => {
+  const id = "SV Gebäudeversicherung";
+  const screen = { ...phone, foot: 28 };
+  for (const count of [54, 55, 60, 64, 68, 69]) {
+    const ids = Array.from(
+      { length: count },
+      (_, i) => `Ort ${String(i).padStart(2, "0")}`,
+    );
+    const stock = graph(
+      [id, ...ids],
+      ids.map((other) => [other, id]),
+    );
+    const measure = new Lettering(hyphenated, plexWidth);
+    const recorded = recordedLines(stock);
+    const sky = new Skies(stock, measure).for(screen);
+    const selection = new Nets(stock, measure).around(
+      { id, own: recorded, foot: 28 },
+      recorded,
+      sky,
+      screen,
+    );
+    assert.equal(selection.members.size, count);
+    const wantsOf = (places: ReadonlyMap<string, Point>): Want[] =>
+      [id, ...ids].map((name, i) => {
+        const p = i ? places.get(name)! : { x: 0, y: 0 };
+        return {
+          id: name,
+          x: p.x + screen.width / 2,
+          y: p.y + (screen.height - screen.foot) / 2,
+          role: i ? "neighbor" : "chosen",
+          size: i ? 28 : 40,
+          alpha: 1,
+          name: true,
+          degree: 1,
+          rows: [],
+          sides: i ? outwardSides(p.x, p.y, true) : selection.sides,
+        };
+      });
+    const ground = {
+      screen,
+      zoom: 5,
+      sparse: false,
+      open: [],
+      net: { way: false, figures: true },
+    };
+    const place = (wants: Want[]) =>
+      placeTexts(
+        wants,
+        ground,
+        { sides: new Map(), slots: new Map() },
+        measure,
+      );
+    // Independently obtain the names that could be seen on the original
+    // circle, using the same actual placement interface. Not one may disappear.
+    const original = split(
+      membersOf(stock, id, recorded),
+      room(screen.width, screen.height - screen.foot, count),
+    );
+    const before = place(wantsOf(original));
+    const wants = wantsOf(selection.net);
+    const placed = place(wants);
+    for (const other of before.labels.keys())
+      assert.ok(
+        placed.labels.has(other),
+        `${count} Linien: ${other} fehlt nachher`,
+      );
+    const label = placed.labels.get(id);
+    assert.ok(label, `${count} Linien: eigener Name fehlt`);
+    assert.equal(
+      label.lines.join("").replace(/[- ]/g, ""),
+      id.replace(/[- ]/g, ""),
+    );
+    for (const other of wants.slice(1))
+      assert.ok(
+        !overlaps(label, {
+          left: other.x - 9,
+          right: other.x + 9,
+          top: other.y - 9,
+          bottom: other.y + 9,
+        }),
+        other.id,
+      );
+    assert.equal(new Set(wants.map(({ x, y }) => `${x},${y}`)).size, count + 1);
+  }
+});
+
+test("Das Wolkennetz mit hunderten Mitgliedern behält bis #174 seinen ursprünglichen Kreis", () => {
+  const id = "Verband";
+  const ids = Array.from({ length: 205 }, (_, i) => `Ort ${i}`);
+  const stock = graph(
+    [id, ...ids],
+    ids.map((other) => [other, id]),
+  );
+  const screen = { ...phone, foot: 28 };
+  const measure = new Lettering(hyphenated, plexWidth);
+  const own = recordedLines(stock);
+  const sky = new Skies(stock, measure).for(screen);
+  const members = membersOf(stock, id, own);
+  const space = room(screen.width, screen.height - screen.foot, members.length);
+  const before = split(members, space);
+  const after = namedCircle(id, members, own, sky, space, screen, measure);
+  assert.deepEqual(after, before);
 });

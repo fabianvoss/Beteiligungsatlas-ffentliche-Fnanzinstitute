@@ -42,6 +42,7 @@ import { figureFont, Lettering, nameFont } from "./lettering.ts";
 import { lanesOf, rowsOf, wording, type Line } from "./lines.ts";
 import { hyphenated } from "./model.ts";
 import { Nets, type Selection } from "./selection.ts";
+import { outwardSides } from "./selection-names.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
@@ -788,18 +789,7 @@ export class Picture {
     if (morph > 0.5 && !active.way?.sides.has(id)) {
       if (id === active.id) return active.sides;
       if (active.members.has(id)) {
-        // Outward from the selection.
-        const dx = x - focus.x,
-          dy = y - focus.y;
-        const order =
-          Math.abs(dx) < (this.narrow ? 45 : 70)
-            ? dy < 0
-              ? [3, 0, 1, 6, 7, 2]
-              : [2, 0, 1, 4, 5, 3]
-            : dx > 0
-              ? [0, 2, 3, 4, 6, 1, 5, 7]
-              : [1, 2, 3, 5, 7, 0, 4, 6];
-        return [...order, 8, 9, 10, 11, 12, 13, 14, 15];
+        return outwardSides(x - focus.x, y - focus.y, this.narrow);
       }
     }
     return [0, 1, 2, 3, 4, 5, 6, 7];

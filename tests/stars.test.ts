@@ -89,3 +89,38 @@ for (const [stock, net] of [
       assert.ok(mean(false) < 1);
     });
   }
+
+test("Auch ein größeres Zeichen hinter mehr als sechzehn nahen Sternen hält Abstand", () => {
+  const places = new Map([
+    ["a", { x: 4.15, y: 0 }],
+    ["z", { x: 0, y: 0 }],
+    ["b", { x: -6.5, y: 0 }],
+    ...Array.from(
+      { length: 16 },
+      (_, i): [string, { x: number; y: number }] => [
+        "m" + i,
+        { x: -3.8 + (i % 4) * 0.1, y: (Math.floor(i / 4) - 1.5) * 0.1 },
+      ],
+    ),
+  ]);
+  const stars = byWeight(places, (id) => (id === "b" ? hubDegree : 2));
+  const fit = 0.65;
+  const grow = growing(stars, {
+    fit,
+    small: 34,
+    end: 60,
+    name: () => ({ width: 80, height: 30 }),
+    home: () => 2,
+  });
+  let bothGrown = 0;
+  for (const zoom of [7, 7.878, 8, 9, 10]) {
+    grow(zoom);
+    const a = stars.find((s) => s.id === "a")!;
+    const b = stars.find((s) => s.id === "z")!;
+    if (a.size <= symbolFrom || b.size <= symbolFrom) continue;
+    bothGrown++;
+    const apart = Math.hypot(a.x - b.x, a.y - b.y) * zoom * fit;
+    assert.ok(apart >= (a.size + b.size) / 2, `${zoom}: ${apart}`);
+  }
+  assert.ok(bothGrown > 0, "Beide müssen auch gleichzeitig Zeichen sein");
+});

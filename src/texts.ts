@@ -140,6 +140,8 @@ const hubStar = 5;
 const margin = 2;
 /** How wide the name of a neighbor may get where there is room. */
 const wideName = 150;
+/** Last-resort widths for the full selected name (not a way station). */
+const focusWidths = [nameWidth, 72, 56, 40];
 /** Further out than this many times the whole sky, names don't keep sides. */
 const keepsSides = 1.1;
 
@@ -378,6 +380,20 @@ function labelAt(
   };
 }
 
+/** Possible name rooms for the chosen point at the center of a net. The
+ * layout may make a place free, but only placeTexts decides where it stands. */
+export function focusRooms(
+  id: string,
+  measure: Measure,
+  narrow: boolean,
+): Rect[] {
+  const radius = halfSymbol(true, narrow);
+  return focusWidths.flatMap((width) => {
+    const at = labelAt({ x: 0, y: 0 }, radius, measure.block(id, [], width));
+    return Array.from({ length: 16 }, (_, side) => at(side));
+  });
+}
+
 /**
  * The open sky: first the names that are promised, then whoever has room, the
  * important first. No name covers another, a symbol or one of the largest stars.
@@ -608,9 +624,22 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       ? [...new Set([first ?? below, below, 0, 1, 3])]
       : board.order(want, true);
     if (promised !== undefined && !order.includes(below)) order.push(below);
+    // The chosen name is the one name the reader must see. Near an edge or
+    // in a dense net, its usual sides may all be blocked. Use the same
+    // intermediate positions its neighbors already have, after its usual
+    // choices. Way stations keep their measured sides.
+    if (role === "chosen" && !ground.net!.way)
+      for (let side = 8; side < 16; side++)
+        if (!order.includes(side)) order.push(side);
     const avoid = leave();
     const wide = role === "neighbor" && !narrow && first === undefined;
-    for (const wrap of wide ? [wideName, nameWidth] : [nameWidth]) {
+    const widths = wide ? [wideName, nameWidth] : [nameWidth];
+    // In a dense ring the focus may still fit in a longer, narrower body.
+    // Try that only if its normal body had no place, and remeasure the full
+    // name with the same word breaks as everywhere else.
+    if (role === "chosen" && !ground.net!.way)
+      widths.push(...focusWidths.slice(1));
+    for (const wrap of widths) {
       const at = labelAt(want, radius, measure.block(id, want.rows, wrap));
       for (const side of order) {
         const box = at(side);

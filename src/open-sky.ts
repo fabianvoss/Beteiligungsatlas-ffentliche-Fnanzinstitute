@@ -102,6 +102,9 @@ export function extentOf(
   return { half: Math.max(18, width / 2), top: 18, bottom: 20 + height };
 }
 
+/** The camera can go slightly closer than the scale that already makes room for all names. */
+export const closestZoom = (near: number) => Math.max(12, near * 1.25);
+
 /** Works out the sky for each screen, and remembers what it can of that. */
 export class Skies {
   private graph: Graph;
@@ -205,7 +208,7 @@ export class Skies {
     this.near ??= this.closeUp(positions, degree, small);
     const { k, places, sides, stars, bodies } = this.near;
     const near = k / fit;
-    const closest = Math.max(12, near * 1.25);
+    const closest = closestZoom(near);
     const grow = growing(stars, {
       fit,
       small,

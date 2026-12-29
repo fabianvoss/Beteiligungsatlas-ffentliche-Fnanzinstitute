@@ -6,7 +6,9 @@ import assert from "node:assert/strict";
 import type { Graph } from "../src/atlas.ts";
 import type { Open } from "../src/frame.ts";
 import { rowsOf, touches, type Line } from "../src/lines.ts";
-import { atlas } from "../src/model.ts";
+import { atlas, hyphenated } from "../src/model.ts";
+import { Lettering } from "../src/lettering.ts";
+import { plexWidth } from "./plex-widths.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { crosses, overlaps, square, type Point } from "../src/point.ts";
 import { Nets } from "../src/selection.ts";
@@ -466,4 +468,118 @@ test("Zahlen stehen mitten im Bild auf ihren Linien, höchstens zehn", () => {
     figures(others, { net: { way: false, figures: false } }).length,
     0,
   );
+});
+
+// The selection was panned close to the left edge. Its usual eight places
+// are either outside the screen or would hide a neighbor's point. The same
+// between-the-directions places that neighbors can use have room for its name.
+test("Eine Auswahl am Rand nutzt einen freien Zwischenplatz für ihren Namen", () => {
+  const id = "Zweckverband Sparkasse Kulturbank";
+  const focus = want(id, 39, 388, {
+    role: "chosen",
+    size: 40,
+    sides: [2, 3, 0, 1, 4, 5, 6, 7],
+  });
+  const points = [
+    [157, 343],
+    [67, 456],
+    [75, 395],
+    [87, 457],
+    [148, 418],
+    [161, 454],
+  ];
+  const wants = [
+    focus,
+    ...points.map(([x, y], i) =>
+      want(`Nachbar ${i}`, x, y, {
+        role: "neighbor",
+        size: 28,
+        sides: [...anySide, 8, 9, 10, 11, 12, 13, 14, 15],
+      }),
+    ),
+  ];
+  const ground: Ground = {
+    screen: { ...phone, foot: 28 },
+    zoom: 5,
+    sparse: false,
+    open: [],
+    net,
+  };
+  const placed = placeTexts(
+    wants,
+    ground,
+    nowhere,
+    new Lettering(hyphenated, plexWidth),
+  );
+  assert.ok(placed.labels.has(id), "Der ausgewählte eigene Name fehlt");
+  assert.equal(placed.memory.sides.get(id), 10);
+  clear(placed, wants, ground, "Auswahl am Rand");
+});
+
+// The close neighbors at the opening of a 68-line calculated net, measured
+// at the real mobile dimensions. The full name fits on two lines in its clear
+// slot, but not at the default width on any side.
+test("Die Auswahl im dichten Netz bricht ihren Namen schmaler um", () => {
+  const id = "Deutsche Rück";
+  const focus = want(id, 196.5, 269, {
+    role: "chosen",
+    size: 40,
+    sides: [2, 3, 0, 1, 4, 5, 6, 7],
+  });
+  const points = [
+    [136, 339],
+    [157, 308],
+    [126, 312],
+    [151, 291],
+    [121, 284],
+    [149, 274],
+    [120, 255],
+    [150, 256],
+    [125, 227],
+    [154, 239],
+    [136, 200],
+    [161, 222],
+    [172, 209],
+    [188, 200],
+    [205, 200],
+    [221, 209],
+    [250, 188],
+    [232, 222],
+    [263, 213],
+    [239, 239],
+    [271, 241],
+    [243, 256],
+    [273, 269],
+    [244, 274],
+    [271, 298],
+    [242, 291],
+    [263, 326],
+    [236, 308],
+    [249, 351],
+  ];
+  const wants = [
+    focus,
+    ...points.map(([x, y], i) =>
+      want(`Nachbar ${i}`, x, y, {
+        role: "neighbor",
+        size: 28,
+        sides: [...anySide, 8, 9, 10, 11, 12, 13, 14, 15],
+      }),
+    ),
+  ];
+  const ground: Ground = {
+    screen: { ...phone, foot: 28 },
+    zoom: 5,
+    sparse: false,
+    open: [],
+    net,
+  };
+  const placed = placeTexts(
+    wants,
+    ground,
+    nowhere,
+    new Lettering(hyphenated, plexWidth),
+  );
+  assert.deepEqual(placed.labels.get(id)?.lines, ["Deutsche", "Rück"]);
+  clear(placed, wants, ground, "dichte Auswahl");
 });
