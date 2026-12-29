@@ -1,92 +1,9 @@
-name: Staged stocks and exact way candidate (never merge)
+name: Exact way candidate missing browser proof (never merge)
 on:
   pull_request:
 permissions:
   contents: read
 jobs:
-  verify:
-    if: github.head_ref == 'dot/verify-159-fullstock-191b'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - stock: 1093
-            ref: 00fe882e8c688f28a8470ca29ddec8871d4e7746
-            model: d125a925d775c8d342a1a8e81ab1d08e19f217a2
-          - stock: 1178
-            ref: 5228c729fd2152fa950acaf637fa2adb7c947293
-            model: b3a6114f4f26778bce968980484b3a59a7590679
-          - stock: 1578
-            ref: 81b14a1d137c9379b01ad9522cac97d7e6b6b4f2
-            model: 2a3c479d5357a95358d57ada0f48ecb365e3db29
-          - stock: 2099
-            ref: 29dbca9bb69203427704d7334bcf45e833e2d6bb
-            model: 9a219dc2f56564dca5fb0f64f9a1231bbdb56628
-          - stock: 2129
-            ref: 3d70ad6fc6a36c0d6090c9e156b0cf6d42e78f93
-            model: 2da31135ecf6da811305b4d138e4e91b86b020a1
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: 24
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - run: pnpm install --frozen-lockfile
-      - name: Compose exact historical data with unchanged 57dc renderer
-        env:
-          STOCK: ${{ matrix.stock }}
-          STOCK_REF: ${{ matrix.ref }}
-          MODEL_BLOB: ${{ matrix.model }}
-        run: |
-          set -euxo pipefail
-          git fetch --depth=1 origin "$STOCK_REF"
-          test "$(git rev-parse FETCH_HEAD)" = "$STOCK_REF"
-          test "$(git rev-parse "$STOCK_REF:src/model.ts")" = "$MODEL_BLOB"
-          export HISTORICAL_DIR="$(mktemp -d)"
-          git archive "$STOCK_REF" src data package.json | tar -xf - -C "$HISTORICAL_DIR"
-          ln -s "$PWD/node_modules" "$HISTORICAL_DIR/node_modules"
-          git restore --source="$STOCK_REF" --staged --worktree -- data
-          STOCK_DATA="$(git rev-parse "$STOCK_REF:data")"
-          ACTUAL_DATA="$(git rev-parse "$(git write-tree):data")"
-          test "$STOCK_DATA" = "$ACTUAL_DATA"
-          echo "ATLAS_STAGE_DATA $STOCK $STOCK_REF $STOCK_DATA $MODEL_BLOB"
-          node --input-type=module <<'JS'
-          import { readFileSync, writeFileSync } from 'node:fs';
-          import { pathToFileURL } from 'node:url';
-          import assert from 'node:assert/strict';
-          import { createHash } from 'node:crypto';
-          const stage = process.env.HISTORICAL_DIR;
-          const original = readFileSync(stage + '/src/model.ts', 'utf8');
-          const current = readFileSync('src/model.ts', 'utf8');
-          const anchor = 'export const date =';
-          assert.equal(original.split(anchor).length, 2);
-          assert.equal(current.split(anchor).length, 2);
-          writeFileSync('src/model.ts', original.split(anchor)[0] + anchor + current.split(anchor)[1]);
-          const old = (await import(pathToFileURL(stage + '/src/model.ts').href)).atlas.graph;
-          const actual = (await import('./src/model.ts')).atlas.graph;
-          const serial = g => JSON.stringify(g, (_,v) => typeof v === 'bigint' ? v + 'n' : v);
-          const hash = g => createHash('sha256').update(serial(g)).digest('hex');
-          console.log('ATLAS_STAGED_GRAPH', JSON.stringify({
-            stock: Number(process.env.STOCK), historical: [old.institutions.length, old.relationships.length, hash(old)],
-            actual: [actual.institutions.length, actual.relationships.length, hash(actual)]
-          }));
-          assert.equal(actual.institutions.length, Number(process.env.STOCK));
-          assert.equal(hash(actual), hash(old), 'Exact historical graph facts and order must be retained');
-          JS
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm build
-      - run: |
-          pnpm exec playwright test all-nets.spec --project=Desktop --project=Mobil --grep 'Ganz nah hat jede Institution Zeichen und Namen$' --workers=1 --reporter=list
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        if: always()
-        with:
-          name: staged-closest-${{ matrix.stock }}
-          path: test-results/
-          if-no-files-found: ignore
   way:
     if: github.head_ref == 'dot/verify-159-fullstock-191b'
     runs-on: ubuntu-24.04
@@ -98,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [Desktop, Mobil, iPhone]
-        variant: [baseline, candidate]
+        variant: [candidate]
     env:
       WAY_VARIANT: ${{ matrix.variant }}
       WEBKIT: "1"
@@ -128,6 +45,7 @@ jobs:
           echo "ATLAS_WAY_BASELINE tests/way-layout.test.ts fd6226713d4b26027d8c20c816dd548fdc739d21"
       - name: Apply exact candidate overlay only when requested
         if: matrix.variant == 'candidate'
+        shell: bash
         run: |
           set -euxo pipefail
           CANDIDATE=2893e79741efc6a3ca77bab6755844537b4b2e37
