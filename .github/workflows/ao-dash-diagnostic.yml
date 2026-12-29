@@ -16,13 +16,13 @@ jobs:
       matrix:
         stock: [main, full]
     env:
-      COMMON: e5dd892100c966864e304f3bf022a54870cd4b7b
+      COMMON: 388b955c9bf234fddfe4b76d9a8e88aa8d70f36d
       STOCK: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
       MODE: ${{ matrix.stock }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ matrix.stock == 'full' && 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560' || 'e5dd892100c966864e304f3bf022a54870cd4b7b' }}
+          ref: ${{ matrix.stock == 'full' && 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560' || '388b955c9bf234fddfe4b76d9a8e88aa8d70f36d' }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -63,7 +63,7 @@ jobs:
         run: pnpm exec playwright test tests/ao-dash-diagnostic.spec.ts --project=Mobil --workers=1 --reporter=list
       - name: Original unchanged holding test
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: pnpm exec playwright test tests/holdings.spec.ts --project=Mobil --workers=1 --grep 'Um einen Versicherer' --reporter=list
+        run: pnpm exec playwright test tests/holdings.spec.ts tests/map-readability.spec.ts --project=Mobil --workers=1 --grep 'Um einen Versicherer|Vermögen blendet die Holding|Unmittelbare und mittelbare Anteile|Ohne Glied zum Ausblenden|Offene Summen nennen|Anteile am Zweckverband stehen|Auch ohne Auswahl zeigen' --reporter=list
       - name: Verify immutable stock after tests
         if: always()
         shell: bash

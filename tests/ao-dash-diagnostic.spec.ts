@@ -71,4 +71,13 @@ test("Diagnose AO Kranken actual stroke and composite pixels", async ({page})=>{
   expect((result as any).isolated.painted.dash).toBe("dashed");
   expect((result as any).isolatedSolid.painted.dash).toBe("solid");
   expect((result as any).isolatedMissing.painted.dash).toBe("none");
+  const style = (sample:any) => drawnStroke(sample.alpha.map((a:number)=>[118,184,255,a])).dash;
+  const corrected={actual:style(result.actualDOM),replayed:style(result.composite.dom),solid:style(result.compositeSolid.dom),missing:style(result.compositeMissing.dom),isolated:style(result.isolated.dom)};
+  console.log("CORRECTED_STYLE "+JSON.stringify(corrected));
+  expect(corrected.actual).toBe("dashed");
+  expect(corrected.replayed).toBe("dashed");
+  expect(corrected.isolated).toBe("dashed");
+  expect(corrected.solid).toBe("solid");
+  expect(corrected.missing).not.toBe("dashed");
+  expect(corrected.missing).not.toBe("solid");
 });
