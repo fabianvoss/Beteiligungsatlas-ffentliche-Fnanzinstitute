@@ -28,6 +28,7 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 ## Fachlogik
 
 - [Beteiligungsrechnung](beteiligungsrechnung.md): Entscheidungen zu zugerechneten Anteilen und Quoten von ungeklärtem Umfang
+- [Architektur außerhalb der Karte](../research/uebriger-code.md): Befund zu Rechnung, Ansichten und Profil, Rechenzeit am vollen Bestand und Berichtigungen zu #190, #161, #135 und #139 (#201, 29.12.2026)
 
 ## Recherche
 
