@@ -4,9 +4,9 @@ import type { Institution } from "./atlas.ts";
 import { touches, type Line } from "./lines.ts";
 import type { OpenSky, Screen } from "./open-sky.ts";
 import { crosses, off, type Point, type Rect } from "./point.ts";
-import type { Selection, Way } from "./selection.ts";
+import type { Selection } from "./selection.ts";
 
-export type { Selection, Way };
+export type { Selection };
 
 export type Camera = Point & { k: number };
 
