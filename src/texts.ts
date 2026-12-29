@@ -41,7 +41,7 @@ import { figurePlace, within } from "./way-layout.ts";
 export type Want = Readonly<
   Point & {
     id: string;
-    /** With how many others it is connected. Without a symbol, few go nameless. */
+    /** With how many others it is connected: few, and a mere star has no name. */
     degree: number;
     /**
      * Who gets a name before all others that have none of these roles:
@@ -384,7 +384,6 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     /** Beside its symbol, room was made for its name. */
     const paired = !own && symbol && promised !== undefined;
     if (!own && !paired && role !== "middle" && role !== "share") {
-      // Around a selection, only what one looks at is told.
       if (!symbol && want.degree < starNamed) return;
       if (board.spare <= 0) return;
     }
