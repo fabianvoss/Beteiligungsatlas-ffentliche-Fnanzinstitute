@@ -37,7 +37,7 @@ const KIND={Bank:'#9ccdff',Versicherer:'#ff9dbb',Land:'#76efdc',Gesellschaft:'#c
 const REL={Kapitalbeteiligung:'#76b8ff',Trägerschaft:'#ffc46d',Mitgliedschaft:'#6de6bc',Zentralbankfunktion:'#de9bfd','Organisatorische Zuordnung':'#aeb8d2',Treuhand:'#ff8da0',Komplementärstellung:'#d6e87a'};
 const SORTS=['Länder','Kreise','Städte','Weitere Kommunen','Zweckverbände','Verbände','Sparkassen','Banken','Versicherer','Gesellschaften','Stiftungen','Unselbstständige Einheiten'];
 const sortName=s=>s==='Weitere Kommunen'?'Gemeinden':s;
-const $=s=>document.querySelector(s),canvas=$('#bild'),ctx=canvas.getContext('2d');
+const $=s=>document.querySelector(s),canvas=$('#bild'),ctx=canvas.getContext('2d'),skyLines=document.createElement('canvas').getContext('2d');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>(t=clamp(t),t*t*(3-2*t));
 /** Fester Zufall: dieselbe Zahl ergibt immer denselben Wert. */
 const chance=n=>{let h=Math.imul(n+1,2654435761)>>>0;h=Math.imul(h^h>>>15,2246822519)>>>0;h=Math.imul(h^h>>>13,3266489917)>>>0;return((h^h>>>16)>>>0)/4294967296};
@@ -75,8 +75,7 @@ function layoutSky(){const upright=W<=H,P=D.p[upright?0:1],xs=P.map(p=>p[0]),ys=
  grow(order,i=>P[i][0],i=>P[i][1],s.space,s.name,s.text,null);s.max=k*60;
  const f=s.fog,x=Math.min(...f.map(c=>c[0]-c[2])),y=Math.min(...f.map(c=>c[1]-c[2])),w=Math.max(...f.map(c=>c[0]+c[2]))-x,h=Math.max(...f.map(c=>c[1]+c[2]))-y,q=640/Math.max(w,h),c=document.createElement('canvas'),g=c.getContext('2d');
  c.width=Math.ceil(w*q);c.height=Math.ceil(h*q);for(const [cx,cy,r,al,warm] of f){g.globalAlpha=al;g.drawImage(sprites.clouds[warm],(cx-r-x)*q,(cy-r-y)*q,2*r*q,2*r*q)}s.fog={x,y,w,h,q,c};
- // Aus der Ferne reicht ein fester Teil der Linien, die übrigen kommen beim Herangehen weich dazu.
- s.lines=[[],[],[]];D.l.forEach((l,i)=>s.lines[Math.floor(chance(i*3+2)*3)].push(l));return s}
+return s}
 /** Ab welcher Nähe Zeichen und Name Platz haben. Steht fest, bevor gezeichnet wird. */
 function grow(order,X,Y,space,name,text,fixed){const n=order.length,x=new Float64Array(n),y=new Float64Array(n),w=new Float64Array(n),h=new Float64Array(n),sp=new Float64Array(n).fill(1e9),nm=new Float64Array(n),R=net?.r??(phone?13:14);
  order.forEach((i,j)=>{x[j]=X(i);y[j]=Y(i);w[j]=text[i].w;h[j]=text[i].h});
@@ -196,10 +195,9 @@ function surround(){const F=sky.P[focus],a=W/2,b=(area.b-area.t)/2,cy=b-net.up,r
 /** An der Auswahl stehen nur so viele Pfeilspitzen, wie nebeneinander passen. */
 function arrowheads(signs,stars){const taken=[],gap=phone?.36:.32;net.heads=[];const angle=m=>{const p=m.path?m.path[2]:m;return Math.atan2(p.y,p.x)},free=w=>taken.every(o=>Math.abs(Math.atan2(Math.sin(o-w),Math.cos(o-w)))>gap);
  for(const m of [...signs.filter(m=>m.owner),...stars.filter(m=>m.owner)]){const w=angle(m);if(m.sign||free(w)){taken.push(w);net.heads.push(m)}}
- // Die Linien der Sterne in Bündel gleicher Farbe, in der festen Reihenfolge.
- const steps=8,sets=new Map;for(const m of stars){const step=Math.min(steps-1,Math.floor(m.turn*steps)),key=relOf(m)+step;if(!sets.has(key))sets.set(key,{rel:relOf(m),step:step/steps,list:[]});sets.get(key).list.push(m)}net.sets=[...sets.values()];
- // So viel wird aus der Ferne gezeigt, der Rest kommt beim Heranzoomen dazu.
- net.quiet=clamp(9/Math.max(1,stars.length),.035,.16);net.first=Math.min(1,(phone?130:190)/Math.max(1,stars.length))}
+ // Alle Linien der Sterne sind immer da: je mehr es sind, desto blasser aus der Ferne.
+ const sets=new Map;stars.forEach((m,j)=>{const key=relOf(m)+j%4;if(!sets.has(key))sets.set(key,{rel:relOf(m),list:[]});sets.get(key).list.push(m)});net.sets=[...sets.values()];
+ net.faint=clamp(1.5/Math.sqrt(Math.max(1,stars.length)),.07,.17);net.quiet=clamp(9/Math.max(1,stars.length),.03,.16)}
 
 /* ---------- Kamera ----------
  * `cam.k` ist die Nähe im Himmel, `x`/`y` die Mitte des Bildes in der Auswahl. Unterhalb von `kn` folgt
@@ -246,11 +244,13 @@ function paint(now){queued=false;let again=false;const step=Math.min(60,now-last
  v.fx=fx=X[focus];v.fy=fy=Y[focus];
  const act=picked>=0?picked:hover,mine=net.of.get(act),dim=picked>=0?.5:1;
  // Linien des ganzen Himmels, von fern zart
- if(inSky>.02){ctx.strokeStyle='#8fa8e0';ctx.lineWidth=.8;sky.lines.forEach((set,q)=>{const al=inSky*mix(.2,.13,smooth((rel-1)/2))*(q?smooth((rel-.9-q*.5)/1.2):1);if(al<.012)return;ctx.globalAlpha=al;ctx.beginPath();
-  for(const [a,b] of set){const x1=X[a],y1=Y[a],x2=X[b],y2=Y[b];if((x1<0&&x2<0)||(x1>W&&x2>W)||(y1<0&&y2<0)||(y1>H&&y2>H))continue;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2)}ctx.stroke()})}
- // Feine Einzellinien der Sterne. Aus der Ferne ein fester, gleichmäßiger Teil, beim Heranzoomen kommen die übrigen weich dazu.
- const seen=z>1?Math.log(z)/Math.log(3.2):0,base=mix(net.quiet,mix(.17,.4,smooth((z-3)/5)),m)*shine*dim;ctx.lineWidth=phone?.8:.9;
- for(const s of net.sets){const wait=(s.step-net.first)/(1-net.first||1),al=base*(s.step<net.first?1:smooth((seen-wait*.75)/.25));if(al<.01)continue;ctx.globalAlpha=al*t;ctx.strokeStyle=REL[s.rel];ctx.beginPath();for(const n of s.list){const x=X[n.i],y=Y[n.i];if((x<0&&fx<0)||(x>W&&fx>W)||(y<0&&fy<0)||(y>H&&fy>H))continue;trace(n,v,x,y)}ctx.stroke()}
+ // Sie sind so blass, dass eine gröbere Ebene genügt; das spart am Handy etwa ein Drittel der Zeit je Bild.
+ if(inSky>.02){const c=skyLines.canvas;if(c.width!==W||c.height!==H){c.width=W;c.height=H}skyLines.clearRect(0,0,W,H);skyLines.strokeStyle='#8fa8e0';skyLines.lineWidth=.8;skyLines.beginPath();
+  for(const [a,b] of D.l){const x1=X[a],y1=Y[a],x2=X[b],y2=Y[b];if((x1<0&&x2<0)||(x1>W&&x2>W)||(y1<0&&y2<0)||(y1>H&&y2>H))continue;skyLines.moveTo(x1,y1);skyLines.lineTo(x2,y2)}
+  skyLines.stroke();ctx.globalAlpha=inSky*mix(.09,.14,smooth((rel-1)/2));ctx.drawImage(c,0,0,W,H)}
+ // Feine Einzellinien der Sterne: von fern angedeutet, deutlicher, sobald sie Platz haben.
+ const al=mix(net.quiet,mix(net.faint,.42,smooth(Math.log(Math.max(1,z/1.5))/Math.log(5))),m)*shine*dim;ctx.lineWidth=phone?.8:.9;
+ for(const s of net.sets){ctx.globalAlpha=al*t;ctx.strokeStyle=REL[s.rel];ctx.beginPath();for(const n of s.list){const x=X[n.i],y=Y[n.i];if((x<0&&fx<0)||(x>W&&fx>W)||(y<0&&fy<0)||(y>H&&fy>H))continue;trace(n,v,x,y)}ctx.stroke()}
  // Linien der Zeichen
  const R=net.r*clamp(Math.sqrt(z),.55,1.25),RF=(phone?21:24)*mix(.62,1,m);
  for(const n of net.members)if(n.sign){ctx.globalAlpha=mix(.3,.72,m)*shine*dim*t;ctx.strokeStyle=REL[relOf(n)];ctx.lineWidth=mix(.9,1.4,m);ctx.beginPath();trace(n,v,X[n.i],Y[n.i]);if(!n.owner&&m>.6){const p=n.path?.at(-2),w=p?Math.atan2(n.y-p.y,n.x-p.x):Math.atan2(Y[n.i]-fy,X[n.i]-fx);chevron(X[n.i]-Math.cos(w)*(R+4),Y[n.i]-Math.sin(w)*(R+4),w,5.5)}ctx.stroke()}
