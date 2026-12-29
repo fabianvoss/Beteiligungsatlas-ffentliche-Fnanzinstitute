@@ -1,10 +1,8 @@
 // The one place that gives out room for names and figures. Whoever puts a
 // picture together tells who wants a name and how much that matters; whether
 // and where there is room is settled here. Where texts stood before goes in and
-// where they stand now comes out: nothing is kept in between.
-//
-// The open sky and the net around a selection still have rules of their own,
-// `inSky` and `aroundSelection`.
+// where they stand now comes out: nothing is kept in between. The plan of the sky
+// asks here as well, before there is any picture, so what it promises holds.
 import { spots } from "./closeup.ts";
 import {
   hintHeight,
@@ -32,6 +30,7 @@ import {
   halfSymbol,
   hubDegree,
   hubStar,
+  roomBeside,
   symbolFrom,
   symbolFull,
 } from "./stars.ts";
@@ -70,12 +69,23 @@ export type Want = Readonly<
     first?: number;
     /** The side where the plan has made room for its name, once it has. */
     promised?: number;
+    /**
+     * How it stands a step closer. Its name has to have room on the same side
+     * from here to there.
+     */
+    also?: Readonly<Point & { size: number }>;
   }
 >;
 
 /** What there is besides those who want a name. */
 export type Ground = Readonly<{
-  screen: Screen;
+  /** Without one there is no edge: the plan of the whole sky. */
+  screen?: Screen;
+  /**
+   * How large the symbols get is still open. Those that come later make room for
+   * a name, and who finds none for its own stays a star.
+   */
+  growing?: boolean;
   /** So many times the whole sky. */
   zoom: number;
   /** So few institutions that all of their lines tell their figures. */
@@ -104,8 +114,8 @@ export type Memory = Readonly<{
 export type Placed = Readonly<{
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
-  /** Who gave up its symbol for the name of the last selection. */
-  covered: ReadonlySet<string>;
+  /** How large the symbols still are that make room for a name, here and `also`. */
+  shrunk: ReadonlyMap<string, readonly number[]>;
   /** The names by institution. */
   labels: ReadonlyMap<string, Label>;
   figures: readonly Figure[];
@@ -139,15 +149,16 @@ export function placeTexts(
 ): Placed {
   const board = new Board(ground, memory, measure);
   const given = (ground.net ? aroundSelection : inSky)(wants, board);
-  const figures = [...given.steps, ...looseFigures(board)];
-  const { labels, names, sides, slots } = board;
-  const { symbols, covered } = given;
-  return { symbols, covered, labels, figures, names, memory: { sides, slots } };
+  const { labels, sides, slots } = board;
+  const { steps, ...stars } = given;
+  const names = [...labels.values(), ...steps];
+  const figures = [...steps, ...looseFigures(board)];
+  return { ...stars, labels, figures, names, memory: { sides, slots } };
 }
 
 type Given = {
   symbols: Set<string>;
-  covered: Set<string>;
+  shrunk: Map<string, number[]>;
   /** The figures of a way. */
   steps: Figure[];
 };
@@ -156,10 +167,11 @@ type Given = {
 class Board {
   readonly ground: Ground;
   readonly measure: Measure;
-  /** Where nothing else may stand. */
-  readonly taken: Rect[] = [];
-  readonly names: Rect[] = [];
+  /** Where nothing else may stand, and whether that is a text. */
+  readonly taken = new Places<{ text: boolean }>();
   readonly labels = new Map<string, Label>();
+  /** The room of each name. */
+  readonly texts = new Map<string, Room>();
   readonly sides: Map<string, number>;
   readonly slots: Map<string, number>;
   /**
@@ -169,18 +181,21 @@ class Board {
   spare: number;
   /** The height below the picture that a hint needs. */
   hint = 0;
+  /** How to take back what was given out, the last at the end. */
+  readonly back: (() => void)[] = [];
 
   constructor(ground: Ground, memory: Memory, measure: Measure) {
     this.ground = ground;
     this.measure = measure;
     this.sides = new Map(memory.sides);
     this.slots = new Map(memory.slots);
-    const { width, height } = ground.screen;
+    const { width, height } = ground.screen ?? { width: 0, height: 0 };
     this.spare = Math.round(((width * height) / 17000) * ground.zoom ** 1.5);
   }
 
   /** Whether all of it is in the picture. */
   inside({ left, right, top, bottom }: Rect) {
+    if (!this.ground.screen) return true;
     const { width, height, foot } = this.ground.screen;
     return (
       left >= margin &&
@@ -189,13 +204,12 @@ class Board {
       bottom <= height - foot - (this.hint || margin)
     );
   }
-  free(box: Rect) {
-    return !this.taken.some((t) => overlaps(box, t));
+  free(...room: Room) {
+    return !this.taken.cover(room);
   }
   /** Without its star a name would belong to nobody. */
   hides(want: Want) {
-    const box = square(want, star);
-    return this.names.some((name) => overlaps(box, name));
+    return this.taken.cover([square(want, star)], ({ text }) => text);
   }
   /**
    * The sides to try. A name keeps the one it has, so that it doesn't hop around
@@ -208,12 +222,127 @@ class Board {
       (side) => side !== undefined,
     );
   }
-  write({ id }: Want, side: number, label: Label) {
-    this.taken.push(label);
-    this.names.push(label);
-    this.labels.set(id, label);
-    this.sides.set(id, side);
+  take(room: Room, text = false) {
+    this.taken.add(room, { text });
+    this.back.push(() => this.taken.remove(room));
   }
+  write({ id }: Want, side: number, room: readonly Label[]) {
+    const { labels, sides, texts } = this;
+    const before = sides.get(id);
+    this.take(room, true);
+    texts.set(id, room);
+    labels.set(id, room[0]);
+    sides.set(id, side);
+    this.back.push(() => {
+      labels.delete(id);
+      texts.delete(id);
+      if (before === undefined) sides.delete(id);
+      else sides.set(id, before);
+    });
+  }
+  /**
+   * Where a name is missing, one that stands in the way makes room, if it has
+   * another place itself.
+   */
+  trade(
+    want: Want,
+    others: readonly Want[],
+    place: (want: Want) => boolean,
+  ): boolean {
+    const { back, labels, taken, texts } = this;
+    return others.some((other) => {
+      const label = labels.get(other.id);
+      if (!label || Math.abs(other.x - want.x) > 200) return false;
+      if (Math.abs(other.y - want.y) > 120) return false;
+      const done = back.length;
+      const room = texts.get(other.id)!;
+      taken.remove(room);
+      labels.delete(other.id);
+      texts.delete(other.id);
+      back.push(() => {
+        taken.add(room, { text: true });
+        labels.set(other.id, label);
+        texts.set(other.id, room);
+      });
+      if (place(want) && place(other)) return true;
+      while (back.length > done) back.pop()!();
+      return false;
+    });
+  }
+}
+
+/** What something takes up, for a plan also a step closer. */
+type Room = readonly Rect[];
+/**
+ * Whether two are in each other's way, here or on the way to a step closer. They
+ * are not if one keeps to the same side of the other all along.
+ */
+function meet(a: Room, b: Room) {
+  let [left, right, above, below] = [true, true, true, true];
+  /** Moving along, they bend a little towards each other. */
+  const bend = a.length > 1 && b.length > 1 ? 0.1 : 0;
+  for (let i = 0; i < a.length && i < b.length; i++) {
+    left &&= a[i].right <= b[i].left - bend;
+    right &&= b[i].right <= a[i].left - bend;
+    above &&= a[i].bottom <= b[i].top - bend;
+    below &&= b[i].bottom <= a[i].top - bend;
+  }
+  return !(left || right || above || below);
+}
+
+/** Rooms by where they are, so that only those nearby are looked at. */
+class Places<T> {
+  private cells = new Map<number, { room: Room; of: T }[]>();
+  add(room: Room, of: T) {
+    const entry = { room, of };
+    for (const cell of cellsOf(room)) {
+      const there = this.cells.get(cell);
+      if (there) there.push(entry);
+      else this.cells.set(cell, [entry]);
+    }
+  }
+  remove(room: Room) {
+    for (const cell of cellsOf(room)) {
+      const there = this.cells.get(cell)!;
+      there.splice(
+        there.findIndex((entry) => entry.room === room),
+        1,
+      );
+    }
+  }
+  /** Those that can be in the way of this. */
+  near(room: Room) {
+    const found = cellsOf(room).flatMap((cell) => this.cells.get(cell) ?? []);
+    return new Set(found.map(({ of }) => of));
+  }
+  /** Whether one is in the way of this, among those that count. */
+  cover(room: Room, counts: (of: T) => boolean = () => true) {
+    return cellsOf(room).some((cell) =>
+      this.cells
+        .get(cell)
+        ?.some((entry) => counts(entry.of) && meet(room, entry.room)),
+    );
+  }
+}
+/** Where a room is. All that meets on the way closer shares one of these. */
+function cellsOf(room: Room) {
+  const size = 100;
+  /** Nobody moves further in one step beside another that close. */
+  const reach = room.length > 1 ? 10 : 0;
+  const [{ left, right, top, bottom }] = room;
+  const cells: number[] = [];
+  for (
+    let x = Math.floor((left - reach) / size);
+    x <= (right + reach) / size;
+    x++
+  )
+    for (
+      let y = Math.floor((top - reach) / size);
+      y <= (bottom + reach) / size;
+      y++
+    )
+      cells.push(x * 1e6 + y);
+  return cells;
 }
 
 /** Tells where a name stands on each side of its symbol. */
@@ -232,76 +361,122 @@ function labelAt(
 }
 
 /**
- * The open sky: whoever has room, the important first. No name covers another or
- * a symbol, except that of the last selection.
+ * The open sky: first the names that are promised, then whoever has room, the
+ * important first. No name covers another, a symbol or one of the largest stars.
  */
 function inSky(wants: readonly Want[], board: Board): Given {
-  const { ground, labels, measure, taken } = board;
-  const covered = new Set<string>();
-  const boxes = new Map<Want, Rect>();
-  // The largest stars leave each other free.
-  const largest = new Map<Want, Rect>();
-  for (const want of wants)
-    if (want.size > symbolFrom) boxes.set(want, square(want, want.size / 2));
-    else if (want.degree >= hubDegree) largest.set(want, square(want, hubStar));
-  const sizeOf = ({ id, size }: Want) => (covered.has(id) ? 0 : size);
-  /** Whom a name would cover, or only the first of them. */
-  const under = (box: Rect, want: Want, all: boolean) => {
-    const found: Want[] = [];
-    for (const list of [boxes, largest])
-      for (const [other, room] of list) {
-        // Slanting beside it, a name reaches into the corner of its own symbol.
-        if (other === want || !overlaps(box, room)) continue;
-        found.push(other);
-        if (!all) return found;
-      }
-    return found;
+  const { ground, measure } = board;
+  /** How large the symbols are by now, here and a step closer. */
+  const sizes = new Map(
+    wants.map((want) => [
+      want,
+      want.also ? [want.size, want.also.size] : [want.size],
+    ]),
+  );
+  const isSymbol = (want: Want) =>
+    sizes.get(want)!.some((size) => size >= symbolFull);
+  /** Where one stands, here and a step closer. */
+  const at = (want: Want, i: number) => (i ? want.also! : want);
+  /** Not even a star of the largest gets covered. */
+  const least = ({ degree }: Want) => (degree >= hubDegree ? hubStar : 0);
+  /** The room that names leave to one, the same whether it is a symbol yet. */
+  const roomOf = (want: Want): Room => {
+    const all = sizes.get(want)!;
+    const grown = all.some((size) => size > symbolFrom);
+    return all.map((size, i) =>
+      square(at(want, i), Math.max(least(want), grown ? size / 2 : 0)),
+    );
   };
-  const place = (want: Want, order: readonly number[], over = false) => {
-    const radius = Math.max(star, sizeOf(want) / 2);
-    const at = labelAt(want, radius, measure.block(want.id, want.rows));
-    let best: { side: number; box: Label; hidden: Want[] } | undefined;
+  const stars = new Places<Want>();
+  for (const want of wants)
+    if (least(want) || sizes.get(want)!.some((size) => size > symbolFrom))
+      stars.add(roomOf(want), want);
+  const shrink = (want: Want, to: number[]) => {
+    const before = sizes.get(want)!;
+    sizes.set(
+      want,
+      before.map((size, i) => Math.min(size, to[i])),
+    );
+    board.back.push(() => sizes.set(want, before));
+  };
+  /** Those had their turn. No later name makes them any smaller. */
+  const settled = new Set<Want>();
+  // The whole sky looks the same wherever one comes from.
+  const keeps = ground.zoom > keepsSides;
+  const place = (want: Want, order = board.order(want, keeps)) => {
+    const block = measure.block(want.id, want.rows);
+    const labelOf = sizes
+      .get(want)!
+      .map((size, i) => labelAt(at(want, i), Math.max(star, size / 2), block));
+    // It was just the selection, so others make room for its name.
+    const over = ground.growing || want.role === "left";
+    let best: { side: number; room: Label[]; hidden: Want[] } | undefined;
     for (const side of order) {
-      const box = at(side);
-      if (!board.inside(box) || !board.free(box)) continue;
-      const hidden = under(box, want, over);
-      if (hidden.length && !over) continue;
-      if (best && best.hidden.length <= hidden.length) continue;
-      best = { side, box, hidden };
+      const room = labelOf.map((of) => of(side));
+      if (!board.inside(room[0]) || !board.free(...room)) continue;
+      // Slanting beside it, a name reaches into the corner of its own symbol.
+      const hidden = [...stars.near(room)].filter(
+        (other) => other !== want && meet(room, roomOf(other)),
+      );
+      const firm = (other: Want) =>
+        !over ||
+        settled.has(other) ||
+        (least(other) &&
+          meet(
+            room,
+            room.map((_, i) => square(at(other, i), hubStar)),
+          ));
+      if (hidden.some(firm)) continue;
+      if (best && hidden.length) continue;
+      best = { side, room, hidden };
       if (!hidden.length) break;
     }
     if (!best) return false;
-    for (const other of best.hidden) {
-      covered.add(other.id);
-      boxes.delete(other);
-    }
-    board.write(want, best.side, best.box);
+    const { side, room, hidden } = best;
+    for (const other of hidden)
+      shrink(
+        other,
+        roomBeside(
+          room.map((_, i) => at(other, i)),
+          room,
+        ),
+      );
+    board.write(want, side, room);
     return true;
   };
-  // Close enough, all have their room, whatever else is cut off at the edge.
-  for (const want of wants)
-    if (want.promised !== undefined) place(want, [want.promised]);
-  const left = wants.find(({ role }) => role === "left");
-  for (const want of new Set(left ? [left, ...wants] : wants)) {
-    if (labels.has(want.id)) continue;
-    const symbol = sizeOf(want) >= symbolFull;
-    if (!symbol) {
-      if (want !== left && (board.spare <= 0 || want.degree < starNamed))
-        continue;
-      if (board.hides(want)) continue;
-    }
-    // The whole sky looks the same wherever one comes from.
-    const order = board.order(want, ground.zoom > keepsSides);
-    // It was just the selection, so others make room for its name.
-    const found =
-      place(want, order) || (want === left && place(want, order, true));
-    if (!found || symbol) continue;
-    board.spare--;
-    taken.push(square(want, star));
+  const free: Want[] = [];
+  for (const want of wants) {
+    if (want.promised === undefined || !place(want, [want.promised]))
+      free.push(want);
+    else settled.add(want);
   }
-  taken.push(...boxes.values());
-  const symbols = wants.filter((want) => sizeOf(want) >= symbolFull);
-  return { symbols: new Set(symbols.map(({ id }) => id)), covered, steps: [] };
+  // Of the rest, the last selection comes first, and then those that lost what
+  // was promised to the edge.
+  const last = free.filter(({ role }) => role === "left");
+  const hubs = free.filter((w) => w.degree >= hubDegree && isSymbol(w));
+  for (const want of new Set([...last, ...hubs, ...free])) {
+    settled.add(want);
+    if (!want.name) continue;
+    if (isSymbol(want)) {
+      const named = place(want) || board.trade(want, free, place);
+      // Without room for its name it stays a star.
+      if (!named && ground.growing) shrink(want, [symbolFrom, Infinity]);
+      continue;
+    }
+    if (want.role !== "left" && (board.spare <= 0 || want.degree < starNamed))
+      continue;
+    if (board.hides(want) || !place(want)) continue;
+    board.spare--;
+    board.take([square(want, star)]);
+  }
+  const shrunk = new Map<string, number[]>();
+  for (const [want, [size, closer]] of sizes) {
+    if (size < want.size || (want.also && closer < want.also.size))
+      shrunk.set(want.id, [size, closer]);
+    if (size > symbolFrom) board.take([square(want, size / 2)]);
+  }
+  const symbols = new Set(wants.filter(isSymbol).map(({ id }) => id));
+  return { symbols, shrunk, steps: [] };
 }
 
 /**
@@ -309,8 +484,8 @@ function inSky(wants: readonly Want[], board: Board): Given {
  * its neighbors first.
  */
 function aroundSelection(wants: readonly Want[], board: Board): Given {
-  const { ground, labels, measure, names, sides, taken } = board;
-  const { width, height, narrow } = ground.screen;
+  const { ground, labels, measure, taken } = board;
+  const { width, height, narrow } = ground.screen!;
   const isOwn = ({ role }: Want) => role === "chosen" || role === "neighbor";
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
@@ -332,7 +507,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     );
     if (stands) return false;
     const box = square(want, want.size / 2);
-    if (names.some((name) => overlaps(box, name))) return false;
+    if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
     if (
@@ -345,7 +520,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     )
       return false;
     symbols.add(want);
-    taken.push(box);
+    board.take([box]);
     return true;
   };
 
@@ -419,8 +594,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
           )
         )
           continue;
-        board.write(want, side, box);
-        if (!symbol) taken.push(square(want, star));
+        board.write(want, side, [box]);
+        if (!symbol) board.take([square(want, star)]);
         if (!own && !paired && role !== "share") board.spare--;
         return;
       }
@@ -447,42 +622,20 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   // Neighbors before the rest: nothing pale stands on their names.
   for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
-  // Where only a few are missing, one that stands in the way makes room, if it
-  // has another place itself.
   const missing = own.filter(({ id, name }) => name && !labels.has(id));
   if (missing.length <= 8)
-    for (const want of missing) {
-      const at = sides.get(want.id);
-      for (const other of own) {
-        const label = labels.get(other.id);
-        if (!label || Math.abs(other.x - want.x) > 200) continue;
-        if (Math.abs(other.y - want.y) > 120) continue;
-        const before = { taken: [...taken], names: [...names] };
-        for (const list of [taken, names])
-          list.splice(
-            list.findIndex((r) => r.left === label.left && r.top === label.top),
-            1,
-          );
-        labels.delete(other.id);
+    for (const want of missing)
+      board.trade(want, own, (want) => {
         labelOwn(want);
-        if (labels.has(want.id)) labelOwn(other);
-        if (labels.has(want.id) && labels.has(other.id)) break;
-        labels.delete(want.id);
-        labels.set(other.id, label);
-        taken.splice(0, taken.length, ...before.taken);
-        names.splice(0, names.length, ...before.names);
-        if (at === undefined) sides.delete(want.id);
-        else sides.set(want.id, at);
-      }
-    }
+        return labels.has(want.id);
+      });
   const steps = stepFigures(way, board);
-  names.push(...steps);
   for (const want of others)
     if (symbol(want) && want.promised !== undefined) label(want);
   for (const want of others) label(want);
   return {
     symbols: new Set([...symbols].map(({ id }) => id)),
-    covered: new Set(),
+    shrunk: new Map(),
     steps,
   };
 }
@@ -527,7 +680,7 @@ function nearby(wants: readonly Want[]) {
  * of them look for one anew.
  */
 function stepFigures(way: readonly Open[], board: Board) {
-  const { ground, measure, slots, taken } = board;
+  const { ground, measure, slots } = board;
   const length = ({ from, to }: Open) =>
     Math.hypot(from.x - to.x, from.y - to.y);
   // Those with the least choice come first.
@@ -562,17 +715,19 @@ function stepFigures(way: readonly Open[], board: Board) {
   const found: Figure[] = [];
   for (const [line, { t, box }] of places) {
     slots.set(line.id, t);
-    taken.push(box);
+    board.take([box], true);
     if (board.inside(box)) found.push({ ...box, text: figureText(line), line });
   }
   return found;
 }
 
 /** The figures on the other lines, in the middle of the picture. */
-function looseFigures({ ground, labels, measure, taken }: Board) {
+function looseFigures(board: Board) {
+  const { ground, labels, measure } = board;
   const { net, open, screen, sparse } = ground;
-  const { width, height, foot } = screen;
   const found: Figure[] = [];
+  if (!screen) return found;
+  const { width, height, foot } = screen;
   // Right after opening, only the selection tells its shares.
   if (net && !net.figures) return found;
   const own = net ? open.filter((o) => o.own) : [];
@@ -599,10 +754,10 @@ function looseFigures({ ground, labels, measure, taken }: Board) {
         top: y - 7,
         bottom: y + 7,
       };
-      if (taken.some((t) => overlaps(box, t))) continue;
+      if (!board.free(box)) continue;
       // Beside a line of the selection it would be taken for its share.
       if (own.some((o) => off({ x, y }, o.from, o.to) < w / 2)) continue;
-      taken.push(box);
+      board.take([box]);
       found.push({ ...box, text: figureText(line), line });
       break;
     }

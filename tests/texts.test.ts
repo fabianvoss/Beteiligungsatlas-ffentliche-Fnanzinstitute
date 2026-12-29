@@ -57,8 +57,7 @@ function* skies(net: Graph, screen: Screen) {
         size: stars.get(id)!.size,
         name: true,
         rows: [],
-        first: stars.get(id)!.side,
-        promised: zoom >= sky.near ? sky.sides.get(id) : undefined,
+        promised: stars.get(id)!.side,
         sides: [sky.sides.get(id)!, ...anySide],
       }));
       const wants = all.filter((want) => close(want, screen)).sort(byDegree);
@@ -155,7 +154,7 @@ function* nets(screen: Screen) {
 }
 
 function clear(
-  { labels, figures, symbols, covered }: Placed,
+  { labels, figures, symbols, shrunk }: Placed,
   wants: readonly Want[],
   { screen, net }: Ground,
   at: string,
@@ -171,7 +170,7 @@ function clear(
       if (
         want.id !== id &&
         (net ? symbols.has(want.id) : want.size > symbolFrom) &&
-        !covered.has(want.id)
+        !shrunk.has(want.id)
       )
         assert.ok(
           !overlaps(box, square(want, want.size / 2)),
@@ -180,7 +179,10 @@ function clear(
   });
   for (const [id, { left, right, top, bottom }] of labels)
     assert.ok(
-      left >= 0 && top >= 0 && right <= screen.width && bottom <= screen.height,
+      left >= 0 &&
+        top >= 0 &&
+        right <= screen!.width &&
+        bottom <= screen!.height,
       `${id} ragt aus dem Bild, ${at}`,
     );
 }
@@ -316,7 +318,7 @@ test("Dem Namen der letzten Auswahl machen andere Platz", () => {
   assert.equal(place([...around, mitte]).labels.has("Mitte"), false);
   const placed = place([...around, { ...mitte, role: "left" }]);
   assert.equal(sideOf(placed, "Mitte"), 2);
-  assert.deepEqual([...placed.covered], ["Süd"]);
+  assert.deepEqual([...placed.shrunk.keys()], ["Süd"]);
   assert.equal(placed.symbols.has("Süd"), false);
 });
 

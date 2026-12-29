@@ -124,7 +124,7 @@ test("nennt neue, versetzte und weggefallene Namen", () => {
     ["wechselt", { side: 0, as }],
     ["kommt", { side: 2, as }],
   ]);
-  const found = changesOf(was, is, (id) => id, "Zoom");
+  const found = changesOf(was, is, new Set(["geht"]), (id) => id, "Zoom");
   assert.deepEqual(
     found.map(({ what, id }) => [what, id]),
     [

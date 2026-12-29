@@ -89,6 +89,8 @@ export function namesOf({ scene, picture, degree }: Stage): Told {
 export function changesOf(
   was: Told,
   is: Told,
+  /** Who still has a symbol. */
+  symbols: ReadonlySet<string>,
   name: (id: string) => string,
   step: string,
 ): Change[] {
@@ -98,6 +100,8 @@ export function changesOf(
   for (const [id, { side, as }] of is)
     if (!was.has(id)) add("neu", id, as);
     else if (was.get(id)!.side !== side) add("versetzt", id, as);
-  for (const [id, { as }] of was) if (!is.has(id)) add("weg", id, as);
+  for (const [id, { as }] of was)
+    if (!is.has(id))
+      add("weg", id, `${as}, jetzt ${symbols.has(id) ? "Zeichen" : "Stern"}`);
   return found;
 }

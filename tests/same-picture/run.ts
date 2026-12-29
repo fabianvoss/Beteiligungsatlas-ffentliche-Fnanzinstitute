@@ -155,7 +155,11 @@ await Promise.all(
       changes.push(
         ...outcome.changes.map((change) => ({ ...change, of: nameOf(unit) })),
       );
-      const { found } = outcome;
+      const { found, held } = outcome;
+      if (held)
+        console.log(
+          `${nameOf(unit)}: ab „${held}“ (Schritt ${outcome.steps}) nicht vergleichbar, der Finger liegt auf einem Namen, den nur ein Stand hat`,
+        );
       done++;
       // Playing all takes minutes, so tell how far it has got.
       if (options.all && !found)

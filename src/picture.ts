@@ -644,7 +644,7 @@ export class Picture {
     for (const item of items) {
       const { id } = item;
       const { size } = grown.get(id)!;
-      if (!active) item.size = placed.covered.has(id) ? 0 : size;
+      if (!active) item.size = placed.shrunk.get(id)?.[0] ?? size;
       else if (placed.symbols.has(id))
         item.size =
           id === active.id
@@ -691,13 +691,10 @@ export class Picture {
   ): Want[] {
     const { sky, selection } = this;
     const zoom = camera.k / sky.fit;
-    // Close enough, each has its room on the side it has in the end.
-    const near = zoom >= sky.near * 0.999;
     // Left on the way, the last selection still stands there by name.
     const left = zoom > sky.zooms.sky ? selection?.id : undefined;
     return items.map(({ id, x, y, alpha }) => {
       const { size, side } = grown.get(id)!;
-      const home = sky.sides.get(id) ?? sides[0];
       return {
         id,
         x,
@@ -708,10 +705,8 @@ export class Picture {
         role: id === left ? "left" : undefined,
         name: true,
         rows: this.rowsAt(id),
-        // Beside a hub one is kept free for it.
-        first: side,
-        promised: near ? home : undefined,
-        sides: [home, ...sides],
+        promised: side,
+        sides: [sky.sides.get(id) ?? 2, ...sides],
       };
     });
   }

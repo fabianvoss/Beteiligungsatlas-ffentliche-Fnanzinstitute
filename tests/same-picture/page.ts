@@ -27,6 +27,11 @@ export type Outcome = {
   pictures: number;
   /** The first step after which they differ, and in what. */
   found?: Difference & { step: string };
+  /**
+   * The step where a zoom began on a name that only one state has, so that it
+   * holds on to another institution. From there on they show different places.
+   */
+  held?: string;
   /** Where only names may differ: how many there were, and what is different. */
   names: number;
   changes: Change[];
@@ -81,6 +86,12 @@ window.compare = (unit, names) => {
             entry: "Ablauf",
             first: [`danach statt „${was?.step}“: „${is?.step}“`],
           };
+    const [one, other] = stages.map(({ meant }) => meant.join());
+    if (found && names && one !== other) {
+      // It holds what is under the finger, and that was on a name.
+      outcome.held = step;
+      break;
+    }
     if (found) {
       outcome.found = { ...found, step };
       break;
@@ -94,7 +105,15 @@ window.compare = (unit, names) => {
     }
     outcome.names += was.names.size;
     outcome.changes.push(
-      ...changesOf(was.names, is.names, (id) => stages[0].who({ id })!, step),
+      ...changesOf(
+        was.names,
+        is.names,
+        new Set(
+          stages[1].scene.institutions.flatMap((n) => (n.symbol ? [n.id] : [])),
+        ),
+        (id) => stages[0].who({ id })!,
+        step,
+      ),
     );
   }
   for (const { picture } of stages) picture.destroy();

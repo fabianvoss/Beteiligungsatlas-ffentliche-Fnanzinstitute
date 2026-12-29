@@ -14,7 +14,13 @@ import {
   type Sky,
 } from "./sky.ts";
 import { makeRoom, type Extent } from "./spread.ts";
-import { byWeight, fullSize, growing, symbolSizes } from "./stars.ts";
+import {
+  byWeight,
+  fullSize,
+  growing,
+  symbolSizes,
+  type Star,
+} from "./stars.ts";
 
 /** The part of the page that the map has, in pixels. */
 export type Screen = Readonly<{
@@ -44,7 +50,7 @@ export type Measure = Readonly<{
 export type Grown = Readonly<{
   /** The diameter of its symbol, below `symbolFrom` a mere star. */
   size: number;
-  /** Where room is kept for its name, as one of the `spots` around it. */
+  /** Where its name is sure to have room, as one of the `spots` around it. */
   side?: number;
 }>;
 export type OpenSky = Readonly<{
@@ -69,7 +75,7 @@ export type OpenSky = Readonly<{
   closest: number;
   /** From here on, everyone has room for symbol and name. */
   near: number;
-  /** On which side the name stands from there on, as one of the `spots`. */
+  /** On which side the name likes to stand, and does from there on. */
   sides: ReadonlyMap<string, number>;
   /** Few enough that all have that room from the start. */
   sparse: boolean;
@@ -212,6 +218,8 @@ export class Skies {
       name: (id) => bodies.get(id)!,
       home: (id) => sides.get(id)!,
     });
+    /** Moving about, one asks for the same zoom again and again. */
+    let told: { zoom: number; at: ReadonlyMap<string, Grown> } | undefined;
     return {
       ...same,
       places,
@@ -222,8 +230,18 @@ export class Skies {
       zooms: { left: 1.25, sky: 1.6, net: 3, opens: 5 },
       at: (zoom) => {
         // The stars are only where it is worked out. Nobody else sees them.
-        grow(zoom);
-        return new Map(stars.map(({ id, size, side }) => [id, { size, side }]));
+        if (told?.zoom !== zoom) {
+          grow(zoom);
+          // Close enough, each has its room on the side it has in the end.
+          const all = zoom >= near * 0.999;
+          const sideOf = ({ id, side }: Star) => (all ? sides.get(id) : side);
+          const at = stars.map((star): [string, Grown] => [
+            star.id,
+            { size: star.size, side: sideOf(star) },
+          ]);
+          told = { zoom, at: new Map(at) };
+        }
+        return told.at;
       },
     };
   }

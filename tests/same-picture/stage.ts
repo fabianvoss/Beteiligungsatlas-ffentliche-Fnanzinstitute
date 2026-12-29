@@ -46,6 +46,8 @@ export class Stage {
   scene!: Scene;
   /** Where the last picture shows a star. */
   stars: Point[] = [];
+  /** Whom each move so far began at, if a tap there would open someone. */
+  readonly meant: (string | undefined)[] = [];
   /** What the page would show as chosen now. */
   focus?: string;
   private last: Shown;
@@ -139,6 +141,14 @@ export class Stage {
           this.picture.show(id ? this.last : this.sky(), "here");
       },
     });
+    const { picture } = this;
+    const { move } = picture;
+    picture.move = (...[factor, from, to]) => {
+      const hit = picture.hit(from);
+      if (hit && "institution" in hit) this.meant.push(hit.institution);
+      else this.meant.push(undefined);
+      move.call(picture, factor, from, to);
+    };
     this.picture.show(this.sky(), "home");
     this.picture.resize(setting.width, setting.height, 1);
     this.picture.dress(sprites);
