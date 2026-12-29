@@ -1,0 +1,25 @@
+# Gemeinsame Verbundunternehmen – Stichtag 31.12.2025 (#28)
+
+Stand: 29.12.2026. Gestapelt auf #163, alle Länder und #26; bis zur abschließenden unabhängigen Belegprüfung keine Aktivierung und keine Zusammenführung.
+
+## P1 – DekaBank und ihre Eigentümer
+
+Der Einzelabschluss 2025 (S. 2/PDF 3) nennt DSGV ö. K. und Deka Erwerbsgesellschaft als die beiden Hälfteeigentümer. Der [Beteiligungsvertrag vom 08.11.2021, §§ 1–2, PDF 2 und §§ 4–6, PDF 3](https://www.deka.de/site/dekade_deka-gruppe_site/get/params_E186415685/12423730/Deka_Beteiligungsvertrag_08-11-2021.pdf) klärt die Bezugsgröße: drei nominelle Halter, aber bei der Deka Treuhand Erwerbsgesellschaft mbH ruhende Rechte. Die publikationsaktuelle Fassung vom 24.04.2026 der DekaBank-Satzung (§ 2 Abs. 2, PDF 4) bestätigt diese Regelung als späteren Kontext.
+
+- Nominell 286.334.112,90 Euro: DSGV ö. K. und Deka Erwerbs KG je 95.870.000 Euro; Deka Treuhand Erwerbsgesellschaft 94.594.112,90 Euro (Originalvertrag, § 1 Abs. 2).
+- Wirksam für Gewinn/Verlust und Liquidation 191.740.000 Euro: 50/50/0 nach §§ 2, 4–6 des Vertrags. Der Einzelabschluss 2025 nennt zum Stichtag explizit 191.740.000 Euro dividendenberechtigte Stammkapitalanteile (S. 314/PDF 315) und denselben Bilanzbetrag netto (S. 282/PDF 283). Konzernabschluss 2025, S./PDF 447, nennt 286 Mio. gezeichnetes Kapital und 95 Mio. abzüglich zurückerworbener eigener Anteile. Die GmbH ist laut Einzelabschluss 2025, S. 294/PDF 295, und Konzernabschluss, S./PDF 456, zu 100 % im Besitz der DekaBank.
+- **Modell bei Aktivierung:** Bestehenden DekaBank-Eintrag `dekabank` in `data/versicherer-lbs-2025-12-31.json` (nicht duplizieren) um `capital = 19174000000` Cent, `capitalBasis = Dividendenberechtigte Anteile am Stammkapital (ohne ruhende Eigenanteile)`, `structure = vollständig`, Quellen Einzelabschluss PDF 283/315 und Vertrag § 2 Abs. 2/§§ 4–6 ergänzen. Kontext enthält alle drei Nominalbeträge und 0%-Rechte des Eigenanteils. Kein künstlicher Kapitalbetrag von null und keine zirkuläre wirksame Beteiligung; die Treuhandgesellschaft ist als direkte 100%-Tochter mit ausdrücklicher Beschreibung des nominellen Rückanteils erfasst. Eine Kapitalquote ohne Rechte wird nicht erneut als Vermögen durchgerechnet. Die Eigentumsquote am nominellen Gesamtkapital ist nicht mit der wirksamen 50%-Quote zu verwechseln.
+- DSGV ö. K. bleibt von DSGV e.V. getrennt. 2026-Satzung nennt nur ö. K. als Träger; KG und Treuhand-GmbH sind nach § 4 Abs. 1 Vertrag ausdrücklich keine Träger. Bei Aktivierung Trägerrolle ausschließlich für ö. K. prüfen, mit Stichtagsquelle; die verfügbare Satzung ist nach dem Stichtag.
+- Deka Erwerbsgesellschaft (HRA 2799) und Deka Anteilseigner GmbH (HRB 13425) in Neuhardenberg, nicht die getrennte Erwerbsgesellschaft der S-Finanzgruppe. Vertrag nennt KG als durch Anteilseigner-GmbH vertreten, aber die konkrete Komplementärstellung und ihr etwaiger Kapitalanteil bedürfen aktueller Bestätigung; kein numerischer Ansatz allein aus der Gesellschaftsform.
+- Anlage 5 SVB Jahresabschluss 2025 PDF 91, Tabellenbild/Text: KG-Festkapital 1.785.143.000 Euro, Anteil SVB 16,80 % ausdrücklich unter treuhänderisch gehaltenen Beteiligungen; Buchwert ist kein Nominalbetrag. GmbH 25.000 Euro Stammkapital, Anteil SVB 16,00 %, Betrag 4.000 Euro. BSK 1818 AG 2025 PDF 101, aktuelle Kapitalanteile KG 3,13 %, GmbH 3,00 %. Separate rechtliche und treuhänderische Ebene beachten.
+
+### Offene regionale Quoten/Unterbeteiligungen
+
+Die veröffentlichten Tabellen Stand 01.03.2025 (GB 2024 PDF 582), 01.03.2026 (GB 2025 PDF 478) und 01.10.2026 (Deka-Website) nennen Stimmrechtsanteile an der **gesamten DekaBank**, nicht direkte Kapitalquoten am ö. K. oder der KG zum Stichtag. Sie sind nur datierter Kontext/Fundort, keine Stimmrechtsrecherche #12. Keine Halbierung oder Verdoppelung, kein unmittelbarer Anteil an der Bank aus diesen Werten. Zwei 2025-Quoten am ö. K. (SVB 12,63 %, BSK 3,79 %) stehen bereits im Bestand #109; übrige Quoten werden getrennt dokumentiert. Weitere Suche läuft.
+
+## Folgepakete
+
+- P2 Finanz Informatik: Rechtsträger KG/Verwaltungs-GmbH und Zwischenstrukturen, Gesellschafter, Quellenstichtag und Kapitalbasis; BSK 2025 PDF 101 als erster Originalfundort.
+- P3 Deutsche Leasing/Deutsche Sparkassen Leasing AG & Co. KG und operative Rechtsträger, Gesellschafter und Quoten; SVB 2025 PDF 91 trennt Treuhand und Bezugsgröße; BSK 2025 PDF 101.
+- P4 weitere Verbundunternehmen sowie SaarLB 2025 mehrheitliche Bank-/Versicherungs-/Bausparkassen-/Förderinstitutstöchter; S-International Saar Pfalz bestehende IDs und Belege laut Saarland-Notiz, Pensionsfonds aus #26, weitere Mehrfachverbindungen nach #1. Keine reinen Betriebs-/Immobilienunternehmen ohne zentrale Verbundfunktion. Bei Bedarf Unterpakete.
+- Erst nach allen Paketen: unabhängige Belegprüfung, Einarbeitung, gemeinsame Aktivierung mit Test DekaBank/Finanz Informatik/Deutsche Leasing von Träger bis Ziel oder konkretem Grund für offene Summe, Wiki-Verweis und reguläre Datenprüfung. Keine Kartenänderungen.

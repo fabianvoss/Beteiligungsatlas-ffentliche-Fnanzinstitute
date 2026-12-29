@@ -1,0 +1,657 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-29",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; keine Ableitung aus der späteren Stimmrechtsdarstellung.",
+  "sources": [
+    {
+      "id": "verbund-deka-beteiligungsvertrag-2021",
+      "title": "Beteiligungsvertrag der DekaBank vom 8. November 2021",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/dekade_deka-gruppe_site/get/params_E186415685/12423730/Deka_Beteiligungsvertrag_08-11-2021.pdf",
+      "version": "2021-11-08",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2021-11-08",
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "deka-erwerbsgesellschaft",
+      "short": "Deka Erwerbs KG",
+      "name": "Deka Erwerbsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+          "extract": "50 Prozent der Anteile werden über die Deka Erwerbsgesellschaft mbH & Co. KG gehalten.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg 4) · 3,13",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "PDF-S. 1",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRB 13425",
+          "asOf": "2021-11-08"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg 4) · 3,13",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neuhardenberg",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg 4) · 3,13",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelung der Beteiligungen der Sparkassen an der DekaBank",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+            "extract": "In dieser bündeln die Sparkassen mittels der von ihnen getragenen regionalen Sparkassen- und Giroverbände ihre Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "178514300000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital der KG",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deka-anteilseigner",
+      "short": "Deka Anteilseigner",
+      "name": "Deka Anteilseigner GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg 4) · 3,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "PDF-S. 1",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRB 13425",
+          "asOf": "2021-11-08"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg 4) · 3,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neuhardenberg",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg 4) · 3,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "2500000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deka-treuhand-erwerbsgesellschaft",
+      "short": "Deka Treuhand Erwerb",
+      "name": "Deka Treuhand Erwerbsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Aufstellung der Unternehmen gemäß § 285 Nr. 11 HGB",
+          "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main 3) · 100,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-deka-konzern-gb-2025",
+          "location": "S. 456 (PDF-S. 456) · Nicht in den Konzernabschluss einbezogene Tochterunternehmen",
+          "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 5 · PDF-S. 3",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 6 · PDF-S. 3",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-deka-konzern-gb-2025",
+          "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
+          "extract": "Abzüglich zurückerworbener eigener Anteile · 95 · 95 · 95",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Aufstellung der Unternehmen gemäß § 285 Nr. 11 HGB",
+            "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main 3) · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Aufstellung der Unternehmen gemäß § 285 Nr. 11 HGB",
+            "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main 3) · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält einen nominellen Eigenanteil der DekaBank ohne gegenwärtige Gewinn- oder Liquidationsrechte",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 5 · PDF-S. 3",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 6 · PDF-S. 3",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-deka-konzern-gb-2025",
+            "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
+            "extract": "Gezeichnetes Kapital · 286 · 286 · 286",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-deka-konzern-gb-2025",
+            "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
+            "extract": "Abzüglich zurückerworbener eigener Anteile · 95 · 95 · 95",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "dsgv-oek-dekabank",
+      "source": "dsgv-oek",
+      "target": "dekabank",
+      "context": [
+        {
+          "source": "dekabank-satzung-2026",
+          "location": "§ 2 Abs. 1 · PDF-S. 3",
+          "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
+          "asOf": "2026-04-24"
+        }
+      ],
+      "capital": {
+        "value": "9587000000",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "DSGV · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+            "extract": "Die andere Hälfte der Anteile wird vom Deutschen Sparkassen- und Giroverband (DSGV ö.K.) gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "DSGV · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "50 % der dividendenberechtigten Anteile, nicht 50 % des gesamten nominellen Stammkapitals.",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "DSGV · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deka-erwerbsgesellschaft-dekabank",
+      "source": "deka-erwerbsgesellschaft",
+      "target": "dekabank",
+      "context": [],
+      "capital": {
+        "value": "9587000000",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka-Erwerbs KG · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+            "extract": "50 Prozent der Anteile werden über die Deka Erwerbsgesellschaft mbH & Co. KG gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka-Erwerbs KG · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalbeteiligung, keine Trägerschaft; Bezugsgröße sind dividendenberechtigte Anteile.",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 4 Abs. 1 · PDF-S. 3",
+            "extract": "Die Parteien stellen klar, dass die Deka Erwerbs KG und die Deka Treuhand Erwerbsgesellschaft nicht Träger der DekaBank sind",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dekabank-deka-treuhand-erwerbsgesellschaft",
+      "source": "dekabank",
+      "target": "deka-treuhand-erwerbsgesellschaft",
+      "context": [
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 5 · PDF-S. 3",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 6 · PDF-S. 3",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 294 (PDF-S. 295) · Aufstellung der Unternehmen gemäß § 285 Nr. 11 HGB",
+            "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main 3) · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-deka-konzern-gb-2025",
+            "location": "S. 456 (PDF-S. 456) · Nicht in den Konzernabschluss einbezogene Tochterunternehmen",
+            "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Direkte 100%-Tochter; der nominelle Rückanteil vermittelt null Beteiligungsrechte und wird nicht in die wirksame Kapitalrechnung aufgenommen.",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 5 · PDF-S. 3",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 6 · PDF-S. 3",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-deka-erwerbsgesellschaft",
+      "source": "svb",
+      "target": "deka-erwerbsgesellschaft",
+      "context": [],
+      "quote": {
+        "value": 1680,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhänderisch gehalten; keine Weiterrechnung an die Träger des SVB, keine Ermittlung individueller Unterbeteiligungen durch diese Quote.",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-deka-erwerbsgesellschaft",
+      "source": "bsk1818",
+      "target": "deka-erwerbsgesellschaft",
+      "context": [],
+      "quote": {
+        "value": 313,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg 4) · 3,13",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-deka-anteilseigner",
+      "source": "svb",
+      "target": "deka-anteilseigner",
+      "context": [],
+      "capital": {
+        "value": "400000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1600,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-deka-anteilseigner",
+      "source": "bsk1818",
+      "target": "deka-anteilseigner",
+      "context": [],
+      "quote": {
+        "value": 300,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg 4) · 3,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bundesweit",
+      "group": "DekaBank und Eigentümergesellschaften",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "DekaBank Jahresabschluss 2025 · Rechtliche Struktur, Beteiligungsvertrag vom 08.11.2021 und Anteilsbesitz der beiden bestätigten Regionalverbände",
+      "reason": "Alle drei nominellen DekaBank-Halter identifiziert; wirksame Quoten 50/50, null bei ruhenden Eigenanteilen. DekaBank und DSGV ö. K. bereits im Bestand; 3 neue Gesellschaften. KG und Anteilseigner-GmbH direkte Kapitalquoten bislang teilweise belegt.",
+      "institutions": [
+        "dekabank",
+        "dsgv-oek",
+        "deka-erwerbsgesellschaft",
+        "deka-anteilseigner",
+        "deka-treuhand-erwerbsgesellschaft"
+      ],
+      "evidence": [
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+          "extract": "50 Prozent der Anteile werden über die Deka Erwerbsgesellschaft mbH & Co. KG gehalten.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 2 (PDF-S. 3) · Rechtliche Struktur",
+          "extract": "Die andere Hälfte der Anteile wird vom Deutschen Sparkassen- und Giroverband (DSGV ö.K.) gehalten.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+          "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dekabank-jahresabschluss-2025",
+          "location": "S. 294 (PDF-S. 295) · Aufstellung der Unternehmen gemäß § 285 Nr. 11 HGB",
+          "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main 3) · 100,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg 4) · 3,13",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
