@@ -1,63 +1,63 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Pakete 1–4 unabhängig geprüft und eingearbeitet (28/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Pakete 1–5 unabhängig geprüft und eingearbeitet (35/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
 [DSGV-Rangliste 2025](https://www.dsgv.de/uploads/Sparkassenrangliste_2025_fuer_DSGV_de_f459b6667b.pdf): 50 Einträge mit Kürzel SVBW. Das [SVBW-Mitgliederverzeichnis](https://www.sv-bw.de/sparkassen-finanzgruppe/sparkassen-in-baden-wuerttemberg), die [Verbandspresse 2025/26](https://www.sv-bw.de/presse/pressemitteilungen/sparkassen-in-baden-wuerttemberg-staerken-ihr-kerngeschaeft-mit-digitalen-services-und-beratung) und [Landesinnenministerium](https://im.baden-wuerttemberg.de/de/land-kommunen/starke-kommunen/sparkassen) nennen ebenfalls 50. Die [Verbandskarte 30.06.2025](https://www.sv-bw.de/fileadmin/verband/dateien/presse/pressemitteilungen/2026/jahres-pk-2026/Sparkassen_Landkarte_A4.pdf) erklärt die BW-Bank als Sparkassenaufgabenträger in Stuttgart, keine separate Sparkasse. Die 50 Institutsüberschriften der aktuell abgerufenen offiziellen SVBW-Liste am 29.12.2026 einzeln mit allen 50 DSGV-Zeilen abgeglichen; lediglich Namensvarianten (Hegau-Bodensee, abgekürzte/missgeschriebene Hohenzollerische Landesbank, Pfullendorf-Messkirch). Keine zusätzliche oder fehlende Sparkasse. Zwei für den 1.1.2027 vorgesehene Fusionen (nicht auf 2025 vorziehen): [Offenburg/Ortenau und Kinzigtal zur Sparkasse Ortenau](https://www.sparkasse-kinzigtal.de/content/dam/myif/sk-haslach-zell/work/dokumente/Presse-center/2026_10_07_PM_SPK_Fusionsbeschluss.pdf?n=true), [Lörrach-Rheinfelden und Markgräflerland zur Sparkasse Dreiländereck](https://www.sparkasse-loerrach.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/information-zur-fusion.html), beide rechtliche Fusion 01.01.2027.
 
-| Paket | Rang | Institut                                          | Sitz laut Rangliste    | PDF-S. | Status                      |
-| ----- | ---: | ------------------------------------------------- | ---------------------- | -----: | --------------------------- |
-| 1     |  261 | Bezirkssparkasse Reichenau                        | Reichenau              |      6 | geprüft, eingearbeitet      |
-| 1     |  132 | Hegau-Bodensee                                    | Singen                 |      3 | geprüft, eingearbeitet      |
-| 1     |  243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen            |      6 | geprüft, eingearbeitet      |
-| 1     |   58 | Kreissparkasse Biberach                           | Biberach/Riss          |      2 | geprüft, eingearbeitet      |
-| 1     |   26 | Kreissparkasse Böblingen                          | Böblingen              |      1 | geprüft, eingearbeitet      |
-| 1     |   21 | Kreissparkasse Esslingen-Nürtingen                | Esslingen              |      1 | geprüft, eingearbeitet      |
-| 1     |  220 | Kreissparkasse Freudenstadt                       | Freudenstadt           |      5 | geprüft, eingearbeitet      |
-| 2     |   64 | Kreissparkasse Göppingen                          | Göppingen              |      2 | geprüft, eingearbeitet      |
-| 2     |  205 | Kreissparkasse Heidenheim                         | Heidenheim             |      5 | geprüft, eingearbeitet      |
-| 2     |   17 | Kreissparkasse Heilbronn                          | Heilbronn/N.           |      1 | geprüft, eingearbeitet      |
-| 2     |   18 | Kreissparkasse Ludwigsburg                        | Ludwigsburg            |      1 | geprüft, eingearbeitet      |
-| 2     |   60 | Kreissparkasse Ostalb                             | Aalen                  |      2 | geprüft, eingearbeitet      |
-| 2     |   77 | Kreissparkasse Ravensburg                         | Ravensburg             |      2 | geprüft, eingearbeitet      |
-| 2     |   67 | Kreissparkasse Reutlingen                         | Reutlingen             |      2 | geprüft, eingearbeitet      |
-| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | geprüft, eingearbeitet      |
-| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | geprüft, eingearbeitet      |
-| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | geprüft, eingearbeitet      |
-| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | geprüft, eingearbeitet      |
-| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | geprüft, eingearbeitet      |
-| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | geprüft, eingearbeitet      |
-| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | geprüft, eingearbeitet      |
-| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | geprüft, eingearbeitet      |
-| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | geprüft, eingearbeitet      |
-| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | geprüft, eingearbeitet      |
-| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | geprüft, eingearbeitet      |
-| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | geprüft, eingearbeitet      |
-| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | geprüft, eingearbeitet      |
-| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | geprüft, eingearbeitet      |
-| 5     |  184 | Sparkasse Hohenlohekreis                          | Künzelsau              |      5 | erfasst; Belegprüfung offen |
-| 5     |   25 | Sparkasse Karlsruhe                               | Karlsruhe              |      1 | erfasst; Belegprüfung offen |
-| 5     |  256 | Sparkasse Kinzigtal                               | Haslach i. K.          |      6 | erfasst; Belegprüfung offen |
-| 5     |  100 | Sparkasse Kraichgau                               | Bruchsal               |      3 | erfasst; Belegprüfung offen |
-| 5     |  149 | Sparkasse Lörrach-Rheinfelden                     | Lörrach                |      4 | erfasst; Belegprüfung offen |
-| 5     |  157 | Sparkasse Markgräflerland                         | Müllheim               |      4 | erfasst; Belegprüfung offen |
-| 5     |  165 | Sparkasse Neckartal-Odenwald                      | Mosbach                |      4 | erfasst; Belegprüfung offen |
-| 6     |   86 | Sparkasse Offenburg/Ortenau                       | Offenburg              |      2 | offen                       |
-| 6     |    8 | Sparkasse Pforzheim Calw                          | Pforzheim              |      1 | offen                       |
-| 6     |  311 | Sparkasse Pfullendorf-Messkirch                   | Pfullendorf            |      8 | offen                       |
-| 6     |  232 | Sparkasse Rastatt-Gernsbach                       | Rastatt                |      6 | offen                       |
-| 6     |   81 | Sparkasse Rhein Neckar Nord                       | Mannheim               |      2 | offen                       |
-| 6     |  299 | Sparkasse Salem-Heiligenberg                      | Salem                  |      7 | offen                       |
-| 6     |  105 | Sparkasse Schwarzwald-Baar                        | Villingen-Schwenningen |      3 | offen                       |
-| 7     |  114 | Sparkasse Schwäbisch Hall - Crailsheim            | Schwäbisch Hall        |      3 | offen                       |
-| 7     |  326 | Sparkasse St. Blasien                             | St. Blasien            |      8 | offen                       |
-| 7     |  267 | Sparkasse Staufen-Breisach                        | Staufen i. Br.         |      7 | offen                       |
-| 7     |  148 | Sparkasse Tauberfranken                           | Tauberbischofsheim     |      4 | offen                       |
-| 7     |   54 | Sparkasse Ulm                                     | Ulm                    |      2 | offen                       |
-| 7     |  292 | Sparkasse Wiesental                               | Schopfheim             |      7 | offen                       |
-| 7     |  327 | Sparkasse Wolfach                                 | Wolfach                |      8 | offen                       |
-| 8     |  129 | Sparkasse Zollernalb                              | Balingen               |      3 | offen                       |
+| Paket | Rang | Institut                                          | Sitz laut Rangliste    | PDF-S. | Status                 |
+| ----- | ---: | ------------------------------------------------- | ---------------------- | -----: | ---------------------- |
+| 1     |  261 | Bezirkssparkasse Reichenau                        | Reichenau              |      6 | geprüft, eingearbeitet |
+| 1     |  132 | Hegau-Bodensee                                    | Singen                 |      3 | geprüft, eingearbeitet |
+| 1     |  243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen            |      6 | geprüft, eingearbeitet |
+| 1     |   58 | Kreissparkasse Biberach                           | Biberach/Riss          |      2 | geprüft, eingearbeitet |
+| 1     |   26 | Kreissparkasse Böblingen                          | Böblingen              |      1 | geprüft, eingearbeitet |
+| 1     |   21 | Kreissparkasse Esslingen-Nürtingen                | Esslingen              |      1 | geprüft, eingearbeitet |
+| 1     |  220 | Kreissparkasse Freudenstadt                       | Freudenstadt           |      5 | geprüft, eingearbeitet |
+| 2     |   64 | Kreissparkasse Göppingen                          | Göppingen              |      2 | geprüft, eingearbeitet |
+| 2     |  205 | Kreissparkasse Heidenheim                         | Heidenheim             |      5 | geprüft, eingearbeitet |
+| 2     |   17 | Kreissparkasse Heilbronn                          | Heilbronn/N.           |      1 | geprüft, eingearbeitet |
+| 2     |   18 | Kreissparkasse Ludwigsburg                        | Ludwigsburg            |      1 | geprüft, eingearbeitet |
+| 2     |   60 | Kreissparkasse Ostalb                             | Aalen                  |      2 | geprüft, eingearbeitet |
+| 2     |   77 | Kreissparkasse Ravensburg                         | Ravensburg             |      2 | geprüft, eingearbeitet |
+| 2     |   67 | Kreissparkasse Reutlingen                         | Reutlingen             |      2 | geprüft, eingearbeitet |
+| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | geprüft, eingearbeitet |
+| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | geprüft, eingearbeitet |
+| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | geprüft, eingearbeitet |
+| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | geprüft, eingearbeitet |
+| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | geprüft, eingearbeitet |
+| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | geprüft, eingearbeitet |
+| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | geprüft, eingearbeitet |
+| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | geprüft, eingearbeitet |
+| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | geprüft, eingearbeitet |
+| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | geprüft, eingearbeitet |
+| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | geprüft, eingearbeitet |
+| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | geprüft, eingearbeitet |
+| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | geprüft, eingearbeitet |
+| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | geprüft, eingearbeitet |
+| 5     |  184 | Sparkasse Hohenlohekreis                          | Künzelsau              |      5 | geprüft, eingearbeitet |
+| 5     |   25 | Sparkasse Karlsruhe                               | Karlsruhe              |      1 | geprüft, eingearbeitet |
+| 5     |  256 | Sparkasse Kinzigtal                               | Haslach i. K.          |      6 | geprüft, eingearbeitet |
+| 5     |  100 | Sparkasse Kraichgau                               | Bruchsal               |      3 | geprüft, eingearbeitet |
+| 5     |  149 | Sparkasse Lörrach-Rheinfelden                     | Lörrach                |      4 | geprüft, eingearbeitet |
+| 5     |  157 | Sparkasse Markgräflerland                         | Müllheim               |      4 | geprüft, eingearbeitet |
+| 5     |  165 | Sparkasse Neckartal-Odenwald                      | Mosbach                |      4 | geprüft, eingearbeitet |
+| 6     |   86 | Sparkasse Offenburg/Ortenau                       | Offenburg              |      2 | offen                  |
+| 6     |    8 | Sparkasse Pforzheim Calw                          | Pforzheim              |      1 | offen                  |
+| 6     |  311 | Sparkasse Pfullendorf-Messkirch                   | Pfullendorf            |      8 | offen                  |
+| 6     |  232 | Sparkasse Rastatt-Gernsbach                       | Rastatt                |      6 | offen                  |
+| 6     |   81 | Sparkasse Rhein Neckar Nord                       | Mannheim               |      2 | offen                  |
+| 6     |  299 | Sparkasse Salem-Heiligenberg                      | Salem                  |      7 | offen                  |
+| 6     |  105 | Sparkasse Schwarzwald-Baar                        | Villingen-Schwenningen |      3 | offen                  |
+| 7     |  114 | Sparkasse Schwäbisch Hall - Crailsheim            | Schwäbisch Hall        |      3 | offen                  |
+| 7     |  326 | Sparkasse St. Blasien                             | St. Blasien            |      8 | offen                  |
+| 7     |  267 | Sparkasse Staufen-Breisach                        | Staufen i. Br.         |      7 | offen                  |
+| 7     |  148 | Sparkasse Tauberfranken                           | Tauberbischofsheim     |      4 | offen                  |
+| 7     |   54 | Sparkasse Ulm                                     | Ulm                    |      2 | offen                  |
+| 7     |  292 | Sparkasse Wiesental                               | Schopfheim             |      7 | offen                  |
+| 7     |  327 | Sparkasse Wolfach                                 | Wolfach                |      8 | offen                  |
+| 8     |  129 | Sparkasse Zollernalb                              | Balingen               |      3 | offen                  |
 
 ## Folgepakete
 
@@ -175,3 +175,12 @@ Sieben 2025er Originalberichte geprüft, sieben SVBW-Gesamtquoten belegt. 121 un
 Gezielte Suchabfragen zu Satzungen, kommunalen Beteiligungsberichten, Ratsinformationssystemen, Amtsblättern und öffentlichen Registerindizes (keine vollständige Registerauswertung): Kinzigtal, Kraichgau und Markgräflerland ohne greifbare feste Gewinnquote oder Vollsatzung; Karlsruhe, Lörrach und Neckartal-Odenwald nur dynamischer Schlüssel belegt. Keine Stimmrechtswerte als Kapital-/Gewinnanteil verwendet, keine geschätzten Werte. 113 unmittelbare kommunale Trägerschaften, davon 112 feste individuelle Gewinn-/Kapitalquoten offen; sechs unaufgeschlüsselte SVBW-Gesamtquoten belegt; eine aktuelle SVBW-Quote offen. Keine klassenspezifischen Stammkapital-/Bezugsrechte aus Gesamtquoten abgeleitet. LBBW/SVB-Quoten nur Folgepaket-Hinweise. Keine Teilaktivierung.
 
 **Nächste Übergabe: Paket 6 im Reihenfolgeplan**, nach unabhängiger Belegprüfung.
+
+## Unabhängige Belegprüfung Paket 5
+
+- Alle zehn Original-PDFs unabhängig erneut direkt heruntergeladen und bytegenau bestätigt. Alle 113 unmittelbaren kommunalen Trägerschaften (1/15/15/30/9/14/29) und die entsprechenden SVBW-Mitgliedschaften geprüft. 2.098 GV100AD-Belege gegen die amtlichen Originalzeilen (Satzart, Name, AGS bzw. absichtlich ältere 12-stellige Auszüge) ohne Abweichung bestätigt; alle 12.532 Quellenreferenzen auflösbar, keine konfliktbehafteten Quellen-ID-Dubletten.
+- Sechs unaufgeschlüsselte SVBW-Gesamt-Kapitalquoten zum 31.12.2025 bestätigt: Karlsruhe 3,13 %, Kinzigtal 0,53 %, Kraichgau 2,1 %, Lörrach-Rheinfelden 0,72 %, Markgräflerland 0,63 %, Neckartal-Odenwald 1,47 %. Die drei dynamischen Satzungsschlüssel für Karlsruhe, Lörrach und Neckartal-Odenwald tatsächlich bestätigt, keine festen individuellen Gewinn- oder Kapitalquoten daraus abgeleitet. 112 individuelle Werte bleiben offen. Fusionen erst zum 01.01.2027, nicht auf den Stichtag vorgezogen.
+- Hohenlohekreis: [Original-Geschäftsbericht 2019](https://www.spk-hohenlohekreis.de/content/dam/myif/sk-hohenlohekreis/work/bilder/ihre-sparkasse/ihre-sparkasse-vor-ort/geschaeftsbericht/Bericht_ueber_das_Geschaeftsjahr_2019.pdf?stref=iconbox#page=2), PDF-S. 2, bestätigt den Kreis als alleinigen Träger und die Sitze Künzelsau und Öhringen. Der neuere Originalbericht 2020 bleibt der maßgebliche historische Beleg. Die Kreis-Mitteilung 325/2026 bestätigt die Behandlung des Jahresabschlusses 2025, enthält aber keine Anteilstabelle; kein frei abrufbarer vollständiger Originalabschluss 2025 gefunden.
+- Kinzigtal: [eigene Pressemitteilung vom 23.09.2024](https://www.sparkasse-kinzigtal.de/content/dam/myif/sk-haslach-zell/work/dokumente/Presse-center/2024_09_23_PM%20Tr%C3%A4gerversammlung.pdf?n=true#page=1), PDF-S. 1, bestätigt die 15 Trägerkommunen, aber keinen individuellen Gewinnschlüssel. Gezielte amtliche Bank-, Kreis-, Registerindex-, Satzungs-, RIS- und Beteiligungsberichtssuchen ohne weitere belastbare aktuelle Quoten. Keine vollständige Register- oder Amtsblattauswertung behauptet; keine CAPTCHA umgangen.
+
+**Nächste Übergabe: Paket 6** Offenburg/Ortenau, Pforzheim Calw, Pfullendorf-Messkirch, Rastatt-Gernsbach, Rhein Neckar Nord, Salem-Heiligenberg, Schwarzwald-Baar. Paket 5 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
