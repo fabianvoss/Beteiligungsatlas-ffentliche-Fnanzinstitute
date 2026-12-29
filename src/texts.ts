@@ -1088,7 +1088,15 @@ function ownFigures(
   const found: Figure[] = [];
   for (const step of open) {
     const { line, own, from, to } = step;
-    if (!own || !line.value || !requested.has(line) || written.has(line))
+    // A nonnumeric status can stay in its original row, but does not need
+    // an extra inline label that interrupts an otherwise visible own line.
+    if (
+      !own ||
+      line.share === null ||
+      !line.value ||
+      !requested.has(line) ||
+      written.has(line)
+    )
       continue;
     const place = figurePlace(
       from,
