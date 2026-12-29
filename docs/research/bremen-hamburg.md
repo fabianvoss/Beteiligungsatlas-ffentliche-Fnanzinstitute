@@ -2,6 +2,8 @@
 
 Recherche zu [#51](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/51). Stichtag 31.12.2025, Abruf 24.12.2026. Belege stehen mit Auszug und Fundstelle in [`data/bremen-hamburg-2025-12-31.json`](../../data/bremen-hamburg-2025-12-31.json), die Bestandsliste in [`data/universe/sparkassen-bremen-hamburg-2025-12-31.json`](../../data/universe/sparkassen-bremen-hamburg-2025-12-31.json).
 
+**Fortschreibung #26 (29.12.2026):** Provinzial Holding ist selbst Rückversicherer; vier direkte Aktionäre und Kapital belegt. neue leben Holding: HDI 67,5 % minus eine Aktie, Pensionskasse acht unmittelbare Halter; siehe [Bundesabgleich](versicherer-lbs.md).
+
 ## Grundgesamtheit
 
 Die DSGV-Rangliste 2025 führt vier Sparkassen mit Sitz in Hamburg oder im Land Bremen: Hamburger Sparkasse (Rang 1), Die Sparkasse Bremen AG (13), Sparkasse Harburg-Buxtehude (106) und Weser-Elbe Sparkasse (115). Die beiden letzten waren mit den niedersächsischen Sparkassen erfasst. Harburg-Buxtehude gehört dem SVN an, die anderen drei dem HSGV.

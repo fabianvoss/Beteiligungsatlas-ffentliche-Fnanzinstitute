@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial, Gemeinschaftsversicherer, LBS, VBG und weitere Versicherer, keine Teilaktivierung",
-  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. LBS-Beteiligungs-KG: weitere Gesellschafter, Komplementärstruktur und Kapitalbasis offen. VBG: alle 81 Sparkassen als Halter, Einzelquoten teilweise offen. neue leben Pensionskasse weitere Einzelquoten offen, HDI-Aktienbruch nicht exakt umsetzbar. bAV Beteiligungs-GmbH weitere Halter/offene Quoten. Deka-Struktur und weitere Dienstleister in #28.",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); BGV, Provinzial, Gemeinschaftsversicherer, LBS, VBG und weitere Versicherer",
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. LBS-Beteiligungs-KG: weitere Gesellschafter, Komplementärstruktur und Kapitalbasis offen. VBG: alle 81 Sparkassen als Halter, Einzelquoten teilweise offen. neue leben Pensionskasse weitere Einzelquoten offen, HDI-Aktienbruch nicht exakt umsetzbar. bAV Beteiligungs-GmbH weitere Halter/offene Quoten. Deka-Struktur und weitere Dienstleister in #28.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -317,7 +317,7 @@
       "title": "Geschäftsbericht LBS NordOst 2025",
       "publisher": "LBS Landesbausparkasse NordOst AG",
       "url": "https://www.lbs.de/api/download/7360/LBS_NordOst%20Gesch%C3%A4ftsbericht%202025.pdf?hash=LBS_Nord_Ost_Geschaeftsbericht_2025_0018aa68f8",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -328,7 +328,7 @@
       "title": "Geschäftsbericht LBS Süd 2025",
       "publisher": "LBS Landesbausparkasse Süd",
       "url": "https://www.lbs.de/api/download/7198/LBS-S%C3%BCd_Geschaeftsbericht_2025_web.pdf?hash=LBS_Sued_Geschaeftsbericht_2025_web_32176b14c3",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -350,7 +350,7 @@
       "title": "Staatsvertrag LBS Süd, GVBl. 2023 S. 234",
       "publisher": "Freistaat Bayern",
       "url": "https://www.verkuendung-bayern.de/gvbl/2023-234/",
-      "version": "2023",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -361,7 +361,7 @@
       "title": "Sparkassen-Finanzgruppe in Zahlen 2025",
       "publisher": "Deutscher Sparkassen- und Giroverband",
       "url": "https://finanzbericht.dsgv.de/downloads/SFG_in_Zahlen_2025.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -372,7 +372,7 @@
       "title": "Jahresabschluss 2025 Sparkasse Fürstenfeldbruck",
       "publisher": "Sparkasse Fürstenfeldbruck",
       "url": "https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -383,7 +383,7 @@
       "title": "Geschäftsbericht SV Konzern 2025",
       "publisher": "SV SparkassenVersicherung Holding AG",
       "url": "https://www.sparkassenversicherung.de/dam/jcr:e4edb739-43ce-42ac-9287-772ca9db9ada/SV_Konzern_2025.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -394,7 +394,7 @@
       "title": "Geschäftsbericht 2025 neue leben Unfallversicherung AG",
       "publisher": "neue leben Unfallversicherung AG",
       "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-neueleben-unfall-de.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -405,7 +405,7 @@
       "title": "Geschäftsbericht 2025 neue leben Pensionskasse AG",
       "publisher": "neue leben Pensionskasse AG",
       "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-neueleben-pensionskasse-de.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -416,7 +416,7 @@
       "title": "Jahresabschluss 2025 Kreissparkasse Köln",
       "publisher": "Kreissparkasse Köln",
       "url": "https://www.ksk-koeln.de/content/dam/myif/kskkoeln/work/dokumente/pdf/allgemein/Jahresabschluss-2025.pdf?stref=iconbox",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -427,7 +427,7 @@
       "title": "Geschäftsbericht 2025 Sparkassen Pensionskasse AG",
       "publisher": "Sparkassen Pensionskasse AG",
       "url": "https://www.s-pension.de/dam/jcr:05086ea1-7563-477c-8584-9102382dd5cb/SPK_GB_2025_online.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -438,7 +438,7 @@
       "title": "Deka-Gruppe Geschäftsbericht 2025",
       "publisher": "DekaBank Deutsche Girozentrale",
       "url": "https://gb.deka.de/documents/DekaGruppe_Geschaeftsbericht_2025_DE_s.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -449,7 +449,7 @@
       "title": "Deka-Gruppe Konzernabschluss 2025",
       "publisher": "DekaBank Deutsche Girozentrale",
       "url": "https://gb.deka.de/documents/DekaGruppe_Konzernabschluss_2025_s.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -460,7 +460,40 @@
       "title": "Geschäftsbericht 2025 Provinzial Lebensversicherung AG",
       "publisher": "Provinzial Lebensversicherung AG",
       "url": "https://www.provinzial-konzern.de/dam/jcr:f104abd4-1fcb-4d5b-913c-9594ab39f9f0/GB%20PL%202025%20finale%20Fassung_s.pdf",
-      "version": "2025",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-provinzial-pnb-gb-2025",
+      "title": "Geschäftsbericht 2025 Provinzial Nord Brandkasse AG",
+      "publisher": "Provinzial Nord Brandkasse AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:74f2802c-865a-420e-9e69-c76d05250bee/GB%20PNB%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-nordwest-satzung-2025",
+      "title": "Satzung der LBS Landesbausparkasse NordWest, Fassung 2025",
+      "publisher": "Ministerium der Finanzen Nordrhein-Westfalen",
+      "url": "https://recht.nrw.de/system/files/BA/54712-53010-smbl_764_20250217_a_anlage.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-muenchen-fdb-2025",
+      "title": "Finanzdaten- und Beteiligungsbericht 2025",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://stadt.muenchen.de/dam/jcr%3A4e43688b-63f1-48db-99ba-d6076048d38f/FDB_2025_Internet_final.pdf",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -799,8 +832,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Kommunalverband, keine Kapitalquote der Mitgliedskörperschaften. Einzelmitgliedschaften gesondert prüfen."
+      }
     },
     {
       "id": "landschaftsverband-westfalen-lippe",
@@ -845,8 +877,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Kommunalverband, keine Kapitalquote der Mitgliedskörperschaften. Einzelmitgliedschaften gesondert prüfen."
+      }
     },
     {
       "id": "provinzial-rheinland-holding",
@@ -1913,8 +1944,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Vollständige Liste der Kommanditisten, kapitalmäßige Anteile aller Gesellschafter und Komplementärstellung sowie Nominalkapital nicht in den ausgewerteten Originalquellen vollständig erschlossen."
+      }
     },
     {
       "id": "sv-rueckversicherung",
@@ -2090,8 +2120,8 @@
         "evidence": [
           {
             "source": "versicherer-nl-unfall-gb-2025",
-            "location": "S. 2 (PDF-S. 4)",
-            "extract": "Sitz der neue leben Unfallversicherung AG ist Hamburg.",
+            "location": "S. 30 (PDF-S. 32)",
+            "extract": "Die neue leben Unfallversicherung AG mit Sitz in Hamburg wird beim Amtsgericht Hamburg unter der Handelsregisternummer HRB 42574 geführt.",
             "asOf": "2025-12-31"
           }
         ]
@@ -2155,8 +2185,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Privater unmittelbarer Mehrheitsaktionär der neue leben Holding AG; außerhalb des Untersuchungsfelds liegende weitere Konzernkette nicht ausgebaut."
+      }
     },
     {
       "id": "sparkassen-pensionskasse",
@@ -2318,8 +2347,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Weitere mittelbare und unmittelbare Gesellschafter sowie deren Einzelquoten offen; VKB-Gruppenzahl nicht als direkte Quote verwechseln. Feuersozietät berichtet abweichenden Sitz Potsdam; übereinstimmende übrige Berichte nennen Düsseldorf."
+      }
     },
     {
       "id": "dekabank",
@@ -2347,8 +2375,8 @@
         "evidence": [
           {
             "source": "versicherer-deka-konzern-gb-2025",
-            "location": "PDF-S. 343",
-            "extract": "Bei dem vorliegenden Abschluss handelt es sich um den Konzernabschluss der DekaBank Deutsche Girozentrale (Muttergesellschaft).",
+            "location": "PDF-S. 343 · Grundlagen der Rechnungslegung",
+            "extract": "Die DekaBank ist eine bundesunmittelbare Anstalt des öffentlichen Rechts mit Sitz in Frankfurt am Main und Berlin (Deutschland)",
             "asOf": "2025-12-31"
           }
         ]
@@ -2363,8 +2391,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "DekaBank hier als unmittelbarer Miteigentümer von S-PensionsManagement aufgenommen; eigener Träger- und Kapitalstrukturabgleich folgt in #28."
+      }
     }
   ],
   "relationships": [
@@ -5430,7 +5457,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "VöV-Unternehmensporträt 2025, Provinzial Konzernabschluss und Gruppen-SFCR 2025 sowie Einzelabschlüsse; gemeinsame ÖRAG/DA in Paket 3",
-      "reason": "Neun neue Identitäten (vier Erstversicherer, Next, PRH/WLV und zwei Landschaftsverbände), 13 unmittelbare Beziehungen unabhängig beleggeprüft und eingearbeitet. Elf Versicherer der 13 SFCR-Kerngruppenpositionen einschließlich PH, ÖRAG und DA; Next und OCC keine Versicherer. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Nominalbetrag LVR→PRH offen aufgrund Abweichung vom Satzungsanteil. Präzisierungen älterer Bestandsfragmente bei der abschließenden Aktivierung; Gemeinschaftsunternehmen in Paket 3 unabhängig beleggeprüft, PBG/OCC/Lippische Pensionsfonds gesondert #28.",
+      "reason": "Neun neue Identitäten (vier Erstversicherer, Next, PRH/WLV und zwei Landschaftsverbände), 13 unmittelbare Beziehungen unabhängig beleggeprüft und eingearbeitet. Elf Versicherer der 13 SFCR-Kerngruppenpositionen einschließlich PH, ÖRAG und DA; Next und OCC keine Versicherer. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Nominalbetrag LVR→PRH offen aufgrund Abweichung vom Satzungsanteil. Ältere Bestandsfragmente präzisiert; Gemeinschaftsunternehmen in Paket 3 unabhängig beleggeprüft, PBG/OCC/Lippische Pensionsfonds gesondert #28.",
       "institutions": [
         "provinzial-holding",
         "provinzial-versicherung",
@@ -5475,7 +5502,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Deutsche Rück AG und VöV Rück KöR SFCR und Einzelabschlüsse 2025; ÖRAG SFCR 2025 mit sieben Aktionären; DR Swiss GB 2025",
-      "reason": "Unabhängige Belegprüfung bestanden und eingearbeitet. ÖRAG-Soll-Ist vollständig (sieben unmittelbare Aktionäre, 100 %); DA-Tochter vollständig zugeordnet. DR: vier qualifizierte Aktionäre, zusätzlich BGV, Sachsen und Ostfriesische Brandkasse, zusammen 96,35 % direkt; weitere Kleinaktionäre offen. DR Swiss vollständige direkte Aktionärsliste. VöV Rück: 18 namentliche direkte Halter im SFCR der drei Gruppen, zusammen 81,28 % nominale Mitgliedshaftungsanteile; weitere einzeln belegte Haftungsmitgliedschaften; vollständiges Mitgliederverzeichnis und satzungsmäßige Vermögensrechte offen. Nominale Haftung ist keine Vermögensquote. Korrekturen früherer Fragmente in der Forschungsnotiz, keine Teilaktivierung. GVV Direkt als 100%-Versicherertochter erfasst; GVV-Satzung nennt mitgliedschaftliche Vermögensverteilung anhand Vorjahresbeiträge, hierfür keine vollständigen Einzeldaten.",
+      "reason": "Unabhängige Belegprüfung bestanden und eingearbeitet. ÖRAG-Soll-Ist vollständig (sieben unmittelbare Aktionäre, 100 %); DA-Tochter vollständig zugeordnet. DR: vier qualifizierte Aktionäre, zusätzlich BGV, Sachsen und Ostfriesische Brandkasse, zusammen 96,35 % direkt; weitere Kleinaktionäre offen. DR Swiss vollständige direkte Aktionärsliste. VöV Rück: 18 namentliche direkte Halter im SFCR der drei Gruppen, zusammen 81,28 % nominale Mitgliedshaftungsanteile; weitere einzeln belegte Haftungsmitgliedschaften; vollständiges Mitgliederverzeichnis und satzungsmäßige Vermögensrechte offen. Nominale Haftung ist keine Vermögensquote. Korrekturen früherer Fragmente eingearbeitet. GVV Direkt als 100%-Versicherertochter erfasst; GVV-Satzung nennt mitgliedschaftliche Vermögensverteilung anhand Vorjahresbeiträge, hierfür keine vollständigen Einzeldaten.",
       "institutions": [
         "deutsche-rueck",
         "voev-rueck",

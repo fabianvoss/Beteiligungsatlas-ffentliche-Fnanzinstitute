@@ -948,8 +948,15 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "PDF-S. 27",
+          "extract": "Unter Berücksichtigung der nicht eingeforderten ausstehenden Einlagen in Höhe von 2.301 T€ beträgt das eingezahlte Grundkapital 4.141 T€.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
       "form": {
         "value": "Aktiengesellschaft",
         "evidence": [
@@ -971,6 +978,28 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "capital": {
+        "value": "644220000",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "PDF-S. 27",
+            "extract": "Das gezeichnete Kapital der Gesellschaft beträgt 6.442 T€ und ist eingeteilt in 18.000 Namensstückaktien zu je 357,90 €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "PDF-S. 27",
+            "extract": "Das gezeichnete Kapital der Gesellschaft beträgt 6.442 T€ und ist eingeteilt in 18.000 Namensstückaktien zu je 357,90 €.",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -978,7 +1007,7 @@
       "short": "VöV Rück",
       "name": "VöV Rückversicherung KöR",
       "kind": "Versicherer",
-      "aliases": ["Verband öffentlicher Versicherer", "VöV Rückversicherung"],
+      "aliases": ["VöV Rückversicherung"],
       "identity": [
         {
           "source": "olbk-gb-2025",
@@ -992,6 +1021,24 @@
           "source": "vgh-konzern-2025",
           "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
           "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "voev-rueck-gb-2025",
+          "location": "S. 57",
+          "extract": "Stammkapital beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 40",
+          "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
           "asOf": "2025-12-31"
         }
       ],
@@ -1014,28 +1061,6 @@
             "source": "olbk-gb-2025",
             "location": "S. 47",
             "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "capital": {
-        "value": "1300000000",
-        "evidence": [
-          {
-            "source": "voev-rueck-gb-2025",
-            "location": "S. 57",
-            "extract": "Stammkapital beträgt 13.000 Tsd. €.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "capitalBasis": {
-        "value": "nicht eingezahltes Stammkapital",
-        "evidence": [
-          {
-            "source": "voev-rueck-gb-2025",
-            "location": "S. 57",
-            "extract": "Stammkapital beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1601,7 +1626,7 @@
       "context": [
         {
           "source": "dr-sfcr-2025",
-          "location": "S. 13 · Qualifizierte Beteiligungen · weitere Halter, noch nicht als Institutionen erfasst",
+          "location": "S. 13 · Qualifizierte Beteiligungen",
           "extract": "Bayerischer Versicherungsverband Maximilianstraße 53 25,10",
           "asOf": "2025-12-31"
         }
@@ -1625,6 +1650,28 @@
             "source": "olbk-gb-2025",
             "location": "S. 38 · Anhang · Kapitalanlagen in Beteiligungen",
             "extract": "Deutsche Rückversicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000000",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 68",
+            "extract": "Das Gezeichnete Kapital beträgt zum 31. Dezember 2025 insgesamt 25.000 Tsd. € und ist in 488.958 Stückaktien eingeteilt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 68",
+            "extract": "Das Gezeichnete Kapital beträgt zum 31. Dezember 2025 insgesamt 25.000 Tsd. € und ist in 488.958 Stückaktien eingeteilt.",
             "asOf": "2025-12-31"
           }
         ]
@@ -2793,20 +2840,54 @@
           "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
           "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 78",
+          "extract": "Anteil von 337 Tausend Euro an dem Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
         }
       ],
-      "capital": {
-        "value": "33700000",
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "vgh-lh-gb-2025",
             "location": "S. 78",
             "extract": "Anteil von 337 Tausend Euro an dem Stammkapital",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+      "note": {
+        "value": "337 Tsd. EUR (gerundet) nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "S. 78",
+            "extract": "Anteil von 337 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-leben-hannover-voev-rueck",
@@ -2818,33 +2899,103 @@
           "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
           "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "vgh-ph-gb-2025",
+          "location": "S. 69",
+          "extract": "Anteil von 88 Tausend Euro an dem Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
         }
       ],
-      "capital": {
-        "value": "8800000",
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "vgh-ph-gb-2025",
             "location": "S. 69",
             "extract": "Anteil von 88 Tausend Euro an dem Stammkapital",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+      "note": {
+        "value": "88 Tsd. EUR (gerundet) nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "S. 69",
+            "extract": "Anteil von 88 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "oldenburgische-landesbrandkasse-voev-rueck",
       "source": "oldenburgische-landesbrandkasse",
       "target": "voev-rueck",
-      "context": [],
-      "capital": {
-        "value": "33176000",
+      "context": [
+        {
+          "source": "oevo-gb-2025",
+          "location": "S. 61",
+          "extract": "einen Anteil in Höhe von 331.760 Euro",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "oevo-gb-2025",
             "location": "S. 61",
             "extract": "einen Anteil in Höhe von 331.760 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "331.760 EUR nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "S. 61",
+            "extract": "einen Anteil in Höhe von 331.760 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]
@@ -2854,14 +3005,50 @@
       "id": "oeffentliche-leben-oldenburg-voev-rueck",
       "source": "oeffentliche-leben-oldenburg",
       "target": "voev-rueck",
-      "context": [],
-      "capital": {
-        "value": "10296000",
+      "context": [
+        {
+          "source": "oevo-gb-2025",
+          "location": "S. 137",
+          "extract": "102.960 Euro am bisher nicht eingezahlten Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "oevo-gb-2025",
             "location": "S. 137",
             "extract": "102.960 Euro am bisher nicht eingezahlten Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "102.960 EUR nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "S. 137",
+            "extract": "102.960 Euro am bisher nicht eingezahlten Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]
@@ -2871,14 +3058,50 @@
       "id": "ostfriesische-brandkasse-voev-rueck",
       "source": "ostfriesische-brandkasse",
       "target": "voev-rueck",
-      "context": [],
-      "capital": {
-        "value": "1976000",
+      "context": [
+        {
+          "source": "olbk-gb-2025",
+          "location": "S. 47",
+          "extract": "nicht eingeforderten Anteile von 19.760,00 EUR",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "olbk-gb-2025",
             "location": "S. 47",
             "extract": "nicht eingeforderten Anteile von 19.760,00 EUR",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "19.760 EUR nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "S. 47",
+            "extract": "nicht eingeforderten Anteile von 19.760,00 EUR",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]
@@ -2894,20 +3117,54 @@
           "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
           "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "oesa-gb-2025",
+          "location": "PDF-S. 56",
+          "extract": "Anteil von 111 Tausend Euro an dem Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
         }
       ],
-      "capital": {
-        "value": "11100000",
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "oesa-gb-2025",
             "location": "PDF-S. 56",
             "extract": "Anteil von 111 Tausend Euro an dem Stammkapital",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+      "note": {
+        "value": "111 Tsd. EUR (gerundet) nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "oesa-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Anteil von 111 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "oesa-leben-voev-rueck",
@@ -2919,20 +3176,54 @@
           "location": "S. 157 · Sonstige finanzielle Verpflichtungen · Summe der Anteile im Konzern",
           "extract": "Anteil von 1.062 Tausend Euro an dem Stammkapital des Verbands übernommen",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "oesa-gb-2025",
+          "location": "PDF-S. 116",
+          "extract": "Anteil von 91 Tausend Euro an dem Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
         }
       ],
-      "capital": {
-        "value": "9100000",
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "oesa-gb-2025",
             "location": "PDF-S. 116",
             "extract": "Anteil von 91 Tausend Euro an dem Stammkapital",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Der Bericht nennt den Betrag auf Tausend Euro gerundet."
+      "note": {
+        "value": "91 Tsd. EUR (gerundet) nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "oesa-gb-2025",
+            "location": "PDF-S. 116",
+            "extract": "Anteil von 91 Tausend Euro an dem Stammkapital",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [

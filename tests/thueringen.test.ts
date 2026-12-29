@@ -153,6 +153,7 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
 
 test("Consal und Private Equity Thüringen verbinden untersuchte Institute", () => {
   assert.deepEqual(ownersOf("consal"), [
+    "bgv",
     "ostfriesische-brandkasse",
     "provinzial-holding",
     "sv-leben",

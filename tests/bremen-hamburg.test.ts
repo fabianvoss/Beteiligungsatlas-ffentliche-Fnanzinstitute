@@ -112,6 +112,7 @@ test("Die Hamburger Feuerkasse führt zum Provinzial Konzern", () => {
 test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
   assert.deepEqual(holders("neue-leben-holding"), [
     ["haspa-finanzholding", 2320],
+    ["hdi-deutschland-bancassurance", null],
     // Outside the two cities, recorded with Brandenburg.
     ["mbs", 150],
     ["sparkasse-bremen", 780],
@@ -119,9 +120,13 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
   assert.deepEqual(holders("neue-leben-pensionskasse"), [
     // Outside the two cities, recorded with Hessen.
     ["frankfurter-sparkasse", 320],
+    ["haspa", null],
+    ["kreissparkasse-koeln", 637],
     ["nassauische-sparkasse", 470],
     ["neue-leben-holding", 4900],
     ["sparkasse-bremen", 800],
+    ["sparkasse-hannover", null],
+    ["stadtsparkasse-duesseldorf", null],
   ]);
   assert.deepEqual(holders("deutsche-factoring-bank"), [
     // Outside the two cities, recorded with Berlin.

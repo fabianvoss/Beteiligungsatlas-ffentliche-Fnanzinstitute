@@ -168,7 +168,14 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
     167,
   );
   assert.equal(net["sparkasse-hannover > ostfriesische-brandkasse"], 417);
-  assert.deepEqual(targets("sparkasse-hannover"), [...holdings, "svn"].sort());
+  assert.deepEqual(
+    targets("sparkasse-hannover"),
+    [...holdings, "svn", "neue-leben-pensionskasse"].sort(),
+  );
+  assert.equal(
+    atlas.relationship("sparkasse-hannover-neue-leben-pensionskasse").bp,
+    null,
+  );
   // The value counts every way behind the SVN, also over the NORD/LB.
   assert.equal(
     net["sparkasse-hannover > lbs-nordwest"],
@@ -197,12 +204,13 @@ test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () =
   const listed = atlas
     .capitalChains("sparkasse-hannover")
     .investments.map((p) => p.id);
-  for (const id of ["voev-rueck", "deutsche-rueck", "nordlb-luxembourg"]) {
+  for (const id of ["deutsche-rueck", "nordlb-luxembourg"]) {
     assert.ok(!targets("sparkasse-hannover").includes(id), id);
     assert.ok(listed.includes(id), id);
   }
-  // The SVN's own net is unchanged.
-  assert.ok(targets("svn").includes("voev-rueck"));
+  // Nominale Haftung bei der VöV Rück erzeugt keine mittelbare Kapitalbeteiligung.
+  assert.ok(!listed.includes("voev-rueck"));
+  assert.ok(!targets("svn").includes("voev-rueck"));
 });
 
 test("Von der Kommune über Zweckverband, Sparkasse und SVN bis zur NORD/LB", () => {

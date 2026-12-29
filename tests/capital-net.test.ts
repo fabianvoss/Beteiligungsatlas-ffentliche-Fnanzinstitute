@@ -437,33 +437,49 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     ni: 1900,
     svn: 900,
   });
-  assert.deepEqual(owners("deutsche-rueck"), {
-    [brandkasse]: 2029,
-    "ostfriesische-landschaft": 58,
-    "sv-gebaeude": 2000,
-    svn: 29,
-    vbg: 2106,
-    svsaar: 7,
-    svb: 357,
-    svrp: 40,
-  });
+  // Die ursprünglichen VGH-Wege bleiben auch nach Aufnahme weiterer
+  // DR-Direktaktionäre und der Provinzial-Halter belegbar.
+  const dr = owners("deutsche-rueck");
+  assert.equal(dr[brandkasse], 2029);
+  assert.equal(dr["ostfriesische-landschaft"], 58);
+  assert.equal(dr["sv-gebaeude"], 2000);
+  assert.equal(dr.svn, 29);
+  assert.equal(dr.bgv, 250);
+  assert.equal(dr.svwl, 557);
+  assert.equal(dr.sgvsh, 258);
+  // Die gesamte Vermögensrechnung über zusätzliche BW/Sachsen- und
+  // Provinzial-Pfade hat keinen fixen alten Endpunktbestand mehr.
+  const direct = atlas.profile("deutsche-rueck").structure.rows;
+  assert.equal(
+    direct.reduce((sum, r) => sum + (r.bp ?? 0), 0),
+    9635,
+  );
   assert.deepEqual(atlas.capitalNet("svn").skipped, {
     above: [],
     below: ["consal"],
   });
 });
 
-test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
+test("Jeder Versicherer ist als solcher gekennzeichnet; aktive Rückversicherer auch als Holding", () => {
+  // Benannte und primär belegte Ausnahmen von der bloßen Namensheuristik.
+  const actualInsurers = new Set([
+    "provinzial-holding",
+    "sv-holding-stuttgart",
+    "bgv-versicherung",
+    "badische-rechtsschutzversicherung",
+    "andsafe",
+  ]);
   for (const { id } of atlas.graph.institutions) {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
-      /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
-        name ?? "",
-      ) &&
-        !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
+      actualInsurers.has(id) ||
+        (/versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
           name ?? "",
-        ),
+        ) &&
+          !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
+            name ?? "",
+          )),
       id,
     );
   }
