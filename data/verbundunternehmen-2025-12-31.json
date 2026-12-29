@@ -322,6 +322,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "verbund-dsv-profil-2025-07-15",
+      "title": "Wer wir sind – Gesellschafter des Deutschen Sparkassenverlags",
+      "publisher": "Deutscher Sparkassen Verlag GmbH",
+      "url": "https://www.dsv-gruppe.de/dsv-gruppe/profil.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2007,6 +2018,30 @@
           "source": "verbund-dsv-gb-2025",
           "location": "S. 39 (PDF-S. 20) · DSV-Gesellschafterstruktur (Transkription)",
           "extract": "SVN* 5,4 · SVWL 8,1 · SGVSH 5,4 · SVSaar 5,4 · SVRP 5,4 · RSGV 8,1 · OSV 5,4 · SGVHT 5,4 · HSGV 9,3 · SVB 5,4 · SVBW 10,8 · BSK 1818 2,7 · LBBW 8,1 · Helaba 5,4 · Nord/LB* 6,4 · SaarLB* 3,2"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "Stand zum 15. Juli 2025",
+          "asOf": "2025-07-15"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "** Alle Werte sind gerundet.",
+          "asOf": "2025-07-15"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "* NBV Beteiligungs-GmbH: Förderungsgesellschaft des Sparkassenverbandes Niedersachsen (SVN), Norddeutsche Landesbank (Nord/LB), Landesbank Saar (SaarLB)",
+          "asOf": "2025-07-15"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "74,2 %: Regionalverbände der Sparkassen-Finanzgruppe** […] 23,1 %: Landesbanken […] BSK 1818 AG 2,7 %",
+          "asOf": "2025-07-15"
         }
       ],
       "form": {
@@ -4182,9 +4217,15 @@
       "source": "lbs-nordwest",
       "target": "siz",
       "context": [],
-      "capitalParticipation": {
-        "value": true,
+      "quote": {
+        "value": 127,
         "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Anhang zum 31. Dezember 2025 · Beteiligungen",
+            "extract": "SIZ GmbH, Bonn · 1,27 · 7.065* · 451*",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "verbund-siz-gb-2025",
             "location": "S. 18 (PDF-S. 18) · Gesellschafter",
@@ -4197,8 +4238,7 @@
             "asOf": "2025-12-31"
           }
         ]
-      },
-      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+      }
     },
     {
       "id": "nordlb-siz",
@@ -5140,8 +5180,8 @@
       "relationship": "Rechtsträger und Kapitalbeteiligungen",
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
-      "universe": "DSV Geschäftsbericht 2025, SIZ Geschäftsbericht 2025, Beteiligungslisten BSK, SVB, LBBW, Helaba, BayernLB, HSGV 2025",
-      "reason": "DSV vier Einzelquoten und weitere unbezifferte HSGV-Beziehung; publizierte DSV-Struktur nach Stichtag ohne weitere aktuelle Quoten. SIZ-Liste 21 externe Namen plus SIZ selbst, in Übereinstimmung mit Lagebericht; drei 2025er Einzelquoten, weitere offen. Eigene Anteile im Kontext. S-Management Services als Zwischengesellschaft; direkte 100 % DSV nur für Nachstichtag belegt. SIZ Service als 100%ige Tochter mit zentraler Karten-Schadensabwicklung aus dem eigenen Geschäftsbericht aufgenommen.",
+      "universe": "DSV Geschäftsbericht 2025, SIZ Geschäftsbericht 2025, Beteiligungslisten BSK, SVB, LBBW, Helaba, BayernLB, HSGV 2025, LBS NordWest 2025 und datiertes DSV-Profil 15.07.2025 (Kontext)",
+      "reason": "DSV vier Einzelquoten und weitere unbezifferte HSGV-Beziehung; gerundete publizierte DSV-Struktur am 15.07.2025 und nach Stichtag nur als Kontext. SIZ-Liste 21 externe Namen plus SIZ selbst, in Übereinstimmung mit Lagebericht; vier 2025er Einzelquoten, weitere offen. Eigene Anteile im Kontext. S-Management Services als Zwischengesellschaft; direkte 100 % DSV nur für Nachstichtag belegt. SIZ Service als 100%ige Tochter mit zentraler Karten-Schadensabwicklung aus dem eigenen Geschäftsbericht aufgenommen.",
       "institutions": [
         "dsv",
         "siz",
@@ -5153,7 +5193,8 @@
         "helaba",
         "hsgv",
         "bayernlb",
-        "siz-service"
+        "siz-service",
+        "lbs-nordwest"
       ],
       "evidence": [
         {
@@ -5237,6 +5278,24 @@
           "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
           "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbs-gb-2025",
+          "location": "S. 58 (PDF-S. 60) · Anhang zum 31. Dezember 2025 · Beteiligungen",
+          "extract": "SIZ GmbH, Bonn · 1,27 · 7.065* · 451*",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "Stand zum 15. Juli 2025",
+          "asOf": "2025-07-15"
+        },
+        {
+          "source": "verbund-dsv-profil-2025-07-15",
+          "location": "Gesellschafter des Deutschen Sparkassenverlags",
+          "extract": "** Alle Werte sind gerundet.",
+          "asOf": "2025-07-15"
         }
       ]
     },
