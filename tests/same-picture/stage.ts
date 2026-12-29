@@ -3,13 +3,14 @@
 import type { Aim, Scene } from "../../src/picture.ts";
 import type { Point } from "../../src/point.ts";
 import type { Sprites } from "../../src/sprites.tsx";
-import { grown } from "../graphs.ts";
+import { grown, plain } from "../graphs.ts";
 import { Clock } from "./clock.ts";
 import type { Entry, Item } from "./difference.ts";
 import { record } from "./recording.ts";
 
-export type Side = typeof import("./side.ts");
-type Picture = InstanceType<Side["Picture"]>;
+/** What one of the two states of the code offers. */
+export type State = typeof import("./side.ts");
+type Picture = InstanceType<State["Picture"]>;
 type Shown = Parameters<Picture["show"]>[0];
 export type View = "direct" | "influence" | "assets";
 export type Setting = {
@@ -29,6 +30,11 @@ export type Step = [
   pictures?: number,
 ];
 
+/** Up to this width the page is that of a phone. */
+const phoneWidth = 760;
+/** So much notes cover there at the bottom, about as in `network.tsx`. */
+const foot = { net: 28, way: 103, wayOnLaptop: 79 };
+
 const { matchMedia } = window;
 const { measureText } = CanvasRenderingContext2D.prototype;
 
@@ -43,6 +49,7 @@ export class Stage {
   private last: Shown;
   private found: Entry[] = [];
   private commands: Item[] = [];
+  private layers: HTMLCanvasElement[] = [];
   /** The page answers what the map reports, but only after it is through. */
   private answer?: () => void;
   /** So much wider names are while the font is missing. */
@@ -58,28 +65,24 @@ export class Stage {
   private recorded;
 
   constructor(
-    private side: Side,
+    private side: State,
     sprites: Sprites,
     readonly setting: Setting,
   ) {
     const { count, pace } = setting;
     this.clock = new Clock(pace ?? 100, () => {
-      this.tell("Bild", this.commands);
+      const layers = this.layers.map(({ width, height }) => ({
+        width,
+        height,
+      }));
+      this.tell("Bild", [...layers, ...this.commands]);
       this.commands = [];
       this.reply();
     });
     this.enter();
     const { graph } = side.atlas;
-    // Copies are no associations of their own, so that is not written out.
-    const plain = {
-      ...graph,
-      relationships: graph.relationships.map((r) => ({
-        ...r,
-        bp: r.bp ?? r.associationBp ?? null,
-      })),
-    };
     const full =
-      count === graph.institutions.length ? graph : grown(plain, count);
+      count === graph.institutions.length ? graph : grown(plain(graph), count);
     this.ids = full.institutions.map((n) => n.id);
     this.short = Object.fromEntries(
       full.institutions.map((n) => [n.id, n.short]),
@@ -94,18 +97,23 @@ export class Stage {
       ...[...sprites.stars].map(([kind, i]) => [i, "Stern " + kind] as const),
       ...sprites.clouds.map((i, n) => [i, "Wolke " + n] as const),
     ]);
-    const [below, above] = ["unten", "oben"].map((layer) => {
+    this.layers = ["unten", "oben"].map((layer) => {
       const canvas = document.createElement("canvas");
       record(
         canvas,
         layer,
-        (image) => names.get(image) ?? "unbekannt",
+        (image) => {
+          const name = names.get(image);
+          if (!name) throw Error("Die Karte zeichnet ein unbekanntes Bild.");
+          return name;
+        },
         (command) => this.commands.push(command),
       );
       return canvas;
     });
+    const [below, above] = this.layers;
     this.picture = new side.Picture(below, above, full, {
-      moving: () => {},
+      moving: () => this.tell("Unterwegs", []),
       rest: (scene) => {
         this.scene = scene;
         const { institutions, lines, ...rest } = scene;
@@ -225,7 +233,7 @@ export class Stage {
         touches(line, id),
       ),
       calculated: !!sight,
-      foot: sight && this.setting.width <= 760 ? 28 : 0,
+      foot: sight && this.setting.width <= phoneWidth ? foot.net : 0,
     };
   }
   /** The longest way that opens from this net. */
@@ -237,8 +245,10 @@ export class Stage {
       ?.[view].net.lines.flatMap((line) => (line.steps ? [line.steps] : []))
       .sort((a, b) => b.length - a.length)[0];
     if (!net || !steps) return;
-    const foot = this.setting.width <= 760 ? 103 : 79;
-    return { ...net, way: { lines: this.side.stepLines(steps), foot } };
+    const covered =
+      this.setting.width <= phoneWidth ? foot.way : foot.wayOnLaptop;
+    const lines = this.side.stepLines(steps);
+    return { ...net, way: { lines, foot: covered } };
   }
   private filtered = new Map<string, Shown["recorded"]>();
   /** The map notices by the list itself whether a filter changed. */

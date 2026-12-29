@@ -8,12 +8,12 @@ export class Clock {
   private frames = new Map<number, Act>();
   private timers = new Map<number, Act>();
 
-  /** Takes over the clock of the page. */
   constructor(
     private pace: number,
     /** After each picture. */
     private drawn: () => void,
   ) {}
+  /** Takes over the clock of the page. */
   run() {
     const { frames, timers } = this;
     const add = (to: Map<number, Act>) => (act: unknown) => {

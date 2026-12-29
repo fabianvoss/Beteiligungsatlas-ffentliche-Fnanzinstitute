@@ -26,6 +26,8 @@ export type Block = Readonly<{
 export type Measure = Readonly<{
   /** The name of an institution, broken where it gets wider than `wrap`. */
   block(id: string, rows?: readonly Row[], wrap?: number): Block;
+  /** The width of a line of small text, such as a figure. */
+  row(row: Row): number;
 }>;
 
 export type Grown = Readonly<{
@@ -70,3 +72,9 @@ export type OpenSky = Readonly<{
   /** Changes nothing: asked twice, it tells the same. */
   at(zoom: number): ReadonlyMap<string, Grown>;
 }>;
+/** Works out the sky for each screen, and remembers what it can of that. */
+export type Skies = {
+  for(screen: Screen): OpenSky;
+  /** Measures all texts anew, once the font is there. */
+  forget(): void;
+};

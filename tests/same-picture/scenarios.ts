@@ -74,7 +74,11 @@ const scenarios = {
   *Wege(stage: Stage, part: Part, view: View): Steps {
     const { middle, picture } = stage;
     const ids = stage.some(part);
-    if (!part.from) ids.unshift(tight);
+    if (!part.from) {
+      if (view === "assets" && !stage.way(tight, view))
+        throw Error(`${tight} hat keinen Weg mehr. Siehe \`tight\`.`);
+      ids.unshift(tight);
+    }
     for (const [i, id] of ids.entries()) {
       const way = stage.way(id, view);
       if (!way) continue;
@@ -158,7 +162,9 @@ const scenarios = {
     yield* all();
     yield* zoom(middle, times(4, 1.5));
     yield* all();
-    for (const id of stage.some(part))
+    // In turn while the net or way is open, and once it is left.
+    let left = true;
+    for (const id of stage.some(part)) {
       for (const shown of [
         stage.net(id, "direct"),
         stage.way(id, "influence") ?? stage.way(id, "assets"),
@@ -169,11 +175,12 @@ const scenarios = {
           () => stage.show(shown, "home"),
         ];
         yield open;
+        if (left) yield* zoom(middle, [0.5, 0.5, 0.5]);
         yield* all();
-        yield open;
-        yield* zoom(middle, [0.5, 0.5, 0.5]);
-        yield* all();
+        left = !left;
       }
+      left = !left;
+    }
   },
   /** 6: All of it with things gliding, stopped and turned on the way. */
   *Bewegung(stage: Stage, part: Part, view: View): Steps {
@@ -206,15 +213,20 @@ const scenarios = {
       const [out, act] = home(stage);
       yield [out + ", unterwegs", act, after(400)];
       yield [
-        "auf dem Weg gedreht",
+        "auf dem Weg etwas höher",
         (p) => p.resize(stage.setting.width, stage.setting.height + 6, 1),
         after(100),
       ];
       yield* zoom(middle, [1.1]);
-      yield [
-        "zurück",
-        (p) => p.resize(stage.setting.width, stage.setting.height, 1),
-      ];
+      const { width, height } = stage.setting;
+      yield ["zurück", (p) => p.resize(width, height, 1)];
+      yield [`${name} noch einmal`, () => stage.show(chosen, "home")];
+      yield drag(middle, 40, -30);
+      const place = stage.picture.place();
+      yield ["ganzer Himmel dazwischen", home(stage)[1]];
+      yield ["Zurück, unterwegs", () => stage.show(chosen, place), after(200)];
+      yield ["gedreht", (p) => p.resize(height, width, 1), after(200)];
+      yield ["zurückgedreht", (p) => p.resize(width, height, 1)];
     }
   },
 };
@@ -259,12 +271,12 @@ export function units(all: boolean, count: number): Unit[] {
   };
   // The longest first, so that none is left alone at the end.
   add("Bildschirm", ["direct"], all ? [120, 2] : [count, 1]);
-  add("Himmel", ["direct"], all ? [1, 4] : [8, 1]);
+  add("Himmel", ["direct"], all ? [1, 4] : [9, 1]);
   add("Auswahl", views, all ? [12, 4] : [200, 1]);
   add("Wege", calculated, all ? [12, 4] : [280, 1]);
   add("Verlassen", views, all ? [60, 2] : [400, 1]);
   for (const pace of [16, 90, 400])
-    add("Bewegung", all ? views : ["influence"], [all ? 200 : 600, 1], {
+    add("Bewegung", all ? views : ["influence"], [all ? 200 : count, 1], {
       pace,
     });
   const more = { count: 2000 };

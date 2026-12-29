@@ -1,19 +1,12 @@
 // Writes down what is drawn instead of drawing it. A path doesn't tell what is
 // in it, so that is written down as well.
-import type { Item, Path } from "./difference.ts";
+import { segments, type Item, type Path } from "./difference.ts";
 
 const paths = new WeakMap<object, Path>();
 const pathOf = (key: object) => {
   let path = paths.get(key);
   if (!path) paths.set(key, (path = { ops: "", at: [] }));
   return path;
-};
-const steps = {
-  moveTo: "M",
-  lineTo: "L",
-  arc: "A",
-  roundRect: "R",
-  closePath: "Z",
 };
 /** What a command says, by the names under which its numbers are reported. */
 const commands: Record<string, string[]> = {
@@ -45,14 +38,20 @@ function state(ctx: Context, op: string): Item {
   if (op === "clearRect") return all;
   all.alpha = ctx.globalAlpha;
   all.blend = ctx.globalCompositeOperation;
+  all.effects = [ctx.filter, ctx.shadowBlur, ctx.shadowColor];
   if (op.startsWith("fill")) all.color = color(ctx.fillStyle);
   if (op.startsWith("stroke")) {
     all.color = color(ctx.strokeStyle);
-    all.line = [ctx.lineWidth, ctx.lineJoin, ctx.lineCap];
-    all.dash = ctx.getLineDash();
+    all.line = [ctx.lineWidth, ctx.lineJoin, ctx.lineCap, ctx.miterLimit];
+    all.dash = [ctx.lineDashOffset, ...ctx.getLineDash()];
   }
   if (op.endsWith("Text"))
-    all.font = [ctx.font, ctx.textAlign, ctx.textBaseline].join(" ");
+    all.font = [
+      ctx.font,
+      ctx.letterSpacing,
+      ctx.textAlign,
+      ctx.textBaseline,
+    ].join(" ");
   return all;
 }
 
@@ -73,10 +72,10 @@ const unknown = (name: string) => () => {
   throw Error(`${name} schreibt das Vergleichswerkzeug noch nicht mit.`);
 };
 const builder = (name: string) =>
-  name in steps
+  name in segments
     ? function (this: object, ...at: number[]) {
         const path = pathOf(this);
-        path.ops += steps[name as keyof typeof steps];
+        path.ops += segments[name][0];
         // Whether an arc runs backwards is left out by most.
         if (name === "arc") at[5] = Number(at[5] ?? 0);
         for (const n of at) path.at.push(n);
@@ -97,19 +96,22 @@ export function record(
   const own: Record<string, unknown> = {
     beginPath: () => paths.delete(ctx),
     createLinearGradient(...at: [number, number, number, number]) {
-      const fade = Context.createLinearGradient.apply(ctx, at);
+      const fade = prototype.createLinearGradient.apply(ctx, at);
       fades.set(fade, at);
       return fade;
     },
   };
-  const { prototype: Context } = CanvasRenderingContext2D;
-  for (const name of Object.getOwnPropertyNames(Context)) {
-    const { value } = Object.getOwnPropertyDescriptor(Context, name)!;
+  const { prototype } = CanvasRenderingContext2D;
+  for (const name of Object.getOwnPropertyNames(prototype)) {
+    const { value } = Object.getOwnPropertyDescriptor(prototype, name)!;
     if (typeof value !== "function" || name in own || harmless.has(name))
       continue;
     const words = commands[name];
     own[name] = words
       ? (...told: unknown[]) => {
+          // Such as a part of an image, or a widest width.
+          if (told.length > Math.max(words.length, 1))
+            unknown(`${name} mit ${told.length} Angaben`)();
           const item: Item = { op: name, layer };
           words.forEach((word, i) => (item[word] = told[i]));
           if (name === "drawImage") item.image = named(told[0]);

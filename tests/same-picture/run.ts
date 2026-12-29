@@ -110,6 +110,7 @@ const waiting = units(options.all, count).filter((unit) =>
   words.every((word) => nameOf(unit).includes(word)),
 );
 const total = waiting.length;
+if (!total) throw Error(`Kein Ablauf heißt so: ${words.join(" ")}`);
 let [steps, pictures, wrong] = [0, 0, 0];
 /** One core is left for the browser itself, and for whoever works beside it. */
 const pages = Math.max(1, Math.min(total, availableParallelism() - 1));
@@ -117,7 +118,12 @@ await Promise.all(
   [...Array(pages).keys()].map(async (i) => {
     const page = i ? await open() : first;
     for (let unit; (unit = waiting.shift());) {
-      const outcome = await page.evaluate((unit) => window.compare(unit), unit);
+      const outcome = await page
+        .evaluate((unit) => window.compare(unit), unit)
+        .catch((cause) => {
+          throw Error(`${nameOf(unit)} bricht ab`, { cause });
+        });
+      if (!outcome.pictures) throw Error(`${nameOf(unit)} zeigt kein Bild`);
       steps += outcome.steps;
       pictures += outcome.pictures;
       const { found } = outcome;

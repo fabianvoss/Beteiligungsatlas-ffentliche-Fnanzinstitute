@@ -4,12 +4,12 @@ import type { Sprites } from "../../src/sprites.tsx";
 import { difference, type Difference } from "./difference.ts";
 import { readablePaths } from "./recording.ts";
 import { play, type Unit } from "./scenarios.ts";
-import { Stage, type Side } from "./stage.ts";
+import { Stage, type State } from "./stage.ts";
 
 declare global {
   interface Window {
-    base: Side;
-    branch: Side;
+    base: State;
+    branch: State;
     sprites: Sprites[];
     prepare: () => Promise<void>;
     compare: (unit: Unit) => Outcome;

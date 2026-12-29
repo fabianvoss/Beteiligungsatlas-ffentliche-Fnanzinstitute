@@ -6,7 +6,6 @@ on:
   pull_request:
     paths:
       - "src/*.ts"
-      - "src/sprites.tsx"
       - "!src/atlas.ts"
       - "!src/model.ts"
       - "!src/sparkassen.ts"

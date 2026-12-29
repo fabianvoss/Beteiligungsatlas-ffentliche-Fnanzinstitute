@@ -13,7 +13,7 @@ import { hubDegree } from "../src/stars.ts";
 import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
-import { grown } from "./graphs.ts";
+import { grown, plain } from "./graphs.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -52,19 +52,10 @@ function rest(act: () => void) {
   window.setTimeout = later;
 }
 
-/** Copies are no associations of their own, so that is not written out. */
-const plain = {
-  ...atlas.graph,
-  relationships: atlas.graph.relationships.map((r) => ({
-    ...r,
-    bp: r.bp ?? r.associationBp ?? null,
-  })),
-};
-
 async function open({ width, height, count }: Survey) {
   await document.fonts.load("500 12px Plex");
   await document.fonts.load("400 11px Plex");
-  const full = count ? grown(plain, count) : atlas.graph;
+  const full = count ? grown(plain(atlas.graph), count) : atlas.graph;
   const recorded = recordedLines(full);
   const [below, above] = [0, 1].map(() => document.createElement("canvas"));
   let scene!: Scene;

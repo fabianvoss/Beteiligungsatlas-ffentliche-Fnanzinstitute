@@ -2,12 +2,19 @@
 
 /** Lines and arcs of a path: which commands, and all their numbers in a row. */
 export type Path = { ops: string; at: number[] };
-/** How many numbers each command of a path takes, beginning with a point. */
-const numbers: Record<string, number> = { M: 2, L: 2, A: 6, R: 5, Z: 0 };
+/** The commands of a path: a letter for each, and how many numbers it takes. */
+export const segments: Record<string, [letter: string, numbers: number]> = {
+  moveTo: ["M", 2],
+  lineTo: ["L", 2],
+  arc: ["A", 6],
+  roundRect: ["R", 5],
+  closePath: ["Z", 0],
+};
+const numbers = Object.fromEntries(Object.values(segments));
 /** One command, institution, line or tap, with all that counts about it. */
 export type Item = Record<string, unknown>;
 export type Entry = {
-  kind: "Bild" | "Szene" | "Auswahl" | "Zurück" | "Treffer";
+  kind: "Bild" | "Szene" | "Unterwegs" | "Auswahl" | "Zurück" | "Treffer";
   items: Item[];
 };
 export type Difference = {
@@ -51,12 +58,18 @@ function pointsOf({ ops, at }: Path) {
 const point = (at?: number[]) =>
   at ? `(${at.map(tell).join(", ")})` : "nichts";
 
+/** A path stands where it begins. */
+const placed = (item: Item): Item => {
+  const [x, y] = (item.path as Path | undefined)?.at ?? [];
+  return x === undefined ? item : { ...item, x, y };
+};
+
 /** What differs between two items, and where on the map that is. */
 function changes(a: Item, b: Item): { text: string; at: Item } {
   const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(
     (key) => !same(a[key], b[key]),
   );
-  let at = a;
+  let at = placed(a);
   const text = keys.map((key) => {
     if (key !== "path" || !a.path || !b.path)
       return `${key} ${tell(a[key])} → ${tell(b[key])}`;
@@ -98,7 +111,7 @@ export function difference(
       const { text, at } =
         was && is
           ? changes(was, is)
-          : { text: is ? "kommt hinzu" : "fehlt", at: item };
+          : { text: is ? "kommt hinzu" : "fehlt", at: placed(item) };
       const near = who(at);
       first.push(
         `${i + 1}. ${item.op ?? kind}` +

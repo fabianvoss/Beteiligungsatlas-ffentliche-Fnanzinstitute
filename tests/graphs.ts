@@ -25,6 +25,15 @@ export const reversed = ({ institutions, relationships }: Graph): Graph => ({
   relationships: [...relationships].reverse(),
 });
 
+/** For copies: they are no associations of their own, so nothing says so. */
+export const plain = (graph: Graph): Graph => ({
+  ...graph,
+  relationships: graph.relationships.map((r) => ({
+    ...r,
+    bp: r.bp ?? r.associationBp ?? null,
+  })),
+});
+
 /** The recorded net grown to this many institutions by copies of itself. */
 export function grown(base: Graph, to: number): Graph {
   const institutions = [...base.institutions];

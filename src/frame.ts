@@ -85,8 +85,9 @@ export type Item = Point & {
 };
 
 /**
- * All of it is as of this picture. Whatever the map has been told since, this
- * stays the same.
+ * All of it is as of this picture, and has to stay so whatever the map is told
+ * afterwards. Whoever fills it in copies what the map still changes in place,
+ * such as its camera and lanes.
  */
 export type Frame = Readonly<{
   screen: Screen;
@@ -97,7 +98,7 @@ export type Frame = Readonly<{
   /** Lines between the same two run side by side, so far beside the middle. */
   lanes: ReadonlyMap<Line, number>;
 
-  camera: Camera;
+  camera: Readonly<Camera>;
   /** Whether that is anywhere but where it opened. */
   away: boolean;
 

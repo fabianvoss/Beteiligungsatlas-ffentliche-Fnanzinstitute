@@ -1411,13 +1411,14 @@ export class Picture {
 
   /**
    * Where an institution stands in the last picture, also far outside of it,
-   * and its name if it has one there. Only the tests ask for this.
+   * its name if it has one there, and with how many others it is connected.
+   * Only the tests ask for this.
    */
   look(id: string): (Point & { degree: number; name?: Rect }) | undefined {
     const at = this.last?.positions.get(id);
     if (!at) return;
-    const labels = [...this.last!.labels];
-    const name = labels.find(([item]) => item.id === id)?.[1];
+    const { items, labels } = this.last!;
+    const name = labels.get(items.find((item) => item.id === id)!);
     return { x: at.x, y: at.y, degree: this.degree(id), name };
   }
 

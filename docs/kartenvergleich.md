@@ -18,18 +18,18 @@ In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein 
 ## Meldung lesen
 
 ```text
-✗ Wege, 393×566, 1093 Institutionen, assets, Teil 0/280
+✗ Wege, 393×566, 1093 Institutionen, influence, Teil 0/280
   nach „Zoom mal 1.6“ (Schritt 9), Bild 1
     34. drawImage (oben), bei Hildesheimsche Landschaft: alpha 0.072 → 0.082
 ```
 
-Ablauf, letzter Schritt, Bild nach diesem Schritt, dann höchstens drei Unterschiede: Nummer und Name des Zeichenbefehls, Ebene, nächste Institution, Wert der Basis → Wert des Branches. Statt eines Bildes kann dort auch Szene, Auswahl, Zurück oder Treffer stehen. Zahlen dürfen um 0,001 abweichen, die Reihenfolge der Befehle nicht. Ein Ablauf endet bei seiner ersten Abweichung.
+Ablauf, letzter Schritt, Bild nach diesem Schritt, dann höchstens drei Unterschiede: Nummer und Name des Zeichenbefehls, Ebene, nächste Institution, Wert der Basis → Wert des Branches. Statt eines Bildes kann dort auch Szene, Auswahl, Unterwegs, Zurück oder Treffer stehen. Zahlen dürfen um 0,001 abweichen, die Reihenfolge der Befehle nicht. Ein Ablauf endet bei seiner ersten Abweichung.
 
 ## In jedem Ticket des Umbaus
 
 1. Zwei bis drei kleine Fehler in den verschobenen Code einbauen, jeden einzeln, und nachsehen, dass das Werkzeug ihn meldet. Meldet es ihn nicht, fehlt ein Ablauf in `scenarios.ts`. Die Fehler nicht einchecken.
 2. Vor dem Push `pnpm vergleich`, die CI übernimmt den Rest.
 
-Die Abläufe benutzen nur öffentliche Methoden der Karte. Bekommt eine davon eine neue Form, muss `stage.ts` beide Stände bedienen können. Zeichnet die Karte mit einem Befehl, den das Werkzeug nicht kennt, bricht es mit dessen Namen ab; er gehört dann nach `recording.ts`.
+Die Abläufe benutzen nur öffentliche Methoden der Karte. Bekommt eine davon eine neue Form, muss `stage.ts` beide Stände bedienen können. Zeichnet die Karte mit einem Befehl, den das Werkzeug nicht kennt, bricht es mit dessen Namen ab; er gehört dann nach `recording.ts`, Teile eines Pfads nach `segments` in `difference.ts`.
 
-Nicht verglichen werden Knöpfe und Texte außerhalb der Karte (`src/network.tsx`) und die Geschwindigkeit. Dafür bleiben die Browsertests zuständig.
+Nicht verglichen werden das Aussehen der Zeichen und Sterne (`src/sprites.tsx`), Knöpfe und Texte außerhalb der Karte (`src/network.tsx`) und die Geschwindigkeit. Dafür bleiben die Browsertests zuständig.
