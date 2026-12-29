@@ -342,8 +342,10 @@ class Places<T> {
   }
   /** Those that can be in the way of this. */
   near(room: Room) {
-    const found = cellsOf(room).flatMap((cell) => this.cells.get(cell) ?? []);
-    return new Set(found.map(({ of }) => of));
+    const found = new Set<T>();
+    for (const cell of cellsOf(room))
+      for (const { of } of this.cells.get(cell) ?? []) found.add(of);
+    return found;
   }
   /** Whether one is in the way of this, among those that count. */
   cover(room: Room, counts: (of: T) => boolean = () => true) {
@@ -597,17 +599,20 @@ function unfolding(wants: readonly Want[], board: Board): Given {
   // Both endpoint plans have room. If the interpolation encounters a close
   // pair, both diameters give way continuously and symmetrically.
   const places = new Places<Want>();
-  for (const want of wants) places.add([square(want, 0)], want);
+  // Only fully grown symbols can limit another diameter. Stars below
+  // that threshold neither affect another symbol nor shrink in this pass.
+  for (const want of wants)
+    if (sizeOf.get(want.id)! >= symbolFull) places.add([square(want, 0)], want);
   const sizes = new Map<string, number>();
   for (const want of wants) {
     const size = sizeOf.get(want.id)!;
     let ratio = 1;
-    for (const other of places.near([square(want, 48)])) {
-      if (other === want) continue;
-      const sum = size + sizeOf.get(other.id)!;
-      if (size >= symbolFull && sizeOf.get(other.id)! >= symbolFull)
+    if (size >= symbolFull)
+      for (const other of places.near([square(want, 48)])) {
+        if (other === want) continue;
+        const sum = size + sizeOf.get(other.id)!;
         ratio = Math.min(ratio, (2 * gap(want, other)) / sum);
-    }
+      }
     sizes.set(want.id, size * ratio);
   }
   const symbols = new Set<string>();
