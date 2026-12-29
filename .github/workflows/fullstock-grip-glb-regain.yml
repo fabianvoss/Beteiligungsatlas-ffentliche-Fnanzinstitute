@@ -1,0 +1,88 @@
+name: Full-stock grip, GLB and regain proof (never merge)
+on:
+  push:
+    branches: [dot/diag-159-grip-glb-regain]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: Desktop, group: regain }
+          - { project: Mobil, group: regain }
+          - { project: iPhone, group: regain }
+          - { project: Mobil, group: grip }
+          - { project: iPhone, group: grip }
+          - { project: iPhone, group: glb }
+    env:
+      COMMON: 48f0a6eb858e992a42035bd1abeed3a86ae39eb0
+      STOCK: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - name: Verify stock and overlay only exact code and tests in this disposable runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$STOCK"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          test "$(git hash-object src/model.ts)" = 83823ed2bf9e38889e9db4712506ecc5573d515e
+          git fetch --depth=1 origin "$COMMON"
+          test "$(git rev-parse FETCH_HEAD)" = "$COMMON"
+          test "$(git rev-parse "$COMMON:src/model.ts")" = 10855ccdfdca16e135f762b89a722cee9f79f80c
+          git diff "$STOCK" "$COMMON" -- src/model.ts
+          git restore --source="$COMMON" --worktree -- src tests scripts build.ts package.json pnpm-lock.yaml pnpm-workspace.yaml playwright.config.ts tsconfig.json ':(exclude)src/model.ts' ':(exclude)tests/fullstock-diagnostic-manifest.txt'
+          git diff --exit-code HEAD -- data src/model.ts
+          git ls-tree -r "$COMMON" -- src tests scripts build.ts package.json pnpm-lock.yaml pnpm-workspace.yaml playwright.config.ts tsconfig.json | while read -r mode type object path; do
+            if [[ "$path" != src/model.ts ]]; then test "$(git hash-object "$path")" = "$object"; fi
+          done
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Prove exact active graph
+        shell: bash
+        run: |
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: pnpm build
+      - name: Original two Halb anchors (strict 5 px)
+        if: matrix.group == 'grip'
+        run: pnpm exec playwright test release.spec --project="${{ matrix.project }}" --workers=1 --grep 'Halb herausgezoomt und anderswo heran' --reporter=list
+      - name: Exact original direct-view part containing BayernLB
+        if: matrix.group == 'glb'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          PART=$(node --input-type=module -e 'import {atlas} from "./src/model.ts"; import assert from "node:assert/strict"; const g=atlas.graph; const i=g.institutions.findIndex(n=>n.short==="BayernLB"); assert.ok(i>=0); assert.equal(g.institutions.filter(n=>n.short==="BayernLB").length,1); const parts=Math.ceil(g.institutions.length/40); console.error("ATLAS_GLB_BAYERN",g.institutions[i].id,i,parts); console.log(i%parts+1)')
+          echo "ATLAS_GLB_ORIGINAL_DIRECT_PART $PART"
+          pnpm exec playwright test all-nets.spec --project=iPhone --workers=1 --grep "Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil ${PART}\$" --reporter=list
+      - name: Original previously red regain parts (no assertion or timeout edits)
+        if: matrix.group == 'regain'
+        run: pnpm exec playwright test all-nets.spec --project="${{ matrix.project }}" --workers=1 --grep 'Wo immer die ausgewählte Institution.*1\.05, Teil (5|14)$' --reporter=list
+      - name: Verify immutable stock after tests
+        if: always()
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- data src/model.ts
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-final-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-final-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: failure()
+        with:
+          name: fullstock-${{ matrix.project }}-${{ matrix.group }}
+          path: test-results/
+          if-no-files-found: ignore
