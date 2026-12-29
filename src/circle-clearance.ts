@@ -11,6 +11,7 @@ export function clearChords(
   chords: readonly Line[],
   radius: number,
   neighborRadius: number,
+  chosenRadius: number,
   bounds: Point,
   preserves: (candidate: Places) => boolean,
 ): Places {
@@ -58,6 +59,7 @@ export function clearChords(
           ends.some(([id, p]) => {
             const q = candidate.get(id)!;
             return (
+              gap(origin, q) < chosenRadius + neighborRadius ||
               Math.abs(q.x) + neighborRadius > bounds.x ||
               Math.abs(q.y) + neighborRadius > bounds.y ||
               Math.abs(turn(p, q)) > limit(id, p) ||

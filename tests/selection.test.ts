@@ -20,6 +20,7 @@ import {
 } from "../src/selection-names.ts";
 import { membersOf, recordedLines, stepLines } from "../src/surroundings.ts";
 import { room, split } from "../src/circle.ts";
+import { clearChords } from "../src/circle-clearance.ts";
 import { graph, reversed } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
@@ -376,7 +377,7 @@ test("Verbundene Nachbarn stehen mit ihrer Linie frei neben der Auswahl", () => 
     );
     assert.deepEqual(net.get(verb), before.get(verb));
     assert.deepEqual(net.get(oev), before.get(oev));
-    const labels = (places: ReadonlyMap<string, Point>) => {
+    const placed = (places: ReadonlyMap<string, Point>) => {
       const shown = [
         id,
         ...[...members]
@@ -415,11 +416,14 @@ test("Verbundene Nachbarn stehen mit ihrer Linie frei neben der Auswahl", () => 
         },
         { sides: new Map(), slots: new Map() },
         measure,
-      ).labels;
+      );
     };
-    const after = labels(net);
-    for (const [name, label] of labels(before)) {
-      const retained = after.get(name);
+    const after = placed(net);
+    const previously = placed(before);
+    for (const symbol of previously.symbols)
+      assert.ok(after.symbols.has(symbol), symbol);
+    for (const [name, label] of previously.labels) {
+      const retained = after.labels.get(name);
       assert.ok(retained, name);
       assert.deepEqual(
         retained.rows.map((r) => r.text),
@@ -435,4 +439,26 @@ test("Verbundene Nachbarn stehen mit ihrer Linie frei neben der Auswahl", () => 
     for (const member of members)
       assert.deepEqual(hidden.net.get(member.id), before.get(member.id));
   }
+});
+
+// The line clears the selected disk before both moved endpoint disks do.
+test("Eine freiere Sehne bedrängt die Auswahl nicht mit ihrem Endsymbol", () => {
+  const before = new Map([
+    ["a", { x: 5, y: 35 }],
+    ["b", { x: -80, y: -30 }],
+  ]);
+  const chord = recordedLines(graph(["a", "b"], [["a", "b"]]));
+  const moved = clearChords(
+    before,
+    chord,
+    28,
+    15,
+    24,
+    { x: 100, y: 100 },
+    () => true,
+  );
+  assert.ok(
+    moved === before ||
+      [...moved.values()].every((p) => Math.hypot(p.x, p.y) >= 39),
+  );
 });
