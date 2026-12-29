@@ -199,6 +199,46 @@ test("Hinter einem Regionalverband wird nicht weitergerechnet, hinter einem Spar
   });
 });
 
+test("Hinter einem teilweise erfassten Verband geht es nur bei vollständigen Anteilen am Zweckverband weiter", () => {
+  const member = (source: string, target: string, value?: string) => ({
+    id: source + "-" + target,
+    source,
+    target,
+    role: { value: "Mitgliedschaft", evidence },
+    ...(value ? { associationShare: { value, evidence } } : {}),
+  });
+  const { capitalNet } = loadAtlas(
+    snapshotOf(
+      [
+        ["Bekannt", "Bank", "50/100"],
+        ["Lückenhaft", "Bank", "30/100"],
+        ["Regionalverband", "Bank", "20/100"],
+      ],
+      {
+        relationships: [
+          member("Kreis", "Bekannt", "3/4"),
+          member("Stadt", "Bekannt", "1/4"),
+          member("Kreis", "Lückenhaft", "3/4"),
+          member("Gemeinde", "Lückenhaft"),
+          member("Kasse", "Regionalverband", "1/1"),
+        ],
+        institution: {
+          Bekannt: { kind: "Verband", type: "Sparkassenzweckverband" },
+          Lückenhaft: { kind: "Verband", type: "Sparkassenzweckverband" },
+          Regionalverband: { kind: "Verband" },
+          Bank: { kind: "Bank", ...full },
+        },
+      },
+    ),
+  );
+  assert.deepEqual(totals(capitalNet("Bank")), {
+    "Kreis > Bank": 3750,
+    "Stadt > Bank": 1250,
+    "Lückenhaft > Bank": 3000,
+    "Regionalverband > Bank": 2000,
+  });
+});
+
 test("Sind alle Halter bekannt, aber Anteile offen, stehen die Halter mit offenem Anteil da", () => {
   const { capitalNet } = loadAtlas(
     snapshotOf(

@@ -829,15 +829,18 @@ export function capitalShares(
     const { kind, type } = profile(id);
     return kind === "Verband" && type !== "Sparkassenzweckverband";
   };
-  /** Whether the chain of holders ends here, because nobody is recorded behind or not everybody. */
+  /**
+   * Whether the chain of holders ends here, because nobody is recorded behind or not everybody.
+   * Verbandsanteile that make up the whole leave nobody out, whatever the state of research.
+   */
   function isEnd(id: string) {
-    const { structure, stakes } = profile(id);
+    const { structure, stakes, association } = profile(id);
     return (
       !holdings(id).length ||
       isRegional(id) ||
       (stakes.basis === "Kapitalquote"
         ? structure.status !== "vollständig"
-        : structure.status === "teilweise") ||
+        : structure.status === "teilweise" && !association?.complete) ||
       isCircular(id)
     );
   }
