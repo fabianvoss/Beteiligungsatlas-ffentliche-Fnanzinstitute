@@ -589,7 +589,14 @@
       "id": "bgv-voev-rueck",
       "source": "bgv",
       "target": "voev-rueck",
-      "context": [],
+      "context": [
+        {
+          "source": "versicherer-bgv-gb-2025",
+          "location": "PDF-S. 43 · Nicht eingezahltes und nicht eingefordertes nominales Stammkapital: Haftung, kein bilanzierter wirtschaftlicher Beteiligungswert",
+          "extract": "Da sich die Verbandsmitglieder darüber einig sind, dass die Stammkapitalanteile nicht eingefordert werden sollen und sie demnach mehr den Charakter einer Haftungssumme als einer Beteiligung tragen, wird auf die Bilanzierung verzichtet.",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -628,7 +635,14 @@
       "id": "bgv-versicherung-voev-rueck",
       "source": "bgv-versicherung",
       "target": "voev-rueck",
-      "context": [],
+      "context": [
+        {
+          "source": "versicherer-bgv-ag-gb-2025",
+          "location": "PDF-S. 49 · Nicht eingezahltes und nicht eingefordertes nominales Stammkapital: Haftung, kein bilanzierter wirtschaftlicher Beteiligungswert",
+          "extract": "Da sich die Verbandsmitglieder darüber einig sind, dass die Stammkapitalanteile nicht eingefordert werden sollen und sie demnach mehr den Charakter einer Haftungssumme als einer Beteiligung tragen, wird auf die Bilanzierung verzichtet.",
+          "asOf": "2025-12-31"
+        }
+      ],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -662,7 +676,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "VöV-Unternehmensporträt 2025, BGV-Konzerngeschäftsbericht und SFCR 2025: drei Versicherungsrechtsträger",
-      "reason": "Alle drei Versicherer erfasst. Direkte 99,7 % an BGV AG und 100 % an BRV, Stammkapital des BGV sowie konkret belegter kommunaler Anteil der Stadt Karlsruhe. Übrige Mitgliedernamen und Kapitalanteile offen; restliche Aktionäre BGV AG nicht einzeln identifiziert.",
+      "reason": "Alle drei Versicherer erfasst. Direkte 99,7 % an BGV AG und 100 % an BRV, Stammkapital des BGV sowie konkret belegter kommunaler Anteil der Stadt Karlsruhe. Übrige Mitgliedernamen und Kapitalanteile offen; restliche Aktionäre BGV AG nicht einzeln identifiziert. Unabhängige Belegprüfung bestanden (57 ursprüngliche Auszüge); Mitgliederbestand nicht vollständig einzeln geprüft. Die nominalen VöV-Rück-Anteile begründen nicht bilanzierte Haftung, kein belegtes wirtschaftliches Eigentum.",
       "institutions": [
         "bgv",
         "bgv-versicherung",
