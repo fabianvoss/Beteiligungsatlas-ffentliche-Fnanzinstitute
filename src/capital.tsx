@@ -17,7 +17,7 @@ export const colors = [
 ];
 type Structure = ProfileData["structure"];
 /** One part of a whole, as the ring and its center show it. */
-export type Slice = {
+type Slice = {
   row: Connection;
   /** Between 0 and 1. */
   share: number;

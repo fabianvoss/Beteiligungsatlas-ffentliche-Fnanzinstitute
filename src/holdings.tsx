@@ -118,7 +118,7 @@ const calculate = (sight: Calculated, id: string, hidden: string[]) =>
     ? atlas.influenceNet(id, hidden)
     : atlas.assetsNet(id, hidden);
 
-export type SightNet = {
+type SightNet = {
   net: TotalNet;
   /** What the figures mean and, if anyone, who is left out. */
   notes: string[];

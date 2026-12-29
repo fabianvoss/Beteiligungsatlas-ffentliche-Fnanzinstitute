@@ -106,7 +106,6 @@ const role = z.enum([
   "Treuhand",
   "Komplementärstellung",
 ]);
-export type InstitutionalRole = z.infer<typeof role>;
 export const relationshipKinds = [
   ...role.options,
   "Kapitalbeteiligung",

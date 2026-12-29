@@ -71,7 +71,7 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
     "ksk-kusel > s-international-saar-pfalz": 447,
   });
   assert.deepEqual(kusel.skipped, none);
-  assert.deepEqual(kusel.supported, []);
+  assert.deepEqual(atlas.assetsNet("ksk-kusel").supported, []);
   assert.equal(kusel.differs, false);
 });
 
@@ -396,7 +396,7 @@ test("Versicherer bleiben wie Banken unter den Beteiligungen stehen, Gesellschaf
 });
 
 test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen", () => {
-  const { capitalNet } = loadAtlas(
+  const { assetsNet } = loadAtlas(
     snapshotOf(
       [
         ["Anstalt", "Holding", "50/100"],
@@ -412,13 +412,15 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
       },
     ),
   );
-  assert.deepEqual(capitalNet("Anstalt").supported, [
+  const supported = (id: string, hidden?: string[]) =>
+    assetsNet(id, hidden).supported.map((s) => s.id);
+  assert.deepEqual(supported("Anstalt"), [
     "Träger-Anstalt",
     "Anstalt-Einrichtung",
   ]);
-  assert.deepEqual(capitalNet("Anstalt", ["Trägerschaft"]).supported, []);
+  assert.deepEqual(supported("Anstalt", ["Trägerschaft"]), []);
   // Behind another institution they would add nothing to its share.
-  assert.deepEqual(capitalNet("Ziel").supported, []);
+  assert.deepEqual(supported("Ziel"), []);
   // Whoever has a share stands there with it, and nobody stands there twice.
   // The Helaba owns the Frankfurter Sparkasse, a member of the SGVHT, which
   // in turn holds shares in the Helaba.
@@ -429,7 +431,8 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
     "frankfurter-sparkasse helaba",
   ];
   for (const { id } of atlas.graph.institutions) {
-    const { stakes, skipped, supported } = atlas.capitalNet(id);
+    const { stakes, skipped } = atlas.capitalNet(id);
+    const { supported } = atlas.assetsNet(id);
     const above = stakes.filter((s) => s.target === id).map((s) => s.source);
     const below = stakes.filter((s) => s.source === id).map((s) => s.target);
     assert.equal(new Set(above).size, above.length, id + " Eigentümer");
@@ -445,9 +448,7 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
       ...below.filter((other) => !above.includes(other)),
       ...skipped.above,
       ...skipped.below,
-      ...supported
-        .map(atlas.relationship)
-        .map((r) => (r.source === id ? r.target : r.source)),
+      ...supported.map((r) => (r.source === id ? r.target : r.source)),
     ];
     assert.equal(new Set(others).size, others.length, id);
   }
@@ -464,7 +465,7 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     ],
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
-  assert.equal(net.supported.length, 7);
+  assert.equal(atlas.assetsNet(brandkasse).supported.length, 7);
   assert.deepEqual(owners("oeffentliche-leben-oldenburg"), {
     [brandkasse]: 7200,
     ni: 1900,
