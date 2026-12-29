@@ -1235,6 +1235,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-bw-hrb-23446-ad",
+      "title": "AG Stuttgart HRB 23446, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-bw-hrb-23449-ad",
+      "title": "AG Stuttgart HRB 23449, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -16349,6 +16371,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält und verwaltet insbesondere Beteiligungen an der SVB-GmbH Nr. 6",
+        "evidence": [
+          {
+            "source": "funktion-bw-hrb-23446-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Der Erwerb, die Veräußerung, das Halten und die Verwaltung von Beteiligungen, insbesondere von solchen an der SVB-Sparkassen-Versicherung Beteiligungs- GmbH Nr. 6 mit dem Sitz in Stuttgart."
+          }
+        ]
       }
     },
     {
@@ -16397,6 +16429,16 @@
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9, Stuttgart · 16,27 %",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält und verwaltet insbesondere Beteiligungen an der SVB-GmbH Nr. 6",
+        "evidence": [
+          {
+            "source": "funktion-bw-hrb-23449-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Der Erwerb, die Veräußerung, das Halten und die Verwaltung von Beteiligungen, insbesondere von solchen an der SVB-Sparkassen-Versicherung Beteiligungs- GmbH Nr. 6 mit dem Sitz in Stuttgart."
           }
         ]
       }

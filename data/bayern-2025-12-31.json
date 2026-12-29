@@ -1191,6 +1191,72 @@
       "retrieved": "2026-12-29",
       "to": null,
       "from": null
+    },
+    {
+      "id": "funktion-baybg-startseite",
+      "title": "BayBG – Bayerische Beteiligungsgesellschaft",
+      "publisher": "BayBG Bayerische Beteiligungsgesellschaft mbH",
+      "url": "https://baybg.com/de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-240788-ad",
+      "title": "AG München HRB 240788, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:05",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-3912-ad",
+      "title": "AG München HRB 3912, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:05",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-3988-ad",
+      "title": "AG München HRB 3988, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-4598-ad",
+      "title": "AG München HRB 4598, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-7310-ad",
+      "title": "AG München HRB 7310, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -11601,6 +11667,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Beteiligungskapital und Venture Capital für den Mittelstand in Bayern",
+        "evidence": [
+          {
+            "source": "funktion-baybg-startseite",
+            "location": "Startseite · Finanzierungslösungen, die zu Ihnen passen",
+            "extract": "Ob Wachstum, Krise, Nachfolge oder Neuausrichtung – wir unterstützen mittelständische Unternehmen in Bayern mit stillen und offenen Beteiligungen sowie Venture Capital."
+          }
+        ]
       }
     },
     {
@@ -11648,6 +11724,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kreditgarantiegemeinschaft des bayerischen Gartenbaues Gesellschaft mit beschränkter Haftung, München · 64.000,00 · 7,81",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Gartenbau und verwandte Betriebe",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-4598-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung mittelständischer Unternehmen des Gartenbaus einschließlich der Baumschulen sowie verwandter Betriebe durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
           }
         ]
       }
@@ -11699,6 +11785,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert mittelständischen Handel und Existenzgründungen",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-3988-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung von Unternehmen des mittelständischen Handels und deren Existenzgründung durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung"
+          }
+        ]
       }
     },
     {
@@ -11746,6 +11842,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Hotel- und Gaststättenbetriebe",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-7310-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung mittelständischer Unternehmen des Hotel- und Gaststättengewerbes und verwandter Betriebe durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
           }
         ]
       }
@@ -11805,6 +11911,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Handwerk und handwerksähnliche Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-3912-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung von Handwerksbetrieben und handwerksähnlichen Unternehmen durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
           }
         ]
       }
@@ -12366,6 +12482,21 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält Beteiligungen an Versicherern und vermittelt Versicherungs- und Finanzprodukte",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-240788-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Halten, Verwaltung und Nutzung eigenen und fremden Vermögens, insbesondere durch Beteiligung an Versicherungsgesellschaften sowie Vermittlung von Versicherungs- und Finanzprodukten."
+          },
+          {
+            "source": "funktion-by-hrb-240788-ad",
+            "location": "PDF-S. 1 · Nr. 6 b) Sonstige Rechtsverhältnisse",
+            "extract": "Die Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH mit dem Sitz in München (Amtsgericht München HRB 42052) ist auf Grund des Verschmelzungsvertrages vom 25.07.2025 und der Beschlüsse der Gesellschafterversammlungen vom selben Tag mit der Gesellschaft verschmolzen."
           }
         ]
       }
