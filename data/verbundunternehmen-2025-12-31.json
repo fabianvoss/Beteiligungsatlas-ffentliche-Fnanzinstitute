@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank und P2 Finanz Informatik",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -46,6 +46,72 @@
       "published": null,
       "retrieved": "2026-12-29",
       "from": "2021-11-11",
+      "to": null
+    },
+    {
+      "id": "verbund-fi-jb-2025",
+      "title": "Finanz Informatik Jahresbericht 2025",
+      "publisher": "Finanz Informatik GmbH & Co. KG",
+      "url": "https://www.1kcloud.com/ep16a18473707fb3/epaper/Ausgabe.pdf",
+      "version": "2025-12-31",
+      "published": "2026-05-29",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-nhb-2023",
+      "title": "Finanz Informatik Nachhaltigkeitsbericht 2023",
+      "publisher": "Finanz Informatik GmbH & Co. KG",
+      "url": "https://www.f-i.de/de/ngsite/content/download/2374/40944",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-gesellschaftsstruktur",
+      "title": "Das sind wir – Gesellschaftsstruktur",
+      "publisher": "Finanz Informatik GmbH & Co. KG",
+      "url": "https://www.f-i.de/de/unternehmen/das-sind-wir",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-gb-2008",
+      "title": "Finanz Informatik Geschäftsbericht 2008",
+      "publisher": "Finanz Informatik GmbH & Co. KG",
+      "url": "https://www.f-i.de/content/download/76716/994150/file/FI_Geschaeftsbericht_2008.pdf",
+      "version": "2008-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-muenchen-2025",
+      "title": "Finanzdaten- und Beteiligungsbericht 2025 der Landeshauptstadt München",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://stadt.muenchen.de/dam/jcr%3A4e43688b-63f1-48db-99ba-d6076048d38f/WEB_FDB_2022_final_V2.pdf",
+      "version": "2025-06-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-fi-muenchen-2026",
+      "title": "Finanzdaten- und Beteiligungsbericht 2026 der Landeshauptstadt München",
+      "publisher": "Landeshauptstadt München",
+      "url": "https://stadt.muenchen.de/dam/jcr%3Ad8bba180-ed08-4ac6-9be0-5b74db5b9e73/FDB_2026_Internet.pdf",
+      "version": "2026-06-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
       "to": null
     }
   ],
@@ -400,6 +466,445 @@
         ]
       },
       "structure": "vollständig"
+    },
+    {
+      "id": "finanz-informatik",
+      "short": "Finanz Informatik",
+      "name": "Finanz Informatik GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 62 (PDF-S. 62) · Impressum",
+          "extract": "Finanz Informatik GmbH & Co. KG Theodor-Heuss-Allee 90 D 60486 Frankfurt a. M. Amtsgericht Frankfurt a. M. HRA 30059",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Finanz Informatik GmbH & Co. KG, Frankfurt am Main 4) · 7,85",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 61 (PDF-S. 61) · Konzern-Bilanz · Passiva in Euro · 31.12.2025",
+          "extract": "Kapitalanteile der Kommanditisten · 84.770.592,11",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-fi-gesellschaftsstruktur",
+          "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · Sparkassen- und Giroverband Hessen-Thüringen, Frankfurt/Erfurt · SBG Bayern mbH & Co. KG. · Sparkassenverband Rheinland-Pfalz, Mainz · BSK 1818 AG · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Ostdeutscher Sparkassenverband, Berlin · Sparkassenverband Niedersachsen, Hannover · Rheinischer Sparkassen- und Giroverband, Düsseldorf · Sparkassenverband Saar, Saarbrücken · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-fi-nhb-2023",
+          "location": "PDF-S. 7 · Unsere Gesellschafter",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · IZB SOFT Verwaltungs-GmbH & Co. KG, München · Landesbank Berlin AG, Berlin · Ostdeutscher Sparkassenverband, Berlin · Rheinischer Sparkassen- und Giroverband, Düsseldorf · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassen- und Giroverband Hessen-Thüringen · Sparkassen- und Giroverband Rheinland-Pfalz, Mainz · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Sparkassenverband Niedersachsen, Hannover · Sparkassenverband Saar, Saarbrücken · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2023-12-31"
+        },
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 62 (PDF-S. 62) · Impressum",
+          "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-fi-jb-2025",
+            "location": "S. 62 (PDF-S. 62) · Impressum",
+            "extract": "Finanz Informatik GmbH & Co. KG Theodor-Heuss-Allee 90 D 60486 Frankfurt a. M. Amtsgericht Frankfurt a. M. HRA 30059",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik GmbH & Co. KG, Frankfurt am Main 4) · 7,85",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "verbund-fi-jb-2025",
+            "location": "S. 62 (PDF-S. 62) · Impressum",
+            "extract": "Finanz Informatik GmbH & Co. KG Theodor-Heuss-Allee 90 D 60486 Frankfurt a. M. Amtsgericht Frankfurt a. M. HRA 30059",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik GmbH & Co. KG, Frankfurt am Main 4) · 7,85",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Zentraler IT-Dienstleister der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 105 · Bedeutende Verträge",
+            "extract": "Die Finanz Informatik ist der gemeinsame IT-Dienstleister der Sparkassen, an dem mittelbar alle deutschen Sparkassen beteiligt sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finanz-informatik-verwaltung",
+      "short": "FI Verwaltung",
+      "name": "Finanz Informatik Verwaltungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 62 (PDF-S. 62) · Impressum",
+          "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main 4) · 6,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-fi-gesellschaftsstruktur",
+          "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+          "extract": "Bei der Finanz Informatik Verwaltungsgesellschaft mbH sind neben obigen Institutionen der Sparkassenverband Baden-Württemberg (anstelle der SI-BW Beteiligungsgesellschaft mbH & Co. KG) und der Sparkassenverband Bayern (anstelle der SBG Bayern mbH & Co. KG.) Gesellschafter.",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-fi-gb-2008",
+          "location": "S. 76 (PDF-S. 76) · Gesellschaftsdaten · Gesellschafter",
+          "extract": "Bei der Finanz Informatik Verwaltungsgesellschaft mbH sind neben obigen Institutionen der Sparkassenverband Baden-Württemberg (anstelle der SI-BW Beteiligungsgesellschaft mbH & Co. KG) und der Sparkassenverband Bayern (anstelle der IZB SOFTVerwaltungs-GmbH & Co. KG) Gesellschafter.",
+          "asOf": "2008-12-31"
+        },
+        {
+          "source": "verbund-fi-gesellschaftsstruktur",
+          "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · Sparkassen- und Giroverband Hessen-Thüringen, Frankfurt/Erfurt · SBG Bayern mbH & Co. KG. · Sparkassenverband Rheinland-Pfalz, Mainz · BSK 1818 AG · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Ostdeutscher Sparkassenverband, Berlin · Sparkassenverband Niedersachsen, Hannover · Rheinischer Sparkassen- und Giroverband, Düsseldorf · Sparkassenverband Saar, Saarbrücken · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-fi-jb-2025",
+            "location": "S. 62 (PDF-S. 62) · Impressum",
+            "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main 4) · 6,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "verbund-fi-jb-2025",
+            "location": "S. 62 (PDF-S. 62) · Impressum",
+            "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main 4) · 6,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin der Finanz Informatik GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-fi-jb-2025",
+            "location": "S. 62 (PDF-S. 62) · Impressum",
+            "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "8160000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital der Gesellschaft",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbg-bayern-kg",
+      "short": "SBG Bayern",
+      "name": "SBG Bayern mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 9 · Ziffer 15",
+          "extract": "SBG Verwaltungs-GmbH & Co. KG, München (vormals IZB SOFT Verwaltungs-GmbH & Co. KG, München)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-abmil-2025",
+          "location": "PDF-S. 12 · Beteiligungen",
+          "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,93",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-fi-muenchen-2025",
+          "location": "PDF-S. 402 · Stadtsparkasse München · Beteiligungen",
+          "extract": "IZB Soft Verwaltungs-GmbH & Co. KG · 141 Tsd. € · 8,42 %",
+          "asOf": "2025-06-30"
+        },
+        {
+          "source": "verbund-fi-muenchen-2026",
+          "location": "PDF-S. 423 · Stadtsparkasse München · Beteiligungen",
+          "extract": "SBG Bayern mbH & Co. KG · 141 Tsd. € · 8,42 %",
+          "asOf": "2026-06-30"
+        },
+        {
+          "source": "verbund-fi-gesellschaftsstruktur",
+          "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · Sparkassen- und Giroverband Hessen-Thüringen, Frankfurt/Erfurt · SBG Bayern mbH & Co. KG. · Sparkassenverband Rheinland-Pfalz, Mainz · BSK 1818 AG · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Ostdeutscher Sparkassenverband, Berlin · Sparkassenverband Niedersachsen, Hannover · Rheinischer Sparkassen- und Giroverband, Düsseldorf · Sparkassenverband Saar, Saarbrücken · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-fi-nhb-2023",
+          "location": "PDF-S. 7 · Unsere Gesellschafter",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · IZB SOFT Verwaltungs-GmbH & Co. KG, München · Landesbank Berlin AG, Berlin · Ostdeutscher Sparkassenverband, Berlin · Rheinischer Sparkassen- und Giroverband, Düsseldorf · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassen- und Giroverband Hessen-Thüringen · Sparkassen- und Giroverband Rheinland-Pfalz, Mainz · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Sparkassenverband Niedersachsen, Hannover · Sparkassenverband Saar, Saarbrücken · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Ziffer 15",
+            "extract": "SBG Verwaltungs-GmbH & Co. KG, München (vormals IZB SOFT Verwaltungs-GmbH & Co. KG, München)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 12 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,93",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Ziffer 15",
+            "extract": "SBG Verwaltungs-GmbH & Co. KG, München (vormals IZB SOFT Verwaltungs-GmbH & Co. KG, München)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 12 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,93",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "aliases": [
+        "IZB SOFT Verwaltungs-GmbH & Co. KG",
+        "SBG Verwaltungs-GmbH & Co. KG"
+      ]
+    },
+    {
+      "id": "sbg-bayern-verwaltung",
+      "short": "SBG Bayern Verwaltung",
+      "name": "SBG Bayern - Verwaltungs-GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig",
+      "capital": {
+        "value": "2605000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital der Gesellschaft",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "aliases": ["IZB Soft Verwaltungs-GmbH"]
+    },
+    {
+      "id": "si-bw-kg",
+      "short": "SI-BW",
+      "name": "SI-BW Beteiligungsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · 2024",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 61 · Weitere finanzielle Beteiligungen",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · SVL · 2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-fi-gesellschaftsstruktur",
+          "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · Sparkassen- und Giroverband Hessen-Thüringen, Frankfurt/Erfurt · SBG Bayern mbH & Co. KG. · Sparkassenverband Rheinland-Pfalz, Mainz · BSK 1818 AG · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Ostdeutscher Sparkassenverband, Berlin · Sparkassenverband Niedersachsen, Hannover · Rheinischer Sparkassen- und Giroverband, Düsseldorf · Sparkassenverband Saar, Saarbrücken · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-fi-nhb-2023",
+          "location": "PDF-S. 7 · Unsere Gesellschafter",
+          "extract": "Hanseatischer Sparkassen- und Giroverband, Hamburg · IZB SOFT Verwaltungs-GmbH & Co. KG, München · Landesbank Berlin AG, Berlin · Ostdeutscher Sparkassenverband, Berlin · Rheinischer Sparkassen- und Giroverband, Düsseldorf · SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · Sparkassen- und Giroverband Hessen-Thüringen · Sparkassen- und Giroverband Rheinland-Pfalz, Mainz · Sparkassen- und Giroverband für Schleswig-Holstein, Kiel · Sparkassenverband Niedersachsen, Hannover · Sparkassenverband Saar, Saarbrücken · Sparkassenverband Westfalen-Lippe, Münster",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -840,6 +1345,251 @@
         ]
       },
       "open": "Vollständige Quote des HSGV und sonstige Unterbeteiligungen am Stammkapital offen."
+    },
+    {
+      "id": "bsk1818-finanz-informatik",
+      "source": "bsk1818",
+      "target": "finanz-informatik",
+      "context": [],
+      "quote": {
+        "value": 785,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik GmbH & Co. KG, Frankfurt am Main 4) · 7,85",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-finanz-informatik-verwaltung",
+      "source": "bsk1818",
+      "target": "finanz-informatik-verwaltung",
+      "context": [],
+      "quote": {
+        "value": 600,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main 4) · 6,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-finanz-informatik-verwaltung",
+      "source": "svb",
+      "target": "finanz-informatik-verwaltung",
+      "context": [],
+      "quote": {
+        "value": 2500,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-finanz-informatik",
+      "source": "hsgv",
+      "target": "finanz-informatik",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe. Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH und der Finanz Informatik GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Verband hält für seine Mitgliedssparkassen; eigene unmittelbare Quote offen.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe. Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH und der Finanz Informatik GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Keine bezifferte unmittelbare HSGV-Kapitalquote zum Stichtag."
+    },
+    {
+      "id": "svb-sbg-bayern-verwaltung",
+      "source": "svb",
+      "target": "sbg-bayern-verwaltung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-si-bw-kg",
+      "source": "lbbw",
+      "target": "si-bw-kg",
+      "context": [],
+      "quote": {
+        "value": 400,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-leben-si-bw-kg",
+      "source": "sv-leben",
+      "target": "si-bw-kg",
+      "context": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 61 · Weitere finanzielle Beteiligungen",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · SVL · 2024",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · 2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg-sbg-bayern-kg",
+      "source": "sparkasse-aschaffenburg-miltenberg",
+      "target": "sbg-bayern-kg",
+      "context": [],
+      "quote": {
+        "value": 293,
+        "evidence": [
+          {
+            "source": "by-abmil-2025",
+            "location": "PDF-S. 12 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,93",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ansbach-sbg-bayern-kg",
+      "source": "sparkasse-ansbach",
+      "target": "sbg-bayern-kg",
+      "context": [],
+      "quote": {
+        "value": 200,
+        "evidence": [
+          {
+            "source": "by-ans-2025",
+            "location": "PDF-S. 12 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-forchheim-sbg-bayern-kg",
+      "source": "sparkasse-forchheim",
+      "target": "sbg-bayern-kg",
+      "context": [],
+      "quote": {
+        "value": 70,
+        "evidence": [
+          {
+            "source": "by-fo-2025",
+            "location": "PDF-S. 9 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 0,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen-sbg-bayern-kg",
+      "source": "sparkasse-neu-ulm-illertissen",
+      "target": "sbg-bayern-kg",
+      "context": [],
+      "quote": {
+        "value": 120,
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "PDF-S. 12 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 1,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued-sbg-bayern-kg",
+      "source": "sparkasse-mittelfranken-sued",
+      "target": "sbg-bayern-kg",
+      "context": [
+        {
+          "source": "by-mfs-2025",
+          "location": "PDF-S. 13 · Beteiligungen",
+          "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,686",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-mfs-2025",
+            "location": "PDF-S. 13 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,686",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "2,686 % veröffentlicht; mehr als zwei Nachkommastellen, keine gerundete Ersatzquote.",
+        "evidence": [
+          {
+            "source": "by-mfs-2025",
+            "location": "PDF-S. 13 · Beteiligungen",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München · 2,686",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die exakte publizierte Quote 2,686 % steht im Beleg; numerisches Quotenfeld kann sie nicht exakt abbilden."
     }
   ],
   "coverage": [
@@ -929,6 +1679,84 @@
           "source": "verbund-deka-satzung-2021",
           "location": "§ 2 Abs. 1 · PDF-S. 1",
           "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Finanz Informatik und Eigentümergesellschaften",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Finanz Informatik Jahresbericht 2025, SVB Jahresabschluss 2025, BSK 1818 AG Anteilsbesitzliste 2025, HSGV 2025 und historische/aktuelle publizierte 12er-Gesellschaftergliederung",
+      "reason": "KG und Verwaltungsgesellschaft sowie SBG Bayern KG/Verwaltungs-GmbH und SI-BW KG identifiziert. BSK, SVB, HSGV, einzelne bayerische Sparkassen, LBBW und SV Leben stichtagsbelegt. Die benannte regionale 12er-Struktur aus früheren und späteren Datenständen ist Kontext; genaue direkte Anteilseigner am Stichtag und Festkapital der KG sind teilweise offen. Komplementärstellung ohne wirtschaftliche Kapitalquote.",
+      "institutions": [
+        "finanz-informatik",
+        "finanz-informatik-verwaltung",
+        "sbg-bayern-kg",
+        "sbg-bayern-verwaltung",
+        "si-bw-kg"
+      ],
+      "evidence": [
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 62 (PDF-S. 62) · Impressum",
+          "extract": "Finanz Informatik GmbH & Co. KG Theodor-Heuss-Allee 90 D 60486 Frankfurt a. M. Amtsgericht Frankfurt a. M. HRA 30059",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 62 (PDF-S. 62) · Impressum",
+          "extract": "Persönlich haftende Gesellschafterin: Finanz Informatik Verwaltungsgesellschaft mbH Sitz: Frankfurt a. M. Amtsgericht Frankfurt a. M. HRB 52289",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-fi-jb-2025",
+          "location": "S. 61 (PDF-S. 61) · Konzern-Bilanz · Passiva in Euro · 31.12.2025",
+          "extract": "Kapitalanteile der Kommanditisten · 84.770.592,11",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Finanz Informatik GmbH & Co. KG, Frankfurt am Main 4) · 7,85",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main 4) · 6,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "Finanz Informatik Verwaltungsgesellschaft mbH, Frankfurt am Main · 81.600,00 · 25,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+          "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe. Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH und der Finanz Informatik GmbH & Co. KG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SBG Bayern - Verwaltungs-GmbH, München (ehemals IZB Soft Verwaltungs-GmbH) · 26.050,00 · 100,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart · 0,50 · 2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil",
+          "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG29 · Stuttgart · 4,00",
           "asOf": "2025-12-31"
         }
       ]
