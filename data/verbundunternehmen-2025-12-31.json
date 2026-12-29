@@ -421,6 +421,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "verbund-hcob-finanzbericht-2025",
+      "title": "Hamburg Commercial Bank Finanzbericht 2025 (Einzelabschluss)",
+      "publisher": "Hamburg Commercial Bank AG",
+      "url": "https://www.hcob-bank.com/media/finanzbericht-2025/",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2644,6 +2655,12 @@
           "location": "PDF-S. 49 · Anteilsbesitz · Nr. 211",
           "extract": "211 RSU GmbH & Co. KG29 · München · 18,80 · EUR · 12.236,92 · 1.376,21",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 21",
+          "extract": "RSU GmbH & Co KG, München · 13,60 · 13,60 · EUR · 12.236.921,52 · 1.376.211,67",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [
@@ -3105,6 +3122,50 @@
         ]
       },
       "structure": "vollständig"
+    },
+    {
+      "id": "hcob",
+      "short": "HCOB",
+      "name": "Hamburg Commercial Bank AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 301 · Bestätigungsvermerk",
+          "extract": "Jahresabschluss der Hamburg Commercial Bank AG, Hamburg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 3 · Profil",
+          "extract": "Die Hamburg Commercial Bank (HCOB) hat ihren Hauptsitz in Hamburg und ist in der Rechtsform einer Aktiengesellschaft (AG) organisiert.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 3 · Profil",
+            "extract": "Die Hamburg Commercial Bank (HCOB) hat ihren Hauptsitz in Hamburg und ist in der Rechtsform einer Aktiengesellschaft (AG) organisiert.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 3 · Profil",
+            "extract": "Die Hamburg Commercial Bank (HCOB) hat ihren Hauptsitz in Hamburg und ist in der Rechtsform einer Aktiengesellschaft (AG) organisiert.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "nicht erfasst"
     }
   ],
   "relationships": [
@@ -5753,6 +5814,48 @@
         ]
       },
       "open": "Die aktuelle Eigendarstellung nennt die persönlich haftende Gesellschafterin; taggenaue Stichtagsquelle nicht ausdrücklich."
+    },
+    {
+      "id": "hcob-rsu",
+      "source": "hcob",
+      "target": "rsu",
+      "context": [
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 275 · Anhang 2025 · Sonstige Angaben · Beteiligungen",
+          "extract": "Die folgende Aufstellung enthält Angaben zu den Unternehmen, gegenüber denen die Hamburg Commercial Bank AG unmittelbar oder mittelbar eine Beteiligung hält:",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 276 · Fußnote 1",
+          "extract": "Mittelbar gehalten",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "quote": {
+        "value": 1360,
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 21",
+            "extract": "RSU GmbH & Co KG, München · 13,60 · 13,60 · EUR · 12.236.921,52 · 1.376.211,67",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 275 · Anhang 2025 · Sonstige Angaben · Beteiligungen",
+            "extract": "Die folgende Aufstellung enthält Angaben zu den Unternehmen, gegenüber denen die Hamburg Commercial Bank AG unmittelbar oder mittelbar eine Beteiligung hält:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 276 · Fußnote 1",
+            "extract": "Mittelbar gehalten",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -6391,7 +6494,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Eigene Unternehmensprofile und Jahresabschlüsse 2025 der beteiligten Institute; S-CountryDesk-Liste Stand 01.01.2026",
-      "reason": "RSU vier exakte aktuelle Halterquoten, weitere Identitäten aus späteren Logos nur Kontext. S-CountryDesk drei unmittelbare Quoten, 26er-Liste vom Folgetag ohne Rückdatierung. Abweichende Stimmanteile und gruppenbezogene Werte nicht als Kapitalquoten verwendet.",
+      "reason": "RSU fünf aktuelle unmittelbare Halterquoten (zusammen 76,20 %), drei weitere Identitäten aus späteren Logos nur Kontext. S-CountryDesk drei unmittelbare Quoten, 26er-Liste vom Folgetag ohne Rückdatierung. Abweichende Stimmanteile und gruppenbezogene Werte nicht als Kapitalquoten verwendet.",
       "institutions": [
         "rsu",
         "s-countrydesk",
@@ -6399,7 +6502,8 @@
         "helaba",
         "lbbw",
         "bayernlb",
-        "frankfurter-sparkasse"
+        "frankfurter-sparkasse",
+        "hcob"
       ],
       "evidence": [
         {
@@ -6449,6 +6553,24 @@
           "location": "Gesellschafter · Stand der Liste: 01.01.2026 (Transkription)",
           "extract": "Sparkasse Aachen · Deutsche Leasing AG · BSK 1818 AG (ehm. Landesbank Berlin) · Sparkasse Bielefeld · S-International Niedersachsen Bremen · Deutsche Factoring Bank · Sparkasse Dortmund · Stadtsparkasse Düsseldorf · Sparkasse Essen · S-International Rhein-Ruhr · Frankfurter Sparkasse · Helaba - Landesbank Hessen Thüringen · Hamburger Sparkasse AG · Sparkasse Hannover · Kreissparkasse Köln · Sparkasse KölnBonn · Stadt- und Kreissparkasse Leipzig · S-International Südwest · S-International Bayern Süd · Sparkasse Münsterland Ost · S-International Nordbayern · Sparkasse Osnabrück · Sparkasse Pforzheim Calw · Sparkasse Saarbrücken · S-International BWS · Nassauische Sparkasse",
           "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 21",
+          "extract": "RSU GmbH & Co KG, München · 13,60 · 13,60 · EUR · 12.236.921,52 · 1.376.211,67",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 275 · Anhang 2025 · Sonstige Angaben · Beteiligungen",
+          "extract": "Die folgende Aufstellung enthält Angaben zu den Unternehmen, gegenüber denen die Hamburg Commercial Bank AG unmittelbar oder mittelbar eine Beteiligung hält:",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "PDF-S. 276 · Fußnote 1",
+          "extract": "Mittelbar gehalten",
+          "asOf": "2025-12-31"
         }
       ]
     },
