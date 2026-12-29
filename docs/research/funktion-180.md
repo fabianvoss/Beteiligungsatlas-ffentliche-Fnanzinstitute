@@ -1,0 +1,284 @@
+# Funktionsbeschreibungen der Institutionen (#180)
+
+## Abgrenzung und Arbeitsplan
+
+Bestandsabgleich am exakten Stand `4b4fce6f9b8b351a3617a829647c93af697f4808` des Entwurfs #179: 31 JSON-Fragmente, 2.225 rohe Institutionen einschließlich neun mehrfach geführter historischer bzw. ersetzter Profile, 2.216 eindeutige Institutionen. Die Nachfolgerprofile im aktuellen Modell sind maßgeblich; historische Profile werden nicht geändert. Die 19 zusätzlichen Institutionen aus #43 sind mitgezählt, auch wenn dieses Paket noch nicht aktiviert wird.
+
+Alle 226 in #180 genannten Kurznamen sind eindeutig ihren IDs zugeordnet. 223 haben kein Funktionsfeld; drei SRV-Profile haben bereits kurze Funktionswerte, aber leere Nachweislisten. Ihre Werte werden nur mit tragfähigen Belegen bestätigt oder berichtigt. Zwölf vorhandene Funktionswerte sind dem Auftrag entsprechend vor dem ersten Semikolon zu kürzen. Im nach #180 fortgeschrittenen Datenbestand kommen sieben analoge, noch nicht beschriebene Finanz-/Verbundinstitutionen aus #43 hinzu (in der Tabelle ausdrücklich markiert). Die übrigen aufgrund Art/Name ausgenommenen Kommunen, Länder, Sparkassen und Sparkassenzweckverbände werden nicht bearbeitet; der Bund und die Europäische Union sind hier als selbst erklärende öffentliche bzw. supranationale Ebenen keine zusätzlichen Finanz-/Verbundinstitutionen.
+
+Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlich der drei unbelegten SRV-Werte), sieben zusätzliche und zwölf zu kürzende. Je Paket Erfassung, unabhängige Belegprüfung und Einarbeitung; keine Karten-, Profiloberflächen-, Schema- oder Aktivierungsänderung. Bei den Belegen gilt die tatsächliche Dokumentfassung. Die kurz gefassten Aussagen nennen ausschließlich belegbare Aufgaben des jeweiligen Rechtsträgers, nach Möglichkeit unter 90 Zeichen vor dem ersten Semikolon.
+
+## Paketmanifest
+
+| Paket | Umfang                                    | Zahl |
+| ----- | ----------------------------------------- | ---: |
+| P1    | Bürgschaftsbanken und BGG                 |   12 |
+| P2    | Übrige Banken einschließlich Förderbanken |   17 |
+| P3    | Versicherer                               |   12 |
+| P4    | Versicherer                               |   12 |
+| P5    | Versicherer                               |   12 |
+| P6    | Versicherer                               |   12 |
+| P7    | Gesellschaften                            |   15 |
+| P8    | Gesellschaften                            |   15 |
+| P9    | Gesellschaften                            |   15 |
+| P10   | Gesellschaften                            |   15 |
+| P11   | Gesellschaften                            |   15 |
+| P12   | Gesellschaften                            |   15 |
+| P13   | Gesellschaften                            |   15 |
+| P14   | Gesellschaften                            |   15 |
+| P15   | Gesellschaften                            |   15 |
+| P16   | Verbände (ausdrücklich benannte)          |   16 |
+| P17   | Stiftungen und unselbstständige Einheiten |    5 |
+| P18   | Bestehende längere Funktionssätze         |   12 |
+
+| Paket | ID                                                    | Kurzname                                   | Fragment                                        | Stand               |
+| ----- | ----------------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | ------------------- |
+| P1    | `bgg-bayern`                                          | BGG Bayern                                 | `data/bayern-2025-12-31.json`                   | offen               |
+| P1    | `buergschaftsbank-baden-wuerttemberg`                 | Bürgschaftsbank Baden-Württemberg          | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P1    | `buergschaftsbank-bayern`                             | Bürgschaftsbank Bayern                     | `data/bayern-2025-12-31.json`                   | offen               |
+| P1    | `buergschaftsbank-berlin`                             | Bürgschaftsbank Berlin                     | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P1    | `buergschaftsbank-brandenburg`                        | Bürgschaftsbank Brandenburg                | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P1    | `buergschaftsbank-hessen`                             | Bürgschaftsbank Hessen                     | `data/hessen-2025-12-31.json`                   | offen               |
+| P1    | `buergschaftsbank-mv`                                 | Bürgschaftsbank MV                         | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P1    | `buergschaftsbank-niedersachsen`                      | Bürgschaftsbank Niedersachsen              | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P1    | `buergschaftsbank-rheinland-pfalz`                    | Bürgschaftsbank Rheinland-Pfalz            | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P1    | `buergschaftsbank-sachsen-anhalt`                     | Bürgschaftsbank Sachsen-Anhalt             | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P1    | `buergschaftsbank-schleswig-holstein`                 | Bürgschaftsbank Schleswig-Holstein         | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P1    | `buergschaftsbank-thueringen`                         | Bürgschaftsbank Thüringen                  | `data/thueringen-2025-12-31.json`               | offen               |
+| P2    | `aka`                                                 | AKA                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P2    | `dekabank`                                            | DekaBank                                   | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P2    | `deutsche-factoring-bank`                             | Deutsche Factoring Bank                    | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P2    | `dkb`                                                 | DKB                                        | `data/bayern-2025-12-31.json`                   | offen               |
+| P2    | `deutsche-leasing-finance`                            | DL Finance                                 | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P2    | `fbg-deutschland`                                     | Frankfurter Bankgesellschaft (Deutschland) | `data/hessen-2025-12-31.json`                   | offen               |
+| P2    | `fbg-schweiz`                                         | Frankfurter Bankgesellschaft (Schweiz)     | `data/hessen-2025-12-31.json`                   | offen               |
+| P2    | `hcob`                                                | HCOB                                       | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P2    | `ibsh`                                                | IB.SH                                      | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P2    | `ibb`                                                 | IBB                                        | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P2    | `nrw-bank`                                            | NRW.BANK                                   | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P2    | `olb`                                                 | OLB                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P2    | `sab`                                                 | SAB                                        | `data/sachsen-2025-12-31.json`                  | offen               |
+| P2    | `sikb`                                                | SIKB                                       | `data/saarland-2025-12-31.json`                 | offen               |
+| P2    | `eib`                                                 | EIB                                        | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P2    | `unicredit-bank-gmbh`                                 | UniCredit Bank                             | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P2    | `deutsche-bank-ag`                                    | Deutsche Bank                              | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P3    | `bavariadirekt`                                       | BavariaDirekt                              | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `bayerische-beamtenkrankenkasse`                      | Bayerische Beamtenkrankenkasse             | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `bayerische-landesbrandversicherung`                  | Bayerische Landesbrandversicherung         | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `bayerischer-versicherungsverband`                    | Bayerischer Versicherungsverband           | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `union-krankenversicherung`                           | UKV                                        | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `union-reiseversicherung`                             | URV                                        | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `vkb-konzern-rueck`                                   | VKB Konzern-Rück                           | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `vkb-pensionskasse`                                   | VKB Pensionskasse                          | `data/bayern-2025-12-31.json`                   | offen               |
+| P3    | `feuersozietaet-bb`                                   | Feuersozietät Berlin Brandenburg           | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P3    | `vkb`                                                 | Versicherungskammer Bayern                 | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P3    | `neue-leben-pensionskasse`                            | neue leben Pensionskasse                   | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P3    | `provinzial-holding`                                  | Provinzial Holding AG                      | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P4    | `provinzial-versicherung`                             | Provinzial Versicherung AG                 | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P4    | `saarland-feuerversicherung`                          | SAARLAND Feuerversicherung AG              | `data/saarland-2025-12-31.json`                 | offen               |
+| P4    | `bayern-versicherung-leben`                           | Bayern-Versicherung Leben                  | `data/sachsen-2025-12-31.json`                  | offen               |
+| P4    | `sv-sachsen-allgemeine`                               | Sparkassen-Versicherung Sachsen Allgemeine | `data/sachsen-2025-12-31.json`                  | offen               |
+| P4    | `sv-sachsen-leben`                                    | Sparkassen-Versicherung Sachsen Leben      | `data/sachsen-2025-12-31.json`                  | offen               |
+| P4    | `sv-holding-stuttgart`                                | SV Holding Stuttgart                       | `data/sachsen-2025-12-31.json`                  | offen               |
+| P4    | `sv-pojistovna`                                       | SV pojišťovna                              | `data/sachsen-2025-12-31.json`                  | offen               |
+| P4    | `provinzial-lebensversicherung`                       | Provinzial Lebensversicherung              | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P4    | `provinzial-nord-brandkasse`                          | Provinzial Nord Brandkasse                 | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P4    | `sv-gebaeude`                                         | SV Gebäudeversicherung                     | `data/thueringen-2025-12-31.json`               | offen               |
+| P4    | `sv-leben`                                            | SV Lebensversicherung                      | `data/thueringen-2025-12-31.json`               | offen               |
+| P4    | `badische-rechtsschutzversicherung`                   | Badische Rechtsschutz                      | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `bgv-versicherung`                                    | BGV-Versicherung                           | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `deutsche-assistance-versicherung`                    | Deutsche Assistance                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `deutsche-rueck-schweiz`                              | DR Swiss                                   | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `gvv-direktversicherung`                              | GVV Direkt                                 | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `gvv-kommunalversicherung`                            | GVV Kommunal                               | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `neue-leben-leben`                                    | neue leben Leben                           | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `neue-leben-unfall`                                   | neue leben Unfall                          | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `oberoesterreichische-versicherung`                   | OÖ Versicherung                            | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `sparkassen-pensionskasse`                            | Sparkassen Pensionskasse                   | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `sv-rueckversicherung`                                | SV Rück                                    | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P5    | `alte-oldenburger-kranken`                            | ALTE OLDENBURGER Kranken                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P5    | `alte-oldenburger-vvag`                               | ALTE OLDENBURGER VVaG                      | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `landschaftliche-brandkasse-hannover`                 | Brandkasse Hannover                        | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `deutsche-rueck`                                      | Deutsche Rück                              | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `oldenburgische-landesbrandkasse`                     | Landesbrandkasse Oldenburg                 | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `oeffentliche-leben-oldenburg`                        | Öffentliche Leben Oldenburg                | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `oerag`                                               | ÖRAG                                       | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `oesa-feuer`                                          | ÖSA Feuer                                  | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `oesa-leben`                                          | ÖSA Leben                                  | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `ostfriesische-brandkasse`                            | Ostfriesische Brandkasse                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `provinzial-kranken-hannover`                         | Provinzial Kranken Hannover                | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `provinzial-leben-hannover`                           | Provinzial Leben Hannover                  | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `provinzial-pensionskasse-hannover`                   | Provinzial Pensionskasse                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P6    | `voev-rueck`                                          | VöV Rück                                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P7    | `kgg-allgemein-baden-wuerttemberg`                    | KGG allgemein BW                           | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `kgg-freie-berufe-baden-wuerttemberg`                 | KGG Freie Berufe BW                        | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `kgg-gartenbau-baden-wuerttemberg`                    | KGG Gartenbau BW                           | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `kgg-handel-baden-wuerttemberg`                       | KGG Handel BW                              | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `kgg-handwerk-baden-wuerttemberg`                     | KGG Handwerk BW                            | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `kgg-industrie-baden-wuerttemberg`                    | KGG Industrie, Verkehr, Gastgewerbe BW     | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `mbg-baden-wuerttemberg`                              | MBG Baden-Württemberg                      | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-1`                   | SVB Nr. 1                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-10`                  | SVB Nr. 10                                 | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-2`                   | SVB Nr. 2                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-3`                   | SVB Nr. 3                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-4`                   | SVB Nr. 4                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-5`                   | SVB Nr. 5                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-6`                   | SVB Nr. 6                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P7    | `svb-versicherungsbeteiligung-nr-7`                   | SVB Nr. 7                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P8    | `svb-versicherungsbeteiligung-nr-8`                   | SVB Nr. 8                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P8    | `svb-versicherungsbeteiligung-nr-9`                   | SVB Nr. 9                                  | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
+| P8    | `baybg`                                               | BayBG                                      | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `kgg-gartenbau-bayern`                                | KGG Gartenbau Bayern                       | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `kgg-handel-bayern`                                   | KGG Handel Bayern                          | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `kgg-handwerk-bayern`                                 | KGG Handwerk Bayern                        | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `kgg-hoga-bayern`                                     | KGG HoGa Bayern                            | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `vkb-rechtsschutz-service`                            | VKB Rechtsschutz Service                   | `data/bayern-2025-12-31.json`                   | offen               |
+| P8    | `bg-sparkassen-brandenburg`                           | BG Brandenburger Sparkassen                | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P8    | `mbg-berlin-brandenburg`                              | MBG Berlin-Brandenburg                     | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
+| P8    | `finanzholding-sparkasse-bremen`                      | Finanzholding der Sparkasse in Bremen      | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P8    | `freie-sparkassen-beteiligungsgesellschaft`           | Freie Sparkassen Beteiligungsges.          | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P8    | `haspa-finanzholding`                                 | HASPA Finanzholding                        | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P8    | `mbg-hamburg`                                         | MBG Hamburg                                | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P8    | `neue-leben-holding`                                  | neue leben Holding AG                      | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P9    | `wfb-bremen`                                          | WFB Bremen                                 | `data/bremen-hamburg-2025-12-31.json`           | offen               |
+| P9    | `mbg-niedersachsen`                                   | MBG Niedersachsen                          | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P9    | `nlg-niedersaechsische-landgesellschaft`              | NLG                                        | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P9    | `procredit-holding`                                   | ProCredit Holding                          | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P9    | `true-sale-international`                             | TSI                                        | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P9    | `hanbg`                                               | HanBG                                      | `data/hanbg-2025-12-31.json`                    | offen               |
+| P9    | `fbg-holding`                                         | Frankfurter Bankgesellschaft Holding       | `data/hessen-2025-12-31.json`                   | offen               |
+| P9    | `htsd`                                                | HTSD                                       | `data/hessen-2025-12-31.json`                   | offen               |
+| P9    | `mbg-hessen`                                          | MBG H                                      | `data/hessen-2025-12-31.json`                   | offen               |
+| P9    | `s-international-mittelhessen`                        | S-International Mittelhessen               | `data/hessen-2025-12-31.json`                   | offen               |
+| P9    | `sparkassen-marktservice`                             | Sparkassen-Marktservice                    | `data/hessen-2025-12-31.json`                   | offen               |
+| P9    | `austria-beteiligung`                                 | Austria Beteiligung                        | `data/lbbw-2025-12-31.json`                     | offen               |
+| P9    | `bwk`                                                 | BWK                                        | `data/lbbw-2025-12-31.json`                     | offen               |
+| P9    | `lbbw-berlin-beteiligungs-ag`                         | LBBW Berlin Beteiligungs-AG                | `data/lbbw-2025-12-31.json`                     | offen               |
+| P9    | `mbg-mv`                                              | MBG MV                                     | `data/mecklenburg-vorpommern-2025-12-31.json`   | offen               |
+| P10   | `provinzial-nord-brandkasse-beteiligungsgesellschaft` | PNB Beteiligung                            | `data/mecklenburg-vorpommern-2025-12-31.json`   | offen               |
+| P10   | `servicegesellschaft-foerderbanken`                   | FöServ                                     | `data/nbank-2025-12-31.json`                    | offen               |
+| P10   | `fl-finanz-leasing`                                   | FL Finanz-Leasing                          | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P10   | `glb-ohg`                                             | GLB                                        | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P10   | `nbv`                                                 | NBV Beteiligungs-GmbH                      | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P10   | `voeb-immobilienanalyse`                              | VÖB-ImmobilienAnalyse                      | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P10   | `fib-rheinland-pfalz`                                 | FIB                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `mbg-rheinland-pfalz`                                 | MBG Rheinland-Pfalz                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `s-ifg`                                               | S-IFG                                      | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `sparkasse-trier-beteiligungsgesellschaft`            | Sparkasse Trier Beteiligungsgesellschaft   | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `tbg-technologie-beteiligung`                         | tbg                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `vc-rhein-neckar`                                     | VC RN                                      | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `vc-suedpfalz`                                        | VcS                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `vc-vorderpfalz`                                      | VcV                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P10   | `vc-mittelrhein`                                      | VMU                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P11   | `vc-region-trier`                                     | VRT                                        | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
+| P11   | `buergschaftsbank-saarland`                           | BBS Saarland                               | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `kbg-saarland`                                        | KBG Saarland                               | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `qards`                                               | qards                                      | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `s-international-saar-pfalz`                          | S-International Saar Pfalz                 | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `sparkassen-sikb-beteiligung`                         | S/SIKB Beteiligung                         | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `sparkassenfoerderungsgesellschaft-saar`              | Sparkassenförderung Saar                   | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `swg-saarland`                                        | SWG Saarland                               | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `vbg`                                                 | VBG                                        | `data/saarland-2025-12-31.json`                 | offen               |
+| P11   | `sparkassen-srv`                                      | Sparkassen SRV                             | `data/saarlb-2025-12-31.json`                   | offen               |
+| P11   | `srv-beteiligungs-gmbh`                               | SRV Beteiligungs-GmbH                      | `data/saarlb-2025-12-31.json`                   | Beleg nachtragen    |
+| P11   | `srv-kg`                                              | SRV GmbH & Co. KG                          | `data/saarlb-2025-12-31.json`                   | Beleg nachtragen    |
+| P11   | `srv-komplementaer`                                   | SRV Komplementär-GmbH                      | `data/saarlb-2025-12-31.json`                   | Beleg nachtragen    |
+| P11   | `bsoe`                                                | BSÖ Beteiligungsgesellschaft               | `data/sachsen-2025-12-31.json`                  | offen               |
+| P11   | `buergschaftsbank-sachsen`                            | Bürgschaftsbank Sachsen                    | `data/sachsen-2025-12-31.json`                  | offen               |
+| P12   | `mbg-sachsen`                                         | MBG Sachsen                                | `data/sachsen-2025-12-31.json`                  | offen               |
+| P12   | `sv-holding-dresden`                                  | S.V. Holding Dresden                       | `data/sachsen-2025-12-31.json`                  | offen               |
+| P12   | `sachsen-finanzgruppe`                                | Sachsen-Finanzgruppe                       | `data/sachsen-2025-12-31.json`                  | offen               |
+| P12   | `beteiligungsgesellschaft-sparkassen-sachsen`         | Sparkassenbeteiligung Sachsen              | `data/sachsen-2025-12-31.json`                  | offen               |
+| P12   | `mbg-sachsen-anhalt`                                  | MBG Sachsen-Anhalt                         | `data/sachsen-anhalt-2025-12-31.json`           | offen               |
+| P12   | `mbg-schleswig-holstein`                              | MBG Schleswig-Holstein                     | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P12   | `stadtwerke-rendsburg`                                | Stadtwerke Rendsburg                       | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P12   | `wirtschaftsverein-bordesholmer-sparkasse`            | Wirtschaftsverein Bordesholmer Sparkasse   | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P12   | `consal`                                              | Consal                                     | `data/thueringen-2025-12-31.json`               | offen               |
+| P12   | `htsb`                                                | HTSB                                       | `data/thueringen-2025-12-31.json`               | offen               |
+| P12   | `mbg-thueringen`                                      | MBG Thüringen                              | `data/thueringen-2025-12-31.json`               | offen               |
+| P12   | `private-equity-thueringen`                           | Private Equity Thüringen                   | `data/thueringen-2025-12-31.json`               | offen               |
+| P12   | `sv-bw-beteiligungen`                                 | Sparkassen-Beteiligungen BW                | `data/thueringen-2025-12-31.json`               | offen               |
+| P12   | `assistance-partner`                                  | assistance partner                         | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P12   | `assistance-partner-verwaltung`                       | assistance partner Verwaltung              | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `bayern-card-services-beteiligungs-kg`                | Bayern Card-Services Beteiligung           | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `cyco-cyber-competence`                               | CYCO                                       | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `da-shared-service`                                   | DA Shared Service                          | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deka-anteilseigner`                                  | Deka Anteilseigner                         | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deutsche-assistance-service`                         | Deutsche Assistance Service                | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deutsche-factoring-gmbh`                             | Deutsche Factoring GmbH                    | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deutsche-leasing-kg`                                 | Deutsche Leasing                           | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deutsche-leasing-ag`                                 | Deutsche Leasing AG                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `deutsche-leasing-verwaltung`                         | DL Verwaltungs-AG                          | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `foerderungsgesellschaft-svn`                         | Förderungsgesellschaft SVN                 | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `glb-verwaltung`                                      | GLB Verwaltung                             | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `hypoport`                                            | Hypoport                                   | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `idf`                                                 | id-fabrik                                  | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `nsl-leasing-kg`                                      | NSL Leasing                                | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P13   | `oev-online-dienste`                                  | OEV                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `oevx`                                                | ÖVX                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `payone`                                              | PAYONE                                     | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `provinzial-beteiligungsgesellschaft`                 | Provinzial Beteiligungsgesellschaft        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `reha-assist`                                         | Reha Assist                                | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `rsl-leasing-kg`                                      | RSL Leasing                                | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-broker-management`                                 | S Broker Management                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-payment`                                           | S-Payment                                  | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-schufa-pooling`                                    | S-SCHUFA Pooling                           | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-servicepartner-berlin`                             | S-Servicepartner Berlin                    | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-servicepartner-deutschland`                        | S-Servicepartner Deutschland               | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `s-vm`                                                | S-VM                                       | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `sbg-bayern-kg`                                       | SBG Bayern                                 | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `sbg-bayern-verwaltung`                               | SBG Bayern Verwaltung                      | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `schufa-holding`                                      | SCHUFA Holding                             | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P14   | `si-bw-kg`                                            | SI-BW                                      | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `skp-verbund-verwaltung`                              | SKP Verbund Verwaltung                     | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `sparkassen-pensionsfonds`                            | Sparkassen Pensionsfonds                   | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `src-security-research`                               | SRC                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `sv-informatik`                                       | SV Informatik                              | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `worldline-payone-holding`                            | Worldline PAYONE Holding                   | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `wsl-leasing-kg`                                      | WSL Leasing                                | `data/verbundunternehmen-2025-12-31.json`       | offen               |
+| P15   | `bav-beteiligung-oeffentliche-versicherer`            | bAV Beteiligungs-GmbH                      | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `hdi-deutschland-bancassurance`                       | HDI Bancassurance                          | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `lbs-beteiligungsgesellschaft`                        | LBS Beteiligungs-KG                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `s-pensionsmanagement`                                | S-PensionsManagement                       | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `sv-kapitalanlage-beteiligung`                        | SVK                                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `vhv-holding`                                         | VHV Holding                                | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `westfaelisch-lippische-vermoegensverwaltung`         | WLV                                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P15   | `ao-beteiligungsgesellschaft`                         | ALTE OLDENBURGER Beteiligung               | `data/vgh-2025-12-31.json`                      | offen               |
+| P15   | `norddeutsche-gesellschaft-vermoegensanlagen`         | Norddt. Ges. für Vermögensanlagen          | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `calenberg-grubenhagensche-landschaft`                | Calenberg-Grubenhagensche Landschaft       | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `dsgv-ev`                                             | DSGV e.V.                                  | `data/helaba-2025-12-31.json`                   | offen               |
+| P16   | `emslaendische-landschaft`                            | Emsländische Landschaft                    | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `genossenschaftsverband-bayern`                       | GVB                                        | `data/bayern-2025-12-31.json`                   | offen               |
+| P16   | `hildesheimsche-landschaft`                           | Hildesheimsche Landschaft                  | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `hoya-diepholzsche-landschaft`                        | Hoya-Diepholz’sche Landschaft              | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `landschaft-bremen-verden`                            | Landschaft Bremen-Verden                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `lueneburgische-landschaft`                           | Lüneburgische Landschaft                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `landschaftsverband-rheinland`                        | LVR                                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P16   | `landschaftsverband-westfalen-lippe`                  | LWL                                        | `data/versicherer-lbs-2025-12-31.json`          | offen               |
+| P16   | `osnabrueckische-landschaft`                          | Osnabrücker Landschaft                     | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `ostfriesische-landschaft`                            | Ostfriesische Landschaft                   | `data/vgh-2025-12-31.json`                      | offen               |
+| P16   | `sbv`                                                 | SBV                                        | `data/sachsen-anhalt-2025-12-31.json`           | offen               |
+| P16   | `svbw`                                                | SVBW                                       | `data/lbbw-2025-12-31.json`                     | offen               |
+| P16   | `svn`                                                 | SVN                                        | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P16   | `szv`                                                 | SZV                                        | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
+| P17   | `gemeinnuetzige-sparkassenstiftung-luebeck`           | Gemeinnützige Sparkassenstiftung zu Lübeck | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P17   | `lbs-saar`                                            | LBS Saar                                   | `data/saarland-2025-12-31.json`                 | offen               |
+| P17   | `sparkassenstiftung-bremerhaven`                      | Sparkassenstiftung Bremerhaven             | `data/sparkassen-niedersachsen-2025-12-31.json` | offen               |
+| P17   | `stiftung-sparkasse-glueckstadt`                      | Stiftung ehemalige Sparkasse in Glückstadt | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P17   | `stiftung-spar-und-leih-kasse-rendsburg`              | Stiftung Spar- und Leih-Kasse Rendsburg    | `data/schleswig-holstein-2025-12-31.json`       | offen               |
+| P18   | `mmv-bank`                                            | MMV Bank                                   | `data/baden-wuerttemberg-2025-12-31.json`       | zu kürzen           |
+| P18   | `dsgv-oek`                                            | DSGV ö. K.                                 | `data/berliner-sparkasse-2025-12-31.json`       | zu kürzen           |
+| P18   | `bw-bank`                                             | BW-Bank                                    | `data/lbbw-2025-12-31.json`                     | zu kürzen           |
+| P18   | `bsk1818`                                             | BSK 1818 AG                                | `data/regionalverbande-2025-12-31.json`         | zu kürzen           |
+| P18   | `svrp`                                                | SVRP                                       | `data/regionalverbande-2025-12-31.json`         | zu kürzen           |
+| P18   | `sgvsh`                                               | SGVSH                                      | `data/regionalverbande-2025-12-31.json`         | zu kürzen           |
+| P18   | `sicherungssystem`                                    | Sicherungssystem                           | `data/sicherungssystem-2025-12-31.json`         | zu kürzen           |
+| P18   | `sparkassenstuetzungsfonds`                           | Sparkassenstützungsfonds                   | `data/sicherungssystem-2025-12-31.json`         | zu kürzen           |
+| P18   | `sicherungsreserve`                                   | Sicherungsreserve der Landesbanken         | `data/sicherungssystem-2025-12-31.json`         | zu kürzen           |
+| P18   | `deka-treuhand-erwerbsgesellschaft`                   | Deka Treuhand Erwerb                       | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen           |
+| P18   | `s-kreditpartner`                                     | S-Kreditpartner                            | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen           |
+| P18   | `siz`                                                 | SIZ                                        | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen           |
+
+## Erfassung
+
+P1: Bestand und Paketmanifest erstellt. Die Recherche der zwölf Bürgschaftsbanken und BGG folgt in demselben Paket.
