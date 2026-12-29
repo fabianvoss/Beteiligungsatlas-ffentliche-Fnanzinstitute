@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: sechs belegte unmittelbare Anteile zusammen 48,13 %; drei Halter laut undatierter Liste ohne aktuelle unmittelbare Stichtagsquote. VKB 23,25 % und Provinzial Holding 28,41 % schließen zugerechnete Anteile ein; keine zusätzliche Quote oder Restquote abgeleitet. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister; P4f abschließender gemeinsamer Versicherungsdienstleister-Abgleich",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: sechs belegte unmittelbare Anteile zusammen 48,13 %; drei Halter laut undatierter Liste ohne aktuelle unmittelbare Stichtagsquote. VKB 23,25 % und Provinzial Holding 28,41 % schließen zugerechnete Anteile ein; keine zusätzliche Quote oder Restquote abgeleitet. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen. ivv: fünf in undatierter Verbundtabelle genannte Halter, genaue unmittelbare Stichtagsquoten offen; LH 95,89 % zusammengefasst. ÖVX und idf: aktuelle Gruppenquoten 50/50 belegt, unmittelbarer Rechtsträger bzw. isolierte Stichtagsquote teilweise offen. S-VM: SV Informatik 20 %, SLS 5 % belegt; VKB40, PH20 und LH15 als veröffentlichter Kontext mit ungeklärter unmittelbarer Zuordnung. Kein Restansatz.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -627,6 +627,61 @@
       "url": "https://www.s-pension.de/impressum.html",
       "version": null,
       "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-ivv-ja-2025",
+      "title": "Jahresabschluss 2025 der ivv GmbH",
+      "publisher": "ivv GmbH / Unternehmensregister",
+      "url": "https://ivv.de/ivv/Gesch%C3%A4ftsberichte%20ivv/unternehmensregister_ivv_gmbh_2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-07-07",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-voev-beteiligungen",
+      "title": "Beteiligungen und Trägerschaften",
+      "publisher": "Verband öffentlicher Versicherer",
+      "url": "https://www.voev.de/zahlen/beteiligungen-und-traegerschaften/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-oebav-profil",
+      "title": "Über uns",
+      "publisher": "ÖBAV Servicegesellschaft für betriebliche Altersversorgung öffentlicher Versicherer mbH",
+      "url": "https://oebav.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-oevx-pm-2025",
+      "title": "Provinzial Konzern und Konzern Versicherungskammer stärken mit der ÖVX GmbH ihre strategische Partnerschaft",
+      "publisher": "Konzern Versicherungskammer / Provinzial Konzern",
+      "url": "https://www.konzern-versicherungskammer.de/dam/jcr%3Af01de38a-76e5-4df2-852f-718888e991df/2025-12-03%20Pressemitteilung%20%C3%96VX-final.pdf",
+      "version": "2025-12-05",
+      "published": "2025-12-05",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-svm-pm-2024",
+      "title": "Technologiepartnerschaft: Konzern Versicherungskammer und Provinzial Konzern bündeln ihre Kräfte",
+      "publisher": "Konzern Versicherungskammer / Provinzial Konzern",
+      "url": "https://www.voev.de/site/assets/files/2346/20241108_pm_beteiligung_inverso.pdf",
+      "version": "2024-11-08",
+      "published": "2024-11-08",
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
@@ -4231,6 +4286,418 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "ivv",
+      "short": "ivv",
+      "name": "ivv GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-ivv-ja-2025",
+          "location": "S. 2 (PDF-S. 2) · Lagebericht",
+          "extract": "Die ivv GmbH (ivv; bis 26. September 2025: ivv-Informationsverarbeitung für Versicherungen GmbH) ist ein Fullservice-IT-Dienstleister für öffentlich-rechtliche Versicherungen in Niedersachsen, Bremen und Sachsen-Anhalt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz",
+          "extract": "ivv GmbH, Hannover · 95,89 · 10.593 · 992",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "ivv – Informationsverarbeitung für Versicherungen GmbH, Hannover · GmbH · 70,45 % · Landschaftliche Brandkasse Hannover"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,00 % · Provinzial Lebensversicherung Hannover"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,45 % · Oldenburgische Landesbrandkasse"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "6,55 % · Öffentliche Feuerversicherung Sachsen-Anhalt"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "2,55 % · Alte Oldenburger Beteiligungsgesellschaft AG"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-ivv-ja-2025",
+            "location": "S. 2 (PDF-S. 2) · Lagebericht",
+            "extract": "Die ivv GmbH (ivv; bis 26. September 2025: ivv-Informationsverarbeitung für Versicherungen GmbH) ist ein Fullservice-IT-Dienstleister für öffentlich-rechtliche Versicherungen in Niedersachsen, Bremen und Sachsen-Anhalt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "verbund-ivv-ja-2025",
+            "location": "S. 11 (PDF-S. 11) · Anhang",
+            "extract": "Die ivv GmbH hat ihren Sitz in Hannover und ist eingetragen in das Handelsregister beim Amtsgericht Hannover (HR B-Nr. 53993).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Gemeinsamer IT-Dienstleister öffentlicher Versicherer",
+        "evidence": [
+          {
+            "source": "verbund-ivv-ja-2025",
+            "location": "S. 2 (PDF-S. 2) · Lagebericht",
+            "extract": "Die ivv GmbH (ivv; bis 26. September 2025: ivv-Informationsverarbeitung für Versicherungen GmbH) ist ein Fullservice-IT-Dienstleister für öffentlich-rechtliche Versicherungen in Niedersachsen, Bremen und Sachsen-Anhalt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "550000000",
+        "evidence": [
+          {
+            "source": "verbund-ivv-ja-2025",
+            "location": "S. 9 (PDF-S. 9) · Bilanz",
+            "extract": "I. Gezeichnetes Kapital · 5.500.000 · 5.500.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "verbund-ivv-ja-2025",
+            "location": "S. 9 (PDF-S. 9) · Bilanz",
+            "extract": "I. Gezeichnetes Kapital · 5.500.000 · 5.500.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oebav-service",
+      "short": "ÖBAV Service",
+      "name": "ÖBAV Servicegesellschaft für betriebliche Altersversorgung öffentlicher Versicherer mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-oebav-profil",
+          "location": "Hausanschrift",
+          "extract": "ÖBAV Servicegesellschaft für betriebliche Altersversorgung öffentlicher Versicherer mbH"
+        },
+        {
+          "source": "voev-rueck-gb-2025",
+          "location": "S. 47 (PDF-S. 47) · Konsolidierungskreis · Vollkonsolidierung",
+          "extract": "ÖBAV Servicegesellschaft mbH, Düsseldorf · 100,00 · 2.286,9 · 235,2 · 31.12.2025",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-oebav-profil",
+          "location": "Über uns",
+          "extract": "Die ÖBAV Servicegesellschaft mbH ist eine 100%ige Tochter der VöV Rückversicherung mit Sitz in Berlin und Düsseldorf."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-oebav-profil",
+            "location": "Hausanschrift",
+            "extract": "ÖBAV Servicegesellschaft für betriebliche Altersversorgung öffentlicher Versicherer mbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "voev-rueck-gb-2025",
+            "location": "S. 47 (PDF-S. 47) · Konsolidierungskreis · Vollkonsolidierung",
+            "extract": "ÖBAV Servicegesellschaft mbH, Düsseldorf · 100,00 · 2.286,9 · 235,2 · 31.12.2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig",
+      "function": {
+        "value": "Gemeinsamer Dienstleister für betriebliche Altersversorgung",
+        "evidence": [
+          {
+            "source": "verbund-oebav-profil",
+            "location": "Über uns",
+            "extract": "Als Unternehmen der Sparkassen-Finanzgruppe unterstützen wir seit Aufnahme der Geschäftstätigkeit im Jahr 1998 unsere Verbundpartner im Sparkassen-Finanzverbund, die öffentlichen Versicherer und die DekaBank, auf dem Gebiet der betrieblichen Altersversorgung."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oevx",
+      "short": "ÖVX",
+      "name": "ÖVX GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00 · – · –9",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-oevx-pm-2025",
+          "location": "PDF-S. 1 · Pressemitteilung",
+          "extract": "Der Provinzial Konzern und der Konzern Versicherungskammer fassen Mehrwert-Services unter der neugegründeten ÖVX GmbH zusammen, an der beide Konzerne jeweils zu 50% beteiligt sind.",
+          "asOf": "2025-12-05"
+        },
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "PDF-S. 202 · Nicht in den Konzernabschluss einbezogene assoziierte und Gemeinschaftsunternehmen",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "ÖVX GmbH · Düsseldorf · 50,00 · – · –9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "ÖVX GmbH · Düsseldorf · 50,00 · – · –9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "idf",
+      "short": "id-fabrik",
+      "name": "idf innovations- und digitalisierungsfabrik gmbh",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 55 · Anteilsbesitz",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · Berlin · 50,00 · 496 · –4.8615",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 193 · Assoziierte Unternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik GmbH, Berlin · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · GmbH · 50 % · Versicherungskammer Bayern, Versicherungsanstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "50 % · Provinzial Beteiligungsgesellschaft mbH"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 55 · Anteilsbesitz",
+            "extract": "idf innovations- und digitalisierungsfabrik gmbh · Berlin · 50,00 · 496 · –4.8615",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "provinzial-gb-2025",
+            "location": "PDF-S. 193 · Assoziierte Unternehmen",
+            "extract": "idf innovations- und digitalisierungsfabrik GmbH, Berlin · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "provinzial-beteiligungsgesellschaft",
+      "short": "Provinzial Beteiligungsgesellschaft",
+      "name": "Provinzial Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 57 · Unmittelbare Beteiligungen",
+          "extract": "Provinzial Beteiligungsgesellschaft mbH, Münster · 100,00 · 43.676 · –6.006 · 31.12.2025",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57 · Unmittelbare Beteiligungen",
+            "extract": "Provinzial Beteiligungsgesellschaft mbH, Münster · 100,00 · 43.676 · –6.006 · 31.12.2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57 · Unmittelbare Beteiligungen",
+            "extract": "Provinzial Beteiligungsgesellschaft mbH, Münster · 100,00 · 43.676 · –6.006 · 31.12.2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
+    },
+    {
+      "id": "sv-informatik",
+      "short": "SV Informatik",
+      "name": "SV Informatik GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "SV Informatik GmbH, Mannheim · 100,00 · SVH · 2024 · 26.729 · 3.342",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "SV Informatik GmbH, Mannheim · 100,00 · SVH · 2024 · 26.729 · 3.342",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Mannheim",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "SV Informatik GmbH, Mannheim · 100,00 · SVH · 2024 · 26.729 · 3.342",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
+    },
+    {
+      "id": "s-vm",
+      "short": "S-VM",
+      "name": "S-VM Sparkassen-Versicherungsmanager GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 58 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH, Stuttgart · 20,00 · SV Informatik · 2024 · 8.030 · 31",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · Stuttgart · 40,00 · 8.030 · 315",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 193 · Assoziierte Unternehmen",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH (S-VM), Stuttgart · 20,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · Stuttgart · 40,00 · 8.030 · 315",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz · Beteiligungen",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · 15,00 · 8.030 · 31",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-svm-pm-2024",
+          "location": "PDF-S. 1 · Technologiepartnerschaft",
+          "extract": "Die Inverso betreibt im Auftrag der S-VM GmbH den S-Versicherungsmanager (S-VM) und entwickeln diesen weiter.",
+          "asOf": "2024-11-08"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 58 · Anteilsbesitz",
+            "extract": "S-VM Sparkassen-Versicherungsmanager GmbH, Stuttgart · 20,00 · SV Informatik · 2024 · 8.030 · 31",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 58 · Anteilsbesitz",
+            "extract": "S-VM Sparkassen-Versicherungsmanager GmbH, Stuttgart · 20,00 · SV Informatik · 2024 · 8.030 · 31",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -7194,7 +7661,10 @@
           "asOf": "2026-01-01"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Eigene Gruppenstruktur am 01.01.2026, am 31.12.2025 nicht ausdrücklich bezifferte unmittelbare Rechtsbeziehung."
     },
     {
@@ -7214,7 +7684,10 @@
           "asOf": "2026-01-01"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Eigener undatierter 12,031-%-Stand und DSV-Grafik vom Folgetag (12,03 %), kein ausdrücklich stichtagsbezogener Kapitalbeleg."
     },
     {
@@ -7234,7 +7707,10 @@
           "asOf": "2024-07-23"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Fusion 2024 und aktuelle undatierte Liste: 25,982 %; taggenaue Quote nicht bestätigt."
     },
     {
@@ -7248,7 +7724,10 @@
           "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Undatierte eigene Halterliste 8,957 %, kein Stichtagsanteil ausdrücklich belegt."
     },
     {
@@ -7263,7 +7742,10 @@
           "asOf": "2026-01-01"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "DSV-Grafik am 01.01.2026; unmittelbare Rechtsinhaberschaft zum Stichtag nicht ausdrücklich belegt."
     },
     {
@@ -7278,7 +7760,10 @@
           "asOf": "2026-01-01"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Eigenes DSV-Organigramm am 01.01.2026, taggenaue direkte Rechtsbeziehung nicht ausdrücklich. Worldline-Konzern 60 % nicht als unmittelbarer Gegenanteil angesetzt."
     },
     {
@@ -7299,7 +7784,10 @@
           "asOf": "2025-12-31"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Worldline-Konzern weist zum 31.12.2025 60 % indirekt aus. DSV-Grafik vom 01.01.2026 weist Holding→PAYONE100 % aus; keine ungekennzeichnete Rückdatierung."
     },
     {
@@ -7319,7 +7807,10 @@
           "asOf": "2026-03-01"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Heutige eigene 100-%-Tochterstellung und Deka 50 % direkt oder indirekt zum 01.03.2026; keine eindeutige stichtagsbezogene unmittelbare Quote."
     },
     {
@@ -7491,7 +7982,10 @@
           "extract": "Versicherungskammer Bayern"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
     },
     {
@@ -7586,7 +8080,10 @@
           "extract": "VöV Rückversicherung KöR"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
     },
     {
@@ -7623,8 +8120,311 @@
           "extract": "Sparkassen-Versicherung Sachsen (S.V. Holding AG)"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "landschaftliche-brandkasse-hannover-ivv",
+      "source": "landschaftliche-brandkasse-hannover",
+      "target": "ivv",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "ivv – Informationsverarbeitung für Versicherungen GmbH, Hannover · GmbH · 70,45 % · Landschaftliche Brandkasse Hannover"
+        },
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz",
+          "extract": "ivv GmbH, Hannover · 95,89 · 10.593 · 992",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Gesellschafterliste des Verbands und Organangaben vom 06.01.2026; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum 31.12.2025 nicht aktuell nachgewiesen."
+    },
+    {
+      "id": "provinzial-leben-hannover-ivv",
+      "source": "provinzial-leben-hannover",
+      "target": "ivv",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,00 % · Provinzial Lebensversicherung Hannover"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Gesellschafterliste des Verbands und Organangaben vom 06.01.2026; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum 31.12.2025 nicht aktuell nachgewiesen."
+    },
+    {
+      "id": "oldenburgische-landesbrandkasse-ivv",
+      "source": "oldenburgische-landesbrandkasse",
+      "target": "ivv",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,45 % · Oldenburgische Landesbrandkasse"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Gesellschafterliste des Verbands und Organangaben vom 06.01.2026; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum 31.12.2025 nicht aktuell nachgewiesen."
+    },
+    {
+      "id": "oesa-feuer-ivv",
+      "source": "oesa-feuer",
+      "target": "ivv",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "6,55 % · Öffentliche Feuerversicherung Sachsen-Anhalt"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Gesellschafterliste des Verbands und Organangaben vom 06.01.2026; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum 31.12.2025 nicht aktuell nachgewiesen."
+    },
+    {
+      "id": "ao-beteiligungsgesellschaft-ivv",
+      "source": "ao-beteiligungsgesellschaft",
+      "target": "ivv",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "2,55 % · Alte Oldenburger Beteiligungsgesellschaft AG"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Gesellschafterliste des Verbands und Organangaben vom 06.01.2026; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum 31.12.2025 nicht aktuell nachgewiesen."
+    },
+    {
+      "id": "voev-rueck-oebav-service",
+      "source": "voev-rueck",
+      "target": "oebav-service",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "voev-rueck-gb-2025",
+            "location": "S. 47 (PDF-S. 47) · Konsolidierungskreis · Vollkonsolidierung",
+            "extract": "ÖBAV Servicegesellschaft mbH, Düsseldorf · 100,00 · 2.286,9 · 235,2 · 31.12.2025",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-oebav-profil",
+            "location": "Über uns",
+            "extract": "Die ÖBAV Servicegesellschaft mbH ist eine 100%ige Tochter der VöV Rückversicherung mit Sitz in Berlin und Düsseldorf."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vkb-oevx",
+      "source": "vkb",
+      "target": "oevx",
+      "context": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00 · – · –9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "PDF-S. 202 · Nicht in den Konzernabschluss einbezogene assoziierte und Gemeinschaftsunternehmen",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-oevx-pm-2025",
+          "location": "PDF-S. 1 · Pressemitteilung",
+          "extract": "Der Provinzial Konzern und der Konzern Versicherungskammer fassen Mehrwert-Services unter der neugegründeten ÖVX GmbH zusammen, an der beide Konzerne jeweils zu 50% beteiligt sind.",
+          "asOf": "2025-12-05"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 19 · Kapitalanlagen",
+            "extract": "Ferner erfolgt die Gründung der ÖVX GmbH mit ursprünglichen Anschaffungskosten in Höhe von 1,0 Mio. Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die Gründung durch VKB im Einzelabschluss belegt, die 50 % in Konzern- und zusammengefasster Liste ohne isolierte unmittelbare Quote."
+    },
+    {
+      "id": "provinzial-holding-provinzial-beteiligungsgesellschaft",
+      "source": "provinzial-holding",
+      "target": "provinzial-beteiligungsgesellschaft",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57 · Unmittelbare Beteiligungen",
+            "extract": "Provinzial Beteiligungsgesellschaft mbH, Münster · 100,00 · 43.676 · –6.006 · 31.12.2025",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-beteiligungsgesellschaft-idf",
+      "source": "provinzial-beteiligungsgesellschaft",
+      "target": "idf",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "50 % · Provinzial Beteiligungsgesellschaft mbH"
+        },
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 193 · Assoziierte Unternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik GmbH, Berlin · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "VöV undatiert benennt den unmittelbaren Halter; Konzernabschluss 2025 bestätigt 50 % im Konzern, unmittelbarer Stichtag nicht isoliert belegt."
+    },
+    {
+      "id": "vkb-idf",
+      "source": "vkb",
+      "target": "idf",
+      "context": [
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · GmbH · 50 % · Versicherungskammer Bayern, Versicherungsanstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 55 · Anteilsbesitz",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · Berlin · 50,00 · 496 · –4.8615",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "VöV undatiert nennt VKB; eigener Anteilsbesitz 2025 umfasst abhängige Gesellschaften, keine ausdrückliche direkte Stichtagsquote."
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-informatik",
+      "source": "sv-holding-stuttgart",
+      "target": "sv-informatik",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "SV Informatik GmbH, Mannheim · 100,00 · SVH · 2024 · 26.729 · 3.342",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-informatik-s-vm",
+      "source": "sv-informatik",
+      "target": "s-vm",
+      "context": [],
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 58 · Anteilsbesitz",
+            "extract": "S-VM Sparkassen-Versicherungsmanager GmbH, Stuttgart · 20,00 · SV Informatik · 2024 · 8.030 · 31",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-sachsen-leben-s-vm",
+      "source": "sv-sachsen-leben",
+      "target": "s-vm",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "S. 45 (PDF-S. 45) · Angaben zur Bilanz · Beteiligungen",
+            "extract": "S-VM Sparkassen Versicherungsmanager GmbH · 5,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landschaftliche-brandkasse-hannover-s-vm",
+      "source": "landschaftliche-brandkasse-hannover",
+      "target": "s-vm",
+      "context": [
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz · Beteiligungen",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · 15,00 · 8.030 · 31",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Eigene Anteilsbesitzliste nennt 15 %; da die Liste auch zugerechnete Quoten enthält, unmittelbarer Umfang nicht isoliert belegt."
+    },
+    {
+      "id": "vkb-s-vm",
+      "source": "vkb",
+      "target": "s-vm",
+      "context": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · Stuttgart · 40,00 · 8.030 · 315",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "Eigene Liste umfasst abhängige Gesellschaften; unmittelbarer Anteil nicht isoliert belegt."
     }
   ],
   "coverage": [
@@ -8726,6 +9526,185 @@
           "location": "PDF-S. 58 · Fußnote 6",
           "extract": "Unmittelbare Beteiligungsquote 9,66 %.",
           "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Gemeinsame zentrale Versicherungsdienstleister",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "ivv JA 2025, VöV Verbundübersicht, VöV Rück Konzern 2025, gemeinsame ÖVX-Mitteilung 05.12.2025, VKB/Provinzial/SV/LH/SLS Berichte 2025",
+      "reason": "Gemeinsame IT, betriebliche Altersversorgung, Mehrwert-Services und digitale Versicherungsplattform erfasst; taggenaue unmittelbare Quoten von ivv, idf, ÖVX und S-VM nur soweit belegt. Keine operative Tochterwelle und keine Ableitung aus Konzernquoten.",
+      "institutions": [
+        "ivv",
+        "oebav-service",
+        "oevx",
+        "idf",
+        "provinzial-beteiligungsgesellschaft",
+        "sv-informatik",
+        "s-vm"
+      ],
+      "evidence": [
+        {
+          "source": "verbund-ivv-ja-2025",
+          "location": "S. 2 (PDF-S. 2) · Lagebericht",
+          "extract": "Die ivv GmbH (ivv; bis 26. September 2025: ivv-Informationsverarbeitung für Versicherungen GmbH) ist ein Fullservice-IT-Dienstleister für öffentlich-rechtliche Versicherungen in Niedersachsen, Bremen und Sachsen-Anhalt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-ivv-ja-2025",
+          "location": "S. 11 (PDF-S. 11) · Anhang",
+          "extract": "Die ivv GmbH hat ihren Sitz in Hannover und ist eingetragen in das Handelsregister beim Amtsgericht Hannover (HR B-Nr. 53993).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-ivv-ja-2025",
+          "location": "S. 9 (PDF-S. 9) · Bilanz",
+          "extract": "I. Gezeichnetes Kapital · 5.500.000 · 5.500.000",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz",
+          "extract": "ivv GmbH, Hannover · 95,89 · 10.593 · 992",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "ivv – Informationsverarbeitung für Versicherungen GmbH, Hannover · GmbH · 70,45 % · Landschaftliche Brandkasse Hannover"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,00 % · Provinzial Lebensversicherung Hannover"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "10,45 % · Oldenburgische Landesbrandkasse"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "6,55 % · Öffentliche Feuerversicherung Sachsen-Anhalt"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "2,55 % · Alte Oldenburger Beteiligungsgesellschaft AG"
+        },
+        {
+          "source": "voev-rueck-gb-2025",
+          "location": "S. 47 (PDF-S. 47) · Konsolidierungskreis · Vollkonsolidierung",
+          "extract": "ÖBAV Servicegesellschaft mbH, Düsseldorf · 100,00 · 2.286,9 · 235,2 · 31.12.2025",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-oebav-profil",
+          "location": "Über uns",
+          "extract": "Die ÖBAV Servicegesellschaft mbH ist eine 100%ige Tochter der VöV Rückversicherung mit Sitz in Berlin und Düsseldorf."
+        },
+        {
+          "source": "verbund-oebav-profil",
+          "location": "Über uns",
+          "extract": "Als Unternehmen der Sparkassen-Finanzgruppe unterstützen wir seit Aufnahme der Geschäftstätigkeit im Jahr 1998 unsere Verbundpartner im Sparkassen-Finanzverbund, die öffentlichen Versicherer und die DekaBank, auf dem Gebiet der betrieblichen Altersversorgung."
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 19 · Kapitalanlagen",
+          "extract": "Ferner erfolgt die Gründung der ÖVX GmbH mit ursprünglichen Anschaffungskosten in Höhe von 1,0 Mio. Euro.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00 · – · –9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "PDF-S. 202 · Nicht in den Konzernabschluss einbezogene assoziierte und Gemeinschaftsunternehmen",
+          "extract": "ÖVX GmbH · Düsseldorf · 50,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-oevx-pm-2025",
+          "location": "PDF-S. 1 · Pressemitteilung",
+          "extract": "Der Provinzial Konzern und der Konzern Versicherungskammer fassen Mehrwert-Services unter der neugegründeten ÖVX GmbH zusammen, an der beide Konzerne jeweils zu 50% beteiligt sind.",
+          "asOf": "2025-12-05"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 57 · Unmittelbare Beteiligungen",
+          "extract": "Provinzial Beteiligungsgesellschaft mbH, Münster · 100,00 · 43.676 · –6.006 · 31.12.2025",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 193 · Assoziierte Unternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik GmbH, Berlin · 50,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 55 · Anteilsbesitz",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · Berlin · 50,00 · 496 · –4.8615",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "idf innovations- und digitalisierungsfabrik gmbh · GmbH · 50 % · Versicherungskammer Bayern, Versicherungsanstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "verbund-voev-beteiligungen",
+          "location": "Gemeinsame Versicherungs- und Dienstleistungsunternehmen",
+          "extract": "50 % · Provinzial Beteiligungsgesellschaft mbH"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "SV Informatik GmbH, Mannheim · 100,00 · SVH · 2024 · 26.729 · 3.342",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 58 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH, Stuttgart · 20,00 · SV Informatik · 2024 · 8.030 · 31",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-sls-gb-2025",
+          "location": "S. 45 (PDF-S. 45) · Angaben zur Bilanz · Beteiligungen",
+          "extract": "S-VM Sparkassen Versicherungsmanager GmbH · 5,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Anteilsbesitz",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · Stuttgart · 40,00 · 8.030 · 315",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "provinzial-gb-2025",
+          "location": "PDF-S. 193 · Assoziierte Unternehmen",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH (S-VM), Stuttgart · 20,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vgh-lh-gb-2025",
+          "location": "S. 69 (PDF-S. 69) · Erläuterungen zur Jahresbilanz · Beteiligungen",
+          "extract": "S-VM Sparkassen-Versicherungsmanager GmbH · 15,00 · 8.030 · 31",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-svm-pm-2024",
+          "location": "PDF-S. 1 · Technologiepartnerschaft",
+          "extract": "Die Inverso betreibt im Auftrag der S-VM GmbH den S-Versicherungsmanager (S-VM) und entwickeln diesen weiter.",
+          "asOf": "2024-11-08"
         }
       ]
     }
