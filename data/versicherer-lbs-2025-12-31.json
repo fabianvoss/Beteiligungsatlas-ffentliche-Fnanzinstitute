@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial und Gemeinschaftsversicherer (laufend), keine Teilaktivierung",
-  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen. BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend. Provinzial: Gemeinschaftsunternehmen und einzelne ältere Bestandsfragmente folgen in Paket 3 bzw. unabhängiger Einarbeitung.",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial und Gemeinschaftsversicherer, keine Teilaktivierung",
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -234,6 +234,83 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-voev-sfcr-2025",
+      "title": "SFCR 2025 VöV Rück",
+      "publisher": "VöV Rückversicherung KöR",
+      "url": "https://voevrueck.de/site/assets/files/1123/sfcr_vr_6930_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-voev-gb-2025",
+      "title": "Geschäftsbericht 2025 VöV Rück",
+      "publisher": "VöV Rückversicherung KöR",
+      "url": "https://voevrueck.de/site/assets/files/1124/geschaeftsbericht_voev-ruek_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-dr-gb-2025",
+      "title": "Geschäftsbericht 2025 Deutsche Rückversicherung AG",
+      "publisher": "Deutsche Rückversicherung AG",
+      "url": "https://www.deutscherueck.de/fileadmin/user_upload/Geschaeftsbericht_DR_AG_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-dr-swiss-gb-2025",
+      "title": "Geschäftsbericht 2025 Deutsche Rückversicherung Schweiz AG",
+      "publisher": "Deutsche Rückversicherung Schweiz AG",
+      "url": "https://www.drswiss.ch/fileadmin/user_upload/Geschaeftsbericht_DR_Swiss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-vhv-konzern-gb-2025",
+      "title": "Geschäftsbericht 2025 VHV Konzern",
+      "publisher": "VHV Vereinigte Hannoversche Versicherung a.G.",
+      "url": "https://www.vhv-gruppe.de/wf-cdn/66cc933b70e74d41bc78e180/6b1ba9f93b78a9aabd5c414f_20261210_GB%20VHV%20a.G.%20Konzern_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-pv-gb-2025",
+      "title": "Geschäftsbericht 2025 Provinzial Versicherung AG",
+      "publisher": "Provinzial Versicherung AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:7866e699-598f-45ae-b689-ad4d783cae38/GB%20PV%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-gvv-satzung-2022",
+      "title": "Satzung GVV Kommunalversicherung VVaG, Stand Juni 2022 – 2022/06/001",
+      "publisher": "GVV Kommunalversicherung VVaG",
+      "url": "https://gvv-kommunal.de/fileadmin/user_upload/gvv-kommunal/Berichte/Satzung_Kommunal_2022.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1162,9 +1239,21 @@
           "location": "S. 54 (PDF-S. 55)",
           "extract": "wird beim Amtsgericht Köln unter der Nummer HRB 732 geführt.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-gvv-satzung-2022",
+          "location": "§ 4 Abs. 1 · PDF-S. 1",
+          "extract": "Kreise, Sparkassen, Zweckverbände, sonstige öffentlich-rechtliche Körperschaften und Anstalten",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-gvv-satzung-2022",
+          "location": "§ 26 Abs. 3 · PDF-S. 5",
+          "extract": "Im Falle der Auflösung des Vereins wird das vorhandene Vermögen nach Maßgabe der im Vorjahre gezahlten Beiträge an die Mitglieder verteilt.",
+          "asOf": "2025-12-31"
         }
       ],
-      "structure": "offen",
+      "structure": "nicht erfasst",
       "form": {
         "value": "Versicherungsverein auf Gegenseitigkeit",
         "evidence": [
@@ -1227,6 +1316,201 @@
             "source": "versicherer-oerag-gb-2025",
             "location": "PDF-S. 26",
             "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-rueck-schweiz",
+      "name": "Deutsche Rückversicherung Schweiz AG",
+      "short": "DR Swiss",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-dr-swiss-gb-2025",
+          "location": "PDF-S. 3",
+          "extract": "Die Deutsche Rückversicherung Schweiz AG mit Sitz in Zürich ist ein Unternehmen der Deutsche Rück Gruppe.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-dr-swiss-gb-2025",
+          "location": "PDF-S. 25 · Bilanz in TCHF",
+          "extract": "Aktienkapital · 157.900 · 157.900",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Deutsche Rückversicherung Schweiz AG mit Sitz in Zürich ist ein Unternehmen der Deutsche Rück Gruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Zürich",
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Deutsche Rückversicherung Schweiz AG mit Sitz in Zürich ist ein Unternehmen der Deutsche Rück Gruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vhv-holding",
+      "name": "VHV Holding SE",
+      "short": "VHV Holding",
+      "kind": "Gesellschaft",
+      "aliases": ["VHV Holding AG"],
+      "identity": [
+        {
+          "source": "versicherer-vhv-konzern-gb-2025",
+          "location": "PDF-S. 262 · Aufstellung des Anteilsbesitzes",
+          "extract": "VHV Holding SE · Hannover · Deutschland · 100,00%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-vhv-konzern-gb-2025",
+          "location": "PDF-S. 261",
+          "extract": "VHV Holding AG, Hannover (seit 2024 VHV Holding SE, Hannover)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-dr-swiss-gb-2025",
+          "location": "PDF-S. 6 · Aktionäre",
+          "extract": "23,75 % VHV Holding AG, Hannover",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Europäische Gesellschaft (SE)",
+        "evidence": [
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 262 · Aufstellung des Anteilsbesitzes",
+            "extract": "VHV Holding SE · Hannover · Deutschland · 100,00%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 262 · Aufstellung des Anteilsbesitzes",
+            "extract": "VHV Holding SE · Hannover · Deutschland · 100,00%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oberoesterreichische-versicherung",
+      "name": "Oberösterreichische Versicherung AG",
+      "short": "OÖ Versicherung",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-dr-swiss-gb-2025",
+          "location": "PDF-S. 6 · Aktionäre",
+          "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Linz",
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gvv-direktversicherung",
+      "name": "GVV Direktversicherung AG",
+      "short": "GVV Direkt",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-gvv-gb-2025",
+          "location": "S. 118 (PDF-S. 119)",
+          "extract": "die GVV Direktversicherung AG (GVV Direkt), Köln,",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 118 (PDF-S. 119)",
+            "extract": "die GVV Direktversicherung AG (GVV Direkt), Köln,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 118 (PDF-S. 119)",
+            "extract": "die GVV Direktversicherung AG (GVV Direkt), Köln,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "600000000",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 60 (PDF-S. 61)",
+            "extract": "Das Aktienkapital in Höhe von 6.000.000 Euro ist zu 100 % eingezahlt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Aktienkapital",
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 60 (PDF-S. 61)",
+            "extract": "Das Aktienkapital in Höhe von 6.000.000 Euro ist zu 100 % eingezahlt.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1414,7 +1698,7 @@
         ]
       },
       "quotePrecision": 10,
-      "open": "Anteil laut Anteilsbesitz der BGV-Einzelbilanz 2025; Geschäftsjahr 2024 der noch nicht aktualisierten Zielabschlussangaben. Direktquote im Gemeinschaftsblock zusätzlich gegen den Zielabschluss prüfen."
+      "open": "2,5 % im Anteilsbesitz 2025; Ziel-SFCR nennt nur qualifizierte Beteiligungen (vier Großaktionäre), keine vollständige Liste. Exakter Nennbetrag bleibt offen."
     },
     {
       "id": "bgv-consal",
@@ -1456,6 +1740,18 @@
           "location": "PDF-S. 43 · Nicht eingezahltes und nicht eingefordertes nominales Stammkapital: Haftung, kein bilanzierter wirtschaftlicher Beteiligungswert",
           "extract": "Da sich die Verbandsmitglieder darüber einig sind, dass die Stammkapitalanteile nicht eingefordert werden sollen und sie demnach mehr den Charakter einer Haftungssumme als einer Beteiligung tragen, wird auf die Bilanzierung verzichtet.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-gb-2025",
+          "location": "PDF-S. 43",
+          "extract": "Anteile von 39.130 EUR an dessen Stammkapital",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-gb-2025",
+          "location": "PDF-S. 43",
+          "extract": "Anteile von 39.130 EUR an dessen Stammkapital von nominal 13,0 Mio. EUR.",
+          "asOf": "2025-12-31"
         }
       ],
       "role": {
@@ -1469,28 +1765,7 @@
           }
         ]
       },
-      "capitalParticipation": {
-        "value": true,
-        "evidence": [
-          {
-            "source": "versicherer-bgv-gb-2025",
-            "location": "PDF-S. 43",
-            "extract": "Anteile von 39.130 EUR an dessen Stammkapital",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "capital": {
-        "value": "3913000",
-        "evidence": [
-          {
-            "source": "versicherer-bgv-gb-2025",
-            "location": "PDF-S. 43",
-            "extract": "Anteile von 39.130 EUR an dessen Stammkapital von nominal 13,0 Mio. EUR.",
-            "asOf": "2025-12-31"
-          }
-        ]
-      }
+      "open": "Nominaler, nicht eingeforderter Haftungsanteil; laut eigener Bilanz keine wirtschaftliche Beteiligung. 39.130 EUR exakt."
     },
     {
       "id": "bgv-versicherung-voev-rueck",
@@ -1501,6 +1776,12 @@
           "source": "versicherer-bgv-ag-gb-2025",
           "location": "PDF-S. 49 · Nicht eingezahltes und nicht eingefordertes nominales Stammkapital: Haftung, kein bilanzierter wirtschaftlicher Beteiligungswert",
           "extract": "Da sich die Verbandsmitglieder darüber einig sind, dass die Stammkapitalanteile nicht eingefordert werden sollen und sie demnach mehr den Charakter einer Haftungssumme als einer Beteiligung tragen, wird auf die Bilanzierung verzichtet.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-ag-gb-2025",
+          "location": "PDF-S. 49",
+          "extract": "Anteile von 0,2 Mio. EUR an dessen Stammkapital",
           "asOf": "2025-12-31"
         }
       ],
@@ -1515,18 +1796,7 @@
           }
         ]
       },
-      "capitalParticipation": {
-        "value": true,
-        "evidence": [
-          {
-            "source": "versicherer-bgv-ag-gb-2025",
-            "location": "PDF-S. 49",
-            "extract": "Anteile von 0,2 Mio. EUR an dessen Stammkapital",
-            "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "open": "Nur gerundete Angabe 0,2 Mio. EUR im Einzelabschluss; exakter Nennbetrag und Quote offen."
+      "open": "Nominaler, nicht eingeforderter Haftungsanteil; laut eigener Bilanz keine wirtschaftliche Beteiligung. 0,2 Mio. EUR gerundet; exakter Nennbetrag und Quote offen."
     },
     {
       "id": "rsgv-provinzial-rheinland-holding",
@@ -2083,7 +2353,7 @@
           {
             "source": "versicherer-gvv-gb-2025",
             "location": "S. 70 (PDF-S. 71)",
-            "extract": "33.132 Euro eingezahlten Aktien der ÖRAG von nominal 51.538 Euro",
+            "extract": "33.132 Euro eingezahlten Aktien der ÖRAG von nominell 51.538 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -2113,6 +2383,12 @@
             "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
             "extract": "0,50 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "S. 60 (PDF-S. 41)",
+            "extract": "ÖRAG Rechtsschutzversicherungs-AG, Düsseldorf · 0,50",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2123,6 +2399,12 @@
             "source": "oerag-sfcr-2025",
             "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
             "extract": "0,50 % · Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "S. 60 (PDF-S. 41)",
+            "extract": "ÖRAG Rechtsschutzversicherungs-AG, Düsseldorf · 0,50",
             "asOf": "2025-12-31"
           }
         ]
@@ -2157,6 +2439,1175 @@
         ]
       },
       "quotePrecision": 1
+    },
+    {
+      "id": "provinzial-holding-deutsche-rueck",
+      "source": "provinzial-holding",
+      "target": "deutsche-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf · 25,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "PDF-S. 13",
+            "extract": "Provinzial Holding AG · Provinzial-Allee 1 · 25,10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2510,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Deutsche Rückversicherung AG, Düsseldorf · 25,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "PDF-S. 13",
+            "extract": "Provinzial Holding AG · Provinzial-Allee 1 · 25,10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sv-sachsen-allgemeine-deutsche-rueck",
+      "source": "sv-sachsen-allgemeine",
+      "target": "deutsche-rueck",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "S. 60 (PDF-S. 41)",
+            "extract": "Deutsche Rückversicherung Aktiengesellschaft, Düsseldorf und Berlin · 2,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "sn-sas-gb-2025",
+            "location": "S. 60 (PDF-S. 41)",
+            "extract": "Deutsche Rückversicherung Aktiengesellschaft, Düsseldorf und Berlin · 2,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "deutsche-rueck-deutsche-rueck-schweiz",
+      "source": "deutsche-rueck",
+      "target": "deutsche-rueck-schweiz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "71,25 % Deutsche Rückversicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "PDF-S. 15",
+            "extract": "Deutsche Rückversicherung Schweiz AG · Schweiz · 71,25",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7125,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "71,25 % Deutsche Rückversicherung AG, Düsseldorf",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "PDF-S. 15",
+            "extract": "Deutsche Rückversicherung Schweiz AG · Schweiz · 71,25",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "vhv-holding-deutsche-rueck-schweiz",
+      "source": "vhv-holding",
+      "target": "deutsche-rueck-schweiz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "23,75 % VHV Holding AG, Hannover",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 263 · At Equity bewertete Gemeinschaftsunternehmen und assoziierte Unternehmen",
+            "extract": "Deutsche Rückversicherung Schweiz AG · Zürich · Schweiz · 23,75%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2375,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "23,75 % VHV Holding AG, Hannover",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 263 · At Equity bewertete Gemeinschaftsunternehmen und assoziierte Unternehmen",
+            "extract": "Deutsche Rückversicherung Schweiz AG · Zürich · Schweiz · 23,75%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "note": {
+        "value": "Der Zielabschluss nennt die frühere Firma VHV Holding AG. Der VHV-Konzernabschluss 2025 bestätigt die Quote und den Formwechsel zur SE bereits 2024.",
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "23,75 % VHV Holding AG, Hannover",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 263 · At Equity bewertete Gemeinschaftsunternehmen und assoziierte Unternehmen",
+            "extract": "Deutsche Rückversicherung Schweiz AG · Zürich · Schweiz · 23,75%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oberoesterreichische-versicherung-deutsche-rueck-schweiz",
+      "source": "oberoesterreichische-versicherung",
+      "target": "deutsche-rueck-schweiz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "versicherer-dr-swiss-gb-2025",
+            "location": "PDF-S. 6 · Aktionäre",
+            "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "provinzial-holding-voev-rueck",
+      "source": "provinzial-holding",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Provinzial Holding AG · Provinzial-Allee 1 · 0,50",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 58",
+          "extract": "Unmittelbare Beteiligungsquote 0,50 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 65",
+          "extract": "Die Anteile beliefen sich auf 65 (65) Tsd. Euro.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Holding AG · Provinzial-Allee 1 · 0,50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "0,50 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Holding AG · Provinzial-Allee 1 · 0,50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-versicherung-voev-rueck",
+      "source": "provinzial-versicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Provinzial Versicherung AG · Provinzialplatz 1 · 17,89",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-pv-gb-2025",
+          "location": "PDF-S. 77",
+          "extract": "Die Anteile beliefen sich auf 2.325 (2.325) Tsd. Euro.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Versicherung AG · Provinzialplatz 1 · 17,89",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "17,89 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Versicherung AG · Provinzialplatz 1 · 17,89",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-lebensversicherung-voev-rueck",
+      "source": "provinzial-lebensversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Provinzial Lebensversicherung AG · Sophienblatt 33 · 12,92",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Lebensversicherung AG · Sophienblatt 33 · 12,92",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "12,92 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Lebensversicherung AG · Sophienblatt 33 · 12,92",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-nord-brandkasse-voev-rueck",
+      "source": "provinzial-nord-brandkasse",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Provinzial Nord Brandkasse AG · Sophienblatt 33 · 7,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Nord Brandkasse AG · Sophienblatt 33 · 7,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "7,00 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Provinzial Nord Brandkasse AG · Sophienblatt 33 · 7,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lippische-landesbrandversicherung-voev-rueck",
+      "source": "lippische-landesbrandversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Lippische Landesbrandversicherung AG · Simon-August-Straße 2 · 1,42",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-llb-gb-2025",
+          "location": "PDF-S. 64",
+          "extract": "Die Anteile beliefen sich auf 185 (185) Tsd. Euro.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Lippische Landesbrandversicherung AG · Simon-August-Straße 2 · 1,42",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "1,42 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Lippische Landesbrandversicherung AG · Simon-August-Straße 2 · 1,42",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "protect-versicherung-voev-rueck",
+      "source": "protect-versicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Pro Tect Versicherung AG · Kölner Landstraße 33 · 0,10",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Pro Tect Versicherung AG · Kölner Landstraße 33 · 0,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "0,10 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Pro Tect Versicherung AG · Kölner Landstraße 33 · 0,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkassen-direktversicherung-voev-rueck",
+      "source": "sparkassen-direktversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "S direkt Versicherung AG · Kölner Landstraße 33 · 0,10",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "S direkt Versicherung AG · Kölner Landstraße 33 · 0,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "0,10 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "S direkt Versicherung AG · Kölner Landstraße 33 · 0,10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-holding-stuttgart-voev-rueck",
+      "source": "sv-holding-stuttgart",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "SV SparkassenVersicherung Holding AG – · Löwentorstr. 65 · 3,39",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 62",
+          "extract": "anteil i. H. v. 441 Tsd. Euro begrenzt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Holding AG – · Löwentorstr. 65 · 3,39",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "3,39 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Holding AG – · Löwentorstr. 65 · 3,39",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-gebaeude-voev-rueck",
+      "source": "sv-gebaeude",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "SV SparkassenVersicherung Gebäudeversicherung AG · 10,08",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-gebaeude-2025",
+          "location": "PDF-S. 68",
+          "extract": "ist auf den nicht eingeforderten Stammkapitalanteil i. H. v. 1,3 Mio. Euro begrenzt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Gebäudeversicherung AG · 10,08",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "10,08 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Gebäudeversicherung AG · 10,08",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-leben-voev-rueck",
+      "source": "sv-leben",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "SV SparkassenVersicherung Lebensversicherung AG · 10,06",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "PDF-S. 69",
+          "extract": "ist auf den nicht eingeforderten Stammkapitalanteil i. H. v. 1,3 Mio. Euro begrenzt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Lebensversicherung AG · 10,06",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "10,06 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 12 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SV SparkassenVersicherung Lebensversicherung AG · 10,06",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayerischer-versicherungsverband-voev-rueck",
+      "source": "bayerischer-versicherungsverband",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Bayerischer Versicherungsverband Vers. AG · Maximilianstr. 53 · 1,69",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayerischer Versicherungsverband Vers. AG · Maximilianstr. 53 · 1,69",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "1,69 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayerischer Versicherungsverband Vers. AG · Maximilianstr. 53 · 1,69",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayerische-landesbrandversicherung-voev-rueck",
+      "source": "bayerische-landesbrandversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Bayerische Landesbrandversicherung AG · Maximilianstr. 53 · 1,39",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayerische Landesbrandversicherung AG · Maximilianstr. 53 · 1,39",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "1,39 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayerische Landesbrandversicherung AG · Maximilianstr. 53 · 1,39",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayern-versicherung-leben-voev-rueck",
+      "source": "bayern-versicherung-leben",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Bayern-Versicherung Lebensversicherung AG · Maximilianstr. 53 · 10,07",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · Maximilianstr. 53 · 10,07",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "10,07 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · Maximilianstr. 53 · 10,07",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "saarland-feuerversicherung-voev-rueck",
+      "source": "saarland-feuerversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "SAARLAND Feuerversicherung AG · Mainzer Straße 32-34 · 2,09",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SAARLAND Feuerversicherung AG · Mainzer Straße 32-34 · 2,09",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "2,09 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "SAARLAND Feuerversicherung AG · Mainzer Straße 32-34 · 2,09",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "consal-voev-rueck",
+      "source": "consal",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Consal Beteiligungsgesellschaft AG · Maximilianstr. 53 · 0,01",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Consal Beteiligungsgesellschaft AG · Maximilianstr. 53 · 0,01",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "0,01 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Consal Beteiligungsgesellschaft AG · Maximilianstr. 53 · 0,01",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "union-krankenversicherung-voev-rueck",
+      "source": "union-krankenversicherung",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "UKV Union Krankenversicherung AG · Peter-Zimmer-Str. 2 · 0,40",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "UKV Union Krankenversicherung AG · Peter-Zimmer-Str. 2 · 0,40",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "0,40 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "UKV Union Krankenversicherung AG · Peter-Zimmer-Str. 2 · 0,40",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-rueck-voev-rueck",
+      "source": "deutsche-rueck",
+      "target": "voev-rueck",
+      "context": [
+        {
+          "source": "versicherer-dr-gb-2025",
+          "location": "PDF-S. 70",
+          "extract": "Aufgrund unserer Mitgliedschaft bei der VöV Rückversicherung KöR haften wir für die Verbindlichkeiten der Gesellschaft bis zu einer Höhe des noch nicht eingezahlten Stammkapitals von 184 Tsd. €.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 70",
+            "extract": "Aufgrund unserer Mitgliedschaft bei der VöV Rückversicherung KöR haften wir für die Verbindlichkeiten der Gesellschaft bis zu einer Höhe des noch nicht eingezahlten Stammkapitals von 184 Tsd. €.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "184 Tsd. EUR (gerundet) nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 70",
+            "extract": "Aufgrund unserer Mitgliedschaft bei der VöV Rückversicherung KöR haften wir für die Verbindlichkeiten der Gesellschaft bis zu einer Höhe des noch nicht eingezahlten Stammkapitals von 184 Tsd. €.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gvv-kommunalversicherung-gvv-direktversicherung",
+      "source": "gvv-kommunalversicherung",
+      "target": "gvv-direktversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 118 (PDF-S. 119)",
+            "extract": "die zu 100 % das Aktienkapital von GVV Direkt hält.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-gvv-gb-2025",
+            "location": "S. 118 (PDF-S. 119)",
+            "extract": "die zu 100 % das Aktienkapital von GVV Direkt hält.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -2235,6 +3686,64 @@
           "source": "versicherer-provinzial-ph-gb-2025",
           "location": "PDF-S. 13",
           "extract": "Sparkassenverband Westfalen-Lippe (22,20 %)",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Gemeinschaftsversicherer",
+      "relationship": "Versichereridentität, direkte Kapitalstruktur und Mitgliedschaft",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Deutsche Rück AG und VöV Rück KöR SFCR und Einzelabschlüsse 2025; ÖRAG SFCR 2025 mit sieben Aktionären; DR Swiss GB 2025",
+      "reason": "ÖRAG-Soll-Ist vollständig (sieben unmittelbare Aktionäre); neue DA-Tochter vollständig zugeordnet. DR: 4 qualifizierte Aktionäre, zusätzlich BGV, Sachsen und Ostfriesische Brandkasse; weitere Kleinaktionäre offen; DR Swiss vollständige Aktionärsliste. VöV Rück: 18 namentliche direkte Halter im SFCR der drei Gruppen, weitere einzeln belegte Haftungsmitgliedschaften; vollständiges Mitgliederverzeichnis und satzungsmäßige Vermögensrechte offen. Nominale Haftung ist keine Vermögensquote. Korrekturen früherer Fragmente in der Forschungsnotiz, keine Teilaktivierung. GVV Direkt als 100%-Versicherertochter erfasst; GVV-Satzung nennt mitgliedschaftliche Vermögensverteilung anhand Vorjahresbeiträge, hierfür keine vollständigen Einzeldaten.",
+      "institutions": [
+        "deutsche-rueck",
+        "voev-rueck",
+        "oerag",
+        "deutsche-assistance-versicherung",
+        "deutsche-rueck-schweiz",
+        "gvv-kommunalversicherung",
+        "vhv-holding",
+        "oberoesterreichische-versicherung",
+        "gvv-direktversicherung"
+      ],
+      "evidence": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+          "extract": "55,60 % · Provinzial Next AG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12",
+          "extract": "Gesamtanteil des Konzerns · 39,93",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 12",
+          "extract": "Gesamtanteil des Konzerns · 23,53",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13",
+          "extract": "Gesamtanteil des Konzerns · 17,82",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "dr-sfcr-2025",
+          "location": "PDF-S. 12",
+          "extract": "Folgende Unternehmen halten eine qualifizierte Beteiligung an der Gesellschaft im Sinne des § 7 Nr. 3 VAG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-dr-swiss-gb-2025",
+          "location": "PDF-S. 6 · Aktionäre",
+          "extract": "71,25 % Deutsche Rückversicherung AG, Düsseldorf",
           "asOf": "2025-12-31"
         }
       ]
