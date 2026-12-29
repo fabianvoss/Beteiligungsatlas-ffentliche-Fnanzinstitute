@@ -2016,7 +2016,7 @@
           {
             "source": "verbund-dl-gb-2024-25",
             "location": "PDF-S. 15 · Überblick",
-            "extract": "Die Deutsche Sparkassen Leasing AG & Co. KG mit Sitz in Bad Homburg v. d. Höhe (nachfolgend auch DL KG genannt) ist das Mutterunternehmen der Deutsche Leasing Gruppe und unterliegt als Finanzdienstleistungsinstitut der Aufsicht durch die Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) und die Deutsche Bundesbank."
+            "extract": "Die Deutsche Sparkassen Leasing AG & Co. KG mit Sitz in Bad Homburg v.d. Höhe (nachfolgend auch DL KG genannt) ist das Mutterunternehmen der Deutsche Leasing Gruppe und unterliegt als Finanzdienstleistungsinstitut der Aufsicht durch die Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) und die Deutsche Bundesbank."
           }
         ]
       }
@@ -4054,7 +4054,7 @@
       },
       "structure": "teilweise",
       "function": {
-        "value": "Geschäftsführung der GLB GmbH & Co. OHG; Liquidation erwartet (LBBW 2025)",
+        "value": "Satzungszweck: Geschäftsführung der GLB GmbH & Co. OHG; Liquidation erwartet (LBBW 2025)",
         "evidence": [
           {
             "source": "funktion-he-hrb-55467-ad",
