@@ -1257,6 +1257,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-gvb-portraet",
+      "title": "Über uns – Unser Porträt",
+      "publisher": "Genossenschaftsverband Bayern e.V.",
+      "url": "https://www.gv-bayern.de/verband/unser-portraet/ueberblick.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -12396,6 +12407,21 @@
             "source": "by-gvb-impressum",
             "location": "Impressum",
             "extract": "Genossenschaftsverband Bayern e.V. […] 80333 München"
+          }
+        ]
+      },
+      "function": {
+        "value": "Prüft, berät und vertritt die bayerischen Genossenschaften",
+        "evidence": [
+          {
+            "source": "funktion-gvb-portraet",
+            "location": "Wer wir sind",
+            "extract": "Der Genossenschaftsverband Bayern e.V. (GVB) vertritt seit mehr als 130 Jahren die Interessen bayerischer Genossenschaften."
+          },
+          {
+            "source": "funktion-gvb-portraet",
+            "location": "Welchen Auftrag wir erfüllen",
+            "extract": "Wir prüfen unsere Mitglieder, wir beraten sie betriebswirtschaftlich, steuerlich oder rechtlich und wir qualifizieren ihre Mitarbeitenden weiter."
           }
         ]
       }

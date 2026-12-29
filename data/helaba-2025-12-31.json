@@ -615,6 +615,16 @@
             "extract": "Der Verband hat seinen Sitz in Berlin."
           }
         ]
+      },
+      "function": {
+        "value": "Vertritt die Interessen der Sparkassen und legt ihre strategische Ausrichtung fest",
+        "evidence": [
+          {
+            "source": "helaba-dsgv-ev-satzung",
+            "location": "PDF-S. 3 · § 2 Abs. 1 Buchst. a, b",
+            "extract": "a) die Vertretung der gemeinsamen Interessen bei Behörden und in der Öffentlichkeit, b) die Festlegung der strategischen Ausrichtung der Sparkassenorganisation,"
+          }
+        ]
       }
     }
   ],

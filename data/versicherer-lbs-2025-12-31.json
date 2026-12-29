@@ -630,6 +630,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-lvr-qualitaet",
+      "title": "Qualität für Menschen",
+      "publisher": "Landschaftsverband Rheinland",
+      "url": "https://www.lvr.de/lvr/ueber-uns/das-sind-wir/qualitaet-fuer-menschen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-lwl-ueberblick",
+      "title": "Was ist der LWL?",
+      "publisher": "Landschaftsverband Westfalen-Lippe",
+      "url": "https://www2.lwl.org/de/LWL/portal/der-lwl-im-ueberblick/was-ist-der-lwl/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -994,6 +1016,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Nimmt regional Aufgaben für Inklusion, Jugendhilfe, Psychiatrie und Kultur wahr",
+        "evidence": [
+          {
+            "source": "funktion-lvr-qualitaet",
+            "location": "Qualität für Menschen",
+            "extract": "Wir unterstützen Menschen mit Behinderungen, fördern Kinder und Jugendliche, engagieren uns für psychische Gesundheit und bewahren das kulturelle Erbe des Rheinlands."
+          },
+          {
+            "source": "versicherer-nrw-lverbo-2025",
+            "location": "§ 5 Abs. 1 Buchst. a Nr. 3",
+            "extract": "Die Landschaftsverbände nehmen die Aufgaben der Landesjugendämter wahr."
+          }
+        ]
       }
     },
     {
@@ -1037,6 +1074,21 @@
             "location": "PDF-S. 7",
             "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Übernimmt regionale Sozial-, Psychiatrie-, Jugend-, Schul- und Kulturaufgaben; auch Maßregelvollzug",
+        "evidence": [
+          {
+            "source": "funktion-lwl-ueberblick",
+            "location": "Soziale Aufgaben im Fokus",
+            "extract": "Grob einteilen lässt es sich in fünf Felder: Soziales, Psychiatrie, Maßregelvollzug, Jugend und Schule und Kultur."
+          },
+          {
+            "source": "funktion-lwl-ueberblick",
+            "location": "Was ist der LWL?",
+            "extract": "Der LWL hat als Kommunalverband 27 Mitglieder, für die er im Rahmen der kommunalen Selbstverwaltung regionale Aufgaben wahrnimmt: die neun kreisfreien Städte und die 18 Kreise in Westfalen-Lippe, zu denen wiederum 231 einzelne Gemeinden gehören."
           }
         ]
       }

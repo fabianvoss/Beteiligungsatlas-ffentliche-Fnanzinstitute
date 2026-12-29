@@ -368,6 +368,26 @@
             "extract": "Der SVBW ist eine Körperschaft des öffentlichen Rechts (§ 35 SpG) mit Sitz in Stuttgart."
           }
         ]
+      },
+      "function": {
+        "value": "Vertritt, berät und prüft die Sparkassen in Baden-Württemberg",
+        "evidence": [
+          {
+            "source": "lbbw-svbw-satzung",
+            "location": "PDF-S. 6 · § 6 Nr. 3",
+            "extract": "Wahrnehmung allgemeinwirtschaftlicher Belange im Sparkassenwesen und Vertretung der gemeinsamen Interessen der Mitgliedssparkassen und der anderen zur Sparkassen-Finanzgruppe gehörenden Unternehmen;"
+          },
+          {
+            "source": "lbbw-svbw-satzung",
+            "location": "PDF-S. 7 · § 6 Nr. 8, 10",
+            "extract": "Unterrichtung und Beratung der Verbandsmitglieder in allen Sparkassenangelegenheiten sowie auf Wunsch Vertretung in bestimmten Sparkassenangelegenheiten; […] Prüfungswesen der Mitgliedssparkassen;"
+          },
+          {
+            "source": "lbbw-svbw-transparenz2025",
+            "location": "S. 1 (PDF-S. 4) · Nr. 1 Pflicht zur Aufstellung",
+            "extract": "Die Prüfungsstelle des Sparkassenverbandes Baden-Württemberg (SVBW) hat im Geschäftsjahr 2025 gesetzlich vorgeschriebene Abschlussprüfungen bei Unternehmen von öffentlichem Interesse (§ 316a Satz 2 Nr. 2 HGB) durchgeführt"
+          }
+        ]
       }
     },
     {

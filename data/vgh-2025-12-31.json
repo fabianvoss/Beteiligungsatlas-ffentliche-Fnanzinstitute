@@ -455,6 +455,94 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-bv-landschaft-kultur",
+      "title": "Kulturförderung",
+      "publisher": "Landschaft der Herzogtümer Bremen und Verden",
+      "url": "https://bv.landschaften.de/kulturfoerderung/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-cg-landschaft-start",
+      "title": "Calenberg-Grubenhagensche Landschaft – Startseite",
+      "publisher": "Calenberg-Grubenhagensche Landschaft",
+      "url": "https://cg.landschaften.de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hi-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des vormaligen Fürstentums Hildesheim",
+      "url": "https://hi.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hoya-landschaft-kultur",
+      "title": "Kulturförderung",
+      "publisher": "Hoya-Diepholz’sche Landschaft",
+      "url": "https://hdl.landschaften.de/kulturfoerderung/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-lg-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des vormaligen Fürstentums Lüneburg",
+      "url": "https://lg.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-os-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des ehemaligen Fürstentums Osnabrück",
+      "url": "https://os.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ostfriesische-landschaft-aufgaben",
+      "title": "Aufgaben – Ziele – Leitbild",
+      "publisher": "Ostfriesische Landschaft",
+      "url": "https://www.ostfriesischelandschaft.de/beitraege/aufgaben-ziele-leitbild/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-emslaendische-landschaft-satzung",
+      "title": "Satzung der Emsländischen Landschaft e.V. für die Landkreise Emsland und Grafschaft Bentheim",
+      "publisher": "Emsländische Landschaft e.V.",
+      "url": "https://emslaendische-landschaft.de/satzung",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -771,6 +859,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Fördert regionale Kultur und Identität im Gebiet der historischen Landschaft",
+        "evidence": [
+          {
+            "source": "funktion-cg-landschaft-start",
+            "location": "Startseite · Calenberg-Grubenhagensche Landschaft",
+            "extract": "Heute widmet sie sich der regionalen Kulturförderung und Identitätspflege und ist – im Verbund mit den sechs anderen niedersächsischen Landschaften – u. a. Träger der VGH Versicherungen."
+          }
+        ]
       }
     },
     {
@@ -807,6 +905,16 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kultur und Heimatpflege in der Region des ehemaligen Fürstentums Hildesheim",
+        "evidence": [
+          {
+            "source": "funktion-hi-landschaft-ueber",
+            "location": "Über unsere Landschaft",
+            "extract": "Die Landschaft des vormaligen Fürstentums Hildesheim ist eine historische Landschaft im ehemaligen Fürstentum Hildesheim. Als Körperschaft des öffentlichen Rechts ist sie dem Gemeinwohl verpflichtet und sieht neben ihrer Trägerschaft der Landschaftlichen Brandkasse Hannover und der Provinzial Lebensversicherung Hannover eine weitere Aufgabe in der Kultur- und Heimatpflege in der Region."
           }
         ]
       }
@@ -847,6 +955,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Fördert kulturelle und soziale Projekte und bewahrt das regionale Kulturerbe",
+        "evidence": [
+          {
+            "source": "funktion-hoya-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Die Hoya-Diepholz’sche Landschaft hat sich von jeher für das kulturhistorische Erbe der Region eingesetzt, sowie kulturelle und soziale Projekte und Veranstaltungen unterstützt."
+          }
+        ]
       }
     },
     {
@@ -885,6 +1003,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Fördert Kultur, Heimatpflege und Wissenschaft im ehemaligen Fürstentum Lüneburg",
+        "evidence": [
+          {
+            "source": "funktion-lg-landschaft-ueber",
+            "location": "Über unsere Landschaft · Aufgaben",
+            "extract": "Die Landschaft des vormaligen Fürstentums Lüneburg nimmt entsprechend ihren finanziellen Möglichkeiten Aufgaben auf dem Gebiet der Kultur- und Heimatpflege und der Wissenschaftsförderung wahr."
+          }
+        ]
       }
     },
     {
@@ -911,6 +1039,16 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kultur und Heimatpflege in der Region des ehemaligen Fürstentums Osnabrück",
+        "evidence": [
+          {
+            "source": "funktion-os-landschaft-ueber",
+            "location": "Über unsere Landschaft",
+            "extract": "Die Landschaft des ehemaligen Fürstentums Osnabrück ist eine historische Landschaft im ehemaligen Fürstentum Osnabrück. Als Körperschaft des öffentlichen Rechts ist sie dem Gemeinwohl verpflichtet und sieht neben ihrer Trägerschaft der Landschaftlichen Brandkasse Hannover und der Provinzial Lebensversicherung Hannover eine weitere Aufgabe in der Kultur- und Heimatpflege in der Region."
           }
         ]
       }
@@ -949,6 +1087,21 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kultur und soziale Projekte; ist Mitträgerin des Landschaftsverbandes Stade",
+        "evidence": [
+          {
+            "source": "funktion-bv-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Als historische Landschaft sehen wir uns in der gesellschaftlichen Pflicht, kulturelle und soziale Projekte zu fördern und zu unterstützen."
+          },
+          {
+            "source": "funktion-bv-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Die Landschaft der Herzogtümer Bremen und Verden widmet sich dieser Aufgabe durch ihre Mitträgerschaft des Landschaftsverbandes Stade e. V."
           }
         ]
       }
@@ -991,6 +1144,21 @@
             "source": "eml-verein-web",
             "location": "Kontakt · Anschrift",
             "extract": "49751 Sögel"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kunst, Kultur und Bildung im Emsland und der Grafschaft Bentheim; auch regionale Forschung",
+        "evidence": [
+          {
+            "source": "eml-verein-web",
+            "location": "Mission",
+            "extract": "Wir fördern Kunst, Kultur, kulturelle Bildung und regionalbezogene Forschung in all ihren Facetten."
+          },
+          {
+            "source": "funktion-emslaendische-landschaft-satzung",
+            "location": "§ 2 · Zweck und Aufgaben",
+            "extract": "Zweck der Emsländischen Landschaft ist die Förderung von Kunst und Kultur, Heimatkunde und Heimatpflege sowie Erziehung und Volksbildung im Gebiet der Landkreise Emsland und Grafschaft Bentheim."
           }
         ]
       }
@@ -1460,7 +1628,22 @@
           }
         ]
       },
-      "structure": "entfällt"
+      "structure": "entfällt",
+      "function": {
+        "value": "Fördert Kultur, Wissenschaft und Bildung in Ostfriesland und wahrt friesische Traditionen",
+        "evidence": [
+          {
+            "source": "funktion-ostfriesische-landschaft-aufgaben",
+            "location": "Aufgaben · Nr. 1",
+            "extract": "Die Ostfriesische Landschaft erfüllt regionale Aufgaben insbesondere auf den Gebieten der Kultur, Wissenschaft und Bildung in und für Ostfriesland, unterstützt entsprechende Anliegen mit Rat und Tat und arbeitet mit den auf oben genannten Gebieten tätigen Organisationen zusammen."
+          },
+          {
+            "source": "funktion-ostfriesische-landschaft-aufgaben",
+            "location": "Aufgaben · Nr. 2",
+            "extract": "Die Ostfriesische Landschaft wahrt als Hüterin der friesischen Überlieferung zudem die geschichtlichen und kulturellen Zusammenhänge des friesischen Küstenraumes und pflegt die Verbundenheit mit allen Friesen innerhalb und außerhalb Europas."
+          }
+        ]
+      }
     },
     {
       "id": "oesa-feuer",

@@ -366,6 +366,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-st-spkg-2016",
+      "title": "Sparkassengesetz des Landes Sachsen-Anhalt, Neufassung vom 4. März 2016, GVBl. LSA Nr. 8/2016, S. 115 ff.",
+      "publisher": "Land Sachsen-Anhalt (amtlicher Abdruck beim OSV)",
+      "url": "https://osv-online.de/fileadmin/user_upload/Publikationen/Spk-SpkG-Neufassung-LSA-2016-03-04.pdf",
+      "version": "2016-03-04",
+      "published": "2016-03-16",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1440,6 +1451,26 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 16",
             "extract": "Sparkassenbeteiligungsverband Sachsen-Anhalt, Magdeburg",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält als Verband der Sparkassen Sachsen-Anhalts einen Anteil an der NORD/LB",
+        "evidence": [
+          {
+            "source": "funktion-st-spkg-2016",
+            "location": "S. 116 (PDF-S. 3) · § 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungsverbandes Sachsen-Anhalt."
+          },
+          {
+            "source": "satzung",
+            "location": "PDF-S. 2 · § 2 Abs. 1",
+            "extract": "Träger der Bank sind […] der Sparkassenbeteiligungsverband Sachsen-Anhalt (im Folgenden SBV genannt),"
+          },
+          {
+            "source": "satzung",
+            "location": "PDF-S. 3 · § 3 Abs. 1",
+            "extract": "der SBV mit EUR 56.549.854,05 (zirka 1,78 von Hundert),"
           }
         ]
       }
