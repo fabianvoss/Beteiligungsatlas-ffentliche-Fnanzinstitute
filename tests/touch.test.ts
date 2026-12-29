@@ -191,6 +191,26 @@ test("Ein Weg geht vor allem, was blass hinter ihm steht", () => {
     assert.deepEqual(hit(sky, { x: 200, y: 100 }), { institution: "pale" });
 });
 
+test("Auf einem Weg trifft der Tipp die nächste Zwischenstufe, bei Gleichstand die erste", () => {
+  const ab = line("a", "b");
+  const bc = line("b", "c");
+  const selection = chosenOf("a", { way: [ab, bc] });
+  const at = {
+    a: [100, 100],
+    b: [115, 100],
+    c: [130, 100],
+    pale: [116, 100],
+  } as const;
+  const net = frame(at, { selection, active: true, morph: 1 });
+  assert.deepEqual(hit(net, { x: 115, y: 100 }), { institution: "b" });
+  assert.deepEqual(hit(net, { x: 116, y: 100 }), { institution: "b" });
+  assert.deepEqual(hit(net, { x: 129, y: 100 }), { institution: "c" });
+  assert.deepEqual(hit(net, { x: 107.5, y: 100 }), { institution: "a" });
+  assert.deepEqual(hit(net, { x: 122.5, y: 100 }), { institution: "b" });
+  assert.deepEqual(hit(net, { x: 100, y: 119 }), { institution: "a" });
+  assert.equal(hit(net, { x: 100, y: 120 }), undefined);
+});
+
 test("Eine blasse Linie öffnet nur, wo keine andere nahe ist", () => {
   const [far, near] = [line("a", "b"), line("c", "d")];
   const at = {
