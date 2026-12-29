@@ -18,6 +18,17 @@ import {
   type Point,
   type Rect,
 } from "./point.ts";
+import type {
+  Camera,
+  Figure,
+  Frame,
+  Item,
+  Label,
+  Open,
+  Row,
+  Selection,
+  Shown,
+} from "./frame.ts";
 import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import {
@@ -51,8 +62,6 @@ import {
   type WayLayout,
 } from "./way-layout.ts";
 
-type Camera = Point & { k: number };
-
 /**
  * What to come back to: a camera independent of the screen, whose zoom counts
  * from the whole sky, and where the texts stood.
@@ -74,25 +83,6 @@ type Texts = {
   slots: Map<string, number>;
 };
 
-/** What the picture shows. */
-type Shown = {
-  /** All recorded lines that no filter hides. */
-  recorded: Line[];
-  focus?: string;
-  /** The lines between the focus and its neighbors in the view shown. */
-  own: Line[];
-  /** The figures there are calculated, not recorded. */
-  calculated?: boolean;
-  /** The focus before, which keeps a mark. */
-  previous?: string;
-  /** So many pixels a note covers at the bottom. */
-  foot?: number;
-  /**
-   * A way between the focus and one of its neighbors stands in the net: its
-   * steps, and how much of the picture the result below covers.
-   */
-  way?: { lines: Line[]; foot: number };
-};
 /** Where the camera goes with it. */
 export type Aim = "opening" | "home" | "here" | Place;
 
@@ -129,66 +119,11 @@ export type Scene = {
   foot: number;
 };
 
-/** A way as it stands around the focus, in pixels at zoom 1. */
-type Way = {
-  lines: Line[];
-  /** The recorded lines between the same two: drawn once, as part of it. */
-  told: Set<Line>;
-  sides: Map<string, Side>;
-  box: Rect;
-  middle: Point;
-};
-type Selection = {
-  id: string;
-  /**
-   * Its neighbors, or whoever stands on its way. The higher the number, the
-   * sooner one gets its name.
-   */
-  members: Map<string, number>;
-  /** The lines to its neighbors. */
-  own: Line[];
-  /** The lines that shine: those of the way, or else its own. */
-  lines: Line[];
-  way?: Way;
-  /** The lines to each neighbor that carry a figure. */
-  figures: Map<string, Line[]>;
-  /** Where each institution stands around it, in pixels at zoom 1. */
-  net: Map<string, Point>;
-  extent: Rect;
-  /** The camera's zoom at which every place in the net has its room. */
-  k0: number;
-  /** The camera's zoom at which it opens: a long way from further away. */
-  opens: number;
-  /** From this many times that zoom on, every neighbor has room for its name. */
-  roomy: number;
-  /** The sides of the focus from the one that the fewest lines pass. */
-  sides: number[];
-};
-/** A line of small text under a name, a figure if it belongs to a line. */
-type Row = { text: string; line?: Line };
-type Label = Rect & {
-  lines: string[];
-  rows: Row[];
-  align: CanvasTextAlign;
-};
-type Figure = Rect & { text: string; line: Line };
-/** A line that can be opened. */
-type Open = { line: Line; own: boolean; from: Point; to: Point };
 /**
  * How large the symbol of an institution is drawn, as it grows and shrinks, how
  * far its name has faded in, and on which side that stands.
  */
 type Seen = { size: number; label: number; side?: number };
-/** An institution as it stands in this frame. */
-type Item = Point & {
-  id: string;
-  alpha: number;
-  rank: number;
-  /** How much of the net around it is told, when it is not a neighbor. */
-  clear: number;
-  /** The diameter of its symbol, 0 for a mere star. */
-  size: number;
-};
 /** Where everything stands on the screen, without what still glides there. */
 type Standing = {
   /** How far the net has left the sky for its place around the selection. */
@@ -198,18 +133,20 @@ type Standing = {
   focus?: Point;
   stand: (id: string) => Point;
 };
-type Frame = {
-  camera: Camera;
-  positions: Map<string, Point>;
-  items: Item[];
-  symbols: Set<Item>;
-  labels: Map<Item, Label>;
-  names: Rect[];
-  figures: Figure[];
-  open: Open[];
-  clear: Map<string, number>;
-  morph: number;
-};
+/** What a frame tells so far. The rest is still read from the map. */
+type Composed = Pick<
+  Frame,
+  | "camera"
+  | "positions"
+  | "items"
+  | "symbols"
+  | "labels"
+  | "names"
+  | "figures"
+  | "open"
+  | "clear"
+  | "morph"
+>;
 
 const holds = (b: Rect, { x, y }: Point) =>
   x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
@@ -399,9 +336,9 @@ export class Picture {
     places: Map<string, Point>;
     net: Map<string, Point>;
   };
-  private last?: Frame;
+  private last?: Composed;
   private tween?: {
-    from: Map<string, Point>;
+    from: ReadonlyMap<string, Point>;
     start: number;
     /** Where the texts are to stand again at the end. */
     texts?: Texts;
@@ -1422,7 +1359,7 @@ export class Picture {
     return line && { line };
   }
   /** The way comes before all that is pale behind it. */
-  private onWay(p: Point, { items, labels, open, morph }: Frame) {
+  private onWay(p: Point, { items, labels, open, morph }: Composed) {
     const { active } = this;
     if (!active?.way || morph < 0.5) return;
     const own = items.filter(({ id }) => active.way!.sides.has(id));
@@ -1442,7 +1379,7 @@ export class Picture {
     return line && { line };
   }
   /** A pale line far from others, so that a tap beside it opens nothing. */
-  private paleLine(p: Point, { positions, morph }: Frame) {
+  private paleLine(p: Point, { positions, morph }: Composed) {
     const { active } = this;
     if (!active || morph < 0.9) return;
     const focus = positions.get(active.id)!;
@@ -1472,7 +1409,19 @@ export class Picture {
     };
   }
 
-  private scene({ items, symbols, labels, figures, open, camera }: Frame) {
+  /**
+   * Where an institution stands in the last picture, also far outside of it,
+   * and its name if it has one there. Only the tests ask for this.
+   */
+  look(id: string): (Point & { degree: number; name?: Rect }) | undefined {
+    const at = this.last?.positions.get(id);
+    if (!at) return;
+    const labels = [...this.last!.labels];
+    const name = labels.find(([item]) => item.id === id)?.[1];
+    return { x: at.x, y: at.y, degree: this.degree(id), name };
+  }
+
+  private scene({ items, symbols, labels, figures, open, camera }: Composed) {
     const { active } = this;
     const close =
       this.graph.institutions.length <= 100 ||
@@ -1698,7 +1647,7 @@ export class Picture {
   }
 
   /** Where everything stands in this frame, and what gets symbol and name. */
-  private compose(now: number): Frame {
+  private compose(now: number): Composed {
     const { camera, width, height, active } = this;
     const small = Math.min(width, height);
     const { mid } = this;
@@ -2441,7 +2390,10 @@ export class Picture {
           this.lanes.set(line, line.source < line.target ? lane : -lane);
         });
   }
-  private ends(line: Line, positions: Map<string, Point>): [Point, Point] {
+  private ends(
+    line: Line,
+    positions: ReadonlyMap<string, Point>,
+  ): [Point, Point] {
     const from = positions.get(line.source)!,
       to = positions.get(line.target)!;
     const lane = this.lanes.get(line);
@@ -2467,7 +2419,7 @@ export class Picture {
   }
 
   /** Draws a frame and says whether something still fades in or out. */
-  private paint(frame: Frame, step: number) {
+  private paint(frame: Composed, step: number) {
     const { below, ctx, width, height, camera, sprites } = this;
     const { items, labels, names, figures, morph } = frame;
     let fading = false;
@@ -2591,7 +2543,7 @@ export class Picture {
     item: Item,
     sprites: Sprites,
     morph: number,
-    names: Rect[],
+    names: readonly Rect[],
     swell: number,
   ) {
     const { ctx, active, selection, focusing, width, height } = this;
@@ -2655,7 +2607,7 @@ export class Picture {
     }
   }
 
-  private lines({ positions, clear, morph, labels }: Frame) {
+  private lines({ positions, clear, morph, labels }: Composed) {
     const { below: ctx, camera, focusing, light, selection, active } = this;
     const ks = this.fit();
     const near = this.sparse

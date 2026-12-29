@@ -160,11 +160,9 @@ async function open({ width, height, count }: Survey) {
   /** Wherever a star can be hit. In a crowd it is no button. */
   function starOf(id: string, apart = 3) {
     const all: Point[] = [];
-    const { items, labels } = picture["last"]!;
-    const item = items.find((item) => item.id === id);
-    if (!item) return all;
+    const item = picture.look(id)!;
     // Only close to it, further than `Picture.hit` reaches, or on its name.
-    const name = labels.get(item);
+    const { name } = item;
     const left = Math.min(item.x - 24, name?.left ?? Infinity),
       right = Math.max(item.x + 24, name?.right ?? 0),
       top = Math.min(item.y - 24, name?.top ?? Infinity),
@@ -520,7 +518,7 @@ async function open({ width, height, count }: Survey) {
       const wrong: string[] = [];
       const count = { back: 0, away: 0 };
       const middle = { x: width / 2, y: height / 2 };
-      const star = (id: string) => picture["last"]!.positions.get(id)!;
+      const star = (id: string) => picture.look(id)!;
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
@@ -615,7 +613,7 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
-      const star = (id: string) => picture["last"]!.positions.get(id)!;
+      const star = (id: string) => picture.look(id)!;
       const out = () => {
         rest(() => picture.show(chosen, "home"));
         for (let i = 0; i < 3; i++)
@@ -695,14 +693,15 @@ async function open({ width, height, count }: Survey) {
       const found: string[] = [];
       for (const id of ids) {
         rest(() => picture.show({ recorded, own: [] }, "home"));
-        const on = { ...picture["last"]!.positions.get(id)! };
+        const on = picture.look(id)!;
         const symbols = new Set<string>();
         for (let i = 0; i < 45; i++) {
           rest(() => picture.move(1.08, on));
           const now = new Set(
             scene.institutions.filter((n) => n.symbol).map((n) => n.id),
           );
-          for (const [other, { x, y }] of picture["last"]!.positions) {
+          for (const { id: other } of full.institutions) {
+            const { x, y } = picture.look(other)!;
             if (now.has(other)) symbols.add(other);
             else if (
               symbols.delete(other) &&
@@ -726,15 +725,15 @@ async function open({ width, height, count }: Survey) {
       const nameless: string[] = [];
       let count = 0;
       const all = full.institutions.filter(
-        ({ id }) => picture["degree"](id) >= hubDegree,
+        ({ id }) => picture.look(id)!.degree >= hubDegree,
       );
       for (const { id } of all.filter((_, i) => i % parts === part)) {
         rest(() => picture.show({ recorded, own: [] }, "home"));
-        const on = { ...picture["last"]!.positions.get(id)! };
+        const on = picture.look(id)!;
         for (let i = 0; i < 8; i++) {
           rest(() => picture.move(1.4, on));
           for (const n of scene.institutions) {
-            if (!n.symbol || picture["degree"](n.id) < hubDegree) continue;
+            if (!n.symbol || picture.look(n.id)!.degree < hubDegree) continue;
             if (n.x < 110 || n.x > width - 110) continue;
             if (n.y < 70 || n.y > height - 70) continue;
             count++;
