@@ -1536,7 +1536,10 @@
           }
         ]
       },
-      "capitalBasis": { "value": "Kapitalbezugsgröße offen", "evidence": [] },
+      "capitalBasis": {
+        "value": "Kapitalbezugsgröße offen",
+        "evidence": []
+      },
       "context": [
         {
           "source": "foerder-nlg-aurich-2024",
@@ -1610,7 +1613,7 @@
         {
           "source": "foerder-hvb-ja-2025",
           "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
-          "extract": "Firierung: UniCredit Bank GmbH",
+          "extract": "Firmierung · UniCredit Bank GmbH",
           "asOf": "2025-12-31"
         }
       ],
@@ -1621,7 +1624,7 @@
           {
             "source": "foerder-hvb-ja-2025",
             "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
-            "extract": "Rechtsform des Unternehmens: Gesellschaft mit beschränkter Haftung",
+            "extract": "Rechtsform des Unternehmens · Gesellschaft mit beschränkter Haftung",
             "asOf": "2025-12-31"
           }
         ]
@@ -1632,7 +1635,7 @@
           {
             "source": "foerder-hvb-ja-2025",
             "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
-            "extract": "Anschrift des eingetragenen Geschäftssitzes: Arabellastraße 12, 81925 München",
+            "extract": "Anschrift des eingetragenen Geschäftssitzes · Arabellastraße 12, 81925 München",
             "asOf": "2025-12-31"
           }
         ]
@@ -2799,7 +2802,10 @@
       "id": "kfw-ipex-bank-aka",
       "source": "kfw-ipex-bank",
       "target": "aka",
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "context": [
         {
           "source": "foerder-kfw-investorpraesentation-2026-09",
@@ -3412,7 +3418,10 @@
       "id": "rentenbank-nlg-niedersaechsische-landgesellschaft",
       "source": "rentenbank",
       "target": "nlg-niedersaechsische-landgesellschaft",
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "context": [
         {
           "source": "foerder-rentenbank-gb-2025",
@@ -3467,7 +3476,10 @@
       "id": "deutsche-bank-ag-sikb",
       "source": "deutsche-bank-ag",
       "target": "sikb",
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "context": [
         {
           "source": "foerder-db-ja-2025",
@@ -3587,6 +3599,34 @@
             "source": "nl-aoer-2025",
             "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
             "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unicredit-bank-gmbh-mbg-niedersachsen",
+      "source": "unicredit-bank-gmbh",
+      "target": "mbg-niedersachsen",
+      "quote": {
+        "value": 820,
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 72 (PDF-S. 72) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung · Hannover · 8,2 · — · EUR · 17.353 · 254",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Einzelabschluss: Kapitalanteil insgesamt 8,2 %, mittelbarer Anteil mit Strich ausgewiesen; direkter Anteil, kein Nennbetrag abgeleitet.",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 72 (PDF-S. 72) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung · Hannover · 8,2 · — · EUR · 17.353 · 254",
             "asOf": "2025-12-31"
           }
         ]
@@ -4687,7 +4727,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Fünf im IFB-Jahresbericht 2025 genannte Förderbanken",
-      "reason": "Drei direkte 20-%-Quoten am Stichtag belegt (NBank, ISB, IFB); TAB und BAB sind Recherchehinweise aus späteren sekundären Registerangaben, stichtagsscharfes Original fehlt. 5 T€ IFB nur als Betrag veröffentlicht, nicht als exakter Nominalbetrag nachgewiesen. Neu belegte IFB-Quote und FöServ-Funktion bei Aktivierung in bestehende Daten übernehmen.",
+      "reason": "Drei direkte 20-%-Quoten am Stichtag belegt (NBank, ISB, IFB); TAB und BAB sind Recherchehinweise aus späteren sekundären Registerangaben, stichtagsscharfes Original fehlt. 5 T€ IFB nur als Betrag veröffentlicht, nicht als exakter Nominalbetrag nachgewiesen. Neue IFB-Quote und FöServ-Funktion bei Aktivierung im bestehenden Bestand übernehmen. Registerstand zum Stichtag unbestätigt (mögliche Vorgesellschaft).",
       "evidence": [
         {
           "source": "foerder-ifb-beteiligungsbericht-2025",
@@ -4729,7 +4769,7 @@
       "status": "geprüft",
       "checked": "2026-12-29",
       "universe": "Amtliches GVBl. LSA 2021 Nr. 44 und Jahresabschluss 2025",
-      "reason": "Eigene AöR seit 1.3.2023, Land hält Trägerkapital, aktuelle Bilanz bestätigt 100 Mio. EUR gezeichnetes Kapital. Keine bloße Ableitung des Betrags aus dem gesetzlichen Minimum. Bei Aktivierung Originalquellen in vorhandenes Profil und Trägerkante übernehmen.",
+      "reason": "Eigene AöR seit 1.3.2023, Land hält Trägerkapital, aktuelle Bilanz bestätigt 100 Mio. EUR gezeichnetes Kapital. Keine bloße Ableitung des Betrags aus dem gesetzlichen Minimum. Originalquellen bei Aktivierung im vorhandenen Profil und in der Trägerkante übernehmen.",
       "evidence": [
         {
           "source": "foerder-ib-st-errg-gvbl-2021",
@@ -4849,13 +4889,14 @@
         "nordlb",
         "buergschaftsbank-bremen",
         "buergschaftsbank-niedersachsen",
-        "mbg-niedersachsen"
+        "mbg-niedersachsen",
+        "unicredit-bank-gmbh"
       ],
       "relationship": "Unmittelbare Beteiligungen",
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "OLB- und NORD/LB-Einzelabschlüsse 2025",
-      "reason": "OLB drei Kapitalquoten und NORD/LB MBG 39,82 % belegt; NORD/LB BB Bremen 7,35 % und NBB 11,20 % im Bestand bereits vorhanden. Keine Rückrechnung exakter Beträge aus gerundeten Nennwerten oder Eigenkapital, keine private Eigentümererweiterung.",
+      "reason": "OLB drei Kapitalquoten und NORD/LB MBG 39,82 % belegt; NORD/LB BB Bremen 7,35 % und NBB 11,20 % im Bestand bereits vorhanden. Keine Rückrechnung exakter Beträge aus gerundeten Nennwerten oder Eigenkapital, keine private Eigentümererweiterung. UniCredit 8,2 % unmittelbar bestätigt; weitere Quoten und der Bezugsbetrag offen. Undatierte eigene Gesellschafterseite nennt sieben Logos; keine zusätzlichen Einzelquoten abgeleitet.",
       "evidence": [
         {
           "source": "verbund-olb-finanzbericht-2025",
@@ -4891,6 +4932,12 @@
           "source": "nl-aoer-2025",
           "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB · Nr. 2",
           "extract": "Bürgschaftsbank Niedersachsen GmbH, Hannover · 11,20 · 38 · 1",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-hvb-ja-2025",
+          "location": "S. 72 (PDF-S. 72) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+          "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung · Hannover · 8,2 · — · EUR · 17.353 · 254",
           "asOf": "2025-12-31"
         }
       ]
