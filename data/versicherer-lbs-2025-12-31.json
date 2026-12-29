@@ -311,6 +311,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "versicherer-lbs-nordost-gb-2025",
+      "title": "Geschäftsbericht LBS NordOst 2025",
+      "publisher": "LBS Landesbausparkasse NordOst AG",
+      "url": "https://www.lbs.de/api/download/7360/LBS_NordOst%20Gesch%C3%A4ftsbericht%202025.pdf?hash=LBS_Nord_Ost_Geschaeftsbericht_2025_0018aa68f8",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1511,6 +1522,85 @@
             "source": "versicherer-gvv-gb-2025",
             "location": "S. 60 (PDF-S. 61)",
             "extract": "Das Aktienkapital in Höhe von 6.000.000 Euro ist zu 100 % eingezahlt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-nordost",
+      "short": "LBS NordOst",
+      "name": "LBS Landesbausparkasse NordOst AG",
+      "kind": "Bank",
+      "aliases": ["LBS Ostdeutsche Landesbausparkasse AG", "LBS Ost"],
+      "identity": [
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 46",
+          "extract": "Die LBS Landesbausparkasse NordOst AG (LBS) wird in der Rechtsform einer Aktiengesellschaft geführt.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 46",
+          "extract": "Sie hat einen Sitz in Potsdam und ist im Handelsregister beim Amtsgericht Potsdam unter der Nr. HRB 3064 registriert und einen Sitz in Hamburg, dieser ist im Handelsregister beim Amtsgericht Hamburg unter der Nr. HRB 185204 eingetragen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Die LBS Landesbausparkasse NordOst AG (LBS) wird in der Rechtsform einer Aktiengesellschaft geführt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Potsdam und Hamburg",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Sie hat einen Sitz in Potsdam und ist im Handelsregister beim Amtsgericht Potsdam unter der Nr. HRB 3064 registriert und einen Sitz in Hamburg, dieser ist im Handelsregister beim Amtsgericht Hamburg unter der Nr. HRB 185204 eingetragen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "5129395000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 43",
+            "extract": "Grundkapital · 51.293.950,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 43",
+            "extract": "Grundkapital · 51.293.950,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Landesbausparkasse",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Das Bausparen ist ein geschlossenes System, in dem die Bausparer eine Spar- und eine Darlehensphase durchlaufen.",
             "asOf": "2025-12-31"
           }
         ]
@@ -3608,6 +3698,93 @@
           }
         ]
       }
+    },
+    {
+      "id": "osv-lbs-nordost",
+      "source": "osv",
+      "target": "lbs-nordost",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Ostdeutscher Sparkassenverband zu 66,5 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 6650,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Ostdeutscher Sparkassenverband zu 66,5 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sgvsh-lbs-nordost",
+      "source": "sgvsh",
+      "target": "lbs-nordost",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein zu 19,3 % und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1930,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Sparkassen- und Giroverband für Schleswig-Holstein zu 19,3 % und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "haspa-finanzholding-lbs-nordost",
+      "source": "haspa-finanzholding",
+      "target": "lbs-nordost",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "HASPA Finanzholding zu 14,2 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1420,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "HASPA Finanzholding zu 14,2 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
