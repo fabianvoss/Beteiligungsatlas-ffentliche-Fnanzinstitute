@@ -1,5 +1,9 @@
 ## Agent skills
 
+### Start here
+
+Issue #1 is the roadmap: what is missing for version 1 and in which order. The rules for leading and doing the work are at the top of `docs/wiki/arbeitsweise.md`, scope and inclusion criteria in `docs/umfang.md`.
+
 ### Issue tracker
 
 Issues and specs are tracked in GitHub Issues. For creating, fetching, and updating tickets, see `docs/agents/issue-tracker.md`.
