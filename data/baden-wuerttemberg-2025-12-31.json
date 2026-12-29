@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Baden-Württemberg – Paket 1, 7 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
-  "gaps": "Zwei Trägerlisten nur aus älterer Registertext-Wiedergabe; drei aktuelle SVBW-Quoten sowie individuelle Mehrträger-Gewinnschlüssel offen. Restliche Institute und Förderer/Versicherer offen.",
+  "gaps": "Trägerschaften Reichenau/Sigmaringen durch historische amtliche Belege und Registertext-Wiedergaben gestützt; aktuelle Originalfassungen offen. Drei aktuelle SVBW-Quoten sowie individuelle Mehrträger-Gewinnschlüssel offen. Restliche Institute und Förderer/Versicherer offen.",
   "sources": [
     {
       "id": "bw-dsgv-2025",
@@ -146,6 +146,17 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-sig-gbl-1971",
+      "title": "Gesetzblatt für Baden-Württemberg 1971, Nr. 20",
+      "publisher": "Land Baden-Württemberg",
+      "url": "https://www.landtag-bw.de/resource/blob/73246/93c054711682e44ff03612075de05f35/GBl197120.pdf#page=15",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1049,7 +1060,7 @@
           }
         ]
       },
-      "open": "Kapitalanteil laut Anhang; Stammkapitalarten in § 3 Abs. 2 der SVBW-Satzung können unterschiedliche Stichtage haben. Keine Hochrechnung auf andere Klassen oder Ausschüttungsquoten."
+      "open": "Nicht nach Stammkapitalarten aufgeschlüsselter Kapitalanteil laut Originalanhang 2025; § 3 Abs. 2 der SVBW-Satzung kann je Kapitalart unterschiedliche Stichtage vorsehen. Keine Ableitung klassenspezifischer oder nachgelagerter Rechte."
     },
     {
       "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen-mitglied-svbw",
@@ -1126,7 +1137,7 @@
           }
         ]
       },
-      "open": "Kapitalanteil laut Anhang; Stammkapitalarten in § 3 Abs. 2 der SVBW-Satzung können unterschiedliche Stichtage haben. Keine Hochrechnung auf andere Klassen oder Ausschüttungsquoten."
+      "open": "Nicht nach Stammkapitalarten aufgeschlüsselter Kapitalanteil laut Originalanhang 2025; § 3 Abs. 2 der SVBW-Satzung kann je Kapitalart unterschiedliche Stichtage vorsehen. Keine Ableitung klassenspezifischer oder nachgelagerter Rechte."
     },
     {
       "id": "kreissparkasse-boeblingen-mitglied-svbw",
@@ -1170,7 +1181,7 @@
           }
         ]
       },
-      "open": "Kapitalanteil laut Anhang; Stammkapitalarten in § 3 Abs. 2 der SVBW-Satzung können unterschiedliche Stichtage haben. Keine Hochrechnung auf andere Klassen oder Ausschüttungsquoten."
+      "open": "Nicht nach Stammkapitalarten aufgeschlüsselter Kapitalanteil laut Originalanhang 2025; § 3 Abs. 2 der SVBW-Satzung kann je Kapitalart unterschiedliche Stichtage vorsehen. Keine Ableitung klassenspezifischer oder nachgelagerter Rechte."
     },
     {
       "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
@@ -1247,7 +1258,7 @@
           }
         ]
       },
-      "open": "Kapitalanteil laut Anhang; Stammkapitalarten in § 3 Abs. 2 der SVBW-Satzung können unterschiedliche Stichtage haben. Keine Hochrechnung auf andere Klassen oder Ausschüttungsquoten."
+      "open": "Nicht nach Stammkapitalarten aufgeschlüsselter Kapitalanteil laut Originalanhang 2025; § 3 Abs. 2 der SVBW-Satzung kann je Kapitalart unterschiedliche Stichtage vorsehen. Keine Ableitung klassenspezifischer oder nachgelagerter Rechte."
     },
     {
       "id": "gemeinde-allensbach-bezirkssparkasse-reichenau",
@@ -2015,9 +2026,15 @@
           }
         ]
       },
-      "context": [],
+      "context": [
+        {
+          "source": "bw-sig-gbl-1971",
+          "location": "§ 36 Abs. 3 · S. 327 (PDF-S. 15)",
+          "extract": "Der Landkreis Sigmaringen wird Gewährträger der Hohenzollerischen Landesbank. Sie ist Sparkasse im Sinne von § 1 des Sparkassengesetzes."
+        }
+      ],
       "soleHolder": true,
-      "open": "  Vollständige aktuelle Satzung/2025er Originalabschluss nicht zugänglich; Trägerschaft aus älterer Registertext-Wiedergabe, siehe Notiz."
+      "open": "Aktuelle Satzung bzw. vollständiger Originalabschluss 2025 nicht frei zugänglich; gesetzliche Trägerbestimmung 1971 und Registertext-Wiedergabe 2024 sowie gegenwärtige amtliche Vertretung stützen die Kontinuität. Siehe Notiz."
     },
     {
       "id": "landkreis-sigmaringen-mitglied-svbw",
@@ -2038,7 +2055,13 @@
           }
         ]
       },
-      "context": []
+      "context": [
+        {
+          "source": "bw-sig-gbl-1971",
+          "location": "§ 36 Abs. 3 · S. 327 (PDF-S. 15)",
+          "extract": "Der Landkreis Sigmaringen wird Gewährträger der Hohenzollerischen Landesbank. Sie ist Sparkasse im Sinne von § 1 des Sparkassengesetzes."
+        }
+      ]
     },
     {
       "id": "landkreis-biberach-kreissparkasse-biberach",
@@ -2207,7 +2230,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "7 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "7 von 50 Instituten unabhängig belegt und geprüft; verbleibende Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",

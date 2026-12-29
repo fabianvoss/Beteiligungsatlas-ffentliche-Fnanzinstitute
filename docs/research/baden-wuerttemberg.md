@@ -1,6 +1,6 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Paket 1 erfasst (7/50), unabhängige Prüfung und Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Paket 1 unabhängig geprüft und eingearbeitet (7/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
@@ -8,13 +8,13 @@
 
 | Paket | Rang | Institut                                          | Sitz laut Rangliste    | PDF-S. | Status                 |
 | ----- | ---: | ------------------------------------------------- | ---------------------- | -----: | ---------------------- |
-| 1     |  261 | Bezirkssparkasse Reichenau                        | Reichenau              |      6 | erfasst, Prüfung offen |
-| 1     |  132 | Hegau-Bodensee                                    | Singen                 |      3 | erfasst, Prüfung offen |
-| 1     |  243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen            |      6 | erfasst, Prüfung offen |
-| 1     |   58 | Kreissparkasse Biberach                           | Biberach/Riss          |      2 | erfasst, Prüfung offen |
-| 1     |   26 | Kreissparkasse Böblingen                          | Böblingen              |      1 | erfasst, Prüfung offen |
-| 1     |   21 | Kreissparkasse Esslingen-Nürtingen                | Esslingen              |      1 | erfasst, Prüfung offen |
-| 1     |  220 | Kreissparkasse Freudenstadt                       | Freudenstadt           |      5 | erfasst, Prüfung offen |
+| 1     |  261 | Bezirkssparkasse Reichenau                        | Reichenau              |      6 | geprüft, eingearbeitet |
+| 1     |  132 | Hegau-Bodensee                                    | Singen                 |      3 | geprüft, eingearbeitet |
+| 1     |  243 | Hohenzollerische Landesbk. Keisspark. Sigmaringen | Sigmaringen            |      6 | geprüft, eingearbeitet |
+| 1     |   58 | Kreissparkasse Biberach                           | Biberach/Riss          |      2 | geprüft, eingearbeitet |
+| 1     |   26 | Kreissparkasse Böblingen                          | Böblingen              |      1 | geprüft, eingearbeitet |
+| 1     |   21 | Kreissparkasse Esslingen-Nürtingen                | Esslingen              |      1 | geprüft, eingearbeitet |
+| 1     |  220 | Kreissparkasse Freudenstadt                       | Freudenstadt           |      5 | geprüft, eingearbeitet |
 | 2     |   64 | Kreissparkasse Göppingen                          | Göppingen              |      2 | offen                  |
 | 2     |  205 | Kreissparkasse Heidenheim                         | Heidenheim             |      5 | offen                  |
 | 2     |   17 | Kreissparkasse Heilbronn                          | Heilbronn/N.           |      1 | offen                  |
@@ -75,10 +75,17 @@ Acht serielle Sparkassenblöcke (7/7/7/7/7/7/7/1). Danach Bürgschaftsbank/MBG u
 - **Esslingen-Nürtingen**: [Bank-Satzung (01/2021)](https://www.ksk-es.de/content/dam/myif/ksk-esslingen-nuertingen/work/dokumente/ihre-sparkasse/ueber-uns/satzung.pdf?n=true), PDF-S. 1 § 1 Abs. 1 Sitz Esslingen am Neckar/AöR, § 2 Abs. 1 Landkreis Esslingen alleiniger Träger. [2023 Nachhaltigkeitsbericht](https://www.ksk-es.de/content/dam/myif/ksk-esslingen-nuertingen/work/dokumente/pdf/allgemein/nachhaltigkeitsbericht.pdf#page=8) 5,08 % SVBW; gleicher Wert 2024 in [Registertext-Wiedergabe](https://handelsregister.ai/de/o/kreissparkasse-esslingen-nurtingen-a31c2babe6daebbd95d83e851b693757). Registerindex nennt 2025er Abschluss (20.08.2026), öffentlich lesbarer Text jedoch 2024. Bank-Zahlenblatt 2025, Nachhaltigkeitsberichte, Landkreis/RIS-/Registersuche ohne 2025er Vollanhang: Quote offen.
 - **Freudenstadt**: [Bank-Geschäftsbericht 2025](https://www.ksk-fds.de/content/dam/myif/ksk-freudenstadt/work/dokumente/pdf/allgemein/geschaeftsbericht_2025.pdf?stref=iconbox) PDF-S. 4 Landkreis Freudenstadt alleiniger Träger, AöR; Gemeinde Bad Rippoldsau/Schapbach lediglich aus Satzungsgebiet ausgenommen, kein anderer Träger. PDF-S. 42 SVBW 1,15 %, LBBW 0,08 %, SVB Nr. 5 10,39 %.
 
-21 kommunale Institutsidentitäten, 7 Sparkassen, 49 Beziehungen (7 Mitgliedssparkassen, 21 unmittelbare Trägerschaften und 21 kommunale SVBW-Mitgliedschaften); in Bayern/RLP/NRW und anderen aktiven Landesdateien kein identischer Datensatz gefunden. Keine zusätzlichen LBBW-Kapitalbeziehungen oder SVB-Einzeltöchter vor dem separaten Verbundpaket; die vier publizierten 2025er Aufschlüsselungen oben sind konkrete Ansatzpunkte dafür. Drei Sparkassen-SVBW-Quoten 2025 offen; 16 individuelle mögliche Gewinnanteile der beiden Mehrträgersparkassen offen (kein Kapital-/Gewinnwert geschätzt). Die ältere Trägerangabe für Reichenau/Sigmaringen muss unabhängig nachgeprüft werden; falls die Primärbeleglage nicht reicht, als Lücke dokumentieren statt unbesehen veröffentlichen.
+21 kommunale Institutsidentitäten, 7 Sparkassen, 49 Beziehungen (7 Mitgliedssparkassen, 21 unmittelbare Trägerschaften und 21 kommunale SVBW-Mitgliedschaften); in Bayern/RLP/NRW und anderen aktiven Landesdateien kein identischer Datensatz gefunden. Keine zusätzlichen LBBW-Kapitalbeziehungen oder SVB-Einzeltöchter vor dem separaten Verbundpaket; die vier publizierten 2025er Aufschlüsselungen oben sind konkrete Ansatzpunkte dafür. Drei Sparkassen-SVBW-Quoten 2025 offen; 16 individuelle mögliche Gewinnanteile der beiden Mehrträgersparkassen offen (kein Kapital-/Gewinnwert geschätzt). Die unabhängige Prüfung hat die ältere Trägerangabe für Reichenau und Sigmaringen durch amtliche Gegenbelege gestützt; aktuelle Originalfassungen bleiben offen.
 
 Sitze aus Original-ZIP GV100AD_31122025: Satzart 60 AGS 8-stellig, Zeilen 7015, 7069, 7831, 8139, 8141, 8143, 8148–8155 (außer 8156), 8157–8158, 8160–8162, 8459 und 8609. Satzart 40 Kreiskennungen 6996, 7039, 7818, 8439, 8582. Jeweilige extrahierte Orts-/Kreisnamen und Kreisverwaltungssitze maschinell gegen die Originalzeile geprüft, keine legacy 12-stellige Gemeinde-Kodierung neu eingeführt. Bank- und Kommunalsitze getrennt belegt.
 
-**Nächste Übergabe: Paket 2** Göppingen, Heidenheim, Heilbronn, Ludwigsburg, Ostalb, Ravensburg, Reutlingen. Vor weiterer Integration unabhängige Paket-1-Belegprüfung und Korrekturen insbesondere Reichenau/Sigmaringen; Entwurf nicht aktivieren. Vor Veröffentlichung #160 / #159 und Vorgänger berücksichtigen.
+**Nächste Übergabe: Paket 2** Göppingen, Heidenheim, Heilbronn, Ludwigsburg, Ostalb, Ravensburg, Reutlingen. Paket 1 unabhängig geprüft und eingearbeitet; Entwurf nicht aktivieren. Vor Veröffentlichung #160 / #159 und Vorgänger berücksichtigen.
 
 Domänenprüfung: temporäre lokale Kopie des echten Modellimports mit BW-Fragment und SVBW-Strukturstatus `teilweise` erfolgreich (ohne diesen Status erwarteter Domänenfehler; bei Gesamtaktivierung in LBBW-Daten einmalig umstellen). Kein Code oder Test geändert.
+
+## Unabhängige Belegprüfung Paket 1
+
+- Grundgesamtheit von 50 Sparkassen, beide Fusionen zum 01.01.2027, sechs originale PDFs erneut direkt und bytegenau bestätigt. Alle 1.240 GV100AD-Belege des gestapelten Bestandes gegen die amtliche Originalzeile geprüft; keine Abweichung.
+- Gesetzblatt Baden-Württemberg 1971 Nr. 20, [S. 327/PDF-S. 15](https://www.landtag-bw.de/resource/blob/73246/93c054711682e44ff03612075de05f35/GBl197120.pdf#page=15), § 36 Abs. 3, bestätigt den Landkreis Sigmaringen als Gewährträger. Die Abschlusswiedergabe 2024 und [aktuelle Kreisverwaltung](https://www.landkreis-sigmaringen.de/de/Landratsamt/Landraetin/aemter-Funktionen) (Vorsitz im Verwaltungsrat und Kreditausschuss) stützen die Kontinuität zusammen mit der Regel des § 14 Abs. 1 SpG zum Vorsitz bei einem alleinigen Träger. Aktuelle Originalsatzung bzw. vollständiger Originalabschluss 2025 bleiben offen.
+- Reichenau: Das amtliche Allensbacher Mitteilungsblatt 2021 bestätigt die Trägergemeinden. Die [Gemeinde Reichenau](https://www.reichenau.de/de/Rathaus-Service/Gemeindeverwaltung/Buergermeister) bestätigt aktuell ihre Vertretung im Verwaltungsrat; die Abschlusswiedergabe 2024 bezeichnet beide Träger ausdrücklich. Kein neuer unmittelbar abrufbarer vollständiger Trägerschaftsbeleg; keine Gewinnquote geschätzt.
+- Die vier veröffentlichten SVBW-Kapitalquoten Hegau-Bodensee 1,44 %, Biberach 1,89 %, Böblingen 3,92 %, Freudenstadt 1,15 % sind im Original 2025 bestätigt. Es handelt sich um nicht nach Stammkapitalarten aufgeschlüsselte Kapitalquoten; § 3 Abs. 2 unterscheidet mögliche Kapitalarten und Stichtage, § 5 Abs. 2 Ausschüttungen an Mitgliedssparkassen. Keine Ableitung klassenspezifischer Rechte oder nachgelagerter Beteiligungsquoten. Kommunale Träger sind nach § 2 Mitglieder ohne belegte eigene Kapitalquote. Drei aktuelle SVBW-Quoten und 16 mögliche Gewinnanteile bleiben offen. Gezielte amtliche Suchen, keine vollständige Registerauswertung.
