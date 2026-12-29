@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter · P2 Landwirtschaftliche Rentenbank, Bundes-Zweckvermögen und relevante Beteiligung · P3 VÖB-Grundgesamtheit Bund und 16 Länder",
-  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank: Trägerschaft und Förderauftrag belegt, Grundkapital ohne Eigentümer. NLG direkte Quote und genaue Bezugsgröße je Halter zum Stichtag nur teilweise nachgewiesen; vollständige Anteilsbesitzliste nicht veröffentlicht. VÖB-Abgleich: alle 19 Institutionen in Bund und 16 Ländern vorhanden; offene Kapitalwerte bleiben in den Länderpaketen bzw. P4 (SIKB, Sachsen-Anhalt, FöServ).",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter · P2 Landwirtschaftliche Rentenbank, Bundes-Zweckvermögen und relevante Beteiligung · P3 VÖB-Grundgesamtheit Bund und 16 Länder · P4 FöServ, Sachsen-Anhalt, SIKB und gemeinsame Förderbeteiligungen",
+  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank: Trägerschaft und Förderauftrag belegt, Grundkapital ohne Eigentümer. NLG direkte Quote und genaue Bezugsgröße je Halter zum Stichtag nur teilweise nachgewiesen; vollständige Anteilsbesitzliste nicht veröffentlicht. VÖB-Abgleich: alle 19 Institutionen in Bund und 16 Ländern vorhanden. FöServ drei belegte direkte 20-%-Quoten, zwei stichtagsbezogen unverifiziert; Jahrabschluss IFB 5 T€ ohne nachgewiesene exakte Nominalqualität. Sachsen-Anhalt amtliches Errichtungsgesetz und aktueller gezeichneter Kapitalbetrag belegt. SIKB: UniCredit zusätzlich 2,2 % direkt; Deutsche Bank 8,0 % ohne gesicherte unmittelbare Zuordnung, historische weitere Privatgesellschafter ohne aktuelle Quote. Kein Restquotenschluss.",
   "sources": [
     {
       "id": "foerder-kfw-gesetz-2020",
@@ -286,6 +286,105 @@
       "url": "https://www.voeb.de/fileadmin/Dateien/Presse/Grafiken/Grafiken_Foerderbanken_2026.pdf",
       "version": null,
       "published": "2026-07-13",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-ifb-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht 2025 – Hamburgische Investitions- und Förderbank",
+      "publisher": "Freie und Hansestadt Hamburg",
+      "url": "https://www.hamburg.de/resource/blob/1238812/7bcb55db142d6dbd4b345fa1348014c0/bb-ifb-data.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rlp-beteiligungsbericht-2026",
+      "title": "Beteiligungsbericht 2026 Rheinland-Pfalz (LT-Drs. 19/1109)",
+      "publisher": "Land Rheinland-Pfalz",
+      "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/1109-19.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-ib-st-errg-gvbl-2021",
+      "title": "Gesetz zur Errichtung der Investitionsbank Sachsen-Anhalt als rechtlich selbständige Förderbank (IB ErrG)",
+      "publisher": "Land Sachsen-Anhalt",
+      "url": "https://www.ib-sachsen-anhalt.de/fileadmin/user_upload/Dokumente/Gesetze/IB-ErrG_GVBl-2021-598.pdf",
+      "version": "2021-12-15",
+      "published": "2021-12-21",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-ib-st-gb-2025",
+      "title": "Lagebericht und Jahresabschluss 2025",
+      "publisher": "Investitionsbank Sachsen-Anhalt",
+      "url": "https://foerderneinfachmachen.de/public/fileadmin/lagebericht_2025.pdf",
+      "version": null,
+      "published": "2026-06-30",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-hvb-ja-2025",
+      "title": "Jahresabschluss 2025",
+      "publisher": "UniCredit Bank GmbH",
+      "url": "https://www.hypovereinsbank.de/content/dam/hypovereinsbank/ueber-uns/pdf/investor-relations/Berichte/DE/2025/20260313-UniCredit-Bank-GmbH-Jahresabschluss-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-db-ja-2025",
+      "title": "Jahresabschluss der Deutsche Bank AG 2025",
+      "publisher": "Deutsche Bank AG",
+      "url": "https://investor-relations.db.com/files/documents/other-presentations-and-events/2025/Jahresabschluss-2025-der-Deutsche-Bank-AG.pdf?language_id=3",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-db-profil",
+      "title": "Über die Deutsche Bank",
+      "publisher": "Deutsche Bank AG",
+      "url": "https://www.db.com/who-we-are/?language_id=3",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-saarland-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht des Saarlandes 2024 (Stichtag 31.12.2022)",
+      "publisher": "Land Saarland",
+      "url": "https://www.saarland.de/SharedDocs/Downloads/DE/mfw/Beteiligungen/Beteiligungsbericht-2023.pdf?__blob=publicationFile&v=2",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-mbg-ni-gesellschafter",
+      "title": "Gesellschafter",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH",
+      "url": "https://mbg-ni.ermoeglicher.de/de/ueber-uns/profil/gesellschafter/",
+      "version": null,
+      "published": null,
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
@@ -1497,6 +1596,148 @@
           "source": "foerder-nlg-profil",
           "location": "Über uns",
           "extract": "Wir sind die Entwicklungsgesellschaft für Niedersachsen mit Schwerpunkt im ländlichen Raum.",
+          "asOf": null
+        }
+      ]
+    },
+    {
+      "id": "unicredit-bank-gmbh",
+      "short": "UniCredit Bank",
+      "name": "UniCredit Bank GmbH",
+      "kind": "Bank",
+      "aliases": ["HypoVereinsbank", "HVB", "UniCredit Bank AG"],
+      "identity": [
+        {
+          "source": "foerder-hvb-ja-2025",
+          "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
+          "extract": "Firierung: UniCredit Bank GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
+            "extract": "Rechtsform des Unternehmens: Gesellschaft mit beschränkter Haftung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 12 (PDF-S. 12) · Rechtsgrundlagen",
+            "extract": "Anschrift des eingetragenen Geschäftssitzes: Arabellastraße 12, 81925 München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "deutsche-bank-ag",
+      "short": "Deutsche Bank",
+      "name": "Deutsche Bank AG",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-db-profil",
+          "location": "Über die Deutsche Bank",
+          "extract": "Die Deutsche Bank AG ist eine deutsche Universalbank mit Sitz in Frankfurt am Main."
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "foerder-db-profil",
+            "location": "Über die Deutsche Bank",
+            "extract": "Die Deutsche Bank AG ist eine deutsche Universalbank mit Sitz in Frankfurt am Main."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-db-profil",
+            "location": "Über die Deutsche Bank",
+            "extract": "Die Deutsche Bank AG ist eine deutsche Universalbank mit Sitz in Frankfurt am Main."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "Deutsche Bank AG · 611.901,34 · 11,82",
+          "asOf": "2022-12-31"
+        }
+      ]
+    },
+    {
+      "id": "mbg-niedersachsen",
+      "short": "MBG Niedersachsen",
+      "name": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung",
+      "kind": "Gesellschaft",
+      "aliases": [
+        "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH"
+      ],
+      "identity": [
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+          "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+          "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH, Hannover · 5,50 · 0,1 · 0,1 · 17,4 · 0,3",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH, Hannover · 5,50 · 0,1 · 0,1 · 17,4 · 0,3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-mbg-ni-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Eine geringe Eigenkapitalausstattung ist die häufigste Ursache für eine höhere Krisenanfälligkeit von Unternehmen oder Schwierigkeiten bei der Realisierung von Finanzierungsvorhaben.",
           "asOf": null
         }
       ]
@@ -3193,6 +3434,163 @@
         }
       ],
       "open": "Eigener Geschäftsbericht 2025 nennt Beteiligung mit über fünf Prozent Stimmrechten; nicht ausdrücklich unmittelbare Kapitalquote. 2024er Gesellschafterliste nennt die Rentenbank direkt; aktuelle unmittelbare Kapitalinhaberschaft und Nominalbetrag zum 31.12.2025 nicht abschließend belegt."
+    },
+    {
+      "id": "unicredit-bank-gmbh-sikb",
+      "source": "unicredit-bank-gmbh",
+      "target": "sikb",
+      "quote": {
+        "value": 220,
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 70 (PDF-S. 70) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+            "extract": "Saarländische Investitionskreditbank Aktiengesellschaft · Saarbrücken · 2,2 · — · EUR · 70.464 · 484",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "note": {
+        "value": "Einzelabschluss: Kapitalanteil insgesamt 2,2 %, mittelbarer Anteil mit Strich ausgewiesen; direkter Anteil, kein Nennbetrag abgeleitet.",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "S. 70 (PDF-S. 70) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+            "extract": "Saarländische Investitionskreditbank Aktiengesellschaft · Saarbrücken · 2,2 · — · EUR · 70.464 · 484",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-bank-ag-sikb",
+      "source": "deutsche-bank-ag",
+      "target": "sikb",
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "context": [
+        {
+          "source": "foerder-db-ja-2025",
+          "location": "S. 45 (PDF-S. 46) · Anteilsbesitz · Beteiligungen an großen Kapitalgesellschaften, bei denen die Beteiligung 5% der Stimmrechte überschreitet · Nr. 499",
+          "extract": "Saarländische Investitionskreditbank Aktiengesellschaft · Saarbrücken · 8,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "Deutsche Bank AG · 611.901,34 · 11,82",
+          "asOf": "2022-12-31"
+        }
+      ],
+      "open": "8,0 % publiziert im Einzelabschluss nach § 285 Nr. 11 HGB ohne getrennte Angabe unmittelbarer oder zugerechneter Anteile; historischer unmittelbarer Anteil 2022 laut Landesbericht. Direkte Rechtsinhaberschaft zum 31.12.2025 nicht abschließend belegt."
+    },
+    {
+      "id": "olb-buergschaftsbank-bremen",
+      "source": "olb",
+      "target": "buergschaftsbank-bremen",
+      "quote": {
+        "value": 575,
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Bürgschaftsbank Bremen GmbH, Bremen · 5,75 · 0,2 · 0,1 · 10,6 · 0,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kapitalquote laut Einzelabschluss; gerundete Nenn-/Buchwerte in Mio. EUR sind kein centgenauer Betrag.",
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Bürgschaftsbank Bremen GmbH, Bremen · 5,75 · 0,2 · 0,1 · 10,6 · 0,4",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olb-buergschaftsbank-niedersachsen",
+      "source": "olb",
+      "target": "buergschaftsbank-niedersachsen",
+      "quote": {
+        "value": 308,
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Niedersächsische Bürgschaftsbank (NBB) Gesellschaft mit beschränkter Haftung, Hannover · 3,08 · 0,1 · 0,0 · 38,0 · 1,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "NBB ist die vorhandene Bürgschaftsbank Niedersachsen; gerundete Nenn-/Buchwerte in Mio. EUR nicht als exakter Anteil verwendet.",
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Niedersächsische Bürgschaftsbank (NBB) Gesellschaft mit beschränkter Haftung, Hannover · 3,08 · 0,1 · 0,0 · 38,0 · 1,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olb-mbg-niedersachsen",
+      "source": "olb",
+      "target": "mbg-niedersachsen",
+      "quote": {
+        "value": 550,
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH, Hannover · 5,50 · 0,1 · 0,1 · 17,4 · 0,3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Gerundeter Nenn- und Buchwert in Mio. EUR; kein exakter Nennbetrag abgeleitet.",
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH, Hannover · 5,50 · 0,1 · 0,1 · 17,4 · 0,3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nordlb-mbg-niedersachsen",
+      "source": "nordlb",
+      "target": "mbg-niedersachsen",
+      "quote": {
+        "value": 3982,
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Kein Kennzeichen für mittelbaren Besitz oder eingeschlossene mittelbare Anteile; veröffentlichte Kapitalquote im Einzelabschluss.",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+            "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -4270,6 +4668,229 @@
           "source": "foerder-rentenbank-sec-2025",
           "location": "S. 9 · Relationship with the Federal Government",
           "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "FöServ",
+      "institutions": [
+        "servicegesellschaft-foerderbanken",
+        "nbank",
+        "isb-rheinland-pfalz",
+        "ifb-hamburg",
+        "thueringer-aufbaubank",
+        "bremer-aufbau-bank"
+      ],
+      "relationship": "Gesellschafter / Kapital",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Fünf im IFB-Jahresbericht 2025 genannte Förderbanken",
+      "reason": "Drei direkte 20-%-Quoten am Stichtag belegt (NBank, ISB, IFB); TAB und BAB sind Recherchehinweise aus späteren sekundären Registerangaben, stichtagsscharfes Original fehlt. 5 T€ IFB nur als Betrag veröffentlicht, nicht als exakter Nominalbetrag nachgewiesen. Neu belegte IFB-Quote und FöServ-Funktion bei Aktivierung in bestehende Daten übernehmen.",
+      "evidence": [
+        {
+          "source": "foerder-ifb-beteiligungsbericht-2025",
+          "location": "PDF-S. 4 · Beteiligungen des Unternehmens · Tochterunternehmen / Anteil",
+          "extract": "FöServ Servicegesellschaft für Förderbanken mbH · 20,00 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rlp-beteiligungsbericht-2026",
+          "location": "S. 192 (PDF-S. 194) · FöServ",
+          "extract": "FöServ Servicegesellschaft für Förderbanken mbH […] Sitz: Mainz […] Gegenstand des Unternehmens ist die Beschaffung von Dienstleistungen und Wirtschaftsgütern sowie die Erbringung von Beratungsleistungen, insbesondere im Zusammenhang mit der Dienstleistungssteuerung ausgelagerter Tätigkeiten, […] 25 · 5 · 20,00",
+          "asOf": null
+        },
+        {
+          "source": "nbank-bericht-2025",
+          "location": "S. 50 · Anhang · Beteiligungen",
+          "extract": "Der Anteil beträgt TEUR 5 und beläuft sich damit auf 20% des Stammkapitals der Gesellschaft (TEUR 25).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "rp-isb-2025",
+          "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
+          "extract": "FöServ Servicegesellschaft für Förderbanken mbH, Mainz · 20,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ifbhh-bericht-2025",
+          "location": "PDF-S. 82 · Anhang",
+          "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "group": "Förderbank (Rechtsgrundlage)",
+      "institutions": ["ib-sachsen-anhalt", "st"],
+      "relationship": "Trägerschaft / Kapital",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "Amtliches GVBl. LSA 2021 Nr. 44 und Jahresabschluss 2025",
+      "reason": "Eigene AöR seit 1.3.2023, Land hält Trägerkapital, aktuelle Bilanz bestätigt 100 Mio. EUR gezeichnetes Kapital. Keine bloße Ableitung des Betrags aus dem gesetzlichen Minimum. Bei Aktivierung Originalquellen in vorhandenes Profil und Trägerkante übernehmen.",
+      "evidence": [
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 1 Abs. 1",
+          "extract": "eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 1 Abs. 2",
+          "extract": "Die Investitionsbank Sachsen-Anhalt hat ihren Sitz in Magdeburg.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+          "extract": "Das Trägerkapital der Investitionsbank Sachsen-Anhalt beträgt mindestens 100 Millionen Euro.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 5 Abs. 1",
+          "extract": "Die Investitionsbank Sachsen-Anhalt ist das zentrale Förderinstitut des Landes Sachsen-Anhalt",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 605 (PDF-S. 9) · § 26",
+          "extract": "Im Übrigen tritt dieses Gesetz am 1. März 2023 in Kraft.",
+          "from": "2023-03-01"
+        },
+        {
+          "source": "foerder-ib-st-gb-2025",
+          "location": "S. 31 (PDF-S. 31) · Jahresbilanz Passiva · Eigenkapital · Gezeichnetes Kapital (EUR / Vorjahr TEUR)",
+          "extract": "GEZEICHNETES KAPITAL · 100.000.000,00 · 100.000",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-ib-st-gb-2025",
+          "location": "S. 34 (PDF-S. 34) · Anhang · Allgemeine Angaben",
+          "extract": "Die Investitionsbank Sachsen-Anhalt (mit Sitz in Magdeburg), nachfolgend Investitionsbank genannt, ist eine Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Saarland",
+      "group": "SIKB",
+      "institutions": [
+        "sikb",
+        "sl",
+        "saarlb",
+        "unicredit-bank-gmbh",
+        "deutsche-bank-ag"
+      ],
+      "relationship": "Gesellschafter / Kapital",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Landesbericht 2024 (Stichtag 2022), SIKB JA 2025 und aktuelle Einzelabschlüsse anderer Banken",
+      "reason": "Aktuelle UniCredit unmittelbar 2,2 %, Deutsche Bank publizierte 8,0 % (unmittelbare Zuordnung noch offen). Volksbanken-Beteiligungsgesellschaft und Commerzbank 2022 amtlich belegt, aktuelle Anteile nicht veröffentlicht/gefunden. Keine Restschätzung.",
+      "evidence": [
+        {
+          "source": "sl-sikb-gb-2025",
+          "location": "Lagebericht · PDF-S. 13 · Grundlage der SIKB",
+          "extract": "Die Saarländische Investitionskreditbank AG (SIKB) ist das Landesförderinstitut im Saarland",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-hvb-ja-2025",
+          "location": "S. 70 (PDF-S. 70) · Beteiligungsbesitz · Kapitalanteil insgesamt / davon mittelbar",
+          "extract": "Saarländische Investitionskreditbank Aktiengesellschaft · Saarbrücken · 2,2 · — · EUR · 70.464 · 484",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-db-ja-2025",
+          "location": "S. 45 (PDF-S. 46) · Anteilsbesitz · Beteiligungen an großen Kapitalgesellschaften, bei denen die Beteiligung 5% der Stimmrechte überschreitet · Nr. 499",
+          "extract": "Saarländische Investitionskreditbank Aktiengesellschaft · Saarbrücken · 8,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "Deutsche Bank AG · 611.901,34 · 11,82",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "Volksbanken-Beteiligungsgesellschaft mbH · 529.072,06 · 10,22",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "Commerzbank AG · 224.156,75 · 4,33",
+          "asOf": "2022-12-31"
+        },
+        {
+          "source": "foerder-saarland-beteiligungsbericht-2024",
+          "location": "S. 50 (PDF-S. 53) · B.2.3 SIKB · Gesellschafter / Anteil am gezeichneten Kapital",
+          "extract": "UniCredit Bank AG · 169.282,35 · 3,27",
+          "asOf": "2022-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Niedersachsen und Bremen",
+      "group": "Bürgschaftsbanken / Beteiligungsgesellschaft",
+      "institutions": [
+        "olb",
+        "nordlb",
+        "buergschaftsbank-bremen",
+        "buergschaftsbank-niedersachsen",
+        "mbg-niedersachsen"
+      ],
+      "relationship": "Unmittelbare Beteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "OLB- und NORD/LB-Einzelabschlüsse 2025",
+      "reason": "OLB drei Kapitalquoten und NORD/LB MBG 39,82 % belegt; NORD/LB BB Bremen 7,35 % und NBB 11,20 % im Bestand bereits vorhanden. Keine Rückrechnung exakter Beträge aus gerundeten Nennwerten oder Eigenkapital, keine private Eigentümererweiterung.",
+      "evidence": [
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+          "extract": "Bürgschaftsbank Bremen GmbH, Bremen · 5,75 · 0,2 · 0,1 · 10,6 · 0,4",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+          "extract": "Niedersächsische Bürgschaftsbank (NBB) Gesellschaft mit beschränkter Haftung, Hannover · 3,08 · 0,1 · 0,0 · 38,0 · 1,1",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungen unter 20 % · Kapitalquote / Nennwert / Buchwert / Eigenkapital / Ergebnis",
+          "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mbH, Hannover · 5,50 · 0,1 · 0,1 · 17,4 · 0,3",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Sonstige Unternehmen von mehr als 20 v.H. · Nr. 17",
+          "extract": "Mittelständische Beteiligungsgesellschaft Niedersachsen (MBG) mit beschränkter Haftung, Hannover · 39,82 · 17 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB · Nr. 1",
+          "extract": "Bürgschaftsbank Bremen GmbH, Bremen · 7,35 · 9 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB · Nr. 2",
+          "extract": "Bürgschaftsbank Niedersachsen GmbH, Hannover · 11,20 · 38 · 1",
           "asOf": "2025-12-31"
         }
       ]
