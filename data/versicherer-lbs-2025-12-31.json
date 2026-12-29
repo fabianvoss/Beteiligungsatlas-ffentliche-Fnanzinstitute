@@ -3652,7 +3652,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "VöV-Unternehmensporträt 2025, Provinzial Konzernabschluss und Gruppen-SFCR 2025 sowie Einzelabschlüsse; gemeinsame ÖRAG/DA in Paket 3",
-      "reason": "Neun neue Identitäten (vier Erstversicherer, Next, PRH/WLV und zwei Landschaftsverbände), 13 unmittelbare Beziehungen unabhängig beleggeprüft und eingearbeitet. Elf Versicherer der 13 SFCR-Kerngruppenpositionen einschließlich PH, ÖRAG und DA; Next und OCC keine Versicherer. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Nominalbetrag LVR→PRH offen aufgrund Abweichung vom Satzungsanteil. Präzisierungen älterer Bestandsfragmente bei der abschließenden Aktivierung; Gemeinschaftsunternehmen folgen in Paket 3, PBG/OCC/Lippische Pensionsfonds gesondert #28.",
+      "reason": "Neun neue Identitäten (vier Erstversicherer, Next, PRH/WLV und zwei Landschaftsverbände), 13 unmittelbare Beziehungen unabhängig beleggeprüft und eingearbeitet. Elf Versicherer der 13 SFCR-Kerngruppenpositionen einschließlich PH, ÖRAG und DA; Next und OCC keine Versicherer. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Nominalbetrag LVR→PRH offen aufgrund Abweichung vom Satzungsanteil. Präzisierungen älterer Bestandsfragmente bei der abschließenden Aktivierung; Gemeinschaftsunternehmen in Paket 3 unabhängig beleggeprüft, PBG/OCC/Lippische Pensionsfonds gesondert #28.",
       "institutions": [
         "provinzial-holding",
         "provinzial-versicherung",
@@ -3697,7 +3697,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Deutsche Rück AG und VöV Rück KöR SFCR und Einzelabschlüsse 2025; ÖRAG SFCR 2025 mit sieben Aktionären; DR Swiss GB 2025",
-      "reason": "ÖRAG-Soll-Ist vollständig (sieben unmittelbare Aktionäre); neue DA-Tochter vollständig zugeordnet. DR: 4 qualifizierte Aktionäre, zusätzlich BGV, Sachsen und Ostfriesische Brandkasse; weitere Kleinaktionäre offen; DR Swiss vollständige Aktionärsliste. VöV Rück: 18 namentliche direkte Halter im SFCR der drei Gruppen, weitere einzeln belegte Haftungsmitgliedschaften; vollständiges Mitgliederverzeichnis und satzungsmäßige Vermögensrechte offen. Nominale Haftung ist keine Vermögensquote. Korrekturen früherer Fragmente in der Forschungsnotiz, keine Teilaktivierung. GVV Direkt als 100%-Versicherertochter erfasst; GVV-Satzung nennt mitgliedschaftliche Vermögensverteilung anhand Vorjahresbeiträge, hierfür keine vollständigen Einzeldaten.",
+      "reason": "Unabhängige Belegprüfung bestanden und eingearbeitet. ÖRAG-Soll-Ist vollständig (sieben unmittelbare Aktionäre, 100 %); DA-Tochter vollständig zugeordnet. DR: vier qualifizierte Aktionäre, zusätzlich BGV, Sachsen und Ostfriesische Brandkasse, zusammen 96,35 % direkt; weitere Kleinaktionäre offen. DR Swiss vollständige direkte Aktionärsliste. VöV Rück: 18 namentliche direkte Halter im SFCR der drei Gruppen, zusammen 81,28 % nominale Mitgliedshaftungsanteile; weitere einzeln belegte Haftungsmitgliedschaften; vollständiges Mitgliederverzeichnis und satzungsmäßige Vermögensrechte offen. Nominale Haftung ist keine Vermögensquote. Korrekturen früherer Fragmente in der Forschungsnotiz, keine Teilaktivierung. GVV Direkt als 100%-Versicherertochter erfasst; GVV-Satzung nennt mitgliedschaftliche Vermögensverteilung anhand Vorjahresbeiträge, hierfür keine vollständigen Einzeldaten.",
       "institutions": [
         "deutsche-rueck",
         "voev-rueck",
