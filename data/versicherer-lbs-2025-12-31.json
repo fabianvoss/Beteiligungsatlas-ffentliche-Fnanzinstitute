@@ -155,7 +155,7 @@
       "version": "2020-08-25",
       "published": "2020-09-22",
       "retrieved": "2026-12-29",
-      "from": "2020-09-22",
+      "from": null,
       "to": null
     },
     {
@@ -182,13 +182,35 @@
     },
     {
       "id": "versicherer-nrw-lverbo-2025",
-      "title": "Landschaftsverbandsordnung für das Land Nordrhein-Westfalen, Bekanntmachung der Neufassung",
+      "title": "Landschaftsverbandsordnung NRW, Fassung ab 01.11.2025 (GV. NRW. 1994 S. 657, zuletzt geändert GV. NRW. 2025 S. 618)",
       "publisher": "Land Nordrhein-Westfalen",
       "url": "https://recht.nrw.de/lrgv/gesetz/01112025-landschaftsverbandsordnung-fuer-das-land-nordrhein-westfalen-bekanntmachung/",
       "version": "2025-11-01",
       "published": null,
       "retrieved": "2026-12-29",
       "from": "2025-11-01",
+      "to": null
+    },
+    {
+      "id": "versicherer-provinzial-gruppe-sfcr-2025",
+      "title": "Bericht über die Solvabilität und Finanzlage (SFCR), Provinzial-Gruppe 2025",
+      "publisher": "Provinzial Holding AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:d1d0aff4-5fac-456b-bf3e-94f521db079e/SFCR_Gruppe_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-wlv-impressum",
+      "title": "Impressum",
+      "publisher": "Westfälisch-Lippische Vermögensverwaltungsgesellschaft mbH",
+      "url": "https://wlv-gmbh.de/impressum/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
       "to": null
     }
   ],
@@ -592,6 +614,18 @@
           "location": "PDF-S. 32",
           "extract": "Im Zuge der Fusion hat die PRH AöR ihre Versicherungslizenz zurückgegeben.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-prh-satzung-2020",
+          "location": "PDF-S. 8",
+          "extract": "Die Einnahmen der PRH aus deren Beteiligung an der Provinzial Holding Aktiengesellschaft werden an die Gewährträger im Verhältnis derer Beteiligung am Stammkapital der PRH ausgeschüttet.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-prh-satzung-2020",
+          "location": "PDF-S. 8",
+          "extract": "Das nach beendeter Liquidation verbleibende Vermögen fällt im Verhältnis ihrer Anteile am Stammkapital an die Gewährträger.",
+          "asOf": "2025-12-31"
         }
       ],
       "structure": "vollständig",
@@ -639,6 +673,17 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Beteiligungsholding, Verwaltung eigenen Vermögens",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Verwaltung ihres eigenen Vermögens, insbesondere ihrer Beteiligung an der PH AG",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -652,9 +697,21 @@
           "location": "Beteiligungen am 31.12.2025, Nr. 3",
           "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 13",
+          "extract": "Westfälisch-Lippischen Vermögensverwaltungsgesellschaft mbH (ca. 23,02 %)",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "versicherer-wlv-impressum",
+          "location": "Impressum",
+          "extract": "Amtsgericht Münster HR B 2041"
+        }
+      ],
       "structure": "vollständig",
       "form": {
         "value": "Gesellschaft mit beschränkter Haftung",
@@ -690,12 +747,12 @@
         ]
       },
       "capitalBasis": {
-        "value": "Stammkapital",
+        "value": "Gezeichnetes Kapital",
         "evidence": [
           {
             "source": "versicherer-lwl-beteiligungen-2025",
-            "location": "Beteiligungen am 31.12.2025, Nr. 3",
-            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "location": "Tabellenkopf",
+            "extract": "Gezeichnetes Kapital in EUR",
             "asOf": "2025-12-31"
           }
         ]
@@ -999,7 +1056,14 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 12",
+          "extract": "Die Beteiligungen der Versicherer mit deutschlandweitem Geschäft werden von der Provinzial Next AG, einer 100-Prozent-Tochter der Provinzial Holding AG, gehalten.",
+          "asOf": "2025-12-31"
+        }
+      ],
       "structure": "vollständig",
       "form": {
         "value": "Aktiengesellschaft",
@@ -1379,9 +1443,9 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "versicherer-lvr-beteiligungsbericht-2025",
-            "location": "PDF-S. 31",
-            "extract": "Rheinischer Sparkassen- und Giroverband · 68,0 Mio. € (34,00 %)",
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "Als Gewährträger der PRH und Träger der Anstaltslast sind am Stammkapital beteiligt:",
             "asOf": "2025-12-31"
           },
           {
@@ -1394,12 +1458,24 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Rheinische Sparkassen- und Giroverband mit 34 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "value": "Satzung nennt exakten Anteil: der Rheinische Sparkassen- und Giroverband mit 34 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
             "location": "PDF-S. 6",
             "extract": "der Rheinische Sparkassen- und Giroverband mit 34 %,",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Die Einnahmen der PRH aus deren Beteiligung an der Provinzial Holding Aktiengesellschaft werden an die Gewährträger im Verhältnis derer Beteiligung am Stammkapital der PRH ausgeschüttet.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Das nach beendeter Liquidation verbleibende Vermögen fällt im Verhältnis ihrer Anteile am Stammkapital an die Gewährträger.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1431,9 +1507,9 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "versicherer-lvr-beteiligungsbericht-2025",
-            "location": "PDF-S. 31",
-            "extract": "Sparkassenverband Rheinland-Pfalz · 66,7 Mio. € (33,33 %)",
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "Als Gewährträger der PRH und Träger der Anstaltslast sind am Stammkapital beteiligt:",
             "asOf": "2025-12-31"
           },
           {
@@ -1446,12 +1522,24 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "value": "Satzung nennt exakten Anteil: der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
             "location": "PDF-S. 6",
             "extract": "der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %,",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Die Einnahmen der PRH aus deren Beteiligung an der Provinzial Holding Aktiengesellschaft werden an die Gewährträger im Verhältnis derer Beteiligung am Stammkapital der PRH ausgeschüttet.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Das nach beendeter Liquidation verbleibende Vermögen fällt im Verhältnis ihrer Anteile am Stammkapital an die Gewährträger.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1461,7 +1549,14 @@
       "id": "landschaftsverband-rheinland-provinzial-rheinland-holding",
       "source": "landschaftsverband-rheinland",
       "target": "provinzial-rheinland-holding",
-      "context": [],
+      "context": [
+        {
+          "source": "versicherer-lvr-beteiligungsbericht-2025",
+          "location": "PDF-S. 18",
+          "extract": "65.340 T€ · 32,67 % · Unmittelbar",
+          "asOf": "2025-12-31"
+        }
+      ],
       "quote": {
         "value": 3267,
         "evidence": [
@@ -1483,9 +1578,9 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "versicherer-lvr-beteiligungsbericht-2025",
-            "location": "PDF-S. 31",
-            "extract": "Landschaftsverband Rheinland · 65,3 Mio. € (32,67 %)",
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "Als Gewährträger der PRH und Träger der Anstaltslast sind am Stammkapital beteiligt:",
             "asOf": "2025-12-31"
           },
           {
@@ -1498,16 +1593,29 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Landschaftsverband Rheinland mit 32 2/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "value": "Satzung nennt exakten Anteil: der Landschaftsverband Rheinland mit 32 2/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
             "location": "PDF-S. 6",
             "extract": "der Landschaftsverband Rheinland mit 32 2/3 %.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Die Einnahmen der PRH aus deren Beteiligung an der Provinzial Holding Aktiengesellschaft werden an die Gewährträger im Verhältnis derer Beteiligung am Stammkapital der PRH ausgeschüttet.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 8",
+            "extract": "Das nach beendeter Liquidation verbleibende Vermögen fällt im Verhältnis ihrer Anteile am Stammkapital an die Gewährträger.",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "open": "LVR nennt nominal 65.340 T€ und 32,67 %, Satzung exakt 32 2/3 %; kein auf ganze Euro abweichender Betrag aus der Rundungsangabe übernommen."
     },
     {
       "id": "landschaftsverband-westfalen-lippe-westfaelisch-lippische-vermoegensverwaltung",
@@ -1641,6 +1749,23 @@
             "location": "PDF-S. 23",
             "extract": "andsafe AG, Münster 100,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Die Aktien werden von der Provinzial Next AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "2025 durch Abspaltung übertragen; alte Halter nicht mehr unmittelbar beteiligt.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Eintragung der Abspaltung in das Handelsregister des Amtsgerichts Münster erfolgte am 10. September 2025.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -1658,6 +1783,23 @@
             "location": "PDF-S. 23",
             "extract": "ProTect Versicherung AG, Düsseldorf 100,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Die Aktien werden von der Provinzial Next AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "2025 durch Abspaltung übertragen; alte Halter nicht mehr unmittelbar beteiligt.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Abspaltung wurde am 16. September 2025 in das Handelsregister des Amtsgerichts Düsseldorf eingetragen.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -1674,6 +1816,23 @@
             "source": "versicherer-provinzial-pn-gb-2025",
             "location": "PDF-S. 23",
             "extract": "Sparkassen DirektVersicherung AG, Düsseldorf 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Die Aktien werden von der Provinzial Next AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "2025 durch Abspaltung übertragen; alte Halter nicht mehr unmittelbar beteiligt.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Abspaltung wurde am 16. September 2025 in das Handelsregister des Amtsgerichts Düsseldorf eingetragen.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1695,7 +1854,24 @@
           }
         ]
       },
-      "quotePrecision": 10
+      "quotePrecision": 10,
+      "note": {
+        "value": "Der Konzernanteil 100 % besteht aus den beiden direkten Beteiligungen 89,9 % und 10,1 %.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Aktien werden zu 89,9 % von der Provinzial Versicherung AG und zu 10,1 % von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 58",
+            "extract": "Unmittelbare Beteiligungsquote 10,10 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-versicherung-lippische-landesbrandversicherung",
@@ -1713,7 +1889,24 @@
           }
         ]
       },
-      "quotePrecision": 10
+      "quotePrecision": 10,
+      "note": {
+        "value": "Der Konzernanteil 100 % besteht aus den beiden direkten Beteiligungen 89,9 % und 10,1 %.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Aktien werden zu 89,9 % von der Provinzial Versicherung AG und zu 10,1 % von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 58",
+            "extract": "Unmittelbare Beteiligungsquote 10,10 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -1747,6 +1940,51 @@
           "source": "versicherer-bgv-satzung-2023",
           "location": "§ 5 Abs. 1 · PDF-S. 7",
           "extract": "Das Stammkapital des BGV wird durch Anteile der Mitglieder gebildet.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Provinzial Konzern",
+      "relationship": "Versichereridentität, direkte Kapitalstruktur und öffentliche Träger",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "VöV-Unternehmensporträt 2025, Provinzial Konzernabschluss und Gruppen-SFCR 2025 sowie Einzelabschlüsse; gemeinsame ÖRAG/DA in Paket 3",
+      "reason": "Vier fehlende Erstversicherer, tatsächliche Zwischenholding Next, beide Landschaftsverbände und deren unmittelbare Beteiligungsträger neu. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Alte Bestandsfragmente sind in der Einarbeitung zu präzisieren; Gemeinschaftsunternehmen folgen in Paket 3.",
+      "institutions": [
+        "provinzial-holding",
+        "provinzial-versicherung",
+        "provinzial-nord-brandkasse",
+        "hamburger-feuerkasse",
+        "provinzial-lebensversicherung",
+        "lippische-landesbrandversicherung",
+        "sparkassen-direktversicherung",
+        "protect-versicherung",
+        "andsafe",
+        "provinzial-next",
+        "provinzial-rheinland-holding",
+        "westfaelisch-lippische-vermoegensverwaltung",
+        "landschaftsverband-rheinland",
+        "landschaftsverband-westfalen-lippe"
+      ],
+      "evidence": [
+        {
+          "source": "versicherer-provinzial-gruppe-sfcr-2025",
+          "location": "PDF-S. 9",
+          "extract": "Lippische Landesbrandversicherung AG, Detmold · Kerngruppe · Vollkonsolidierung",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-gruppe-sfcr-2025",
+          "location": "PDF-S. 9",
+          "extract": "Provinzial Next AG · Kerngruppe · Vollkonsolidierung",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 13",
+          "extract": "Sparkassenverband Westfalen-Lippe (22,20 %)",
           "asOf": "2025-12-31"
         }
       ]
