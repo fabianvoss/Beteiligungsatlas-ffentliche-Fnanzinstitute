@@ -443,30 +443,33 @@ function inSky(wants: readonly Want[], board: Board): Given {
         ),
       );
     board.write(want, side, room);
+    if (!isSymbol(want)) board.take([square(want, star)]);
     return true;
   };
+  // What was just the selection keeps its name, whatever is promised there.
+  const last = wants.filter(({ role }) => role === "left");
   const free: Want[] = [];
-  for (const want of wants) {
-    if (want.promised === undefined || !place(want, [want.promised]))
-      free.push(want);
-    else settled.add(want);
+  for (const want of new Set([...last, ...wants])) {
+    const { promised } = want;
+    const order = promised === undefined ? [] : [promised];
+    if (want.role === "left") order.push(...board.order(want, keeps));
+    if (place(want, order)) settled.add(want);
+    else free.push(want);
   }
-  // Of the rest, the last selection comes first, and then those that lost what
-  // was promised to the edge.
-  const last = free.filter(({ role }) => role === "left");
+  // Of the rest, those come first that lost what was promised, to the edge or to
+  // the last selection.
   const hubs = free.filter((w) => w.degree >= hubDegree && isSymbol(w));
   const missing: Want[] = [];
-  for (const want of new Set([...last, ...hubs, ...free])) {
+  for (const want of new Set([...hubs, ...free])) {
     settled.add(want);
     if (!want.name) continue;
     const symbol = isSymbol(want);
-    if (!symbol && want.role !== "left")
+    if (!symbol) {
       if (board.spare <= 0 || want.degree < starNamed) continue;
-    if (!symbol && board.hides(want)) continue;
+      if (board.hides(want)) continue;
+    }
     if (place(want)) {
-      if (symbol) continue;
-      board.spare--;
-      board.take([square(want, star)]);
+      if (!symbol) board.spare--;
     } else if (!ground.growing) missing.push(want);
     // Without room for its name it stays a star.
     else if (!board.trade(want, free, place))
