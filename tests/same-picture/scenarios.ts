@@ -32,6 +32,23 @@ const tight = "landkreis-mittelsachsen";
  */
 const crowded = "svwl";
 
+/**
+ * An institution of the whole sky, and a point so far beside it that is still
+ * closer to it than to any other.
+ */
+function lonely({ ids, picture, setting }: Stage, far: number) {
+  const { width, height } = setting;
+  const stars = ids.map((id) => ({ id, ...picture.look(id)! }));
+  for (const { id, x, y } of stars)
+    for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 8) {
+      const on = { x: x + far * Math.cos(angle), y: y + far * Math.sin(angle) };
+      if (on.x < 0 || on.y < 0 || on.x > width || on.y > height) continue;
+      const others = stars.filter((star) => star.id !== id);
+      if (others.every((o) => Math.hypot(o.x - on.x, o.y - on.y) > far + 1))
+        return { id, on };
+    }
+}
+
 const scenarios = {
   /** 1: Opens the sky and comes closer at several places, also turning back. */
   *Himmel(stage: Stage, { every, from }: Part): Steps {
@@ -146,6 +163,17 @@ const scenarios = {
       yield* zoom({ x, y }, [0.6, 0.6, 1.3, 1.3, 1.3]);
       yield home(stage);
     }
+    // Aimed at from the whole sky, it stays the one meant however far the zoom
+    // carries it away from the finger.
+    const found = view === "direct" && !part.from && lonely(stage, 55);
+    if (!found) return;
+    const { id, on } = found;
+    yield [
+      `${stage.who({ id })} öffnen`,
+      () => stage.show(stage.net(id, view)!, "home"),
+    ];
+    yield* zoom(middle, times(6, 0.5));
+    yield* zoom(on, times(4, 1.25));
   },
   /** 5: Turns the device, covers more or less, and lets the font come late. */
   *Bildschirm(stage: Stage, part: Part): Steps {

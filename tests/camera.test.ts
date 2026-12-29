@@ -253,6 +253,23 @@ test("Was man trifft, geht vor dem Nächsten", () => {
   }
 });
 
+test("Von weitem gezielt, ist weiter dieselbe gemeint, auch wenn sie wegrückt", () => {
+  // At the edge of the sky nothing else is as close.
+  const [star] = [...t.sky.places].sort(([, a], [, b]) => a.x - b.x)[0];
+  for (const [far, found] of [
+    [60, [undefined, star]],
+    [80, [undefined]],
+  ] as const) {
+    const drive = new Drive(today(laptop, star));
+    drive.zoomTo(1, () => middle(t));
+    const { x, y } = drive.where(star);
+    const on = { x: x - far, y };
+    drive.zoomTo(zooms.sky * 1.2, () => on);
+    assert.ok(on.x - drive.where(star).x < -70);
+    assert.deepEqual(drive.focused, found);
+  }
+});
+
 test("Ein wenig heraus und wieder heran löst nichts", () => {
   const drive = new Drive(t);
   const on = { x: 200, y: 60 };
@@ -297,6 +314,10 @@ test("Unterwegs angehalten, ist die Auswahl ebenso weg", () => {
   assert.equal(drive.journey.active, false);
   assert.equal(drive.glides, 1);
   assert.deepEqual([drive.landed, drive.focused], [0, []]);
+  // Zooming in at it opens it again, just as at the end of that way.
+  drive.zoomTo(zooms.left, () => middle(t));
+  drive.zoomTo(zooms.sky * 1.2, () => drive.where(id));
+  assert.deepEqual(drive.focused, [id]);
 });
 
 test("Eine geschlossene Auswahl findet niemand durch Zoomen wieder", () => {
@@ -364,6 +385,18 @@ test("Ein höherer Bildschirm zeigt dasselbe, ein gedrehter öffnet neu", () => 
   const turned = today({ ...phone, width: 566, height: 393 }, id);
   assert.equal(drive.journey.resized(taller, turned), false);
   assert.equal(drive.journey.away(turned), false);
+});
+
+test("Wird mit dem Verlassen der Kopf niedriger, bleibt alles unter dem Finger", () => {
+  const drive = new Drive(today(phone, id));
+  drive.zoomTo(zooms.left * 0.9, () => middle(drive.t));
+  assert.equal(drive.journey.active, false);
+  const before = drive.where(id);
+  // The head loses a line, so the map begins that much further up.
+  const taller = today({ ...phone, height: phone.height + 44 }, id);
+  drive.journey.resized(drive.t, taller, 44);
+  const { x, y } = at(drive.journey, taller, id);
+  near({ x, y: y - 44 }, before, 1);
 });
 
 test("Zwei Institutionen gleich nah am Finger: immer dieselbe zählt", () => {
