@@ -957,35 +957,31 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
 
   const all = new Places<Want>();
   for (const want of wants) all.add([square(want, 0)], want);
-  const near = (want: Want, test: (other: Want, apart: number) => boolean) =>
-    // No test reaches further than this.
-    [...all.near([square(want, 48)])].some(
-      (other) => other !== want && test(other, gap(want, other)),
-    );
   const symbols = new Set<Want>();
   const symbol = (want: Want) => {
     if (!want.size) return false;
+    // No test reaches further than this; both ask the same static index.
+    const nearby = all.near([square(want, 48)]);
     // The selection is larger than the others.
-    const stands = near(
-      want,
-      (other, apart) =>
+    for (const other of nearby)
+      if (
+        other !== want &&
         symbols.has(other) &&
-        apart < Math.max(want.size + 2, (other.size + want.size) / 2),
-    );
-    if (stands) return false;
+        gap(want, other) < Math.max(want.size + 2, (other.size + want.size) / 2)
+      )
+        return false;
     const box = square(want, want.size / 2);
     if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
-    if (
-      !isOwn(want) &&
-      want.role !== "middle" &&
-      near(
-        want,
-        (other, apart) => apart < want.size * 0.72 && other.alpha >= want.alpha,
-      )
-    )
-      return false;
+    if (!isOwn(want) && want.role !== "middle")
+      for (const other of nearby)
+        if (
+          other !== want &&
+          other.alpha >= want.alpha &&
+          gap(want, other) < want.size * 0.72
+        )
+          return false;
     symbols.add(want);
     board.take([box]);
     return true;
