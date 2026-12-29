@@ -916,6 +916,17 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-mmv-2025",
+      "title": "Geschäftsbericht der MMV Bank 2025",
+      "publisher": "MMV Bank GmbH",
+      "url": "https://mmv.de/wp-content/uploads/2026/11/403_MMV_Geschaeftsbericht_2025_PS-1.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -14925,6 +14936,94 @@
             "source": "lbbw-hgb2025",
             "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
             "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmv-bank",
+      "name": "MMV Bank GmbH",
+      "short": "MMV Bank",
+      "kind": "Bank",
+      "structure": "vollständig",
+      "identity": [
+        {
+          "source": "bw-mmv-2025",
+          "location": "S. 35 (PDF-S. 35) · Anhang, Nr. 1 Allgemeines",
+          "extract": "Die MMV Bank GmbH (MMV Bank), eingetragen im Handelsregister, Amtsgericht Koblenz, HRB 1200, ist ein Kreditinstitut gem. § 1 Abs. 1 KWG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29",
+          "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Koblenz",
+        "evidence": [
+          {
+            "source": "bw-mmv-2025",
+            "location": "S. 58 (PDF-S. 58) · Wie wir aufgestellt sind",
+            "extract": "Die MMV Bank mit Hauptsitz in Koblenz gehört zum Konzern Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29",
+            "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 4484, Satzart 60",
+            "extract": "07111000 · Koblenz, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-mmv-2025",
+            "location": "S. 35 (PDF-S. 35) · Anhang, Nr. 1 Allgemeines",
+            "extract": "Die MMV Bank GmbH (MMV Bank), eingetragen im Handelsregister, Amtsgericht Koblenz, HRB 1200, ist ein Kreditinstitut gem. § 1 Abs. 1 KWG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Investitionskredite für mobile Wirtschaftsgüter, Leasingrefinanzierung und Einlagengeschäft",
+        "evidence": [
+          {
+            "source": "bw-mmv-2025",
+            "location": "S. 8 (PDF-S. 8) · Geschäftsschwerpunkte der Gesellschaften",
+            "extract": "Der Schwerpunkt der Geschäftstätigkeit der MMV Bank liegt in der Gewährung von gewerblichen Investitionskrediten für mobile Wirtschaftsgüter und der Finanzierung von Leasinggeschäften",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2000000000",
+        "evidence": [
+          {
+            "source": "bw-mmv-2025",
+            "location": "S. 27 (PDF-S. 27) · Jahresbilanz Passiva, Eigenkapital",
+            "extract": "Gezeichnetes Kapital · 20.000.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "bw-mmv-2025",
+            "location": "S. 27 (PDF-S. 27) · Jahresbilanz Passiva, Eigenkapital",
+            "extract": "Gezeichnetes Kapital · 20.000.000,00",
             "asOf": "2025-12-31"
           }
         ]
@@ -37237,6 +37336,47 @@
         ]
       },
       "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "lbbw-mmv-bank",
+      "source": "lbbw",
+      "target": "mmv-bank",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29",
+            "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-bericht2025",
+            "location": "S. 296 (PDF-S. 296) · Anteilsbesitz Nr. 51",
+            "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29",
+            "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-bericht2025",
+            "location": "S. 296 (PDF-S. 296) · Anteilsbesitz Nr. 51",
+            "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     }
   ],
   "coverage": [
@@ -37803,6 +37943,42 @@
           "source": "lbbw-hgb2025",
           "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204 (Kapitalanteil / Abw. Stimmrechte)",
           "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · 8,33",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "Qualifizierende mehrheitliche LBBW-Töchter",
+      "relationship": "Kapitalbeteiligungen und Abgrenzung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Anteilsbesitz LBBW zum 31.12.2025, HGB S. 44–50 und Konzern S. 295–301",
+      "reason": "MMV Bank als unmittelbare 100%-Tochter erfasst; bestehende BW-Bank und Berlin Hyp bleiben unselbstständige Einheiten; Abgrenzungsfälle und offene Prüfung siehe Recherchenotiz.",
+      "institutions": [
+        "lbbw",
+        "mmv-bank",
+        "bw-bank",
+        "berlin-hyp",
+        "lbbw-berlin-beteiligungs-ag"
+      ],
+      "evidence": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29",
+          "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-bericht2025",
+          "location": "S. 296 (PDF-S. 296) · Anteilsbesitz Nr. 51",
+          "extract": "MMV Bank GmbH⁷,²⁹ · Koblenz · 100,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-mmv-2025",
+          "location": "S. 35 (PDF-S. 35) · Anhang, Nr. 1 Allgemeines",
+          "extract": "Die MMV Bank GmbH (MMV Bank), eingetragen im Handelsregister, Amtsgericht Koblenz, HRB 1200, ist ein Kreditinstitut gem. § 1 Abs. 1 KWG.",
           "asOf": "2025-12-31"
         }
       ]
