@@ -311,6 +311,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "verbund-siz-service-impressum",
+      "title": "Impressum und rechtliche Hinweise",
+      "publisher": "SIZ Service GmbH",
+      "url": "https://www.siz-service.de/de/informationen/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1105,9 +1116,7 @@
           }
         ]
       },
-      "aliases": [
-        "IZB Soft Verwaltungs-GmbH"
-      ]
+      "aliases": ["IZB Soft Verwaltungs-GmbH"]
     },
     {
       "id": "si-bw-kg",
@@ -1992,8 +2001,12 @@
         {
           "source": "verbund-dsv-gb-2025",
           "location": "S. 39 (PDF-S. 20) · DSV-Gesellschafterstruktur",
-          "extract": "* Indirekt beteiligt über NBV Beteiligungs-GmbH",
-          "asOf": "2026-09-01"
+          "extract": "* Indirekt beteiligt über NBV Beteiligungs-GmbH"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 39 (PDF-S. 20) · DSV-Gesellschafterstruktur (Transkription)",
+          "extract": "SVN* 5,4 · SVWL 8,1 · SGVSH 5,4 · SVSaar 5,4 · SVRP 5,4 · RSGV 8,1 · OSV 5,4 · SGVHT 5,4 · HSGV 9,3 · SVB 5,4 · SVBW 10,8 · BSK 1818 2,7 · LBBW 8,1 · Helaba 5,4 · Nord/LB* 6,4 · SaarLB* 3,2"
         }
       ],
       "form": {
@@ -2230,6 +2243,12 @@
           "source": "verbund-sr-unternehmen",
           "location": "Unser Unternehmen",
           "extract": "Seit 2021 sind die regionalen Sparkassen- und Giroverbände die Gesellschafter der SR."
+        },
+        {
+          "source": "verbund-fi-sk-kompass-2025-2026",
+          "location": "S. 167 (PDF-S. 167) · Rating und Risikosysteme GmbH",
+          "extract": "Beteiligungsstruktur: 12 regionale Sparkassen- und Giroverbände",
+          "asOf": "2024-12-31"
         }
       ],
       "form": {
@@ -2289,6 +2308,78 @@
           "source": "verbund-sam-ueber-uns",
           "location": "Gesellschafterversammlung · Liste der Gesellschafter",
           "extract": "Gesellschafter der S-AM GmbH sind alle Regionalverbände der Sparkassen-Finanzgruppe."
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassen- und Giroverband für Schleswig-Holstein",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Hanseatischer Sparkassen- und Giroverband",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassenverband Westfalen-Lippe",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Rheinischer Sparkassen- und Giroverband",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassenverband Rheinland-Pfalz",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassen- und Giroverband Hessen-Thüringen",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassenverband Baden-Württemberg",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "SBG Bayern mbH & Co. KG",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Sparkassenverband Saar",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "BSK 1818 AG",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Ostdeutscher Sparkassenverband",
+          "asOf": "2026-12-29"
         }
       ],
       "form": {
@@ -2336,6 +2427,17 @@
           "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
           "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-service-impressum",
+          "location": "Handelsregister",
+          "extract": "Registergericht Bonn · Handelsregister-Nummer: HRB 16793"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 19 (PDF-S. 19) · Konzern-Lagebericht · Grundlagen des Konzerns",
+          "extract": "Neben der SIZ GmbH gehört das Tochterunternehmen SIZ Service GmbH zum SIZ Konzern.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -2361,7 +2463,22 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "seats": {
+        "value": "Bonn",
+        "evidence": [
+          {
+            "source": "verbund-siz-service-impressum",
+            "location": "Handelsregister",
+            "extract": "Registergericht Bonn · Handelsregister-Nummer: HRB 16793"
+          },
+          {
+            "source": "verbund-siz-service-impressum",
+            "location": "Wie Sie uns erreichen",
+            "extract": "SIZ Service GmbH Simrockstrasse 4 53113 Bonn"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -3909,7 +4026,20 @@
       "id": "dekabank-siz",
       "source": "dekabank",
       "target": "siz",
-      "context": [],
+      "context": [
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 479 · Töchter und Beteiligungen der DekaBank (Stand: 1. März 2026) · Geschäftsfeld Finanzierungen",
+          "extract": "SIZ GmbH, Bonn · 5,0 %",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 479 · Fußnote 2",
+          "extract": "Direkt oder indirekt gehalten.",
+          "asOf": "2026-03-01"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -4356,7 +4486,20 @@
       "id": "stadtsparkasse-muenchen-siz",
       "source": "stadtsparkasse-muenchen",
       "target": "siz",
-      "context": [],
+      "context": [
+        {
+          "source": "verbund-fi-muenchen-2025",
+          "location": "PDF-S. 402 · Stadtsparkasse München · Beteiligungen",
+          "extract": "SIZ GmbH · 154 Tsd. € · 5,00 %",
+          "asOf": "2025-06-30"
+        },
+        {
+          "source": "verbund-fi-muenchen-2026",
+          "location": "PDF-S. 423 · Stadtsparkasse München · Beteiligungen",
+          "extract": "SIZ GmbH · 154 Tsd. € · 5,00 %",
+          "asOf": "2026-06-30"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -4527,10 +4670,15 @@
             "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
             "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 19 (PDF-S. 19) · Konzern-Lagebericht · Grundlagen des Konzerns",
+            "extract": "Neben der SIZ GmbH gehört das Tochterunternehmen SIZ Service GmbH zum SIZ Konzern.",
+            "asOf": "2025-12-31"
           }
         ]
-      },
-      "quotePrecision": 100
+      }
     }
   ],
   "coverage": [
