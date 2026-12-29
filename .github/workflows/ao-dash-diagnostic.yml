@@ -1,0 +1,81 @@
+name: AO dash focused proof (read-only stock; never merge)
+on:
+  push:
+    branches: [dot/diag-194-ao-dash]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [main, full]
+    env:
+      COMMON: e5dd892100c966864e304f3bf022a54870cd4b7b
+      STOCK: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      MODE: ${{ matrix.stock }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.stock == 'full' && 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560' || 'e5dd892100c966864e304f3bf022a54870cd4b7b' }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - name: Verify stock and restore exact code in disposable runner only
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if [[ "$MODE" == full ]]; then
+            test "$(git rev-parse HEAD)" = "$STOCK"
+            git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+            sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+            diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+            git fetch --depth=1 origin "$COMMON"
+            test "$(git rev-parse FETCH_HEAD)" = "$COMMON"
+            git diff "$STOCK" "$COMMON" -- src/model.ts
+            git restore --source="$COMMON" --worktree -- src tests scripts build.ts package.json pnpm-lock.yaml pnpm-workspace.yaml playwright.config.ts tsconfig.json ':(exclude)src/model.ts' ':(exclude)tests/fullstock-diagnostic-manifest.txt'
+          else
+            test "$(git rev-parse HEAD)" = "$COMMON"
+          fi
+          git diff --exit-code HEAD -- data src/model.ts
+          git ls-tree -r "$COMMON" -- src tests scripts build.ts package.json pnpm-lock.yaml pnpm-workspace.yaml playwright.config.ts tsconfig.json | while read -r mode type object path; do
+            if [[ "$path" != src/model.ts ]]; then test "$(git hash-object "$path")" = "$object"; fi
+          done
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git show "$GITHUB_SHA:tests/ao-dash-diagnostic.spec.ts" > tests/ao-dash-diagnostic.spec.ts
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Prove exact graph
+        shell: bash
+        run: |
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(process.env.MODE==="full"&&(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe"))process.exit(1); if(process.env.MODE==="main"&&g.institutions.length!==1093)process.exit(1)'
+      - run: pnpm build
+        id: build
+      - name: Actual native stroke and pixel diagnostic including mutations
+        run: pnpm exec playwright test tests/ao-dash-diagnostic.spec.ts --project=Mobil --workers=1 --reporter=list
+      - name: Original unchanged holding test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm exec playwright test tests/holdings.spec.ts --project=Mobil --workers=1 --grep 'Um einen Versicherer' --reporter=list
+      - name: Verify immutable stock after tests
+        if: always()
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- data src/model.ts
+          if [[ "$MODE" == full ]]; then
+            git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-final-data
+            diff -u /tmp/atlas-expected-data /tmp/atlas-final-data
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: failure()
+        with:
+          name: ao-dash-${{ matrix.stock }}
+          path: test-results/
+          if-no-files-found: ignore
