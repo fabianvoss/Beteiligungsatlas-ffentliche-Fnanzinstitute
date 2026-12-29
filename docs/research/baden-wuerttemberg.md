@@ -245,3 +245,7 @@ Paket 7: 65 unmittelbare Träger (davon ein Zweckverband) und zwei ausschließli
 - Gezielte amtliche Bank-, Kreis-, Registerindex-, Satzungs-, RIS- und Beteiligungsberichtssuchen ohne weitere hinreichende Nachweise; keine vollständige Auswertung sämtlicher Register und Amtsblätter behauptet und keine CAPTCHA umgangen.
 
 **Nächste Übergabe: Paket 8 Zollernalb.** Paket 7 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
+
+## Paket 8 – Zollernalb
+
+- [Satzung Stand 01.01.2021](https://www.sparkasse-zollernalb.de/content/dam/myif/spk-zollernalb/work/dokumente/pdf/ihre-sparkasse/bekanntmachungen/2021-01-01%20Satzung%20der%20Sparkasse%20Zollernalb%20.pdf?n=true), PDF-S. 3 §§ 1–2: AöR Balingen, alleiniger Träger Zollernalbkreis, SVBW-Mitgliedschaft. [Jahresbericht 2025](https://www.sparkasse-zollernalb.de/content/dam/myif/spk-zollernalb/work/dokumente/pdf/ihre-sparkasse/daten-fakten/Jahresbericht_2025.pdf?n=true) ist gekürzt und verweist auf Unternehmensregister (PDF-S. 3); keine Anteilstabelle. Kreis-Bekanntmachungsseite und Bankpublikationsseite durchsucht, keine frei zugängliche vollständige 2025er Fassung gefunden. SVBW-Quote bleibt offen. 50/50 DSGV-Grundgesamtheit erfasst, keine Teilaktivierung. Förderinstitute folgen.

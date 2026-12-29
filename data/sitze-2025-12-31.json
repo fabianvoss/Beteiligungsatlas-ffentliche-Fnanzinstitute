@@ -989,6 +989,22 @@
       ]
     },
     {
+      "id": "Balingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8341, Satzart 60",
+          "extract": "08417002 · Balingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8330, Satzart 40",
+          "extract": "08417 · Zollernalbkreis · Balingen"
+        }
+      ]
+    },
+    {
       "id": "Ballrechten-Dottingen",
       "land": "bw",
       "evidence": [

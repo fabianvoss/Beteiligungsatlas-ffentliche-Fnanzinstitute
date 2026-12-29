@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 7 unabhängig geprüft, 49 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen erfasst, Förderinstitute in Recherche; nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -890,6 +890,17 @@
       "publisher": "Stadt Ulm",
       "url": "https://www.ulm.de/-/media/ulm/zdv/downloads/satzungen/oeffentliche-einrichtungen-und-wirtschaftsfoerderung/us720.pdf",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-zollernalb-satzung",
+      "title": "Satzung Stand 1. Januar 2021",
+      "publisher": "Sparkasse Zollernalb",
+      "url": "https://www.sparkasse-zollernalb.de/content/dam/myif/spk-zollernalb/work/dokumente/pdf/ihre-sparkasse/bekanntmachungen/2021-01-01%20Satzung%20der%20Sparkasse%20Zollernalb%20.pdf?n=true",
+      "version": "2021-01-01",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -14442,6 +14453,73 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8370, Satzart 40",
             "extract": "08425 · Alb-Donau-Kreis · Ulm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-zollernalb",
+      "short": "Sparkasse Zollernalb",
+      "name": "Sparkasse Zollernalb",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 129 · PDF-S. 3",
+          "extract": "Sparkasse Zollernalb · Balingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Balingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 129 · PDF-S. 3",
+            "extract": "Sparkasse Zollernalb · Balingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8341, Satzart 60",
+            "extract": "08417002 · Balingen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-zollernalb-satzung",
+            "location": "§ 1 Abs. 1 · PDF-S. 3",
+            "extract": "Die Sparkasse Zollernalb mit dem Sitz in Balingen ist eine gemeinnützige und mündelsichere rechtsfähige Anstalt des öffentlichen Rechts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zollernalbkreis",
+      "name": "Zollernalbkreis",
+      "short": "Zollernalbkreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8330, Satzart 40",
+          "extract": "08417 · Zollernalbkreis · Balingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Balingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8330, Satzart 40",
+            "extract": "08417 · Zollernalbkreis · Balingen"
           }
         ]
       }
@@ -36150,6 +36228,77 @@
           }
         ]
       }
+    },
+    {
+      "id": "zollernalbkreis-sparkasse-zollernalb",
+      "source": "zollernalbkreis",
+      "target": "sparkasse-zollernalb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-zollernalb-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zollernalbkreis."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "zollernalbkreis-mitglied-svbw",
+      "source": "zollernalbkreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-zollernalb-satzung",
+            "location": "§ 2 Abs. 1 · PDF-S. 3",
+            "extract": "Träger der Sparkasse ist der Zollernalbkreis."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-zollernalb-mitglied-svbw",
+      "source": "sparkasse-zollernalb",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 129 · PDF-S. 3",
+            "extract": "Sparkasse Zollernalb · Balingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-zollernalb-satzung",
+            "location": "§ 1 Abs. 2 · PDF-S. 3",
+            "extract": "Die Sparkasse ist Mitglied des Sparkassenverbands Baden-Württemberg."
+          }
+        ]
+      },
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im gekürzten Jahresabschluss gefunden."
     }
   ],
   "coverage": [
@@ -36160,7 +36309,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "49 von 50 Institute unabhängig geprüft und eingearbeitet; Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "50 von 50 erfasst; unabhängige Prüfung Paket 8 ausstehend.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -36661,7 +36810,9 @@
         "sparkasse-ulm",
         "zv-sparkasse-ulm",
         "stadt-ulm",
-        "alb-donau-kreis"
+        "alb-donau-kreis",
+        "sparkasse-zollernalb",
+        "zollernalbkreis"
       ],
       "evidence": [
         {
