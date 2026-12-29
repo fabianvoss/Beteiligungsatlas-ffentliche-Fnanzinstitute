@@ -153,6 +153,17 @@
       ]
     },
     {
+      "id": "Aitern",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8178, Satzart 60",
+          "extract": "08336004 · Aitern"
+        }
+      ]
+    },
+    {
       "id": "Albbruck",
       "land": "bw",
       "evidence": [
@@ -413,6 +424,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11347, Satzart 40",
           "extract": "09671 · Aschaffenburg · Aschaffenburg"
+        }
+      ]
+    },
+    {
+      "id": "Assamstadt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7410, Satzart 60",
+          "extract": "08128006 · Assamstadt"
         }
       ]
     },
@@ -765,6 +787,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8688, Satzart 60",
           "extract": "09172114 · Bad Reichenhall, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Rippoldsau-Schapbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7841, Satzart 60",
+          "extract": "08237075 · Bad Rippoldsau-Schapbach"
         }
       ]
     },
@@ -1161,6 +1194,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8505, Satzart 60",
           "extract": "08435005 · Bermatingen"
+        }
+      ]
+    },
+    {
+      "id": "Bernau im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8229, Satzart 60",
+          "extract": "08337013 · Bernau im Schwarzwald"
         }
       ]
     },
@@ -1577,6 +1621,17 @@
       ]
     },
     {
+      "id": "Boxberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7412, Satzart 60",
+          "extract": "08128014 · Boxberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Brake/Unterweser",
       "land": "ni",
       "evidence": [
@@ -1901,6 +1956,17 @@
       ]
     },
     {
+      "id": "Böllen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8181, Satzart 60",
+          "extract": "08336010 · Böllen"
+        }
+      ]
+    },
+    {
       "id": "Bönen",
       "land": "nw",
       "evidence": [
@@ -2150,6 +2216,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8766, Satzart 60",
           "extract": "09174115 · Dachau, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Dachsberg (Südschwarzwald)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8231, Satzart 60",
+          "extract": "08337027 · Dachsberg (Südschwarzwald)"
         }
       ]
     },
@@ -3611,6 +3688,17 @@
       ]
     },
     {
+      "id": "Freudenberg (Main-Tauber-Kreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7414, Satzart 60",
+          "extract": "08128039 · Freudenberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Freudenstadt",
       "land": "bw",
       "evidence": [
@@ -3727,6 +3815,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7980, Satzart 60",
           "extract": "08317031 · Friesenheim"
+        }
+      ]
+    },
+    {
+      "id": "Fröhnd",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8185, Satzart 60",
+          "extract": "08336025 · Fröhnd"
         }
       ]
     },
@@ -4347,6 +4446,17 @@
       ]
     },
     {
+      "id": "Großrinderfeld",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7415, Satzart 60",
+          "extract": "08128045 · Großrinderfeld"
+        }
+      ]
+    },
+    {
       "id": "Grünberg",
       "land": "he",
       "evidence": [
@@ -4365,6 +4475,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2261",
           "extract": "03 · 3 · 59 · 5406 · 020 · Grünendeich"
+        }
+      ]
+    },
+    {
+      "id": "Grünsfeld",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7416, Satzart 60",
+          "extract": "08128047 · Grünsfeld, Stadt"
         }
       ]
     },
@@ -4770,6 +4891,28 @@
       ]
     },
     {
+      "id": "Hardheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7629, Satzart 60",
+          "extract": "08225032 · Hardheim"
+        }
+      ]
+    },
+    {
+      "id": "Hasel",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8186, Satzart 60",
+          "extract": "08336034 · Hasel"
+        }
+      ]
+    },
+    {
       "id": "Haslach im Kinzigtal",
       "land": "bw",
       "evidence": [
@@ -4821,6 +4964,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7984, Satzart 60",
           "extract": "08317041 · Hausach, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hausen im Wiesental",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8187, Satzart 60",
+          "extract": "08336036 · Hausen im Wiesental"
         }
       ]
     },
@@ -5594,6 +5748,39 @@
       ]
     },
     {
+      "id": "Häg-Ehrsberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8211, Satzart 60",
+          "extract": "08336106 · Häg-Ehrsberg"
+        }
+      ]
+    },
+    {
+      "id": "Häusern",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8236, Satzart 60",
+          "extract": "08337045 · Häusern"
+        }
+      ]
+    },
+    {
+      "id": "Höchenschwand",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8238, Satzart 60",
+          "extract": "08337051 · Höchenschwand"
+        }
+      ]
+    },
+    {
       "id": "Höchstädt a.d.Donau",
       "land": "by",
       "evidence": [
@@ -5601,6 +5788,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12087, Satzart 60",
           "extract": "09773139 · Höchstädt a.d.Donau, St"
+        }
+      ]
+    },
+    {
+      "id": "Höpfingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7631, Satzart 60",
+          "extract": "08225039 · Höpfingen"
         }
       ]
     },
@@ -5678,6 +5876,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4058",
           "extract": "06 · 5 · 32 · 0014 · 014 · Hüttenberg"
+        }
+      ]
+    },
+    {
+      "id": "Ibach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8240, Satzart 60",
+          "extract": "08337059 · Ibach"
         }
       ]
     },
@@ -6259,6 +6468,17 @@
       ]
     },
     {
+      "id": "Kleines Wiesental",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8212, Satzart 60",
+          "extract": "08336107 · Kleines Wiesental"
+        }
+      ]
+    },
+    {
       "id": "Klettgau",
       "land": "bw",
       "evidence": [
@@ -6457,6 +6677,17 @@
       ]
     },
     {
+      "id": "Königheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7418, Satzart 60",
+          "extract": "08128061 · Königheim"
+        }
+      ]
+    },
+    {
       "id": "Königsberg i.Bay.",
       "land": "by",
       "evidence": [
@@ -6486,6 +6717,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14871",
           "extract": "15 · 0 · 82 · 0180 · 180 · Köthen (Anhalt), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Külsheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7419, Satzart 60",
+          "extract": "08128064 · Külsheim, Stadt"
         }
       ]
     },
@@ -6755,6 +6997,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8243, Satzart 60",
           "extract": "08337065 · Lauchringen"
+        }
+      ]
+    },
+    {
+      "id": "Lauda-Königshofen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7427, Satzart 60",
+          "extract": "08128139 · Lauda-Königshofen, Stadt"
         }
       ]
     },
@@ -7678,6 +7931,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7701, Satzart 60",
           "extract": "08226048 · Mauer"
+        }
+      ]
+    },
+    {
+      "id": "Maulburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8191, Satzart 60",
+          "extract": "08336057 · Maulburg"
         }
       ]
     },
@@ -8976,6 +9240,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3899",
           "extract": "06 · 4 · 38 · 0010 · 010 · Obertshausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oberwolfach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8000, Satzart 60",
+          "extract": "08317093 · Oberwolfach"
         }
       ]
     },
@@ -10694,6 +10969,17 @@
       ]
     },
     {
+      "id": "Schenkenzell",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8044, Satzart 60",
+          "extract": "08325050 · Schenkenzell"
+        }
+      ]
+    },
+    {
       "id": "Schermbeck",
       "land": "nw",
       "evidence": [
@@ -10712,6 +10998,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6822, Satzart 60",
           "extract": "07338025 · Schifferstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schiltach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8045, Satzart 60",
+          "extract": "08325051 · Schiltach, Stadt"
         }
       ]
     },
@@ -10745,6 +11042,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8195, Satzart 60",
           "extract": "08336078 · Schliengen"
+        }
+      ]
+    },
+    {
+      "id": "Schluchsee",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7906, Satzart 60",
+          "extract": "08315102 · Schluchsee"
         }
       ]
     },
@@ -10789,6 +11097,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8078, Satzart 60",
           "extract": "08326055 · Schonach im Schwarzwald"
+        }
+      ]
+    },
+    {
+      "id": "Schopfheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8198, Satzart 60",
+          "extract": "08336081 · Schopfheim, Stadt"
         }
       ]
     },
@@ -11024,6 +11343,17 @@
       ]
     },
     {
+      "id": "Schönau im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8196, Satzart 60",
+          "extract": "08336079 · Schönau im Schwarzwald, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schönbrunn",
       "land": "bw",
       "evidence": [
@@ -11031,6 +11361,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7716, Satzart 60",
           "extract": "08226081 · Schönbrunn"
+        }
+      ]
+    },
+    {
+      "id": "Schönenberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8197, Satzart 60",
+          "extract": "08336080 · Schönenberg"
         }
       ]
     },
@@ -11454,6 +11795,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3455",
           "extract": "05 · 9 · 54 · 0028 · 028 · Sprockhövel, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "St. Blasien",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8249, Satzart 60",
+          "extract": "08337097 · St. Blasien, Stadt"
         }
       ]
     },
@@ -11920,6 +12272,22 @@
       ]
     },
     {
+      "id": "Tauberbischofsheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7421, Satzart 60",
+          "extract": "08128115 · Tauberbischofsheim, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7398, Satzart 40",
+          "extract": "08128 · Main-Tauber-Kreis · Tauberbischofsheim"
+        }
+      ]
+    },
+    {
       "id": "Tecklenburg",
       "land": "nw",
       "evidence": [
@@ -12041,6 +12409,17 @@
       ]
     },
     {
+      "id": "Todtnau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8201, Satzart 60",
+          "extract": "08336087 · Todtnau, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Torgau",
       "land": "sn",
       "evidence": [
@@ -12092,6 +12471,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6143, Satzart 40",
           "extract": "07235 · Trier-Saarburg · Trier"
+        }
+      ]
+    },
+    {
+      "id": "Tunau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8202, Satzart 60",
+          "extract": "08336089 · Tunau"
         }
       ]
     },
@@ -12234,6 +12624,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8081, Satzart 60",
           "extract": "08326065 · Unterkirnach"
+        }
+      ]
+    },
+    {
+      "id": "Utzenfeld",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8203, Satzart 60",
+          "extract": "08336090 · Utzenfeld"
         }
       ]
     },
@@ -12903,6 +13304,17 @@
       ]
     },
     {
+      "id": "Wembach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8205, Satzart 60",
+          "extract": "08336094 · Wembach"
+        }
+      ]
+    },
+    {
       "id": "Wemding",
       "land": "by",
       "evidence": [
@@ -12921,6 +13333,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3530",
           "extract": "05 · 9 · 66 · 0028 · 028 · Wenden"
+        }
+      ]
+    },
+    {
+      "id": "Werbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7423, Satzart 60",
+          "extract": "08128128 · Werbach"
         }
       ]
     },
@@ -12976,6 +13399,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15005",
           "extract": "15 · 0 · 85 · 0370 · 370 · Wernigerode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wertheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7424, Satzart 60",
+          "extract": "08128131 · Wertheim, Stadt"
         }
       ]
     },
@@ -13075,6 +13509,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3582",
           "extract": "05 · 9 · 74 · 0056 · 056 · Wickede (Ruhr)"
+        }
+      ]
+    },
+    {
+      "id": "Wieden",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8206, Satzart 60",
+          "extract": "08336096 · Wieden"
         }
       ]
     },
@@ -13310,6 +13755,17 @@
       ]
     },
     {
+      "id": "Wittighausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7425, Satzart 60",
+          "extract": "08128137 · Wittighausen"
+        }
+      ]
+    },
+    {
       "id": "Wittlich",
       "land": "rp",
       "evidence": [
@@ -13350,6 +13806,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7913, Satzart 60",
           "extract": "08315125 · Wittnau"
+        }
+      ]
+    },
+    {
+      "id": "Wolfach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8017, Satzart 60",
+          "extract": "08317145 · Wolfach, Stadt"
         }
       ]
     },
@@ -13493,6 +13960,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8018, Satzart 60",
           "extract": "08317146 · Zell am Harmersbach, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Zell im Wiesental",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8208, Satzart 60",
+          "extract": "08336103 · Zell im Wiesental, Stadt"
         }
       ]
     },

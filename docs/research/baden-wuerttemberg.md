@@ -215,3 +215,12 @@ Paket 6: 90 unmittelbare Träger (davon ein Zweckverband) und drei mittelbare Ko
 - Drei SVBW-Gesamtquoten und konkrete Gewinnverteilungsschlüssel bleiben offen. Gezielte Original-, Registerindex-, Satzungs-, RIS- und Beteiligungsberichtssuchen ohne weitere hinreichende Nachweise; keine vollständige Auswertung sämtlicher Register und Amtsblätter behauptet und keine CAPTCHA umgangen.
 
 **Nächste Übergabe: Paket 7** Schwäbisch Hall - Crailsheim, St. Blasien, Staufen-Breisach, Tauberfranken, Ulm, Wiesental, Wolfach; danach Paket 8 Zollernalb. Paket 6 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
+
+## Paket 7 – Zwischenstand (vier von sieben)
+
+- St. Blasien: [Geschäftsbericht 2025](https://www.sparkasse-st-blasien.de/content/dam/myif/sk-st-blasien/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsberichtHomepage_2025.pdf?n=true), PDF-S. 5 sieben unmittelbare Träger, PDF-S. 36 SVBW 0,16 %, SVB Nr. 10 11,06 %. Ergebnisverwendung vollständig Sicherheitsrücklage vorgeschlagen.
+- Tauberfranken: [Geschäftsbericht 2025](https://www.sparkasse-tauberfranken.de/content/dam/myif/sk-tauberfranken/work/dokumente/pdf/allgemein/Geschaeftsbericht_mit_Lagebericht/Geschaeftsbericht_2025.pdf?n=true), PDF-S. 2 14 Städte und Gemeinden und ein Landkreis als unmittelbare Träger (maßgeblich Namensliste), PDF-S. 43 SVBW 1,4 %, LBBW 0,1 %, SVB Nr. 3 10,0 %. [Satzung Stand 01.01.2022](https://www.sparkasse-tauberfranken.de/content/dam/myif/sk-tauberfranken/work/dokumente/pdf/allgemein/Satzung/Satzung_01012022.pdf?aff=pdfsatzung&n=true), PDF-S. 2–3 § 2 Abs. 3/7 dynamischer Schlüssel Einwohner/Steuerkraft je zur Hälfte, für den Landkreis nur fünf ausdrücklich genannte Gemeinden; keine feste Gewinn-/Kapitalquote.
+- Wiesental: [Geschäftsbericht 2025](https://www.sparkasse-wiesental.de/content/dam/myif/spk-wiesental/work/dokumente/pdf/sparkasse/jahresbericht.pdf?n=true), PDF-S. 4 siebzehn unmittelbare Träger, PDF-S. 45 SVBW 0,58 %, SVB Nr. 9 11,92 %, Nr. 10 10,30 %.
+- Wolfach: [Geschäftsbericht 2025](https://www.sparkasse-wolfach.de/content/dam/myif/spk-wolfach/work/dokumente/pdf/spk-wolfach/Geschaeftsbericht.pdf?n=true), PDF-S. 3 fünf unmittelbare Träger, PDF-S. 43 SVBW 0,16 %, LBBW 0,01 %, SVB Nr. 10 14,04 %.
+
+Keine festen Einzelquoten abgeleitet und keine Ableitung klassenspezifischer Rechte aus Gesamtquoten. Keine Teilaktivierung. Noch Schwäbisch Hall-Crailsheim, Staufen-Breisach, Ulm.

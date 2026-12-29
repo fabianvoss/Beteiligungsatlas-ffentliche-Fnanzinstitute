@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 6, 42 von 50 SVBW-Sparkassen unabhängig geprüft und eingearbeitet; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 7, 46 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -729,6 +729,61 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-p7-sb-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse St. Blasien",
+      "url": "https://www.sparkasse-st-blasien.de/content/dam/myif/sk-st-blasien/work/dokumente/pdf/allgemein/Gesch%C3%A4ftsberichtHomepage_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p7-ta-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Tauberfranken",
+      "url": "https://www.sparkasse-tauberfranken.de/content/dam/myif/sk-tauberfranken/work/dokumente/pdf/allgemein/Geschaeftsbericht_mit_Lagebericht/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p7-tas",
+      "title": "Satzung Stand 01.01.2022",
+      "publisher": "Sparkasse Tauberfranken",
+      "url": "https://www.sparkasse-tauberfranken.de/content/dam/myif/sk-tauberfranken/work/dokumente/pdf/allgemein/Satzung/Satzung_01012022.pdf?aff=pdfsatzung&n=true",
+      "version": "2022-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-wi-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Wiesental",
+      "url": "https://www.sparkasse-wiesental.de/content/dam/myif/sk-wiesental/work/dokumente/pdf/sparkasse/jahresbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p7-wo-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Wolfach",
+      "url": "https://www.sparkasse-wolfach.de/content/dam/myif/sk-wolfach/work/dokumente/pdf/spk-wolfach/Geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -12252,6 +12307,1278 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8082, Satzart 60",
             "extract": "08326068 · Vöhrenbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-st-blasien",
+      "short": "Sparkasse St. Blasien",
+      "name": "Sparkasse St. Blasien",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 326 · PDF-S. 8",
+          "extract": "Sparkasse St. Blasien · St. Blasien · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "St. Blasien",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 326 · PDF-S. 8",
+            "extract": "Sparkasse St. Blasien · St. Blasien · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8249, Satzart 60",
+            "extract": "08337097 · St. Blasien, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in St. Blasien",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-st-blasien",
+      "short": "Stadt St. Blasien",
+      "name": "Stadt St. Blasien",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8249, Satzart 60",
+          "extract": "08337097 · St. Blasien, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "St. Blasien",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8249, Satzart 60",
+            "extract": "08337097 · St. Blasien, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bernau-im-schwarzwald",
+      "short": "Gemeinde Bernau im Schwarzwald",
+      "name": "Gemeinde Bernau im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8229, Satzart 60",
+          "extract": "08337013 · Bernau im Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bernau im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8229, Satzart 60",
+            "extract": "08337013 · Bernau im Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dachsberg-suedschwarzwald",
+      "short": "Gemeinde Dachsberg (Südschwarzwald)",
+      "name": "Gemeinde Dachsberg (Südschwarzwald)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8231, Satzart 60",
+          "extract": "08337027 · Dachsberg (Südschwarzwald)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dachsberg (Südschwarzwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8231, Satzart 60",
+            "extract": "08337027 · Dachsberg (Südschwarzwald)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-haeusern",
+      "short": "Gemeinde Häusern",
+      "name": "Gemeinde Häusern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8236, Satzart 60",
+          "extract": "08337045 · Häusern"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Häusern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8236, Satzart 60",
+            "extract": "08337045 · Häusern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hoechenschwand",
+      "short": "Gemeinde Höchenschwand",
+      "name": "Gemeinde Höchenschwand",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8238, Satzart 60",
+          "extract": "08337051 · Höchenschwand"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Höchenschwand",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8238, Satzart 60",
+            "extract": "08337051 · Höchenschwand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ibach",
+      "short": "Gemeinde Ibach",
+      "name": "Gemeinde Ibach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8240, Satzart 60",
+          "extract": "08337059 · Ibach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ibach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8240, Satzart 60",
+            "extract": "08337059 · Ibach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schluchsee",
+      "short": "Gemeinde Schluchsee",
+      "name": "Gemeinde Schluchsee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7906, Satzart 60",
+          "extract": "08315102 · Schluchsee"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schluchsee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7906, Satzart 60",
+            "extract": "08315102 · Schluchsee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-tauberfranken",
+      "short": "Sparkasse Tauberfranken",
+      "name": "Sparkasse Tauberfranken",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 148 · PDF-S. 4",
+          "extract": "Sparkasse Tauberfranken · Tauberbischofsheim · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Tauberbischofsheim",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 148 · PDF-S. 4",
+            "extract": "Sparkasse Tauberfranken · Tauberbischofsheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7421, Satzart 60",
+            "extract": "08128115 · Tauberbischofsheim, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Tauberbischofsheim",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "main-tauber-kreis",
+      "short": "Main-Tauber-Kreis",
+      "name": "Main-Tauber-Kreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7398, Satzart 40",
+          "extract": "08128 · Main-Tauber-Kreis · Tauberbischofsheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tauberbischofsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7398, Satzart 40",
+            "extract": "08128 · Main-Tauber-Kreis · Tauberbischofsheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-assamstadt",
+      "short": "Gemeinde Assamstadt",
+      "name": "Gemeinde Assamstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7410, Satzart 60",
+          "extract": "08128006 · Assamstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Assamstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7410, Satzart 60",
+            "extract": "08128006 · Assamstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-boxberg",
+      "short": "Stadt Boxberg",
+      "name": "Stadt Boxberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7412, Satzart 60",
+          "extract": "08128014 · Boxberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Boxberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7412, Satzart 60",
+            "extract": "08128014 · Boxberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freudenberg-main-tauber-kreis",
+      "short": "Stadt Freudenberg (Main-Tauber-Kreis)",
+      "name": "Stadt Freudenberg (Main-Tauber-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7414, Satzart 60",
+          "extract": "08128039 · Freudenberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freudenberg (Main-Tauber-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7414, Satzart 60",
+            "extract": "08128039 · Freudenberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-grossrinderfeld",
+      "short": "Gemeinde Großrinderfeld",
+      "name": "Gemeinde Großrinderfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7415, Satzart 60",
+          "extract": "08128045 · Großrinderfeld"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Großrinderfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7415, Satzart 60",
+            "extract": "08128045 · Großrinderfeld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gruensfeld",
+      "short": "Stadt Grünsfeld",
+      "name": "Stadt Grünsfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7416, Satzart 60",
+          "extract": "08128047 · Grünsfeld, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Grünsfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7416, Satzart 60",
+            "extract": "08128047 · Grünsfeld, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hardheim",
+      "short": "Gemeinde Hardheim",
+      "name": "Gemeinde Hardheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7629, Satzart 60",
+          "extract": "08225032 · Hardheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hardheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7629, Satzart 60",
+            "extract": "08225032 · Hardheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hoepfingen",
+      "short": "Gemeinde Höpfingen",
+      "name": "Gemeinde Höpfingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7631, Satzart 60",
+          "extract": "08225039 · Höpfingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Höpfingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7631, Satzart 60",
+            "extract": "08225039 · Höpfingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-koenigheim",
+      "short": "Gemeinde Königheim",
+      "name": "Gemeinde Königheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7418, Satzart 60",
+          "extract": "08128061 · Königheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Königheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7418, Satzart 60",
+            "extract": "08128061 · Königheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kuelsheim",
+      "short": "Stadt Külsheim",
+      "name": "Stadt Külsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7419, Satzart 60",
+          "extract": "08128064 · Külsheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Külsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7419, Satzart 60",
+            "extract": "08128064 · Külsheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lauda-koenigshofen",
+      "short": "Stadt Lauda-Königshofen",
+      "name": "Stadt Lauda-Königshofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7427, Satzart 60",
+          "extract": "08128139 · Lauda-Königshofen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauda-Königshofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7427, Satzart 60",
+            "extract": "08128139 · Lauda-Königshofen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-tauberbischofsheim",
+      "short": "Stadt Tauberbischofsheim",
+      "name": "Stadt Tauberbischofsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7421, Satzart 60",
+          "extract": "08128115 · Tauberbischofsheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tauberbischofsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7421, Satzart 60",
+            "extract": "08128115 · Tauberbischofsheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-werbach",
+      "short": "Gemeinde Werbach",
+      "name": "Gemeinde Werbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7423, Satzart 60",
+          "extract": "08128128 · Werbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Werbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7423, Satzart 60",
+            "extract": "08128128 · Werbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wertheim",
+      "short": "Stadt Wertheim",
+      "name": "Stadt Wertheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7424, Satzart 60",
+          "extract": "08128131 · Wertheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wertheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7424, Satzart 60",
+            "extract": "08128131 · Wertheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wittighausen",
+      "short": "Gemeinde Wittighausen",
+      "name": "Gemeinde Wittighausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7425, Satzart 60",
+          "extract": "08128137 · Wittighausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wittighausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7425, Satzart 60",
+            "extract": "08128137 · Wittighausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-wiesental",
+      "short": "Sparkasse Wiesental",
+      "name": "Sparkasse Wiesental",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 292 · PDF-S. 7",
+          "extract": "Sparkasse Wiesental · Schopfheim · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Schopfheim",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 292 · PDF-S. 7",
+            "extract": "Sparkasse Wiesental · Schopfheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8198, Satzart 60",
+            "extract": "08336081 · Schopfheim, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "eine gemeinnützige, mündelsichere und rechtsfähige Anstalt öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schopfheim",
+      "short": "Stadt Schopfheim",
+      "name": "Stadt Schopfheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8198, Satzart 60",
+          "extract": "08336081 · Schopfheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schopfheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8198, Satzart 60",
+            "extract": "08336081 · Schopfheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zell-im-wiesental",
+      "short": "Stadt Zell im Wiesental",
+      "name": "Stadt Zell im Wiesental",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8208, Satzart 60",
+          "extract": "08336103 · Zell im Wiesental, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zell im Wiesental",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8208, Satzart 60",
+            "extract": "08336103 · Zell im Wiesental, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schoenau-im-schwarzwald",
+      "short": "Stadt Schönau im Schwarzwald",
+      "name": "Stadt Schönau im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8196, Satzart 60",
+          "extract": "08336079 · Schönau im Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönau im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8196, Satzart 60",
+            "extract": "08336079 · Schönau im Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-todtnau",
+      "short": "Stadt Todtnau",
+      "name": "Stadt Todtnau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8201, Satzart 60",
+          "extract": "08336087 · Todtnau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Todtnau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8201, Satzart 60",
+            "extract": "08336087 · Todtnau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-aitern",
+      "short": "Gemeinde Aitern",
+      "name": "Gemeinde Aitern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8178, Satzart 60",
+          "extract": "08336004 · Aitern"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aitern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8178, Satzart 60",
+            "extract": "08336004 · Aitern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-boellen",
+      "short": "Gemeinde Böllen",
+      "name": "Gemeinde Böllen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8181, Satzart 60",
+          "extract": "08336010 · Böllen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Böllen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8181, Satzart 60",
+            "extract": "08336010 · Böllen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-froehnd",
+      "short": "Gemeinde Fröhnd",
+      "name": "Gemeinde Fröhnd",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8185, Satzart 60",
+          "extract": "08336025 · Fröhnd"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fröhnd",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8185, Satzart 60",
+            "extract": "08336025 · Fröhnd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-haeg-ehrsberg",
+      "short": "Gemeinde Häg-Ehrsberg",
+      "name": "Gemeinde Häg-Ehrsberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8211, Satzart 60",
+          "extract": "08336106 · Häg-Ehrsberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Häg-Ehrsberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8211, Satzart 60",
+            "extract": "08336106 · Häg-Ehrsberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hasel",
+      "short": "Gemeinde Hasel",
+      "name": "Gemeinde Hasel",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8186, Satzart 60",
+          "extract": "08336034 · Hasel"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hasel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8186, Satzart 60",
+            "extract": "08336034 · Hasel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hausen-im-wiesental",
+      "short": "Gemeinde Hausen im Wiesental",
+      "name": "Gemeinde Hausen im Wiesental",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8187, Satzart 60",
+          "extract": "08336036 · Hausen im Wiesental"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hausen im Wiesental",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8187, Satzart 60",
+            "extract": "08336036 · Hausen im Wiesental"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kleines-wiesental",
+      "short": "Gemeinde Kleines Wiesental",
+      "name": "Gemeinde Kleines Wiesental",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8212, Satzart 60",
+          "extract": "08336107 · Kleines Wiesental"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kleines Wiesental",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8212, Satzart 60",
+            "extract": "08336107 · Kleines Wiesental"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-maulburg",
+      "short": "Gemeinde Maulburg",
+      "name": "Gemeinde Maulburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8191, Satzart 60",
+          "extract": "08336057 · Maulburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Maulburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8191, Satzart 60",
+            "extract": "08336057 · Maulburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schoenenberg",
+      "short": "Gemeinde Schönenberg",
+      "name": "Gemeinde Schönenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8197, Satzart 60",
+          "extract": "08336080 · Schönenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8197, Satzart 60",
+            "extract": "08336080 · Schönenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-tunau",
+      "short": "Gemeinde Tunau",
+      "name": "Gemeinde Tunau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8202, Satzart 60",
+          "extract": "08336089 · Tunau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tunau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8202, Satzart 60",
+            "extract": "08336089 · Tunau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-utzenfeld",
+      "short": "Gemeinde Utzenfeld",
+      "name": "Gemeinde Utzenfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8203, Satzart 60",
+          "extract": "08336090 · Utzenfeld"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Utzenfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8203, Satzart 60",
+            "extract": "08336090 · Utzenfeld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wembach",
+      "short": "Gemeinde Wembach",
+      "name": "Gemeinde Wembach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8205, Satzart 60",
+          "extract": "08336094 · Wembach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wembach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8205, Satzart 60",
+            "extract": "08336094 · Wembach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wieden",
+      "short": "Gemeinde Wieden",
+      "name": "Gemeinde Wieden",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8206, Satzart 60",
+          "extract": "08336096 · Wieden"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wieden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8206, Satzart 60",
+            "extract": "08336096 · Wieden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-wolfach",
+      "short": "Sparkasse Wolfach",
+      "name": "Sparkasse Wolfach",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 327 · PDF-S. 8",
+          "extract": "Sparkasse Wolfach · Wolfach · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Wolfach",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 327 · PDF-S. 8",
+            "extract": "Sparkasse Wolfach · Wolfach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8017, Satzart 60",
+            "extract": "08317145 · Wolfach, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Wolfach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wolfach",
+      "short": "Stadt Wolfach",
+      "name": "Stadt Wolfach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8017, Satzart 60",
+          "extract": "08317145 · Wolfach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wolfach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8017, Satzart 60",
+            "extract": "08317145 · Wolfach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schiltach",
+      "short": "Stadt Schiltach",
+      "name": "Stadt Schiltach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8045, Satzart 60",
+          "extract": "08325051 · Schiltach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schiltach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8045, Satzart 60",
+            "extract": "08325051 · Schiltach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bad-rippoldsau-schapbach",
+      "short": "Gemeinde Bad Rippoldsau-Schapbach",
+      "name": "Gemeinde Bad Rippoldsau-Schapbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7841, Satzart 60",
+          "extract": "08237075 · Bad Rippoldsau-Schapbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Rippoldsau-Schapbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7841, Satzart 60",
+            "extract": "08237075 · Bad Rippoldsau-Schapbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oberwolfach",
+      "short": "Gemeinde Oberwolfach",
+      "name": "Gemeinde Oberwolfach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8000, Satzart 60",
+          "extract": "08317093 · Oberwolfach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberwolfach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8000, Satzart 60",
+            "extract": "08317093 · Oberwolfach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schenkenzell",
+      "short": "Gemeinde Schenkenzell",
+      "name": "Gemeinde Schenkenzell",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8044, Satzart 60",
+          "extract": "08325050 · Schenkenzell"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schenkenzell",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8044, Satzart 60",
+            "extract": "08325050 · Schenkenzell"
           }
         ]
       }
@@ -30781,6 +32108,2182 @@
         ]
       },
       "open": "Einzelquote zum Stichtag nicht primär belegt; undatierte Primär-Webseiten."
+    },
+    {
+      "id": "sparkasse-st-blasien-mitglied-svbw",
+      "source": "sparkasse-st-blasien",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 326 · PDF-S. 8",
+            "extract": "Sparkasse St. Blasien · St. Blasien · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 16,
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 36",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,16 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-st-blasien-sparkasse-st-blasien",
+      "source": "stadt-st-blasien",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-st-blasien-mitglied-svbw",
+      "source": "stadt-st-blasien",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bernau-im-schwarzwald-sparkasse-st-blasien",
+      "source": "gemeinde-bernau-im-schwarzwald",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bernau-im-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-bernau-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dachsberg-suedschwarzwald-sparkasse-st-blasien",
+      "source": "gemeinde-dachsberg-suedschwarzwald",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-dachsberg-suedschwarzwald-mitglied-svbw",
+      "source": "gemeinde-dachsberg-suedschwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-haeusern-sparkasse-st-blasien",
+      "source": "gemeinde-haeusern",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-haeusern-mitglied-svbw",
+      "source": "gemeinde-haeusern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hoechenschwand-sparkasse-st-blasien",
+      "source": "gemeinde-hoechenschwand",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hoechenschwand-mitglied-svbw",
+      "source": "gemeinde-hoechenschwand",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ibach-sparkasse-st-blasien",
+      "source": "gemeinde-ibach",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ibach-mitglied-svbw",
+      "source": "gemeinde-ibach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schluchsee-sparkasse-st-blasien",
+      "source": "gemeinde-schluchsee",
+      "target": "sparkasse-st-blasien",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-schluchsee-mitglied-svbw",
+      "source": "gemeinde-schluchsee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Stadt St. Blasien sowie die Gemeinden Bernau, Dachsberg, Häusern, Höchenschwand, Ibach und Schluchsee.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-tauberfranken-mitglied-svbw",
+      "source": "sparkasse-tauberfranken",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 148 · PDF-S. 4",
+            "extract": "Sparkasse Tauberfranken · Tauberbischofsheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 140,
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 43",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,4 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "main-tauber-kreis-sparkasse-tauberfranken",
+      "source": "main-tauber-kreis",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "main-tauber-kreis-mitglied-svbw",
+      "source": "main-tauber-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-assamstadt-sparkasse-tauberfranken",
+      "source": "gemeinde-assamstadt",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-assamstadt-mitglied-svbw",
+      "source": "gemeinde-assamstadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-boxberg-sparkasse-tauberfranken",
+      "source": "stadt-boxberg",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-boxberg-mitglied-svbw",
+      "source": "stadt-boxberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-freudenberg-main-tauber-kreis-sparkasse-tauberfranken",
+      "source": "stadt-freudenberg-main-tauber-kreis",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-freudenberg-main-tauber-kreis-mitglied-svbw",
+      "source": "stadt-freudenberg-main-tauber-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-grossrinderfeld-sparkasse-tauberfranken",
+      "source": "gemeinde-grossrinderfeld",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-grossrinderfeld-mitglied-svbw",
+      "source": "gemeinde-grossrinderfeld",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-gruensfeld-sparkasse-tauberfranken",
+      "source": "stadt-gruensfeld",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-gruensfeld-mitglied-svbw",
+      "source": "stadt-gruensfeld",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hardheim-sparkasse-tauberfranken",
+      "source": "gemeinde-hardheim",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hardheim-mitglied-svbw",
+      "source": "gemeinde-hardheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hoepfingen-sparkasse-tauberfranken",
+      "source": "gemeinde-hoepfingen",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hoepfingen-mitglied-svbw",
+      "source": "gemeinde-hoepfingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-koenigheim-sparkasse-tauberfranken",
+      "source": "gemeinde-koenigheim",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-koenigheim-mitglied-svbw",
+      "source": "gemeinde-koenigheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-kuelsheim-sparkasse-tauberfranken",
+      "source": "stadt-kuelsheim",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-kuelsheim-mitglied-svbw",
+      "source": "stadt-kuelsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-lauda-koenigshofen-sparkasse-tauberfranken",
+      "source": "stadt-lauda-koenigshofen",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-lauda-koenigshofen-mitglied-svbw",
+      "source": "stadt-lauda-koenigshofen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-tauberbischofsheim-sparkasse-tauberfranken",
+      "source": "stadt-tauberbischofsheim",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-tauberbischofsheim-mitglied-svbw",
+      "source": "stadt-tauberbischofsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-werbach-sparkasse-tauberfranken",
+      "source": "gemeinde-werbach",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-werbach-mitglied-svbw",
+      "source": "gemeinde-werbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-wertheim-sparkasse-tauberfranken",
+      "source": "stadt-wertheim",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-wertheim-mitglied-svbw",
+      "source": "stadt-wertheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wittighausen-sparkasse-tauberfranken",
+      "source": "gemeinde-wittighausen",
+      "target": "sparkasse-tauberfranken",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-p7-tas",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Für die Berechnung gelten als Einwohnerzahl und Steuerkraftsumme des Landkreises Main-Tauber-Kreis nur die Summen der Einwohnerzahlen und Steuerkraftsummen folgender Städte und Gemeinden: Bad Mergentheim, Creglingen, Igersheim, Niederstetten, Weikersheim."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-wittighausen-mitglied-svbw",
+      "source": "gemeinde-wittighausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ta-2025",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind der Landkreis Main-Tauber sowie die Städte und Gemeinden Assamstadt, Boxberg, Freudenberg, Großrinderfeld, Grünsfeld, Hardheim, Höpfingen, Königheim, Külsheim, Lauda-Königshofen, Tauberbischofsheim, Werbach, Wertheim und Wittighausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-wiesental-mitglied-svbw",
+      "source": "sparkasse-wiesental",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 292 · PDF-S. 7",
+            "extract": "Sparkasse Wiesental · Schopfheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 58,
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 45",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-schopfheim-sparkasse-wiesental",
+      "source": "stadt-schopfheim",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-schopfheim-mitglied-svbw",
+      "source": "stadt-schopfheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-zell-im-wiesental-sparkasse-wiesental",
+      "source": "stadt-zell-im-wiesental",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-zell-im-wiesental-mitglied-svbw",
+      "source": "stadt-zell-im-wiesental",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-schoenau-im-schwarzwald-sparkasse-wiesental",
+      "source": "stadt-schoenau-im-schwarzwald",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-schoenau-im-schwarzwald-mitglied-svbw",
+      "source": "stadt-schoenau-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-todtnau-sparkasse-wiesental",
+      "source": "stadt-todtnau",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-todtnau-mitglied-svbw",
+      "source": "stadt-todtnau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-aitern-sparkasse-wiesental",
+      "source": "gemeinde-aitern",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-aitern-mitglied-svbw",
+      "source": "gemeinde-aitern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-boellen-sparkasse-wiesental",
+      "source": "gemeinde-boellen",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-boellen-mitglied-svbw",
+      "source": "gemeinde-boellen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-froehnd-sparkasse-wiesental",
+      "source": "gemeinde-froehnd",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-froehnd-mitglied-svbw",
+      "source": "gemeinde-froehnd",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-haeg-ehrsberg-sparkasse-wiesental",
+      "source": "gemeinde-haeg-ehrsberg",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-haeg-ehrsberg-mitglied-svbw",
+      "source": "gemeinde-haeg-ehrsberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hasel-sparkasse-wiesental",
+      "source": "gemeinde-hasel",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hasel-mitglied-svbw",
+      "source": "gemeinde-hasel",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hausen-im-wiesental-sparkasse-wiesental",
+      "source": "gemeinde-hausen-im-wiesental",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hausen-im-wiesental-mitglied-svbw",
+      "source": "gemeinde-hausen-im-wiesental",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kleines-wiesental-sparkasse-wiesental",
+      "source": "gemeinde-kleines-wiesental",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-kleines-wiesental-mitglied-svbw",
+      "source": "gemeinde-kleines-wiesental",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-maulburg-sparkasse-wiesental",
+      "source": "gemeinde-maulburg",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-maulburg-mitglied-svbw",
+      "source": "gemeinde-maulburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schoenenberg-sparkasse-wiesental",
+      "source": "gemeinde-schoenenberg",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-schoenenberg-mitglied-svbw",
+      "source": "gemeinde-schoenenberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-tunau-sparkasse-wiesental",
+      "source": "gemeinde-tunau",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-tunau-mitglied-svbw",
+      "source": "gemeinde-tunau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-utzenfeld-sparkasse-wiesental",
+      "source": "gemeinde-utzenfeld",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-utzenfeld-mitglied-svbw",
+      "source": "gemeinde-utzenfeld",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wembach-sparkasse-wiesental",
+      "source": "gemeinde-wembach",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wembach-mitglied-svbw",
+      "source": "gemeinde-wembach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wieden-sparkasse-wiesental",
+      "source": "gemeinde-wieden",
+      "target": "sparkasse-wiesental",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wieden-mitglied-svbw",
+      "source": "gemeinde-wieden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wi-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Schopfheim, Zell i.W., Schönau i.Schw., Todtnau, Aitern, Böllen, Fröhnd, Häg-Ehrsberg, Hasel, Hausen i.W., Kleines Wiesental, Maulburg, Schönenberg, Tunau, Utzenfeld, Wembach und Wieden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-wolfach-mitglied-svbw",
+      "source": "sparkasse-wolfach",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 327 · PDF-S. 8",
+            "extract": "Sparkasse Wolfach · Wolfach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 16,
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 43",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,16 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-wolfach-sparkasse-wolfach",
+      "source": "stadt-wolfach",
+      "target": "sparkasse-wolfach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-wolfach-mitglied-svbw",
+      "source": "stadt-wolfach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-schiltach-sparkasse-wolfach",
+      "source": "stadt-schiltach",
+      "target": "sparkasse-wolfach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-schiltach-mitglied-svbw",
+      "source": "stadt-schiltach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bad-rippoldsau-schapbach-sparkasse-wolfach",
+      "source": "gemeinde-bad-rippoldsau-schapbach",
+      "target": "sparkasse-wolfach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bad-rippoldsau-schapbach-mitglied-svbw",
+      "source": "gemeinde-bad-rippoldsau-schapbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oberwolfach-sparkasse-wolfach",
+      "source": "gemeinde-oberwolfach",
+      "target": "sparkasse-wolfach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-oberwolfach-mitglied-svbw",
+      "source": "gemeinde-oberwolfach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schenkenzell-sparkasse-wolfach",
+      "source": "gemeinde-schenkenzell",
+      "target": "sparkasse-wolfach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-schenkenzell-mitglied-svbw",
+      "source": "gemeinde-schenkenzell",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-wo-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Wolfach und Schiltach sowie die Gemeinden Bad Rippoldsau-Schapbach, Oberwolfach und Schenkenzell.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -30791,7 +34294,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "42 von 50 Institute unabhängig geprüft und eingearbeitet, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "46 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -31218,7 +34721,55 @@
         "gemeinde-schonach-im-schwarzwald",
         "stadt-triberg-im-schwarzwald",
         "gemeinde-unterkirnach",
-        "stadt-voehrenbach"
+        "stadt-voehrenbach",
+        "sparkasse-st-blasien",
+        "stadt-st-blasien",
+        "gemeinde-bernau-im-schwarzwald",
+        "gemeinde-dachsberg-suedschwarzwald",
+        "gemeinde-haeusern",
+        "gemeinde-hoechenschwand",
+        "gemeinde-ibach",
+        "gemeinde-schluchsee",
+        "sparkasse-tauberfranken",
+        "main-tauber-kreis",
+        "gemeinde-assamstadt",
+        "stadt-boxberg",
+        "stadt-freudenberg-main-tauber-kreis",
+        "gemeinde-grossrinderfeld",
+        "stadt-gruensfeld",
+        "gemeinde-hardheim",
+        "gemeinde-hoepfingen",
+        "gemeinde-koenigheim",
+        "stadt-kuelsheim",
+        "stadt-lauda-koenigshofen",
+        "stadt-tauberbischofsheim",
+        "gemeinde-werbach",
+        "stadt-wertheim",
+        "gemeinde-wittighausen",
+        "sparkasse-wiesental",
+        "stadt-schopfheim",
+        "stadt-zell-im-wiesental",
+        "stadt-schoenau-im-schwarzwald",
+        "stadt-todtnau",
+        "gemeinde-aitern",
+        "gemeinde-boellen",
+        "gemeinde-froehnd",
+        "gemeinde-haeg-ehrsberg",
+        "gemeinde-hasel",
+        "gemeinde-hausen-im-wiesental",
+        "gemeinde-kleines-wiesental",
+        "gemeinde-maulburg",
+        "gemeinde-schoenenberg",
+        "gemeinde-tunau",
+        "gemeinde-utzenfeld",
+        "gemeinde-wembach",
+        "gemeinde-wieden",
+        "sparkasse-wolfach",
+        "stadt-wolfach",
+        "stadt-schiltach",
+        "gemeinde-bad-rippoldsau-schapbach",
+        "gemeinde-oberwolfach",
+        "gemeinde-schenkenzell"
       ],
       "evidence": [
         {
