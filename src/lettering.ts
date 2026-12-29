@@ -29,17 +29,33 @@ export const nameWidth = 92;
 export class Lettering implements Measure {
   /** The name of an institution, with soft hyphens. */
   private name: (id: string) => string;
-  private widths = new Map<string, number>();
+  /** Every width that was ever told, by font and text. */
+  private widths = {
+    [nameFont]: new Map<string, number>(),
+    [figureFont]: new Map<string, number>(),
+  };
   private broken = new Map<string, string[]>();
 
   constructor(name: (id: string) => string) {
     this.name = name;
   }
 
-  /** Measures anew, once the font is there. */
-  forget() {
-    this.widths.clear();
-    this.broken.clear();
+  /**
+   * Measures anew what it has told, as a font may have arrived. Only if this is
+   * true, some of it was wrong, and whatever was worked out from it is, too. What
+   * was never measured with that font can't be wrong.
+   */
+  remeasure() {
+    let changed = false;
+    for (const [font, widths] of Object.entries(this.widths))
+      for (const [text, before] of widths) {
+        const width = textWidth(text, font);
+        if (width === before) continue;
+        widths.set(text, width);
+        changed = true;
+      }
+    if (changed) this.broken.clear();
+    return changed;
   }
 
   block(id: string, rows: readonly Row[] = [], wrap = nameWidth): Block {
@@ -59,12 +75,15 @@ export class Lettering implements Measure {
     return this.measure(text, figureFont);
   }
 
-  private measure(text: string, font = nameFont) {
-    const key = font + text;
-    let width = this.widths.get(key);
+  private measure(
+    text: string,
+    font: typeof nameFont | typeof figureFont = nameFont,
+  ) {
+    const widths = this.widths[font];
+    let width = widths.get(text);
     if (width === undefined) {
       width = textWidth(text, font);
-      this.widths.set(key, width);
+      widths.set(text, width);
     }
     return width;
   }

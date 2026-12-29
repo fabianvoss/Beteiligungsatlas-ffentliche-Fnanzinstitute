@@ -167,15 +167,22 @@ export class Picture {
     clearTimeout(this.resting);
     document.fonts.removeEventListener("loadingdone", this.remeasure);
   }
-  /** Names take up other room once their font is there. */
+  /**
+   * Names take up other room once their font is there. The page tells that more
+   * than once, and also of fonts that the map has nothing to do with. The sky
+   * takes long to work out, so that happens only where a width has changed.
+   */
   private remeasure = () => {
     if (this.gone) return;
-    this.text.forget();
-    this.skies.forget();
-    this.nets.forget();
-    if (!this.width) return;
-    this.sky = this.skies.for(this.screen);
-    this.rebuild();
+    if (this.text.remeasure()) {
+      this.skies.forget();
+      this.nets.forget();
+      if (this.width) {
+        this.sky = this.skies.for(this.screen);
+        this.rebuild();
+      }
+    }
+    // The letters may look different even where they are as wide as before.
     this.draw();
   };
   dress(sprites: Sprites) {
