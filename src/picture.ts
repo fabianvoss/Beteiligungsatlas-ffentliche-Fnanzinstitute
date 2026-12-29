@@ -6,18 +6,23 @@ import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
 import { closeUp, sides, spots } from "./closeup.ts";
+import type { Screen } from "./open-sky.ts";
 import {
+  center,
   clamp,
+  crosses,
   gap,
   mix,
   off,
   overlaps,
+  passage,
   phoneWidth,
   smooth,
   square,
   type Point,
   type Rect,
 } from "./point.ts";
+import { ends, isOwn, remote, visible } from "./frame.ts";
 import type {
   Camera,
   Figure,
@@ -29,7 +34,13 @@ import type {
   Selection,
   Shown,
 } from "./frame.ts";
-import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
+import {
+  figureFont,
+  Lettering,
+  lineHeight,
+  nameFont,
+  rowBox,
+} from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import {
   boxOf,
@@ -169,26 +180,6 @@ function distance(p: Point, all: Point[]) {
 }
 /** What lines say, to notice whether anything changed. */
 const wording = (lines: Line[] = []) => lines.map((l) => l.id + l.name).join();
-/** Between which parts of its way a line passes through a rectangle. */
-function passage(a: Point, b: Point, r: Rect): [number, number] | undefined {
-  let from = 0,
-    to = 1;
-  for (const [start, way, low, high] of [
-    [a.x, b.x - a.x, r.left, r.right],
-    [a.y, b.y - a.y, r.top, r.bottom],
-  ]) {
-    if (Math.abs(way) < 1e-9) {
-      if (start < low || start > high) return;
-      continue;
-    }
-    const s = (low - start) / way,
-      t = (high - start) / way;
-    from = Math.max(from, Math.min(s, t));
-    to = Math.min(to, Math.max(s, t));
-  }
-  if (from < to) return [from, to];
-}
-const crosses = (a: Point, b: Point, r: Rect) => !!passage(a, b, r);
 /**
  * The head of an arrow that ends so many pixels before `to`, and before the
  * name there.
@@ -217,16 +208,6 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seat = (id: string) => direction(atlas.landsOf(id));
 const textOf = ({ lines, rows }: Pick<Label, "lines" | "rows">) =>
   lines.length * lineHeight.name + rows.length * lineHeight.figure;
-/** Where the small text under a name stands. */
-const rowBox = (label: Label, i: number): Rect => {
-  const top =
-    label.top + label.lines.length * lineHeight.name + i * lineHeight.figure;
-  return { ...label, top, bottom: top + lineHeight.figure };
-};
-const center = (b: Rect): Point => ({
-  x: (b.left + b.right) / 2,
-  y: (b.top + b.bottom) / 2,
-});
 /** The figure of a line, in as many rows as it takes. */
 const rowsOf = (line: Line): Row[] => [
   { text: [line.before, line.value].filter(Boolean).join(" "), line },
@@ -485,9 +466,11 @@ export class Picture {
   private get narrow() {
     return this.width <= phoneWidth;
   }
-  private degree(id: string) {
-    return this.sky.neighbors.get(id)!.size;
+  private get screen(): Screen {
+    const { width, height, foot, narrow } = this;
+    return { width, height, foot, narrow };
   }
+  private degree = (id: string) => this.sky.neighbors.get(id)!.size;
 
   /** What symbol, name and figure of an institution take up. */
   private extent = (id: string): Extent => {
@@ -2370,8 +2353,8 @@ export class Picture {
   }
 
   /** Whether the lines of the selection already tell this one. */
-  private isOwn(line: Line, { id, way }: Selection) {
-    return way ? way.told.has(line) : touches(line, id);
+  private isOwn(line: Line, selection: Selection) {
+    return isOwn(line, selection);
   }
 
   /** Lines between the same two run side by side. */
@@ -2391,32 +2374,14 @@ export class Picture {
           this.lanes.set(line, line.source < line.target ? lane : -lane);
         });
   }
-  private ends(
-    line: Line,
-    positions: ReadonlyMap<string, Point>,
-  ): [Point, Point] {
-    const from = positions.get(line.source)!,
-      to = positions.get(line.target)!;
-    const lane = this.lanes.get(line);
-    if (!lane) return [from, to];
-    const d = Math.hypot(to.x - from.x, to.y - from.y) || 1;
-    const x = (-(to.y - from.y) / d) * lane,
-      y = ((to.x - from.x) / d) * lane;
-    return [
-      { x: from.x + x, y: from.y + y },
-      { x: to.x + x, y: to.y + y },
-    ];
+  private ends(line: Line, positions: ReadonlyMap<string, Point>) {
+    return ends(line, { positions, lanes: this.lanes });
   }
   private holds({ x, y }: Point) {
     return x >= 0 && y >= 0 && x <= this.width && y <= this.height;
   }
   private visible(a: Point, b: Point) {
-    return (
-      Math.max(a.x, b.x) > 0 &&
-      Math.min(a.x, b.x) < this.width &&
-      Math.max(a.y, b.y) > 0 &&
-      Math.min(a.y, b.y) < this.height
-    );
+    return visible(a, b, this.screen);
   }
 
   /** Draws a frame and says whether something still fades in or out. */
@@ -2720,17 +2685,8 @@ export class Picture {
   }
   /** Whether a line leaves the middle free, where the selection opens. */
   private remote(focus: Point, a: Point, b: Point) {
-    const { active, camera } = this;
-    if (active?.way) {
-      const { left, right, top, bottom } = active.way.box;
-      const z = camera.k / active.k0;
-      return !crosses(a, b, {
-        left: focus.x + left * z,
-        right: focus.x + right * z,
-        top: focus.y + top * z,
-        bottom: focus.y + bottom * z,
-      });
-    }
-    return off(focus, a, b) >= Math.min(this.width, this.height) * 0.3;
+    const { screen, camera, active: selection } = this;
+    const active = !!selection;
+    return remote(focus, a, b, { screen, camera, selection, active });
   }
 }
