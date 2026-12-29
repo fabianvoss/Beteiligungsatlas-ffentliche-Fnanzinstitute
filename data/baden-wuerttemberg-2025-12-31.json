@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 4, 28 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 5, 32 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -460,6 +460,61 @@
       "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
       "publisher": "Sparkasse Hochschwarzwald",
       "url": "https://www.sparkasse-hochschwarzwald.de/content/dam/myif/spk-hochschwarzwald/work/dokumente/pdf/hsw/hsw-geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-hoh-2020",
+      "title": "Bericht über das Geschäftsjahr 2020",
+      "publisher": "Sparkasse Hohenlohekreis",
+      "url": "https://www.spk-hohenlohekreis.de/content/dam/myif/sk-hohenlohekreis/work/bilder/ihre-sparkasse/ihre-sparkasse-vor-ort/geschaeftsbericht/WEB_Spk-Hohenlohekreis_Jahresbericht-2020.pdf?stref=iconbox",
+      "version": "2020-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p5-ka-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Karlsruhe",
+      "url": "https://www.sparkasse-karlsruhe.de/content/dam/myif/spk-karlsruhe/work/dokumente/pdf/berichte/geschaeftsbericht2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-ka-satzung",
+      "title": "Satzung Fassung Juli 2021",
+      "publisher": "Sparkasse Karlsruhe",
+      "url": "https://www.sparkasse-karlsruhe.de/content/dam/myif/spk-karlsruhe/work/dokumente/pdf/berichte/satzung.pdf?stref=opener",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p5-kin-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Kinzigtal",
+      "url": "https://www.sparkasse-kinzigtal.de/content/dam/myif/sk-haslach-zell/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-kr-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Kraichgau",
+      "url": "https://www.sparkasse-kraichgau.de/content/dam/myif/spk-kraichgau/work/dokumente/ihre-sparkasse/DokumenteIhreSparkassevorOrt/Gesch%C3%A4ftsbericht_2025_fin.pdf?n=true",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
@@ -6152,6 +6207,1703 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 7909, Satzart 60",
             "extract": "08315109 · Stegen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hohenlohekreis",
+      "short": "Sparkasse Hohenlohekreis",
+      "name": "Sparkasse Hohenlohekreis",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 184 · PDF-S. 5",
+          "extract": "Sparkasse Hohenlohekreis · Künzelsau · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p5-hoh-2020",
+          "location": "PDF-S. 3",
+          "extract": "Die Sparkasse Hohenlohekreis mit Sitz in Künzelsau und Öhringen ist ein Kreditinstitut des öffentlichen Rechts."
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7349, Satzart 60",
+          "extract": "08126066 · Öhringen, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Künzelsau",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 184 · PDF-S. 5",
+            "extract": "Sparkasse Hohenlohekreis · Künzelsau · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7344, Satzart 60",
+            "extract": "08126046 · Künzelsau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hohenlohekreis",
+      "short": "Hohenlohekreis",
+      "name": "Hohenlohekreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7331, Satzart 40",
+          "extract": "08126 · Hohenlohekreis · Künzelsau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Künzelsau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7331, Satzart 40",
+            "extract": "08126 · Hohenlohekreis · Künzelsau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-karlsruhe",
+      "short": "Sparkasse Karlsruhe",
+      "name": "Sparkasse Karlsruhe",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 25 · PDF-S. 1",
+          "extract": "Sparkasse Karlsruhe · Karlsruhe · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 25 · PDF-S. 1",
+            "extract": "Sparkasse Karlsruhe · Karlsruhe · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7513, Satzart 60",
+            "extract": "08212000 · Karlsruhe, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Karlsruhe",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-karlsruhe",
+      "short": "Stadt Karlsruhe",
+      "name": "Stadt Karlsruhe",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7513, Satzart 60",
+          "extract": "08212000 · Karlsruhe, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Karlsruhe",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7513, Satzart 60",
+            "extract": "08212000 · Karlsruhe, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-philippsburg",
+      "short": "Stadt Philippsburg",
+      "name": "Stadt Philippsburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7550, Satzart 60",
+          "extract": "08215066 · Philippsburg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Philippsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7550, Satzart 60",
+            "extract": "08215066 · Philippsburg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ettlingen",
+      "short": "Stadt Ettlingen",
+      "name": "Stadt Ettlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7540, Satzart 60",
+          "extract": "08215017 · Ettlingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ettlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7540, Satzart 60",
+            "extract": "08215017 · Ettlingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rheinstetten",
+      "short": "Stadt Rheinstetten",
+      "name": "Stadt Rheinstetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7566, Satzart 60",
+          "extract": "08215108 · Rheinstetten, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rheinstetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7566, Satzart 60",
+            "extract": "08215108 · Rheinstetten, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-stutensee",
+      "short": "Stadt Stutensee",
+      "name": "Stadt Stutensee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7567, Satzart 60",
+          "extract": "08215109 · Stutensee, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stutensee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7567, Satzart 60",
+            "extract": "08215109 · Stutensee, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dettenheim",
+      "short": "Gemeinde Dettenheim",
+      "name": "Gemeinde Dettenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7569, Satzart 60",
+          "extract": "08215111 · Dettenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dettenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7569, Satzart 60",
+            "extract": "08215111 · Dettenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eggenstein-leopoldshafen",
+      "short": "Gemeinde Eggenstein-Leopoldshafen",
+      "name": "Gemeinde Eggenstein-Leopoldshafen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7561, Satzart 60",
+          "extract": "08215102 · Eggenstein-Leopoldshafen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eggenstein-Leopoldshafen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7561, Satzart 60",
+            "extract": "08215102 · Eggenstein-Leopoldshafen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-graben-neudorf",
+      "short": "Gemeinde Graben-Neudorf",
+      "name": "Gemeinde Graben-Neudorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7558, Satzart 60",
+          "extract": "08215099 · Graben-Neudorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Graben-Neudorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7558, Satzart 60",
+            "extract": "08215099 · Graben-Neudorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-karlsbad",
+      "short": "Gemeinde Karlsbad",
+      "name": "Gemeinde Karlsbad",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7556, Satzart 60",
+          "extract": "08215096 · Karlsbad"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Karlsbad",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7556, Satzart 60",
+            "extract": "08215096 · Karlsbad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-linkenheim-hochstetten",
+      "short": "Gemeinde Linkenheim-Hochstetten",
+      "name": "Gemeinde Linkenheim-Hochstetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7563, Satzart 60",
+          "extract": "08215105 · Linkenheim-Hochstetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Linkenheim-Hochstetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7563, Satzart 60",
+            "extract": "08215105 · Linkenheim-Hochstetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-malsch-landkreis-karlsruhe",
+      "short": "Gemeinde Malsch (Landkreis Karlsruhe)",
+      "name": "Gemeinde Malsch (Landkreis Karlsruhe)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7546, Satzart 60",
+          "extract": "08215046 · Malsch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Malsch (Landkreis Karlsruhe)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7546, Satzart 60",
+            "extract": "08215046 · Malsch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-marxzell",
+      "short": "Gemeinde Marxzell",
+      "name": "Gemeinde Marxzell",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7547, Satzart 60",
+          "extract": "08215047 · Marxzell"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Marxzell",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7547, Satzart 60",
+            "extract": "08215047 · Marxzell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-pfinztal",
+      "short": "Gemeinde Pfinztal",
+      "name": "Gemeinde Pfinztal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7560, Satzart 60",
+          "extract": "08215101 · Pfinztal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfinztal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7560, Satzart 60",
+            "extract": "08215101 · Pfinztal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-waldbronn",
+      "short": "Gemeinde Waldbronn",
+      "name": "Gemeinde Waldbronn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7568, Satzart 60",
+          "extract": "08215110 · Waldbronn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldbronn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7568, Satzart 60",
+            "extract": "08215110 · Waldbronn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-weingarten-baden",
+      "short": "Gemeinde Weingarten (Baden)",
+      "name": "Gemeinde Weingarten (Baden)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7554, Satzart 60",
+          "extract": "08215090 · Weingarten (Baden)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weingarten (Baden)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7554, Satzart 60",
+            "extract": "08215090 · Weingarten (Baden)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kinzigtal",
+      "short": "Sparkasse Kinzigtal",
+      "name": "Sparkasse Kinzigtal",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 256 · PDF-S. 6",
+          "extract": "Sparkasse Kinzigtal · Haslach i. K. · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Haslach im Kinzigtal",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 256 · PDF-S. 6",
+            "extract": "Sparkasse Kinzigtal · Haslach i. K. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7983, Satzart 60",
+            "extract": "08317040 · Haslach im Kinzigtal, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Haslach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gengenbach",
+      "short": "Stadt Gengenbach",
+      "name": "Stadt Gengenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7981, Satzart 60",
+          "extract": "08317034 · Gengenbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gengenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7981, Satzart 60",
+            "extract": "08317034 · Gengenbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-haslach-im-kinzigtal",
+      "short": "Stadt Haslach im Kinzigtal",
+      "name": "Stadt Haslach im Kinzigtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7983, Satzart 60",
+          "extract": "08317040 · Haslach im Kinzigtal, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Haslach im Kinzigtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7983, Satzart 60",
+            "extract": "08317040 · Haslach im Kinzigtal, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hausach",
+      "short": "Stadt Hausach",
+      "name": "Stadt Hausach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7984, Satzart 60",
+          "extract": "08317041 · Hausach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hausach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7984, Satzart 60",
+            "extract": "08317041 · Hausach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hornberg",
+      "short": "Stadt Hornberg",
+      "name": "Stadt Hornberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7987, Satzart 60",
+          "extract": "08317051 · Hornberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hornberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7987, Satzart 60",
+            "extract": "08317051 · Hornberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-zell-am-harmersbach",
+      "short": "Stadt Zell am Harmersbach",
+      "name": "Stadt Zell am Harmersbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8018, Satzart 60",
+          "extract": "08317146 · Zell am Harmersbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zell am Harmersbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8018, Satzart 60",
+            "extract": "08317146 · Zell am Harmersbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-berghaupten",
+      "short": "Gemeinde Berghaupten",
+      "name": "Gemeinde Berghaupten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7975, Satzart 60",
+          "extract": "08317009 · Berghaupten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Berghaupten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7975, Satzart 60",
+            "extract": "08317009 · Berghaupten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-biberach-ortenaukreis",
+      "short": "Gemeinde Biberach (Ortenaukreis)",
+      "name": "Gemeinde Biberach (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7976, Satzart 60",
+          "extract": "08317011 · Biberach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Biberach (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7976, Satzart 60",
+            "extract": "08317011 · Biberach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-fischerbach",
+      "short": "Gemeinde Fischerbach",
+      "name": "Gemeinde Fischerbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7979, Satzart 60",
+          "extract": "08317029 · Fischerbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fischerbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7979, Satzart 60",
+            "extract": "08317029 · Fischerbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gutach-schwarzwaldbahn",
+      "short": "Gemeinde Gutach (Schwarzwaldbahn)",
+      "name": "Gemeinde Gutach (Schwarzwaldbahn)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7982, Satzart 60",
+          "extract": "08317039 · Gutach (Schwarzwaldbahn)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gutach (Schwarzwaldbahn)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7982, Satzart 60",
+            "extract": "08317039 · Gutach (Schwarzwaldbahn)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hofstetten",
+      "short": "Gemeinde Hofstetten",
+      "name": "Gemeinde Hofstetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7985, Satzart 60",
+          "extract": "08317046 · Hofstetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hofstetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7985, Satzart 60",
+            "extract": "08317046 · Hofstetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muehlenbach",
+      "short": "Gemeinde Mühlenbach",
+      "name": "Gemeinde Mühlenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7996, Satzart 60",
+          "extract": "08317078 · Mühlenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühlenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7996, Satzart 60",
+            "extract": "08317078 · Mühlenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-nordrach",
+      "short": "Gemeinde Nordrach",
+      "name": "Gemeinde Nordrach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7997, Satzart 60",
+          "extract": "08317085 · Nordrach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Nordrach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7997, Satzart 60",
+            "extract": "08317085 · Nordrach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oberharmersbach",
+      "short": "Gemeinde Oberharmersbach",
+      "name": "Gemeinde Oberharmersbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7998, Satzart 60",
+          "extract": "08317088 · Oberharmersbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberharmersbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7998, Satzart 60",
+            "extract": "08317088 · Oberharmersbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ohlsbach",
+      "short": "Gemeinde Ohlsbach",
+      "name": "Gemeinde Ohlsbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8002, Satzart 60",
+          "extract": "08317097 · Ohlsbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ohlsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8002, Satzart 60",
+            "extract": "08317097 · Ohlsbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-steinach",
+      "short": "Gemeinde Steinach",
+      "name": "Gemeinde Steinach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8015, Satzart 60",
+          "extract": "08317129 · Steinach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Steinach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8015, Satzart 60",
+            "extract": "08317129 · Steinach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-kraichgau",
+      "short": "Sparkasse Kraichgau",
+      "name": "Sparkasse Kraichgau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 100 · PDF-S. 3",
+          "extract": "Sparkasse Kraichgau · Bruchsal · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bruchsal",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 100 · PDF-S. 3",
+            "extract": "Sparkasse Kraichgau · Bruchsal · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7539, Satzart 60",
+            "extract": "08215009 · Bruchsal, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-angelbachtal",
+      "short": "Gemeinde Angelbachtal",
+      "name": "Gemeinde Angelbachtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7728, Satzart 60",
+          "extract": "08226102 · Angelbachtal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Angelbachtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7728, Satzart 60",
+            "extract": "08226102 · Angelbachtal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-rappenau",
+      "short": "Stadt Bad Rappenau",
+      "name": "Stadt Bad Rappenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7287, Satzart 60",
+          "extract": "08125006 · Bad Rappenau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Rappenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7287, Satzart 60",
+            "extract": "08125006 · Bad Rappenau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bad-schoenborn",
+      "short": "Gemeinde Bad Schönborn",
+      "name": "Gemeinde Bad Schönborn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7559, Satzart 60",
+          "extract": "08215100 · Bad Schönborn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Schönborn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7559, Satzart 60",
+            "extract": "08215100 · Bad Schönborn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bretten",
+      "short": "Stadt Bretten",
+      "name": "Stadt Bretten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7538, Satzart 60",
+          "extract": "08215007 · Bretten, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bretten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7538, Satzart 60",
+            "extract": "08215007 · Bretten, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bruchsal",
+      "short": "Stadt Bruchsal",
+      "name": "Stadt Bruchsal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7539, Satzart 60",
+          "extract": "08215009 · Bruchsal, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bruchsal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7539, Satzart 60",
+            "extract": "08215009 · Bruchsal, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-epfenbach",
+      "short": "Gemeinde Epfenbach",
+      "name": "Gemeinde Epfenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7686, Satzart 60",
+          "extract": "08226017 · Epfenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Epfenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7686, Satzart 60",
+            "extract": "08226017 · Epfenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eschelbronn",
+      "short": "Gemeinde Eschelbronn",
+      "name": "Gemeinde Eschelbronn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7688, Satzart 60",
+          "extract": "08226020 · Eschelbronn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eschelbronn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7688, Satzart 60",
+            "extract": "08226020 · Eschelbronn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-forst-landkreis-karlsruhe",
+      "short": "Gemeinde Forst (Landkreis Karlsruhe)",
+      "name": "Gemeinde Forst (Landkreis Karlsruhe)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7541, Satzart 60",
+          "extract": "08215021 · Forst"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Forst (Landkreis Karlsruhe)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7541, Satzart 60",
+            "extract": "08215021 · Forst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gondelsheim",
+      "short": "Gemeinde Gondelsheim",
+      "name": "Gemeinde Gondelsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7542, Satzart 60",
+          "extract": "08215025 · Gondelsheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gondelsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7542, Satzart 60",
+            "extract": "08215025 · Gondelsheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hambruecken",
+      "short": "Gemeinde Hambrücken",
+      "name": "Gemeinde Hambrücken",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7543, Satzart 60",
+          "extract": "08215029 · Hambrücken"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hambrücken",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7543, Satzart 60",
+            "extract": "08215029 · Hambrücken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-helmstadt-bargen",
+      "short": "Gemeinde Helmstadt-Bargen",
+      "name": "Gemeinde Helmstadt-Bargen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7732, Satzart 60",
+          "extract": "08226106 · Helmstadt-Bargen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Helmstadt-Bargen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7732, Satzart 60",
+            "extract": "08226106 · Helmstadt-Bargen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-karlsdorf-neuthard",
+      "short": "Gemeinde Karlsdorf-Neuthard",
+      "name": "Gemeinde Karlsdorf-Neuthard",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7562, Satzart 60",
+          "extract": "08215103 · Karlsdorf-Neuthard"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Karlsdorf-Neuthard",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7562, Satzart 60",
+            "extract": "08215103 · Karlsdorf-Neuthard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kraichtal",
+      "short": "Stadt Kraichtal",
+      "name": "Stadt Kraichtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7557, Satzart 60",
+          "extract": "08215097 · Kraichtal, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kraichtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7557, Satzart 60",
+            "extract": "08215097 · Kraichtal, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kronau",
+      "short": "Gemeinde Kronau",
+      "name": "Gemeinde Kronau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7544, Satzart 60",
+          "extract": "08215039 · Kronau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kronau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7544, Satzart 60",
+            "extract": "08215039 · Kronau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kuernbach",
+      "short": "Gemeinde Kürnbach",
+      "name": "Gemeinde Kürnbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7545, Satzart 60",
+          "extract": "08215040 · Kürnbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kürnbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7545, Satzart 60",
+            "extract": "08215040 · Kürnbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neckarbischofsheim",
+      "short": "Stadt Neckarbischofsheim",
+      "name": "Stadt Neckarbischofsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7704, Satzart 60",
+          "extract": "08226055 · Neckarbischofsheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neckarbischofsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7704, Satzart 60",
+            "extract": "08226055 · Neckarbischofsheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neidenstein",
+      "short": "Gemeinde Neidenstein",
+      "name": "Gemeinde Neidenstein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7706, Satzart 60",
+          "extract": "08226058 · Neidenstein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neidenstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7706, Satzart 60",
+            "extract": "08226058 · Neidenstein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oberderdingen",
+      "short": "Stadt Oberderdingen",
+      "name": "Stadt Oberderdingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7548, Satzart 60",
+          "extract": "08215059 · Oberderdingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberderdingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7548, Satzart 60",
+            "extract": "08215059 · Oberderdingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oestringen",
+      "short": "Stadt Östringen",
+      "name": "Stadt Östringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7549, Satzart 60",
+          "extract": "08215064 · Östringen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Östringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7549, Satzart 60",
+            "extract": "08215064 · Östringen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-reichartshausen",
+      "short": "Gemeinde Reichartshausen",
+      "name": "Gemeinde Reichartshausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7712, Satzart 60",
+          "extract": "08226066 · Reichartshausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Reichartshausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7712, Satzart 60",
+            "extract": "08226066 · Reichartshausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-siegelsbach",
+      "short": "Gemeinde Siegelsbach",
+      "name": "Gemeinde Siegelsbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7320, Satzart 60",
+          "extract": "08125087 · Siegelsbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Siegelsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7320, Satzart 60",
+            "extract": "08125087 · Siegelsbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-sinsheim",
+      "short": "Stadt Sinsheim",
+      "name": "Stadt Sinsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7719, Satzart 60",
+          "extract": "08226085 · Sinsheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sinsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7719, Satzart 60",
+            "extract": "08226085 · Sinsheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-spechbach",
+      "short": "Gemeinde Spechbach",
+      "name": "Gemeinde Spechbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7720, Satzart 60",
+          "extract": "08226086 · Spechbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Spechbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7720, Satzart 60",
+            "extract": "08226086 · Spechbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sulzfeld",
+      "short": "Gemeinde Sulzfeld",
+      "name": "Gemeinde Sulzfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7551, Satzart 60",
+          "extract": "08215082 · Sulzfeld"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sulzfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7551, Satzart 60",
+            "extract": "08215082 · Sulzfeld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ubstadt-weiher",
+      "short": "Gemeinde Ubstadt-Weiher",
+      "name": "Gemeinde Ubstadt-Weiher",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7552, Satzart 60",
+          "extract": "08215084 · Ubstadt-Weiher"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ubstadt-Weiher",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7552, Satzart 60",
+            "extract": "08215084 · Ubstadt-Weiher"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waghaeusel",
+      "short": "Stadt Waghäusel",
+      "name": "Stadt Waghäusel",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7564, Satzart 60",
+          "extract": "08215106 · Waghäusel, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waghäusel",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7564, Satzart 60",
+            "extract": "08215106 · Waghäusel, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waibstadt",
+      "short": "Stadt Waibstadt",
+      "name": "Stadt Waibstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7721, Satzart 60",
+          "extract": "08226091 · Waibstadt, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waibstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7721, Satzart 60",
+            "extract": "08226091 · Waibstadt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-walzbachtal",
+      "short": "Gemeinde Walzbachtal",
+      "name": "Gemeinde Walzbachtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7553, Satzart 60",
+          "extract": "08215089 · Walzbachtal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Walzbachtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7553, Satzart 60",
+            "extract": "08215089 · Walzbachtal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-zaisenhausen",
+      "short": "Gemeinde Zaisenhausen",
+      "name": "Gemeinde Zaisenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7555, Satzart 60",
+          "extract": "08215094 · Zaisenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zaisenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7555, Satzart 60",
+            "extract": "08215094 · Zaisenhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-zuzenhausen",
+      "short": "Gemeinde Zuzenhausen",
+      "name": "Gemeinde Zuzenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7727, Satzart 60",
+          "extract": "08226101 · Zuzenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zuzenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7727, Satzart 60",
+            "extract": "08226101 · Zuzenhausen"
           }
         ]
       }
@@ -14950,6 +16702,2774 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-hohenlohekreis-mitglied-svbw",
+      "source": "sparkasse-hohenlohekreis",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 184 · PDF-S. 5",
+            "extract": "Sparkasse Hohenlohekreis · Künzelsau · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "hohenlohekreis-sparkasse-hohenlohekreis",
+      "source": "hohenlohekreis",
+      "target": "sparkasse-hohenlohekreis",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-hoh-2020",
+            "location": "PDF-S. 3",
+            "extract": "Ihr Träger ist der Hohenlohekreis."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "hohenlohekreis-mitglied-svbw",
+      "source": "hohenlohekreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-hoh-2020",
+            "location": "PDF-S. 3",
+            "extract": "Ihr Träger ist der Hohenlohekreis."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-karlsruhe-mitglied-svbw",
+      "source": "sparkasse-karlsruhe",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 25 · PDF-S. 1",
+            "extract": "Sparkasse Karlsruhe · Karlsruhe · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 313,
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 47",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,13 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-karlsruhe-sparkasse-karlsruhe",
+      "source": "stadt-karlsruhe",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-karlsruhe-mitglied-svbw",
+      "source": "stadt-karlsruhe",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-philippsburg-sparkasse-karlsruhe",
+      "source": "stadt-philippsburg",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-philippsburg-mitglied-svbw",
+      "source": "stadt-philippsburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ettlingen-sparkasse-karlsruhe",
+      "source": "stadt-ettlingen",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-ettlingen-mitglied-svbw",
+      "source": "stadt-ettlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-rheinstetten-sparkasse-karlsruhe",
+      "source": "stadt-rheinstetten",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-rheinstetten-mitglied-svbw",
+      "source": "stadt-rheinstetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-stutensee-sparkasse-karlsruhe",
+      "source": "stadt-stutensee",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-stutensee-mitglied-svbw",
+      "source": "stadt-stutensee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dettenheim-sparkasse-karlsruhe",
+      "source": "gemeinde-dettenheim",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-dettenheim-mitglied-svbw",
+      "source": "gemeinde-dettenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eggenstein-leopoldshafen-sparkasse-karlsruhe",
+      "source": "gemeinde-eggenstein-leopoldshafen",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-eggenstein-leopoldshafen-mitglied-svbw",
+      "source": "gemeinde-eggenstein-leopoldshafen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-graben-neudorf-sparkasse-karlsruhe",
+      "source": "gemeinde-graben-neudorf",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-graben-neudorf-mitglied-svbw",
+      "source": "gemeinde-graben-neudorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-karlsbad-sparkasse-karlsruhe",
+      "source": "gemeinde-karlsbad",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-karlsbad-mitglied-svbw",
+      "source": "gemeinde-karlsbad",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-linkenheim-hochstetten-sparkasse-karlsruhe",
+      "source": "gemeinde-linkenheim-hochstetten",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-linkenheim-hochstetten-mitglied-svbw",
+      "source": "gemeinde-linkenheim-hochstetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-malsch-landkreis-karlsruhe-sparkasse-karlsruhe",
+      "source": "gemeinde-malsch-landkreis-karlsruhe",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-malsch-landkreis-karlsruhe-mitglied-svbw",
+      "source": "gemeinde-malsch-landkreis-karlsruhe",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-marxzell-sparkasse-karlsruhe",
+      "source": "gemeinde-marxzell",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-marxzell-mitglied-svbw",
+      "source": "gemeinde-marxzell",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-pfinztal-sparkasse-karlsruhe",
+      "source": "gemeinde-pfinztal",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-pfinztal-mitglied-svbw",
+      "source": "gemeinde-pfinztal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-waldbronn-sparkasse-karlsruhe",
+      "source": "gemeinde-waldbronn",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-waldbronn-mitglied-svbw",
+      "source": "gemeinde-waldbronn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-weingarten-baden-sparkasse-karlsruhe",
+      "source": "gemeinde-weingarten-baden",
+      "target": "sparkasse-karlsruhe",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-ka-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-weingarten-baden-mitglied-svbw",
+      "source": "gemeinde-weingarten-baden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-ka-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die 15 Träger der Sparkasse sind die Städte Karlsruhe und Philippsburg, die Großen Kreisstädte Ettlingen, Rheinstetten und Stutensee sowie die Gemeinden Dettenheim, Eggenstein-Leopoldshafen, Graben-Neudorf, Karlsbad, Linkenheim-Hochstetten, Malsch, Marxzell, Pfinztal, Waldbronn und Weingarten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-kinzigtal-mitglied-svbw",
+      "source": "sparkasse-kinzigtal",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 256 · PDF-S. 6",
+            "extract": "Sparkasse Kinzigtal · Haslach i. K. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 53,
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 24",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,53%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-gengenbach-sparkasse-kinzigtal",
+      "source": "stadt-gengenbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-gengenbach-mitglied-svbw",
+      "source": "stadt-gengenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-haslach-im-kinzigtal-sparkasse-kinzigtal",
+      "source": "stadt-haslach-im-kinzigtal",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-haslach-im-kinzigtal-mitglied-svbw",
+      "source": "stadt-haslach-im-kinzigtal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-hausach-sparkasse-kinzigtal",
+      "source": "stadt-hausach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-hausach-mitglied-svbw",
+      "source": "stadt-hausach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-hornberg-sparkasse-kinzigtal",
+      "source": "stadt-hornberg",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-hornberg-mitglied-svbw",
+      "source": "stadt-hornberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-zell-am-harmersbach-sparkasse-kinzigtal",
+      "source": "stadt-zell-am-harmersbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-zell-am-harmersbach-mitglied-svbw",
+      "source": "stadt-zell-am-harmersbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-berghaupten-sparkasse-kinzigtal",
+      "source": "gemeinde-berghaupten",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-berghaupten-mitglied-svbw",
+      "source": "gemeinde-berghaupten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-biberach-ortenaukreis-sparkasse-kinzigtal",
+      "source": "gemeinde-biberach-ortenaukreis",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-biberach-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-biberach-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-fischerbach-sparkasse-kinzigtal",
+      "source": "gemeinde-fischerbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-fischerbach-mitglied-svbw",
+      "source": "gemeinde-fischerbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gutach-schwarzwaldbahn-sparkasse-kinzigtal",
+      "source": "gemeinde-gutach-schwarzwaldbahn",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gutach-schwarzwaldbahn-mitglied-svbw",
+      "source": "gemeinde-gutach-schwarzwaldbahn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hofstetten-sparkasse-kinzigtal",
+      "source": "gemeinde-hofstetten",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hofstetten-mitglied-svbw",
+      "source": "gemeinde-hofstetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muehlenbach-sparkasse-kinzigtal",
+      "source": "gemeinde-muehlenbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-muehlenbach-mitglied-svbw",
+      "source": "gemeinde-muehlenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-nordrach-sparkasse-kinzigtal",
+      "source": "gemeinde-nordrach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-nordrach-mitglied-svbw",
+      "source": "gemeinde-nordrach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oberharmersbach-sparkasse-kinzigtal",
+      "source": "gemeinde-oberharmersbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-oberharmersbach-mitglied-svbw",
+      "source": "gemeinde-oberharmersbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ohlsbach-sparkasse-kinzigtal",
+      "source": "gemeinde-ohlsbach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ohlsbach-mitglied-svbw",
+      "source": "gemeinde-ohlsbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-steinach-sparkasse-kinzigtal",
+      "source": "gemeinde-steinach",
+      "target": "sparkasse-kinzigtal",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-steinach-mitglied-svbw",
+      "source": "gemeinde-steinach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kin-2025",
+            "location": "PDF-S. 32",
+            "extract": "Träger der Sparkasse sind die Städte Gengenbach, Haslach i. K., Hausach, Hornberg, Zell a. H. sowie die Gemeinden Berghaupten, Biberach, Fischerbach, Gutach, Hofstetten, Mühlenbach, Nordrach, Oberharmersbach, Ohlsbach und Steinach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-kraichgau-mitglied-svbw",
+      "source": "sparkasse-kraichgau",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 100 · PDF-S. 3",
+            "extract": "Sparkasse Kraichgau · Bruchsal · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 210,
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 16",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 2,1 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "gemeinde-angelbachtal-sparkasse-kraichgau",
+      "source": "gemeinde-angelbachtal",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-angelbachtal-mitglied-svbw",
+      "source": "gemeinde-angelbachtal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-bad-rappenau-sparkasse-kraichgau",
+      "source": "stadt-bad-rappenau",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bad-rappenau-mitglied-svbw",
+      "source": "stadt-bad-rappenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bad-schoenborn-sparkasse-kraichgau",
+      "source": "gemeinde-bad-schoenborn",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bad-schoenborn-mitglied-svbw",
+      "source": "gemeinde-bad-schoenborn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-bretten-sparkasse-kraichgau",
+      "source": "stadt-bretten",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bretten-mitglied-svbw",
+      "source": "stadt-bretten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-bruchsal-sparkasse-kraichgau",
+      "source": "stadt-bruchsal",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bruchsal-mitglied-svbw",
+      "source": "stadt-bruchsal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-epfenbach-sparkasse-kraichgau",
+      "source": "gemeinde-epfenbach",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-epfenbach-mitglied-svbw",
+      "source": "gemeinde-epfenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eschelbronn-sparkasse-kraichgau",
+      "source": "gemeinde-eschelbronn",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-eschelbronn-mitglied-svbw",
+      "source": "gemeinde-eschelbronn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-forst-landkreis-karlsruhe-sparkasse-kraichgau",
+      "source": "gemeinde-forst-landkreis-karlsruhe",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-forst-landkreis-karlsruhe-mitglied-svbw",
+      "source": "gemeinde-forst-landkreis-karlsruhe",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gondelsheim-sparkasse-kraichgau",
+      "source": "gemeinde-gondelsheim",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gondelsheim-mitglied-svbw",
+      "source": "gemeinde-gondelsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hambruecken-sparkasse-kraichgau",
+      "source": "gemeinde-hambruecken",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hambruecken-mitglied-svbw",
+      "source": "gemeinde-hambruecken",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-helmstadt-bargen-sparkasse-kraichgau",
+      "source": "gemeinde-helmstadt-bargen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-helmstadt-bargen-mitglied-svbw",
+      "source": "gemeinde-helmstadt-bargen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-karlsdorf-neuthard-sparkasse-kraichgau",
+      "source": "gemeinde-karlsdorf-neuthard",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-karlsdorf-neuthard-mitglied-svbw",
+      "source": "gemeinde-karlsdorf-neuthard",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-kraichtal-sparkasse-kraichgau",
+      "source": "stadt-kraichtal",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-kraichtal-mitglied-svbw",
+      "source": "stadt-kraichtal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kronau-sparkasse-kraichgau",
+      "source": "gemeinde-kronau",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-kronau-mitglied-svbw",
+      "source": "gemeinde-kronau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kuernbach-sparkasse-kraichgau",
+      "source": "gemeinde-kuernbach",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-kuernbach-mitglied-svbw",
+      "source": "gemeinde-kuernbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-neckarbischofsheim-sparkasse-kraichgau",
+      "source": "stadt-neckarbischofsheim",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-neckarbischofsheim-mitglied-svbw",
+      "source": "stadt-neckarbischofsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neidenstein-sparkasse-kraichgau",
+      "source": "gemeinde-neidenstein",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-neidenstein-mitglied-svbw",
+      "source": "gemeinde-neidenstein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-oberderdingen-sparkasse-kraichgau",
+      "source": "stadt-oberderdingen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-oberderdingen-mitglied-svbw",
+      "source": "stadt-oberderdingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-oestringen-sparkasse-kraichgau",
+      "source": "stadt-oestringen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-oestringen-mitglied-svbw",
+      "source": "stadt-oestringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-reichartshausen-sparkasse-kraichgau",
+      "source": "gemeinde-reichartshausen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-reichartshausen-mitglied-svbw",
+      "source": "gemeinde-reichartshausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-siegelsbach-sparkasse-kraichgau",
+      "source": "gemeinde-siegelsbach",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-siegelsbach-mitglied-svbw",
+      "source": "gemeinde-siegelsbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-sinsheim-sparkasse-kraichgau",
+      "source": "stadt-sinsheim",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-sinsheim-mitglied-svbw",
+      "source": "stadt-sinsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-spechbach-sparkasse-kraichgau",
+      "source": "gemeinde-spechbach",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-spechbach-mitglied-svbw",
+      "source": "gemeinde-spechbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sulzfeld-sparkasse-kraichgau",
+      "source": "gemeinde-sulzfeld",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-sulzfeld-mitglied-svbw",
+      "source": "gemeinde-sulzfeld",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ubstadt-weiher-sparkasse-kraichgau",
+      "source": "gemeinde-ubstadt-weiher",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ubstadt-weiher-mitglied-svbw",
+      "source": "gemeinde-ubstadt-weiher",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-waghaeusel-sparkasse-kraichgau",
+      "source": "stadt-waghaeusel",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-waghaeusel-mitglied-svbw",
+      "source": "stadt-waghaeusel",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-waibstadt-sparkasse-kraichgau",
+      "source": "stadt-waibstadt",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-waibstadt-mitglied-svbw",
+      "source": "stadt-waibstadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-walzbachtal-sparkasse-kraichgau",
+      "source": "gemeinde-walzbachtal",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-walzbachtal-mitglied-svbw",
+      "source": "gemeinde-walzbachtal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-zaisenhausen-sparkasse-kraichgau",
+      "source": "gemeinde-zaisenhausen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-zaisenhausen-mitglied-svbw",
+      "source": "gemeinde-zaisenhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-zuzenhausen-sparkasse-kraichgau",
+      "source": "gemeinde-zuzenhausen",
+      "target": "sparkasse-kraichgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-zuzenhausen-mitglied-svbw",
+      "source": "gemeinde-zuzenhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-kr-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Angelbachtal, Bad Rappenau, Bad Schönborn, Bretten, Bruchsal, Epfenbach, Eschelbronn, Forst, Gondelsheim, Hambrücken, Helmstadt-Bargen, Karlsdorf-Neuthard, Kraichtal, Kronau, Kürnbach, Neckarbischofsheim, Neidenstein, Oberderdingen, Östringen, Reichartshausen, Siegelsbach, Sinsheim, Spechbach, Sulzfeld, Ubstadt-Weiher, Waghäusel, Waibstadt, Walzbachtal, Zaisenhausen und Zuzenhausen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -14960,7 +19480,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "28 von 50 Institute unabhängig geprüft und eingearbeitet; Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "32 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -15167,7 +19687,72 @@
         "gemeinde-oberried",
         "gemeinde-st-maergen",
         "gemeinde-st-peter",
-        "gemeinde-stegen"
+        "gemeinde-stegen",
+        "sparkasse-hohenlohekreis",
+        "hohenlohekreis",
+        "sparkasse-karlsruhe",
+        "stadt-karlsruhe",
+        "stadt-philippsburg",
+        "stadt-ettlingen",
+        "stadt-rheinstetten",
+        "stadt-stutensee",
+        "gemeinde-dettenheim",
+        "gemeinde-eggenstein-leopoldshafen",
+        "gemeinde-graben-neudorf",
+        "gemeinde-karlsbad",
+        "gemeinde-linkenheim-hochstetten",
+        "gemeinde-malsch-landkreis-karlsruhe",
+        "gemeinde-marxzell",
+        "gemeinde-pfinztal",
+        "gemeinde-waldbronn",
+        "gemeinde-weingarten-baden",
+        "sparkasse-kinzigtal",
+        "stadt-gengenbach",
+        "stadt-haslach-im-kinzigtal",
+        "stadt-hausach",
+        "stadt-hornberg",
+        "stadt-zell-am-harmersbach",
+        "gemeinde-berghaupten",
+        "gemeinde-biberach-ortenaukreis",
+        "gemeinde-fischerbach",
+        "gemeinde-gutach-schwarzwaldbahn",
+        "gemeinde-hofstetten",
+        "gemeinde-muehlenbach",
+        "gemeinde-nordrach",
+        "gemeinde-oberharmersbach",
+        "gemeinde-ohlsbach",
+        "gemeinde-steinach",
+        "sparkasse-kraichgau",
+        "gemeinde-angelbachtal",
+        "stadt-bad-rappenau",
+        "gemeinde-bad-schoenborn",
+        "stadt-bretten",
+        "stadt-bruchsal",
+        "gemeinde-epfenbach",
+        "gemeinde-eschelbronn",
+        "gemeinde-forst-landkreis-karlsruhe",
+        "gemeinde-gondelsheim",
+        "gemeinde-hambruecken",
+        "gemeinde-helmstadt-bargen",
+        "gemeinde-karlsdorf-neuthard",
+        "stadt-kraichtal",
+        "gemeinde-kronau",
+        "gemeinde-kuernbach",
+        "stadt-neckarbischofsheim",
+        "gemeinde-neidenstein",
+        "stadt-oberderdingen",
+        "stadt-oestringen",
+        "gemeinde-reichartshausen",
+        "gemeinde-siegelsbach",
+        "stadt-sinsheim",
+        "gemeinde-spechbach",
+        "gemeinde-sulzfeld",
+        "gemeinde-ubstadt-weiher",
+        "stadt-waghaeusel",
+        "stadt-waibstadt",
+        "gemeinde-walzbachtal",
+        "gemeinde-zaisenhausen",
+        "gemeinde-zuzenhausen"
       ],
       "evidence": [
         {
