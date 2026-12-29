@@ -66,7 +66,12 @@ export type Want = Readonly<
     sides: readonly number[];
     /** The side where its name belongs, rather than where it stood before. */
     first?: number;
-    /** The side where the plan has made room for its name, once it has. */
+    /**
+     * The side where the plan has made room for its name, once it has. In the sky
+     * that is binding and given out first, only the last selection comes before.
+     * Around a selection it merely keeps the room free of others with a promise
+     * until its turn has come, and the name may end up on another side.
+     */
     promised?: number;
     /**
      * How it stands a step closer. Its name has to have room on the same side
