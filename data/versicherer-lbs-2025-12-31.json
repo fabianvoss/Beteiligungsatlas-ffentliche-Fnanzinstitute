@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial, Gemeinschaftsversicherer und LBS, keine Teilaktivierung",
-  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. LBS-Beteiligungs-KG: weitere Gesellschafter, Komplementärstruktur und Kapitalbasis offen. Weitere bundesweite Versichererpakete ausstehend.",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial, Gemeinschaftsversicherer, LBS, VBG und weitere Versicherer, keine Teilaktivierung",
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. LBS-Beteiligungs-KG: weitere Gesellschafter, Komplementärstruktur und Kapitalbasis offen. VBG: alle 81 Sparkassen als Halter, Einzelquoten teilweise offen. neue leben Pensionskasse weitere Einzelquoten offen, HDI-Aktienbruch nicht exakt umsetzbar. bAV Beteiligungs-GmbH weitere Halter/offene Quoten. Deka-Struktur und weitere Dienstleister in #28.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -372,6 +372,94 @@
       "title": "Jahresabschluss 2025 Sparkasse Fürstenfeldbruck",
       "publisher": "Sparkasse Fürstenfeldbruck",
       "url": "https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-sv-konzern-gb-2025",
+      "title": "Geschäftsbericht SV Konzern 2025",
+      "publisher": "SV SparkassenVersicherung Holding AG",
+      "url": "https://www.sparkassenversicherung.de/dam/jcr:e4edb739-43ce-42ac-9287-772ca9db9ada/SV_Konzern_2025.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-nl-unfall-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Unfallversicherung AG",
+      "publisher": "neue leben Unfallversicherung AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-neueleben-unfall-de.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-nl-pk-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Pensionskasse AG",
+      "publisher": "neue leben Pensionskasse AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-neueleben-pensionskasse-de.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-ksk-koeln-gb-2025",
+      "title": "Jahresabschluss 2025 Kreissparkasse Köln",
+      "publisher": "Kreissparkasse Köln",
+      "url": "https://www.ksk-koeln.de/content/dam/myif/kskkoeln/work/dokumente/pdf/allgemein/Jahresabschluss-2025.pdf?stref=iconbox",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-spk-gb-2025",
+      "title": "Geschäftsbericht 2025 Sparkassen Pensionskasse AG",
+      "publisher": "Sparkassen Pensionskasse AG",
+      "url": "https://www.s-pension.de/dam/jcr:05086ea1-7563-477c-8584-9102382dd5cb/SPK_GB_2025_online.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-deka-konzern-gb-2025",
+      "title": "Deka-Gruppe Geschäftsbericht 2025",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://gb.deka.de/documents/DekaGruppe_Geschaeftsbericht_2025_DE_s.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-deka-konzernabschluss-2025",
+      "title": "Deka-Gruppe Konzernabschluss 2025",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://gb.deka.de/documents/DekaGruppe_Konzernabschluss_2025_s.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-provinzial-pl-gb-2025",
+      "title": "Geschäftsbericht 2025 Provinzial Lebensversicherung AG",
+      "publisher": "Provinzial Lebensversicherung AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:f104abd4-1fcb-4d5b-913c-9594ab39f9f0/GB%20PL%202025%20finale%20Fassung_s.pdf",
       "version": "2025",
       "published": null,
       "retrieved": "2026-12-29",
@@ -1827,6 +1915,456 @@
         ]
       },
       "open": "Vollständige Liste der Kommanditisten, kapitalmäßige Anteile aller Gesellschafter und Komplementärstellung sowie Nominalkapital nicht in den ausgewerteten Originalquellen vollständig erschlossen."
+    },
+    {
+      "id": "sv-rueckversicherung",
+      "short": "SV Rück",
+      "name": "SV Rückversicherung S.A.",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-sv-konzern-gb-2025",
+          "location": "PDF-S. 153 · Anteilsbesitz",
+          "extract": "SV Rückversicherung S.A., Luxemburg · 100,00 · SVH · Vollkonsolidierung",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "S.A.",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 153 · Anteilsbesitz",
+            "extract": "SV Rückversicherung S.A., Luxemburg · 100,00 · SVH · Vollkonsolidierung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bertrange",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 5",
+            "extract": "Sitz der SVR ist Bertrange, Luxemburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sv-kapitalanlage-beteiligung",
+      "short": "SVK",
+      "name": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-sv-konzern-gb-2025",
+          "location": "PDF-S. 154 · Anteilsbesitz",
+          "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 154 · Anteilsbesitz",
+            "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 154 · Anteilsbesitz",
+            "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-leben-leben",
+      "short": "neue leben Leben",
+      "name": "neue leben Lebensversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "neue-leben-sfcr-2025",
+          "location": "PDF-S. 1",
+          "extract": "neue leben Lebensversicherung AG",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 1",
+            "extract": "neue leben Lebensversicherung AG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Gesellschaft ist eine hundertprozentige Tochter der neue leben Holding AG und hat wie diese ihren Sitz in der Hammerbrookstr. 69, 20097 Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "11300000000",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 117 · Basiseigenmittel in TEUR",
+            "extract": "Grundkapital (ohne Abzug eigener Anteile) · 113.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 117 · Basiseigenmittel in TEUR",
+            "extract": "Grundkapital (ohne Abzug eigener Anteile) · 113.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-leben-unfall",
+      "short": "neue leben Unfall",
+      "name": "neue leben Unfallversicherung AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-nl-unfall-gb-2025",
+          "location": "S. 2 (PDF-S. 4)",
+          "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-nl-unfall-gb-2025",
+          "location": "S. 37 (PDF-S. 39)",
+          "extract": "Davon sind 32.000 Stückaktien voll eingezahlt, die weiteren 58.000 Stückaktien sind jeweils zu 25 % eingezahlt. Die ausstehenden Einlagen in Höhe von 2.175 (2.175) TEUR sind bisher nicht eingefordert.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hamburg",
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Sitz der neue leben Unfallversicherung AG ist Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "450000000",
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 37 (PDF-S. 39)",
+            "extract": "Das als „Gezeichnetes Kapital“ ausgewiesene Grundkapital von 4.500 (4.500) TEUR ist eingeteilt in 90.000 auf den Namen lautende Stückaktien à 50 EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 37 (PDF-S. 39)",
+            "extract": "Das als „Gezeichnetes Kapital“ ausgewiesene Grundkapital von 4.500 (4.500) TEUR ist eingeteilt in 90.000 auf den Namen lautende Stückaktien à 50 EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hdi-deutschland-bancassurance",
+      "short": "HDI Bancassurance",
+      "name": "HDI Deutschland Bancassurance GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "neue-leben-sfcr-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "entfällt",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hilden",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Privater unmittelbarer Mehrheitsaktionär der neue leben Holding AG; außerhalb des Untersuchungsfelds liegende weitere Konzernkette nicht ausgebaut."
+    },
+    {
+      "id": "sparkassen-pensionskasse",
+      "short": "Sparkassen Pensionskasse",
+      "name": "Sparkassen Pensionskasse AG",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-spk-gb-2025",
+          "location": "S. 10 (PDF-S. 11)",
+          "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2000000000",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 38 (PDF-S. 39)",
+            "extract": "Das gezeichnete Kapital der Gesellschaft beträgt unverändert zum Vorjahr 20.000.000 Euro und ist eingeteilt in 400.000 auf den Namen ausgestellte Aktien ohne Nennbetrag (Stückaktien) zu einem rechnerischen Wert von 50 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 38 (PDF-S. 39)",
+            "extract": "Das gezeichnete Kapital der Gesellschaft beträgt unverändert zum Vorjahr 20.000.000 Euro und ist eingeteilt in 400.000 auf den Namen ausgestellte Aktien ohne Nennbetrag (Stückaktien) zu einem rechnerischen Wert von 50 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-pensionsmanagement",
+      "short": "S-PensionsManagement",
+      "name": "S-PensionsManagement GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-spk-gb-2025",
+          "location": "S. 10 (PDF-S. 11)",
+          "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-spk-gb-2025",
+          "location": "S. 10 (PDF-S. 11)",
+          "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 21 (PDF-S. 22)",
+            "extract": "Die S-PensionsManagement GmbH, Köln, besitzt alle Aktien unserer Gesellschaft.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bav-beteiligung-oeffentliche-versicherer",
+      "short": "bAV Beteiligungs-GmbH",
+      "name": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 54 · Anteilsbesitz",
+          "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH Düsseldorf · 26,60",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "PDF-S. 56 · Fußnote *",
+          "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig, auch wenn der VKB-Anteil an diesen abhängigen Unternehmen unter 100,0 Prozent liegt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "feuersozietaet-gb-2025",
+          "location": "PDF-S. 54 · Anteilsbesitz",
+          "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH · Potsdam · 0,80",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Weitere mittelbare und unmittelbare Gesellschafter sowie deren Einzelquoten offen; VKB-Gruppenzahl nicht als direkte Quote verwechseln. Feuersozietät berichtet abweichenden Sitz Potsdam; übereinstimmende übrige Berichte nennen Düsseldorf."
+    },
+    {
+      "id": "dekabank",
+      "short": "DekaBank",
+      "name": "DekaBank Deutsche Girozentrale",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "versicherer-deka-konzern-gb-2025",
+          "location": "PDF-S. 343",
+          "extract": "Bei dem vorliegenden Abschluss handelt es sich um den Konzernabschluss der DekaBank Deutsche Girozentrale (Muttergesellschaft).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-deka-konzern-gb-2025",
+          "location": "PDF-S. 343 · Grundlagen der Rechnungslegung",
+          "extract": "Die DekaBank ist eine bundesunmittelbare Anstalt des öffentlichen Rechts mit Sitz in Frankfurt am Main und Berlin (Deutschland)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "teilweise",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-deka-konzern-gb-2025",
+            "location": "PDF-S. 343",
+            "extract": "Bei dem vorliegenden Abschluss handelt es sich um den Konzernabschluss der DekaBank Deutsche Girozentrale (Muttergesellschaft).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main und Berlin",
+        "evidence": [
+          {
+            "source": "versicherer-deka-konzern-gb-2025",
+            "location": "PDF-S. 343 · Grundlagen der Rechnungslegung",
+            "extract": "Die DekaBank ist eine bundesunmittelbare Anstalt des öffentlichen Rechts mit Sitz in Frankfurt am Main und Berlin (Deutschland)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "DekaBank hier als unmittelbarer Miteigentümer von S-PensionsManagement aufgenommen; eigener Träger- und Kapitalstrukturabgleich folgt in #28."
     }
   ],
   "relationships": [
@@ -4349,6 +4887,505 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-rueckversicherung",
+      "source": "sv-holding-stuttgart",
+      "target": "sv-rueckversicherung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 153 · Anteilsbesitz",
+            "extract": "SV Rückversicherung S.A., Luxemburg · 100,00 · SVH · Vollkonsolidierung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 153 · Anteilsbesitz",
+            "extract": "SV Rückversicherung S.A., Luxemburg · 100,00 · SVH · Vollkonsolidierung",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sv-leben-sv-kapitalanlage-beteiligung",
+      "source": "sv-leben",
+      "target": "sv-kapitalanlage-beteiligung",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 154 · Anteilsbesitz",
+            "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "PDF-S. 154 · Anteilsbesitz",
+            "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "neue-leben-holding-neue-leben-leben",
+      "source": "neue-leben-holding",
+      "target": "neue-leben-leben",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Gesellschaft ist eine hundertprozentige Tochter der neue leben Holding AG und hat wie diese ihren Sitz in der Hammerbrookstr. 69, 20097 Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Gesellschaft ist eine hundertprozentige Tochter der neue leben Holding AG und hat wie diese ihren Sitz in der Hammerbrookstr. 69, 20097 Hamburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "neue-leben-holding-neue-leben-unfall",
+      "source": "neue-leben-holding",
+      "target": "neue-leben-unfall",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-nl-unfall-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "hdi-deutschland-bancassurance-neue-leben-holding",
+      "source": "hdi-deutschland-bancassurance",
+      "target": "neue-leben-holding",
+      "context": [
+        {
+          "source": "neue-leben-sfcr-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "PDF-S. 6",
+            "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "67,5 % abzüglich genau einer Aktie; Anzahl der Aktien zum Stichtag nicht im Original verifiziert. Keine scheinexakte ganzzahlige Basispunktquote."
+    },
+    {
+      "id": "haspa-neue-leben-pensionskasse",
+      "source": "haspa",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote nicht belegt."
+    },
+    {
+      "id": "kreissparkasse-koeln-neue-leben-pensionskasse",
+      "source": "kreissparkasse-koeln",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-ksk-koeln-gb-2025",
+            "location": "PDF-S. 73 · Aktiva 7/8",
+            "extract": "neue leben Pensionskasse Aktiengesellschaft, Hamburg · 6,37 · 31.976 · 800",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 637,
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-ksk-koeln-gb-2025",
+            "location": "PDF-S. 73 · Aktiva 7/8",
+            "extract": "neue leben Pensionskasse Aktiengesellschaft, Hamburg · 6,37 · 31.976 · 800",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sparkasse-hannover-neue-leben-pensionskasse",
+      "source": "sparkasse-hannover",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote nicht belegt."
+    },
+    {
+      "id": "stadtsparkasse-duesseldorf-neue-leben-pensionskasse",
+      "source": "stadtsparkasse-duesseldorf",
+      "target": "neue-leben-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote nicht belegt."
+    },
+    {
+      "id": "s-pensionsmanagement-sparkassen-pensionskasse",
+      "source": "s-pensionsmanagement",
+      "target": "sparkassen-pensionskasse",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+      "source": "bav-beteiligung-oeffentliche-versicherer",
+      "target": "s-pensionsmanagement",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "dekabank-s-pensionsmanagement",
+      "source": "dekabank",
+      "target": "s-pensionsmanagement",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-deka-konzernabschluss-2025",
+            "location": "S. 456 (PDF-S. 122) · At-equity einbezogene Gemeinschaftsunternehmen",
+            "extract": "S-PensionsManagement GmbH, Köln · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5000,
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-deka-konzernabschluss-2025",
+            "location": "S. 456 (PDF-S. 122) · At-equity einbezogene Gemeinschaftsunternehmen",
+            "extract": "S-PensionsManagement GmbH, Köln · 50,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "provinzial-holding-bav-beteiligung-oeffentliche-versicherer",
+      "source": "provinzial-holding",
+      "target": "bav-beteiligung-oeffentliche-versicherer",
+      "context": [
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 58 · Fußnote 5",
+            "extract": "Unmittelbare Beteiligungsquote 27,80 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2780,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 58 · Fußnote 5",
+            "extract": "Unmittelbare Beteiligungsquote 27,80 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "provinzial-lebensversicherung-bav-beteiligung-oeffentliche-versicherer",
+      "source": "provinzial-lebensversicherung",
+      "target": "bav-beteiligung-oeffentliche-versicherer",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 69 · Unmittelbare Beteiligungen",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 7,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 760,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 69 · Unmittelbare Beteiligungen",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 7,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sv-kapitalanlage-beteiligung-bav-beteiligung-oeffentliche-versicherer",
+      "source": "sv-kapitalanlage-beteiligung",
+      "target": "bav-beteiligung-oeffentliche-versicherer",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 59 · Anteilsbesitz",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 19,20 · SV Kapitalanlage- und Beteiligungsgesellschaft mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1920,
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 59 · Anteilsbesitz",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 19,20 · SV Kapitalanlage- und Beteiligungsgesellschaft mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer",
+      "source": "sv-sachsen-leben",
+      "target": "bav-beteiligung-oeffentliche-versicherer",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "PDF-S. 45",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 2,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 260,
+        "evidence": [
+          {
+            "source": "sn-sls-gb-2025",
+            "location": "PDF-S. 45",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 2,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+      "source": "feuersozietaet-bb",
+      "target": "bav-beteiligung-oeffentliche-versicherer",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "PDF-S. 54 · Anteilsbesitz",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH · Potsdam · 0,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 80,
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "PDF-S. 54 · Anteilsbesitz",
+            "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH · Potsdam · 0,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     }
   ],
   "coverage": [
@@ -4522,6 +5559,91 @@
           "source": "versicherer-lbs-sued-stv",
           "location": "§ 4 Abs. 2",
           "extract": "ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Weitere Versicherer und Altersversorgung",
+      "relationship": "Versichereridentität und unmittelbare Kapitalstruktur",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "VöV-Unternehmensporträts 2025 (acht Erstversicherungsgruppen); SV Konzernabschluss 2025; neue leben Einzelberichte 2025; Sparkassen Pensionskasse Geschäftsbericht 2025",
+      "reason": "Alle acht VöV-Gruppen des Soll-Ist-Abgleichs vertreten. Ergänzt SV Rück in Bertrange; neue leben Lebens- und Unfallversicherer, unmittelbare HDI-Mehrheitsbeteiligung mit ±1 Aktie und vier bisher fehlende Sparkassenhalter an der bestehenden Pensionskasse; unmittelbare Struktur Sparkassen Pensionskasse und SPM vollständig, bAV Beteiligungs-GmbH fünf direkte Halter belegt. DekaBank nur als SPM-Partner, Gesamtstruktur #28. Pensionsfonds separate Einrichtungen, keine Versicherer im Glossary-Sinn. VBG alle 81 Halter erfasst, Einzelquoten weiter teilweise offen.",
+      "institutions": [
+        "sv-rueckversicherung",
+        "sv-holding-stuttgart",
+        "sv-kapitalanlage-beteiligung",
+        "neue-leben-holding",
+        "neue-leben-leben",
+        "neue-leben-unfall",
+        "neue-leben-pensionskasse",
+        "hdi-deutschland-bancassurance",
+        "sparkassen-pensionskasse",
+        "s-pensionsmanagement",
+        "bav-beteiligung-oeffentliche-versicherer",
+        "dekabank"
+      ],
+      "evidence": [
+        {
+          "source": "versicherer-sv-konzern-gb-2025",
+          "location": "PDF-S. 153 · Anteilsbesitz",
+          "extract": "SV Rückversicherung S.A., Luxemburg · 100,00 · SVH · Vollkonsolidierung",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-sv-konzern-gb-2025",
+          "location": "PDF-S. 5",
+          "extract": "Sitz der SVR ist Bertrange, Luxemburg.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "neue-leben-sfcr-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die Gesellschaft ist eine hundertprozentige Tochter der neue leben Holding AG und hat wie diese ihren Sitz in der Hammerbrookstr. 69, 20097 Hamburg.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-nl-unfall-gb-2025",
+          "location": "S. 2 (PDF-S. 4)",
+          "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-nl-pk-gb-2025",
+          "location": "S. 2 (PDF-S. 4)",
+          "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-spk-gb-2025",
+          "location": "S. 10 (PDF-S. 11)",
+          "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-spk-gb-2025",
+          "location": "S. 10 (PDF-S. 11)",
+          "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 58 · Fußnote 5",
+          "extract": "Unmittelbare Beteiligungsquote 27,80 %.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 59 · Anteilsbesitz",
+          "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 19,20 · SV Kapitalanlage- und Beteiligungsgesellschaft mbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-deka-konzernabschluss-2025",
+          "location": "S. 456 (PDF-S. 122) · At-equity einbezogene Gemeinschaftsunternehmen",
+          "extract": "S-PensionsManagement GmbH, Köln · 50,00",
           "asOf": "2025-12-31"
         }
       ]
