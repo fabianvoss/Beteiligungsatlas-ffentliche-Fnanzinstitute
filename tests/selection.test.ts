@@ -189,3 +189,20 @@ test("Alles, was im Netz steht, liegt in seinem Umfang", () => {
         p.y <= extent.bottom,
     );
 });
+
+test("Nach dem Verlassen und einer neuen Größe öffnet der Weg sein Netz mit der richtigen Fußzeile", () => {
+  const { around } = netsOf();
+  around(focus, phone, { foot: 28 });
+  around(focus, phone, { foot: 28, way });
+  const resized = { ...phone, height: phone.height + 40 };
+  around(focus, resized, { left: true, foot: 0, way });
+  const reopened = around(focus, { ...resized, foot: 100 }, { foot: 28, way });
+  const fresh = netsOf();
+  fresh.around(focus, resized, { foot: 28 });
+  const expected = fresh.around(
+    focus,
+    { ...resized, foot: 100 },
+    { foot: 28, way },
+  );
+  assert.equal(moved(expected, reopened), 0);
+});

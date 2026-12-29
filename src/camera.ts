@@ -277,7 +277,8 @@ export class Journey {
    */
   resized(before: Terrain, after: Terrain, raised = 0) {
     // A way is arranged anew for the screen, so it opens anew as well.
-    const anew = !!this.chosen(before)?.way && !this.away(before);
+    const anew =
+      !!this.chosen(before)?.way && !this.flying && !this.away(before);
     if (anew || isUpright(before.screen) !== isUpright(after.screen)) {
       this.open(after);
       return false;
