@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen",
-  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; Aussagen zu TSI und AKA aus vor-/nachstichtaglichen Originalen als Kontext, nicht aktiv. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank und Länderabgleich folgen.",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter",
+  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank und Länderabgleich folgen.",
   "sources": [
     {
       "id": "foerder-kfw-gesetz-2020",
@@ -109,6 +109,72 @@
       "publisher": "True Sale International GmbH",
       "url": "https://www.true-sale-international.de/ueber-uns/tsi-partner/kfw",
       "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-aka-presse-2025-12",
+      "title": "AKA – Über uns, Dezember 2025",
+      "publisher": "AKA Ausfuhrkredit-Gesellschaft mbH",
+      "url": "https://www.akabank.de/fileadmin/user_upload/PDFs/Press/AKA_Ueber_Basics_Presse_D_12-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-eif-annual-report-2025",
+      "title": "European Investment Fund Annual Report 2025",
+      "publisher": "European Investment Fund",
+      "url": "https://assets.foleon.com/eu-central-1/de-uploads-7e3kk3/22890/2025_eif_annual_report_and_financial_statements.7a1fbc9a5edb.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-eif-financial-statements-2025",
+      "title": "European Investment Fund Financial Statements 2025",
+      "publisher": "European Investment Fund",
+      "url": "https://assets.foleon.com/eu-central-1/de-uploads-7e3kk3/22890/2025_eif_financial_statements.64766baf2065.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-eu-art47-euv",
+      "title": "Vertrag über die Europäische Union (konsolidierte Fassung 2016), Art. 47",
+      "publisher": "Europäische Union · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/treaty/teu_2016/art_47/oj",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-eib-art308-aeuv",
+      "title": "Vertrag über die Arbeitsweise der Europäischen Union (konsolidierte Fassung 2016), Art. 308",
+      "publisher": "Europäische Union · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A12016E308",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-procredit-ja-2025",
+      "title": "Annual Financial Statements 2025, ProCredit Holding AG",
+      "publisher": "ProCredit Holding AG",
+      "url": "https://www.procredit-holding.com/wp-content/uploads/2026/04/2025-Annual-Financial-Statements-ProCredit-Holding-AG.pdf",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -693,6 +759,266 @@
           "asOf": "2026-09-30"
         }
       ]
+    },
+    {
+      "id": "eif",
+      "short": "EIF",
+      "name": "Europäischer Investitionsfonds",
+      "kind": "Gesellschaft",
+      "aliases": ["European Investment Fund"],
+      "identity": [
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 13 (PDF-S. 15) · General section",
+          "extract": "The EUROPEAN INVESTMENT FUND (hereafter the “Fund” or “the EIF”) was incorporated on 14 June 1994, in Luxembourg, as an international financial institution.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Internationale Finanzinstitution",
+        "evidence": [
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The EUROPEAN INVESTMENT FUND (hereafter the “Fund” or “the EIF”) was incorporated on 14 June 1994, in Luxembourg, as an international financial institution.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Luxemburg",
+        "evidence": [
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The address of its registered office is 37B, avenue J.F. Kennedy, L-2968 Luxembourg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Garantien und Beteiligungen im Rahmen der Ziele der EU",
+        "evidence": [
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The task of the Fund shall be to contribute to the pursuit of the objectives of the European Union.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The provision of guarantees as well as of other comparable instruments for loans and other financial obligations in whatever form is legally permissible;",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The acquisition, holding, managing and disposal of participations in any enterprise subject to the conditions laid down in paragraph 2 (i) of Article 12 of the EIF’s Statutes (“the Statutes”).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "737000000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 79 (PDF-S. 81) · 5.6 Share capital",
+            "extract": "As at 31 December 2025, the authorised and subscribed share capital of EUR 7 370 000 000 (2024: EUR 7 370 000 000) representing 7 370 shares (2024: 7 370 shares) is called and paid in for an amount of EUR 1 474 000 000 (2024: EUR 1 474 000 000) representing 20 % of the authorised and subscribed share capital.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Genehmigtes und gezeichnetes Kapital (7.370 Anteile zu je 1 Mio. EUR)",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 79 (PDF-S. 81) · 5.6 Share capital",
+            "extract": "As at 31 December 2025, the authorised and subscribed share capital of EUR 7 370 000 000 (2024: EUR 7 370 000 000) representing 7 370 shares (2024: 7 370 shares) is called and paid in for an amount of EUR 1 474 000 000 (2024: EUR 1 474 000 000) representing 20 % of the authorised and subscribed share capital.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 79 (PDF-S. 81) · 5.6 Share capital",
+          "extract": "As at 31 December 2025, the authorised and subscribed share capital of EUR 7 370 000 000 (2024: EUR 7 370 000 000) representing 7 370 shares (2024: 7 370 shares) is called and paid in for an amount of EUR 1 474 000 000 (2024: EUR 1 474 000 000) representing 20 % of the authorised and subscribed share capital.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "Germany · 238",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "eib",
+      "short": "EIB",
+      "name": "Europäische Investitionsbank",
+      "kind": "Bank",
+      "aliases": ["European Investment Bank"],
+      "identity": [
+        {
+          "source": "foerder-eib-art308-aeuv",
+          "location": "Art. 308 Absatz 1",
+          "extract": "The European Investment Bank shall have legal personality."
+        },
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 13 (PDF-S. 15) · General section",
+          "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "Bank mit Rechtspersönlichkeit nach Art. 308 AEUV",
+        "evidence": [
+          {
+            "source": "foerder-eib-art308-aeuv",
+            "location": "Art. 308 Absatz 1",
+            "extract": "The European Investment Bank shall have legal personality."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Luxemburg",
+        "evidence": [
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The consolidated financial statements are available at the registered office of the EIB at 98-100, boulevard Konrad Adenauer, L-2950 Luxembourg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "eu",
+      "short": "EU",
+      "name": "Europäische Union",
+      "kind": "Verband",
+      "aliases": ["European Union"],
+      "identity": [
+        {
+          "source": "foerder-eu-art47-euv",
+          "location": "Art. 47",
+          "extract": "The Union shall have legal personality."
+        },
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 13 (PDF-S. 15) · General section",
+          "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Europäische Union mit Rechtspersönlichkeit nach Art. 47 EUV",
+        "evidence": [
+          {
+            "source": "foerder-eu-art47-euv",
+            "location": "Art. 47",
+            "extract": "The Union shall have legal personality."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 13 (PDF-S. 15) · General section",
+          "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "procredit-holding",
+      "short": "ProCredit Holding",
+      "name": "ProCredit Holding AG",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-procredit-ja-2025",
+          "location": "S. 9 (PDF-S. 9) · 1 Disclosures on recognition, measurement and presentation principles",
+          "extract": "The financial statements of ProCredit Holding AG (“ProCredit Holding”), Frankfurt am Main, as of 31 December 2025, were prepared in accordance with sections 242ff and 264ff of the German Commercial Code [Handelsgesetzbuch] (HGB) as well as the German Stock Corporation Act [Aktiengesetz] (AktG).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "ProCredit Holding AG · 5",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "foerder-procredit-ja-2025",
+            "location": "S. 9 (PDF-S. 9) · 1 Disclosures on recognition, measurement and presentation principles",
+            "extract": "The financial statements of ProCredit Holding AG (“ProCredit Holding”), Frankfurt am Main, as of 31 December 2025, were prepared in accordance with sections 242ff and 264ff of the German Commercial Code [Handelsgesetzbuch] (HGB) as well as the German Stock Corporation Act [Aktiengesetz] (AktG).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-procredit-ja-2025",
+            "location": "S. 9 (PDF-S. 9) · 1 Disclosures on recognition, measurement and presentation principles",
+            "extract": "The financial statements of ProCredit Holding AG (“ProCredit Holding”), Frankfurt am Main, as of 31 December 2025, were prepared in accordance with sections 242ff and 264ff of the German Commercial Code [Handelsgesetzbuch] (HGB) as well as the German Stock Corporation Act [Aktiengesetz] (AktG).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
@@ -1704,7 +2030,17 @@
       "id": "kfw-true-sale-international",
       "source": "kfw",
       "target": "true-sale-international",
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 35 · Strategic Shareholdings",
+            "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "context": [
         {
           "source": "rp-bmf-beteiligungsbericht-2025",
@@ -1724,22 +2060,441 @@
           "extract": "KfW"
         }
       ],
-      "open": "2024 7,69 %; 2026-09-30 7,7 %. Daten der Investorpräsentation mit Stichtag 31.12.2025 nur als veralteter Suchindex, Original inzwischen November 2026; daher direkte stichtagsbezogene Beteiligung noch offen."
+      "quote": {
+        "value": 770,
+        "evidence": [
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 35 · Strategic Shareholdings",
+            "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     },
     {
       "id": "kfw-ipex-bank-aka",
       "source": "kfw-ipex-bank",
       "target": "aka",
-      "capitalParticipation": { "value": true, "evidence": [] },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
       "context": [
         {
           "source": "foerder-kfw-investorpraesentation-2026-09",
           "location": "PDF-S. 47 · Capital shares as of 30 September 2026 (Transkription)",
           "extract": "AKA Ausfuhrkredit GmbH · 0.21%",
           "asOf": "2026-09-30"
+        },
+        {
+          "source": "foerder-aka-presse-2025-12",
+          "location": "PDF-S. 1 · Gesellschafter",
+          "extract": "Aktuell hat die AKA 17 Gesellschafter: […] KfW IPEX-Bank GmbH"
         }
       ],
-      "open": "KfW-Investorpräsentation 30.09.2026 zeigt AKA 0,21 % unterhalb IPEX; Suchindex April 2026 weist auf 31.12.2025, Original inzwischen ausgetauscht, keine stichtagsbezogene Aktivierung ohne unverändertes Original."
+      "open": "AKA-eigene Dezember-2025-Gesellschafterliste nennt die KfW IPEX-Bank GmbH, bestätigt im 2025er Bericht; genauer Stichtag und unmittelbare Quote zum 31.12.2025 nicht ausgewiesen. KfW-Investorpräsentation 30.09.2026 zeigt AKA 0,21 % unterhalb IPEX; Suchindex April 2026 weist auf 31.12.2025, Original inzwischen ausgetauscht, keine Aktivierung ohne stichtagsbezogenes Original."
+    },
+    {
+      "id": "eib-eif",
+      "source": "eib",
+      "target": "eif",
+      "capital": {
+        "value": "439800000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 5967,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eu-eif",
+      "source": "eu",
+      "target": "eif",
+      "capital": {
+        "value": "219000000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2972,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die EU ist Rechtsinhaberin, vertreten durch die Europäische Kommission.",
+        "evidence": [
+          {
+            "source": "foerder-eif-financial-statements-2025",
+            "location": "S. 13 (PDF-S. 15) · General section",
+            "extract": "The Fund operates as a partnership whose members are the European Investment Bank (hereafter the “EIB”), the European Union, represented by the European Commission (the “Commission”, the “EU”), and a group of financial institutions of Member States of the European Union and of a candidate country.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-eif",
+      "source": "kfw",
+      "target": "eif",
+      "capital": {
+        "value": "16700000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "KfW Bankengruppe · 167",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 35 · Strategic Shareholdings",
+            "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 227,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "KfW Bankengruppe · 167",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 35 · Strategic Shareholdings",
+            "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-kfw-sec-2025",
+          "location": "S. 35 · Strategic Shareholdings",
+          "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "nrw-bank-eif",
+      "source": "nrw-bank",
+      "target": "eif",
+      "capital": {
+        "value": "2000000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "NRW.BANK · 20",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 27,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "NRW.BANK · 20",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfa-foerderbank-bayern-eif",
+      "source": "lfa-foerderbank-bayern",
+      "target": "eif",
+      "capital": {
+        "value": "1800000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "LfA Förderbank Bayern · 18",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 24,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "LfA Förderbank Bayern · 18",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbank-eif",
+      "source": "lbank",
+      "target": "eif",
+      "capital": {
+        "value": "1300000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Landeskreditbank Baden-Württemberg - Förderbank (L-Bank) · 13",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 18,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Landeskreditbank Baden-Württemberg - Förderbank (L-Bank) · 13",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sab-eif",
+      "source": "sab",
+      "target": "eif",
+      "capital": {
+        "value": "1000000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Sächsische Aufbaubank - Förderbank (SAB) · 10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 14,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Sächsische Aufbaubank - Förderbank (SAB) · 10",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "procredit-holding-eif",
+      "source": "procredit-holding",
+      "target": "eif",
+      "capital": {
+        "value": "500000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "ProCredit Holding AG · 5",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "ProCredit Holding AG · 5",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-baden-wuerttemberg-eif",
+      "source": "buergschaftsbank-baden-wuerttemberg",
+      "target": "eif",
+      "capital": {
+        "value": "500000000",
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Bürgschaftsbank Baden-Württemberg GmbH · 5",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 7,
+        "evidence": [
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "Bürgschaftsbank Baden-Württemberg GmbH · 5",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-eif-annual-report-2025",
+            "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+            "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -1798,7 +2553,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "KfW Jahresabschluss 2025 PDF-S. 15; Finanzbericht 2025 PDF-S. 331–334, eigene IPEX-, DEG- und KfW-Capital-Berichte, strategische Beteiligungsliste",
-      "reason": "KfW Beteiligungsholding und nachgeordnete Banken IPEX und IPEX Asia, DEG, KfW Capital und dessen Komplementärin, bereits erfasste tbg sowie TSI (unmittelbare Helaba-/HCOB-Quoten) nach #1 berücksichtigt. Bloße Projekttöchter, Fördernehmer, nicht einschlägige Portfoliobeteiligungen und operative Dienstleister ausgelassen. Einzelne Nominalbeträge und stichtagsbezogene direkte KfW→TSI bzw. IPEX→AKA offen; keine Herleitung aus Konzernbeträgen.",
+      "reason": "KfW Beteiligungsholding und nachgeordnete Banken IPEX und IPEX Asia, DEG, KfW Capital und dessen Komplementärin, bereits erfasste tbg sowie TSI und EIF nach #1 berücksichtigt. Bloße Projekttöchter, Fördernehmer, nicht einschlägige Portfoliobeteiligungen und operative Dienstleister ausgelassen. SEC-Original bestätigt unmittelbare KfW→TSI 7,7 % und KfW→EIF, exakte EIF-Nominalbeträge im eigenen Jahresbericht. Einzelne Nominalbeträge und stichtagsbezogene direkte IPEX→AKA offen; keine Herleitung aus Konzernbeträgen.",
       "institutions": [
         "kfw",
         "kfw-beteiligungsholding",
@@ -1809,7 +2564,8 @@
         "kfw-capital-verwaltung",
         "tbg-technologie-beteiligung",
         "true-sale-international",
-        "aka"
+        "aka",
+        "eif"
       ],
       "evidence": [
         {
@@ -1864,6 +2620,107 @@
           "source": "verbund-hcob-finanzbericht-2025",
           "location": "S. 276 (PDF-S. 276) · Beteiligungen, Nr. 23",
           "extract": "True Sale International GmbH, Frankfurt am Main · 7,69 · 7,69 · EUR · 4.557.263,23 · 21.400,84",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-sec-2025",
+          "location": "S. 35 · Strategic Shareholdings",
+          "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bund und Länder",
+      "group": "Europäischer Investitionsfonds (EIF)",
+      "relationship": "Gemeinsame Kapitalbeteiligungen deutscher Förder- und Finanzinstitute; EIB und EU als große unmittelbare Halter",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "EIF Annual Report 2025, S. 57–58, 7.370 gezeichnete Anteile; EIB, EU und 39 Finanzinstitute",
+      "reason": "Alle sieben veröffentlichten deutschen Einzelhalter und beide großen unmittelbaren Halter EIB/EU nominal belegt. Deutsche Halter 238 Anteile; übrige ausländische Finanzinstitute halten 544 der 782 Finanzinstitutsanteile, außerhalb des begrenzten deutschen Abgleichs nicht als Einzelinstitutionen aufgenommen. Keine fiktive Restinstitution und keine doppelte Kommissionskante.",
+      "institutions": [
+        "eif",
+        "eib",
+        "eu",
+        "kfw",
+        "nrw-bank",
+        "lfa-foerderbank-bayern",
+        "lbank",
+        "sab",
+        "procredit-holding",
+        "buergschaftsbank-baden-wuerttemberg"
+      ],
+      "evidence": [
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "The EIF has an authorised capital of €7 370m, comprised of 7,370 fully subscribed shares with a nominal value of €1m each.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-financial-statements-2025",
+          "location": "S. 79 (PDF-S. 81) · 5.6 Share capital",
+          "extract": "As at 31 December 2025, the authorised and subscribed share capital of EUR 7 370 000 000 (2024: EUR 7 370 000 000) representing 7 370 shares (2024: 7 370 shares) is called and paid in for an amount of EUR 1 474 000 000 (2024: EUR 1 474 000 000) representing 20 % of the authorised and subscribed share capital.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "Germany · 238",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "KfW Bankengruppe · 167",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "NRW.BANK · 20",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "LfA Förderbank Bayern · 18",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "Landeskreditbank Baden-Württemberg - Förderbank (L-Bank) · 13",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "Sächsische Aufbaubank - Förderbank (SAB) · 10",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "ProCredit Holding AG · 5",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-eif-annual-report-2025",
+          "location": "S. 57 (PDF-S. 58) · Capital and Shareholders",
+          "extract": "Bürgschaftsbank Baden-Württemberg GmbH · 5",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-sec-2025",
+          "location": "S. 35 · Strategic Shareholdings",
+          "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
           "asOf": "2025-12-31"
         }
       ]
