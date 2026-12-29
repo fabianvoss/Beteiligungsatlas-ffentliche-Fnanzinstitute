@@ -135,6 +135,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "verbund-ospa-ja-2025",
+      "title": "Ostsächsische Sparkasse Dresden – Jahresabschluss 2025",
+      "publisher": "Ostsächsische Sparkasse Dresden",
+      "url": "https://www.ostsaechsische-sparkasse-dresden.de/content/dam/myif/ospa-dresden/work/dokumente/pdf/content/ihre_sparkasse/Jahresabschluss.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-hannover-prospekt-2026",
+      "title": "Sparkasse Hannover – Basisprospekt 2026 (Anhang Jahresabschluss 2025)",
+      "publisher": "Sparkasse Hannover",
+      "url": "https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/investor_relations/240926_Basisprospekt_2026_englische%20_Uebersetzung.pdf?n=true",
+      "version": "2026-09-24",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -929,9 +951,7 @@
           }
         ]
       },
-      "aliases": [
-        "IZB Soft Verwaltungs-GmbH"
-      ]
+      "aliases": ["IZB Soft Verwaltungs-GmbH"]
     },
     {
       "id": "si-bw-kg",
@@ -1116,6 +1136,12 @@
           "location": "S. 35 (PDF-S. 35) · Lagebericht",
           "extract": "Im aktuellen Geschäftsjahr 2024/25 wurde die erste Tranche über 100 Millionen Euro abgerufen, die verbleibenden Tranchen folgen in den kommenden Geschäftsjahren.",
           "asOf": "2025-09-30"
+        },
+        {
+          "source": "th-gera-anhang",
+          "location": "PDF-S. 11 · Beteiligungen a) Anteilsbesitz",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG · Bad Homburg v. d. Höhe · 0,28 · 730.393 · 60.305 · 30.09.2024",
+          "asOf": "2025-12-31"
         }
       ],
       "form": {
@@ -1173,6 +1199,12 @@
             "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
             "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "S. 183 (PDF-S. 183) · Sparkasse Chemnitz · Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe · 262.109.698 · 0,03 %",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -1183,6 +1215,12 @@
             "source": "svb-jahresabschluss-2025",
             "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
             "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "S. 183 (PDF-S. 183) · Sparkasse Chemnitz · Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe · 262.109.698 · 0,03 %",
             "asOf": "2025-12-31"
           }
         ]
@@ -1207,30 +1245,14 @@
           "location": "S. 54 (PDF-S. 54) · Zusammengefasster Lagebericht",
           "extract": "Deutsche Sparkassen Leasing AG & Co. KG vertreten durch ihre Komplementärin Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft",
           "asOf": "2025-12-09"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+          "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+          "asOf": "2025-09-30"
         }
       ],
-      "form": {
-        "value": "AG",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
-            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
-      "seats": {
-        "value": "Bad Homburg v. d. Höhe",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
-            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
       "structure": "teilweise"
     },
     {
@@ -1251,30 +1273,14 @@
           "source": "verbund-dl-gb-2024-25",
           "location": "S. 96 (PDF-S. 96) · Konzernstruktur · Stand: Februar 2026",
           "extract": "Deutsche Leasing AG 16 · 100 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
         }
       ],
-      "form": {
-        "value": "AG",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
-            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
-      "seats": {
-        "value": "Bad Homburg v. d. Höhe",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
-            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
       "structure": "teilweise"
     },
     {
@@ -1290,29 +1296,19 @@
           "asOf": "2025-09-30"
         }
       ],
-      "context": [],
-      "form": {
-        "value": "GmbH",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
-            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
-      "seats": {
-        "value": "Bad Homburg v. d. Höhe",
-        "evidence": [
-          {
-            "source": "verbund-dl-gb-2024-25",
-            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
-            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
-            "asOf": "2025-09-30"
-          }
-        ]
-      },
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 97 (PDF-S. 97) · Konzernstruktur · Stand: Februar 2026",
+          "extract": "Deutsche Leasing Finance GmbH 18 · 100 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        }
+      ],
       "structure": "teilweise"
     },
     {
@@ -1371,6 +1367,109 @@
         ]
       },
       "structure": "vollständig"
+    },
+    {
+      "id": "nsl-leasing-kg",
+      "short": "NSL Leasing",
+      "name": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-hannover-prospekt-2026",
+          "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
+          "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-hannover-prospekt-2026",
+            "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
+            "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "verbund-hannover-prospekt-2026",
+            "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
+            "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rsl-leasing-kg",
+      "short": "RSL Leasing",
+      "name": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "nw-quelle-11",
+          "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
+          "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "nw-quelle-11",
+            "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
+            "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "nw-quelle-11",
+            "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
+            "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wsl-leasing-kg",
+      "short": "WSL Leasing",
+      "name": "WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-tue-2025",
+          "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
+          "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
+            "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -2361,6 +2460,194 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "deutsche-factoring-gmbh-deutsche-factoring-bank",
+      "source": "deutsche-factoring-gmbh",
+      "target": "deutsche-factoring-bank",
+      "context": [],
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-leasing-verwaltung-deutsche-leasing-kg",
+      "source": "deutsche-leasing-verwaltung",
+      "target": "deutsche-leasing-kg",
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+          "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+          "asOf": "2025-09-30"
+        }
+      ],
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": []
+      },
+      "note": {
+        "value": "Rechtliche Geschäftsführungs- und Komplementärstellung (Bestätigung am 09.12.2025); kein Nachweis eines wirtschaftlichen Kapitalanteils.",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+            "asOf": "2025-09-30"
+          },
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 54 (PDF-S. 54) · Zusammengefasster Lagebericht",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG vertreten durch ihre Komplementärin Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft",
+            "asOf": "2025-12-09"
+          }
+        ]
+      },
+      "open": "Komplementärstellung vor und nach dem Stichtag belegt, direkter taggenauer Beleg fehlt."
+    },
+    {
+      "id": "deutsche-leasing-kg-deutsche-leasing-ag",
+      "source": "deutsche-leasing-kg",
+      "target": "deutsche-leasing-ag",
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 96 (PDF-S. 96) · Konzernstruktur · Stand: Februar 2026",
+          "extract": "Deutsche Leasing AG 16 · 100 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "100 % vor und nach dem Stichtag veröffentlicht (30.09.2025 und Februar 2026), aber keine ausdrückliche Kapitalquote zum 31.12.2025. Keine numerische Weiterrechnung."
+    },
+    {
+      "id": "deutsche-leasing-kg-deutsche-leasing-finance",
+      "source": "deutsche-leasing-kg",
+      "target": "deutsche-leasing-finance",
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 97 (PDF-S. 97) · Konzernstruktur · Stand: Februar 2026",
+          "extract": "Deutsche Leasing Finance GmbH 18 · 100 Prozent"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "100 % vor und nach dem Stichtag veröffentlicht (30.09.2025 und Februar 2026), aber keine ausdrückliche Kapitalquote zum 31.12.2025. Keine numerische Weiterrechnung."
+    },
+    {
+      "id": "sparkasse-chemnitz-deutsche-leasing-kg",
+      "source": "sparkasse-chemnitz",
+      "target": "deutsche-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 3,
+        "evidence": [
+          {
+            "source": "sn-chemnitz-bb-2025",
+            "location": "S. 183 (PDF-S. 183) · Sparkasse Chemnitz · Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe · 262.109.698 · 0,03 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "ostsaechsische-sparkasse-dresden-deutsche-leasing-kg",
+      "source": "ostsaechsische-sparkasse-dresden",
+      "target": "deutsche-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 65,
+        "evidence": [
+          {
+            "source": "verbund-ospa-ja-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7: Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg · 730.393 · 0,65 % · 60.305",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sparkasse-hannover-nsl-leasing-kg",
+      "source": "sparkasse-hannover",
+      "target": "nsl-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 5230,
+        "evidence": [
+          {
+            "source": "verbund-hannover-prospekt-2026",
+            "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
+            "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-koelnbonn-rsl-leasing-kg",
+      "source": "sparkasse-koelnbonn",
+      "target": "rsl-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 1243,
+        "evidence": [
+          {
+            "source": "nw-quelle-11",
+            "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
+            "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "kreissparkasse-tuebingen-wsl-leasing-kg",
+      "source": "kreissparkasse-tuebingen",
+      "target": "wsl-leasing-kg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
+            "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Quote der Kreissparkasse Tübingen an der WSL nicht beziffert."
     }
   ],
   "coverage": [
@@ -2551,14 +2838,17 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Deutsche Leasing Geschäftsbericht 2024/25 · Dezember 2025 regionale Gesellschaftergliederung · SVB/BSK/HSGV Jahresabschluss 2025 · Deutsche Factoring Bank Lagebericht 2025",
-      "reason": "Alle zwölf veröffentlichten regionalen Gruppen erfasst als Kontext, keine unmittelbaren Verbandseigentümer daraus abgeleitet. Unmittelbar beziffert BSK und SVB; HSGV Treuhand offen. KG, Verwaltungs-AG, operative AG und Finance identifiziert. Factoring KG und Komplementär-GmbH drei identische direkte Halter jeweils vollständig (Bestandskorrekturen bei Aktivierung).",
+      "reason": "Alle zwölf veröffentlichten regionalen Gruppen erfasst als Kontext, keine unmittelbaren Verbandseigentümer daraus abgeleitet. Unmittelbar beziffert BSK und SVB; HSGV Treuhand offen. KG, Verwaltungs-AG, operative AG und Finance identifiziert. Factoring KG und Komplementär-GmbH drei identische direkte Halter jeweils vollständig (Bestandskorrekturen bei Aktivierung). Zwei weitere direkte Sparkassenquoten in Sachsen sowie einzelne Halter der NSL/RSL/WSL belegt. Weiterweg der drei Zwischengesellschaften zur DL KG ohne bestätigten Original-Stichtagsnachweis offen.",
       "institutions": [
         "deutsche-leasing-kg",
         "deutsche-leasing-verwaltung",
         "deutsche-leasing-ag",
         "deutsche-leasing-finance",
         "deutsche-factoring-bank",
-        "deutsche-factoring-gmbh"
+        "deutsche-factoring-gmbh",
+        "nsl-leasing-kg",
+        "rsl-leasing-kg",
+        "wsl-leasing-kg"
       ],
       "evidence": [
         {
@@ -2630,6 +2920,36 @@
           "source": "verbund-dfb-lagebericht-2025",
           "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
           "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-chemnitz-bb-2025",
+          "location": "S. 183 (PDF-S. 183) · Sparkasse Chemnitz · Beteiligungen",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe · 262.109.698 · 0,03 %",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-ospa-ja-2025",
+          "location": "S. 8 (PDF-S. 12) · Posten 7: Beteiligungen",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg · 730.393 · 0,65 % · 60.305",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hannover-prospekt-2026",
+          "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
+          "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nw-quelle-11",
+          "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
+          "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-tue-2025",
+          "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
+          "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
           "asOf": "2025-12-31"
         }
       ]
