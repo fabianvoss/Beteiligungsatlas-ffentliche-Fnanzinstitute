@@ -14,6 +14,7 @@ import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
+import { regainProbes } from "./regain-probes.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -485,11 +486,16 @@ async function open({ width, height, count }: Survey) {
             rest(() => picture.move(0.8, middle));
         };
         out();
-        const spots = starOf(id, 9);
-        // In a crowd it cannot be hit. The first and the last are at its edge.
-        for (const on of new Set([spots[0], spots.at(-1)])) {
-          if (!on) continue;
-          if (on !== spots[0]) out();
+        // Keep the 9px raster's edge probes. When it misses a small star,
+        // its center may still be a real hit (Chromium, #193 part 13).
+        const probes = regainProbes(
+          starOf(id, 9),
+          id,
+          () => picture.look(id),
+          (at) => picture.hit(at),
+        );
+        for (const on of probes) {
+          if (on !== probes[0]) out();
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
