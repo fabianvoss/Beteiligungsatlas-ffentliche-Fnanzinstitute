@@ -311,6 +311,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sn-bautzen-bb-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landkreis Bautzen",
+      "url": "https://www.landkreis-bautzen.de/download/Beteiligungsbericht_2024.pdf",
+      "version": "2024-12-31",
+      "published": "2025-12-17",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bautzen-bb-2022",
+      "title": "Beteiligungsbericht 2022",
+      "publisher": "Landkreis Bautzen",
+      "url": "https://www.landkreis-bautzen.de/download/Kreisfinanzverwaltung/Beteiligungsbericht2022.pdf",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1150,7 +1172,24 @@
       ],
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
-      "aliases": ["Sparkassenzweckverband Elbtal-Westlausitz"]
+      "aliases": ["Sparkassenzweckverband Elbtal-Westlausitz"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-bautzen-bb-2024",
+            "location": "I Rechtliche Verhältnisse · PDF-S. 98",
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden",
+            "asOf": "2024-12-31"
+          },
+          {
+            "source": "sn-bautzen-bb-2022",
+            "location": "I Rechtliche Verhältnisse · PDF-S. 94",
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden",
+            "asOf": "2022-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-saechsische-schweiz-osterzgebirge",
