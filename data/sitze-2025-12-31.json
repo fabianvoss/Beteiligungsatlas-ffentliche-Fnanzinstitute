@@ -4275,6 +4275,17 @@
       ]
     },
     {
+      "id": "Glückstadt",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 1138, Satzart 60",
+          "extract": "01061029 · Glückstadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Goch",
       "land": "nw",
       "evidence": [
