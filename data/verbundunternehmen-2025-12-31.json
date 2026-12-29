@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; keine Ableitung aus der späteren Stimmrechtsdarstellung.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -13,6 +13,39 @@
       "published": null,
       "retrieved": "2026-12-29",
       "from": "2021-11-08",
+      "to": null
+    },
+    {
+      "id": "verbund-deka-gruppe-gb-2025",
+      "title": "Deka-Gruppe Geschäftsbericht 2025 (vollständige Fassung)",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/dekade_deka-gruppe_site/get/params_E1333464429/22717707/DekaGruppe_Geschaeftsbericht_2025_DE.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-deka-gruppe-gb-2024",
+      "title": "Deka-Gruppe Geschäftsbericht 2024",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/dekade_deka-gruppe_site/get/documents_E891783868/dekade/medienpool_dekade/deka_gruppe/de/Dokumente/Investor%20Relations/Finanzpublikationen/Gesch%C3%A4ftsberichte/DekaGruppe_Geschaeftsbericht_2024_DE.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-deka-satzung-2021",
+      "title": "Satzung der DekaBank in der Fassung vom 11. November 2021",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/site/privatkunden_site/get/documents_E-1358955906/dekade/medienpool_dekade/deka_gruppe/Dokumente/Satzung%20der%20DekaBank%20i.%20d.%20F.%20vom%2011-11-2021.pdf",
+      "version": "2021-11-11",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2021-11-11",
       "to": null
     }
   ],
@@ -48,6 +81,54 @@
           "location": "PDF-S. 1",
           "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRB 13425",
           "asOf": "2021-11-08"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Anteilseigner der DekaBank (Stand: 1. März 2025) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / Landesbank Berlin · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Anteilseigner der DekaBank (Stand: 1. März 2026) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / BSK 1818 AG · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 0,5",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 45 · Beteiligungen der Hamburger Sparkasse per 31.12.2025",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG - Unterbeteiligung -, Neuhardenberg · 2,96",
+          "asOf": "2025-12-31"
         }
       ],
       "form": {
@@ -138,6 +219,24 @@
           "location": "PDF-S. 1",
           "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRB 13425",
           "asOf": "2021-11-08"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 0,6",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "asOf": "2025-12-31"
         }
       ],
       "form": {
@@ -205,7 +304,7 @@
           "asOf": "2025-12-31"
         },
         {
-          "source": "versicherer-deka-konzern-gb-2025",
+          "source": "verbund-deka-gruppe-gb-2025",
           "location": "S. 456 (PDF-S. 456) · Nicht in den Konzernabschluss einbezogene Tochterunternehmen",
           "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main · 100,00",
           "asOf": "2025-12-31"
@@ -226,12 +325,12 @@
         },
         {
           "source": "verbund-deka-beteiligungsvertrag-2021",
-          "location": "§ 6 · PDF-S. 3",
+          "location": "§ 6 · PDF-S. 4",
           "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
           "asOf": "2025-12-31"
         },
         {
-          "source": "versicherer-deka-konzern-gb-2025",
+          "source": "verbund-deka-gruppe-gb-2025",
           "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
           "extract": "Abzüglich zurückerworbener eigener Anteile · 95 · 95 · 95",
           "asOf": "2025-12-31"
@@ -276,18 +375,18 @@
           },
           {
             "source": "verbund-deka-beteiligungsvertrag-2021",
-            "location": "§ 6 · PDF-S. 3",
+            "location": "§ 6 · PDF-S. 4",
             "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
             "asOf": "2025-12-31"
           },
           {
-            "source": "versicherer-deka-konzern-gb-2025",
+            "source": "verbund-deka-gruppe-gb-2025",
             "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
             "extract": "Gezeichnetes Kapital · 286 · 286 · 286",
             "asOf": "2025-12-31"
           },
           {
-            "source": "versicherer-deka-konzern-gb-2025",
+            "source": "verbund-deka-gruppe-gb-2025",
             "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
             "extract": "Abzüglich zurückerworbener eigener Anteile · 95 · 95 · 95",
             "asOf": "2025-12-31"
@@ -366,7 +465,19 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "verbund-deka-satzung-2021",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "soleHolder": true
     },
     {
       "id": "deka-erwerbsgesellschaft-dekabank",
@@ -444,7 +555,7 @@
         },
         {
           "source": "verbund-deka-beteiligungsvertrag-2021",
-          "location": "§ 6 · PDF-S. 3",
+          "location": "§ 6 · PDF-S. 4",
           "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
           "asOf": "2025-12-31"
         }
@@ -459,7 +570,7 @@
             "asOf": "2025-12-31"
           },
           {
-            "source": "versicherer-deka-konzern-gb-2025",
+            "source": "verbund-deka-gruppe-gb-2025",
             "location": "S. 456 (PDF-S. 456) · Nicht in den Konzernabschluss einbezogene Tochterunternehmen",
             "extract": "Deka Treuhand Erwerbsgesellschaft mbH, Frankfurt am Main · 100,00",
             "asOf": "2025-12-31"
@@ -483,7 +594,7 @@
           },
           {
             "source": "verbund-deka-beteiligungsvertrag-2021",
-            "location": "§ 6 · PDF-S. 3",
+            "location": "§ 6 · PDF-S. 4",
             "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
             "asOf": "2025-12-31"
           }
@@ -514,6 +625,12 @@
             "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
             "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5",
+            "extract": "Treuhänderisch gehaltene Beteiligungen:",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -524,6 +641,12 @@
             "source": "svb-jahresabschluss-2025",
             "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
             "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5",
+            "extract": "Treuhänderisch gehaltene Beteiligungen:",
             "asOf": "2025-12-31"
           }
         ]
@@ -590,6 +713,144 @@
           }
         ]
       }
+    },
+    {
+      "id": "hsgv-deka-erwerbsgesellschaft",
+      "source": "hsgv",
+      "target": "deka-erwerbsgesellschaft",
+      "context": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 0,5",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 45 · Beteiligungen der Hamburger Sparkasse per 31.12.2025",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG - Unterbeteiligung -, Neuhardenberg · 2,96",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Zumindest die Beteiligung der Sparkasse Bremen wird treuhänderisch über den HSGV gehalten; der vollständige unmittelbare Anteil des HSGV und die Zuordnung weiterer Unterbeteiligungen bleiben offen.",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Beteiligungsbesitz",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 0,5",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Beteiligungsquote des HSGV an der KG zum Stichtag nicht beziffert; kein Ansatz der Unterbeteiligungen als zusätzliche direkte Quoten."
+    },
+    {
+      "id": "hsgv-deka-anteilseigner",
+      "source": "hsgv",
+      "target": "deka-anteilseigner",
+      "context": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 0,6",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deka Anteilseigner GmbH, Neuhardenberg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Die Beteiligung der Sparkasse Bremen wird treuhänderisch über den HSGV gehalten; kein zusätzlicher direkter Anteil der Sparkasse Bremen angesetzt.",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Beteiligungsbesitz",
+            "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 0,6",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Vollständige Quote des HSGV und sonstige Unterbeteiligungen am Stammkapital offen."
     }
   ],
   "coverage": [
@@ -599,8 +860,8 @@
       "relationship": "Rechtsträger und Kapitalbeteiligungen",
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
-      "universe": "DekaBank Jahresabschluss 2025 · Rechtliche Struktur, Beteiligungsvertrag vom 08.11.2021 und Anteilsbesitz der beiden bestätigten Regionalverbände",
-      "reason": "Alle drei nominellen DekaBank-Halter identifiziert; wirksame Quoten 50/50, null bei ruhenden Eigenanteilen. DekaBank und DSGV ö. K. bereits im Bestand; 3 neue Gesellschaften. KG und Anteilseigner-GmbH direkte Kapitalquoten bislang teilweise belegt.",
+      "universe": "DekaBank Jahresabschluss 2025 · Rechtliche Struktur, Beteiligungsvertrag vom 08.11.2021, Anteilsbesitz der Regionalverbände und publizierte 12er-Regionalgliederung (Kontext März 2025/März 2026/Oktober 2026)",
+      "reason": "Drei nominelle DekaBank-Halter identifiziert; wirksame Quoten 50/50 und null bei ruhenden Eigenanteilen. DekaBank und DSGV ö. K. bereits im Bestand, drei neue Gesellschaften. KG und Anteilseigner-GmbH: je SVB und BSK 1818 AG beziffert, HSGV treuhänderisch ohne unmittelbare Quote. Die veröffentlichten Stimmrechtswerte sind keine nachgewiesenen Stichtagskapitalquoten; vollständige direkte Gesellschafterliste/Quoten bleiben offen. Unterbeteiligungen der Sparkasse Bremen und HASPA nicht als zusätzliche direkte Kapitalquoten.",
       "institutions": [
         "dekabank",
         "dsgv-oek",
@@ -649,6 +910,36 @@
           "source": "svb-jahresabschluss-2025",
           "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
           "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 1.785.143.000,00 · 16,80",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57",
+          "extract": "Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, Neuhardenberg · 0,5",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "haspa-gb-2025",
+          "location": "PDF-S. 45 · Beteiligungen der Hamburger Sparkasse per 31.12.2025",
+          "extract": "Deka Erwerbsgesellschaft mbH & Co. KG - Unterbeteiligung -, Neuhardenberg · 2,96",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-satzung-2021",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Träger der Bank ist der Deutsche Sparkassen- und Giroverband, Körperschaft des öffentlichen Rechts",
           "asOf": "2025-12-31"
         }
       ]
