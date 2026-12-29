@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank und P2 Finanz Informatik",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing und P4a SaarLB/S-Kreditpartner",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -153,6 +153,72 @@
       "publisher": "Sparkasse Hannover",
       "url": "https://www.sparkasse-hannover.de/content/dam/myif/spk-hannover/work/dokumente/pdf/ihre-sparkasse/investor_relations/240926_Basisprospekt_2026_englische%20_Uebersetzung.pdf?n=true",
       "version": "2026-09-24",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-skp-offenlegung-2025",
+      "title": "Offenlegungsbericht und Vergütungsbericht zum 31. Dezember 2025",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://www.s-kreditpartner.de/api/download/6164/SKP_Offenlegungsbericht__Verguetungsbericht_2025.pdf?hash=SKP_Offenlegungsbericht_Verguetungsbericht_2025_002e7df6c4",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-bsk-ja-2024",
+      "title": "Jahresabschluss und Lagebericht 2024 der Landesbank Berlin AG",
+      "publisher": "Landesbank Berlin AG",
+      "url": "https://www.berliner-sparkasse.de/content/dam/myif/berliner-sk/work/dokumente/pdf/content/Investor-relations/Berichte/Jahresabschluss-und-Lagebericht-2024-der-Landesbank-Berlin-AG--HGB-.pdf?n=true",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dl-presse-2026",
+      "title": "Deutsche Leasing Gruppe – Stabiles Ergebnis in gedämpftem Investitionsumfeld",
+      "publisher": "Deutsche Leasing Gruppe",
+      "url": "https://www.deutsche-leasing.com/de/unternehmen/presse/pressemitteilungen/20260326-presseinformation-2026",
+      "version": "2026-03-26",
+      "published": "2026-03-26",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-skp-investoren-jan2025",
+      "title": "Investorenpräsentation Januar 2025",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://www.s-kreditpartner.de/content/dam/mandant-s-kreditpartner/downloads/Investorenpr%C3%A4sentation_Januar_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-skp-ueber-uns",
+      "title": "Der Kreditspezialist der Sparkassen",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://www.s-kreditpartner.de/ueber-uns.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-skp-journal-2026",
+      "title": "15 Jahre SKP – Zeitreise durch 15 Jahre SKP",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://journal.skplab.de/15-jahre-skp/",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -1470,6 +1536,312 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "s-kreditpartner",
+      "short": "S-Kreditpartner",
+      "name": "S-Kreditpartner GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Vergütungspolitik 2025",
+          "extract": "Die S-Kreditpartner GmbH (SKP) ist ein Verbundunternehmen.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S-Kreditpartner GmbH, Berlin 4) · 40,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Vergütungspolitik 2025",
+          "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Kein CRR-Institut",
+          "extract": "Die SKP betreibt kein Einlagengeschäft, so dass es sich nicht um ein Kreditinstitut im Sinne des Artikel 4 Abs. 1 Nr. 1 CRR handelt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 8 · Eigenmittel · in Mio. € bzw. Prozent",
+          "extract": "davon: gezeichnetes Kapital · 180 · 30",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-investoren-jan2025",
+          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
+        },
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-skp-ueber-uns",
+          "location": "Der Kreditspezialist der Sparkassen",
+          "extract": "Unsere Gesellschafter sind die Deutsche Leasing, die Berliner Sparkasse/BSK1818 und die SKP Verbundgesellschaft."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Vergütungspolitik 2025",
+            "extract": "Die S-Kreditpartner GmbH (SKP) ist ein Verbundunternehmen.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S-Kreditpartner GmbH, Berlin 4) · 40,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S-Kreditpartner GmbH, Berlin 4) · 40,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentraler Verbundpartner für Auto- und Konsumentenfinanzierung (Finanzinstitut, kein CRR-Kreditinstitut)",
+        "evidence": [
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Vergütungspolitik 2025",
+            "extract": "In ihr sind die Aktivitäten für die Auto- und Konsumentenfinanzierung in der Sparkassen-Finanzgruppe gebündelt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Kein CRR-Institut",
+            "extract": "Die SKP betreibt kein Einlagengeschäft, so dass es sich nicht um ein Kreditinstitut im Sinne des Artikel 4 Abs. 1 Nr. 1 CRR handelt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "skp-verbund-kg",
+      "short": "SKP Verbund KG",
+      "name": "SKP Verbundgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "ffm-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+          "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ffm-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · Berlin · 1,76 · 178.443 · k.A.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-skp-investoren-jan2025",
+          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
+        },
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Vergütungspolitik 2025",
+          "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-ueber-uns",
+          "location": "Der Kreditspezialist der Sparkassen",
+          "extract": "Unsere Gesellschafter sind die Deutsche Leasing, die Berliner Sparkasse/BSK1818 und die SKP Verbundgesellschaft."
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "SKP Verbundgesellschaft mbH & Co. KG · Berlin · 1,76 · 178.443 · k.A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung von Sparkassen an S-Kreditpartner",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "skp-verbund-verwaltung",
+      "short": "SKP Verbund Verwaltung",
+      "name": "SKP Verbund Verwaltungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital der Gesellschaft",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "skp-re",
+      "short": "SKP Re",
+      "name": "SKP Re S.A.",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
+          "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-skp-journal-2026",
+          "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
+          "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
+        }
+      ],
+      "form": {
+        "value": "S.A.",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
+            "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Luxemburg",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
+            "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Rückversicherung für Restkreditversicherungen",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
+            "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-journal-2026",
+            "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
+            "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -2648,6 +3020,202 @@
         ]
       },
       "open": "Quote der Kreissparkasse Tübingen an der WSL nicht beziffert."
+    },
+    {
+      "id": "bsk1818-s-kreditpartner",
+      "source": "bsk1818",
+      "target": "s-kreditpartner",
+      "context": [
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "quote": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S-Kreditpartner GmbH, Berlin 4) · 40,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Vergütungspolitik 2025",
+            "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-leasing-kg-s-kreditpartner",
+      "source": "deutsche-leasing-kg",
+      "target": "s-kreditpartner",
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "S-Kreditpartner GmbH · Berlin · 40,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "quote": {
+        "value": 4000,
+        "evidence": [
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Vergütungspolitik 2025",
+            "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dl-presse-2026",
+            "location": "Beteiligungen mit differenzierter Entwicklung",
+            "extract": "Seit dem Geschäftsjahr 2024/25 hält die Deutsche Leasing Gruppe einen Anteil von 40 Prozent an der SKP.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dl-presse-2026",
+            "location": "Beteiligungen mit differenzierter Entwicklung",
+            "extract": "Die S-Kreditpartner (SKP) entwickelte sich im Jahr 2025 (Stichtag: 31.12.2025) insgesamt stabil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "skp-verbund-kg-s-kreditpartner",
+      "source": "skp-verbund-kg",
+      "target": "s-kreditpartner",
+      "context": [
+        {
+          "source": "verbund-skp-investoren-jan2025",
+          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
+        },
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Vergütungspolitik 2025",
+          "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-ueber-uns",
+          "location": "Der Kreditspezialist der Sparkassen",
+          "extract": "Unsere Gesellschafter sind die Deutsche Leasing, die Berliner Sparkasse/BSK1818 und die SKP Verbundgesellschaft."
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "20 % für Dezember 2024 und Januar 2025 belegt, genaue Einzelquote zum 31.12.2025 nicht ausdrücklich publiziert. SKP-Offenlegung 2025 nennt den dritten Gesellschafter abweichend S-Verbundgesellschaft GmbH; Rechtsformkonflikt im Vermerk, keine neue GmbH aus dieser Angabe."
+    },
+    {
+      "id": "sondervermoegen-berlin-skp-verbund-kg",
+      "source": "sondervermoegen-berlin",
+      "target": "skp-verbund-kg",
+      "context": [
+        {
+          "source": "ffm-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · Berlin · 1,76 · 178.443 · k.A.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Unterbeteiligungen über das unselbstständige Sondervermögen Berlin im DSGV ö. K.; keine weitere unmittelbare Quote der Frankfurter Sparkasse. Der genaue Kommanditkapitalanteil und die rechtliche Einzelzuordnung bleiben offen.",
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "ffm-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+            "extract": "SKP Verbundgesellschaft mbH & Co. KG · Berlin · 1,76 · 178.443 · k.A.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Kapitalquote bzw. genaue Kommanditistenliste der SKP Verbundgesellschaft zum Stichtag nicht belegt."
+    },
+    {
+      "id": "svb-skp-verbund-verwaltung",
+      "source": "svb",
+      "target": "skp-verbund-verwaltung",
+      "context": [],
+      "quote": {
+        "value": 1500,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-kreditpartner-skp-re",
+      "source": "s-kreditpartner",
+      "target": "skp-re",
+      "context": [
+        {
+          "source": "verbund-skp-journal-2026",
+          "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
+          "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "SKP-Eigendarstellung nennt Rückversicherungstochter seit 2022; aktueller unmittelbarer Halter und genaue Kapitalquote zum 31.12.2025 nicht im Original nachgewiesen."
     }
   ],
   "coverage": [
@@ -2951,6 +3519,90 @@
           "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
           "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
           "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "S-Kreditpartner",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "S-Kreditpartner Offenlegungsbericht zum 31.12.2025, BSK Jahresabschluss 2025, Deutsche Leasing Geschäftsbericht 2024/25 und Presseinformation 26.03.2026, FFM und SVB Jahresberichte 2025",
+      "reason": "Drei Gesellschafter der S-Kreditpartner; BSK und Deutsche Leasing aktuelle 40 % belegt. Dritter Halter und Beteiligungskette im Sondervermögen Berlin identifiziert; genaue Quote am Stichtag nicht publiziert, 20 % aus 2024/Anfang 2025 gelten nicht als Stichtagswert. Verwaltungsgesellschaft als getrennte Rechtsidentität mit SVB15 % erfasst. SKP Re 2025 als Rückversicherer und nach Eigenhistorie Tochter, unmittelbarer Kapitalweg/Quote offen.",
+      "institutions": [
+        "s-kreditpartner",
+        "skp-verbund-kg",
+        "skp-verbund-verwaltung",
+        "bsk1818",
+        "deutsche-leasing-kg",
+        "sondervermoegen-berlin",
+        "svb",
+        "skp-re"
+      ],
+      "evidence": [
+        {
+          "source": "verbund-skp-offenlegung-2025",
+          "location": "PDF-S. 24 · Vergütungspolitik 2025",
+          "extract": "Gesellschafter sind die BSK 1818 AG, die Deutsche Sparkassen Leasing AG & Co. KG und die S-Verbundgesellschaft GmbH.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S-Kreditpartner GmbH, Berlin 4) · 40,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "S-Kreditpartner GmbH · Berlin · 40,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-presse-2026",
+          "location": "Beteiligungen mit differenzierter Entwicklung",
+          "extract": "Seit dem Geschäftsjahr 2024/25 hält die Deutsche Leasing Gruppe einen Anteil von 40 Prozent an der SKP."
+        },
+        {
+          "source": "ffm-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 105",
+          "extract": "Über das Sondervermögen Berlin sind unterbeteiligte Sparkassen an den Kommanditanteilen der Erwerbsgesellschaft der S-Finanzgruppe mbh & Co. KG und nach einer Abspaltung von Anteilen der S-Kreditpartner GmbH auch an der SKP Verbundgesellschaft mbH & Co. KG beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "SKP Verbund Verwaltungsgesellschaft mbH, Berlin · 25.000,00 · 15,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-bsk-ja-2024",
+          "location": "PDF-S. 102 · Anhang",
+          "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "verbund-skp-investoren-jan2025",
+          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
+          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
+          "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-leben-2025",
+          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-journal-2026",
+          "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
+          "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
         }
       ]
     }
