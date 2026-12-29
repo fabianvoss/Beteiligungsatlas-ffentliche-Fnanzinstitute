@@ -30,6 +30,9 @@ export type Measure = Readonly<{
   row(row: Row): number;
 }>;
 
+/** So few institutions tell all from the start, and need room at the edge. */
+export const isFew = (institutions: number) => institutions <= 30;
+
 export type Grown = Readonly<{
   /** The diameter of its symbol, below `symbolFrom` a mere star. */
   size: number;

@@ -3,14 +3,11 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import type { Institution } from "./atlas.ts";
-import { categories } from "./symbols.ts";
+import { categories, glow } from "./symbols.ts";
 
 type Kind = Institution["kind"];
 const size = 128;
 const middle = size / 2;
-
-/** How many times as wide as its symbol a tile is, to leave room for its glow. */
-export const glow = 1.5;
 
 export type Sprites = {
   symbols: Map<Kind, HTMLCanvasElement>;
