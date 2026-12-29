@@ -2,8 +2,7 @@
 // others stand, and from how close on all of its names have room.
 import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph } from "./atlas.ts";
-import { room, split } from "./circle.ts";
-import { spots } from "./closeup.ts";
+import { room } from "./circle.ts";
 import { hintHeight } from "./frame.ts";
 import { figureWidth, rowsOf, wording, type Line } from "./lines.ts";
 import {
@@ -12,10 +11,11 @@ import {
   type OpenSky,
   type Screen,
 } from "./open-sky.ts";
-import { crosses, square, type Point, type Rect } from "./point.ts";
+import { square, type Point, type Rect } from "./point.ts";
 import { neighborsOf } from "./sky.ts";
 import { halfSymbol, roomUnder, symbolSizes } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
+import { focusSides, namedCircle } from "./selection-names.ts";
 import { layoutWay, nameBox, type Side, type WayLayout } from "./way-layout.ts";
 
 /** What is to stand in the middle, and with which lines. */
@@ -142,7 +142,7 @@ export class Nets {
       k0,
       opens,
       roomy: steps ? 1 : this.roomFor(id, circle, figures, screen),
-      sides: this.freeSides(id, circle, screen),
+      sides: focusSides(id, circle, this.measure, screen),
     };
   }
 
@@ -151,8 +151,9 @@ export class Nets {
     { id, own, foot, way, left }: Chosen,
     recorded: readonly Line[],
     sky: OpenSky,
-    { width, height }: Screen,
+    screen: Screen,
   ) {
+    const { width, height } = screen;
     const key = [width, height, id, wording(own)].join(" ");
     // An open way stands in the same net that it was opened from, even if that
     // had more or less room above its note. So the key doesn't tell the note.
@@ -162,7 +163,15 @@ export class Nets {
     const { institutions } = this.graph;
     const members = membersOf(this.graph, id, own);
     const space = room(width, height - foot, members.length);
-    const circle = split(members, space);
+    const circle = namedCircle(
+      id,
+      members,
+      own,
+      sky,
+      space,
+      { ...screen, foot },
+      this.measure,
+    );
     const net = surroundingNet(
       institutions.map((n) => n.id),
       // Who leads to whom now, filters considered.
@@ -294,16 +303,5 @@ export class Nets {
       }
     });
     return Math.min(z, 12);
-  }
-
-  private freeSides(id: string, circle: Places, { narrow }: Screen) {
-    const middle = { x: 0, y: 0 };
-    const { width: w, height: h } = this.measure.block(id);
-    const radius = halfSymbol(true, narrow);
-    const passed = spots(middle, radius, w, h).map(([left, top]) => {
-      const box = { left, top, right: left + w, bottom: top + h };
-      return [...circle.values()].filter((p) => crosses(middle, p, box)).length;
-    });
-    return [2, 3, 0, 1, 4, 5, 6, 7].sort((a, b) => passed[a] - passed[b]);
   }
 }

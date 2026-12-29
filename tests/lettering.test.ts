@@ -151,10 +151,37 @@ test("Ein langer belegter Name erhält weitere Zeilen statt Überbreite", () => 
   const name =
     "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast";
   const body = text.block(name);
+  assert.deepEqual(body.lines, [
+    "Zweckverband",
+    "Sparkasse",
+    "Kulmbach-",
+    "Kronach-",
+    "Ludwigsstadt",
+    "mit Märkten",
+    "Thurnau,",
+    "Wirsberg und",
+    "Marktschorgast",
+  ]);
   assert.ok(body.lines.length > 3);
   assert.ok(body.width <= 96, `${body.width}`);
   assert.equal(
     body.lines.join(" ").replace(/[- ]/g, ""),
     name.replace(/[- ]/g, ""),
   );
+});
+
+test("Weitere belegte Namen des großen Bestands passen vollständig in schmale Zeilen", () => {
+  const text = new Lettering(hyphenated, plexWidth);
+  for (const name of [
+    "Sparkassenzweckverband Vereinigte Sparkassen Forchheim-Gräfenberg-Ebermannstadt",
+    "Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim",
+    "Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß",
+  ]) {
+    const body = text.block(name);
+    assert.ok(body.width <= 96, `${name}: ${body.width}`);
+    assert.equal(
+      body.lines.join("").replace(/[- ]/g, ""),
+      name.replace(/[- ]/g, ""),
+    );
+  }
 });

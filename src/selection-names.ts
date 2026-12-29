@@ -1,0 +1,204 @@
+// Preserve the previously visible names as a congested selection opens. The
+// actual place giver judges both the old and proposed circle; this module
+// only looks for local point clearances in the geometry of the circle.
+import { split, type Member, type Room } from "./circle.ts";
+import { spots } from "./closeup.ts";
+import { rowsOf, type Line } from "./lines.ts";
+import type { Measure, OpenSky, Screen } from "./open-sky.ts";
+import { crosses, gap, overlaps, square, type Point } from "./point.ts";
+import { halfSymbol, symbolSizes } from "./sizes.ts";
+import { focusRooms, placeTexts, type Want } from "./texts.ts";
+
+type Places = Map<string, Point>;
+
+/** Ask the place giver whether the dense ring leaves a room for the name.
+ * If not, try moving only points that physically occupy that room, along
+ * their own radius, retaining every previously placed neighbor name. */
+export function namedCircle(
+  id: string,
+  members: Member[],
+  own: readonly Line[],
+  sky: OpenSky,
+  space: Room,
+  screen: Screen,
+  measure: Measure,
+) {
+  const circle = split(members, space);
+  if (members.length <= 24) return circle;
+  const middle = {
+    x: screen.width / 2,
+    y: (screen.height - screen.foot) / 2,
+  };
+  const { small, large } = symbolSizes(screen.narrow);
+  const ordered = [...members].sort(
+    (a, b) =>
+      ((b.share ?? -1) - (a.share ?? -1)) * 1000 +
+        sky.degree(b.id) -
+        sky.degree(a.id) || (a.id < b.id ? -1 : 1),
+  );
+  const rows = new Map<string, ReturnType<typeof rowsOf>>();
+  for (const line of own)
+    if (line.value) {
+      const other = line.source === id ? line.target : line.source;
+      rows.set(other, [...(rows.get(other) ?? []), ...rowsOf(line)]);
+    }
+  const placed = (places: Places) => {
+    const wants: Want[] = [
+      {
+        id,
+        ...middle,
+        role: "chosen",
+        size: large,
+        alpha: 1,
+        degree: sky.degree(id),
+        name: true,
+        rows: [],
+        sides: focusSides(id, places, measure, screen),
+      },
+    ];
+    for (const { id: other } of ordered) {
+      const { x, y } = places.get(other)!;
+      wants.push({
+        id: other,
+        x: x + middle.x,
+        y: y + middle.y,
+        role: "neighbor",
+        size: small,
+        alpha: 1,
+        degree: sky.degree(other),
+        name: true,
+        rows: rows.get(other) ?? [],
+        sides: outwardSides(x, y, screen.narrow),
+      });
+    }
+    return placeTexts(
+      wants,
+      {
+        screen,
+        zoom: 5,
+        sparse: false,
+        open: [],
+        net: { way: false, figures: false },
+      },
+      { sides: new Map(), slots: new Map() },
+      measure,
+    ).labels;
+  };
+  const before = placed(circle);
+  if (before.has(id)) return circle;
+  const preserves = (candidate: Places) => {
+    const labels = placed(candidate);
+    return (
+      labels.has(id) && [...before.keys()].every((other) => labels.has(other))
+    );
+  };
+  for (const [skip, angle] of [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [4, 0],
+    [8, 0],
+    [12, 0],
+    [16, 0],
+    [-1, 0],
+    [-3, 0],
+    [-5, 0],
+    [-9, 0],
+    ...[0.06, -0.06, 0.12, -0.12, 0.2, -0.2].flatMap((a) => [
+      [0, a],
+      [2, a],
+      [4, a],
+    ]),
+  ])
+    for (const box of focusRooms(id, measure, screen.narrow)) {
+      const blockers = [...circle].filter(([, p]) =>
+        overlaps(box, square(p, 9)),
+      );
+      if (!blockers.length) continue;
+      const candidate = new Map(circle);
+      for (const [other] of blockers) candidate.delete(other);
+      for (const [other, p] of skip < 0 ? [...blockers].reverse() : blockers) {
+        const radial = Math.hypot(p.x / space.a, p.y / space.b);
+        const original = Math.atan2(p.y / space.b, p.x / space.a);
+        const separation = [...circle.values()].reduce((min, v) => {
+          if (
+            v === p ||
+            Math.abs(Math.hypot(v.x / space.a, v.y / space.b) - radial) > 0.001
+          )
+            return min;
+          const other = Math.atan2(v.y / space.b, v.x / space.a);
+          const apart = Math.abs(
+            Math.atan2(Math.sin(other - original), Math.cos(other - original)),
+          );
+          return Math.min(min, apart);
+        }, Math.PI);
+        const turned =
+          original +
+          Math.sign(angle) * Math.min(Math.abs(angle), separation * 0.4);
+        const ray = angle
+          ? {
+              x: Math.cos(turned) * space.a * radial,
+              y: Math.sin(turned) * space.b * radial,
+            }
+          : p;
+        const distance = Math.hypot(ray.x, ray.y);
+        let found: Point | undefined;
+        let seen = 0;
+        for (let shift = 2; shift <= 100; shift += 2) {
+          const q = {
+            x: (ray.x * (distance + shift)) / distance,
+            y: (ray.y * (distance + shift)) / distance,
+          };
+          if (Math.abs(q.x) > middle.x - 12 || Math.abs(q.y) > middle.y - 12)
+            continue;
+          if (
+            overlaps(box, square(q, 9)) ||
+            [...candidate.values()].some((v) => gap(q, v) < 18)
+          )
+            continue;
+          if (seen++ < (skip < 0 ? -skip - 1 : skip)) continue;
+          found = q;
+          break;
+        }
+        if (!found) break;
+        candidate.set(other, found);
+      }
+      if (candidate.size === circle.size) {
+        // Restore the original order of the points for surroundingNet.
+        const ordered = new Map(
+          [...circle.keys()].map((other) => [other, candidate.get(other)!]),
+        );
+        if (preserves(ordered)) return ordered;
+      }
+    }
+  return circle;
+}
+
+export function focusSides(
+  id: string,
+  circle: Places,
+  measure: Measure,
+  { narrow }: Screen,
+) {
+  const middle = { x: 0, y: 0 };
+  const { width: w, height: h } = measure.block(id);
+  const radius = halfSymbol(true, narrow);
+  const passed = spots(middle, radius, w, h).map(([left, top]) => {
+    const box = { left, top, right: left + w, bottom: top + h };
+    return [...circle.values()].filter((p) => crosses(middle, p, box)).length;
+  });
+  return [2, 3, 0, 1, 4, 5, 6, 7].sort((a, b) => passed[a] - passed[b]);
+}
+
+/** Which sides of the neighbor face away from the selection (as drawn). */
+export function outwardSides(dx: number, dy: number, narrow: boolean) {
+  const order =
+    Math.abs(dx) < (narrow ? 45 : 70)
+      ? dy < 0
+        ? [3, 0, 1, 6, 7, 2]
+        : [2, 0, 1, 4, 5, 3]
+      : dx > 0
+        ? [0, 2, 3, 4, 6, 1, 5, 7]
+        : [1, 2, 3, 5, 7, 0, 4, 6];
+  return [...order, 8, 9, 10, 11, 12, 13, 14, 15];
+}
