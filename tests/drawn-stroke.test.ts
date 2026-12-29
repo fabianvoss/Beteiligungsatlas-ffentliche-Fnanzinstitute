@@ -76,3 +76,10 @@ test("Punkte und fehlende Linien bleiben verschieden", () => {
   assert.equal(classify(dots), "dotted");
   assert.equal(classify(Array(160).fill(0)), "none");
 });
+
+test("Eine lange durchgezogene Strecke bleibt trotz vorheriger ähnlicher Lücken durchgezogen", () => {
+  const alpha = Array.from({ length: 270 }, (_, i) =>
+    i >= 60 || i % 20 < 12 ? 210 : 0,
+  );
+  assert.equal(classify(alpha), "solid");
+});

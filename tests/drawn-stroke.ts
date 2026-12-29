@@ -22,7 +22,9 @@ export function drawnStroke(samples: number[][]) {
   });
   // A solid arrowhead on a short dashed line can join two dashes. Require
   // three consecutive, short visible pieces on the normal ten-pixel cadence
-  // before letting that positive evidence override a single long piece.
+  // before letting that positive evidence override a single merged piece.
+  // Two native 6px dashes plus the 4px gap and 2px raster tolerance cannot
+  // explain a much longer solid segment.
   let repeated = 0;
   let unmistakablyDashed = false;
   for (let i = 1; i < starts.length; i++) {
@@ -42,7 +44,7 @@ export function drawnStroke(samples: number[][]) {
     dash:
       most < 20
         ? "none"
-        : unmistakablyDashed
+        : unmistakablyDashed && longest <= 18
           ? "dashed"
           : longest > 14
             ? "solid"
