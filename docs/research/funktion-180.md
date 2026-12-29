@@ -286,3 +286,11 @@ P1: Bestand und Paketmanifest erstellt. Die Recherche der zwölf Bürgschaftsban
 ## P1 – Erfassung (29.12.2026)
 
 Zwölf Kurzfunktionen aus Geschäftsberichten und offiziellen Eigenseiten; Belegprüfung noch ausstehend. Die sechs neuen Quellen beschreiben eigene Aufgaben bzw. Produkte; frühere Berichtsstände werden nicht als Stichtagsbelege ausgegeben. Thüringen: Geschäftsbericht 2023; Fortführung der Bürgschafts- und Garantieprogramme in der [Programmübersicht Oktober 2025](https://bb-thueringen.de/storage/2025/10/BBT-MBG-Programmuebersicht-10-2025.pdf). Keine Änderung an sonstigen Profilfeldern.
+
+## P1 – Unabhängige Belegprüfung und Einarbeitung (29.12.2026)
+
+- Die unabhängige Prüfung des exakten Stands `9ef264da12442da07d0ac46532f4fbba61df875c` bestätigt das Manifest: 226 ursprüngliche Fälle (223 ohne Wert und drei SRV-Profile ohne Beleg), zwölf Kürzungen und sieben analoge Neuaufnahmen, insgesamt 245 eindeutige IDs in 18 Paketen.
+- Alle zwölf P1-Belege wurden direkt am Original überprüft (sieben PDFs und fünf Eigenseiten). Funktionsangaben und Zitate stimmen; die zwölf Werte umfassen 50–78 Zeichen. Die ergänzenden offiziellen Eigenaussagen zum [Ziel der BGG](https://bgg.ermoeglicher.de/de/ueber-uns/profil/unser-ziel/) und in der Thüringer Programmübersicht Oktober 2025 bestätigen die Fortführung der beschriebenen Aufgaben. Keine Umdeutung älterer Berichtsstände zum Stichtag.
+- Unabhängig geprüft: ausschließlich zwölf Funktionsfelder und sechs Quellen in acht Datenfragmenten geändert. Aktives Modell 2.197 Institutionen und 3.350 Beziehungen; alle zwölf Funktionen geladen. Rohbestand 2.216 eindeutige Institutionen, 1.299 Orte, 1.129 Quellen und 16.577 Belegverweise, keine fehlenden Referenzen oder Quellenkonflikte. Keine Datenkorrektur erforderlich. Das bereits im Vorgänger bestehende, sachfremde Formatproblem der Schleswig-Holstein-Datei bleibt unangetastet.
+
+P1 ist damit geprüft; P2 (17 übrige Banken einschließlich Förderbanken) folgt gemäß Manifest.
