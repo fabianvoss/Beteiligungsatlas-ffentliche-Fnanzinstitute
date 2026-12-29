@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial und Gemeinschaftsversicherer, keine Teilaktivierung",
-  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend.",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV, Provinzial, Gemeinschaftsversicherer und LBS, keine Teilaktivierung",
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen; BGV AG Restaktionäre offen. DR AG: Kleinaktionäre nicht vollständig identifiziert; VöV Rück: vollständige Mitgliedschafts-/Haftungsanteilsliste sowie Vermögensrechte offen; DAV Kapital offen; GVV Mitglieder nicht erfasst. Ältere Fragmentkorrekturen noch nicht aktiviert. LBS-Beteiligungs-KG: weitere Gesellschafter, Komplementärstruktur und Kapitalbasis offen. Weitere bundesweite Versichererpakete ausstehend.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -317,6 +317,61 @@
       "title": "Geschäftsbericht LBS NordOst 2025",
       "publisher": "LBS Landesbausparkasse NordOst AG",
       "url": "https://www.lbs.de/api/download/7360/LBS_NordOst%20Gesch%C3%A4ftsbericht%202025.pdf?hash=LBS_Nord_Ost_Geschaeftsbericht_2025_0018aa68f8",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-sued-gb-2025",
+      "title": "Geschäftsbericht LBS Süd 2025",
+      "publisher": "LBS Landesbausparkasse Süd",
+      "url": "https://www.lbs.de/api/download/7198/LBS-S%C3%BCd_Geschaeftsbericht_2025_web.pdf?hash=LBS_Sued_Geschaeftsbericht_2025_web_32176b14c3",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-sued-satzung-2023",
+      "title": "Satzung der LBS Landesbausparkasse Süd, Stand 26.08.2023",
+      "publisher": "LBS Landesbausparkasse Süd",
+      "url": "https://www.lbs.de/api/download/6828/LBS%20S%C3%BCd%20Satzung%20-%20Stand%2026.08.2023.pdf?hash=LBS_Sued_Satzung_Stand_26_08_2023_51bb76c533",
+      "version": "2023-08-26",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-sued-stv",
+      "title": "Staatsvertrag LBS Süd, GVBl. 2023 S. 234",
+      "publisher": "Freistaat Bayern",
+      "url": "https://www.verkuendung-bayern.de/gvbl/2023-234/",
+      "version": "2023",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-dsgv-zahlen-2025",
+      "title": "Sparkassen-Finanzgruppe in Zahlen 2025",
+      "publisher": "Deutscher Sparkassen- und Giroverband",
+      "url": "https://finanzbericht.dsgv.de/downloads/SFG_in_Zahlen_2025.pdf",
+      "version": "2025",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "versicherer-lbs-ffb-gb-2025",
+      "title": "Jahresabschluss 2025 Sparkasse Fürstenfeldbruck",
+      "publisher": "Sparkasse Fürstenfeldbruck",
+      "url": "https://www.sparkasse-ffb.de/content/dam/myif/sk-fuerstenfeldbruck/work/dokumente/pdf/ihre_sparkasse/zahlen_fakten/jahresabschluss-25.pdf",
       "version": "2025",
       "published": null,
       "retrieved": "2026-12-29",
@@ -1605,6 +1660,173 @@
           }
         ]
       }
+    },
+    {
+      "id": "lbs-sued",
+      "short": "LBS Süd",
+      "name": "LBS Landesbausparkasse Süd",
+      "kind": "Bank",
+      "aliases": ["LBS Landesbausparkasse Südwest", "LBS Südwest"],
+      "identity": [
+        {
+          "source": "versicherer-lbs-sued-satzung-2023",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die LBS Landesbausparkasse Süd (Bausparkasse) ist eine rechtsfähige Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Entstanden ist die LBS Süd durch die Fusion der beiden Vorgängerinstitute LBS Südwest und LBS Bayern mit Ablauf des 25. August 2023.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-satzung-2023",
+          "location": "§ 2 Abs. 1 · PDF-S. 1",
+          "extract": "Träger der Bausparkasse sind der Sparkassenverband Baden-Württemberg (SVBW), der Sparkassenverband Bayern (SVB) und der Sparkassenverband Rheinland-Pfalz (SVRP).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Rechtsfähige Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 1 Abs. 1 · PDF-S. 1",
+            "extract": "Die LBS Landesbausparkasse Süd (Bausparkasse) ist eine rechtsfähige Anstalt des öffentlichen Rechts.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart und München",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 1 Abs. 2 · PDF-S. 1",
+            "extract": "Die Bausparkasse hat ihren Sitz in Stuttgart und München, einen Standort in Mainz mit einer Landesdirektion Rheinland-Pfalz und einen weiteren Standort in Karlsruhe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "basis": {
+        "value": "Staatsvertrag LBS Süd und Satzung",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-stv",
+            "location": "§ 3 Abs. 2",
+            "extract": "Die Rechtsverhältnisse der LBS Süd werden durch Satzung geregelt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Landesbausparkasse",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 4 Abs. 1 · PDF-S. 2",
+            "extract": "Die Bausparkasse pflegt das Bausparen und fördert den Wohnungsbau einschließlich der Baufinanzierung.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "50000000000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "Das Stammkapital der Bausparkasse beträgt 500 Mio. Euro.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "PDF-S. 32",
+            "extract": "Das gezeichnete Kapital der LBS Süd (Stammkapital) liegt laut Satzung unverändert bei 500,0 Mio. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "Das Stammkapital der Bausparkasse beträgt 500 Mio. Euro.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "PDF-S. 32",
+            "extract": "Das gezeichnete Kapital der LBS Süd (Stammkapital) liegt laut Satzung unverändert bei 500,0 Mio. €.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-beteiligungsgesellschaft",
+      "short": "LBS Beteiligungs-KG",
+      "name": "LBS-Beteiligungsgesellschaft mbH & Co. KG",
+      "kind": "Gesellschaft",
+      "aliases": ["LBS Beteiligungsgesellschaft mbH & Co. KG"],
+      "identity": [
+        {
+          "source": "versicherer-lbs-sued-satzung-2023",
+          "location": "§ 3 Abs. 1 · PDF-S. 2",
+          "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-stv",
+          "location": "§ 4 Abs. 2",
+          "extract": "ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Vollständige Liste der Kommanditisten, kapitalmäßige Anteile aller Gesellschafter und Komplementärstellung sowie Nominalkapital nicht in den ausgewerteten Originalquellen vollständig erschlossen."
     }
   ],
   "relationships": [
@@ -3785,6 +4007,348 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "svbw-lbs-sued",
+      "source": "svbw",
+      "target": "lbs-sued",
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "der SVBW mit 255.937.500,00 Euro (51,1875 v. H.),",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "25593750000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "der SVBW mit 255.937.500,00 Euro (51,1875 v. H.),",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Bausparkasse sind der Sparkassenverband Baden-Württemberg (SVBW), der Sparkassenverband Bayern (SVB) und der Sparkassenverband Rheinland-Pfalz (SVRP).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-beteiligungsgesellschaft-lbs-sued",
+      "source": "lbs-beteiligungsgesellschaft",
+      "target": "lbs-sued",
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "20750000000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 4150,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "die LBS Beteiligungsgesellschaft mbH & Co. KG, München, mit 207.500.000,00 Euro (41,5v.H.) und",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-lbs-sued",
+      "source": "svrp",
+      "target": "lbs-sued",
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "der SVRP mit 36.562.500,00 Euro (7,3125 v. H.).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3656250000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "der SVRP mit 36.562.500,00 Euro (7,3125 v. H.).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Bausparkasse sind der Sparkassenverband Baden-Württemberg (SVBW), der Sparkassenverband Bayern (SVB) und der Sparkassenverband Rheinland-Pfalz (SVRP).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-lbs-sued",
+      "source": "svb",
+      "target": "lbs-sued",
+      "context": [
+        {
+          "source": "versicherer-lbs-sued-stv",
+          "location": "§ 4 Abs. 2",
+          "extract": "ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-satzung-2023",
+            "location": "§ 2 Abs. 1 · PDF-S. 1",
+            "extract": "Träger der Bausparkasse sind der Sparkassenverband Baden-Württemberg (SVBW), der Sparkassenverband Bayern (SVB) und der Sparkassenverband Rheinland-Pfalz (SVRP).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-aschaffenburg-miltenberg",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-abmil-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,53",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 253,
+        "evidence": [
+          {
+            "source": "by-abmil-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,53",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "sparkasse-ansbach-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-ansbach",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-ans-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 210,
+        "evidence": [
+          {
+            "source": "by-ans-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-forchheim-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-forchheim",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-fo-2025",
+            "location": "S. 5 (PDF-S. 9) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 0,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 70,
+        "evidence": [
+          {
+            "source": "by-fo-2025",
+            "location": "S. 5 (PDF-S. 9) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 0,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-mittelfranken-sued",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-mfs-2025",
+            "location": "S. 9 (PDF-S. 13) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,557",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Veröffentlichte Kapitalquote 2,557 %; Datenformat nur ganze Basispunkte, kein gerundeter Ersatz.",
+        "evidence": [
+          {
+            "source": "by-mfs-2025",
+            "location": "S. 9 (PDF-S. 13) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 2,557",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Exakte Abbildung der veröffentlichten Quote technisch nicht möglich."
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-neu-ulm-illertissen",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 1,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 120,
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 1,2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "sparkasse-fuerstenfeldbruck-lbs-beteiligungsgesellschaft",
+      "source": "sparkasse-fuerstenfeldbruck",
+      "target": "lbs-beteiligungsgesellschaft",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-ffb-gb-2025",
+            "location": "S. 8 (PDF-S. 38) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 1,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 170,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-ffb-gb-2025",
+            "location": "S. 8 (PDF-S. 38) · Posten 7 Beteiligungen, Höhe des Kapitalanteils (%)",
+            "extract": "LBS-Beteiligungsgesellschaft mbH & Co. KG, München · 1,7",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -3921,6 +4485,43 @@
           "source": "versicherer-dr-swiss-gb-2025",
           "location": "PDF-S. 6 · Aktionäre",
           "extract": "71,25 % Deutsche Rückversicherung AG, Düsseldorf",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Landesbausparkassen",
+      "relationship": "Identität, direkte Kapitalstruktur bzw. organisatorische Zuordnung",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "DSGV Sparkassen-Finanzgruppe in Zahlen 2025: fünf Landesbausparkassen",
+      "reason": "Alle fünf LBS erfasst (NordWest, Saar und Hessen-Thüringen im Altbestand, NordOst und Süd neu). Direkte Aktionärsliste NordOst und direkte Träger/Stammkapitalhalter Süd vollständig; sechs direkte Beteiligungen der bayerischen Sparkassen an der LBS-Beteiligungs-KG belegt, übrige KG-Kapitalstruktur offen. Keine doppelte Kapitalzählung beim SVB.",
+      "institutions": [
+        "lbs-nordwest",
+        "lbs-saar",
+        "lbs-hessen-thueringen",
+        "lbs-nordost",
+        "lbs-sued",
+        "lbs-beteiligungsgesellschaft"
+      ],
+      "evidence": [
+        {
+          "source": "versicherer-lbs-dsgv-zahlen-2025",
+          "location": "PDF-S. 1 · Auszug Verbandsstruktur der Sparkassen-Finanzgruppe (Transkription)",
+          "extract": "LBS Süd · LBS NordWest · LBS NordOst · LBS Hessen-Thüringen · LBS Saar",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "PDF-S. 18",
+          "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-stv",
+          "location": "§ 4 Abs. 2",
+          "extract": "ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind",
           "asOf": "2025-12-31"
         }
       ]
