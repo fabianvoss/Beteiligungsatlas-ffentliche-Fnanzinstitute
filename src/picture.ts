@@ -46,7 +46,13 @@ import { outwardSides } from "./selection-names.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
-import { placeTexts, type Ground, type Memory, type Want } from "./texts.ts";
+import {
+  keepsSides,
+  placeTexts,
+  type Ground,
+  type Memory,
+  type Want,
+} from "./texts.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -524,6 +530,10 @@ export class Picture {
 
     const standings = standing({ sky, screen, net: active }, camera);
     const { morph, z, focus, stand } = standings;
+    // In the dense sky the choice remains held for a while after its net has
+    // folded away. Use the sky's rooms and name order on both sides of release.
+    // The light and the choice itself still belong to the Journey.
+    const netNames = active && (sky.sparse || morph > 0) ? active : undefined;
     let explore = 0;
     if (active && focus) {
       // Away from the selection, what is in the middle gets told. A way stays
@@ -591,11 +601,11 @@ export class Picture {
       )
         continue;
       const rank =
-        id === active?.id
+        id === netNames?.id
           ? 1e9
-          : member !== undefined
+          : netNames && member !== undefined
             ? 2e6 + member * 1000 + this.sky.degree(id)
-            : this.sky.degree(id) + told * 1000;
+            : this.sky.degree(id) + (netNames ? told : 1) * 1000;
       items.push({ id, alpha, rank, clear: told, size: 0, ...p });
     }
 
@@ -631,9 +641,24 @@ export class Picture {
 
     const open = this.openLines(active, camera, positions, clear, morph);
     const grown = this.sky.at(camera.k / this.sky.fit);
-    const wants = active
-      ? this.netWants(active, items, camera, standings, shares, hub)
+    const wants = netNames
+      ? this.netWants(netNames, items, camera, standings, shares, hub)
       : this.skyWants(items, camera, grown);
+    const unfolding =
+      netNames && !sky.sparse && morph < 1
+        ? {
+            sky: this.skyWants(
+              [...items].sort(
+                (a, b) =>
+                  sky.degree(b.id) - sky.degree(a.id) ||
+                  (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+              ),
+              camera,
+              grown,
+            ),
+            part: morph,
+          }
+        : undefined;
     const placed = placeTexts(
       wants,
       {
@@ -641,7 +666,8 @@ export class Picture {
         zoom: camera.k / this.sky.fit,
         sparse: this.sky.sparse,
         open,
-        net: active && { way: !!active.way, figures: explore >= 0.5 },
+        net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
+        unfolding,
         goal,
       },
       memory,
@@ -652,12 +678,13 @@ export class Picture {
     for (const item of items) {
       const { id } = item;
       const { size } = grown.get(id)!;
-      if (!active) item.size = placed.shrunk.get(id)?.[0] ?? size;
+      if (placed.unfoldingSizes) item.size = placed.unfoldingSizes.get(id)!;
+      else if (!netNames) item.size = placed.shrunk.get(id)?.[0] ?? size;
       else if (placed.symbols.has(id))
         item.size =
-          id === active.id
+          id === netNames.id
             ? mix(usual, large, morph)
-            : active.members.has(id)
+            : netNames.members.has(id)
               ? usual
               : // On the way back into the sky they shrink to what they are there.
                 mix(size, usual, morph);
@@ -699,8 +726,11 @@ export class Picture {
   ): Want[] {
     const { sky, selection } = this;
     const zoom = camera.k / sky.fit;
-    // Left on the way, the last selection still stands there by name.
-    const left = zoom > sky.zooms.sky ? selection?.id : undefined;
+    // The last selection keeps its name while the sky still remembers sides.
+    const left =
+      zoom > (sky.sparse ? sky.zooms.sky : keepsSides)
+        ? selection?.id
+        : undefined;
     return items.map(({ id, x, y, alpha }) => {
       const { size, side } = grown.get(id)!;
       return {
