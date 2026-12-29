@@ -1,0 +1,9 @@
+# Über Regionalverbände hinweg rechnen
+
+_Beschlossen am 29.12.2026, gilt mit der Umsetzung von [#190](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/190). Bis dahin gelten die Regeln aus [ADR-0007](0007-zwischenstufen-ausblenden.md) und [ADR-0009](0009-einfluss-und-vermoegen.md)._
+
+„Einfluss“ und „Vermögen“ endeten beim Regionalverband, weil hinter einer Landesbank sonst Dutzende Sparkassen und Kommunen mit kleinen Anteilen stünden. Karte und Profil konnten das nicht zeigen. Mit den Sternwolken ([#174](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/174)) und einem Ring, der kleine Anteile als „Sonstige“ zusammenfasst, entfällt der Grund. Die Ausnahme war außerdem schwer zu erklären: Von der Nassauischen Sparkasse aus standen 5,64 % an der Helaba, von der Helaba aus fehlte die Sparkasse.
+
+In „Vermögen“ geht der bekannte Teil eines Verbands an dessen Halter, der nicht bekannte bleibt beim Verband. Nur die Ausnahme zu streichen, hätte fast nichts geändert, denn beinahe alle Regionalverbände sind nur teilweise bekannt, und dort endet die Kette ohnehin. In „Einfluss“ gilt die 50-%-Regel ohne Ausnahme.
+
+Verworfen ist, bei einem teilweise bekannten Verband alle Mitglieder mit „offen“ aufzuführen. Beim SVWL wären das 26 Zeilen ohne Aussage.
