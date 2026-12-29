@@ -266,18 +266,18 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 | P17   | `sparkassenstiftung-bremerhaven`                      | Sparkassenstiftung Bremerhaven             | `data/sparkassen-niedersachsen-2025-12-31.json` | belegt               |
 | P17   | `stiftung-sparkasse-glueckstadt`                      | Stiftung ehemalige Sparkasse in Glückstadt | `data/schleswig-holstein-2025-12-31.json`       | belegt               |
 | P17   | `stiftung-spar-und-leih-kasse-rendsburg`              | Stiftung Spar- und Leih-Kasse Rendsburg    | `data/schleswig-holstein-2025-12-31.json`       | belegt               |
-| P18   | `mmv-bank`                                            | MMV Bank                                   | `data/baden-wuerttemberg-2025-12-31.json`       | zu kürzen            |
-| P18   | `dsgv-oek`                                            | DSGV ö. K.                                 | `data/berliner-sparkasse-2025-12-31.json`       | zu kürzen            |
-| P18   | `bw-bank`                                             | BW-Bank                                    | `data/lbbw-2025-12-31.json`                     | zu kürzen            |
-| P18   | `bsk1818`                                             | BSK 1818 AG                                | `data/regionalverbande-2025-12-31.json`         | zu kürzen            |
-| P18   | `svrp`                                                | SVRP                                       | `data/regionalverbande-2025-12-31.json`         | zu kürzen            |
-| P18   | `sgvsh`                                               | SGVSH                                      | `data/regionalverbande-2025-12-31.json`         | zu kürzen            |
-| P18   | `sicherungssystem`                                    | Sicherungssystem                           | `data/sicherungssystem-2025-12-31.json`         | zu kürzen            |
-| P18   | `sparkassenstuetzungsfonds`                           | Sparkassenstützungsfonds                   | `data/sicherungssystem-2025-12-31.json`         | zu kürzen            |
-| P18   | `sicherungsreserve`                                   | Sicherungsreserve der Landesbanken         | `data/sicherungssystem-2025-12-31.json`         | zu kürzen            |
-| P18   | `deka-treuhand-erwerbsgesellschaft`                   | Deka Treuhand Erwerb                       | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen            |
-| P18   | `s-kreditpartner`                                     | S-Kreditpartner                            | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen            |
-| P18   | `siz`                                                 | SIZ                                        | `data/verbundunternehmen-2025-12-31.json`       | zu kürzen            |
+| P18   | `mmv-bank`                                            | MMV Bank                                   | `data/baden-wuerttemberg-2025-12-31.json`       | gekürzt und belegt   |
+| P18   | `dsgv-oek`                                            | DSGV ö. K.                                 | `data/berliner-sparkasse-2025-12-31.json`       | gekürzt und belegt   |
+| P18   | `bw-bank`                                             | BW-Bank                                    | `data/lbbw-2025-12-31.json`                     | gekürzt und belegt   |
+| P18   | `bsk1818`                                             | BSK 1818 AG                                | `data/regionalverbande-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `svrp`                                                | SVRP                                       | `data/regionalverbande-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `sgvsh`                                               | SGVSH                                      | `data/regionalverbande-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `sicherungssystem`                                    | Sicherungssystem                           | `data/sicherungssystem-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `sparkassenstuetzungsfonds`                           | Sparkassenstützungsfonds                   | `data/sicherungssystem-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `sicherungsreserve`                                   | Sicherungsreserve der Landesbanken         | `data/sicherungssystem-2025-12-31.json`         | gekürzt und belegt   |
+| P18   | `deka-treuhand-erwerbsgesellschaft`                   | Deka Treuhand Erwerb                       | `data/verbundunternehmen-2025-12-31.json`       | gekürzt und belegt   |
+| P18   | `s-kreditpartner`                                     | S-Kreditpartner                            | `data/verbundunternehmen-2025-12-31.json`       | gekürzt und belegt   |
+| P18   | `siz`                                                 | SIZ                                        | `data/verbundunternehmen-2025-12-31.json`       | gekürzt und belegt   |
 
 ## Erfassung
 
@@ -560,3 +560,13 @@ P16 ist damit geprüft; 228 von 245 Institutionen recherchiert und belegt, keine
 - Unabhängig Prettier 3.10.3, Typecheck, In-Memory-Build und 84 gezielte Domain-Tests bestanden. Der vollständige Domainlauf war zum Zeitpunkt der Belegprüfung nicht unabhängig abgeschlossen.
 
 P17 ist damit geprüft; 233 von 245 Institutionen recherchiert und belegt, keine offenen Fälle aus P1 bis P17, zwölf Kürzungen in P18 gemäß Manifest. Keine Aktivierung, Schema-, Karten- oder UI-Änderung.
+
+## P18 – Kürzung der vorhandenen Funktionssätze (29.12.2026)
+
+- Alle zwölf bereits vorhandenen Werte wurden vor dem ersten Semikolon gekürzt. Einzelheiten stehen dahinter; die Rechtsrolle, die wirtschaftlich wesentlichen Aufgaben und die bereits belegten Stichtagsaussagen wurden nicht gestrichen. Die 15 vorhandenen Primärquellen (14 PDFs, eine eigene HTML-Seite) waren unmittelbar erneut abrufbar. Die 36 bisherigen Belegauszüge sind auf den genannten Originalseiten bzw. im HTML-Original wortgetreu bestätigt; MMV Bank PDF-S. 8 ist zweispaltig und wurde zusätzlich in Lesereihenfolge geprüft.
+- MMV Bank (Geschäftsbericht 2025, PDF-S. 8): Investitionskredite für mobile Güter, Leasingrefinanzierung und Einlagengeschäft. Der vorhandene Bericht belegt das Einlagengeschäft im unmittelbar nachfolgenden Satz, dessen einschlägiger Auszug ergänzt wurde.
+- DSGV ö. K. (Frankfurter Sparkasse GB 2025, PDF-S. 105; VKB GB 2025, PDF-S. 60; DekaBank JA 2025, PDF-S. 3): rechtliche Kommanditistenrolle über das Sondervermögen Berlin und 50 % der DekaBank-Anteile bleiben getrennt. BW-Bank (§ 4 Abs. 8 LBBW-Satzung, PDF-S. 3): Kundenbank in Baden-Württemberg, Sparkassenaufgaben in Stuttgart für die LBBW; die ausdrücklich belegte Kundenbankrolle ist zusätzlich mit einem Auszug aus derselben Seite nachgewiesen.
+- BSK 1818 (§ 2 Abs. 3 und 6, Satzung PDF-S. 2): Trägerin der Berliner Sparkasse, Girozentrale und eigener Sparkassenverband in einem Rechtsträger. SVRP und SGVSH: die zuvor nur mit Paragraphen angegebenen Fundstellen wurden mit den tatsächlichen PDF-Seiten präzisiert. Die bereits benannte Prüfung der SGVSH-Mitgliedssparkassen ist zusätzlich unmittelbar durch § 6 Nr. 9 (PDF-S. 4) belegt.
+- Sicherungssystem, Sparkassenstützungsfonds und Sicherungsreserve: Rahmensatzung (PDF-S. 8, 10, 35, 59, 90), eigene DSGV-Seite und DSGV-JA 2025 PDF-S. 3. Gesamtaufgabe der Instituts-/Einlagensicherung, elf regionale Einzelfonds (kein gemeinsamer Fonds) sowie der gesonderte Landesbanken-/Girozentralen-Teilfonds sind weiterhin voneinander abgegrenzt; rechtlich unselbstständige Sondervermögen, Zuständigkeit des DSGV und ESF/ZF-Zuordnung bleiben in den erläuternden Satzteilen erhalten.
+- Deka Treuhand Erwerb: nomineller DekaBank-Eigenanteil ohne Gewinn- oder Liquidationsrechte solange die DekaBank beherrschenden Einfluss ausübt (Beteiligungsvertrag 2021 PDF-S. 2–4, Geschäftsbericht 2025 PDF-S. 447, Einzelabschluss 2025 S. 314/PDF-S. 315). Keine Änderung einer Kapital-/Gewinnquote. S-Kreditpartner: zentrale Auto- und Konsumentenfinanzierung, Rechtskategorie Finanzinstitut, kein CRR-Kreditinstitut (Offenlegungsbericht 2025 PDF-S. 24, der einschlägige Satz zur Finanzinstitutseigenschaft ist zusätzlich belegt). SIZ: IT-Sicherheit, Compliance, Revision, Zahlungsverkehr und Standards (GB 2025 PDF-S. 5).
+- Vier ergänzende Auszüge aus bereits vorhandenen Quellen, keine neue Quelle und kein neuer `asOf`-Wert. Alle 245 Manifestfälle sind damit erfasst bzw. gekürzt; unabhängige Prüfung und Abschlussprüfung folgen. Keine Karten-, Profiloberflächen-, Schema-, Sitz-, Beziehungs- oder Aktivierungsänderung.

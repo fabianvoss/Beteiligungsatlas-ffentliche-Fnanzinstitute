@@ -15455,13 +15455,18 @@
         ]
       },
       "function": {
-        "value": "Investitionskredite für mobile Wirtschaftsgüter, Leasingrefinanzierung und Einlagengeschäft",
+        "value": "Investitionskredite für mobile Güter und Leasingrefinanzierung; auch Einlagengeschäft",
         "evidence": [
           {
             "source": "bw-mmv-2025",
             "location": "S. 8 (PDF-S. 8) · Geschäftsschwerpunkte der Gesellschaften",
             "extract": "Der Schwerpunkt der Geschäftstätigkeit der MMV Bank liegt in der Gewährung von gewerblichen Investitionskrediten für mobile Wirtschaftsgüter und der Finanzierung von Leasinggeschäften",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-mmv-2025",
+            "location": "PDF-S. 8 · Geschäftsschwerpunkte der Gesellschaften",
+            "extract": "Weiterhin betreibt die MMV Bank das Einlagengeschäft"
           }
         ]
       },

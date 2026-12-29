@@ -1397,7 +1397,7 @@
         ]
       },
       "function": {
-        "value": "Hält einen nominellen Eigenanteil der DekaBank ohne gegenwärtige Gewinn- oder Liquidationsrechte",
+        "value": "Hält nominellen DekaBank-Eigenanteil derzeit ohne Gewinn- oder Liquidationsrechte; Ausschluss gilt, solange die DekaBank beherrschenden Einfluss ausübt",
         "evidence": [
           {
             "source": "verbund-deka-beteiligungsvertrag-2021",
@@ -2663,7 +2663,7 @@
         ]
       },
       "function": {
-        "value": "Zentraler Verbundpartner für Auto- und Konsumentenfinanzierung (Finanzinstitut, kein CRR-Kreditinstitut)",
+        "value": "Zentraler Verbundpartner für Auto- und Konsumentenfinanzierung; Finanzinstitut, kein CRR-Kreditinstitut",
         "evidence": [
           {
             "source": "verbund-skp-offenlegung-2025",
@@ -2676,6 +2676,11 @@
             "location": "PDF-S. 24 · Kein CRR-Institut",
             "extract": "Die SKP betreibt kein Einlagengeschäft, so dass es sich nicht um ein Kreditinstitut im Sinne des Artikel 4 Abs. 1 Nr. 1 CRR handelt.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Kein CRR-Institut",
+            "extract": "Die Vorschriften der CRR sind insoweit nur mittelbar auf die SKP als Finanzinstitut gemäß § 1a Abs. 1 Nr. 1 KWG anwendbar."
           }
         ]
       },
@@ -3114,7 +3119,7 @@
         ]
       },
       "function": {
-        "value": "Zentraler Dienstleister für IT-Sicherheit, Compliance, Revision, Zahlungsverkehr und Standards",
+        "value": "Zentraler Dienstleister für IT-Sicherheit, Compliance und Revision; auch Zahlungsverkehr und Standards",
         "evidence": [
           {
             "source": "verbund-siz-gb-2025",

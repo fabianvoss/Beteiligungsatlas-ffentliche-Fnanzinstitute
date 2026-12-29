@@ -566,12 +566,17 @@
         ]
       },
       "function": {
-        "value": "Kundenbank in Baden-Württemberg und Ausübung der Sparkassenfunktion in Stuttgart für die LBBW",
+        "value": "Kundenbank der LBBW in Baden-Württemberg; erfüllt deren Sparkassenaufgaben in Stuttgart",
         "evidence": [
           {
             "source": "lbbw-satzung",
             "location": "§ 4 Abs. 8 · Seite 3",
             "extract": "Sie erfüllt dabei auf dem Gebiet der Landeshauptstadt Stuttgart für die Landesbank auch die der Landesbank nach Absatz 5 zugewiesenen Aufgaben einer Sparkasse."
+          },
+          {
+            "source": "lbbw-satzung",
+            "location": "PDF-S. 3 · § 4 Abs. 8",
+            "extract": "Die BW-Bank übernimmt für Baden-Württemberg die Geschäftsfelder des Privat- und Unternehmenskundengeschäfts der Landesbank und der bisherigen Baden-Württembergische Bank Aktiengesellschaft"
           }
         ]
       }

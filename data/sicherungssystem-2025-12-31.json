@@ -119,7 +119,7 @@
         ]
       },
       "function": {
-        "value": "Institutssicherung und Einlagensicherung. Die Mittel liegen in 13 Teilfonds mit je zwei Vermögen (Einheitlicher Stützungsfonds und Zusatzfonds): elf Sparkassen-Teilfonds („Sparkassenstützungsfonds“), Teilfonds der Landesbanken und Girozentralen (Sicherungsreserve), Teilfonds der Landesbausparkassen",
+        "value": "Institutssicherung und Einlagensicherung; die Mittel liegen in 13 Teilfonds mit je zwei Vermögen (Einheitlicher Stützungsfonds und Zusatzfonds): elf Sparkassen-Teilfonds („Sparkassenstützungsfonds“), Teilfonds der Landesbanken und Girozentralen (Sicherungsreserve), Teilfonds der Landesbausparkassen",
         "evidence": [
           {
             "source": "sisy-rahmensatzung",
@@ -197,7 +197,7 @@
       ],
       "structure": "entfällt",
       "function": {
-        "value": "Sammelbezeichnung für die elf Sparkassen-Teilfonds, je einer bei jedem Regionalverband, jeder mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Es ist kein gemeinsamer Fonds",
+        "value": "Sammelbezeichnung für elf regionale Sparkassen-Teilfonds; je einer bei jedem Regionalverband, jeder mit zwei rechtlich unselbstständigen Sondervermögen (Einheitlicher Stützungsfonds und Zusatzfonds). Es ist kein gemeinsamer Fonds",
         "evidence": [
           {
             "source": "sisy-dsgv-seite",
@@ -249,7 +249,7 @@
       ],
       "structure": "entfällt",
       "function": {
-        "value": "Teilfonds der Landesbanken und Girozentralen mit zwei rechtlich unselbstständigen Sondervermögen beim DSGV e.V. (Einheitlicher Stützungsfonds und Zusatzfonds)",
+        "value": "Teilfonds der Landesbanken und Girozentralen; zwei rechtlich unselbstständige Sondervermögen beim DSGV e.V. (Einheitlicher Stützungsfonds und Zusatzfonds)",
         "evidence": [
           {
             "source": "sisy-rahmensatzung",
