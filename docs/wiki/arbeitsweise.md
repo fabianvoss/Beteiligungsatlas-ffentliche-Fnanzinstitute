@@ -103,3 +103,5 @@ Zusammengefasst am 2026-12-29 aus den Einträgen darunter. Weicht ein älterer E
 - **2026-12-29**: Dritter Wiki-Lint (2. Lint: #151). Überholte Einträge sind markiert, Verweise auf die frühere Spec in #1 und auf die geänderten Regeln in ADR, Begriffen und Dokumentation nachgezogen.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-29**: Retro zu #155, #166 bis #169 und #184. Befund: Nach Wartezeiten von über fünf Minuten auf Tests wurde bei vier von fünf Unteragenten der ganze Verlauf neu verarbeitet, zusammen rund 40 % ihres Verbrauchs. Außerdem lief der volle Kartenvergleich je Ticket lokal und noch einmal in der CI. Regeln seither in `AGENTS.md`: höchstens 270 Sekunden je Warteaufruf, voller Vergleich und das ganze `all-nets` nur in der CI. Mit #170 kommen dazu: ein Aufruf für alle Prüfungen ohne Browser, eine strengere Typprüfung für neue Klassen, eine Meldung für knappe Browsertests und ein Vergleichswerkzeug, das den Browser selbst findet.
