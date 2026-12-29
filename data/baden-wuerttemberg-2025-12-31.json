@@ -245,6 +245,28 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-rv-offenlegung-2024",
+      "title": "Offenlegungsbericht 2024",
+      "publisher": "Kreissparkasse Ravensburg",
+      "url": "https://www.kreissparkasse-ravensburg.de/content/dam/myif/ksk-ravensburg/work/dokumente/pdf/allgemein/Offenlegungsbericht%202024.pdf?n=true",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-ost-beteiligungsbericht-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Ostalbkreis",
+      "url": "https://www.ostalbkreis.de/sixcms/media.php/26/BeteiligungsberichtOAK-2024.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2938,7 +2960,18 @@
           }
         ]
       },
-      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte.",
+      "quote": {
+        "value": 352,
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "Anlage 1 S. 34 (PDF-S. 43)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-goeppingen-kreissparkasse-goeppingen",
@@ -3011,7 +3044,18 @@
           }
         ]
       },
-      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte.",
+      "quote": {
+        "value": 120,
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "Anlage 1 S. 16 (PDF-S. 16)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,2 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-heidenheim-kreissparkasse-heidenheim",
@@ -3518,6 +3562,11 @@
             "source": "bw-ost-dnk-2024",
             "location": "PDF-S. 4",
             "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
+          },
+          {
+            "source": "bw-ost-beteiligungsbericht-2024",
+            "location": "S. 131 (PDF-S. 132)",
+            "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
           }
         ]
       },
@@ -3539,6 +3588,11 @@
           {
             "source": "bw-ost-dnk-2024",
             "location": "PDF-S. 4",
+            "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
+          },
+          {
+            "source": "bw-ost-beteiligungsbericht-2024",
+            "location": "S. 131 (PDF-S. 132)",
             "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
           }
         ]
@@ -3589,12 +3643,17 @@
             "source": "bw-rv-basisprospekt-2012",
             "location": "PDF-S. 20",
             "extract": "Träger der Kreissparkasse Ravensburg im Sinne von § 2 Sparkassengesetz für Baden Württemberg ist der Landkreis Ravensburg."
+          },
+          {
+            "source": "bw-rv-offenlegung-2024",
+            "location": "PDF-S. 30",
+            "extract": "Die Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch den Kreistag des Landkreises Ravensburg als Träger der Sparkasse entsandt."
           }
         ]
       },
       "context": [],
       "soleHolder": true,
-      "open": "Älterer Originalprospekt; aktueller 2025er Vollabschluss nicht gefunden."
+      "open": "Originalprospekt 2012 und Offenlegungsbericht 2024 bestätigen fortdauernde Trägerschaft; aktueller 2025er Vollabschluss nicht gefunden."
     },
     {
       "id": "landkreis-ravensburg-mitglied-svbw",
@@ -3612,6 +3671,11 @@
             "source": "bw-rv-basisprospekt-2012",
             "location": "PDF-S. 20",
             "extract": "Träger der Kreissparkasse Ravensburg im Sinne von § 2 Sparkassengesetz für Baden Württemberg ist der Landkreis Ravensburg."
+          },
+          {
+            "source": "bw-rv-offenlegung-2024",
+            "location": "PDF-S. 30",
+            "extract": "Die Mitglieder des Verwaltungsrats der Sparkasse werden im Wesentlichen durch den Kreistag des Landkreises Ravensburg als Träger der Sparkasse entsandt."
           }
         ]
       },
@@ -3648,7 +3712,18 @@
           }
         ]
       },
-      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte.",
+      "quote": {
+        "value": 281,
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 25)",
+            "extract": "Höhe des Kapitalanteils in % […] Sparkassenverband Baden-Württemberg, Stuttgart · 2,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-reutlingen-kreissparkasse-reutlingen",
@@ -3699,7 +3774,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "14 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "14 von 50 Instituten unabhängig geprüft und eingearbeitet, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
