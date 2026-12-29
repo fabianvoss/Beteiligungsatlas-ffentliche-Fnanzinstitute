@@ -2,10 +2,11 @@
 // actual place giver judges both the old and proposed circle; this module
 // only looks for local point clearances in the geometry of the circle.
 import { split, type Member, type Room } from "./circle.ts";
+import { clearChords } from "./circle-clearance.ts";
 import { spots } from "./closeup.ts";
 import { rowsOf, type Line } from "./lines.ts";
 import type { Measure, OpenSky, Screen } from "./open-sky.ts";
-import { crosses, gap, overlaps, square, type Point } from "./point.ts";
+import { crosses, gap, off, overlaps, square, type Point } from "./point.ts";
 import { halfSymbol, symbolSizes } from "./sizes.ts";
 import { focusRooms, placeTexts, type Want } from "./texts.ts";
 
@@ -26,9 +27,25 @@ export function namedCircle(
   space: Room,
   screen: Screen,
   measure: Measure,
+  recorded: readonly Line[] = [],
 ) {
   const circle = split(members, space);
-  if (members.length <= 24 || members.length >= starCloudMembers) return circle;
+  if (members.length >= starCloudMembers) return circle;
+  const chords =
+    members.length <= 24
+      ? recorded.filter(
+          ({ source, target }) => circle.has(source) && circle.has(target),
+        )
+      : [];
+  if (
+    members.length <= 24 &&
+    !chords.some(
+      ({ source, target }) =>
+        off({ x: 0, y: 0 }, circle.get(source)!, circle.get(target)!) <=
+        symbolSizes(screen.narrow).large / 2 + 8,
+    )
+  )
+    return circle;
   const middle = {
     x: screen.width / 2,
     y: (screen.height - screen.foot) / 2,
@@ -89,6 +106,64 @@ export function namedCircle(
     ).labels;
   };
   const before = placed(circle);
+  if (members.length <= 24) {
+    return clearChords(
+      circle,
+      chords,
+      large / 2 + 8,
+      small / 2 + 1,
+      middle,
+      (candidate) => {
+        const after = placed(candidate);
+        if (![...before.keys()].every((name) => after.has(name))) return false;
+        // Do not introduce a new line through somebody else's name.
+        const through = (
+          places: Places,
+          labels: ReturnType<typeof placed>,
+          line: Line,
+          name: string,
+        ) => {
+          if (line.source === name || line.target === name) return false;
+          const a = places.get(line.source) ?? { x: 0, y: 0 };
+          const b = places.get(line.target) ?? { x: 0, y: 0 };
+          const label = labels.get(name);
+          return (
+            !!label &&
+            crosses(
+              { x: a.x + middle.x, y: a.y + middle.y },
+              { x: b.x + middle.x, y: b.y + middle.y },
+              label,
+            )
+          );
+        };
+        const point = (places: Places, id: string) =>
+          places.get(id) ?? { x: 0, y: 0 };
+        return [...own, ...chords].every((line) => {
+          if (
+            ![...after.keys()].every(
+              (name) =>
+                !through(candidate, after, line, name) ||
+                through(circle, before, line, name),
+            )
+          )
+            return false;
+          // A newly obstructed line would cease to be independently tappable.
+          return [...circle.keys()].every((other) => {
+            if (other === line.source || other === line.target) return true;
+            const clearance = (places: Places) =>
+              off(
+                point(places, other),
+                point(places, line.source),
+                point(places, line.target),
+              );
+            return (
+              clearance(candidate) >= Math.min(clearance(circle), small / 2 + 1)
+            );
+          });
+        });
+      },
+    );
+  }
   if (before.has(id)) return circle;
   const preserves = (candidate: Places) => {
     const labels = placed(candidate);
