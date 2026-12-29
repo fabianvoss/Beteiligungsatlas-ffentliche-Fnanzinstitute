@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: zwei belegte Anteile 1,93 und 4,19 %, sieben Halter laut undatierter Liste; restliche Stichtagsquoten offen. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: sechs belegte unmittelbare Anteile zusammen 48,13 %; drei Halter laut undatierter Liste ohne aktuelle unmittelbare Stichtagsquote. VKB 23,25 % und Provinzial Holding 28,41 % schließen zugerechnete Anteile ein; keine zusätzliche Quote oder Restquote abgeleitet. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -7505,8 +7505,23 @@
           "extract": "SV SparkassenVersicherung Gebäudeversicherung AG"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
-      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+      "quote": {
+        "value": 1554,
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "PDF-S. 67 · Anhang · Angaben zum Anteilsbesitz (§ 285 Nr. 11 HGB)",
+            "extract": "OEV Online Dienste GmbH, Düsseldorf · 15,54 · 2024 · 3.446 · 610",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 59 · Anteilsbesitz",
+            "extract": "15,54 · SVG · 2024 · 3.446 · 610",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-versicherung-oev-online",
@@ -7519,8 +7534,17 @@
           "extract": "Provinzial Versicherung Aktiengesellschaft"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
-      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+      "quote": {
+        "value": 981,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 65 · Unmittelbare Beteiligungen",
+            "extract": "OEV Online-Dienste GmbH, Düsseldorf · 9,81 · 3.446 · 610 · 31.12.2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-holding-oev-online",
@@ -7533,8 +7557,23 @@
           "extract": "Provinzial Holding Aktiengesellschaft"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
-      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+      "quote": {
+        "value": 966,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57 · Anteilsbesitz",
+            "extract": "OEV Online-Dienste GmbH, Düsseldorf · 28,416) · 3.446 · 610 · 31.12.2024",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 58 · Fußnote 6",
+            "extract": "Unmittelbare Beteiligungsquote 9,66 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "voev-rueck-oev-online",
@@ -7561,8 +7600,17 @@
           "extract": "Provinzial Nord Brandkasse AG"
         }
       ],
-      "capitalParticipation": { "value": true, "evidence": [] },
-      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+      "quote": {
+        "value": 700,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 59 · Unmittelbare Beteiligungen",
+            "extract": "OEV Online-Dienste GmbH, Düsseldorf · 7,00 · 3.446 · 610 · 31.12.2024",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "sv-holding-dresden-oev-online",
@@ -8522,7 +8570,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "DSV-Gruppenstruktur 01.01.2026, qards eigene Halterliste, DKB 2025, ÖRAG SFCR 2025, OEV und SPM eigene Profile",
-      "reason": "Zentrale Gesellschaften und nachweisbare 2025er unmittelbare Direktbeziehungen erfasst. qards-Stichtagsquoten und weitere Zahlungsverkehrs-/Pensionsfonds-Ketten sowie sieben OEV-Halter bleiben offen; historische, undatierte und Folgetagsangaben nur Kontext.",
+      "reason": "Zentrale Gesellschaften und nachweisbare 2025er unmittelbare Direktbeziehungen erfasst. qards-Stichtagsquoten und weitere Zahlungsverkehrs-/Pensionsfonds-Ketten sowie drei der neun OEV-Halter bleiben offen; historische, undatierte und Folgetagsangaben nur Kontext.",
       "institutions": [
         "s-payment",
         "bayern-card-services-beteiligungs-kg",
@@ -8641,6 +8689,42 @@
           "source": "oerag-sfcr-2025",
           "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
           "extract": "100 % assistance partner Verwaltungs-GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-gebaeude-2025",
+          "location": "PDF-S. 67 · Anhang · Angaben zum Anteilsbesitz (§ 285 Nr. 11 HGB)",
+          "extract": "OEV Online Dienste GmbH, Düsseldorf · 15,54 · 2024 · 3.446 · 610",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "PDF-S. 59 · Anteilsbesitz",
+          "extract": "15,54 · SVG · 2024 · 3.446 · 610",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-pnb-gb-2025",
+          "location": "PDF-S. 59 · Unmittelbare Beteiligungen",
+          "extract": "OEV Online-Dienste GmbH, Düsseldorf · 7,00 · 3.446 · 610 · 31.12.2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-pv-gb-2025",
+          "location": "PDF-S. 65 · Unmittelbare Beteiligungen",
+          "extract": "OEV Online-Dienste GmbH, Düsseldorf · 9,81 · 3.446 · 610 · 31.12.2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 57 · Anteilsbesitz",
+          "extract": "OEV Online-Dienste GmbH, Düsseldorf · 28,416) · 3.446 · 610 · 31.12.2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 58 · Fußnote 6",
+          "extract": "Unmittelbare Beteiligungsquote 9,66 %.",
           "asOf": "2025-12-31"
         }
       ]
