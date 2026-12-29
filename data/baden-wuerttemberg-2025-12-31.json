@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 3, 21 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 4, 25 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -361,6 +361,61 @@
       "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
       "publisher": "Sparkasse Bonndorf-Stühlingen",
       "url": "https://www.sparkasse-bonndorf-stuehlingen.de/content/dam/myif/sk-bonndorf-stuehlingen/work/dokumente/geschaeftsbericht/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-bue-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Bühl",
+      "url": "https://www.spk-buehl.de/content/dam/myif/sk-buehl/work/dokumente/pdf/Berichte/Jahresabschluss_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-eng-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Engen-Gottmadingen",
+      "url": "https://www.sparkasse-engo.de/content/dam/myif/spk-engen-gottmadingen/work/download/de/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-fre-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Freiburg-Nördlicher Breisgau",
+      "url": "https://d-nb.info/1421454459/34",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-fre-fakten",
+      "title": "Zahlen und Fakten",
+      "publisher": "Sparkasse Freiburg-Nördlicher Breisgau",
+      "url": "https://www.sparkasse-freiburg.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/zahlen-und-fakten.html?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-han-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Hanauerland",
+      "url": "https://www.sparkasse-kehl.de/content/dam/myif/spk-hanauerland/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?stref=iconbox",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
@@ -2692,6 +2747,1576 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8258, Satzart 60",
             "extract": "08337127 · Wutach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-buehl",
+      "short": "Sparkasse Bühl",
+      "name": "Sparkasse Bühl",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 301 · PDF-S. 7",
+          "extract": "Sparkasse Bühl · Bühl · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bühl",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 301 · PDF-S. 7",
+            "extract": "Sparkasse Bühl · Bühl · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7584, Satzart 60",
+            "extract": "08216007 · Bühl, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Bühl",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-buehl",
+      "short": "Stadt Bühl",
+      "name": "Stadt Bühl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7584, Satzart 60",
+          "extract": "08216007 · Bühl, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bühl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7584, Satzart 60",
+            "extract": "08216007 · Bühl, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-buehlertal",
+      "short": "Gemeinde Bühlertal",
+      "name": "Gemeinde Bühlertal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7585, Satzart 60",
+          "extract": "08216008 · Bühlertal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bühlertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7585, Satzart 60",
+            "extract": "08216008 · Bühlertal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lauf",
+      "short": "Gemeinde Lauf",
+      "name": "Gemeinde Lauf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7993, Satzart 60",
+          "extract": "08317068 · Lauf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7993, Satzart 60",
+            "extract": "08317068 · Lauf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ottersweier",
+      "short": "Gemeinde Ottersweier",
+      "name": "Gemeinde Ottersweier",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7598, Satzart 60",
+          "extract": "08216041 · Ottersweier"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ottersweier",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7598, Satzart 60",
+            "extract": "08216041 · Ottersweier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rheinmuenster",
+      "short": "Gemeinde Rheinmünster",
+      "name": "Gemeinde Rheinmünster",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7603, Satzart 60",
+          "extract": "08216063 · Rheinmünster"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rheinmünster",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7603, Satzart 60",
+            "extract": "08216063 · Rheinmünster"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sinzheim",
+      "short": "Gemeinde Sinzheim",
+      "name": "Gemeinde Sinzheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7600, Satzart 60",
+          "extract": "08216049 · Sinzheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sinzheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7600, Satzart 60",
+            "extract": "08216049 · Sinzheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-engen-gottmadingen",
+      "short": "Sparkasse Engen-Gottmadingen",
+      "name": "Sparkasse Engen-Gottmadingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 290 · PDF-S. 7",
+          "extract": "Sparkasse Engen-Gottmadingen · Engen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-eng-2025",
+          "location": "PDF-S. 3",
+          "extract": "mit Sitz in Engen und Gottmadingen",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8145, Satzart 60",
+          "extract": "08335028 · Gottmadingen"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Engen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 290 · PDF-S. 7",
+            "extract": "Sparkasse Engen-Gottmadingen · Engen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8142, Satzart 60",
+            "extract": "08335022 · Engen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Engen und Gottmadingen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-aach",
+      "short": "Stadt Aach",
+      "name": "Stadt Aach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8138, Satzart 60",
+          "extract": "08335001 · Aach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8138, Satzart 60",
+            "extract": "08335001 · Aach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-buesingen-am-hochrhein",
+      "short": "Gemeinde Büsingen am Hochrhein",
+      "name": "Gemeinde Büsingen am Hochrhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8140, Satzart 60",
+          "extract": "08335015 · Büsingen am Hochrhein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Büsingen am Hochrhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8140, Satzart 60",
+            "extract": "08335015 · Büsingen am Hochrhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-emmingen-liptingen",
+      "short": "Gemeinde Emmingen-Liptingen",
+      "name": "Gemeinde Emmingen-Liptingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8126, Satzart 60",
+          "extract": "08327057 · Emmingen-Liptingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Emmingen-Liptingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8126, Satzart 60",
+            "extract": "08327057 · Emmingen-Liptingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-engen",
+      "short": "Stadt Engen",
+      "name": "Stadt Engen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8142, Satzart 60",
+          "extract": "08335022 · Engen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Engen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8142, Satzart 60",
+            "extract": "08335022 · Engen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gailingen-am-hochrhein",
+      "short": "Gemeinde Gailingen am Hochrhein",
+      "name": "Gemeinde Gailingen am Hochrhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8144, Satzart 60",
+          "extract": "08335026 · Gailingen am Hochrhein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gailingen am Hochrhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8144, Satzart 60",
+            "extract": "08335026 · Gailingen am Hochrhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gottmadingen",
+      "short": "Gemeinde Gottmadingen",
+      "name": "Gemeinde Gottmadingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8145, Satzart 60",
+          "extract": "08335028 · Gottmadingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gottmadingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8145, Satzart 60",
+            "extract": "08335028 · Gottmadingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hilzingen",
+      "short": "Gemeinde Hilzingen",
+      "name": "Gemeinde Hilzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8146, Satzart 60",
+          "extract": "08335035 · Hilzingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hilzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8146, Satzart 60",
+            "extract": "08335035 · Hilzingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-immendingen",
+      "short": "Gemeinde Immendingen",
+      "name": "Gemeinde Immendingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8109, Satzart 60",
+          "extract": "08327025 · Immendingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Immendingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8109, Satzart 60",
+            "extract": "08327025 · Immendingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muehlhausen-ehingen",
+      "short": "Gemeinde Mühlhausen-Ehingen",
+      "name": "Gemeinde Mühlhausen-Ehingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8159, Satzart 60",
+          "extract": "08335097 · Mühlhausen-Ehingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühlhausen-Ehingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8159, Satzart 60",
+            "extract": "08335097 · Mühlhausen-Ehingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-tengen",
+      "short": "Stadt Tengen",
+      "name": "Stadt Tengen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8156, Satzart 60",
+          "extract": "08335080 · Tengen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tengen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8156, Satzart 60",
+            "extract": "08335080 · Tengen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-freiburg-noerdlicher-breisgau",
+      "short": "Sparkasse Freiburg-Nördlicher Breisgau",
+      "name": "Sparkasse Freiburg-Nördlicher Breisgau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 39 · PDF-S. 1",
+          "extract": "Sparkasse Freiburg-Nördlicher Breisgau · Freiburg i. Br. · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-fre-fakten",
+          "location": "Zahlen und Fakten",
+          "extract": "Freiburg und Emmendingen"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7929, Satzart 60",
+          "extract": "08316011 · Emmendingen, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Freiburg im Breisgau",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 39 · PDF-S. 1",
+            "extract": "Sparkasse Freiburg-Nördlicher Breisgau · Freiburg i. Br. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7846, Satzart 60",
+            "extract": "08311000 · Freiburg im Breisgau, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-freiburg-im-breisgau",
+      "short": "Stadt Freiburg im Breisgau",
+      "name": "Stadt Freiburg im Breisgau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7846, Satzart 60",
+          "extract": "08311000 · Freiburg im Breisgau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freiburg im Breisgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7846, Satzart 60",
+            "extract": "08311000 · Freiburg im Breisgau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-elzach",
+      "short": "Stadt Elzach",
+      "name": "Stadt Elzach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7928, Satzart 60",
+          "extract": "08316010 · Elzach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Elzach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7928, Satzart 60",
+            "extract": "08316010 · Elzach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-emmendingen",
+      "short": "Stadt Emmendingen",
+      "name": "Stadt Emmendingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7929, Satzart 60",
+          "extract": "08316011 · Emmendingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Emmendingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7929, Satzart 60",
+            "extract": "08316011 · Emmendingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-endingen-am-kaiserstuhl",
+      "short": "Stadt Endingen am Kaiserstuhl",
+      "name": "Stadt Endingen am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7930, Satzart 60",
+          "extract": "08316012 · Endingen am Kaiserstuhl, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Endingen am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7930, Satzart 60",
+            "extract": "08316012 · Endingen am Kaiserstuhl, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-herbolzheim",
+      "short": "Stadt Herbolzheim",
+      "name": "Stadt Herbolzheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7933, Satzart 60",
+          "extract": "08316017 · Herbolzheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Herbolzheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7933, Satzart 60",
+            "extract": "08316017 · Herbolzheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kenzingen",
+      "short": "Stadt Kenzingen",
+      "name": "Stadt Kenzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7934, Satzart 60",
+          "extract": "08316020 · Kenzingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kenzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7934, Satzart 60",
+            "extract": "08316020 · Kenzingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waldkirch",
+      "short": "Stadt Waldkirch",
+      "name": "Stadt Waldkirch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7948, Satzart 60",
+          "extract": "08316056 · Waldkirch, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldkirch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7948, Satzart 60",
+            "extract": "08316056 · Waldkirch, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-au-breisgau-hochschwarzwald",
+      "short": "Gemeinde Au (Breisgau-Hochschwarzwald)",
+      "name": "Gemeinde Au (Breisgau-Hochschwarzwald)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7868, Satzart 60",
+          "extract": "08315003 · Au"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Au (Breisgau-Hochschwarzwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7868, Satzart 60",
+            "extract": "08315003 · Au"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bahlingen-am-kaiserstuhl",
+      "short": "Gemeinde Bahlingen am Kaiserstuhl",
+      "name": "Gemeinde Bahlingen am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7925, Satzart 60",
+          "extract": "08316002 · Bahlingen am Kaiserstuhl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bahlingen am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7925, Satzart 60",
+            "extract": "08316002 · Bahlingen am Kaiserstuhl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-biederbach",
+      "short": "Gemeinde Biederbach",
+      "name": "Gemeinde Biederbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7926, Satzart 60",
+          "extract": "08316003 · Biederbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Biederbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7926, Satzart 60",
+            "extract": "08316003 · Biederbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-boetzingen",
+      "short": "Gemeinde Bötzingen",
+      "name": "Gemeinde Bötzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7873, Satzart 60",
+          "extract": "08315013 · Bötzingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bötzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7873, Satzart 60",
+            "extract": "08315013 · Bötzingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-denzlingen",
+      "short": "Gemeinde Denzlingen",
+      "name": "Gemeinde Denzlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7927, Satzart 60",
+          "extract": "08316009 · Denzlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Denzlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7927, Satzart 60",
+            "extract": "08316009 · Denzlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eichstetten-am-kaiserstuhl",
+      "short": "Gemeinde Eichstetten am Kaiserstuhl",
+      "name": "Gemeinde Eichstetten am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7880, Satzart 60",
+          "extract": "08315030 · Eichstetten am Kaiserstuhl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eichstetten am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7880, Satzart 60",
+            "extract": "08315030 · Eichstetten am Kaiserstuhl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-freiamt",
+      "short": "Gemeinde Freiamt",
+      "name": "Gemeinde Freiamt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7946, Satzart 60",
+          "extract": "08316054 · Freiamt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Freiamt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7946, Satzart 60",
+            "extract": "08316054 · Freiamt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-glottertal",
+      "short": "Gemeinde Glottertal",
+      "name": "Gemeinde Glottertal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7885, Satzart 60",
+          "extract": "08315041 · Glottertal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Glottertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7885, Satzart 60",
+            "extract": "08315041 · Glottertal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gundelfingen",
+      "short": "Gemeinde Gundelfingen",
+      "name": "Gemeinde Gundelfingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7887, Satzart 60",
+          "extract": "08315047 · Gundelfingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gundelfingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7887, Satzart 60",
+            "extract": "08315047 · Gundelfingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gutach-im-breisgau",
+      "short": "Gemeinde Gutach im Breisgau",
+      "name": "Gemeinde Gutach im Breisgau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7932, Satzart 60",
+          "extract": "08316014 · Gutach im Breisgau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gutach im Breisgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7932, Satzart 60",
+            "extract": "08316014 · Gutach im Breisgau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-heuweiler",
+      "short": "Gemeinde Heuweiler",
+      "name": "Gemeinde Heuweiler",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7890, Satzart 60",
+          "extract": "08315051 · Heuweiler"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heuweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7890, Satzart 60",
+            "extract": "08315051 · Heuweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-horben",
+      "short": "Gemeinde Horben",
+      "name": "Gemeinde Horben",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7892, Satzart 60",
+          "extract": "08315056 · Horben"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Horben",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7892, Satzart 60",
+            "extract": "08315056 · Horben"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-malterdingen",
+      "short": "Gemeinde Malterdingen",
+      "name": "Gemeinde Malterdingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7935, Satzart 60",
+          "extract": "08316024 · Malterdingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Malterdingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7935, Satzart 60",
+            "extract": "08316024 · Malterdingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-march",
+      "short": "Gemeinde March",
+      "name": "Gemeinde March",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7916, Satzart 60",
+          "extract": "08315132 · March"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "March",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7916, Satzart 60",
+            "extract": "08315132 · March"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-merzhausen",
+      "short": "Gemeinde Merzhausen",
+      "name": "Gemeinde Merzhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7898, Satzart 60",
+          "extract": "08315073 · Merzhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Merzhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7898, Satzart 60",
+            "extract": "08315073 · Merzhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-reute",
+      "short": "Gemeinde Reute",
+      "name": "Gemeinde Reute",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7936, Satzart 60",
+          "extract": "08316036 · Reute"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Reute",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7936, Satzart 60",
+            "extract": "08316036 · Reute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rheinhausen-im-breisgau",
+      "short": "Gemeinde Rheinhausen im Breisgau",
+      "name": "Gemeinde Rheinhausen im Breisgau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7945, Satzart 60",
+          "extract": "08316053 · Rheinhausen im Breisgau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rheinhausen im Breisgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7945, Satzart 60",
+            "extract": "08316053 · Rheinhausen im Breisgau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-riegel-am-kaiserstuhl",
+      "short": "Gemeinde Riegel am Kaiserstuhl",
+      "name": "Gemeinde Riegel am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7937, Satzart 60",
+          "extract": "08316037 · Riegel am Kaiserstuhl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Riegel am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7937, Satzart 60",
+            "extract": "08316037 · Riegel am Kaiserstuhl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sexau",
+      "short": "Gemeinde Sexau",
+      "name": "Gemeinde Sexau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7939, Satzart 60",
+          "extract": "08316039 · Sexau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sexau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7939, Satzart 60",
+            "extract": "08316039 · Sexau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-simonswald",
+      "short": "Gemeinde Simonswald",
+      "name": "Gemeinde Simonswald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7940, Satzart 60",
+          "extract": "08316042 · Simonswald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Simonswald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7940, Satzart 60",
+            "extract": "08316042 · Simonswald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-soelden",
+      "short": "Gemeinde Sölden",
+      "name": "Gemeinde Sölden",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7907, Satzart 60",
+          "extract": "08315107 · Sölden"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sölden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7907, Satzart 60",
+            "extract": "08315107 · Sölden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-teningen",
+      "short": "Gemeinde Teningen",
+      "name": "Gemeinde Teningen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7941, Satzart 60",
+          "extract": "08316043 · Teningen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Teningen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7941, Satzart 60",
+            "extract": "08316043 · Teningen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-umkirch",
+      "short": "Gemeinde Umkirch",
+      "name": "Gemeinde Umkirch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7912, Satzart 60",
+          "extract": "08315115 · Umkirch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Umkirch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7912, Satzart 60",
+            "extract": "08315115 · Umkirch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-voerstetten",
+      "short": "Gemeinde Vörstetten",
+      "name": "Gemeinde Vörstetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7942, Satzart 60",
+          "extract": "08316045 · Vörstetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vörstetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7942, Satzart 60",
+            "extract": "08316045 · Vörstetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-weisweil",
+      "short": "Gemeinde Weisweil",
+      "name": "Gemeinde Weisweil",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7943, Satzart 60",
+          "extract": "08316049 · Weisweil"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weisweil",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7943, Satzart 60",
+            "extract": "08316049 · Weisweil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-winden-im-elztal",
+      "short": "Gemeinde Winden im Elztal",
+      "name": "Gemeinde Winden im Elztal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7947, Satzart 60",
+          "extract": "08316055 · Winden im Elztal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Winden im Elztal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7947, Satzart 60",
+            "extract": "08316055 · Winden im Elztal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wittnau",
+      "short": "Gemeinde Wittnau",
+      "name": "Gemeinde Wittnau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7913, Satzart 60",
+          "extract": "08315125 · Wittnau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wittnau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7913, Satzart 60",
+            "extract": "08315125 · Wittnau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wyhl-am-kaiserstuhl",
+      "short": "Gemeinde Wyhl am Kaiserstuhl",
+      "name": "Gemeinde Wyhl am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7944, Satzart 60",
+          "extract": "08316051 · Wyhl am Kaiserstuhl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wyhl am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7944, Satzart 60",
+            "extract": "08316051 · Wyhl am Kaiserstuhl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hanauerland",
+      "short": "Sparkasse Hanauerland",
+      "name": "Sparkasse Hanauerland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 283 · PDF-S. 7",
+          "extract": "Sparkasse Hanauerland · Kehl · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Kehl",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 283 · PDF-S. 7",
+            "extract": "Sparkasse Hanauerland · Kehl · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7989, Satzart 60",
+            "extract": "08317057 · Kehl, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kehl",
+      "short": "Stadt Kehl",
+      "name": "Stadt Kehl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7989, Satzart 60",
+          "extract": "08317057 · Kehl, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kehl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7989, Satzart 60",
+            "extract": "08317057 · Kehl, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lichtenau",
+      "short": "Stadt Lichtenau",
+      "name": "Stadt Lichtenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7594, Satzart 60",
+          "extract": "08216028 · Lichtenau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lichtenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7594, Satzart 60",
+            "extract": "08216028 · Lichtenau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rheinau",
+      "short": "Stadt Rheinau",
+      "name": "Stadt Rheinau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8022, Satzart 60",
+          "extract": "08317153 · Rheinau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rheinau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8022, Satzart 60",
+            "extract": "08317153 · Rheinau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-willstaett",
+      "short": "Gemeinde Willstätt",
+      "name": "Gemeinde Willstätt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8016, Satzart 60",
+          "extract": "08317141 · Willstätt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Willstätt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8016, Satzart 60",
+            "extract": "08317141 · Willstätt"
           }
         ]
       }
@@ -6122,6 +7747,2382 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-buehl-mitglied-svbw",
+      "source": "sparkasse-buehl",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 301 · PDF-S. 7",
+            "extract": "Sparkasse Bühl · Bühl · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 32,
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,32 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-buehl-sparkasse-buehl",
+      "source": "stadt-buehl",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-buehl-mitglied-svbw",
+      "source": "stadt-buehl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-buehlertal-sparkasse-buehl",
+      "source": "gemeinde-buehlertal",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-buehlertal-mitglied-svbw",
+      "source": "gemeinde-buehlertal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lauf-sparkasse-buehl",
+      "source": "gemeinde-lauf",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-lauf-mitglied-svbw",
+      "source": "gemeinde-lauf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ottersweier-sparkasse-buehl",
+      "source": "gemeinde-ottersweier",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ottersweier-mitglied-svbw",
+      "source": "gemeinde-ottersweier",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rheinmuenster-sparkasse-buehl",
+      "source": "gemeinde-rheinmuenster",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-rheinmuenster-mitglied-svbw",
+      "source": "gemeinde-rheinmuenster",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sinzheim-sparkasse-buehl",
+      "source": "gemeinde-sinzheim",
+      "target": "sparkasse-buehl",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-sinzheim-mitglied-svbw",
+      "source": "gemeinde-sinzheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Sparkasse sind die Stadt Bühl und die Gemeinden Bühlertal, Lauf, Ottersweier, Rheinmünster und Sinzheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-engen-gottmadingen-mitglied-svbw",
+      "source": "sparkasse-engen-gottmadingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 290 · PDF-S. 7",
+            "extract": "Sparkasse Engen-Gottmadingen · Engen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 50,
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 47",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,50 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-aach-sparkasse-engen-gottmadingen",
+      "source": "stadt-aach",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-aach-mitglied-svbw",
+      "source": "stadt-aach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-buesingen-am-hochrhein-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-buesingen-am-hochrhein",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-buesingen-am-hochrhein-mitglied-svbw",
+      "source": "gemeinde-buesingen-am-hochrhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-emmingen-liptingen-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-emmingen-liptingen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-emmingen-liptingen-mitglied-svbw",
+      "source": "gemeinde-emmingen-liptingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-engen-sparkasse-engen-gottmadingen",
+      "source": "stadt-engen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-engen-mitglied-svbw",
+      "source": "stadt-engen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gailingen-am-hochrhein-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-gailingen-am-hochrhein",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gailingen-am-hochrhein-mitglied-svbw",
+      "source": "gemeinde-gailingen-am-hochrhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gottmadingen-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-gottmadingen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gottmadingen-mitglied-svbw",
+      "source": "gemeinde-gottmadingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hilzingen-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-hilzingen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hilzingen-mitglied-svbw",
+      "source": "gemeinde-hilzingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-immendingen-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-immendingen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-immendingen-mitglied-svbw",
+      "source": "gemeinde-immendingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muehlhausen-ehingen-sparkasse-engen-gottmadingen",
+      "source": "gemeinde-muehlhausen-ehingen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-muehlhausen-ehingen-mitglied-svbw",
+      "source": "gemeinde-muehlhausen-ehingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-tengen-sparkasse-engen-gottmadingen",
+      "source": "stadt-tengen",
+      "target": "sparkasse-engen-gottmadingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-tengen-mitglied-svbw",
+      "source": "stadt-tengen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-eng-2025",
+            "location": "PDF-S. 3",
+            "extract": "Ihre Träger sind die Städte und Gemeinden Aach, Büsingen, Emmingen-Liptingen, Engen, Gailingen, Gottmadingen, Hilzingen, Immendingen, Mühlhausen-Ehingen und Tengen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-freiburg-noerdlicher-breisgau-mitglied-svbw",
+      "source": "sparkasse-freiburg-noerdlicher-breisgau",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 39 · PDF-S. 1",
+            "extract": "Sparkasse Freiburg-Nördlicher Breisgau · Freiburg i. Br. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 334,
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 44",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,34 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-freiburg-im-breisgau-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-freiburg-im-breisgau",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-freiburg-im-breisgau-mitglied-svbw",
+      "source": "stadt-freiburg-im-breisgau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-elzach-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-elzach",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-elzach-mitglied-svbw",
+      "source": "stadt-elzach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-emmendingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-emmendingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-emmendingen-mitglied-svbw",
+      "source": "stadt-emmendingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-endingen-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-endingen-am-kaiserstuhl",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-endingen-am-kaiserstuhl-mitglied-svbw",
+      "source": "stadt-endingen-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-herbolzheim-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-herbolzheim",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-herbolzheim-mitglied-svbw",
+      "source": "stadt-herbolzheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-kenzingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-kenzingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-kenzingen-mitglied-svbw",
+      "source": "stadt-kenzingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-waldkirch-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "stadt-waldkirch",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-waldkirch-mitglied-svbw",
+      "source": "stadt-waldkirch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-au-breisgau-hochschwarzwald-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-au-breisgau-hochschwarzwald",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-au-breisgau-hochschwarzwald-mitglied-svbw",
+      "source": "gemeinde-au-breisgau-hochschwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bahlingen-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-bahlingen-am-kaiserstuhl",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bahlingen-am-kaiserstuhl-mitglied-svbw",
+      "source": "gemeinde-bahlingen-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-biederbach-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-biederbach",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-biederbach-mitglied-svbw",
+      "source": "gemeinde-biederbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-boetzingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-boetzingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-boetzingen-mitglied-svbw",
+      "source": "gemeinde-boetzingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-denzlingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-denzlingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-denzlingen-mitglied-svbw",
+      "source": "gemeinde-denzlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eichstetten-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-eichstetten-am-kaiserstuhl",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-eichstetten-am-kaiserstuhl-mitglied-svbw",
+      "source": "gemeinde-eichstetten-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-freiamt-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-freiamt",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-freiamt-mitglied-svbw",
+      "source": "gemeinde-freiamt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-glottertal-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-glottertal",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-glottertal-mitglied-svbw",
+      "source": "gemeinde-glottertal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gundelfingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-gundelfingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gundelfingen-mitglied-svbw",
+      "source": "gemeinde-gundelfingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gutach-im-breisgau-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-gutach-im-breisgau",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gutach-im-breisgau-mitglied-svbw",
+      "source": "gemeinde-gutach-im-breisgau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-heuweiler-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-heuweiler",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-heuweiler-mitglied-svbw",
+      "source": "gemeinde-heuweiler",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-horben-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-horben",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-horben-mitglied-svbw",
+      "source": "gemeinde-horben",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-malterdingen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-malterdingen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-malterdingen-mitglied-svbw",
+      "source": "gemeinde-malterdingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-march-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-march",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-march-mitglied-svbw",
+      "source": "gemeinde-march",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-merzhausen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-merzhausen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-merzhausen-mitglied-svbw",
+      "source": "gemeinde-merzhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-reute-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-reute",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-reute-mitglied-svbw",
+      "source": "gemeinde-reute",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rheinhausen-im-breisgau-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-rheinhausen-im-breisgau",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-rheinhausen-im-breisgau-mitglied-svbw",
+      "source": "gemeinde-rheinhausen-im-breisgau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-riegel-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-riegel-am-kaiserstuhl",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-riegel-am-kaiserstuhl-mitglied-svbw",
+      "source": "gemeinde-riegel-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sexau-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-sexau",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-sexau-mitglied-svbw",
+      "source": "gemeinde-sexau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-simonswald-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-simonswald",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-simonswald-mitglied-svbw",
+      "source": "gemeinde-simonswald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-soelden-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-soelden",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-soelden-mitglied-svbw",
+      "source": "gemeinde-soelden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-teningen-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-teningen",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-teningen-mitglied-svbw",
+      "source": "gemeinde-teningen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-umkirch-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-umkirch",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-umkirch-mitglied-svbw",
+      "source": "gemeinde-umkirch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-voerstetten-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-voerstetten",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-voerstetten-mitglied-svbw",
+      "source": "gemeinde-voerstetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-weisweil-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-weisweil",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-weisweil-mitglied-svbw",
+      "source": "gemeinde-weisweil",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-winden-im-elztal",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-winden-im-elztal-mitglied-svbw",
+      "source": "gemeinde-winden-im-elztal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wittnau-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-wittnau",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wittnau-mitglied-svbw",
+      "source": "gemeinde-wittnau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wyhl-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau",
+      "source": "gemeinde-wyhl-am-kaiserstuhl",
+      "target": "sparkasse-freiburg-noerdlicher-breisgau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wyhl-am-kaiserstuhl-mitglied-svbw",
+      "source": "gemeinde-wyhl-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-fre-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Städte Freiburg i.Br., Elzach, Emmendingen, Endingen, Herbolzheim, Kenzingen und Waldkirch sowie die Gemeinden Au, Bahlingen, Biederbach, Bötzingen, Denzlingen, Eichstetten, Freiamt, Glottertal, Gundelfingen, Gutach, Heuweiler, Horben, Malterdingen, March, Merzhausen, Reute, Rheinhausen, Riegel, Sexau, Simonswald, Sölden, Teningen, Umkirch, Vörstetten, Weisweil, Winden, Wittnau und Wyhl.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-hanauerland-mitglied-svbw",
+      "source": "sparkasse-hanauerland",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 283 · PDF-S. 7",
+            "extract": "Sparkasse Hanauerland · Kehl · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 70,
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 17",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,7 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-kehl-sparkasse-hanauerland",
+      "source": "stadt-kehl",
+      "target": "sparkasse-hanauerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-kehl-mitglied-svbw",
+      "source": "stadt-kehl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-lichtenau-sparkasse-hanauerland",
+      "source": "stadt-lichtenau",
+      "target": "sparkasse-hanauerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-lichtenau-mitglied-svbw",
+      "source": "stadt-lichtenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-rheinau-sparkasse-hanauerland",
+      "source": "stadt-rheinau",
+      "target": "sparkasse-hanauerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-rheinau-mitglied-svbw",
+      "source": "stadt-rheinau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-willstaett-sparkasse-hanauerland",
+      "source": "gemeinde-willstaett",
+      "target": "sparkasse-hanauerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-willstaett-mitglied-svbw",
+      "source": "gemeinde-willstaett",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-han-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Städte Kehl, Lichtenau und Rheinau sowie die Gemeinde Willstätt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -6132,7 +10133,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "21 von 50 Instituten unabhängig geprüft und eingearbeitet; verbleibende Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "25 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -6211,7 +10212,66 @@
         "gemeinde-eggingen",
         "gemeinde-grafenhausen",
         "gemeinde-uehlingen-birkendorf",
-        "gemeinde-wutach"
+        "gemeinde-wutach",
+        "sparkasse-buehl",
+        "stadt-buehl",
+        "gemeinde-buehlertal",
+        "gemeinde-lauf",
+        "gemeinde-ottersweier",
+        "gemeinde-rheinmuenster",
+        "gemeinde-sinzheim",
+        "sparkasse-engen-gottmadingen",
+        "stadt-aach",
+        "gemeinde-buesingen-am-hochrhein",
+        "gemeinde-emmingen-liptingen",
+        "stadt-engen",
+        "gemeinde-gailingen-am-hochrhein",
+        "gemeinde-gottmadingen",
+        "gemeinde-hilzingen",
+        "gemeinde-immendingen",
+        "gemeinde-muehlhausen-ehingen",
+        "stadt-tengen",
+        "sparkasse-freiburg-noerdlicher-breisgau",
+        "stadt-freiburg-im-breisgau",
+        "stadt-elzach",
+        "stadt-emmendingen",
+        "stadt-endingen-am-kaiserstuhl",
+        "stadt-herbolzheim",
+        "stadt-kenzingen",
+        "stadt-waldkirch",
+        "gemeinde-au-breisgau-hochschwarzwald",
+        "gemeinde-bahlingen-am-kaiserstuhl",
+        "gemeinde-biederbach",
+        "gemeinde-boetzingen",
+        "gemeinde-denzlingen",
+        "gemeinde-eichstetten-am-kaiserstuhl",
+        "gemeinde-freiamt",
+        "gemeinde-glottertal",
+        "gemeinde-gundelfingen",
+        "gemeinde-gutach-im-breisgau",
+        "gemeinde-heuweiler",
+        "gemeinde-horben",
+        "gemeinde-malterdingen",
+        "gemeinde-march",
+        "gemeinde-merzhausen",
+        "gemeinde-reute",
+        "gemeinde-rheinhausen-im-breisgau",
+        "gemeinde-riegel-am-kaiserstuhl",
+        "gemeinde-sexau",
+        "gemeinde-simonswald",
+        "gemeinde-soelden",
+        "gemeinde-teningen",
+        "gemeinde-umkirch",
+        "gemeinde-voerstetten",
+        "gemeinde-weisweil",
+        "gemeinde-winden-im-elztal",
+        "gemeinde-wittnau",
+        "gemeinde-wyhl-am-kaiserstuhl",
+        "sparkasse-hanauerland",
+        "stadt-kehl",
+        "stadt-lichtenau",
+        "stadt-rheinau",
+        "gemeinde-willstaett"
       ],
       "evidence": [
         {

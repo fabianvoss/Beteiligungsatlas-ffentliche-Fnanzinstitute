@@ -27,6 +27,17 @@
   ],
   "places": [
     {
+      "id": "Aach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8138, Satzart 60",
+          "extract": "08335001 · Aach, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Aachen",
       "land": "nw",
       "evidence": [
@@ -325,6 +336,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3518",
           "extract": "05 · 9 · 66 · 0004 · 004 · Attendorn, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Au (Breisgau-Hochschwarzwald)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7868, Satzart 60",
+          "extract": "08315003 · Au"
         }
       ]
     },
@@ -725,6 +747,17 @@
       ]
     },
     {
+      "id": "Bahlingen am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7925, Satzart 60",
+          "extract": "08316002 · Bahlingen am Kaiserstuhl"
+        }
+      ]
+    },
+    {
       "id": "Balve",
       "land": "nw",
       "evidence": [
@@ -990,6 +1023,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3997",
           "extract": "06 · 5 · 31 · 0002 · 002 · Biebertal"
+        }
+      ]
+    },
+    {
+      "id": "Biederbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7926, Satzart 60",
+          "extract": "08316003 · Biederbach"
         }
       ]
     },
@@ -1483,6 +1527,17 @@
       ]
     },
     {
+      "id": "Bötzingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7873, Satzart 60",
+          "extract": "08315013 · Bötzingen"
+        }
+      ]
+    },
+    {
       "id": "Bückeburg",
       "land": "ni",
       "evidence": [
@@ -1505,6 +1560,28 @@
       ]
     },
     {
+      "id": "Bühl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7584, Satzart 60",
+          "extract": "08216007 · Bühl, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bühlertal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7585, Satzart 60",
+          "extract": "08216008 · Bühlertal"
+        }
+      ]
+    },
+    {
       "id": "Bünde",
       "land": "nw",
       "evidence": [
@@ -1523,6 +1600,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 3640, Satzart 60",
           "extract": "06431005 · Bürstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Büsingen am Hochrhein",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8140, Satzart 60",
+          "extract": "08335015 · Büsingen am Hochrhein"
         }
       ]
     },
@@ -1743,6 +1831,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2341",
           "extract": "03 · 4 · 01 · 0000 · 000 · Delmenhorst, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Denzlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7927, Satzart 60",
+          "extract": "08316009 · Denzlingen"
         }
       ]
     },
@@ -2132,6 +2231,17 @@
       ]
     },
     {
+      "id": "Eichstetten am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7880, Satzart 60",
+          "extract": "08315030 · Eichstetten am Kaiserstuhl"
+        }
+      ]
+    },
+    {
       "id": "Eichstätt",
       "land": "by",
       "evidence": [
@@ -2231,6 +2341,17 @@
       ]
     },
     {
+      "id": "Elzach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7928, Satzart 60",
+          "extract": "08316010 · Elzach, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Emden",
       "land": "ni",
       "evidence": [
@@ -2242,6 +2363,17 @@
       ]
     },
     {
+      "id": "Emmendingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7929, Satzart 60",
+          "extract": "08316011 · Emmendingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Emmerich am Rhein",
       "land": "nw",
       "evidence": [
@@ -2249,6 +2381,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2789",
           "extract": "05 · 1 · 54 · 0008 · 008 · Emmerich am Rhein, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Emmingen-Liptingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8126, Satzart 60",
+          "extract": "08327057 · Emmingen-Liptingen"
         }
       ]
     },
@@ -2271,6 +2414,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11220, Satzart 60",
           "extract": "09575121 · Emskirchen, M"
+        }
+      ]
+    },
+    {
+      "id": "Endingen am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7930, Satzart 60",
+          "extract": "08316012 · Endingen am Kaiserstuhl, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Engen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8142, Satzart 60",
+          "extract": "08335022 · Engen, Stadt"
         }
       ]
     },
@@ -2676,6 +2841,17 @@
       ]
     },
     {
+      "id": "Freiamt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7946, Satzart 60",
+          "extract": "08316054 · Freiamt"
+        }
+      ]
+    },
+    {
       "id": "Freiberg",
       "land": "sn",
       "evidence": [
@@ -2683,6 +2859,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14224",
           "extract": "14 · 5 · 22 · 0180 · 180 · Freiberg, Stadt, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Freiburg im Breisgau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7846, Satzart 60",
+          "extract": "08311000 · Freiburg im Breisgau, Stadt"
         }
       ]
     },
@@ -2906,6 +3093,17 @@
       ]
     },
     {
+      "id": "Gailingen am Hochrhein",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8144, Satzart 60",
+          "extract": "08335026 · Gailingen am Hochrhein"
+        }
+      ]
+    },
+    {
       "id": "Garmisch-Partenkirchen",
       "land": "by",
       "evidence": [
@@ -3060,6 +3258,17 @@
       ]
     },
     {
+      "id": "Glottertal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7885, Satzart 60",
+          "extract": "08315041 · Glottertal"
+        }
+      ]
+    },
+    {
       "id": "Goch",
       "land": "nw",
       "evidence": [
@@ -3111,6 +3320,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15477",
           "extract": "16 · 0 · 67 · 0029 · 029 · Gotha, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Gottmadingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8145, Satzart 60",
+          "extract": "08335028 · Gottmadingen"
         }
       ]
     },
@@ -3346,6 +3566,17 @@
       ]
     },
     {
+      "id": "Gundelfingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7887, Satzart 60",
+          "extract": "08315047 · Gundelfingen"
+        }
+      ]
+    },
+    {
       "id": "Gundelfingen a.d.Donau",
       "land": "by",
       "evidence": [
@@ -3364,6 +3595,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11319, Satzart 60",
           "extract": "09577136 · Gunzenhausen, St"
+        }
+      ]
+    },
+    {
+      "id": "Gutach im Breisgau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7932, Satzart 60",
+          "extract": "08316014 · Gutach im Breisgau"
         }
       ]
     },
@@ -3878,6 +4120,17 @@
       ]
     },
     {
+      "id": "Herbolzheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7933, Satzart 60",
+          "extract": "08316017 · Herbolzheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Herborn",
       "land": "he",
       "evidence": [
@@ -4010,6 +4263,17 @@
       ]
     },
     {
+      "id": "Heuweiler",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7890, Satzart 60",
+          "extract": "08315051 · Heuweiler"
+        }
+      ]
+    },
+    {
       "id": "Hilchenbach",
       "land": "nw",
       "evidence": [
@@ -4050,6 +4314,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1715",
           "extract": "03 · 2 · 54 · 0021 · 021 · Hildesheim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hilzingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8146, Satzart 60",
+          "extract": "08335035 · Hilzingen"
         }
       ]
     },
@@ -4171,6 +4446,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3211",
           "extract": "05 · 5 · 66 · 0020 · 020 · Hopsten"
+        }
+      ]
+    },
+    {
+      "id": "Horben",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7892, Satzart 60",
+          "extract": "08315056 · Horben"
         }
       ]
     },
@@ -4325,6 +4611,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15613",
           "extract": "16 · 0 · 70 · 0029 · 029 · Ilmenau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Immendingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8109, Satzart 60",
+          "extract": "08327025 · Immendingen"
         }
       ]
     },
@@ -4549,6 +4846,17 @@
       ]
     },
     {
+      "id": "Kehl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7989, Satzart 60",
+          "extract": "08317057 · Kehl, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kelheim",
       "land": "by",
       "evidence": [
@@ -4578,6 +4886,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11944, Satzart 60",
           "extract": "09763000 · Kempten (Allgäu)"
+        }
+      ]
+    },
+    {
+      "id": "Kenzingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7934, Satzart 60",
+          "extract": "08316020 · Kenzingen, Stadt"
         }
       ]
     },
@@ -5055,6 +5374,17 @@
       ]
     },
     {
+      "id": "Lauf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7993, Satzart 60",
+          "extract": "08317068 · Lauf"
+        }
+      ]
+    },
+    {
       "id": "Lauf a.d.Pegnitz",
       "land": "by",
       "evidence": [
@@ -5260,6 +5590,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4015",
           "extract": "06 · 5 · 31 · 0011 · 011 · Lich, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lichtenau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7594, Satzart 60",
+          "extract": "08216028 · Lichtenau, Stadt"
         }
       ]
     },
@@ -5599,6 +5940,17 @@
       ]
     },
     {
+      "id": "Malterdingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7935, Satzart 60",
+          "extract": "08316024 · Malterdingen"
+        }
+      ]
+    },
+    {
       "id": "Mannheim",
       "land": "bw",
       "evidence": [
@@ -5617,6 +5969,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4144",
           "extract": "06 · 5 · 34 · 0014 · 014 · Marburg, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "March",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7916, Satzart 60",
+          "extract": "08315132 · March"
         }
       ]
     },
@@ -5848,6 +6211,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15081",
           "extract": "15 · 0 · 88 · 0220 · 220 · Merseburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Merzhausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7898, Satzart 60",
+          "extract": "08315073 · Merzhausen"
         }
       ]
     },
@@ -6123,6 +6497,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15351",
           "extract": "16 · 0 · 64 · 0046 · 046 · Mühlhausen/Thüringen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mühlhausen-Ehingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8159, Satzart 60",
+          "extract": "08335097 · Mühlhausen-Ehingen"
         }
       ]
     },
@@ -6919,6 +7304,17 @@
       ]
     },
     {
+      "id": "Ottersweier",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7598, Satzart 60",
+          "extract": "08216041 · Ottersweier"
+        }
+      ]
+    },
+    {
       "id": "Ottweiler",
       "land": "sl",
       "evidence": [
@@ -7551,6 +7947,17 @@
       ]
     },
     {
+      "id": "Reute",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7936, Satzart 60",
+          "extract": "08316036 · Reute"
+        }
+      ]
+    },
+    {
       "id": "Reutlingen",
       "land": "bw",
       "evidence": [
@@ -7578,6 +7985,17 @@
       ]
     },
     {
+      "id": "Rheinau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8022, Satzart 60",
+          "extract": "08317153 · Rheinau, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Rheinberg",
       "land": "nw",
       "evidence": [
@@ -7596,6 +8014,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3239",
           "extract": "05 · 5 · 66 · 0076 · 076 · Rheine, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rheinhausen im Breisgau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7945, Satzart 60",
+          "extract": "08316053 · Rheinhausen im Breisgau"
+        }
+      ]
+    },
+    {
+      "id": "Rheinmünster",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7603, Satzart 60",
+          "extract": "08216063 · Rheinmünster"
+        }
+      ]
+    },
+    {
+      "id": "Riegel am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7937, Satzart 60",
+          "extract": "08316037 · Riegel am Kaiserstuhl"
         }
       ]
     },
@@ -8276,6 +8727,17 @@
       ]
     },
     {
+      "id": "Sexau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7939, Satzart 60",
+          "extract": "08316039 · Sexau"
+        }
+      ]
+    },
+    {
       "id": "Siegbach",
       "land": "he",
       "evidence": [
@@ -8347,6 +8809,17 @@
       ]
     },
     {
+      "id": "Simonswald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7940, Satzart 60",
+          "extract": "08316042 · Simonswald"
+        }
+      ]
+    },
+    {
       "id": "Singen (Hohentwiel)",
       "land": "bw",
       "evidence": [
@@ -8365,6 +8838,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4070",
           "extract": "06 · 5 · 32 · 0020 · 020 · Sinn"
+        }
+      ]
+    },
+    {
+      "id": "Sinzheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7600, Satzart 60",
+          "extract": "08216049 · Sinzheim"
         }
       ]
     },
@@ -8809,6 +9293,17 @@
       ]
     },
     {
+      "id": "Sölden",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7907, Satzart 60",
+          "extract": "08315107 · Sölden"
+        }
+      ]
+    },
+    {
       "id": "Sömmerda",
       "land": "th",
       "evidence": [
@@ -8849,6 +9344,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3272",
           "extract": "05 · 5 · 70 · 0044 · 044 · Telgte, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Tengen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8156, Satzart 60",
+          "extract": "08335080 · Tengen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Teningen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7941, Satzart 60",
+          "extract": "08316043 · Teningen"
         }
       ]
     },
@@ -9024,6 +9541,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11248, Satzart 60",
           "extract": "09575168 · Uffenheim, St"
+        }
+      ]
+    },
+    {
+      "id": "Umkirch",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7912, Satzart 60",
+          "extract": "08315115 · Umkirch"
         }
       ]
     },
@@ -9215,6 +9743,17 @@
       ]
     },
     {
+      "id": "Vörstetten",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7942, Satzart 60",
+          "extract": "08316045 · Vörstetten"
+        }
+      ]
+    },
+    {
       "id": "Wadersloh",
       "land": "nw",
       "evidence": [
@@ -9260,6 +9799,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3660",
           "extract": "06 · 4 · 31 · 0021 · 021 · Wald-Michelbach"
+        }
+      ]
+    },
+    {
+      "id": "Waldkirch",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7948, Satzart 60",
+          "extract": "08316056 · Waldkirch, Stadt"
         }
       ]
     },
@@ -9469,6 +10019,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15205",
           "extract": "16 · 0 · 55 · 0000 · 000 · Weimar, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Weisweil",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7943, Satzart 60",
+          "extract": "08316049 · Weisweil"
         }
       ]
     },
@@ -9759,6 +10320,17 @@
       ]
     },
     {
+      "id": "Willstätt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8016, Satzart 60",
+          "extract": "08317141 · Willstätt"
+        }
+      ]
+    },
+    {
       "id": "Wilnsdorf",
       "land": "nw",
       "evidence": [
@@ -9766,6 +10338,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3553",
           "extract": "05 · 9 · 70 · 0044 · 044 · Wilnsdorf"
+        }
+      ]
+    },
+    {
+      "id": "Winden im Elztal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7947, Satzart 60",
+          "extract": "08316055 · Winden im Elztal"
         }
       ]
     },
@@ -9869,6 +10452,17 @@
       ]
     },
     {
+      "id": "Wittnau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7913, Satzart 60",
+          "extract": "08315125 · Wittnau"
+        }
+      ]
+    },
+    {
       "id": "Wolframs-Eschenbach",
       "land": "by",
       "evidence": [
@@ -9942,6 +10536,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8258, Satzart 60",
           "extract": "08337127 · Wutach"
+        }
+      ]
+    },
+    {
+      "id": "Wyhl am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7944, Satzart 60",
+          "extract": "08316051 · Wyhl am Kaiserstuhl"
         }
       ]
     },

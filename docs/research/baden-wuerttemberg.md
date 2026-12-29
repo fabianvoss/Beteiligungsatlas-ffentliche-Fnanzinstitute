@@ -134,3 +134,12 @@ Nächster Block: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanau
 - Zwei SVBW-Quoten und 20 mögliche Gewinnanteile bleiben im Paket offen. Gezielte kommunale, Bank- und Registerindex-Suchen, keine vollständige Register- oder Amtsblattauswertung. Keine CAPTCHA umgangen.
 
 **Nächste Übergabe: Paket 4** Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald. Paket 3 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
+
+## Paket 4 – laufende Erfassung (Zwischenstand)
+
+- Bühl: [Jahresabschluss 2025](https://www.spk-buehl.de/content/dam/myif/sk-buehl/work/dokumente/pdf/Berichte/Jahresabschluss_2025.pdf?n=true), Anlage 2 S. 1 / PDF 23 (OCR) sechs unmittelbare Träger, Anlage 1 S. 17 / PDF 17 (OCR) SVBW 0,32 %, LBBW 0,02 %, SVB Nr. 9 14,58 %.
+- Engen-Gottmadingen: [Geschäftsbericht 2025](https://www.sparkasse-engo.de/content/dam/myif/spk-engen-gottmadingen/work/download/de/geschaeftsbericht.pdf?n=true), PDF 3 zehn unmittelbare Träger und Doppelsitz, PDF 47 SVBW 0,50 %, SVB Nr. 9 15,83 %.
+- Freiburg-Nördlicher Breisgau: [Geschäftsbericht 2025 in der DNB](https://d-nb.info/1421454459/34), PDF 5 insgesamt 35 unmittelbare Träger (Forchheim nur Geschäftsgebiet), PDF 44 SVBW 3,34 %, SVB Nr. 3 19,61 %.
+- Hanauerland: [Jahresabschluss 2025](https://www.sparkasse-kehl.de/content/dam/myif/spk-hanauerland/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?stref=iconbox), PDF 24 vier unmittelbare Träger; PDF 17 SVBW 0,7 %, SVB Nr. 8 12,5 %. Kommunalberichte Kehl 2022/2023 nennen historische interne Haftung, kein belegter aktueller Gewinn- oder Kapitalanteil.
+
+Alle SVBW-Angaben sind publizierte Gesamt-Kapitalquoten und differenzieren nicht die Kapitalklassen nach § 3 SVBW-Satzung. Keine Ableitung klassenspezifischer Rechte, keine Quoten aus Stimmen. Weitere LBBW-/SVB-Angaben nur Rechercheansatz für den späteren Block. Keine Teilaktivierung.
