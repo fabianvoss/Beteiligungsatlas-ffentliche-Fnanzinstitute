@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter · P2 Landwirtschaftliche Rentenbank, Bundes-Zweckvermögen und relevante Beteiligung",
-  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank: Trägerschaft und Förderauftrag belegt, Grundkapital ohne Eigentümer. NLG direkte Quote und genaue Bezugsgröße je Halter zum Stichtag nur teilweise nachgewiesen; vollständige Anteilsbesitzliste nicht veröffentlicht. Länderabgleich folgt.",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter · P2 Landwirtschaftliche Rentenbank, Bundes-Zweckvermögen und relevante Beteiligung · P3 VÖB-Grundgesamtheit Bund und 16 Länder",
+  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank: Trägerschaft und Förderauftrag belegt, Grundkapital ohne Eigentümer. NLG direkte Quote und genaue Bezugsgröße je Halter zum Stichtag nur teilweise nachgewiesen; vollständige Anteilsbesitzliste nicht veröffentlicht. VÖB-Abgleich: alle 19 Institutionen in Bund und 16 Ländern vorhanden; offene Kapitalwerte bleiben in den Länderpaketen bzw. P4 (SIKB, Sachsen-Anhalt, FöServ).",
   "sources": [
     {
       "id": "foerder-kfw-gesetz-2020",
@@ -266,6 +266,28 @@
       "published": null,
       "retrieved": "2026-12-29",
       "from": "2018-12-15",
+      "to": null
+    },
+    {
+      "id": "foerder-voeb-statistik-2026",
+      "title": "Fördergeschäft in Deutschland 2016–2025",
+      "publisher": "Bundesverband Öffentlicher Banken Deutschlands, VÖB",
+      "url": "https://www.voeb.de/fileadmin/Dateien/Publikationen/VOEB_Foerderstatistik_2026.pdf",
+      "version": "2026-05-12",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-voeb-karte-2026",
+      "title": "Förderbanken in Deutschland (Stand Juli 2026)",
+      "publisher": "Bundesverband Öffentlicher Banken Deutschlands, VÖB",
+      "url": "https://www.voeb.de/fileadmin/Dateien/Presse/Grafiken/Grafiken_Foerderbanken_2026.pdf",
+      "version": null,
+      "published": "2026-07-13",
+      "retrieved": "2026-12-29",
+      "from": null,
       "to": null
     }
   ],
@@ -3562,6 +3584,693 @@
           "location": "S. 125 (PDF-S. 126) · Gesellschafter",
           "extract": "Norddeutsche Landesbank Hannover · 41.310,00 € (5,09%)",
           "asOf": "2024-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["mv"],
+      "institutions": ["lfi-mv"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Schwerin; unselbstständiger Geschäftsbereich der NORD/LB, Land MV mit Treuhandbeziehung; keine eigene Kapitalstruktur.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 1",
+          "extract": "Landesförderinstitut Mecklenburg-Vorpommern – Geschäftsbereich der NORD/LB",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 1",
+          "extract": "Landesförderinstitut Mecklenburg-Vorpommern – Geschäftsbereich der NORD/LB",
+          "asOf": null
+        },
+        {
+          "source": "lfi-anhang-2025",
+          "location": "Anhang 1 · PDF-S. 1",
+          "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+        },
+        {
+          "source": "lfi-anhang-2025",
+          "location": "Anhang 1 · PDF-S. 1",
+          "extract": "ist ein rechtlich unselbstständiger Geschäftsbereich der NORD/LB"
+        },
+        {
+          "source": "lfi-anhang-2025",
+          "location": "Anhang 1 · PDF-S. 1",
+          "extract": "Nach dem Treuhandvertrag stellt das LFI einen eigenen Jahresabschluss auf"
+        }
+      ]
+    },
+    {
+      "region": "Brandenburg",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["bb"],
+      "institutions": ["ilb"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Potsdam; rechtsfähige AöR, Land Brandenburg und NRW.BANK je 50 % am Stichtag; später angekündigter Erwerb nicht vorgezogen.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 2",
+          "extract": "Investitionsbank des Landes Brandenburg",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 2",
+          "extract": "Investitionsbank des Landes Brandenburg",
+          "asOf": null
+        },
+        {
+          "source": "bb-ilb-gesetz",
+          "location": "§ 1 Abs. 1",
+          "extract": "Die Investitionsbank des Landes Brandenburg (Bank) ist ein vom Land Brandenburg errichtetes Unternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "bb-ilb-gesetz",
+          "location": "§ 1 Abs. 1",
+          "extract": "Die Investitionsbank des Landes Brandenburg (Bank) ist ein vom Land Brandenburg errichtetes Unternehmen in der Rechtsform einer rechtsfähigen Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "nrwbank-finanzbericht-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 128",
+          "extract": "Investitionsbank des Landes Brandenburg (ILB), Potsdam · 50,00",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["sn"],
+      "institutions": ["sab"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Leipzig; rechtsfähige AöR, Freistaat Sachsen Gewährträger. Stammkapital 2025 bleibt wie im Länderpaket offen.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 3",
+          "extract": "Sächsische Aufbaubank – Förderbank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 3",
+          "extract": "Sächsische Aufbaubank – Förderbank",
+          "asOf": null
+        },
+        {
+          "source": "sn-foerdbankg",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "sn-foerdbankg",
+          "location": "§ 5 Abs. 1 · PDF-S. 3",
+          "extract": "Gewährträger der Bank ist der Freistaat."
+        }
+      ]
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["sh"],
+      "institutions": ["ibsh"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Kiel; rechtsfähige AöR, Land Schleswig-Holstein Träger und Eigenkapitalinhaber laut Gesetz.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 4",
+          "extract": "Investitionsbank Schleswig-Holstein (IB.SH)",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 4",
+          "extract": "Investitionsbank Schleswig-Holstein (IB.SH)",
+          "asOf": null
+        },
+        {
+          "source": "ibsh-gesetz",
+          "location": "Titel · PDF-S. 1",
+          "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "ibsh-gesetz",
+          "location": "§ 4 Abs. 1 · PDF-S. 3",
+          "extract": "Träger der Investitionsbank Schleswig-Holstein ist das Land Schleswig-Holstein."
+        }
+      ]
+    },
+    {
+      "region": "Hamburg",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["hh"],
+      "institutions": ["ifb-hamburg"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Hamburg; rechtsfähige AöR, Freie und Hansestadt Hamburg alleinige Anteilseignerin und Anstaltsträgerin.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 5",
+          "extract": "Hamburgische Investitions- und Förderbank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 5",
+          "extract": "Hamburgische Investitions- und Förderbank",
+          "asOf": null
+        },
+        {
+          "source": "ifbg-lexaris",
+          "location": "§ 1 Abs. 1",
+          "extract": "Die Hamburgische Investitions- und Förderbank ist eine rechtsfähige Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "ifbg-lexaris",
+          "location": "§ 1 Abs. 2",
+          "extract": "Trägerin der Hamburgischen Investitions- und Förderbank ist die Freie und Hansestadt Hamburg."
+        }
+      ]
+    },
+    {
+      "region": "Bremen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["hb"],
+      "institutions": ["bremer-aufbau-bank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Bremen; GmbH, mittelbare öffentliche Beteiligung über WFB, nicht unmittelbare Landes-AöR. WFB 100 % an BAB im bestehenden Bestand aus Schaubild 28.02.2026 und eigener Meldung; tagesgenauer Jahresabschluss 2025 nicht neu belegt.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 6",
+          "extract": "Bremer Aufbau-Bank GmbH",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 6",
+          "extract": "Bremer Aufbau-Bank GmbH",
+          "asOf": null
+        },
+        {
+          "source": "bab-impressum",
+          "location": "Impressum",
+          "extract": "Bremer Aufbau-Bank GmbH"
+        },
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "100 %"
+        },
+        {
+          "source": "wfb-anteilsbesitz-2026",
+          "location": "PDF-S. 1 · Schaubild",
+          "extract": "92,27 %"
+        }
+      ]
+    },
+    {
+      "region": "Niedersachsen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["ni"],
+      "institutions": ["nbank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Hannover; rechtsfähige AöR, Niedersachsen alleiniger Anteilsinhaber, 150 Mio. EUR Stammkapital 2025.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 7",
+          "extract": "Investitions- und Förderbank Niedersachsen – NBank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 7",
+          "extract": "Investitions- und Förderbank Niedersachsen – NBank",
+          "asOf": null
+        },
+        {
+          "source": "nbank-gesetz-p1",
+          "location": "§ 1 Abs. 1 Satz 1",
+          "extract": "wird die rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "nbank-gesetz-p1",
+          "location": "§ 1 Abs. 1 Satz 3",
+          "extract": "Träger der NBank ist das Land."
+        }
+      ]
+    },
+    {
+      "region": "Berlin",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["be"],
+      "institutions": ["ibb"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Berlin; rechtsfähige AöR, IBB Unternehmensverwaltung AöR unmittelbare Trägerin; Land Berlin alleiniger Eigentümer der IBB UV, mittelbare Trägerschaft. Kapitalbetrag/Quote im Modell nicht beziffert.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 8",
+          "extract": "Investitionsbank Berlin",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 8",
+          "extract": "Investitionsbank Berlin",
+          "asOf": null
+        },
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Die Investitionsbank Berlin AöR (IBB)",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 12",
+          "extract": "Trägerin der IBB ist die IBB Unternehmensverwaltung AöR (IBB UV) mit Sitz in Berlin",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ibb-ja-2025",
+          "location": "PDF-S. 40",
+          "extract": "die Rolle des Landes Berlin als alleiniger Eigentümer der IBB Unternehmensverwaltung und somit mittelbar auch der IBB",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["st"],
+      "institutions": ["ib-sachsen-anhalt"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Magdeburg; die Bezeichnung in Förderstatistik PDF 18 ist überholt. Seit 01.03.2023 eigene rechtsfähige AöR, Trägerkapital des Landes Sachsen-Anhalt. Juli-Grafik korrekt ohne NORD/LB-Zusatz; amtliche Gesetzesfassung noch P4.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 9",
+          "extract": "Investitionsbank Sachsen-Anhalt – Anstalt der NORD/LB",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 9",
+          "extract": "Investitionsbank Sachsen-Anhalt",
+          "asOf": null
+        },
+        {
+          "source": "ib-errg-lexaris",
+          "location": "§ 1 Abs. 1",
+          "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+        },
+        {
+          "source": "ib-errg-lexaris",
+          "location": "§ 2 Abs. 1",
+          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+        },
+        {
+          "source": "nordlb-aoer-2023",
+          "location": "Lagebericht · Herauslösung der Investitionsbank Sachsen-Anhalt (IB) · PDF-S. 20",
+          "extract": "Die IB bildet ab diesem Zeitpunkt eine rechtlich eigenständige Förderbank.",
+          "from": "2023-03-01"
+        }
+      ]
+    },
+    {
+      "region": "Bayern",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["by"],
+      "institutions": ["lfa-foerderbank-bayern", "bayernlabo"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "München; rechtsfähige AöR des Freistaats Bayern. Zusätzlich als eigener VÖB-Eintrag BayernLabo; keine Zusammenlegung beider Förderinstitutionen. München; rechtlich unselbstständige Anstalt in der BayernLB; keine zusätzliche Kapitalbeteiligung am Geschäftsbereich.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 10",
+          "extract": "LfA Förderbank Bayern",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 10",
+          "extract": "LfA Förderbank Bayern",
+          "asOf": null
+        },
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+          "extract": "Sie ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in München",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-lfa-2025",
+          "location": "PDF-S. 40 · 1.1 Geschäftsmodell",
+          "extract": "Die Bayerische Landesanstalt für Aufbaufinanzierung ist ein Kreditinstitut des Freistaats Bayern und führt den Namen „LfA Förderbank Bayern“ (LfA).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 11",
+          "extract": "Bayerische Landesbodenkreditanstalt",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 11",
+          "extract": "Bayerische Landesbodenkreditanstalt",
+          "asOf": null
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 360 (PDF-S. 360)",
+          "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "S. 360 (PDF-S. 360)",
+          "extract": "Die BayernLabo ist eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der BayernLB.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["nw"],
+      "institutions": ["nrw-bank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Düsseldorf und Münster; rechtsfähige AöR, Land Nordrhein-Westfalen Gewährträger. Nominalbetrag/Quote nicht beziffert.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 12",
+          "extract": "NRW.BANK",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 12",
+          "extract": "NRW.BANK",
+          "asOf": null
+        },
+        {
+          "source": "nrwbank-gesetz",
+          "location": "§ 1 · PDF-S. 1",
+          "extract": "Anstalt des öffentlichen Rechts mit dem Sitz in Düsseldorf"
+        },
+        {
+          "source": "nrwbank-gesetz",
+          "location": "PDF-S. 3",
+          "extract": "Gewährträger der NRW.BANK ist das Land Nordrhein-Westfalen."
+        }
+      ]
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["rp"],
+      "institutions": ["isb-rheinland-pfalz"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Mainz; rechtsfähige AöR, Land Rheinland-Pfalz Träger. Nominalbetrag/Quote nicht beziffert. Bilanzsumme in VÖB-Grafik variierte zwischen früherem 2024-Index und aktuellem 2025-Abruf; nicht übernommen.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 13",
+          "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB)",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 13",
+          "extract": "Investitions- und Strukturbank Rheinland-Pfalz (ISB)",
+          "asOf": null
+        },
+        {
+          "source": "rp-isb-gesetz",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "rechtsfähige Anstalt des öffentlichen Rechts"
+        },
+        {
+          "source": "rp-isb-gesetz",
+          "location": "§ 1 Abs. 2 · PDF-S. 2",
+          "extract": "Träger der ISB ist das Land."
+        }
+      ]
+    },
+    {
+      "region": "Saarland",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["sl"],
+      "institutions": ["sikb"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Saarbrücken; AG, Land Saarland rd. 67 % nach Kapitalmaßnahme, SaarLB 13 %, weitere Einzelanteile in P4 zu prüfen.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 14",
+          "extract": "SIKB Saarländische Investitionskreditbank AG",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 14",
+          "extract": "SIKB Saarländische Investitionskreditbank AG",
+          "asOf": null
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "Saarländische Investitionskreditbank AG, Saarbrücken",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sl-sikb-gb-2025",
+          "location": "Lagebericht · PDF-S. 16",
+          "extract": "Gunsten des Saarlandes führte, welches nun mit rd. 67 % (vorher: rd, 51 %) Anteilseigner der Bank ist.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "Saarländische Investitionskreditbank AG, Saarbrücken · 70,5 · 13 · 0,5 · 2024",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["bw"],
+      "institutions": ["lbank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Karlsruhe; rechtlich selbstständige AöR, gesetzlicher Name Landeskreditbank Baden-Württemberg – Förderbank –, 250 Mio. EUR Grundkapital gehört dem Land.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 15",
+          "extract": "L-Bank, Staatsbank für Baden-Württemberg",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 15",
+          "extract": "L-Bank, Staatsbank für Baden-Württemberg",
+          "asOf": null
+        },
+        {
+          "source": "lbbw-lbank-gesetz",
+          "location": "§ 1 Abs. 2–3 · Seite 2",
+          "extract": "Die Bank ist eine rechtsfähige Anstalt des öffentlichen Rechts. Sie führt den Namen „Landeskreditbank Baden-Württemberg – Förderbank –“."
+        },
+        {
+          "source": "lbbw-lbank-gesetz",
+          "location": "§ 5 Abs. 1 · Seite 6",
+          "extract": "Gewährträger der Bank ist das Land Baden-Württemberg. Es trägt die Anstaltslast."
+        }
+      ]
+    },
+    {
+      "region": "Hessen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["he"],
+      "institutions": ["wibank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Offenbach am Main; rechtlich unselbstständige Anstalt in Helaba; organisatorische Zuordnung statt eigener Kapitalbeteiligung.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 16",
+          "extract": "Wirtschafts- und Infrastrukturbank Hessen – rechtlich unselbstständige Anstalt in der Landesbank Hessen-Thüringen Girozentrale",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 16",
+          "extract": "Wirtschafts- und Infrastrukturbank Hessen – rechtlich unselbstständige Anstalt in der Landesbank Hessen-Thüringen Girozentrale",
+          "asOf": null
+        },
+        {
+          "source": "hs-wibank-gesetz",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "als eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der Helaba fortgeführt"
+        },
+        {
+          "source": "hs-wibank-gesetz",
+          "location": "§ 1 Abs. 1 · PDF-S. 2",
+          "extract": "als eine organisatorisch und wirtschaftlich selbstständige, rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der Helaba fortgeführt"
+        }
+      ]
+    },
+    {
+      "region": "Thüringen",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "regions": ["th"],
+      "institutions": ["thueringer-aufbaubank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
+      "reason": "Erfurt; rechtsfähige AöR, Freistaat Thüringen alleiniger Anteilseigner, 83,234 Mio. EUR Grundkapital 2025.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Nr. 17",
+          "extract": "Thüringer Aufbaubank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Nr. 17",
+          "extract": "Thüringer Aufbaubank",
+          "asOf": null
+        },
+        {
+          "source": "th-tab-gesetz",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Thüringer Aufbaubank (Bank) ist eine landesunmittelbare rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Erfurt."
+        },
+        {
+          "source": "th-tab-gesetz",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Die Thüringer Aufbaubank (Bank) ist eine landesunmittelbare rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Erfurt."
+        }
+      ]
+    },
+    {
+      "region": "Bund",
+      "group": "Förderbanken (VÖB-Abgleich)",
+      "institutions": ["kfw", "rentenbank"],
+      "relationship": "Institutionelle Abdeckung der VÖB-Grundgesamtheit",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "VÖB Förderstatistik 2026 PDF-S. 18 und Förderbanken-Übersicht Juli 2026, zwei Bundesinstitute",
+      "reason": "KfW und Landwirtschaftliche Rentenbank, beide Frankfurt am Main; zwei eigenständige AöR. KfW Bund/Länder 80/20 Kapitalgeber; Rentenbank Bundesträgerschaft, ausdrücklich kein Eigentum. Bund ist keine 17. Länderregion. KfW Bankengruppe ist hier der Name der Förderbank, nicht ein zusätzlicher Konzernknoten.",
+      "evidence": [
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "PDF-S. 5 · Förderinstrumente und Förderbereiche",
+          "extract": "19 Bundes- und Landesförderbanken",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Förderbanken auf Bundesebene",
+          "extract": "KfW Bankengruppe",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Förderbanken auf Bundesebene",
+          "extract": "KfW Bankengruppe",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-statistik-2026",
+          "location": "S. 18 (PDF-S. 18) · Förderbanken auf Bundesebene",
+          "extract": "Landwirtschaftliche Rentenbank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-voeb-karte-2026",
+          "location": "PDF-S. 1 · Förderbanken auf Bundesebene",
+          "extract": "Landwirtschaftliche Rentenbank",
+          "asOf": null
+        },
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 1 Satz 1",
+          "extract": "Die Kreditanstalt für Wiederaufbau (Anstalt) ist eine Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+          "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Relationship with the Federal Government",
+          "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+          "asOf": "2025-12-31"
         }
       ]
     }
