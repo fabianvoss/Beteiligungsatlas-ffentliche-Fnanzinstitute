@@ -15066,8 +15066,13 @@
         ]
       },
       "function": {
-        "value": "Fördert Handwerksbetriebe durch Bürgschaften Dritter; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: Handwerksbetriebe durch Bürgschaften Dritter unterstützen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-1787-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
@@ -15119,8 +15124,13 @@
         ]
       },
       "function": {
-        "value": "Fördert Einzel- und Großhandel durch Bürgschaften Dritter; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: Einzel- und Großhandel durch Bürgschaften Dritter unterstützen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-1916-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
@@ -15172,8 +15182,13 @@
         ]
       },
       "function": {
-        "value": "Ermöglicht Bürgschaften für Industrie, Verkehr, Gastgewerbe und sonstige Gewerbe; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: Bürgschaften für Industrie, Verkehr, Gastgewerbe und sonstige Gewerbe ermöglichen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-2995-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
@@ -15232,8 +15247,13 @@
         ]
       },
       "function": {
-        "value": "Fördert freie Berufe durch Bürgschaften Dritter; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: freie Berufe durch Bürgschaften Dritter unterstützen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-10314-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
@@ -15285,8 +15305,13 @@
         ]
       },
       "function": {
-        "value": "Ermöglicht Bürgschaften für Gartenbaubetriebe; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: Bürgschaften für Gartenbaubetriebe ermöglichen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-2154-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
@@ -15338,8 +15363,13 @@
         ]
       },
       "function": {
-        "value": "Ermöglicht Bürgschaften für Mittelstand, Gartenbau und freie Berufe; verwaltet die Beteiligung an der Bürgschaftsbank",
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank; Förderzweck: Bürgschaften Dritter für Mittelstand, Gartenbau und freie Berufe ermöglichen",
         "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "PDF-S. 86",
+            "extract": "Die Kreditgarantiegemeinschaften sind als Gesellschafter der Bürgschaftsbank reine Verwaltungsgesellschaften."
+          },
           {
             "source": "funktion-bw-hrb-12850-ad",
             "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
