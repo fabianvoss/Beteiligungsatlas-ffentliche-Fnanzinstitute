@@ -19,7 +19,9 @@ In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein 
 
 ### Wenn sich Namen ändern sollen
 
-Mit `--namen` vergleicht das Werkzeug weiter streng, was von Namen nicht abhängt: jede Linie in jedem Bild, die Kamera, die Auswahl und die Lage aller Institutionen, die beide Stände melden. Namen zählt es am Ende jedes Schritts, sobald die Karte ruht: neu, versetzt (andere Seite) und weggefallen. Die weggefallenen führt es einzeln auf, mit dem Schritt, in dem sie zuerst fehlen. Rot wird der Lauf nur, wenn sich etwas anderes ändert. Pfeilspitzen, Zeichen und Zahlen hängen von den Namen ab und werden in diesem Modus nicht verglichen.
+Mit `--namen` vergleicht das Werkzeug weiter streng, was von Namen nicht abhängt: jede Linie in jedem Bild, die Kamera, die Auswahl und die Lage aller Institutionen, die beide Stände melden. Namen zählt es am Ende jedes Schritts, sobald die Karte ruht: neu, versetzt (andere Seite) und weggefallen. Die weggefallenen führt es einzeln auf, mit dem Schritt, in dem sie zuerst fehlen, und mit allem, was jetzt an ihrer Stelle steht. Rot wird der Lauf nur, wenn sich etwas anderes ändert. Pfeilspitzen, Zeichen und Zahlen hängen von den Namen ab und werden in diesem Modus nicht verglichen.
+
+Ein Zoom hält sich an der Institution fest, auf deren Zeichen oder Namen der Finger liegt. Trägt nur ein Stand dort einen Namen, blicken beide danach auf verschiedene Stellen. Der Ablauf endet dann mit dem Vermerk „nicht vergleichbar“, ohne rot zu werden.
 
 Der Workflow nimmt den Modus von selbst, solange die Basis noch aus der Zeit vor dem Umbau stammt (ohne `src/camera.ts`). Danach gilt wieder „Bild gleich“.
 

@@ -149,10 +149,10 @@ Eine Folge verbundener **Beziehungen** mit erhaltener Richtung und Beziehungsart
 Alles, was die Karte in einem Augenblick zeigt, bevor sie es zeichnet: wo jede **Institution** steht, wer Zeichen und Namen trägt und welche Linien ihre Zahl zeigen. Es zusammenzusetzen ändert an der Karte nichts.
 
 **Platzgeber**:
-Die eine Stelle, die im **Einzelbild** entscheidet, ob und wo ein Name oder eine Zahl steht. Wer einen Namen haben möchte und in welcher Reihenfolge, wird ihr gesagt. Wo Texte zuletzt standen, bekommt sie mit und gibt es neu zurück.
+Die eine Stelle, die entscheidet, ob und wo ein Name oder eine Zahl steht: im **Einzelbild** und vorher schon, wenn die Anordnung der Karte die Namen der Knotenpunkte plant. Wer einen Namen haben möchte und in welcher Reihenfolge, wird ihr gesagt. Wo Texte zuletzt standen, bekommt sie mit und gibt es neu zurück.
 
 **Zusage**:
-Die Seite eines Zeichens, an der die Anordnung der Karte schon vor dem Zeichnen Platz für den Namen gelassen hat.
+Die Seite eines Zeichens, an der die Anordnung der Karte schon vor dem Zeichnen Platz für den Namen gelassen hat. Im Himmel steht der Name eines Knotenpunkts dort sicher, solange er ganz ins Bild passt. Vorrang hat nur der Name der Institution, die eben noch ausgewählt war.
 
 **Kamera**:
 Wohin die Karte blickt und wie nah. Sie weiß auch, woran ein Zoom sich festhält und ob die Auswahl gilt, **verlassen** oder aufgegeben ist.

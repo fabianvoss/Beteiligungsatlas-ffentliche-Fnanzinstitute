@@ -105,6 +105,7 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
       return { zoom, sizes: stars.map((s) => s.size), sides: new Map() };
     },
   );
+  const index = new Map(stars.map(({ id }, j) => [id, j]));
   /**
    * Gives out room for the names of the hubs, from close up outwards, so that a
    * name keeps the side it has in the end. Less important ones wait to grow
@@ -112,27 +113,32 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
    */
   const settle = (those: Star[], done: boolean) => {
     let same = true;
-    let nearer = new Map(those.map(({ id }) => [id, home(id)]));
+    const nearer = new Map(those.map(({ id }) => [id, home(id)]));
     for (let i = steps.length - 1; i >= 0; i--) {
       const { zoom, sizes, sides: last } = steps[i],
         next = steps[i + 1];
-      const wants = those.map(({ id, x, y, degree }, j): Want => {
-        const at = (k: number) => ({ x: x * k * fit, y: y * k * fit });
+      const wants = those.flatMap(({ id, x, y, degree }, j): Want[] => {
         const closer = next?.sizes[j] ?? Infinity;
-        return {
-          id,
-          ...at(zoom),
-          degree,
-          alpha: 1,
-          // Next to a more important one that grows faster, a star would shrink
-          // again. It rather waits.
-          size: Math.min(sizes[j], closer),
-          name: !done,
-          rows: [],
-          promised: done ? last.get(id) : undefined,
-          sides: [nearer.get(id)!, last.get(id) ?? 2, ...sides],
-          also: next && { ...at(next.zoom), size: closer },
-        };
+        // Next to a more important one that grows faster, a star would shrink
+        // again. It rather waits.
+        const size = (sizes[j] = Math.min(sizes[j], closer));
+        // A mere star is in nobody's way.
+        if (degree < hubDegree && next && closer <= symbolFrom) return [];
+        const at = (k: number) => ({ x: x * k * fit, y: y * k * fit });
+        return [
+          {
+            id,
+            ...at(zoom),
+            degree,
+            alpha: 1,
+            size,
+            name: !done,
+            rows: [],
+            promised: done ? last.get(id) : undefined,
+            sides: [nearer.get(id)!, last.get(id) ?? 2, ...sides],
+            also: next && { ...at(next.zoom), size: closer },
+          },
+        ];
       });
       const placed = placeTexts(
         wants,
@@ -141,14 +147,14 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
         measure,
       );
       steps[i].sides = placed.memory.sides;
-      nearer = new Map([...nearer, ...placed.memory.sides]);
-      wants.forEach(({ id, size, also }, j) => {
-        const [now, closer] = placed.shrunk.get(id) ?? [size];
-        sizes[j] = Math.min(now, closer ?? now);
-        if (!also || closer === undefined || closer >= also.size) return;
+      for (const [id, side] of placed.memory.sides) nearer.set(id, side);
+      for (const [id, [now, closer = now]] of placed.shrunk) {
+        const j = index.get(id)!;
+        sizes[j] = Math.min(now, closer);
+        if (!next || closer >= next.sizes[j]) continue;
         next.sizes[j] = closer;
         same = false;
-      });
+      }
     }
     // Where the name of a hub no longer stands in the way, none jumps up at once.
     for (let i = 1; i < steps.length; i++)
