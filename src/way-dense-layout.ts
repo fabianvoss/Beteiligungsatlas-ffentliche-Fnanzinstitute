@@ -32,7 +32,15 @@ export function denseWay(
   seedLayout: WayLayout,
 ): WayLayout["places"] | undefined {
   const { width: W, height: H, down } = area;
-  const max = 6000;
+  // Figure placement checks every line against up to nine candidate positions.
+  // Limit that work, not milliseconds, so the same graph always stops at the
+  // same point, even when many lines make each scoring pass expensive.
+  const workPerScore =
+    nodes.length ** 2 + edges.length * nodes.length + 9 * edges.length ** 2;
+  const initialPasses = 6000;
+  // A fixed work budget (approximately twelve million pair checks).
+  const operationBudget = initialPasses * 1971;
+  const max = Math.floor(operationBudget / workPerScore);
   let seed = 12345678;
   const rand = () => {
     seed ^= seed << 13;
@@ -104,7 +112,8 @@ export function denseWay(
       0,
     );
   const maxCoveredEnds = coveredEnds(positions);
-  const goal = maxCrossings * 2 + 20 * maxCoveredEnds;
+  let endWeight = 20;
+  const goal = () => maxCrossings * 2 + endWeight * maxCoveredEnds;
   function cost(p: Position[]) {
     const signs = p.map((q, i) =>
         box(q.x, q.y, nodes[i].radius * 2, nodes[i].radius * 2),
@@ -144,7 +153,7 @@ export function denseWay(
         }
       }
     }
-    val += crossings(p) * 2 + 20 * coveredEnds(p);
+    val += crossings(p) * 2 + endWeight * coveredEnds(p);
     const taken = [...boxes];
     const sorted = [...links].sort(
       (a, b) =>
@@ -179,13 +188,28 @@ export function denseWay(
   let score = cost(positions),
     best = score,
     bestP = copy(positions);
-  for (let i = 0; i < max && best > goal; i++) {
+  const acceptable = (p: Position[], score: number) =>
+    score <= goal() &&
+    crossings(p) <= maxCrossings &&
+    coveredEnds(p) <= maxCoveredEnds &&
+    score - crossings(p) * 2 - endWeight * coveredEnds(p) < 1e-8;
+  let accepted: Position[] | undefined = acceptable(positions, score)
+    ? copy(positions)
+    : undefined;
+  for (let i = 0; i < max && !accepted; i++) {
+    if (i === initialPasses) {
+      endWeight = 100;
+      positions = copy(bestP);
+      score = cost(positions);
+      best = score;
+    }
     const idx = (rand() * positions.length) | 0,
       q = positions[idx],
       old = { ...q };
     const phase = (i % 3000) / 3000,
-      scale = phase < 0.5 ? 18 : 7,
-      temperature = 80 * (1 - phase) + 1;
+      scale = i >= initialPasses ? (i % 2 ? 7 : 22) : phase < 0.5 ? 18 : 7,
+      temperature =
+        i >= initialPasses ? 4 * (1 - phase) + 1 : 80 * (1 - phase) + 1;
     if (rand() < 0.24) q.side = ((rand() * 4) | 0) as Side;
     else {
       q.x += (rand() - 0.5) * scale * 2;
@@ -194,6 +218,7 @@ export function denseWay(
     const next = cost(positions);
     if (next <= score || rand() < Math.exp((score - next) / temperature)) {
       score = next;
+      if (acceptable(positions, next)) accepted = copy(positions);
       if (next < best) {
         best = next;
         bestP = copy(positions);
@@ -204,15 +229,10 @@ export function denseWay(
       score = best;
     }
   }
-  if (
-    best > goal ||
-    crossings(bestP) > maxCrossings ||
-    coveredEnds(bestP) > maxCoveredEnds
-  )
-    return undefined;
+  if (!accepted) return undefined;
   return new Map(
     nodes
-      .map((n, i): [string, Position] => [n.id, bestP[i]])
+      .map((n, i): [string, Position] => [n.id, accepted[i]])
       .sort(([, u], [, v]) => (down ? u.y - v.y : u.x - v.x)),
   );
 }

@@ -459,3 +459,78 @@ test("Ein verzweigter Weg mit sechs Zwischenstationen bleibt am Handy vollständ
   for (const { from, to } of edges)
     assert.ok(way.places.get(from)!.y < way.places.get(to)!.y);
 });
+
+// A dense unresolved graph must not be made worse by a failed screen-space search.
+test("Ein ungelöster dichter Weg behält die bisherige Anordnung unverändert", () => {
+  const nodes = [
+    { id: "n0", radius: 14, width: 42.04, height: 14 },
+    { id: "n1", radius: 14, width: 88.12, height: 28 },
+    { id: "n2", radius: 14, width: 42.04, height: 14 },
+    { id: "n3", radius: 14, width: 93.52000000000001, height: 28 },
+    { id: "n4", radius: 14, width: 115.84, height: 42 },
+    { id: "n5", radius: 14, width: 83.92, height: 28 },
+    { id: "n6", radius: 14, width: 92.92000000000002, height: 70 },
+    { id: "n7", radius: 14, width: 76.6, height: 28 },
+    { id: "n8", radius: 14, width: 94.48000000000002, height: 28 },
+    { id: "n9", radius: 14, width: 92.44000000000001, height: 28 },
+  ];
+  const edges = [
+    { from: "n0", to: "n1", figure: 35.37 },
+    { from: "n0", to: "n2", figure: 52.529999999999994 },
+    { from: "n2", to: "n1", figure: 45.82 },
+    { from: "n0", to: "n3", figure: 35.37 },
+    { from: "n3", to: "n4", figure: 35.37 },
+    { from: "n4", to: "n1", figure: 35.37 },
+    { from: "n0", to: "n5", figure: 35.37 },
+    { from: "n5", to: "n4", figure: 35.37 },
+    { from: "n0", to: "n6", figure: 35.37 },
+    { from: "n6", to: "n4", figure: 35.37 },
+    { from: "n0", to: "n7", figure: 35.37 },
+    { from: "n7", to: "n4", figure: 35.37 },
+    { from: "n0", to: "n8", figure: 35.37 },
+    { from: "n8", to: "n4", figure: 35.37 },
+    { from: "n0", to: "n9", figure: 35.37 },
+    { from: "n9", to: "n4", figure: 35.37 },
+    { from: "n2", to: "n3", figure: 45.82 },
+    { from: "n2", to: "n5", figure: 45.82 },
+    { from: "n2", to: "n6", figure: 52.529999999999994 },
+    { from: "n2", to: "n7", figure: 45.82 },
+    { from: "n2", to: "n8", figure: 45.82 },
+    { from: "n2", to: "n9", figure: 52.529999999999994 },
+  ];
+  const way = layoutWay(nodes, edges, phone);
+  const expected = {
+    places: [
+      ["n0", { x: 91.9599599490001, y: 0, side: 0 }],
+      ["n2", { x: 122.6132799320001, y: 217.87436664840016, side: 2 }],
+      ["n3", { x: -398.4931597790002, y: 435.7487332968003, side: 3 }],
+      ["n5", { x: 275.8798798470002, y: 435.7487332968003, side: 2 }],
+      ["n6", { x: 551.7597596940004, y: 435.7487332968003, side: 0 }],
+      ["n7", { x: -429.14647976200035, y: 653.6230999452005, side: 2 }],
+      ["n8", { x: -30.653319983000024, y: 653.6230999452005, side: 0 }],
+      ["n9", { x: 551.7597596940004, y: 653.6230999452005, side: 0 }],
+      ["n4", { x: 183.9199198980002, y: 871.4974665936006, side: 2 }],
+      ["n1", { x: -429.14647976200035, y: 1089.371833242001, side: 2 }],
+    ],
+    box: {
+      left: -473.20647976200036,
+      right: 661.6797596940005,
+      top: -20,
+      bottom: 1134.371833242001,
+    },
+    zoom: 0.23347797249919805,
+    middle: { x: 202.34778250938555, y: 598.2241577929506 },
+  };
+  const candidate = { ...way, nodes, edges };
+  // Later a fully correct arrangement may supersede this fallback.
+  const complete =
+    way.zoom >= 0.44 &&
+    inside(candidate, phone) &&
+    flaws(candidate, phone).length === 0 &&
+    flaws(displayed(candidate), phone).length === 0;
+  if (complete) {
+    assert.ok(crossings(candidate) <= 17);
+    for (const { from, to } of edges)
+      assert.ok(way.places.get(from)!.y < way.places.get(to)!.y);
+  } else assert.deepEqual({ ...way, places: [...way.places] }, expected);
+});

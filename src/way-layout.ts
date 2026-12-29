@@ -233,19 +233,7 @@ export function layoutWay(
   /** Beside its symbol on an upright screen, below it on a wide one. */
   const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
 
-  const extents = nodes.map(({ radius, width, height }) =>
-    ([0, 1, 2, 3] as const).map((side) => {
-      const name = nameBox({ x: 0, y: 0 }, side, radius, width, height);
-      return {
-        left: Math.max(-name.left, radius + 6),
-        right: Math.max(name.right, radius + 6),
-        top: Math.max(-name.top, radius + 6),
-        bottom: Math.max(name.bottom, radius + 6),
-      };
-    }),
-  );
-
-  function solve(level: Map<string, number>, apart: number, fit = false) {
+  function solve(level: Map<string, number>, apart: number) {
     const along = ids.map((id) => level.get(id)! * step);
     const first = start(ids, edges, level);
     const state: State = {
@@ -270,40 +258,11 @@ export function layoutWay(
     /** Gives up as soon as it is no better than `most`. */
     const cost = ({ across, sides }: State, most = Infinity) => {
       let sum = 0;
-      let scale = zoom;
-      if (fit) {
-        const xs = down ? across : along,
-          ys = down ? along : across;
-        const xMin = Math.min(...xs),
-          xMax = Math.max(...xs);
-        const yMin = Math.min(...ys),
-          yMax = Math.max(...ys);
-        let l = 0,
-          r = 0,
-          t = 0,
-          b = 0;
-        for (let i = 0; i < n; i++) {
-          const e = extents[i][sides[i]];
-          l = Math.max(l, xMin - xs[i] + e.left);
-          r = Math.max(r, xs[i] + e.right - xMax);
-          t = Math.max(t, yMin - ys[i] + e.top);
-          b = Math.max(b, ys[i] + e.bottom - yMax);
-        }
-        scale = Math.max(
-          0.2,
-          Math.min(
-            1,
-            (area.width - 10 - l - r) / Math.max(1, xMax - xMin),
-            (area.height - 10 - t - b) / Math.max(1, yMax - yMin),
-          ),
-        );
-      }
-      if (fit) sum += (1 / scale - 1) * 900;
       for (let i = 0; i < n; i++) {
         const p = points[i];
         const { radius, width, height } = nodes[i];
-        p.x = (down ? across[i] : along[i]) * scale;
-        p.y = (down ? along[i] : across[i]) * scale;
+        p.x = (down ? across[i] : along[i]) * zoom;
+        p.y = (down ? along[i] : across[i]) * zoom;
         symbols[i] = {
           left: p.x - radius,
           right: p.x + radius,
@@ -374,12 +333,6 @@ export function layoutWay(
           if (crossing(a, b, points[g], points[u])) sum += 170;
         }
       }
-      if (fit && sum < most) {
-        const places = new Map(
-          ids.map((id, i) => [id, { ...points[i], side: sides[i] }]),
-        );
-        sum += flawsOf(places, nodes, edges).length * 1000;
-      }
       return sum;
     };
 
@@ -441,104 +394,138 @@ export function layoutWay(
     return { state, along, best };
   }
 
-  let found:
-    | (WayLayout & {
-        cost: number;
-        faults: number;
-        mapFaults: number;
-        tooFar: number;
-      })
-    | undefined;
+  let found: (WayLayout & { cost: number }) | undefined;
+  const alternatives: (WayLayout & { cost: number })[] = [];
   const tried = new Set<string>();
-  let original: (WayLayout & { cost: number }) | undefined;
-  for (const fit of [false, true]) {
-    if (
-      found &&
-      (n > 14 ||
-        (found.mapFaults === 0 && found.faults === 0 && found.zoom >= 0.44))
-    )
-      break;
-    if (fit && found && n >= 5 && edges.length >= n && n <= 14) {
-      const alternative = denseWay(nodes, edges, area, original ?? found);
-      if (alternative) {
-        const layout = measured(alternative, nodes, area);
-        if (
-          layout.zoom >= 0.44 &&
-          flawsOf(layout.places, nodes, edges).length === 0 &&
-          flawsOf(displayedPlaces(layout), nodes, edges).length === 0
-        )
-          return layout;
-      }
-      // A dense way needs a different arrangement, not another expensive
-      // sweep of the same level layout. Keep the existing candidate visible
-      // to the geometry checks if no better one was found.
-      if (edges.length > n + 4) break;
-    }
-    tried.clear();
-    for (const most of [Infinity, 3, 2, 1])
-      for (const late of [false, true]) {
-        const early = levelsOf(ids, edges, late);
-        const level = most === Infinity ? early : spread(early, most);
-        const key = ids.map((id) => level.get(id)).join();
-        if (tried.has(key)) continue;
-        tried.add(key);
-        // From another start a long way finds another arrangement.
-        const { state, along, best } = [1, 0.5, 1.6]
-          .slice(
-            0,
-            fit || (most === Infinity && new Set(level.values()).size > 6)
-              ? 3
-              : 1,
+  for (const most of [Infinity, 3, 2, 1])
+    for (const late of [false, true]) {
+      const early = levelsOf(ids, edges, late);
+      const level = most === Infinity ? early : spread(early, most);
+      const key = ids.map((id) => level.get(id)).join();
+      if (tried.has(key)) continue;
+      tried.add(key);
+      // From another start a long way finds another arrangement.
+      const { state, along, best } = [1, 0.5, 1.6]
+        .slice(0, most === Infinity && new Set(level.values()).size > 6 ? 3 : 1)
+        .map((apart) => solve(level, apart))
+        .reduce((a, b) => (b.best < a.best ? b : a));
+      const places = new Map(
+        [...ids.keys()]
+          .sort(
+            (a, b) => along[a] - along[b] || state.across[a] - state.across[b],
           )
-          .map((apart) => solve(level, apart, fit))
-          .reduce((a, b) => (b.best < a.best ? b : a));
-        const places = new Map(
-          [...ids.keys()]
-            .sort(
-              (a, b) =>
-                along[a] - along[b] || state.across[a] - state.across[b],
-            )
-            .map((i) => [
-              ids[i],
-              {
-                x: down ? state.across[i] : along[i],
-                y: down ? along[i] : state.across[i],
-                side: state.sides[i],
-              },
-            ]),
-        );
-        const layout = grown(places);
-        const cost = best + (1 / layout.zoom - 1) * 900;
-        if (!original || cost < original.cost) original = { ...layout, cost };
-        const mapFaults = flawsOf(layout.places, nodes, edges).length;
-        const faults =
-          layout.zoom === 1
-            ? mapFaults
-            : flawsOf(displayedPlaces(layout), nodes, edges).length;
-        const tooFar = layout.zoom < 0.44 ? 1 : 0;
-        // Preserve the original full-size geometry guarantee as well as the
-        // displayed one. Among equally sound candidates, prefer the existing
-        // cost rule.
-        if (
-          !found ||
-          mapFaults < found.mapFaults ||
-          (mapFaults === found.mapFaults &&
-            (tooFar < found.tooFar ||
-              (tooFar === found.tooFar &&
-                (faults < found.faults ||
-                  (faults === found.faults && cost < found.cost)))))
-        )
-          found = { ...layout, cost, faults, mapFaults, tooFar };
-      }
+          .map((i) => [
+            ids[i],
+            {
+              x: down ? state.across[i] : along[i],
+              y: down ? along[i] : state.across[i],
+              side: state.sides[i],
+            },
+          ]),
+      );
+      const layout = grown(places);
+      const cost = best + (1 / layout.zoom - 1) * 900;
+      alternatives.push({ ...layout, cost });
+      if (!found || cost < found.cost) found = { ...layout, cost };
+    }
+  const { cost: _, ...layout } = found!;
+  if (sound(layout)) return layout;
+  if (edges.length < n || n < 5 || n > 14) return layout;
+  // The stable search already evaluated other level arrangements. Use a valid
+  // one before spending another scoring pass on alternate screen positions.
+  for (const { cost: _, ...candidate } of alternatives.sort(
+    (a, b) => a.cost - b.cost,
+  )) {
+    if (sound(candidate) && noWorse(candidate, layout)) return candidate;
   }
-  const {
-    cost: _,
-    faults: __,
-    mapFaults: ___,
-    tooFar: ____,
-    ...layout
-  } = found!;
+
+  // A candidate is a replacement only after its complete geometry has been
+  // checked in the actual frame. A failed search leaves the stable way intact.
+  const alternative = denseWay(nodes, edges, area, layout);
+  if (alternative) {
+    const candidate = measured(alternative, nodes, area);
+    if (sound(candidate) && noWorse(candidate, layout)) return candidate;
+  }
   return layout;
+
+  function sound(candidate: WayLayout) {
+    if (candidate.zoom < 0.44 || flawsOf(candidate.places, nodes, edges).length)
+      return false;
+    const displayed = displayedPlaces(candidate);
+    if (flawsOf(displayed, nodes, edges).length) return false;
+    const middle = {
+      x: candidate.middle.x * candidate.zoom,
+      y: candidate.middle.y * candidate.zoom,
+    };
+    for (const { id, radius, width, height } of nodes) {
+      const p = displayed.get(id)!;
+      const name = nameBox(p, p.side, radius, width, height);
+      if (
+        Math.min(name.left, p.x - radius) < middle.x - area.width / 2 ||
+        Math.max(name.right, p.x + radius) > middle.x + area.width / 2 ||
+        Math.min(name.top, p.y - radius) < middle.y - area.height / 2 ||
+        Math.max(name.bottom, p.y + radius) > middle.y + area.height / 2
+      )
+        return false;
+    }
+    return true;
+  }
+  function noWorse(candidate: WayLayout, baseline: WayLayout) {
+    const at = displayedPlaces(candidate),
+      before = displayedPlaces(baseline);
+    const countCrossings = (places: WayLayout["places"]) =>
+      edges.reduce(
+        (sum, e, i) =>
+          sum +
+          edges
+            .slice(i + 1)
+            .filter(
+              (o) =>
+                e.from !== o.from &&
+                e.from !== o.to &&
+                e.to !== o.from &&
+                e.to !== o.to &&
+                crossing(
+                  places.get(e.from)!,
+                  places.get(e.to)!,
+                  places.get(o.from)!,
+                  places.get(o.to)!,
+                ),
+            ).length,
+        0,
+      );
+    if (countCrossings(at) > countCrossings(before)) return false;
+    const covered = (places: WayLayout["places"]) =>
+      edges.reduce(
+        (sum, e) =>
+          sum +
+          [e.from, e.to].reduce((v, id) => {
+            const node = nodes[index.get(id)!],
+              p = places.get(id)!;
+            return (
+              v +
+              within(
+                places.get(e.from)!,
+                places.get(e.to)!,
+                nameBox(p, p.side, node.radius, node.width, node.height),
+              )
+            );
+          }, 0),
+        0,
+      );
+    if (covered(at) > covered(before)) return false;
+    return edges.every(({ from, to }) => {
+      const a = at.get(from)!,
+        b = at.get(to)!;
+      return (
+        (down ? b.y > a.y : b.x > a.x) &&
+        Math.hypot(b.x - a.x, b.y - a.y) -
+          nodes[index.get(from)!].radius -
+          nodes[index.get(to)!].radius >=
+          visible
+      );
+    });
+  }
 
   /** Larger, until every figure has its place too. */
   function grown(places: WayLayout["places"]) {
@@ -628,16 +615,25 @@ function measured(
   box.top = middle.top - top;
   box.bottom = middle.bottom + bottom;
   const margin = 5;
-  const zoom = Math.max(
-    0.2,
-    Math.min(
-      1,
-      (area.width - 2 * margin - left - right) /
-        Math.max(1, middle.right - middle.left),
-      (area.height - 2 * margin - top - bottom) /
-        Math.max(1, middle.bottom - middle.top),
-    ),
+  const rawZoom = Math.min(
+    1,
+    (area.width - 2 * margin - left - right) /
+      Math.max(1, middle.right - middle.left),
+    (area.height - 2 * margin - top - bottom) /
+      Math.max(1, middle.bottom - middle.top),
   );
+  if (rawZoom >= 0.2) {
+    return {
+      places,
+      box,
+      zoom: rawZoom,
+      middle: {
+        x: (middle.left + middle.right) / 2 + (right - left) / 2 / rawZoom,
+        y: (middle.top + middle.bottom) / 2 + (bottom - top) / 2 / rawZoom,
+      },
+    };
+  }
+  const zoom = 0.2;
   // Centre on the actual displayed extents. A name that is still inside
   // the outermost points at zoom 1 can project beyond them when zoomed out.
   let l = Infinity,
