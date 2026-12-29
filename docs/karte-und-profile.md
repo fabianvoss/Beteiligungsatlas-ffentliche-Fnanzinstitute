@@ -45,7 +45,7 @@ Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen 
 - `src/touch.ts` entscheidet, was ein Tipp trifft und welche Schaltflächen über der Karte liegen.
 - `src/picture.ts` ist der Ablauf: Es nimmt Eingaben an, führt Bildtakt und Übergänge, setzt aus allem das Einzelbild zusammen und sagt, wer einen Namen haben möchte.
 
-Was das Einzelbild enthält, steht in `src/frame.ts`, was eine Linie sagt, in `src/lines.ts`. Welche Linien und Nachbarn eine Ansicht zeigt, bestimmt `src/surroundings.ts`, wie breit ein Text ist, misst `src/lettering.ts`.
+Was das Einzelbild enthält, steht in `src/frame.ts`, was eine Linie sagt, in `src/lines.ts`. Welche Linien und Nachbarn eine Ansicht zeigt, bestimmt `src/surroundings.ts`, wie breit ein Text ist, misst `src/lettering.ts`. Wie groß ein Zeichen ist und wie viel Platz es mit seinem Namen darunter braucht, sagt `src/sizes.ts`, das keine Daten lädt.
 
 ### Himmel
 
