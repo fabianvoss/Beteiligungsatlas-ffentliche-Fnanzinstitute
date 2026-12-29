@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger und Kapitalstruktur",
-  "gaps": "KfW: eigene Beteiligungen nach #1 werden in P1 gesondert abgeglichen; Rentenbank und Länderabgleich folgen.",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen",
+  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; Aussagen zu TSI und AKA aus vor-/nachstichtaglichen Originalen als Kontext, nicht aktiv. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank und Länderabgleich folgen.",
   "sources": [
     {
       "id": "foerder-kfw-gesetz-2020",
@@ -47,6 +47,72 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "foerder-kfw-ipex-ja-2025",
+      "title": "KfW IPEX-Bank Management Report and Financial Statements 2025",
+      "publisher": "KfW IPEX-Bank GmbH",
+      "url": "https://www.kfw-ipex-bank.de/pdf/About-KfW-IPEX-Bank/Annual-Report/2025/KfW_IPEX-Bank_Lagebericht_und_Jahresabschluss_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-deg-ja-2025",
+      "title": "DEG Jahresabschluss / Lagebericht 2025",
+      "publisher": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH",
+      "url": "https://www.deginvest.de/DEG-Dokumente/Download-Center/DEG_JAB_2025_DE.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-capital-cg-2025",
+      "title": "Corporate Governance Bericht 2025",
+      "publisher": "KfW Capital GmbH & Co. KG",
+      "url": "https://www.kfw-capital.de/Dokumente/CorporateGovernanceBerichte/Corporate-Governance-Bericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-sec-2025",
+      "title": "KfW Annual Report on Form 18-K/A (2025)",
+      "publisher": "Kreditanstalt für Wiederaufbau · SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/821533/000119312526128380/d114871d18ka.htm",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-investorpraesentation-2026-09",
+      "title": "KfW Investor presentation, November 2026, Kapitalübersicht zum 30.09.2026",
+      "publisher": "Kreditanstalt für Wiederaufbau",
+      "url": "https://www.kfw.de/PDF/Investor-Relations/Pdf-Dokumente-Investor-Relations/KfW-Investor-Presentation.pdf",
+      "version": "2026-09-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-tsi-kfw-profil",
+      "title": "Gesellschafter & TSI Partner – KfW",
+      "publisher": "True Sale International GmbH",
+      "url": "https://www.true-sale-international.de/ueber-uns/tsi-partner/kfw",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -55,9 +121,7 @@
       "short": "Bund",
       "name": "Bundesrepublik Deutschland",
       "kind": "Bund",
-      "aliases": [
-        "Bundesrepublik"
-      ],
+      "aliases": ["Bundesrepublik"],
       "identity": [
         {
           "source": "foerder-kfw-he-2025",
@@ -73,9 +137,7 @@
       "short": "KfW",
       "name": "Kreditanstalt für Wiederaufbau",
       "kind": "Bank",
-      "aliases": [
-        "KfW Bankengruppe"
-      ],
+      "aliases": ["KfW Bankengruppe"],
       "identity": [
         {
           "source": "foerder-kfw-gesetz-2020",
@@ -183,6 +245,452 @@
           "location": "S. 288 (PDF-S. 288)",
           "extract": "Gemäß § 10 Absatz 1 KfW-Gesetz findet eine Gewinnausschüttung nicht statt.",
           "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "kfw-beteiligungsholding",
+      "short": "KfW Beteiligungsholding",
+      "name": "KfW Beteiligungsholding GmbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-ja-2025",
+          "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+          "extract": "KfW Beteiligungsholding GmbH, Frankfurt am Main1) · 100,0 · 2.888.975 · 571.630",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "KfW Beteiligungsholding GmbH, Frankfurt am Main1) · 100,0 · 2.888.975 · 571.630",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "KfW Beteiligungsholding GmbH, Frankfurt am Main1) · 100,0 · 2.888.975 · 571.630",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zwischenholding der KfW IPEX-Bank",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 90 (PDF-S. 90)",
+            "extract": "As shareholder, KfW Beteiligungsholding GmbH owns 100% of the share capital of KfW IPEX‑Bank.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 90 (PDF-S. 90)",
+            "extract": "KfW Beteiligungsholding GmbH is in turn a wholly owned subsidiary of KfW.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "rp-bmf-beteiligungsbericht-2025",
+          "location": "S. 86 (PDF-S. 88) · Wesentliche Beteiligungen (Stand: 31.12.2024)",
+          "extract": "KfW Beteiligungsholding GmbH, Bonn · 100,00 · 325.000,00 · 3.088.920,77",
+          "asOf": "2024-12-31"
+        }
+      ]
+    },
+    {
+      "id": "kfw-ipex-bank",
+      "short": "KfW IPEX-Bank",
+      "name": "KfW IPEX-Bank GmbH",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 333 (PDF-S. 333) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW IPEX-Bank GmbH · Frankfurt am Main",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 333 (PDF-S. 333) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank GmbH · Frankfurt am Main",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 333 (PDF-S. 333) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank GmbH · Frankfurt am Main",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Export- und Projektfinanzierungen; rechtlich selbstständige Bank",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 155 (PDF-S. 155) · Konzernstruktur",
+            "extract": "In der KfW IPEX-Bank sind alle weltweiten Kreditgeschäfte in der Export- und Projektfinanzierung gebündelt, die nicht zu den Förderaktivitäten der KfW zählen, sondern dem Wettbewerb im Finanzdienstleistungssektor unterliegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "110000000000",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 53 (PDF-S. 53)",
+            "extract": "subscribed capital · 1,100,000 · 1,100,000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 11 (PDF-S. 11)",
+            "extract": "Subscribed capital consisted solely of the bank’s share capital.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-ipex-bank-asia",
+      "short": "IPEX Asia",
+      "name": "KfW IPEX-Bank Asia Ltd.",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 332 (PDF-S. 332) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW IPEX-Bank Asia Ltd. · Singapur, Singapur · 100,0 · SGD · 1,51 · 19.980 · 1.864",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Ltd.",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 332 (PDF-S. 332) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank Asia Ltd. · Singapur, Singapur · 100,0 · SGD · 1,51 · 19.980 · 1.864",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Singapur",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 332 (PDF-S. 332) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank Asia Ltd. · Singapur, Singapur · 100,0 · SGD · 1,51 · 19.980 · 1.864",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Merchant Bank in Singapur",
+        "evidence": [
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 24 · Corporate Background",
+            "extract": "In 2022, KfW IPEX-Bank Asia Ltd., a wholly-owned subsidiary of KfW IPEX-Bank, commenced its business activities in Singapore with a share capital of SGD 16.5 million under a merchant bank license issued by the Monetary Authority of Singapore (MAS).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-kfw-sec-2025",
+          "location": "S. 24 · Corporate Background",
+          "extract": "In 2022, KfW IPEX-Bank Asia Ltd., a wholly-owned subsidiary of KfW IPEX-Bank, commenced its business activities in Singapore with a share capital of SGD 16.5 million under a merchant bank license issued by the Monetary Authority of Singapore (MAS).",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "deg",
+      "short": "DEG",
+      "name": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH",
+      "kind": "Bank",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-ja-2025",
+          "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+          "extract": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH, Köln1) · 100,0 · 2.561.669 · –17.344",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH, Köln1) · 100,0 · 2.561.669 · –17.344",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH, Köln1) · 100,0 · 2.561.669 · –17.344",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentliche Entwicklungsfinanzierung; Kreditinstitut im Sinne des § 1 Abs. 1 KWG",
+        "evidence": [
+          {
+            "source": "foerder-deg-ja-2025",
+            "location": "S. 9 (PDF-S. 9)",
+            "extract": "Zweck der Gesellschaft ist die Förderung der Entwicklungszusammenarbeit.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-deg-ja-2025",
+            "location": "S. 9 (PDF-S. 9)",
+            "extract": "Die DEG ist ein Kreditinstitut im Sinne des § 1 Absatz 1 Kreditwesengesetz (KWG).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "75000000000",
+        "evidence": [
+          {
+            "source": "foerder-deg-ja-2025",
+            "location": "S. 25 (PDF-S. 25)",
+            "extract": "Es setzt sich zusammen aus dem gezeichneten Kapital (Stammkapital) von 750 Mio. EUR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "foerder-deg-ja-2025",
+            "location": "S. 25 (PDF-S. 25)",
+            "extract": "Es setzt sich zusammen aus dem gezeichneten Kapital (Stammkapital) von 750 Mio. EUR",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-capital",
+      "short": "KfW Capital",
+      "name": "KfW Capital GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-ja-2025",
+          "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+          "extract": "KfW Capital GmbH & Co. KG, Frankfurt am Main1) · 100,0 · 1.117.101 · 0",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "KfW Capital ist in der Rechtsform einer GmbH & Co. KG eine rechtlich selbstständige hundertprozentige Tochtergesellschaft der KfW, welche die einzige Kommanditistin ist.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "KfW Capital GmbH & Co. KG, Frankfurt am Main1) · 100,0 · 1.117.101 · 0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungsfinanzierung im inländischen Fördergeschäft; mittleres Wertpapierinstitut nach WpIG",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 156 (PDF-S. 156) · Konzernstruktur",
+            "extract": "KfW Capital, vertreten durch die KfW Capital Verwaltungs GmbH, verantwortet die Beteiligungsfinanzierung im Rahmen des inländischen Fördergeschäfts.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "KfW Capital ist ein mittleres Wertpapierinstitut im Sinne des Wertpapierinstitutsgesetzes („WpIG“) und als solches entsprechend beaufsichtigt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "rp-bmf-beteiligungsbericht-2025",
+          "location": "S. 86 (PDF-S. 88) · Wesentliche Beteiligungen (Stand: 31.12.2024)",
+          "extract": "KfW Capital GmbH & Co. KG, Frankfurt/Main · 100,00 · 1.000,00 · 1.449.064,00",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 156 (PDF-S. 156) · Konzernstruktur",
+          "extract": "Neben dem eigenen Marktgeschäft im eigenen Risiko verwaltet KfW Capital treuhänderisch Mittel des Bundes.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "kfw-capital-verwaltung",
+      "short": "KfW Capital Verwaltung",
+      "name": "KfW Capital Verwaltungs GmbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 334 (PDF-S. 334) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW Capital Verwaltungs GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 42 · 1",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "Komplementärin von KfW Capital ist die KfW Capital Verwaltungs GmbH („Verwaltungs GmbH“), welche – ohne Einlage und Kapitalanteil – die Geschäftsführungs- und Haftungsfunktion von KfW Capital übernimmt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 334 (PDF-S. 334) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW Capital Verwaltungs GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 42 · 1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Komplementärin ohne Einlage oder Kapitalanteil",
+        "evidence": [
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "Komplementärin von KfW Capital ist die KfW Capital Verwaltungs GmbH („Verwaltungs GmbH“), welche – ohne Einlage und Kapitalanteil – die Geschäftsführungs- und Haftungsfunktion von KfW Capital übernimmt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "rp-bmf-beteiligungsbericht-2025",
+          "location": "S. 86 (PDF-S. 88) · Wesentliche Beteiligungen (Stand: 31.12.2024)",
+          "extract": "KfW Capital Verwaltungs GmbH, Frankfurt/Main · 100,00 · 25,00 · 68,00",
+          "asOf": "2024-12-31"
+        }
+      ]
+    },
+    {
+      "id": "true-sale-international",
+      "short": "TSI",
+      "name": "True Sale International GmbH",
+      "kind": "Gesellschaft",
+      "aliases": [],
+      "identity": [
+        {
+          "source": "helaba-bericht-2025",
+          "location": "S. 111 (PDF-S. 111) · Anteilsbesitzliste, Nr. 232",
+          "extract": "True Sale International GmbH, Frankfurt am Main · 8,33 · 8,33 · 4,6 · 21 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 111 (PDF-S. 111) · Anteilsbesitzliste, Nr. 232",
+            "extract": "True Sale International GmbH, Frankfurt am Main · 8,33 · 8,33 · 4,6 · 21 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 111 (PDF-S. 111) · Anteilsbesitzliste, Nr. 232",
+            "extract": "True Sale International GmbH, Frankfurt am Main · 8,33 · 8,33 · 4,6 · 21 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "rp-bmf-beteiligungsbericht-2025",
+          "location": "S. 86 (PDF-S. 88) · Wesentliche Beteiligungen (Stand: 31.12.2024)",
+          "extract": "True Sale International GmbH (TSI), Frankfurt/Main · 7,69 · 150,00 · 2.048,31",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-kfw-investorpraesentation-2026-09",
+          "location": "PDF-S. 47 · Capital shares as of 30 September 2026 (Transkription)",
+          "extract": "True Sale International GmbH (TSI) · 7.7%",
+          "asOf": "2026-09-30"
         }
       ]
     }
@@ -419,8 +927,16 @@
           }
         ]
       },
-      "quote": {
-        "value": 244,
+      "context": [
+        {
+          "source": "foerder-kfw-he-2025",
+          "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+          "extract": "Land Baden-Württemberg · 91.311.948,63 · 2,44",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "note": {
+        "value": "Die Tabelle druckt 2,44 %; der gleichzeitig angegebene centgenaue Anteil von 91.311.948,63 EUR an 3.750.000.000 EUR ergibt gerundet 2,43 %. Die exakten Beträge bleiben Rechengrundlage; keine künstliche Rundungssumme.",
         "evidence": [
           {
             "source": "foerder-kfw-he-2025",
@@ -946,6 +1462,284 @@
           }
         ]
       }
+    },
+    {
+      "id": "kfw-kfw-beteiligungsholding",
+      "source": "kfw",
+      "target": "kfw-beteiligungsholding",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "KfW Beteiligungsholding GmbH, Frankfurt am Main1) · 100,0 · 2.888.975 · 571.630",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "Die Anteilsbesitzliste zeigt die wesentlichen und direkten Beteiligungen mit einem Kapitalanteil größer als 20 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 90 (PDF-S. 90)",
+            "extract": "KfW Beteiligungsholding GmbH is in turn a wholly owned subsidiary of KfW.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-beteiligungsholding-kfw-ipex-bank",
+      "source": "kfw-beteiligungsholding",
+      "target": "kfw-ipex-bank",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 333 (PDF-S. 333) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 3.529.335 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ipex-ja-2025",
+            "location": "S. 90 (PDF-S. 90)",
+            "extract": "As shareholder, KfW Beteiligungsholding GmbH owns 100% of the share capital of KfW IPEX‑Bank.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-ipex-bank-kfw-ipex-bank-asia",
+      "source": "kfw-ipex-bank",
+      "target": "kfw-ipex-bank-asia",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 332 (PDF-S. 332) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW IPEX-Bank Asia Ltd. · Singapur, Singapur · 100,0 · SGD · 1,51 · 19.980 · 1.864",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-sec-2025",
+            "location": "S. 24 · Corporate Background",
+            "extract": "In 2022, KfW IPEX-Bank Asia Ltd., a wholly-owned subsidiary of KfW IPEX-Bank, commenced its business activities in Singapore with a share capital of SGD 16.5 million under a merchant bank license issued by the Monetary Authority of Singapore (MAS).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-deg",
+      "source": "kfw",
+      "target": "deg",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "DEG – Deutsche Investitions- und Entwicklungsgesellschaft mbH, Köln1) · 100,0 · 2.561.669 · –17.344",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "Die Anteilsbesitzliste zeigt die wesentlichen und direkten Beteiligungen mit einem Kapitalanteil größer als 20 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-deg-ja-2025",
+            "location": "S. 9 (PDF-S. 9)",
+            "extract": "Alleinige Gesellschafterin der DEG ist die KfW.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-kfw-capital",
+      "source": "kfw",
+      "target": "kfw-capital",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "KfW Capital GmbH & Co. KG, Frankfurt am Main1) · 100,0 · 1.117.101 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "Die Anteilsbesitzliste zeigt die wesentlichen und direkten Beteiligungen mit einem Kapitalanteil größer als 20 %.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "KfW Capital ist in der Rechtsform einer GmbH & Co. KG eine rechtlich selbstständige hundertprozentige Tochtergesellschaft der KfW, welche die einzige Kommanditistin ist.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-capital-kfw-capital-verwaltung",
+      "source": "kfw-capital",
+      "target": "kfw-capital-verwaltung",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "S. 334 (PDF-S. 334) · Liste des Anteilsbesitzes zum 31.12.2025",
+            "extract": "KfW Capital Verwaltungs GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 42 · 1",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "KfW Capital ist Alleingesellschafterin der Verwaltungs GmbH.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-capital-verwaltung-kfw-capital",
+      "source": "kfw-capital-verwaltung",
+      "target": "kfw-capital",
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": [
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "Komplementärin von KfW Capital ist die KfW Capital Verwaltungs GmbH („Verwaltungs GmbH“), welche – ohne Einlage und Kapitalanteil – die Geschäftsführungs- und Haftungsfunktion von KfW Capital übernimmt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Keine Einlage und kein Kapitalanteil: rein organisatorische/haftungsrechtliche Rolle, kein zweiter Kapitalpfad.",
+        "evidence": [
+          {
+            "source": "foerder-kfw-capital-cg-2025",
+            "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+            "extract": "Komplementärin von KfW Capital ist die KfW Capital Verwaltungs GmbH („Verwaltungs GmbH“), welche – ohne Einlage und Kapitalanteil – die Geschäftsführungs- und Haftungsfunktion von KfW Capital übernimmt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-tbg-technologie-beteiligung",
+      "source": "kfw",
+      "target": "tbg-technologie-beteiligung",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "tbg Technologie-Beteiligungsgesellschaft mbH, Bonn1) · 100,0 · 81.761 · 3.411",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-kfw-ja-2025",
+            "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+            "extract": "Die Anteilsbesitzliste zeigt die wesentlichen und direkten Beteiligungen mit einem Kapitalanteil größer als 20 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-true-sale-international",
+      "source": "helaba",
+      "target": "true-sale-international",
+      "quote": {
+        "value": 833,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 111 (PDF-S. 111) · Anteilsbesitzliste, Nr. 232",
+            "extract": "True Sale International GmbH, Frankfurt am Main · 8,33 · 8,33 · 4,6 · 21 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hcob-true-sale-international",
+      "source": "hcob",
+      "target": "true-sale-international",
+      "quote": {
+        "value": 769,
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Beteiligungen, Nr. 23",
+            "extract": "True Sale International GmbH, Frankfurt am Main · 7,69 · 7,69 · EUR · 4.557.263,23 · 21.400,84",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 275 (PDF-S. 275) · Anhang 2025 · Sonstige Angaben",
+            "extract": "Die folgende Aufstellung enthält Angaben zu den Unternehmen, gegenüber denen die Hamburg Commercial Bank AG unmittelbar oder mittelbar eine Beteiligung hält:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kfw-true-sale-international",
+      "source": "kfw",
+      "target": "true-sale-international",
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "context": [
+        {
+          "source": "rp-bmf-beteiligungsbericht-2025",
+          "location": "S. 86 (PDF-S. 88) · Wesentliche Beteiligungen (Stand: 31.12.2024)",
+          "extract": "True Sale International GmbH (TSI), Frankfurt/Main · 7,69 · 150,00 · 2.048,31",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-kfw-investorpraesentation-2026-09",
+          "location": "PDF-S. 47 · Capital shares as of 30 September 2026 (Transkription)",
+          "extract": "True Sale International GmbH (TSI) · 7.7%",
+          "asOf": "2026-09-30"
+        },
+        {
+          "source": "foerder-tsi-kfw-profil",
+          "location": "Gesellschafter & TSI Partner",
+          "extract": "KfW"
+        }
+      ],
+      "open": "2024 7,69 %; 2026-09-30 7,7 %. Daten der Investorpräsentation mit Stichtag 31.12.2025 nur als veralteter Suchindex, Original inzwischen November 2026; daher direkte stichtagsbezogene Beteiligung noch offen."
+    },
+    {
+      "id": "kfw-ipex-bank-aka",
+      "source": "kfw-ipex-bank",
+      "target": "aka",
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "context": [
+        {
+          "source": "foerder-kfw-investorpraesentation-2026-09",
+          "location": "PDF-S. 47 · Capital shares as of 30 September 2026 (Transkription)",
+          "extract": "AKA Ausfuhrkredit GmbH · 0.21%",
+          "asOf": "2026-09-30"
+        }
+      ],
+      "open": "KfW-Investorpräsentation 30.09.2026 zeigt AKA 0,21 % unterhalb IPEX; Suchindex April 2026 weist auf 31.12.2025, Original inzwischen ausgetauscht, keine stichtagsbezogene Aktivierung ohne unverändertes Original."
     }
   ],
   "coverage": [
@@ -993,6 +1787,83 @@
           "source": "foerder-kfw-he-2025",
           "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
           "extract": "Insgesamt · 3.750.000.000,00 · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bund",
+      "group": "KfW und relevante eigene Beteiligungen",
+      "relationship": "Rechtsträger, unmittelbare und mittelbare Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "KfW Jahresabschluss 2025 PDF-S. 15; Finanzbericht 2025 PDF-S. 331–334, eigene IPEX-, DEG- und KfW-Capital-Berichte, strategische Beteiligungsliste",
+      "reason": "KfW Beteiligungsholding und nachgeordnete Banken IPEX und IPEX Asia, DEG, KfW Capital und dessen Komplementärin, bereits erfasste tbg sowie TSI (unmittelbare Helaba-/HCOB-Quoten) nach #1 berücksichtigt. Bloße Projekttöchter, Fördernehmer, nicht einschlägige Portfoliobeteiligungen und operative Dienstleister ausgelassen. Einzelne Nominalbeträge und stichtagsbezogene direkte KfW→TSI bzw. IPEX→AKA offen; keine Herleitung aus Konzernbeträgen.",
+      "institutions": [
+        "kfw",
+        "kfw-beteiligungsholding",
+        "kfw-ipex-bank",
+        "kfw-ipex-bank-asia",
+        "deg",
+        "kfw-capital",
+        "kfw-capital-verwaltung",
+        "tbg-technologie-beteiligung",
+        "true-sale-international",
+        "aka"
+      ],
+      "evidence": [
+        {
+          "source": "foerder-kfw-ja-2025",
+          "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+          "extract": "Die Anteilsbesitzliste zeigt die wesentlichen und direkten Beteiligungen mit einem Kapitalanteil größer als 20 %.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 333 (PDF-S. 333) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW IPEX-Bank GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 3.529.335 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 332 (PDF-S. 332) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW IPEX-Bank Asia Ltd. · Singapur, Singapur · 100,0 · SGD · 1,51 · 19.980 · 1.864",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 334 (PDF-S. 334) · Liste des Anteilsbesitzes zum 31.12.2025",
+          "extract": "KfW Capital Verwaltungs GmbH · Frankfurt am Main · 100,0 · EUR · 1,00 · 42 · 1",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-capital-cg-2025",
+          "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+          "extract": "KfW Capital ist in der Rechtsform einer GmbH & Co. KG eine rechtlich selbstständige hundertprozentige Tochtergesellschaft der KfW, welche die einzige Kommanditistin ist.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-capital-cg-2025",
+          "location": "S. 2 (PDF-S. 2) · Corporate Governance Bericht",
+          "extract": "Komplementärin von KfW Capital ist die KfW Capital Verwaltungs GmbH („Verwaltungs GmbH“), welche – ohne Einlage und Kapitalanteil – die Geschäftsführungs- und Haftungsfunktion von KfW Capital übernimmt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-ja-2025",
+          "location": "S. 15 (PDF-S. 15) · 8) Angaben zum Anteilsbesitz",
+          "extract": "tbg Technologie-Beteiligungsgesellschaft mbH, Bonn1) · 100,0 · 81.761 · 3.411",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-bericht-2025",
+          "location": "S. 111 (PDF-S. 111) · Anteilsbesitzliste, Nr. 232",
+          "extract": "True Sale International GmbH, Frankfurt am Main · 8,33 · 8,33 · 4,6 · 21 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Beteiligungen, Nr. 23",
+          "extract": "True Sale International GmbH, Frankfurt am Main · 7,69 · 7,69 · EUR · 4.557.263,23 · 21.400,84",
           "asOf": "2025-12-31"
         }
       ]
