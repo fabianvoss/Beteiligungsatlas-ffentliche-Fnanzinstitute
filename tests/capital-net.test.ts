@@ -56,23 +56,29 @@ test("Das Netz um eine Institution endet bei den Eigentümern am Ende der Kette 
 });
 
 test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
-  const { capitalNet } = loadAtlas(
+  const { capitalNet, assetsNet } = loadAtlas(
     snapshotOf([
       ["A", "B", "50/100"],
       ["C", "B", "10/100"],
+      ["D", "E", "447/10000"],
     ]),
   );
   const none = { above: [], below: [] };
   assert.deepEqual(capitalNet("B").skipped, none);
   assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
-  // Kusel has no through-chain but holds 4.47% of S-International Saar Pfalz.
-  const kusel = atlas.capitalNet("ksk-kusel");
-  assert.deepEqual(totals(kusel), {
-    "ksk-kusel > s-international-saar-pfalz": 447,
-  });
-  assert.deepEqual(kusel.skipped, none);
-  assert.deepEqual(atlas.assetsNet("ksk-kusel").supported, []);
-  assert.equal(kusel.differs, false);
+  // A standalone direct holding has no through-chain. Kusel now also has a
+  // belegter SVRP-Anteil; the absence of a chain is a separate synthetic case.
+  const direct = capitalNet("D");
+  assert.deepEqual(totals(direct), { "D > E": 447 });
+  assert.deepEqual(direct.skipped, none);
+  assert.deepEqual(assetsNet("D").supported, []);
+  assert.equal(direct.differs, false);
+  assert.equal(
+    totals(atlas.capitalNet("ksk-kusel"))[
+      "ksk-kusel > s-international-saar-pfalz"
+    ],
+    447,
+  );
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
@@ -462,6 +468,9 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     below: [
       "ao-beteiligungsgesellschaft",
       "norddeutsche-gesellschaft-vermoegensanlagen",
+      "consal",
+      "deutsche-assistance-service",
+      "assistance-partner",
     ],
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
@@ -471,22 +480,57 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     ni: 1900,
     svn: 900,
   });
-  assert.deepEqual(owners("deutsche-rueck"), {
-    [brandkasse]: 2029,
-    "ostfriesische-landschaft": 58,
-    "sv-gebaeude": 2000,
-    svn: 29,
+  // Die ursprünglichen VGH-Wege bleiben auch nach Aufnahme weiterer
+  // DR-Direktaktionäre und der Provinzial-Halter belegbar.
+  const dr = owners("deutsche-rueck");
+  assert.equal(dr[brandkasse], 2029);
+  assert.equal(dr["ostfriesische-landschaft"], 58);
+  assert.equal(dr["sv-gebaeude"], 2000);
+  assert.equal(dr.svn, 29);
+  assert.equal(dr.bgv, 250);
+  assert.equal(dr.svwl, 557);
+  assert.equal(dr.sgvsh, 258);
+  // Die gesamte Vermögensrechnung über zusätzliche BW/Sachsen- und
+  // Provinzial-Pfade hat keinen fixen alten Endpunktbestand mehr.
+  const direct = atlas.profile("deutsche-rueck").structure.rows;
+  assert.equal(
+    direct.reduce((sum, r) => sum + (r.bp ?? 0), 0),
+    9635,
+  );
+  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+    above: [],
+    below: [
+      "siz",
+      "consal",
+      "deutsche-assistance-service",
+      "assistance-partner",
+    ],
   });
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
 });
 
-test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
+test("Jeder Versicherer ist als solcher gekennzeichnet; aktive Rückversicherer auch als Holding", () => {
+  // Benannte und primär belegte Ausnahmen von der bloßen Namensheuristik.
+  const actualInsurers = new Set([
+    "provinzial-holding",
+    "sv-holding-stuttgart",
+    "bgv-versicherung",
+    "badische-rechtsschutzversicherung",
+    "andsafe",
+    "skp-re", // Rückversicherer laut SVL GB 2025 und SKP eigenem Bericht
+  ]);
+  const nonInsurers = new Set(["s-vm"]); // gemeinsamer IT-Versicherungsmanager, kein Versicherer
   for (const { id } of atlas.graph.institutions) {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
-      /versicherung|brandkasse|pensionskasse|pojišťovna/i.test(name ?? "") &&
-        !/gesellschaft|holding/i.test(name ?? ""),
+      actualInsurers.has(id) ||
+        (!nonInsurers.has(id) &&
+          /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
+            name ?? "",
+          ) &&
+          !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
+            name ?? "",
+          )),
       id,
     );
   }

@@ -30,7 +30,14 @@ test("Ohne belegten Sitz bleibt das Land leer", () => {
 });
 
 test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
-  const abroad = new Set(["Prag", "Luxemburg-Findel", "Zürich"]);
+  const abroad = new Set([
+    "Prag",
+    "Luxemburg-Findel",
+    "Luxemburg",
+    "Zürich",
+    "Bertrange",
+    "Linz",
+  ]);
   const missing = atlas.graph.institutions.flatMap(({ id }) => {
     const seats = atlas.profile(id).seats?.value?.split(/, | und /) ?? [];
     const expected = seats.filter((seat) => !abroad.has(seat)).length;

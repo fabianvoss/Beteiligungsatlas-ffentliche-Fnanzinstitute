@@ -189,7 +189,7 @@ async function open({ width, height, count }: Survey) {
         const calculated = !!sight;
         const shown = { recorded, focus: id, own, calculated, foot };
         rest(() => picture.show(shown, "home"));
-        const at = `${short.get(id)}, ${view}: `;
+        const at = `${short.get(id)} (${id}), ${view}: `;
         found.push(...flaws(foot).map((flaw) => at + flaw));
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
         const members = new Set(own.flatMap((l) => [l.source, l.target]));

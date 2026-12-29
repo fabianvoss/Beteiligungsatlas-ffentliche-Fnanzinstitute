@@ -133,7 +133,15 @@ test("Beim SVN stehen seine Sparkassen, nicht deren Kommunen", () => {
   );
   for (const s of owners)
     assert.equal(s.share.total.bp, quotes[s.source] ?? null, s.source);
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+    above: [],
+    below: [
+      "siz",
+      "consal",
+      "deutsche-assistance-service",
+      "assistance-partner",
+    ],
+  });
   assert.equal(totals("svn")["svn > nordlb"], 888);
 });
 
@@ -146,6 +154,7 @@ const holdings = [
   "oldenburgische-landesbrandkasse",
   "ostfriesische-brandkasse",
   "provinzial-leben-hannover",
+  "siz-service", // über SIZ, dessen Anteil offen bleibt
 ];
 const targets = (id: string) =>
   atlas
@@ -165,7 +174,23 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
     167,
   );
   assert.equal(net["sparkasse-hannover > ostfriesische-brandkasse"], 417);
-  assert.deepEqual(targets("sparkasse-hannover"), [...holdings, "svn"].sort());
+  assert.deepEqual(
+    targets("sparkasse-hannover"),
+    [...holdings, "svn", "neue-leben-pensionskasse", "nsl-leasing-kg"].sort(),
+  );
+  assert.equal(
+    atlas.relationship("sparkasse-hannover-neue-leben-pensionskasse").bp,
+    null,
+  );
+  // Die neuen eigenen bzw. mittelbaren Beteiligungen haben getrennte Nachweise.
+  assert.equal(
+    atlas.capitalShare("sparkasse-hannover", "nsl-leasing-kg").direct.bp,
+    5230,
+  );
+  assert.equal(
+    atlas.capitalShare("sparkasse-hannover", "siz-service").total.state,
+    "offen",
+  );
   // The value counts every way behind the SVN, also over the NORD/LB.
   assert.equal(
     net["sparkasse-hannover > lbs-nordwest"],
@@ -178,6 +203,10 @@ test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
   // 1,22 % + 1,22 % + die Hälfte von 6,56 %
   assert.equal(net["landkreis-osnabrueck > svn"], 572);
   assert.equal(net["landkreis-osnabrueck > nordlb"], 51);
+  assert.equal(
+    atlas.capitalShare("landkreis-osnabrueck", "siz-service").total.state,
+    "offen",
+  );
   assert.deepEqual(
     targets("landkreis-osnabrueck"),
     [
@@ -194,12 +223,13 @@ test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () =
   const listed = atlas
     .capitalChains("sparkasse-hannover")
     .investments.map((p) => p.id);
-  for (const id of ["voev-rueck", "deutsche-rueck", "nordlb-luxembourg"]) {
+  for (const id of ["deutsche-rueck", "nordlb-luxembourg"]) {
     assert.ok(!targets("sparkasse-hannover").includes(id), id);
     assert.ok(listed.includes(id), id);
   }
-  // The SVN's own net is unchanged.
-  assert.ok(targets("svn").includes("voev-rueck"));
+  // Nominale Haftung bei der VöV Rück erzeugt keine mittelbare Kapitalbeteiligung.
+  assert.ok(!listed.includes("voev-rueck"));
+  assert.ok(!targets("svn").includes("voev-rueck"));
 });
 
 test("Von der Kommune über Zweckverband, Sparkasse und SVN bis zur NORD/LB", () => {

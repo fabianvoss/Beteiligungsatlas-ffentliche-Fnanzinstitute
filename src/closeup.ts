@@ -324,6 +324,34 @@ export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {
       needs.set(node, need(node));
   }
   const ids = [...places.keys()];
+  if (
+    typeof window !== "undefined" &&
+    Reflect.get(window, "__atlasDiagnosticClosest")
+  ) {
+    const idOf = new Map(nodes.map((n, i) => [n, ids[i]]));
+    const limiting = nodes
+      .flatMap((a) =>
+        a.near
+          .map((b) => ({
+            a: idOf.get(a)!,
+            b: idOf.get(b)!,
+            scale: between(a, a.side, b, b.side),
+            aBody: bodies.get(idOf.get(a)!),
+            bBody: bodies.get(idOf.get(b)!),
+            aSide: a.side,
+            bSide: b.side,
+            aPosition: a.p,
+            bPosition: b.p,
+          }))
+          .filter((pair) => pair.a < pair.b),
+      )
+      .sort((a, b) => b.scale - a.scale)
+      .slice(0, 8);
+    console.log(
+      "ATLAS_CLOSEUP_LIMIT " +
+        JSON.stringify({ count: ids.length, k, limiting }),
+    );
+  }
   return {
     k,
     sides: new Map(nodes.map((n, i) => [ids[i], n.side])),

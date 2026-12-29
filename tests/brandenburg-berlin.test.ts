@@ -117,16 +117,20 @@ test("Feuersozietät, neue leben und die Gesellschafterlisten sind verknüpft", 
     ["bsk1818", "deutsche-factoring-bank", 1200],
     ["bg-sparkassen-brandenburg", "mbg-berlin-brandenburg", null],
     ["feuersozietaet-bb", "mbg-berlin-brandenburg", 89],
-    ["feuersozietaet-bb", "voev-rueck", 192],
-    ["vkb", "voev-rueck", 1782],
   ] as const) {
     const r = link(source, target);
     assert.equal(r.bp, bp, r.id);
     assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
   }
-  assert.equal(
-    link("vkb", "voev-rueck").combined?.value,
-    "zugerechnete Anteile",
+  for (const id of ["feuersozietaet-bb", "vkb"]) {
+    const r = link(id, "voev-rueck");
+    assert.deepEqual(r.kinds, ["Mitgliedschaft"]);
+    assert.equal(r.bp, null);
+    assert.equal(r.combined, undefined);
+  }
+  assert.match(
+    link("vkb", "voev-rueck").note?.value ?? "",
+    /0,25 % unmittelbar; 17,82 % für die Gruppe/,
   );
 });
 

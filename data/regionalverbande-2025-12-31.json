@@ -73,7 +73,7 @@
       "id": "svrp-satzung",
       "title": "Satzung des Sparkassenverbandes Rheinland-Pfalz",
       "publisher": "Sparkassenverband Rheinland-Pfalz",
-      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/dateien/200101_Satzung_SVRP_von_2019.pdf",
+      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/Home/Dateien/Verband/Verbandstruktur/200101-satzung-svrp-von-2019.pdf",
       "version": "2019-12-17",
       "published": null,
       "retrieved": "2026-12-21",
@@ -595,6 +595,34 @@
             "source": "gmbhg-stammkapital",
             "location": "§ 5 Abs. 3",
             "extract": "Die Summe der Nennbeträge aller Geschäftsanteile muss mit dem Stammkapital übereinstimmen."
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Neuhardenberg",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -674,7 +702,7 @@
           "extract": "Sparkassenverband Rheinland-Pfalz"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "context": [],
       "aliases": [],
       "form": {
@@ -1043,6 +1071,27 @@
             "source": "svrp-ksk-kusel-2025",
             "location": "Lagebericht · S. 28 · 1. Grundlagen",
             "extract": "Sie ist Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 286,
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Anhang, S. 11 (PDF-S. 15)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 2,86",
             "asOf": "2025-12-31"
           }
         ]

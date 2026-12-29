@@ -1,0 +1,359 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-29",
+  "basis": "DSGV-Rangliste 2025, alle 50 SVBW-Institute; Abgleich mit Verbandsliste.",
+  "sources": ["bw-dsgv-2025", "bw-svbw-mitglieder"],
+  "entries": [
+    {
+      "id": "sparkasse-pforzheim-calw",
+      "rank": 8,
+      "name": "Sparkasse Pforzheim Calw",
+      "seat": "Pforzheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-heilbronn",
+      "rank": 17,
+      "name": "Kreissparkasse Heilbronn",
+      "seat": "Heilbronn/N.",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-ludwigsburg",
+      "rank": 18,
+      "name": "Kreissparkasse Ludwigsburg",
+      "seat": "Ludwigsburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "rank": 21,
+      "name": "Kreissparkasse Esslingen-Nürtingen",
+      "seat": "Esslingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-karlsruhe",
+      "rank": 25,
+      "name": "Sparkasse Karlsruhe",
+      "seat": "Karlsruhe",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-boeblingen",
+      "rank": 26,
+      "name": "Kreissparkasse Böblingen",
+      "seat": "Böblingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-waiblingen",
+      "rank": 30,
+      "name": "Kreissparkasse Waiblingen",
+      "seat": "Waiblingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-freiburg-noerdlicher-breisgau",
+      "rank": 39,
+      "name": "Sparkasse Freiburg-Nördlicher Breisgau",
+      "seat": "Freiburg i. Br.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-heidelberg",
+      "rank": 40,
+      "name": "Sparkasse Heidelberg",
+      "seat": "Heidelberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-ulm",
+      "rank": 54,
+      "name": "Sparkasse Ulm",
+      "seat": "Ulm",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-biberach",
+      "rank": 58,
+      "name": "Kreissparkasse Biberach",
+      "seat": "Biberach/Riss",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-tuebingen",
+      "rank": 59,
+      "name": "Kreissparkasse Tübingen",
+      "seat": "Tübingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-ostalb",
+      "rank": 60,
+      "name": "Kreissparkasse Ostalb",
+      "seat": "Aalen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-goeppingen",
+      "rank": 64,
+      "name": "Kreissparkasse Göppingen",
+      "seat": "Göppingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-reutlingen",
+      "rank": 67,
+      "name": "Kreissparkasse Reutlingen",
+      "seat": "Reutlingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-ravensburg",
+      "rank": 77,
+      "name": "Kreissparkasse Ravensburg",
+      "seat": "Ravensburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rhein-neckar-nord",
+      "rank": 81,
+      "name": "Sparkasse Rhein Neckar Nord",
+      "seat": "Mannheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-offenburg-ortenau",
+      "rank": 86,
+      "name": "Sparkasse Offenburg/Ortenau",
+      "seat": "Offenburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bodensee",
+      "rank": 91,
+      "name": "Sparkasse Bodensee",
+      "seat": "Friedrichshafen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-kraichgau",
+      "rank": 100,
+      "name": "Sparkasse Kraichgau",
+      "seat": "Bruchsal",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-schwarzwald-baar",
+      "rank": 105,
+      "name": "Sparkasse Schwarzwald-Baar",
+      "seat": "Villingen-Schwenningen",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-tuttlingen",
+      "rank": 113,
+      "name": "Kreissparkasse Tuttlingen",
+      "seat": "Tuttlingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-schwaebisch-hall-crailsheim",
+      "rank": 114,
+      "name": "Sparkasse Schwäbisch Hall - Crailsheim",
+      "seat": "Schwäbisch Hall",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-zollernalb",
+      "rank": 129,
+      "name": "Sparkasse Zollernalb",
+      "seat": "Balingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hegau-bodensee",
+      "rank": 132,
+      "name": "Hegau-Bodensee",
+      "seat": "Singen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hochrhein",
+      "rank": 138,
+      "name": "Sparkasse Hochrhein",
+      "seat": "Waldshut-Tiengen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-tauberfranken",
+      "rank": 148,
+      "name": "Sparkasse Tauberfranken",
+      "seat": "Tauberbischofsheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-loerrach-rheinfelden",
+      "rank": 149,
+      "name": "Sparkasse Lörrach-Rheinfelden",
+      "seat": "Lörrach",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-rottweil",
+      "rank": 151,
+      "name": "Kreissparkasse Rottweil",
+      "seat": "Rottweil/N.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-markgraeflerland",
+      "rank": 157,
+      "name": "Sparkasse Markgräflerland",
+      "seat": "Müllheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neckartal-odenwald",
+      "rank": 165,
+      "name": "Sparkasse Neckartal-Odenwald",
+      "seat": "Mosbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hohenlohekreis",
+      "rank": 184,
+      "name": "Sparkasse Hohenlohekreis",
+      "seat": "Künzelsau",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-heidenheim",
+      "rank": 205,
+      "name": "Kreissparkasse Heidenheim",
+      "seat": "Heidenheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau",
+      "rank": 219,
+      "name": "Sparkasse Baden-Baden Gaggenau",
+      "seat": "Baden-Baden",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-freudenstadt",
+      "rank": 220,
+      "name": "Kreissparkasse Freudenstadt",
+      "seat": "Freudenstadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rastatt-gernsbach",
+      "rank": 232,
+      "name": "Sparkasse Rastatt-Gernsbach",
+      "seat": "Rastatt",
+      "status": "erfasst"
+    },
+    {
+      "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "rank": 243,
+      "name": "Hohenzollerische Landesbk. Keisspark. Sigmaringen",
+      "seat": "Sigmaringen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-kinzigtal",
+      "rank": 256,
+      "name": "Sparkasse Kinzigtal",
+      "seat": "Haslach i. K.",
+      "status": "erfasst"
+    },
+    {
+      "id": "bezirkssparkasse-reichenau",
+      "rank": 261,
+      "name": "Bezirkssparkasse Reichenau",
+      "seat": "Reichenau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-staufen-breisach",
+      "rank": 267,
+      "name": "Sparkasse Staufen-Breisach",
+      "seat": "Staufen i. Br.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hanauerland",
+      "rank": 283,
+      "name": "Sparkasse Hanauerland",
+      "seat": "Kehl",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hochschwarzwald",
+      "rank": 285,
+      "name": "Sparkasse Hochschwarzwald",
+      "seat": "Titisee-Neustadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-engen-gottmadingen",
+      "rank": 290,
+      "name": "Sparkasse Engen-Gottmadingen",
+      "seat": "Engen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-wiesental",
+      "rank": 292,
+      "name": "Sparkasse Wiesental",
+      "seat": "Schopfheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-salem-heiligenberg",
+      "rank": 299,
+      "name": "Sparkasse Salem-Heiligenberg",
+      "seat": "Salem",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-buehl",
+      "rank": 301,
+      "name": "Sparkasse Bühl",
+      "seat": "Bühl",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-pfullendorf-messkirch",
+      "rank": 311,
+      "name": "Sparkasse Pfullendorf-Messkirch",
+      "seat": "Pfullendorf",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-st-blasien",
+      "rank": 326,
+      "name": "Sparkasse St. Blasien",
+      "seat": "St. Blasien",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-wolfach",
+      "rank": 327,
+      "name": "Sparkasse Wolfach",
+      "seat": "Wolfach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bonndorf-stuehlingen",
+      "rank": 329,
+      "name": "Sparkasse Bonndorf-Stühlingen",
+      "seat": "Bonndorf",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

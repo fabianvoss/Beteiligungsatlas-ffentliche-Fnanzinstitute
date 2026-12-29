@@ -17,9 +17,20 @@ const bundle = build({
   define: { "process.env.NODE_ENV": '"production"' },
 });
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  if (info.title.startsWith("Ganz nah")) {
+    page.on("console", (msg) => {
+      if (msg.text().startsWith("ATLAS_CLOSEUP_LIMIT "))
+        console.log(msg.text());
+    });
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setContent("<!doctype html><div id=root></div>");
+  if (info.title.startsWith("Ganz nah")) {
+    await page.evaluate(() =>
+      Reflect.set(window, "__atlasDiagnosticClosest", true),
+    );
+  }
   for (const { path, text } of (await bundle).outputFiles)
     await (path.endsWith(".css")
       ? page.addStyleTag({ content: text })
@@ -246,6 +257,16 @@ for (const count of [
       async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
+    console.log(
+      "ATLAS_ACTUAL_CLOSEST " +
+        JSON.stringify({
+          project: test.info().project.name,
+          count: count ?? atlas.graph.institutions.length,
+          zoom,
+          allowed: closeUpZoomLimit(count ?? atlas.graph.institutions.length),
+          flaws: found,
+        }),
+    );
     expect(found).toEqual([]);
     expect(zoom).toBeLessThan(
       closeUpZoomLimit(count ?? atlas.graph.institutions.length),
@@ -359,3 +380,73 @@ test("Weitab von der letzten Auswahl fehlt keine ihrer Linien", async ({
   expect(drawn).toBeGreaterThan(1000);
   expect(other).toBe(0);
 });
+
+test("Ganz nah hat jede Institution Zeichen und Namen, Diagnose größter Bestand", async ({
+  page,
+}) => {
+  test.slow();
+  const count = stressCount(atlas.graph.institutions.length, 2000);
+  const { found, zoom } = await page.evaluate(
+    async (size) => (await window.openMap(size)).closest(),
+    { ...screen(page), count },
+  );
+  console.log(
+    "ATLAS_ACTUAL_CLOSEST " +
+      JSON.stringify({
+        project: test.info().project.name,
+        count,
+        zoom,
+        allowed: closeUpZoomLimit(count),
+        flaws: found,
+      }),
+  );
+  expect(found).toEqual([]);
+  expect(zoom).toBeLessThan(closeUpZoomLimit(count));
+});
+
+// Temporary exact-stock browser validation, never merge.
+for (const [view, ids] of [
+  ["influence", ["vc-mittelrhein"]],
+  [
+    "assets",
+    [
+      "deutsche-rueck",
+      "sv-gebaeude",
+      "sv-leben",
+      "sv-sachsen-leben",
+      "sv-pojistovna",
+      "mbg-sachsen",
+      "sparkasse-hochfranken",
+      "zv-sparkasse-hochfranken",
+      "zv-sparkasse-mittelfranken-sued",
+      "sparkasse-freiburg-noerdlicher-breisgau",
+    ],
+  ],
+  [
+    "assets",
+    [
+      "sparkasse-heidelberg",
+      "sparkasse-hochrhein",
+      "sparkasse-kraichgau",
+      "sparkasse-neckartal-odenwald",
+      "sparkasse-offenburg-ortenau",
+      "sparkasse-schwarzwald-baar",
+      "bav-beteiligung-oeffentliche-versicherer",
+      "s-markt-mehrwert",
+      "s-markt-mehrwert-geschaeftsfuehrung",
+      "deutsche-assistance-service",
+    ],
+  ],
+] as const) {
+  test(`Fullstock Diagnose Auswahl ${view} ${ids[0]}`, async ({ page }) => {
+    const results = await page.evaluate(
+      async ([size, view, ids]) => {
+        const map = await window.openMap(size);
+        return ids.map((id) => ({ id, flaws: map.nets([id], view) }));
+      },
+      [screen(page), view, [...ids]] as const,
+    );
+    console.log("ATLAS_ACTUAL_NETS " + JSON.stringify(results));
+    expect(results.flatMap((result) => result.flaws)).toEqual([]);
+  });
+}

@@ -104,10 +104,14 @@ test("Die Deutsche Rück verbindet Brandkasse und Ostfriesische Brandkasse", () 
       .structure.rows.map((r) => [r.source, r.bp])
       .sort(),
     [
+      ["bayerischer-versicherungsverband", 2510],
+      ["bgv", 250],
       ["norddeutsche-gesellschaft-vermoegensanlagen", 2000],
       ["ostfriesische-brandkasse", 115],
+      ["provinzial-holding", 2510],
       // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
       ["sv-gebaeude", 2000],
+      ["sv-sachsen-allgemeine", 250],
     ],
   );
 });
@@ -119,21 +123,29 @@ test("Die ÖRAG verbindet ÖSA Feuer und Ostfriesische Brandkasse", () => {
       .structure.rows.map((r) => [r.source, r.bp])
       .sort(),
     [
+      ["gvv-kommunalversicherung", 80],
       ["oesa-feuer", 50],
       ["ostfriesische-brandkasse", 50],
+      ["provinzial-next", 5560],
       // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
       ["sv-leben", 1700],
+      ["sv-sachsen-allgemeine", 50],
+      ["vkb-rechtsschutz-service", 2510],
     ],
   );
 });
 
-test("Die Anteile an der VöV Rück folgen aus den Beträgen am Stammkapital", () => {
+test("VöV Rück: nicht eingefordertes Stammkapital belegt Haftung, keine Vermögensquote", () => {
   const rows = atlas.profile("voev-rueck").structure.rows;
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 0);
+  const r = atlas.relationship("oldenburgische-landesbrandkasse-voev-rueck");
+  assert.deepEqual(r.kinds, ["Mitgliedschaft"]);
+  assert.match(r.note?.value ?? "", /331.760 EUR/);
+  assert.equal(r.cents, null);
   assert.equal(
     atlas.capitalShare("oldenburgische-landesbrandkasse", "voev-rueck").direct
       .bp,
-    255,
+    null,
   );
 });
 
