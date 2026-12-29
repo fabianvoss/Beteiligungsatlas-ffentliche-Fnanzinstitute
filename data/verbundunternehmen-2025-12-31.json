@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing und P4a SaarLB/S-Kreditpartner",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -192,17 +192,6 @@
       "to": null
     },
     {
-      "id": "verbund-skp-investoren-jan2025",
-      "title": "Investorenpräsentation Januar 2025",
-      "publisher": "S-Kreditpartner GmbH",
-      "url": "https://www.s-kreditpartner.de/content/dam/mandant-s-kreditpartner/downloads/Investorenpr%C3%A4sentation_Januar_2025.pdf",
-      "version": null,
-      "published": null,
-      "retrieved": "2026-12-29",
-      "from": null,
-      "to": null
-    },
-    {
       "id": "verbund-skp-ueber-uns",
       "title": "Der Kreditspezialist der Sparkassen",
       "publisher": "S-Kreditpartner GmbH",
@@ -218,6 +207,28 @@
       "title": "15 Jahre SKP – Zeitreise durch 15 Jahre SKP",
       "publisher": "S-Kreditpartner GmbH",
       "url": "https://journal.skplab.de/15-jahre-skp/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-skp-datenschutz-2025",
+      "title": "Datenschutzinformationen der SKP, August 2025",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://www.sparkasse.de/api/download/36596/Datenschutzinformation%20der%20SKP_August_2025.pdf?hash=Datenschutzinformation_der_SKP_August_2025_61f7079736",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-caa-skp-re",
+      "title": "Verzeichnis der Rückversicherungsunternehmen",
+      "publisher": "Commissariat aux Assurances",
+      "url": "https://www.caa.lu/en/operators/reinsurance/reinsurance?l=s",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -1576,11 +1587,6 @@
           "asOf": "2025-12-31"
         },
         {
-          "source": "verbund-skp-investoren-jan2025",
-          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
-          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
-        },
-        {
           "source": "verbund-bsk-ja-2024",
           "location": "PDF-S. 102 · Anhang",
           "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
@@ -1664,11 +1670,6 @@
           "location": "PDF-S. 102 · Anhang",
           "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
           "asOf": "2024-12-31"
-        },
-        {
-          "source": "verbund-skp-investoren-jan2025",
-          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
-          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
         },
         {
           "source": "verbund-skp-offenlegung-2025",
@@ -1791,7 +1792,7 @@
         },
         {
           "source": "bw-sv-leben-2025",
-          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "location": "S. 27 (PDF-S. 27) · Risiko- und Chancenbericht",
           "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
           "asOf": "2025-12-31"
         }
@@ -1801,6 +1802,17 @@
           "source": "verbund-skp-journal-2026",
           "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
           "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
+        },
+        {
+          "source": "verbund-skp-datenschutz-2025",
+          "location": "PDF-S. 3 · Übermittlung im Zusammenhang mit einer Versicherung (August 2025)",
+          "extract": "ein Rückversicherungsunternehmen, die SKP Re S.A., 534, Rue de Neudorf, L-2220 Luxembourg."
+        },
+        {
+          "source": "verbund-caa-skp-re",
+          "location": "Reinsurance · Name und Address",
+          "extract": "SKP Re S.A. (254900DQ94PS14TA1108) · 534, rue de Neudorf 2220 Luxembourg",
+          "asOf": "2026-12-29"
         }
       ],
       "form": {
@@ -1822,6 +1834,11 @@
             "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
             "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-datenschutz-2025",
+            "location": "PDF-S. 3 · Übermittlung im Zusammenhang mit einer Versicherung (August 2025)",
+            "extract": "ein Rückversicherungsunternehmen, die SKP Re S.A., 534, Rue de Neudorf, L-2220 Luxembourg."
           }
         ]
       },
@@ -3100,11 +3117,6 @@
       "target": "s-kreditpartner",
       "context": [
         {
-          "source": "verbund-skp-investoren-jan2025",
-          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
-          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
-        },
-        {
           "source": "verbund-bsk-ja-2024",
           "location": "PDF-S. 102 · Anhang",
           "extract": "Zudem wurden 20 % der Geschäftsanteile an der S-Kreditpartner GmbH mit einem Buchwert von 134,9 Mio. € von der LBB/BSK ohne Gewährung von Anteilen auf die SKP Verbundgesellschaft mbh & Co. KG abgespalten.",
@@ -3206,7 +3218,7 @@
         },
         {
           "source": "bw-sv-leben-2025",
-          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "location": "S. 27 (PDF-S. 27) · Risiko- und Chancenbericht",
           "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
           "asOf": "2025-12-31"
         }
@@ -3583,11 +3595,6 @@
           "asOf": "2024-12-31"
         },
         {
-          "source": "verbund-skp-investoren-jan2025",
-          "location": "PDF-S. 3 · Investorenpräsentation Januar 2025 · Gesellschaftergrafik",
-          "extract": "SKP Verbundgesellschaft mbH & Co. KG · 20,0% (Transkription)"
-        },
-        {
           "source": "bw-sv-leben-2025",
           "location": "S. 16 (PDF-S. 16) · Wirtschaftsbericht",
           "extract": "Es besteht weiterhin ein Rückversicherungsvertrag mit der SKP Re S.A. Luxemburg.",
@@ -3595,7 +3602,7 @@
         },
         {
           "source": "bw-sv-leben-2025",
-          "location": "S. 27 (PDF-S. 27) · Risiken aus dem Versicherungsgeschäft",
+          "location": "S. 27 (PDF-S. 27) · Risiko- und Chancenbericht",
           "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
           "asOf": "2025-12-31"
         },
@@ -3603,6 +3610,64 @@
           "source": "verbund-skp-journal-2026",
           "location": "Zeitreise durch 15 Jahre SKP · Juli 2022 · Gründung der „SKP Re“",
           "extract": "Mit der Gründung der Rückversicherungstochter „SKP Re“ in Luxemburg richtet die SKP ihr Restkreditversicherungsgeschäft neu aus und wird selbst zum Versicherungsgeber."
+        },
+        {
+          "source": "verbund-skp-datenschutz-2025",
+          "location": "PDF-S. 3 · Übermittlung im Zusammenhang mit einer Versicherung (August 2025)",
+          "extract": "ein Rückversicherungsunternehmen, die SKP Re S.A., 534, Rue de Neudorf, L-2220 Luxembourg."
+        },
+        {
+          "source": "verbund-caa-skp-re",
+          "location": "Reinsurance · Name und Address",
+          "extract": "SKP Re S.A. (254900DQ94PS14TA1108) · 534, rue de Neudorf 2220 Luxembourg",
+          "asOf": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "SaarLB und S-International Saar Pfalz",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "SaarLB Finanzbericht 2025 · vollständige §285 Nr.11 HGB Anteilsbesitzliste PDF93; SaarLB und S-International Gesellschafterseite, Helaba und Kusel 2025",
+      "reason": "Alle neun in SaarLBs Liste publizierten Beteiligungen abgegrenzt; keine weitere Mehrheitstochter der vorgesehenen Institutsarten. LBS Saar bereits erfasst. S-International: sämtliche zehn von den Unternehmen benannten Halteridentitäten im Bestand, drei aktuelle Quoten. Sieben Einzelquoten und Festkapital offen; undatierte Liste nicht zum Stichtag erklärt.",
+      "institutions": [
+        "saarlb",
+        "s-international-saar-pfalz",
+        "helaba",
+        "ksk-kusel",
+        "sparkasse-saarbruecken",
+        "sparkasse-neunkirchen",
+        "kreissparkasse-st-wendel",
+        "kreissparkasse-saarpfalz",
+        "sparkasse-kaiserslautern",
+        "sparkasse-donnersberg",
+        "kreissparkasse-birkenfeld"
+      ],
+      "evidence": [
+        {
+          "source": "saarlb-bericht",
+          "location": "Anteilbesitz · PDF-S. 93",
+          "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 1,2 · 34 · 0,2 · 2024",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-bericht-2025",
+          "location": "Anhang · Nr. 212 · PDF-S. 110",
+          "extract": "212 · S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 8,19 · 8,19 · 1,2 · 166 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svrp-ksk-kusel-2025",
+          "location": "S. 11 (PDF-S. 15) · Beteiligungen",
+          "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 4,47 · 1.721 · 671",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sl-sip-saarlb",
+          "location": "Individuell. Kreativ. Lösungsorientiert.",
+          "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
         }
       ]
     }
