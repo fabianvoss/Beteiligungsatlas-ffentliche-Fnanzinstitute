@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
 import { example, snapshotOf } from "./example.ts";
-import { assetExpectation, assetWay, omitted } from "./stock.ts";
+import { assetExpectation, assetWay, omitted, sampleWayIds } from "./stock.ts";
 import { graph, grown, stressCount } from "./graphs.ts";
 
 test("Der Prüfdatenbestand wächst auch jenseits der alten Obergrenzen", () => {
@@ -59,4 +59,16 @@ test("Ein ersetzter Weg muss mindestens die gleiche Zahl verschiedener Stationen
     members: 4,
   });
   assert.throws(() => assetWay(net, "Land", "Kurzes Ziel", 5));
+});
+
+test("Die zusätzlichen Weg-Stichproben lassen keinen ursprünglichen Fall weg", () => {
+  const eligible = [1, 2, 6, 8, 12, 14, 18, 19, 20, 24].map((index) => ({
+    id: String(index),
+    index,
+  }));
+  const parts = sampleWayIds(eligible, 6, 3, 3);
+  const all = parts.flatMap((part) => part.ids);
+  assert.deepEqual(all.sort(), ["1", "6", "8", "12", "18", "24"].sort());
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(parts.every((part) => part.ids.length <= 3));
 });

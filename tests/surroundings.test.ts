@@ -76,7 +76,11 @@ test("Im Kreis stehen gleiche Arten beisammen, darin der höchste Anteil zuerst"
 });
 
 test("Eine neue Institution an anderer Stelle verschiebt keinen Kreis", () => {
-  const more = grown(atlas.graph, 540);
+  const more = grown(
+    atlas.graph,
+    Math.max(540, atlas.graph.institutions.length + 1),
+  );
+  assert.ok(more.institutions.length > atlas.graph.institutions.length);
   const space = room(393, 490, 24);
   const moreLines = recordedLines(more);
   for (const { id } of atlas.graph.institutions) {
@@ -165,9 +169,10 @@ test("Auch ohne Nachbarn steht die Auswahl allein in der Mitte", () => {
 });
 
 test("Himmel und Umgebung stehen auch bei großen Beständen schnell", (t) => {
+  const current = Math.max(532, atlas.graph.institutions.length);
   for (const [count, limit] of [
-    [532, 3000],
-    [1300, 8000],
+    [current, 3000],
+    [Math.max(1300, Math.ceil(current * 1.25)), 8000],
   ]) {
     const more = grown(atlas.graph, count);
     const start = performance.now();

@@ -89,3 +89,20 @@ export function assetWay(
   if (!candidate) throw new Error("No suitable way from " + from);
   return candidate;
 }
+
+/** Partition the union of the original sample and extra suitable candidates. */
+export function sampleWayIds(
+  eligible: { id: string; index: number }[],
+  every: number,
+  extraEvery: number,
+  each: number,
+) {
+  const selected = eligible
+    .filter(({ index }, i) => index % every === 0 || i % extraEvery === 0)
+    .map(({ id }) => id);
+  const parts = Math.ceil(selected.length / each);
+  return Array.from({ length: parts }, (_, part) => ({
+    part,
+    ids: selected.filter((_, i) => i % parts === part),
+  }));
+}

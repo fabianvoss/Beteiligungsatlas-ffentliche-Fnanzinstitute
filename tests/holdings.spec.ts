@@ -16,6 +16,8 @@ import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
 import { assetExpectation, institutionId } from "./stock.ts";
 
+test.describe.configure({ mode: "parallel" });
+
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
@@ -164,7 +166,7 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   await expect(toggle).toHaveAccessibleDescription(
     assets("Landkreis Osnabrück").description,
   );
-  // Three Sparkassen, the SVN and the seven institutions it holds itself.
+  // Three Sparkassen and the SVN with its researched holdings.
   await expect(figures).toHaveCount(assets("Landkreis Osnabrück").figures);
   for (const [bank, share] of [
     ["SVN", "5,72 %"],
@@ -175,7 +177,7 @@ test("Ein Sparkassenzweckverband tritt von beiden Seiten hinter Kommunen und Spa
   ])
     await expect(figure("Landkreis Osnabrück", bank)).toHaveText(share);
   await choose("Sparkasse Osnabrück");
-  // Its two owners, the SVN and the seven institutions it holds.
+  // Its two owners, the SVN and its researched holdings.
   await expect(figures).toHaveCount(assets("Sparkasse Osnabrück").figures);
   for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
     await expect(figure(owner, "Sparkasse Osnabrück")).toHaveText("50,00 %");
@@ -249,8 +251,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await expect(toggle).toHaveAccessibleDescription(
     assets("Brandkasse Hannover").description,
   );
-  // Fifteen with a share, and seven Landschaften whose share is open.
-  // Among them the two holdings of ÖSA Feuer in Sachsen-Anhalt and Consal.
+  // All computed shares and the seven Landschaften without a known share.
   await expect(lines).toHaveCount(assets("Brandkasse Hannover").lines);
   // On a phone the smallest wait for more room.
   expect(await figures.count()).toBeGreaterThan(9);
@@ -328,7 +329,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(assets("SVN").description);
-  // Its 25 Sparkassen stand there themselves, beside twenty-two holdings. The net
+  // Its Sparkassen stand there themselves, beside the researched holdings. The net
   // is dense, so which figures find room depends on the picture.
   await expect(lines).toHaveCount(assets("SVN").lines);
   for (const [from, to, share] of [
@@ -358,6 +359,18 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await expect(toggle).toHaveCount(
     Number(atlas.assetsNet(kusel).differs || atlas.influenceNet(kusel).differs),
   );
+  // The newly recorded SVRP membership is independently covered by the domain
+  // fixture; if present, this particular visible share must also appear.
+  if (
+    atlas.graph.relationships.some(
+      (s) => s.source === kusel && s.target === "svrp" && s.bp === 286,
+    )
+  ) {
+    await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
+    await expect(figure("Kreissparkasse Kusel", "SVRP")).toHaveAccessibleName(
+      /2,86 %/,
+    );
+  }
   // At the Helaba only a Treuhand differs, which counts at the Treugeber.
   await choose("Helaba");
   await expect(toggle).toHaveCount(1);

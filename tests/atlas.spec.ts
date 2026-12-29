@@ -316,10 +316,9 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     height = screen.height / scale;
   expect(hubs.length).toBeLessThanOrEqual(Math.round((width * height) / 17000));
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
-  for (const hub of ["Helaba", "NORD/LB", "SVN"]) expect(hubs).toContain(hub);
-  // Since Hessen more institutions are better connected than the DSGV, and a
-  // phone has no room for its name.
-  if (!phone(page)) expect(hubs).toContain("DSGV e.V.");
+  // The labels belong to the well-connected hubs, irrespective of which
+  // new Länder add an even larger hub. Keep the demand for three leaders
+  // (four on desktop), with a deterministic tie break.
   // The largest shines widest. Next to the middle of a star all are bright.
   // Stars need not carry names: growing data can use the entire name budget
   // before reaching a smaller isolated hub. Project the whole current sky
@@ -339,7 +338,14 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
     y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
   }));
+  const leaders = [...all].sort(
+    (a, b) => b.degree - a.degree || (a.id < b.id ? -1 : 1),
+  );
+  for (const { id } of leaders.slice(0, phone(page) ? 3 : 4))
+    expect(hubs).toContain(atlas.profile(id).short);
   const largest = all.find((s) => atlas.profile(s.id).short === hubs[0])!;
+  expect(largest.degree).toBe(leaders[0].degree);
+
   const center = await named.first().evaluate((el) => {
     const box = el.getBoundingClientRect();
     const canvas = el
@@ -358,6 +364,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     .filter(
       (s) =>
         s.degree >= 6 &&
+        s.degree <= 25 &&
         s.degree * 2 <= largest.degree &&
         s.x > 14 &&
         s.x < screen.width - 14 &&

@@ -4,6 +4,7 @@ import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
 import { stressCount } from "./graphs.ts";
+import { sampleWayIds } from "./stock.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -167,33 +168,45 @@ for (const part of split(60, 5))
     expect(found).toEqual([]);
   });
 
+// Keep every formerly sampled eligible way, and add further eligible ones.
+// A fixed sample of institution IDs becomes increasingly sparse in *ways*
+// as municipalities and other nodes without calculated paths are researched.
+// This expands coverage instead of lowering the per-test minimum of executed
+// interactions. The geometric hitability problem remains #194.
+function waySamples(every: number, extraEvery: number, each: number) {
+  const eligible = atlas.graph.institutions
+    .map(({ id }, index) => ({ id, index }))
+    .filter(({ id }) => waysOf(id, "assets") > 0);
+  return sampleWayIds(eligible, every, extraEvery, each);
+}
+
 for (const [step, part] of [1.05, 1.5].flatMap((step) =>
-  split(6, 40).map((part) => [step, part] as const),
+  waySamples(6, 3, 24).map((part) => [step, part] as const),
 ))
   test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part.part + 1}`, async ({
     page,
   }) => {
     const { count, lost } = await page.evaluate(
-      async ([size, step, foot, part]) => {
+      async ([size, step, foot, ids]) => {
         const map = await window.openMap(size);
-        return map.regained(map.some(part), "assets", foot, step);
+        return map.regained(ids, "assets", foot, step);
       },
-      [wayScreen(page), step, result(page).foot, part] as const,
+      [wayScreen(page), step, result(page).foot, part.ids] as const,
     );
     expect(count).toBeGreaterThan(8);
     expect(lost).toEqual([]);
   });
 
-for (const part of split(12, 16))
+for (const part of waySamples(12, 6, 16))
   test(`Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt, Teil ${part.part + 1}`, async ({
     page,
   }) => {
     const { count, wrong } = await page.evaluate(
-      async ([size, part]) => {
+      async ([size, ids]) => {
         const map = await window.openMap(size);
-        return map.dragged(map.some(part), "assets");
+        return map.dragged(ids, "assets");
       },
-      [screen(page), part] as const,
+      [screen(page), part.ids] as const,
     );
     expect(wrong).toEqual([]);
     expect(count.back).toBeGreaterThan(5);
