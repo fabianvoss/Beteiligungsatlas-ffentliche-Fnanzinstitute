@@ -556,5 +556,8 @@ test("HanBG zeigt das Stammkapital des Landes Niedersachsen im aktuellen Profil"
     panel
       .getByRole("link", { name: /Geschäftsbericht 2025 der HanBG/ })
       .first(),
-  ).toHaveAttribute("href", /#page=15$/);
+  ).toHaveAttribute(
+    "href",
+    "https://www.mf.niedersachsen.de/download/89481/Geschaeftsbericht_2025_nicht_barrierefrei_wird_nachgeliefert_.pdf",
+  );
 });

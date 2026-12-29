@@ -8,25 +8,8 @@ export type Status =
 
 export type Result = { status: Status; pages?: number[]; note?: string };
 
-/** `pdf` zählt die Seiten der Datei, `printed` kann auch die aufgedruckte Zahl meinen. */
-export type Cited = { kind: "pdf" | "printed"; from: number; to: number };
-
-export function citedPage(location: string): Cited | null {
-  const match = (prefix: string) =>
-    location.match(
-      new RegExp(prefix + String.raw`\s*(\d+)(?:\s*[–-]\s*(\d+))?`),
-    );
-  const pdf = match(String.raw`PDF[- ](?:S\.|Seite)`);
-  const found =
-    pdf ?? match(String.raw`(?<![\p{L}])(?:S\.|Seite|Berichtsseite|Folie)`);
-  return found
-    ? {
-        kind: pdf ? "pdf" : "printed",
-        from: Number(found[1]),
-        to: Number(found[2] ?? found[1]),
-      }
-    : null;
-}
+import { citedPage, type Cited } from "../src/evidence-location.ts";
+export { citedPage } from "../src/evidence-location.ts";
 
 /**
  * Entfernt alles, was Satz und Textausgabe verändern: Leerraum, Trennstriche,
