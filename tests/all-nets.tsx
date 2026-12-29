@@ -462,14 +462,19 @@ async function open({ width, height, count }: Survey) {
       view: Exclude<View, "direct">,
       foot: number,
       step: number,
+      diagnose = false,
     ) {
       const lost: string[] = [];
       let count = 0;
+      const diagnostics: unknown[] = [];
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) continue;
+        if (!net || !steps) {
+          if (diagnose) diagnostics.push({ id, reason: "no way" });
+          continue;
+        }
         const way = { lines: stepLines(steps), foot };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
@@ -486,6 +491,21 @@ async function open({ width, height, count }: Survey) {
         };
         out();
         const spots = starOf(id, 9);
+        const trace: unknown[] = [];
+        if (diagnose) {
+          const center = picture.look(id)!;
+          const hit = picture.hit(center);
+          diagnostics.push({
+            id,
+            steps: steps.length,
+            focusAfterOut: focus ?? null,
+            center: { x: center.x, y: center.y },
+            centerHit: hit && "institution" in hit ? hit.institution : null,
+            spots9: spots,
+            spots3: starOf(id, 3).length,
+            trace,
+          });
+        }
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
@@ -495,10 +515,16 @@ async function open({ width, height, count }: Survey) {
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
             rest(() => picture.move(step, on));
           if (!focus) lost.push(short.get(id)!);
+          if (diagnose)
+            trace.push({
+              on,
+              focusAfterIn: focus ?? null,
+              zoom: picture.place().zoom,
+            });
         }
       }
       zoomed = () => {};
-      return { count, lost };
+      return { count, lost, diagnostics };
     },
     /**
      * Leaves the first way of each of these institutions, zooms in a little in

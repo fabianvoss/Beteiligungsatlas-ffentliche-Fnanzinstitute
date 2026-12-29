@@ -180,13 +180,21 @@ for (const [step, part] of [1.05, 1.5].flatMap((step) =>
   test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part.part + 1}`, async ({
     page,
   }) => {
-    const { count, lost } = await page.evaluate(
-      async ([size, step, foot, ids]) => {
+    const { count, lost, diagnostics } = await page.evaluate(
+      async ([size, step, foot, ids, diagnose]) => {
         const map = await window.openMap(size);
-        return map.regained(ids, "assets", foot, step);
+        return map.regained(ids, "assets", foot, step, diagnose);
       },
-      [wayScreen(page), step, result(page).foot, part.ids] as const,
+      [
+        wayScreen(page),
+        step,
+        result(page).foot,
+        part.ids,
+        part.part === 12,
+      ] as const,
     );
+    if (part.part === 12)
+      console.log(JSON.stringify({ step, count, lost, diagnostics }));
     expect(count).toBeGreaterThan(8);
     expect(lost).toEqual([]);
   });

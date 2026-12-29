@@ -1,0 +1,20 @@
+name: Diagnose #193 part 13 only
+on:
+  pull_request:
+    branches: [dot/karte-193]
+permissions:
+  contents: read
+jobs:
+  part13:
+    if: github.head_ref == 'dot/diagnose-193-part13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test all-nets.spec --project=Mobil --grep 'holt Heranzoomen den Weg zurück.*Teil 13$' --workers=1 --reporter=list
