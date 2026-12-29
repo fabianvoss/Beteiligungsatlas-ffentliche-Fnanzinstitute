@@ -143,6 +143,17 @@ Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit 
 **Verbindungspfad**:
 Eine Folge verbundener **Beziehungen** mit erhaltener Richtung und Beziehungsart. Die enthaltenen Beziehungen bestimmen, welche fachlichen Schlüsse aus dem Pfad gezogen werden können.
 
+### Karte
+
+**Einzelbild**:
+Alles, was die Karte in einem Augenblick zeigt, bevor sie es zeichnet: wo jede **Institution** steht, wer Zeichen und Namen trägt und welche Linien ihre Zahl zeigen. Es zusammenzusetzen ändert an der Karte nichts.
+
+**Platzgeber**:
+Die eine Stelle, die im **Einzelbild** entscheidet, ob und wo ein Name oder eine Zahl steht. Wer einen Namen haben möchte und in welcher Reihenfolge, wird ihr gesagt. Wo Texte zuletzt standen, bekommt sie mit und gibt es neu zurück.
+
+**Zusage**:
+Die Seite eines Zeichens, an der die Anordnung der Karte schon vor dem Zeichnen Platz für den Namen gelassen hat.
+
 ### Nachweise und Zeitbezug
 
 **Fachliche Aussage**:

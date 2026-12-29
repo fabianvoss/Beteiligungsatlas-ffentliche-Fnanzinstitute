@@ -459,7 +459,6 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         if (!label || Math.abs(other.x - want.x) > 200) continue;
         if (Math.abs(other.y - want.y) > 120) continue;
         const before = { taken: [...taken], names: [...names] };
-        const side = sides.get(other.id)!;
         for (const list of [taken, names])
           list.splice(
             list.findIndex((r) => r.left === label.left && r.top === label.top),
@@ -473,7 +472,6 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         labels.set(other.id, label);
         taken.splice(0, taken.length, ...before.taken);
         names.splice(0, names.length, ...before.names);
-        sides.set(other.id, side);
         if (at === undefined) sides.delete(want.id);
         else sides.set(want.id, at);
       }

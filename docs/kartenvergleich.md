@@ -49,7 +49,7 @@ Gegen sich selbst ist der Vergleich leer: im Ausschnitt mit 22 Abläufen (52 s i
 | Berührung: Umkreis eines Sterns 13 statt 14 px                       | 22                      |
 | Einblenden der Namen in 140 statt 130 ms                             | 4                       |
 
-Der freigehaltene Platz am Weg entscheidet nur selten etwas. Damit der Vergleich ihn trotzdem prüft, enthält jeder Lauf einen Weg, bei dem 2 px zählen. Er steht als `tight` in `scenarios.ts`.
+Der freigehaltene Platz am Weg entscheidet nur selten etwas. Damit der Vergleich ihn trotzdem prüft, enthält jeder Lauf einen Weg, bei dem 2 px zählen. Er steht als `tight` in `scenarios.ts`. Ebenso enthält jeder Lauf ein Netz, bei dem der waagerechte Abstand zweier Namen bestimmt, wie nah man herankommt (`crowded`). Ohne dieses Netz blieb ein Pixel mehr Abstand unbemerkt (#169).
 
 ## Bekannte Abweichung aus #168
 
