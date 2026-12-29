@@ -7,7 +7,7 @@ import { atlas, hyphenated } from "../src/model.ts";
 import { loneNote } from "../src/frame.ts";
 import { Lettering } from "../src/lettering.ts";
 import { closestZoom } from "../src/open-sky.ts";
-import { plexWidth, plexSource } from "./plex-widths.ts";
+import { shapingSource, shapingWidth } from "./plex-shaping.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { fullSize } from "../src/sizes.ts";
@@ -29,8 +29,8 @@ const screens = [
   ["hoch", 0.75, 28],
   ["quer", 1.8, 34],
 ] as const;
-/** The browser's wrapping and line bodies, measured with bundled font advances. */
-const lettering = new Lettering(hyphenated, plexWidth);
+/** The browser's wrapping and line bodies, measured with shaped bundled-font advances. */
+const lettering = new Lettering(hyphenated, shapingWidth);
 const bodyOf = (name: string, radius: number, alone = false): Body => {
   const { width, height } = lettering.block(
     name,
@@ -176,6 +176,6 @@ test("Die gemessenen Zeichenbreiten gehören zur eingebetteten Schrift", () => {
   );
   assert.equal(
     createHash("sha256").update(readFileSync(file)).digest("hex"),
-    plexSource,
+    shapingSource,
   );
 });
