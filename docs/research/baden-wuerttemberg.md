@@ -1,6 +1,6 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Pakete 1–5 unabhängig geprüft und eingearbeitet (35/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Pakete 1–6 unabhängig geprüft und eingearbeitet (42/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
@@ -43,13 +43,13 @@
 | 5     |  149 | Sparkasse Lörrach-Rheinfelden                     | Lörrach                |      4 | geprüft, eingearbeitet |
 | 5     |  157 | Sparkasse Markgräflerland                         | Müllheim               |      4 | geprüft, eingearbeitet |
 | 5     |  165 | Sparkasse Neckartal-Odenwald                      | Mosbach                |      4 | geprüft, eingearbeitet |
-| 6     |   86 | Sparkasse Offenburg/Ortenau                       | Offenburg              |      2 | offen                  |
-| 6     |    8 | Sparkasse Pforzheim Calw                          | Pforzheim              |      1 | offen                  |
-| 6     |  311 | Sparkasse Pfullendorf-Messkirch                   | Pfullendorf            |      8 | offen                  |
-| 6     |  232 | Sparkasse Rastatt-Gernsbach                       | Rastatt                |      6 | offen                  |
-| 6     |   81 | Sparkasse Rhein Neckar Nord                       | Mannheim               |      2 | offen                  |
-| 6     |  299 | Sparkasse Salem-Heiligenberg                      | Salem                  |      7 | offen                  |
-| 6     |  105 | Sparkasse Schwarzwald-Baar                        | Villingen-Schwenningen |      3 | offen                  |
+| 6     |   86 | Sparkasse Offenburg/Ortenau                       | Offenburg              |      2 | geprüft, eingearbeitet |
+| 6     |    8 | Sparkasse Pforzheim Calw                          | Pforzheim              |      1 | geprüft, eingearbeitet |
+| 6     |  311 | Sparkasse Pfullendorf-Messkirch                   | Pfullendorf            |      8 | geprüft, eingearbeitet |
+| 6     |  232 | Sparkasse Rastatt-Gernsbach                       | Rastatt                |      6 | geprüft, eingearbeitet |
+| 6     |   81 | Sparkasse Rhein Neckar Nord                       | Mannheim               |      2 | geprüft, eingearbeitet |
+| 6     |  299 | Sparkasse Salem-Heiligenberg                      | Salem                  |      7 | geprüft, eingearbeitet |
+| 6     |  105 | Sparkasse Schwarzwald-Baar                        | Villingen-Schwenningen |      3 | geprüft, eingearbeitet |
 | 7     |  114 | Sparkasse Schwäbisch Hall - Crailsheim            | Schwäbisch Hall        |      3 | offen                  |
 | 7     |  326 | Sparkasse St. Blasien                             | St. Blasien            |      8 | offen                  |
 | 7     |  267 | Sparkasse Staufen-Breisach                        | Staufen i. Br.         |      7 | offen                  |
@@ -205,3 +205,13 @@ SVBW-Gesamtquoten ohne Ableitung klassenspezifischer Rechte. Keine Teilaktivieru
 Paket 6: 90 unmittelbare Träger (davon ein Zweckverband) und drei mittelbare Kommunen, 7 SVBW-Sparkassen-Mitgliedschaften, davon vier publizierte unaufgeschlüsselte Gesamtquoten, drei offen. Gemeindeträger-SVBW-Mitgliedschaften und ZV-Mitgliedschaft voneinander getrennt; keine feste Gewinn-/Kapitalquote der Mehrträger allein aus Stimmrechten oder Einwohnerschlüssel. Keine klassenspezifischen Stammkapital-/Bezugsrechte aus Gesamtquoten abgeleitet. LBBW/SVB-Werte nur als Folgepaket-Hinweise. Keine Teilaktivierung.
 
 **Nächste Übergabe: unabhängige Belegprüfung Paket 6**, danach Paket 7 Schwäbisch Hall - Crailsheim, St. Blasien, Staufen-Breisach, Tauberfranken, Ulm, Wiesental, Wolfach.
+
+## Unabhängige Belegprüfung Paket 6
+
+- Neun Original-PDFs unabhängig erneut direkt heruntergeladen und bytegenau bestätigt. Alle 90 unmittelbaren Träger (einschließlich des Zweckverbands Pforzheim Calw) und drei ausschließlich mittelbaren kommunalen Zweckverbandsmitglieder geprüft. Die vier SVBW-Gesamtquoten von 6,55 %, 0,36 %, 0,66 % und 0,30 % bestätigt; keine Ableitung kapitalartspezifischer Rechte. Alle 2.384 GV100AD-Belege gegen die amtliche Originaldatei geprüft; alle 13.237 Quellenreferenzen auflösbar, keine kollidierenden Quellen-URLs.
+- Pforzheim: [Originalprospekt 2025](https://www.sparkasse-pforzheim-calw.de/content/dam/myif/sk-pforzheim-calw/work/dokumente/pdf/ihre-sparkasse/wertpapierprospekte/bedingungen-ihs-serie-d1-20251110.pdf?n=true#page=13), PDF-S. 13, bestätigt den Zweckverband ausdrücklich als alleinigen Träger. Die drei Kommunen bleiben ausschließlich mittelbare Träger. Der historische Calwer Anteil wird nicht fortgeschrieben. Pfullendorf, Rastatt und Salem: Originalberichte, Trägerlisten und die publizierten Gesamtquoten bestätigt.
+- Rhein Neckar Nord: Originalbericht tatsächlich Geschäftsjahr 2025 (abweichender älterer Suchindex), PDF-S. 8. Satzung § 2 Abs. 3/7 bestätigt dynamische Gewinnverteilung; Abs. 5 betrifft Stimmen. VC Rhein-Neckar als unmittelbare Beteiligung primär belegt, Einzelquote weiterhin offen. Schwarzwald-Baar: Satzung PDF-S. 1–2 bestätigt Träger und dynamischen Schlüssel, der [bankeigene Jahresrückblick 2024](https://www.spk-swb.de/content/dam/myif/spk-schwarzwald-baar/work/dokumente/pdf/allgemein/sparkasse_jahresrueckblick_2024.pdf?stref=iconbox#page=3), PDF-S. 3, bestätigt die Mitgliedschaft.
+- Offenburg: Der [bankeigene Offenlegungsbericht 2020](https://www.sparkasse-offenburg.de/content/dam/myif/spk-offenburg-ortenau/work/dokumente/pdf/allgemein/offenlegungsbericht/offenlegungsbericht-2020.pdf?n=true#page=7), PDF-S. 7, bestätigt Städte und Gemeinden als Träger, aber keine individuelle Namensliste. Die 30 Namen stammen weiterhin aus der historischen Registertext-Wiedergabe 2023; die kombinierte Zahl 45 in der Fusionsmitteilung belegt nicht die einzelnen Träger. Vollständiger aktueller Primärnachweis bleibt offen, keine Behauptung einer abschließend gesicherten Trägerliste 2025.
+- Drei SVBW-Gesamtquoten und konkrete Gewinnverteilungsschlüssel bleiben offen. Gezielte Original-, Registerindex-, Satzungs-, RIS- und Beteiligungsberichtssuchen ohne weitere hinreichende Nachweise; keine vollständige Auswertung sämtlicher Register und Amtsblätter behauptet und keine CAPTCHA umgangen.
+
+**Nächste Übergabe: Paket 7** Schwäbisch Hall - Crailsheim, St. Blasien, Staufen-Breisach, Tauberfranken, Ulm, Wiesental, Wolfach; danach Paket 8 Zollernalb. Paket 6 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.

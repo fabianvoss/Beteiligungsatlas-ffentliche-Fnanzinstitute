@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 6, 42 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 6, 42 von 50 SVBW-Sparkassen unabhängig geprüft und eingearbeitet; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -30791,7 +30791,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "42 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "42 von 50 Institute unabhängig geprüft und eingearbeitet, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
