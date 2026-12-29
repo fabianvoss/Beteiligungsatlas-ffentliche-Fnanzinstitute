@@ -839,6 +839,94 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-be-hrb-211584-ad",
+      "title": "Amtsgericht Charlottenburg, HRB 211584 B – aktueller Abdruck, Abruf 29.12.2026 15:31",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Charlottenburg",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-dl-ag-datenschutz",
+      "title": "Datenschutzhinweise – Deutsche Leasing AG",
+      "publisher": "Deutsche Leasing AG",
+      "url": "https://www.deutsche-leasing.com/site/DL.com/get/documents_E1547521651/cms/downloads/Gesetzliche%20Inhalte/Datenschutzhinweis%20DE-EN/15141_15375_DS_IZGV_01_20250227.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-55467-ad",
+      "title": "Amtsgericht Frankfurt am Main, HRB 55467 – aktueller Abdruck, Abruf 29.12.2026 15:30",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Frankfurt am Main",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ni-hrb-7481-ad",
+      "title": "Amtsgericht Hannover, HRB 7481 – aktueller Abdruck, Abruf 29.12.2026 15:30",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Hannover",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-da-karriere",
+      "title": "Karriere bei der Deutschen Assistance-Gruppe",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/karriere/wir-als-arbeitgeber/deutsche-assistance.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-gb-2023",
+      "title": "Geschäftsbericht 2023 – ÖRAG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/dam/jcr%3A4e74ce56-6291-4379-afe9-46b8e8cbc4be/GB_OERAG_2023_finale_Druckversion.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-unternehmensgruppe",
+      "title": "Unternehmensgruppe – ÖRAG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/ueber-uns/unternehmensgruppe.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oev-ueber-uns",
+      "title": "Digitalisierungspartner für digitale Lösungen – OEV Online Dienste",
+      "publisher": "OEV Online Dienste GmbH",
+      "url": "https://oev-online.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1079,6 +1167,21 @@
             "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
             "extract": "Deka Anteilseigner GmbH, Neuhardenberg · 25.000,00 · 16,00 · 4.000,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Vertritt die Deka Erwerbsgesellschaft (Beteiligungsvertrag 2021)",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "PDF-S. 1 · Vertragspartner Nr. 3",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH"
+          },
+          {
+            "source": "verbund-deka-gruppe-gb-2025",
+            "location": "PDF-S. 13 · Rechtliche Struktur",
+            "extract": "50 Prozent der Anteile werden über die Deka Erwerbsgesellschaft mbH & Co. KG gehalten."
           }
         ]
       }
@@ -1906,6 +2009,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Beaufsichtigtes Finanzdienstleistungsinstitut und Mutter der Deutsche Leasing Gruppe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 15 · Überblick",
+            "extract": "Die Deutsche Sparkassen Leasing AG & Co. KG mit Sitz in Bad Homburg v. d. Höhe (nachfolgend auch DL KG genannt) ist das Mutterunternehmen der Deutsche Leasing Gruppe und unterliegt als Finanzdienstleistungsinstitut der Aufsicht durch die Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) und die Deutsche Bundesbank."
+          }
+        ]
       }
     },
     {
@@ -1945,7 +2058,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Persönlich haftende und geschäftsführende Gesellschafterin der Deutsche Leasing KG",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 79 · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-ag",
@@ -1983,7 +2106,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Operative Marktgesellschaft der Deutsche Leasing Gruppe; zentrale Datenverarbeitung",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 16 · Organisation und Struktur",
+            "extract": "Die Deutsche Leasing Gruppe wird am Markt über die Deutsche Leasing AG mit ihren Geschäftsfeldern"
+          },
+          {
+            "source": "funktion-dl-ag-datenschutz",
+            "location": "PDF-S. 1 · Datenverarbeitung in der Gruppe",
+            "extract": "nimmt die Deutsche Leasing AG zentral die Aufgaben der Datenverarbeitung unter Einsatz von Datenverarbeitungsanlagen für die unter obigem Link aufgeführten Unternehmen der Deutsche Leasing Gruppe wahr"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-finance",
@@ -2088,7 +2226,17 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin der Deutsche Factoring Bank GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen."
+          }
+        ]
+      }
     },
     {
       "id": "nsl-leasing-kg",
@@ -3904,7 +4052,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Geschäftsführung der GLB GmbH & Co. OHG; Liquidation erwartet (LBBW 2025)",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-55467-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Die Geschäftsführung der GLB GmbH & Co OHG mit Sitz in Frankfurt am Main."
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 48 · Anhang, Sonstige Angaben, Nr. 187",
+            "extract": "GLB-Verwaltungs-GmbH"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 50 · Fußnote 10",
+            "extract": "Einstufung als Beteiligung, da keine relevanten Entscheidungen mehr getroffen werden und Liquidation erwartet wird."
+          }
+        ]
+      }
     },
     {
       "id": "s-payment",
@@ -4008,7 +4176,22 @@
         ]
       },
       "structure": "teilweise",
-      "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"]
+      "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"],
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der qards GmbH",
+        "evidence": [
+          {
+            "source": "sl-qards-dkb-2024",
+            "location": "Pressemitteilung 23.07.2024",
+            "extract": "die Bayern Card-Services Beteiligungs GmbH & Co. KG, eine Beteiligungsgesellschaft der bayerischen Sparkassen."
+          },
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+          }
+        ]
+      }
     },
     {
       "id": "foerderungsgesellschaft-svn",
@@ -4043,7 +4226,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Beteiligung an qards; Satzungszweck: Förderung der Sparkassen durch Kooperation",
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+          },
+          {
+            "source": "funktion-ni-hrb-7481-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "die Förderung der Sparkassenorganisation bei der Wahrnehmung ihrer Aufgaben durch geeignete Kooperationsmaßnahmen. Sie kann Kredite aufnehmen. Die Gesellschaft betreibt keine Bankgeschäfte."
+          },
+          {
+            "source": "funktion-ni-hrb-7481-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Die Gesellschaft kann zur Durchführung des Gesellschaftszwecks Beteiligungen übernehmen und Gesellschaften gründen."
+          }
+        ]
+      }
     },
     {
       "id": "src-security-research",
@@ -4286,7 +4489,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt digitale Angebote und Kundenerlebnisse, insbesondere für Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oev-ueber-uns",
+            "location": "Wer wir sind",
+            "extract": "Die OEV Online Dienste GmbH ist Digitalisierungspartner für Unternehmen, die digitale Angebote und Kundenerlebnisse nachhaltig weiterentwickeln wollen. Unsere Wurzeln liegen im Umfeld der öffentlichen Versicherer."
+          },
+          {
+            "source": "verbund-oev-profil",
+            "location": "Über uns",
+            "extract": "Zugleich sind wir zentraler Dienstleister für die öffentlichen Versicherer."
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-assistance-service",
@@ -4330,7 +4548,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Organisiert Notfallhilfe für Kunden der Sparkassen und öffentlichen Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oerag-unternehmensgruppe",
+            "location": "Deutsche Assistance Service GmbH",
+            "extract": "Die konkreten Serviceleistungen für die Kunden der Sparkassen und öffentlichen Versicherer übernimmt die 100%ige Tochtergesellschaft Deutsche Assistance Service GmbH."
+          },
+          {
+            "source": "funktion-oerag-da-karriere",
+            "location": "Tätigkeitsbereiche bei der Deutsche Assistance Service GmbH",
+            "extract": "telefonische Kundenbetreuung, Notfall- und Schadenmanagement sowie Leistungsbearbeitung und Services rund um Assistance-Leistungen und -Versicherungen"
+          }
+        ]
+      }
     },
     {
       "id": "da-shared-service",
@@ -4375,7 +4608,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt und koordiniert zentrale digitale Leistungen für öffentliche Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oerag-gb-2023",
+            "location": "PDF-S. 17 · DA Shared Service GmbH",
+            "extract": "Als Orchestrator und Realisierungspartner entwickelt die DA Shared Service GmbH zentrale Themen für und im Verbund der öffentlichen Versicherer."
+          },
+          {
+            "source": "funktion-oerag-da-karriere",
+            "location": "Karriere bei der Deutschen Assistance-Gruppe",
+            "extract": "Bei der Deutschen Assistance Shared Services gestalten und orchestrieren Sie zentrale, digitale Angebote und Leistungen"
+          }
+        ]
+      }
     },
     {
       "id": "cyco-cyber-competence",
@@ -4420,7 +4668,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "IT-Sicherheits- und Cyber-Risiko-Dienstleistungen für Versicherer und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-oerag-gb-2023",
+            "location": "PDF-S. 17 · CyCo Cyber Competence Center GmbH",
+            "extract": "Sie bietet den öffentlichen Versicherern und der Sparkassen-Finanzgruppe somit ganzheitliche Unterstützung im Bereich der Cyber-Risiken"
+          },
+          {
+            "source": "funktion-oerag-unternehmensgruppe",
+            "location": "CYCO Cyber Competence Center",
+            "extract": "Das CYCO Cyber Competence Center, eine Tochtergesellschaft der Deutsche Assistance Versicherung AG, hat sich auf das Thema IT-Sicherheit spezialisiert."
+          }
+        ]
+      }
     },
     {
       "id": "reha-assist",
@@ -4847,7 +5110,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: digitale Lösungen erforschen, entwickeln und vermarkten",
+        "evidence": [
+          {
+            "source": "funktion-be-hrb-211584-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Forschung, Entwicklung und Vermarktung/Vertrieb von digitalen Lösungen."
+          },
+          {
+            "source": "funktion-be-hrb-211584-ad",
+            "location": "PDF-S. 1 Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom: 02.08.2019 Zuletzt geändert am: 22.12.2025"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-beteiligungsgesellschaft",
@@ -5416,7 +5694,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Strategische und geschäftsführende Holding der Hypoport-Gruppe",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "S. 53 (PDF-S. 27) · Combined management report",
+            "extract": "Hypoport SE acts as the parent company of the Hypoport Group and focuses on its role as a strategic and management holding."
+          }
+        ]
+      }
     },
     {
       "id": "s-schufa-pooling",
