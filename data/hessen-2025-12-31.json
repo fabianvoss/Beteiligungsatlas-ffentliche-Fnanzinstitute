@@ -686,6 +686,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-he-hrb-53039-ad",
+      "title": "AG Frankfurt am Main HRB 53039, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:34",
+      "publisher": "Amtsgericht Frankfurt am Main, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -5453,7 +5464,7 @@
       },
       "structure": "teilweise",
       "function": {
-        "value": "Hält Beteiligungen an den Sparkassen-Marktservice-Gesellschaften",
+        "value": "Hält Beteiligungen an den Sparkassen-Marktservice-Gesellschaften; Satzungszweck: Dienstleistungen für Sparkassen und Verbundunternehmen",
         "evidence": [
           {
             "source": "helaba-he-beteiligungsbericht-2025",
@@ -5464,6 +5475,11 @@
             "source": "helaba-he-beteiligungsbericht-2025",
             "location": "S. 234 (PDF-S. 236) · Sparkassen-Marktservice Verwaltungs GmbH, Gesellschafter",
             "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH"
+          },
+          {
+            "source": "funktion-he-hrb-53039-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Die Erbringung von Dienstleistungen für die Sparkassen in Hessen und Thüringen sowie die Verbundunternehmen der Sparkassenorganisation. Die Gesellschaft kann alle Geschäfte betreiben, die dem Gesellschaftszweck dienen. Dazu gehören auch der Handel und das Mietgeschäft mit Hardware und Software."
           }
         ]
       }

@@ -222,6 +222,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-at-hrb-19222-ad",
+      "title": "AG Stuttgart HRB 19222, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:34",
+      "publisher": "Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -805,12 +816,17 @@
         ]
       },
       "function": {
-        "value": "Hält für LBBW und L-Bank eine Beteiligung an der Hypo Vorarlberg",
+        "value": "Verwaltet Beteiligungen mit Schwerpunkt Österreich; hält Beteiligung an Hypo Vorarlberg",
         "evidence": [
           {
             "source": "funktion-hypo-vorarlberg-eigentuemer",
             "location": "Eigentümer & Beteiligungen",
             "extract": "Die restlichen Stimmrechte (23,1268 %) hält die Austria Beteiligungsgesellschaft mbH. Diese befindet sich im Besitz der Landesbank Baden-Württemberg (15,4179 %) und der Landeskreditbank Baden-Württemberg – Förderbank (7,7089 %)."
+          },
+          {
+            "source": "funktion-at-hrb-19222-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "(1) Erwerb, die Verwaltung und die Veräußerung von Beteiligungen und Kapitalanteilen an Unternehmen aller Art mit Schwerpunkt in Österreich."
           }
         ]
       }
