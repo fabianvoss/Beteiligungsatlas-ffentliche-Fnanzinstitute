@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter",
-  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank und Länderabgleich folgen.",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger, Kapitalstruktur und relevante eigene Beteiligungen · EIF und seine deutschen Kapitalhalter · P2 Landwirtschaftliche Rentenbank, Bundes-Zweckvermögen und relevante Beteiligung",
+  "gaps": "KfW: unmittelbare Träger und nominales Grundkapital vollständig. Stichtagsbezogene nominale Kapitalbeträge der Beteiligungsholding, KfW Capital, Verwaltungs-GmbH und tbg noch offen; TSI direkt 7,7 % bestätigt, IPEX→AKA nur als Kontext. EIF: EIB, EU und alle sieben deutschen Einzelhalter mit exakten Nominalbeträgen, 544 weitere ausländische Finanzinstitutsanteile nicht einzeln im deutschen Bestand modelliert. Singapur ausländischer Sitz und SGD-Kapital (keine EUR-Umrechnung). Rentenbank: Trägerschaft und Förderauftrag belegt, Grundkapital ohne Eigentümer. NLG direkte Quote und genaue Bezugsgröße je Halter zum Stichtag nur teilweise nachgewiesen; vollständige Anteilsbesitzliste nicht veröffentlicht. Länderabgleich folgt.",
   "sources": [
     {
       "id": "foerder-kfw-gesetz-2020",
@@ -178,6 +178,94 @@
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-gesetz",
+      "title": "Gesetz über die Landwirtschaftliche Rentenbank (zuletzt geändert 22.12.2023)",
+      "publisher": "Bundesgesetz · Gesetze im Internet",
+      "url": "https://www.gesetze-im-internet.de/lwrentbkg/LwRentBkG.pdf",
+      "version": "2023-12-22",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-bt-14-7753",
+      "title": "BT-Drucksache 14/7753 · Entwurf eines Fünften Gesetzes zur Änderung des Gesetzes über die Landwirtschaftliche Rentenbank",
+      "publisher": "Deutscher Bundestag · Bundesregierung",
+      "url": "https://dserver.bundestag.de/btd/14/077/1407753.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Landwirtschaftliche Rentenbank",
+      "url": "https://www.rentenbank.de/export/sites/rentenbank/dokumente/unternehmensberichte/geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-sec-2025",
+      "title": "Annual Report on Form 18-K · Fiscal Year 2025 · Exhibit (d)",
+      "publisher": "Landwirtschaftliche Rentenbank · SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144797/000110465926057755/tm2612034d1_ex99-d.htm",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-zweckvg",
+      "title": "Gesetz über das Zweckvermögen des Bundes bei der Landwirtschaftlichen Rentenbank (zuletzt geändert 31.08.2015)",
+      "publisher": "Bundesgesetz · Gesetze im Internet",
+      "url": "https://www.gesetze-im-internet.de/zweckvg/ZweckVG.pdf",
+      "version": "2015-08-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-nlg-aurich-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landkreis Aurich",
+      "url": "https://www.landkreis-aurich.de/wp-content/uploads/2026/03/Beteiligungsbericht-2026.pdf",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-nlg-profil",
+      "title": "Über uns",
+      "publisher": "Niedersächsische Landgesellschaft mbH",
+      "url": "https://www.nlg.de/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-rentenbank-satzung-2018",
+      "title": "Satzung der Landwirtschaftlichen Rentenbank (Wirkung 15.12.2018)",
+      "publisher": "Landwirtschaftliche Rentenbank",
+      "url": "https://cms.rentenbank.de/export/sites/rentenbank/dokumente/rechtlicher-rahmen/Satzung-der-Landwirtschaftlichen-Rentenbank.pdf",
+      "version": "2018-12-15",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2018-12-15",
       "to": null
     }
   ],
@@ -1019,6 +1107,377 @@
           }
         ]
       }
+    },
+    {
+      "id": "rentenbank",
+      "short": "Rentenbank",
+      "name": "Landwirtschaftliche Rentenbank",
+      "kind": "Bank",
+      "aliases": ["LR"],
+      "identity": [
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 88 (PDF-S. 88) · Grundlagen der Rechnungslegung",
+          "extract": "Sie ist unter der Nummer HRA 30636 im Handelsregister des Amtsgerichts Frankfurt am Main eingetragen.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Bundesunmittelbare Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 1 Abs. 2",
+            "extract": "Die Bank hat ihren Sitz in Frankfurt am Main. Sie unterhält keine Zweigniederlassungen."
+          },
+          {
+            "source": "foerder-rentenbank-gb-2025",
+            "location": "S. 88 (PDF-S. 88) · Grundlagen der Rechnungslegung",
+            "extract": "Sie ist unter der Nummer HRA 30636 im Handelsregister des Amtsgerichts Frankfurt am Main eingetragen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderbank des Bundes für Landwirtschaft und ländlichen Raum",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 3 Abs. 1 Satz 1",
+            "extract": "Die Bank hat den staatlichen Auftrag, die Landwirtschaft und den ländlichen Raum zu fördern, wobei die jeweiligen Zuständigkeiten des Bundes und der Länder zu beachten sind."
+          }
+        ]
+      },
+      "basis": {
+        "value": "LwRentBkG (§§ 1–3, 8–9): gesetzliches Grundkapital 135 Mio. EUR ohne Anteilseigner",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 2 Abs. 1",
+            "extract": "Das Grundkapital der Bank beträgt 135 Millionen Euro."
+          },
+          {
+            "source": "foerder-rentenbank-sec-2025",
+            "location": "S. 9 · Relationship with the Federal Government",
+            "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 2 Abs. 1",
+          "extract": "Das Grundkapital der Bank beträgt 135 Millionen Euro."
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 61 (PDF-S. 61) · Regulatorische Eigenmittel · 31.12.2025 / 31.12.2024, Mio. EUR",
+          "extract": "Gezeichnetes Kapital · 135,0 · 135,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 9 (PDF-S. 9) · Begründung A.I",
+          "extract": "Der Bund ist Träger der Anstalt und trägt mithin seither die Anstaltslast für die Bank.",
+          "asOf": null
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 6 (PDF-S. 6) · Kurzportrait",
+          "extract": "Der Bund trägt die Anstaltslast.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Relationship with the Federal Government",
+          "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 13 (PDF-S. 13) · Begründung zu Nummer 7 (§ 8 Abs. 2 und 3)",
+          "extract": "Es gibt kein Eigentum an der Landwirtschaftlichen Rentenbank.",
+          "asOf": null
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Business",
+          "extract": "Rentenbank’s founding capital was raised through a public charge imposed on agricultural land in Germany from 1949 to 1958.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 1a",
+          "extract": "Der Bund haftet für die von der Bank aufgenommenen Darlehen und begebenen Schuldverschreibungen, die als Festgeschäfte ausgestalteten Termingeschäfte, die Rechte aus Optionen und andere Kredite an die Bank sowie für Kredite an Dritte, soweit sie von der Bank ausdrücklich gewährleistet werden."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 3 · § 8 Abs. 1",
+          "extract": "Die Anstaltsversammlung ist die Vertretung der Eigentümer und Pächter der mit der Rentenbankgrundschuld belasteten Grundstücke."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 3 · § 9 Abs. 1",
+          "extract": "Der Bilanzgewinn darf nur für eine das Allgemeininteresse wahrende Förderung der Landwirtschaft und des ländlichen Raumes verwendet werden."
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz",
+          "extract": "Auf die Nennung der Gesellschaften nach § 285 Nummer 11 HGB haben wir gemäß § 286 Absatz 3 Satz 1 Nummer 1 HGB verzichtet, weil sie für die Beurteilung der Vermögens-, Finanz- und Ertragslage der Bank von untergeordneter Bedeutung sind.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+          "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 17 · Subsidiaries",
+          "extract": "At December 31, 2025, we hold interests in two affiliated companies: LR Beteiligungsgesellschaft mbH (“LRB”) and DSV Silo- und Verwaltungsgesellschaft mbH (“DSV”), both located in Frankfurt am Main.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 34 (PDF-S. 34) · Verbundene Unternehmen",
+          "extract": "Die Geschäftstätigkeit der LRB erstreckte sich im Wesentlichen auf das Halten des verbundenen Unternehmens DSV sowie dessen Geschäftsbesorgung und Anlage der liquiden Mittel.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-satzung-2018",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "Die Bank führt in Erfüllung ihres Auftrages gemäß § 3 des Gesetzes über die Landwirtschaftliche Rentenbank Fördermaßnahmen für die Landwirtschaft und für den ländlichen Raum insbesondere mittels Finanzierungen durch.",
+          "asOf": "2018-12-15"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Business",
+          "extract": "Due to the establishment of the nomination committee and remuneration committee, Rentenbank’s Statutes were amended and restated, effective as of December 15, 2018.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "rentenbank-zweckvermoegen-bund",
+      "short": "Zweckvermögen Bund (LR)",
+      "name": "Zweckvermögen des Bundes bei der Landwirtschaftlichen Rentenbank",
+      "kind": "Unselbstständige Einheit",
+      "aliases": ["Zweckvermögen Rentenbank"],
+      "identity": [
+        {
+          "source": "foerder-rentenbank-zweckvg",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "diesem Zweckvermögen zuzuführen sind, bilden ein Zweckvermögen des Bundes."
+        },
+        {
+          "source": "foerder-rentenbank-zweckvg",
+          "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+          "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 99 (PDF-S. 99) · (6) Treuhandvermögen, Mio. EUR",
+          "extract": "Forderungen aus dem Zweckvermögen des Bundes bei der Rentenbank · 178 · 169",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "entfällt",
+      "form": {
+        "value": "Rechtlich unselbstständiges Zweckvermögen des Bundes",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "diesem Zweckvermögen zuzuführen sind, bilden ein Zweckvermögen des Bundes."
+          },
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+            "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderung von Innovationen in Landwirtschaft, Forstwirtschaft, Gartenbau und Fischerei",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 2 Abs. 1 Satz 1",
+            "extract": "Das Zweckvermögen darf nur zur Förderung von Innovationen in der Landwirtschaft, der Forstwirtschaft, dem Gartenbau und der Fischerei verwendet werden, wobei die jeweiligen Zuständigkeiten des Bundes und der Länder zu beachten sind."
+          }
+        ]
+      },
+      "basis": {
+        "value": "ZweckVG (§§ 1–2)",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "diesem Zweckvermögen zuzuführen sind, bilden ein Zweckvermögen des Bundes."
+          },
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 2 Abs. 1 Satz 1",
+            "extract": "Das Zweckvermögen darf nur zur Förderung von Innovationen in der Landwirtschaft, der Forstwirtschaft, dem Gartenbau und der Fischerei verwendet werden, wobei die jeweiligen Zuständigkeiten des Bundes und der Länder zu beachten sind."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 99 (PDF-S. 99) · (6) Treuhandvermögen, Mio. EUR",
+          "extract": "Forderungen aus dem Zweckvermögen des Bundes bei der Rentenbank · 178 · 169",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 17 · Activities on Behalf of the Federal Republic and German Federal States (Bundesländer) Governments",
+          "extract": "We administer this fund as trustee for the Federal Republic.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "nlg-niedersaechsische-landgesellschaft",
+      "short": "NLG",
+      "name": "Niedersächsische Landgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "aliases": ["NLG Niedersachsen"],
+      "identity": [
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+          "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+          "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gb-2025",
+            "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+            "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+            "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gb-2025",
+            "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+            "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+            "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": { "value": "Kapitalbezugsgröße offen", "evidence": [] },
+      "context": [
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Unternehmensgegenstand",
+          "extract": "Die Gesellschaft führt als gemeinnütziges Siedlungsunternehmen Maßnahmen der Siedlung, der Agrarstrukturverbesserung und der Landentwicklung, der Landbeschaffung oder sonstige gesetzlich zugewiesene Aufgaben durch.",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Kapital",
+          "extract": "Stammkapital · 811.620,00 €",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Landwirtschaftliche Rentenbank, Frankfurt a. M. · 51.130,00 € (6,30%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Norddeutsche Landesbank Hannover · 41.310,00 € (5,09%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Land Niedersachsen · 420.920,00 € (51,86%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Landschaftliche Brandkasse Hannover · 29.730,00 € (3,66%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Eigener Anteil NLG · 68.160,00 € (8,40%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+          "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+          "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-nlg-profil",
+          "location": "Über uns",
+          "extract": "Wir sind die Entwicklungsgesellschaft für Niedersachsen mit Schwerpunkt im ländlichen Raum.",
+          "asOf": null
+        }
+      ]
     }
   ],
   "relationships": [
@@ -2077,10 +2536,7 @@
       "id": "kfw-ipex-bank-aka",
       "source": "kfw-ipex-bank",
       "target": "aka",
-      "capitalParticipation": {
-        "value": true,
-        "evidence": []
-      },
+      "capitalParticipation": { "value": true, "evidence": [] },
       "context": [
         {
           "source": "foerder-kfw-investorpraesentation-2026-09",
@@ -2495,6 +2951,226 @@
           }
         ]
       }
+    },
+    {
+      "id": "bund-rentenbank",
+      "source": "bund",
+      "target": "rentenbank",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gb-2025",
+            "location": "S. 6 (PDF-S. 6) · Kurzportrait",
+            "extract": "Der Bund trägt die Anstaltslast.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "note": {
+        "value": "Bund trägt die Anstaltslast und haftet nach § 1a LwRentBkG. Keine Kapitalbeteiligung: 135 Mio. EUR gesetzliches Grundkapital ohne Eigentümer; auch die Anstaltsversammlung verfügt nicht über Eigentümerrechte.",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 2 Abs. 1",
+            "extract": "Das Grundkapital der Bank beträgt 135 Millionen Euro."
+          },
+          {
+            "source": "foerder-rentenbank-sec-2025",
+            "location": "S. 9 · Relationship with the Federal Government",
+            "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 1 · § 1a",
+            "extract": "Der Bund haftet für die von der Bank aufgenommenen Darlehen und begebenen Schuldverschreibungen, die als Festgeschäfte ausgestalteten Termingeschäfte, die Rechte aus Optionen und andere Kredite an die Bank sowie für Kredite an Dritte, soweit sie von der Bank ausdrücklich gewährleistet werden."
+          },
+          {
+            "source": "foerder-rentenbank-gesetz",
+            "location": "PDF-S. 3 · § 8 Abs. 1",
+            "extract": "Die Anstaltsversammlung ist die Vertretung der Eigentümer und Pächter der mit der Rentenbankgrundschuld belasteten Grundstücke."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Business",
+          "extract": "Rentenbank’s founding capital was raised through a public charge imposed on agricultural land in Germany from 1949 to 1958.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 3 · § 9 Abs. 1",
+          "extract": "Der Bilanzgewinn darf nur für eine das Allgemeininteresse wahrende Förderung der Landwirtschaft und des ländlichen Raumes verwendet werden."
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 9 (PDF-S. 9) · Begründung A.I",
+          "extract": "Der Bund ist Träger der Anstalt und trägt mithin seither die Anstaltslast für die Bank.",
+          "asOf": null
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 13 (PDF-S. 13) · Begründung zu Nummer 7 (§ 8 Abs. 2 und 3)",
+          "extract": "Es gibt kein Eigentum an der Landwirtschaftlichen Rentenbank.",
+          "asOf": null
+        }
+      ]
+    },
+    {
+      "id": "bund-rentenbank-zweckvermoegen-bund",
+      "source": "bund",
+      "target": "rentenbank-zweckvermoegen-bund",
+      "role": {
+        "value": "Organisatorische Zuordnung",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1",
+            "extract": "diesem Zweckvermögen zuzuführen sind, bilden ein Zweckvermögen des Bundes."
+          },
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+            "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 99 (PDF-S. 99) · (6) Treuhandvermögen, Mio. EUR",
+          "extract": "Forderungen aus dem Zweckvermögen des Bundes bei der Rentenbank · 178 · 169",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "rentenbank-zweckvermoegen-treuhand",
+      "source": "rentenbank-zweckvermoegen-bund",
+      "target": "rentenbank",
+      "role": {
+        "value": "Treuhand",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+            "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+          },
+          {
+            "source": "foerder-rentenbank-sec-2025",
+            "location": "S. 17 · Activities on Behalf of the Federal Republic and German Federal States (Bundesländer) Governments",
+            "extract": "We administer this fund as trustee for the Federal Republic.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Rechtlicher Treugeber ist der Bund. Das Zweckvermögen wird für den Bund verwaltet, es begründet keine Beteiligung an der Rentenbank.",
+        "evidence": [
+          {
+            "source": "foerder-rentenbank-zweckvg",
+            "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+            "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+          },
+          {
+            "source": "foerder-rentenbank-sec-2025",
+            "location": "S. 9 · Relationship with the Federal Government",
+            "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 99 (PDF-S. 99) · (6) Treuhandvermögen, Mio. EUR",
+          "extract": "Forderungen aus dem Zweckvermögen des Bundes bei der Rentenbank · 178 · 169",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "nordlb-nlg-niedersaechsische-landgesellschaft",
+      "source": "nordlb",
+      "target": "nlg-niedersaechsische-landgesellschaft",
+      "quote": {
+        "value": 556,
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+            "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Veröffentlichte Kapitalquote 5,56 % im Einzelabschluss ohne Kennzeichen für mittelbaren Besitz. Genaue Bezugsgröße nicht genannt; die ältere nominale Beteiligung entspricht nicht der aktuellen veröffentlichten Quote.",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+            "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Norddeutsche Landesbank Hannover · 41.310,00 € (5,09%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Kapital",
+          "extract": "Stammkapital · 811.620,00 €",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Eigener Anteil NLG · 68.160,00 € (8,40%)",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "open": "31.12.2025: genaue nominale Bezugsgröße und Anteilssumme nicht veröffentlicht. Keine Rückrechnung aus 2024er Nominalbeträgen."
+    },
+    {
+      "id": "rentenbank-nlg-niedersaechsische-landgesellschaft",
+      "source": "rentenbank",
+      "target": "nlg-niedersaechsische-landgesellschaft",
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "context": [
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+          "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Landwirtschaftliche Rentenbank, Frankfurt a. M. · 51.130,00 € (6,30%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Kapital",
+          "extract": "Stammkapital · 811.620,00 €",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "open": "Eigener Geschäftsbericht 2025 nennt Beteiligung mit über fünf Prozent Stimmrechten; nicht ausdrücklich unmittelbare Kapitalquote. 2024er Gesellschafterliste nennt die Rentenbank direkt; aktuelle unmittelbare Kapitalinhaberschaft und Nominalbetrag zum 31.12.2025 nicht abschließend belegt."
     }
   ],
   "coverage": [
@@ -2722,6 +3398,170 @@
           "location": "S. 35 · Strategic Shareholdings",
           "extract": "Furthermore, KfW directly holds stakes in Finanzierungs- und Beratungsgesellschaft mbH (100%), tbg Technologie-Beteiligungs- Gesellschaft mbH (100%), Berliner Energieagentur GmbH (25%), Elia Group (0.25%), True Sale International GmbH (7.7%) and the European Investment Fund (2.3%).",
           "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bund",
+      "group": "Landwirtschaftliche Rentenbank",
+      "relationship": "Rechtsträger, Förderauftrag und Trägerschaft ohne Eigentum",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "LwRentBkG §§ 1–3, 8–9; BT-Drs. 14/7753; Rentenbank GB und Form 18-K 2025",
+      "reason": "Bund gesetzlicher Träger, Anstaltslast und Haftung. Grundkapital 135 Mio. EUR ohne Eigentümer; historische Kapitalaufbringung und Organvertretung ohne Eigentumsrechte. Keine rechnerische Alleininhaberschaft.",
+      "institutions": ["bund", "rentenbank"],
+      "evidence": [
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "Die Landwirtschaftliche Rentenbank, nachstehend Bank genannt, ist eine bundesunmittelbare Anstalt des öffentlichen Rechts."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 1 Abs. 2",
+          "extract": "Die Bank hat ihren Sitz in Frankfurt am Main. Sie unterhält keine Zweigniederlassungen."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 3 Abs. 1 Satz 1",
+          "extract": "Die Bank hat den staatlichen Auftrag, die Landwirtschaft und den ländlichen Raum zu fördern, wobei die jeweiligen Zuständigkeiten des Bundes und der Länder zu beachten sind."
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 1 · § 2 Abs. 1",
+          "extract": "Das Grundkapital der Bank beträgt 135 Millionen Euro."
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 9 (PDF-S. 9) · Begründung A.I",
+          "extract": "Der Bund ist Träger der Anstalt und trägt mithin seither die Anstaltslast für die Bank.",
+          "asOf": null
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 6 (PDF-S. 6) · Kurzportrait",
+          "extract": "Der Bund trägt die Anstaltslast.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Relationship with the Federal Government",
+          "extract": "Rentenbank has no shareholders and Germany’s federal legislature exercises ultimate control over Rentenbank through legislative action.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-bt-14-7753",
+          "location": "S. 13 (PDF-S. 13) · Begründung zu Nummer 7 (§ 8 Abs. 2 und 3)",
+          "extract": "Es gibt kein Eigentum an der Landwirtschaftlichen Rentenbank.",
+          "asOf": null
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 9 · Business",
+          "extract": "Rentenbank’s founding capital was raised through a public charge imposed on agricultural land in Germany from 1949 to 1958.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gesetz",
+          "location": "PDF-S. 3 · § 9 Abs. 1",
+          "extract": "Der Bilanzgewinn darf nur für eine das Allgemeininteresse wahrende Förderung der Landwirtschaft und des ländlichen Raumes verwendet werden."
+        }
+      ]
+    },
+    {
+      "region": "Bund",
+      "group": "Landwirtschaftliche Rentenbank",
+      "relationship": "Zweckvermögen des Bundes und treuhänderische Verwaltung",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "ZweckVG §§ 1–2 und Rentenbank GB/SEC 2025",
+      "reason": "Rechtlich dem Bund zugeordnetes Zweckvermögen mit Rentenbank als gesetzlicher Treuhänderin. 178 Mio. EUR Treuhandvermögen zum 31.12.2025, nicht Grundkapital oder Anteil an der Bank.",
+      "institutions": ["bund", "rentenbank", "rentenbank-zweckvermoegen-bund"],
+      "evidence": [
+        {
+          "source": "foerder-rentenbank-zweckvg",
+          "location": "PDF-S. 1 · § 1 Abs. 1",
+          "extract": "diesem Zweckvermögen zuzuführen sind, bilden ein Zweckvermögen des Bundes."
+        },
+        {
+          "source": "foerder-rentenbank-zweckvg",
+          "location": "PDF-S. 1 · § 1 Abs. 1 Satz 2",
+          "extract": "Die Landwirtschaftliche Rentenbank verwaltet dieses Zweckvermögen treuhänderisch für den Bund."
+        },
+        {
+          "source": "foerder-rentenbank-zweckvg",
+          "location": "PDF-S. 1 · § 2 Abs. 1 Satz 1",
+          "extract": "Das Zweckvermögen darf nur zur Förderung von Innovationen in der Landwirtschaft, der Forstwirtschaft, dem Gartenbau und der Fischerei verwendet werden, wobei die jeweiligen Zuständigkeiten des Bundes und der Länder zu beachten sind."
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 99 (PDF-S. 99) · (6) Treuhandvermögen, Mio. EUR",
+          "extract": "Forderungen aus dem Zweckvermögen des Bundes bei der Rentenbank · 178 · 169",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 17 · Activities on Behalf of the Federal Republic and German Federal States (Bundesländer) Governments",
+          "extract": "We administer this fund as trustee for the Federal Republic.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bund und Niedersachsen",
+      "group": "Rentenbank und gemeinsame Beteiligungen",
+      "relationship": "Eigene Beteiligungen nach #1, öffentlich dokumentierter Anteilsbesitz",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Rentenbank GB 2025 S. 34 und 113, SEC Form 18-K S. 17, NORD/LB JA 2025 S. 63, Aurich Beteiligungsbericht 2024",
+      "reason": "LRB und DSV ausdrücklich Rest-/Pensionsgesellschaften außerhalb #1; NLG gemeinsame Verbindung mit NORD/LB, aktueller NORD/LB-Kapitalanteil belegt, Rentenbank direkte Kapitalinhaberschaft am Stichtag offen. Rentenbank verzichtet auf vollständige Anteilsbesitzliste nach § 286 Abs. 3 S. 1 Nr. 1 HGB; keine weiteren einschlägigen aktuellen Beteiligungen aus Angaben identifiziert.",
+      "institutions": [
+        "rentenbank",
+        "nordlb",
+        "nlg-niedersaechsische-landgesellschaft"
+      ],
+      "evidence": [
+        {
+          "source": "foerder-rentenbank-sec-2025",
+          "location": "S. 17 · Subsidiaries",
+          "extract": "At December 31, 2025, we hold interests in two affiliated companies: LR Beteiligungsgesellschaft mbH (“LRB”) and DSV Silo- und Verwaltungsgesellschaft mbH (“DSV”), both located in Frankfurt am Main.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 34 (PDF-S. 34) · Verbundene Unternehmen",
+          "extract": "Die Geschäftstätigkeit der LRB erstreckte sich im Wesentlichen auf das Halten des verbundenen Unternehmens DSV sowie dessen Geschäftsbesorgung und Anlage der liquiden Mittel.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz",
+          "extract": "Auf die Nennung der Gesellschaften nach § 285 Nummer 11 HGB haben wir gemäß § 286 Absatz 3 Satz 1 Nummer 1 HGB verzichtet, weil sie für die Beurteilung der Vermögens-, Finanz- und Ertragslage der Bank von untergeordneter Bedeutung sind.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-rentenbank-gb-2025",
+          "location": "S. 113 (PDF-S. 113) · Anteilsbesitz gemäß § 285 Nummer 11 und § 340a Absatz 4 Nummer 2 HGB",
+          "extract": "Nach § 340a Absatz 4 Nummer 2 HGB sind im Folgenden die Beteiligungen an großen Kapitalgesellschaften, die fünf von Hundert der Stimmrechte überschreiten, angegeben: […] Niedersächsische Landgesellschaft mbH, Hannover",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "nl-aoer-2025",
+          "location": "S. 63 (PDF-S. 63) · Beteiligungen im Sinne von § 340a Abs. 4 Nr. 2 HGB",
+          "extract": "Niedersächsische Landgesellschaft mbH, Hannover · 5,56 · 211 · 3",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Landwirtschaftliche Rentenbank, Frankfurt a. M. · 51.130,00 € (6,30%)",
+          "asOf": "2024-12-31"
+        },
+        {
+          "source": "foerder-nlg-aurich-2024",
+          "location": "S. 125 (PDF-S. 126) · Gesellschafter",
+          "extract": "Norddeutsche Landesbank Hannover · 41.310,00 € (5,09%)",
+          "asOf": "2024-12-31"
         }
       ]
     }
