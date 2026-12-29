@@ -59,10 +59,12 @@ const classify = (alpha: number[]) =>
 
 test("Die wiederholte gestrichelte Linie bleibt trotz des eigenen Pfeilkopfes gestrichelt", () => {
   assert.equal(classify(actual), "dashed");
+  assert.equal(classify([...actual].reverse()), "dashed");
   assert.equal(classify(clean), "dashed");
 });
 test("Die tatsächlich durchgezogene veränderte Linie und der verbliebene Pfeil allein bestehen die Strichelprobe nicht", () => {
   assert.equal(classify(solid), "solid");
+  assert.equal(classify([...solid].reverse()), "solid");
   assert.notEqual(classify(missing), "dashed");
 });
 test("Einzelne Lücken einer sichtbaren durchgezogenen Linie ändern ihren Stil nicht", () => {
