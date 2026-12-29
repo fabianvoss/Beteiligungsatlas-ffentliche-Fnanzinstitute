@@ -959,7 +959,22 @@
           }
         ]
       },
-      "structure": "entfällt"
+      "structure": "entfällt",
+      "function": {
+        "value": "Bausparkasse der SaarLB für Bausparen und Finanzierung von Wohnimmobilien",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "PDF-S. 9 · LBS Landesbausparkasse Saar (LBS)",
+            "extract": "Die LBS ist organisatorisch als rechtlich unselbstständige Einrichtung in die SaarLB eingegliedert."
+          },
+          {
+            "source": "saarlb-bericht",
+            "location": "PDF-S. 9 · LBS Landesbausparkasse Saar (LBS)",
+            "extract": "Im Kerngeschäft mit Privatkunden und in einem geringen Umfang mit gewerblichen Kunden stellen das Bausparen und die Finanzierung von Wohnimmobilien (Kauf und Modernisierung/Sanierung) die zentralen Produkte dar."
+          }
+        ]
+      }
     },
     {
       "id": "sikb",

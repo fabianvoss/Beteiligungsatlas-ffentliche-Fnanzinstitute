@@ -510,6 +510,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-sh-luebeck-stiftung-foerderrichtlinien",
+      "title": "Förderrichtlinien der Gemeinnützigen Sparkassenstiftung zu Lübeck",
+      "publisher": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "url": "https://www.gemeinnuetzige-sparkassenstiftung-luebeck.de/foerderung/foerderrichtlinien",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-luebeck-stiftung-satzung-2014",
+      "title": "Satzung der Gemeinnützigen Sparkassenstiftung zu Lübeck, genehmigte Fassung vom 06.03.2014",
+      "publisher": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "url": "https://www.gemeinnuetzige-sparkassenstiftung-luebeck.de/fileadmin/user_upload/Stiftungssatzung-Genehmigung-06032014.pdf",
+      "version": "2014-03-06",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-rendsburg-stiftung-aufgaben",
+      "title": "Stiftung Spar- und Leih-Kasse in Rendsburg – Die Stiftung",
+      "publisher": "Sparkasse Mittelholstein",
+      "url": "https://www.spk-mittelholstein.de/de/home/regionales/stiftungen/stiftungsseiten-spar--und-leih-kasse.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1878,7 +1911,22 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Wirkt über ihre Zweckverbandsmitgliedschaft an der Sparkassenversorgung in Glückstadt mit",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-glueckstadt-430",
+            "location": "PDF-S. 1 · Stiftungszweck nach Satzung · Stiftungsnummer 430",
+            "extract": "Zweck der Stiftung ist es, 1. Den Betrieb einer Sparkasse in Glückstadt durch Mitgliedschaft über den Zweckverband \"Sparkasse Glückstadt-Krempe\" im Zweckverband \"Sparkasse in Steinburg\" sicherzustellen,"
+          },
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "S. 1 (PDF-S. 3) · Grundlagen der Sparkasse",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein, dem […] sowie die Stiftung ehemalige Sparkasse in Glückstadt als Mitglieder angehören."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-elmshorn",
@@ -1982,7 +2030,22 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Fördert gemeinnützige Projekte in Bildung, Kultur und Sozialem in der Region Lübeck",
+        "evidence": [
+          {
+            "source": "funktion-sh-luebeck-stiftung-foerderrichtlinien",
+            "location": "Förderung · Förderrichtlinien",
+            "extract": "Die Gemeinnützige Sparkassenstiftung zu Lübeck fördert ausschließlich gemeinnützige Institutionen und Körperschaften öffentlichen Rechts in der Region Lübeck."
+          },
+          {
+            "source": "funktion-sh-luebeck-stiftung-satzung-2014",
+            "location": "PDF-S. 2 · § 2 Abs. 1 Buchst. a, b, g",
+            "extract": "a) der Jugend- und der Altenhilfe, der Gesundheits- und Wohlfahrtspflege b) kultureller Zwecke, […] g) der Erziehung, Volks- und Berufsbildung sowie der Studentenhilfe,"
+          }
+        ]
+      }
     },
     {
       "id": "zv-sparkasse-hennstedt-wesselburen",
@@ -2031,7 +2094,22 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Fördert Kultur, Bildung und Soziales in Rendsburg und Umgebung; auch Sport, Natur- und Denkmalschutz",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-rendsburg-364",
+            "location": "PDF-S. 1 · Stiftungszweck nach Satzung · Stiftungsnummer 364",
+            "extract": "Die Stiftung dient dem Gemeinwohl der Bürgerinnen und Bürger der Stadt Rendsburg und ihrer Umgebung durch Förderung und Pflege a) der Kunst und Kultur, b) der Jugend- und Altenhilfe, c) der öffentlichen Gesundheitspflege, d) der Erziehung, Volks- und Berufsbildung, e) des Denkmalschutzes und der Denkmalpflege f) des Sports sowie g) des Naturschutzes."
+          },
+          {
+            "source": "funktion-sh-rendsburg-stiftung-aufgaben",
+            "location": "Die Stiftung · Stiftungszweck",
+            "extract": "Die Stiftung Spar- und Leih-Kasse in Rendsburg dient dem Gemeinwohl der Bürgerinnen und Bürger der Stadt Rendsburg und ihrer Umgebung durch Förderung und Pflege"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-buedelsdorf",
