@@ -15,6 +15,7 @@ import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
 import { regainProbes } from "./regain-probes.ts";
+import { nearestOther } from "./other-probes.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -528,11 +529,12 @@ async function open({ width, height, count }: Survey) {
           focus = next;
           picture.show(next ? chosen : { recorded, own: [] }, "here");
         };
-        const others = () =>
-          full.institutions
-            .map((n) => n.id)
-            .filter((other) => gap(star(other), star(id)) > 40)
-            .sort((a, b) => gap(star(a), star(id)) - gap(star(b), star(id)));
+        const other = () =>
+          nearestOther(
+            full.institutions.map((n) => n.id),
+            id,
+            star,
+          );
         for (const to of ["back", "away"] as const) {
           rest(() => picture.show(chosen, "home"));
           focus = id;
@@ -541,9 +543,9 @@ async function open({ width, height, count }: Survey) {
           // First what is aimed at then, and at last what is dragged there.
           const bring = (id: string) =>
             rest(() => picture.move(1, star(id), middle));
-          bring(to === "back" ? others()[0] : id);
+          bring(to === "back" ? other() : id);
           rest(() => picture.move(1.1, middle));
-          const last = to === "back" ? id : others()[0];
+          const last = to === "back" ? id : other();
           bring(last);
           const hit = picture.hit(middle);
           // In a crowd another one is hit.
