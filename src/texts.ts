@@ -17,6 +17,7 @@ import type { Block, Measure, Screen } from "./open-sky.ts";
 import {
   byLength,
   crosses,
+  gap,
   holds,
   mix,
   off,
@@ -498,7 +499,13 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
 
-  const near = nearby(wants);
+  const all = new Places<Want>();
+  for (const want of wants) all.add([square(want, 0)], want);
+  const near = (want: Want, test: (other: Want, apart: number) => boolean) =>
+    // No test reaches further than this.
+    [...all.near([square(want, 48)])].some(
+      (other) => other !== want && test(other, gap(want, other)),
+    );
   const symbols = new Set<Want>();
   const symbol = (want: Want) => {
     if (!want.size) return false;
@@ -644,40 +651,6 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   };
 }
 
-/** Asks for others close to one, without going through all of them. */
-function nearby(wants: readonly Want[]) {
-  // No test reaches further than this.
-  const cell = 48;
-  const key = (x: number, y: number) =>
-    Math.floor(x / cell) * 4096 + Math.floor(y / cell);
-  let grid: Map<number, Want[]> | undefined;
-  const cells = () => {
-    const cells = new Map<number, Want[]>();
-    for (const want of wants) {
-      const k = key(want.x, want.y);
-      const list = cells.get(k);
-      if (list) list.push(want);
-      else cells.set(k, [want]);
-    }
-    return cells;
-  };
-  return (want: Want, test: (other: Want, apart: number) => boolean) => {
-    // From afar nobody asks.
-    grid ??= cells();
-    for (let x = -1; x <= 1; x++)
-      for (let y = -1; y <= 1; y++)
-        for (const other of grid.get(
-          key(want.x + x * cell, want.y + y * cell),
-        ) ?? [])
-          if (
-            other !== want &&
-            test(other, Math.hypot(other.x - want.x, other.y - want.y))
-          )
-            return true;
-    return false;
-  };
-}
-
 /**
  * The figures of a way, on their lines and clear of everything. They stay where
  * they stood, also while the picture moves. Only when one finds no place so, all
@@ -685,8 +658,7 @@ function nearby(wants: readonly Want[]) {
  */
 function stepFigures(way: readonly Open[], board: Board) {
   const { ground, measure, slots } = board;
-  const length = ({ from, to }: Open) =>
-    Math.hypot(from.x - to.x, from.y - to.y);
+  const length = ({ from, to }: Open) => gap(from, to);
   // Those with the least choice come first.
   const told = way
     .filter(({ line }) => line.value)
@@ -744,7 +716,7 @@ function looseFigures(board: Board) {
   for (const { line, own: ours, from, to } of open) {
     if ((net && ours) || !line.value || written.has(line)) continue;
     const w = figureWidth(line, measure);
-    if (Math.hypot(from.x - to.x, from.y - to.y) < (sparse ? 60 : 90)) continue;
+    if (gap(from, to) < (sparse ? 60 : 90)) continue;
     // Without one of its ends a share tells nothing.
     if (!net && !sparse && !holds(picture, from) && !holds(picture, to))
       continue;

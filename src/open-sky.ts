@@ -14,13 +14,7 @@ import {
   type Sky,
 } from "./sky.ts";
 import { makeRoom, type Extent } from "./spread.ts";
-import {
-  byWeight,
-  fullSize,
-  growing,
-  symbolSizes,
-  type Star,
-} from "./stars.ts";
+import { byWeight, fullSize, growing, symbolSizes } from "./stars.ts";
 
 /** The part of the page that the map has, in pixels. */
 export type Screen = Readonly<{
@@ -218,8 +212,6 @@ export class Skies {
       name: (id) => bodies.get(id)!,
       home: (id) => sides.get(id)!,
     });
-    /** Moving about, one asks for the same zoom again and again. */
-    let told: { zoom: number; at: ReadonlyMap<string, Grown> } | undefined;
     return {
       ...same,
       places,
@@ -230,18 +222,15 @@ export class Skies {
       zooms: { left: 1.25, sky: 1.6, net: 3, opens: 5 },
       at: (zoom) => {
         // The stars are only where it is worked out. Nobody else sees them.
-        if (told?.zoom !== zoom) {
-          grow(zoom);
-          // Close enough, each has its room on the side it has in the end.
-          const all = zoom >= near * 0.999;
-          const sideOf = ({ id, side }: Star) => (all ? sides.get(id) : side);
-          const at = stars.map((star): [string, Grown] => [
-            star.id,
-            { size: star.size, side: sideOf(star) },
-          ]);
-          told = { zoom, at: new Map(at) };
-        }
-        return told.at;
+        grow(zoom);
+        // Close enough, each has its room on the side it has in the end.
+        const all = zoom >= near * 0.999;
+        return new Map(
+          stars.map(({ id, size, side }) => [
+            id,
+            { size, side: all ? sides.get(id) : side },
+          ]),
+        );
       },
     };
   }
