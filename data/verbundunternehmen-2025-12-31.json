@@ -795,6 +795,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitze-176-wsl-ureg-2025",
+      "title": "Veröffentlichungsmetadaten: Jahresabschluss zum Geschäftsjahr vom 01.10.2024 bis zum 30.09.2025",
+      "publisher": "Unternehmensregister",
+      "url": "https://www.unternehmensregister.de/de/veroeffentlichung?payload=S5CnLRTYxjqNye__ADvV8z2Q-w5fZ_5RRs1xrY-BCI736GlXQdZhlWUyDh5jq5m4WzHdvlUa0I__KEy2GWBwXEZMt1WALg3cGGUFYlgP4bJ7iB38Xqw7ZwMyjzR6k3Y3oVFCLhCFsMfnqL1PrU7PlbOcPvgzvXeQP4c9AGZdkLuEYrvdZCSjEHgPUh6_g2xRzUUsAcIdOJsBsYAT7ofAsHTuRJunjvh_AG_XY104w023JtM",
+      "version": "2025-09-30",
+      "published": "2026-04-15",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitze-176-svn-ureg-2025",
+      "title": "Veröffentlichungsmetadaten: Jahresabschluss zum Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025",
+      "publisher": "Unternehmensregister",
+      "url": "https://www.unternehmensregister.de/de/veroeffentlichung?payload=6qEnXAvLagqjcL9p-6Y6WuRaj3A-B4unFkEI3T7_epVwI3rijKfOcP02buHYEteVhTUYtdkCRPXkaVzBOX65dGGs-Pm-zILwtNwhFYHp7pg3l_ozNIHu9O2Xkj2dENOqVqAE5hq65mDUCojbWuOWslpsl9ILH4ApnAZRwBYFiffklVGyiHrsKudhb5wBhT79IYSQSgaUZQih3v9kaObbR8CFU_x0ugrGgNSv02xOHbHUO_Hn",
+      "version": "2025-12-31",
+      "published": "2026-08-13",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitze-176-worldline-aeb-2023",
+      "title": "Allgemeine Einkaufs- und Lieferbedingungen der Worldline Payone Holding GmbH, Stand 04/2023",
+      "publisher": "Worldline Payone Holding GmbH",
+      "url": "https://media3.payone.com/f/64176/x/cbc67d2f46/payone_aeb-holding.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1891,6 +1924,17 @@
           "asOf": "2025-09-30"
         }
       ],
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem Gezeichneten Kapital von 50.000,00 Euro.",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1919,6 +1963,17 @@
           "asOf": "2025-09-30"
         }
       ],
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -1947,6 +2002,17 @@
           "asOf": "2025-09-30"
         }
       ],
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
       "structure": "teilweise"
     },
     {
@@ -2104,6 +2170,16 @@
             "location": "PDF-S. 28 · Lagebericht · Beteiligungen und Anteile an verbundenen Unternehmen",
             "extract": "einer Kapitalerhöhung bei der WSL Württembergische Sparkassen-Leasing-Beteiligungsgesellschaft mbH & Co. KG.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sitze-176-wsl-ureg-2025",
+            "location": "Amtliche Veröffentlichungsmetadaten (Trefferliste), HRA 12779 Stuttgart; Jahresabschluss 01.10.2024–30.09.2025, Veröffentlichung 15.04.2026",
+            "extract": "WSL Württembergische Sparkassen-Leasing- Beteiligungsgesellschaft mbH & Co.KG, Stuttgart"
           }
         ]
       },
@@ -3872,6 +3948,17 @@
           }
         ]
       },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7: Beteiligungen · Name und Sitz der Gesellschaft",
+            "extract": "Bayern Card-Services Beteiligungs GmbH & Co. KG, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "structure": "teilweise",
       "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"]
     },
@@ -3895,6 +3982,16 @@
             "source": "sl-qards-ueber",
             "location": "Eigentümerstruktur & Aufsichtsrat",
             "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "sitze-176-svn-ureg-2025",
+            "location": "Amtliche Veröffentlichungsmetadaten (Trefferliste), HRB 7481 Hannover; Jahresabschluss 01.01.2025–31.12.2025, Veröffentlichung 13.08.2026",
+            "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH, Hannover"
           }
         ]
       },
@@ -3976,6 +4073,21 @@
             "location": "S. 302 (PDF-S. 302) · Note 21 · Main entities part of scope of consolidation as of December 31, 2025",
             "extract": "Worldline PAYONE Holding GmbH · Germany · Global integration · 60%",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Ratingen",
+        "evidence": [
+          {
+            "source": "verbund-fi-sk-kompass-2025-2026",
+            "location": "S. 153 (PDF-S. 153) · S-Payment GmbH · Tochtergesellschaft",
+            "extract": "Worldline PAYONE Holding GmbH […] Postleitzahl/Ort: 40880 Ratingen"
+          },
+          {
+            "source": "sitze-176-worldline-aeb-2023",
+            "location": "PDF-S. 1 · Fußzeile · Stand 04/2023",
+            "extract": "Worldline Payone Holding GmbH · Daniel-Goldbach-Straße 17 – 19 · 40880 Ratingen · Deutschland"
           }
         ]
       },
