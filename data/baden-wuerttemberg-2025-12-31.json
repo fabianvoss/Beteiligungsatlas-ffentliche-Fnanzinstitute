@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 6, 39 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 6, 42 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -652,6 +652,83 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p6-off-2023-wiedergabe",
+      "title": "Freie Registertext-Wiedergabe des Geschäftsberichts 2023",
+      "publisher": "handelsregister.ai",
+      "url": "https://handelsregister.ai/de/o/sparkasse-offenburgortenau-67208cd65a03a8aec930064068dc5691",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-rn-satzung",
+      "title": "Satzung",
+      "publisher": "Sparkasse Rhein Neckar Nord",
+      "url": "https://www.sparkasse-rhein-neckar-nord.de/content/dam/myif/spk-rhein-neckar-nord/work/dokumente/pdf/allgemein/satzung_sparkasse_rnn.pdf?stref=iconbox",
+      "version": "2021-06-24",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-sw-satzung",
+      "title": "Satzung",
+      "publisher": "Sparkasse Schwarzwald-Baar",
+      "url": "https://www.spk-swb.de/content/dam/myif/spk-schwarzwald-baar/work/dokumente/pdf/ihre-sparkasse/SPK-Satzung.pdf?stref=iconbox",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-off-fusion",
+      "title": "Pressemitteilung Fusionsbeschluss 07.10.2026",
+      "publisher": "Sparkasse Kinzigtal / Sparkasse Offenburg/Ortenau",
+      "url": "https://www.sparkasse-kinzigtal.de/content/dam/myif/sk-haslach-zell/work/dokumente/Presse-center/2026_10_07_PM_SPK_Fusionsbeschluss.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-rnj",
+      "title": "Geschäftsbericht 2025 (Kurzfassung)",
+      "publisher": "Sparkasse Rhein Neckar Nord",
+      "url": "https://www.sparkasse-rhein-neckar-nord.de/content/dam/myif/spk-rhein-neckar-nord/work/dokumente/pdf/allgemein/geschaeftsbericht-kurz.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p6-calw",
+      "title": "Beteiligungsbericht 2023 des Landkreises Calw",
+      "publisher": "Landkreis Calw",
+      "url": "https://www.kreis-calw.de/media/custom/2442_10988_1.PDF?1719910017=",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-vc",
+      "title": "Venture Capital-Fonds Rhein-Neckar – Gesellschafter",
+      "publisher": "ISB / VC RN",
+      "url": "https://vcrn.de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -10522,6 +10599,1659 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8526, Satzart 60",
             "extract": "08435066 · Uhldingen-Mühlhofen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-offenburg-ortenau",
+      "short": "Sparkasse Offenburg/Ortenau",
+      "name": "Sparkasse Offenburg/Ortenau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 86 · PDF-S. 2",
+          "extract": "Sparkasse Offenburg/Ortenau · Offenburg · SVBW",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-p6-off-fusion",
+          "location": "PDF-S. 1",
+          "extract": "Die Sparkasse Offenburg/Ortenau und die Sparkasse Kinzigtal schließen sich zum Jahreswechsel zur Sparkasse Ortenau zusammen."
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p6-off-2023-wiedergabe",
+          "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit",
+          "extract": "mit Sitz in Offenburg und Lahr"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7991, Satzart 60",
+          "extract": "08317065 · Lahr/Schwarzwald, Stadt"
+        },
+        {
+          "source": "bw-p6-off-fusion",
+          "location": "PDF-S. 1",
+          "extract": "Die 45 Trägerkommunen haben der Fusion zugestimmt."
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Offenburg",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 86 · PDF-S. 2",
+            "extract": "Sparkasse Offenburg/Ortenau · Offenburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8001, Satzart 60",
+            "extract": "08317096 · Offenburg, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "eine Anstalt des öffentlichen Rechts mit Sitz in Offenburg und Lahr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-offenburg",
+      "short": "Stadt Offenburg",
+      "name": "Stadt Offenburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8001, Satzart 60",
+          "extract": "08317096 · Offenburg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Offenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8001, Satzart 60",
+            "extract": "08317096 · Offenburg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-achern",
+      "short": "Stadt Achern",
+      "name": "Stadt Achern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7972, Satzart 60",
+          "extract": "08317001 · Achern, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Achern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7972, Satzart 60",
+            "extract": "08317001 · Achern, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ettenheim",
+      "short": "Stadt Ettenheim",
+      "name": "Stadt Ettenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7978, Satzart 60",
+          "extract": "08317026 · Ettenheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ettenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7978, Satzart 60",
+            "extract": "08317026 · Ettenheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-lahr-schwarzwald",
+      "short": "Stadt Lahr/Schwarzwald",
+      "name": "Stadt Lahr/Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7991, Satzart 60",
+          "extract": "08317065 · Lahr/Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lahr/Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7991, Satzart 60",
+            "extract": "08317065 · Lahr/Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mahlberg",
+      "short": "Stadt Mahlberg",
+      "name": "Stadt Mahlberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7994, Satzart 60",
+          "extract": "08317073 · Mahlberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mahlberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7994, Satzart 60",
+            "extract": "08317073 · Mahlberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oberkirch",
+      "short": "Stadt Oberkirch",
+      "name": "Stadt Oberkirch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7999, Satzart 60",
+          "extract": "08317089 · Oberkirch, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberkirch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7999, Satzart 60",
+            "extract": "08317089 · Oberkirch, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-oppenau",
+      "short": "Stadt Oppenau",
+      "name": "Stadt Oppenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8003, Satzart 60",
+          "extract": "08317098 · Oppenau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oppenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8003, Satzart 60",
+            "extract": "08317098 · Oppenau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-renchen",
+      "short": "Stadt Renchen",
+      "name": "Stadt Renchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8006, Satzart 60",
+          "extract": "08317110 · Renchen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Renchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8006, Satzart 60",
+            "extract": "08317110 · Renchen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-appenweier",
+      "short": "Gemeinde Appenweier",
+      "name": "Gemeinde Appenweier",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7973, Satzart 60",
+          "extract": "08317005 · Appenweier"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Appenweier",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7973, Satzart 60",
+            "extract": "08317005 · Appenweier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bad-peterstal-griesbach",
+      "short": "Gemeinde Bad Peterstal-Griesbach",
+      "name": "Gemeinde Bad Peterstal-Griesbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7974, Satzart 60",
+          "extract": "08317008 · Bad Peterstal-Griesbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Peterstal-Griesbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7974, Satzart 60",
+            "extract": "08317008 · Bad Peterstal-Griesbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-durbach",
+      "short": "Gemeinde Durbach",
+      "name": "Gemeinde Durbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7977, Satzart 60",
+          "extract": "08317021 · Durbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Durbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7977, Satzart 60",
+            "extract": "08317021 · Durbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-friesenheim-ortenaukreis",
+      "short": "Gemeinde Friesenheim (Ortenaukreis)",
+      "name": "Gemeinde Friesenheim (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7980, Satzart 60",
+          "extract": "08317031 · Friesenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Friesenheim (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7980, Satzart 60",
+            "extract": "08317031 · Friesenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hohberg",
+      "short": "Gemeinde Hohberg",
+      "name": "Gemeinde Hohberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7986, Satzart 60",
+          "extract": "08317047 · Hohberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hohberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7986, Satzart 60",
+            "extract": "08317047 · Hohberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kappel-grafenhausen",
+      "short": "Gemeinde Kappel-Grafenhausen",
+      "name": "Gemeinde Kappel-Grafenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8021, Satzart 60",
+          "extract": "08317152 · Kappel-Grafenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kappel-Grafenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8021, Satzart 60",
+            "extract": "08317152 · Kappel-Grafenhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kappelrodeck",
+      "short": "Gemeinde Kappelrodeck",
+      "name": "Gemeinde Kappelrodeck",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7988, Satzart 60",
+          "extract": "08317056 · Kappelrodeck"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kappelrodeck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7988, Satzart 60",
+            "extract": "08317056 · Kappelrodeck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kippenheim",
+      "short": "Gemeinde Kippenheim",
+      "name": "Gemeinde Kippenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7990, Satzart 60",
+          "extract": "08317059 · Kippenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kippenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7990, Satzart 60",
+            "extract": "08317059 · Kippenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lautenbach",
+      "short": "Gemeinde Lautenbach",
+      "name": "Gemeinde Lautenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7992, Satzart 60",
+          "extract": "08317067 · Lautenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lautenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7992, Satzart 60",
+            "extract": "08317067 · Lautenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-meissenheim",
+      "short": "Gemeinde Meißenheim",
+      "name": "Gemeinde Meißenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7995, Satzart 60",
+          "extract": "08317075 · Meißenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Meißenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7995, Satzart 60",
+            "extract": "08317075 · Meißenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neuried-ortenaukreis",
+      "short": "Gemeinde Neuried (Ortenaukreis)",
+      "name": "Gemeinde Neuried (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8020, Satzart 60",
+          "extract": "08317151 · Neuried"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neuried (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8020, Satzart 60",
+            "extract": "08317151 · Neuried"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ortenberg-ortenaukreis",
+      "short": "Gemeinde Ortenberg (Ortenaukreis)",
+      "name": "Gemeinde Ortenberg (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8004, Satzart 60",
+          "extract": "08317100 · Ortenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ortenberg (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8004, Satzart 60",
+            "extract": "08317100 · Ortenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ottenhoefen-im-schwarzwald",
+      "short": "Gemeinde Ottenhöfen im Schwarzwald",
+      "name": "Gemeinde Ottenhöfen im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8005, Satzart 60",
+          "extract": "08317102 · Ottenhöfen im Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ottenhöfen im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8005, Satzart 60",
+            "extract": "08317102 · Ottenhöfen im Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ringsheim",
+      "short": "Gemeinde Ringsheim",
+      "name": "Gemeinde Ringsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8007, Satzart 60",
+          "extract": "08317113 · Ringsheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ringsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8007, Satzart 60",
+            "extract": "08317113 · Ringsheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rust",
+      "short": "Gemeinde Rust",
+      "name": "Gemeinde Rust",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8008, Satzart 60",
+          "extract": "08317114 · Rust"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rust",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8008, Satzart 60",
+            "extract": "08317114 · Rust"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sasbach-ortenaukreis",
+      "short": "Gemeinde Sasbach (Ortenaukreis)",
+      "name": "Gemeinde Sasbach (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8009, Satzart 60",
+          "extract": "08317116 · Sasbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sasbach (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8009, Satzart 60",
+            "extract": "08317116 · Sasbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sasbachwalden",
+      "short": "Gemeinde Sasbachwalden",
+      "name": "Gemeinde Sasbachwalden",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8010, Satzart 60",
+          "extract": "08317118 · Sasbachwalden"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sasbachwalden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8010, Satzart 60",
+            "extract": "08317118 · Sasbachwalden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schuttertal",
+      "short": "Gemeinde Schuttertal",
+      "name": "Gemeinde Schuttertal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8011, Satzart 60",
+          "extract": "08317121 · Schuttertal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schuttertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8011, Satzart 60",
+            "extract": "08317121 · Schuttertal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schutterwald",
+      "short": "Gemeinde Schutterwald",
+      "name": "Gemeinde Schutterwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8012, Satzart 60",
+          "extract": "08317122 · Schutterwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schutterwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8012, Satzart 60",
+            "extract": "08317122 · Schutterwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schwanau",
+      "short": "Gemeinde Schwanau",
+      "name": "Gemeinde Schwanau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8019, Satzart 60",
+          "extract": "08317150 · Schwanau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwanau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8019, Satzart 60",
+            "extract": "08317150 · Schwanau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-seebach-ortenaukreis",
+      "short": "Gemeinde Seebach (Ortenaukreis)",
+      "name": "Gemeinde Seebach (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8013, Satzart 60",
+          "extract": "08317126 · Seebach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Seebach (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8013, Satzart 60",
+            "extract": "08317126 · Seebach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-seelbach-ortenaukreis",
+      "short": "Gemeinde Seelbach (Ortenaukreis)",
+      "name": "Gemeinde Seelbach (Ortenaukreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8014, Satzart 60",
+          "extract": "08317127 · Seelbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Seelbach (Ortenaukreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8014, Satzart 60",
+            "extract": "08317127 · Seelbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-neckar-nord",
+      "short": "Sparkasse Rhein Neckar Nord",
+      "name": "Sparkasse Rhein Neckar Nord",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 81 · PDF-S. 2",
+          "extract": "Sparkasse Rhein Neckar Nord · Mannheim · SVBW",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-p6-rnj",
+          "location": "PDF-S. 8",
+          "extract": "Die Sparkasse Rhein Neckar Nord ist gemäß § 1 Sparkassengesetz für Baden-Württemberg (Sparkassengesetz) eine Anstalt des öffentlichen Rechts.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mannheim",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 81 · PDF-S. 2",
+            "extract": "Sparkasse Rhein Neckar Nord · Mannheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7610, Satzart 60",
+            "extract": "08222000 · Mannheim, Universitätsstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "eine gemeinnützige und mündelsichere rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-edingen-neckarhausen",
+      "short": "Gemeinde Edingen-Neckarhausen",
+      "name": "Gemeinde Edingen-Neckarhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7731, Satzart 60",
+          "extract": "08226105 · Edingen-Neckarhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Edingen-Neckarhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7731, Satzart 60",
+            "extract": "08226105 · Edingen-Neckarhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-heddesheim",
+      "short": "Gemeinde Heddesheim",
+      "name": "Gemeinde Heddesheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7691, Satzart 60",
+          "extract": "08226028 · Heddesheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heddesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7691, Satzart 60",
+            "extract": "08226028 · Heddesheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hemsbach",
+      "short": "Stadt Hemsbach",
+      "name": "Stadt Hemsbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7693, Satzart 60",
+          "extract": "08226031 · Hemsbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hemsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7693, Satzart 60",
+            "extract": "08226031 · Hemsbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hirschberg-an-der-bergstrasse",
+      "short": "Gemeinde Hirschberg an der Bergstraße",
+      "name": "Gemeinde Hirschberg an der Bergstraße",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7733, Satzart 60",
+          "extract": "08226107 · Hirschberg an der Bergstraße"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hirschberg an der Bergstraße",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7733, Satzart 60",
+            "extract": "08226107 · Hirschberg an der Bergstraße"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ilvesheim",
+      "short": "Gemeinde Ilvesheim",
+      "name": "Gemeinde Ilvesheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7695, Satzart 60",
+          "extract": "08226036 · Ilvesheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ilvesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7695, Satzart 60",
+            "extract": "08226036 · Ilvesheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ladenburg",
+      "short": "Stadt Ladenburg",
+      "name": "Stadt Ladenburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7697, Satzart 60",
+          "extract": "08226038 · Ladenburg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ladenburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7697, Satzart 60",
+            "extract": "08226038 · Ladenburg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-laudenbach-rhein-neckar-kreis",
+      "short": "Gemeinde Laudenbach (Rhein-Neckar-Kreis)",
+      "name": "Gemeinde Laudenbach (Rhein-Neckar-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7698, Satzart 60",
+          "extract": "08226040 · Laudenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Laudenbach (Rhein-Neckar-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7698, Satzart 60",
+            "extract": "08226040 · Laudenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mannheim",
+      "short": "Stadt Mannheim",
+      "name": "Stadt Mannheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7610, Satzart 60",
+          "extract": "08222000 · Mannheim, Universitätsstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mannheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7610, Satzart 60",
+            "extract": "08222000 · Mannheim, Universitätsstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schriesheim",
+      "short": "Stadt Schriesheim",
+      "name": "Stadt Schriesheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7717, Satzart 60",
+          "extract": "08226082 · Schriesheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schriesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7717, Satzart 60",
+            "extract": "08226082 · Schriesheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weinheim",
+      "short": "Stadt Weinheim",
+      "name": "Stadt Weinheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7723, Satzart 60",
+          "extract": "08226096 · Weinheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weinheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7723, Satzart 60",
+            "extract": "08226096 · Weinheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schwarzwald-baar",
+      "short": "Sparkasse Schwarzwald-Baar",
+      "name": "Sparkasse Schwarzwald-Baar",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 105 · PDF-S. 3",
+          "extract": "Sparkasse Schwarzwald-Baar · Villingen-Schwenningen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Villingen-Schwenningen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 105 · PDF-S. 3",
+            "extract": "Sparkasse Schwarzwald-Baar · Villingen-Schwenningen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8083, Satzart 60",
+            "extract": "08326074 · Villingen-Schwenningen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "eine gemeinnützige und mündelsichere rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-villingen-schwenningen",
+      "short": "Stadt Villingen-Schwenningen",
+      "name": "Stadt Villingen-Schwenningen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8083, Satzart 60",
+          "extract": "08326074 · Villingen-Schwenningen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Villingen-Schwenningen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8083, Satzart 60",
+            "extract": "08326074 · Villingen-Schwenningen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-duerrheim",
+      "short": "Stadt Bad Dürrheim",
+      "name": "Stadt Bad Dürrheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8065, Satzart 60",
+          "extract": "08326003 · Bad Dürrheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Dürrheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8065, Satzart 60",
+            "extract": "08326003 · Bad Dürrheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-blumberg",
+      "short": "Stadt Blumberg",
+      "name": "Stadt Blumberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8066, Satzart 60",
+          "extract": "08326005 · Blumberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Blumberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8066, Satzart 60",
+            "extract": "08326005 · Blumberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-braeunlingen",
+      "short": "Stadt Bräunlingen",
+      "name": "Stadt Bräunlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8067, Satzart 60",
+          "extract": "08326006 · Bräunlingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bräunlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8067, Satzart 60",
+            "extract": "08326006 · Bräunlingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-brigachtal",
+      "short": "Gemeinde Brigachtal",
+      "name": "Gemeinde Brigachtal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8084, Satzart 60",
+          "extract": "08326075 · Brigachtal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Brigachtal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8084, Satzart 60",
+            "extract": "08326075 · Brigachtal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dauchingen",
+      "short": "Gemeinde Dauchingen",
+      "name": "Gemeinde Dauchingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8068, Satzart 60",
+          "extract": "08326010 · Dauchingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dauchingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8068, Satzart 60",
+            "extract": "08326010 · Dauchingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-donaueschingen",
+      "short": "Stadt Donaueschingen",
+      "name": "Stadt Donaueschingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8069, Satzart 60",
+          "extract": "08326012 · Donaueschingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Donaueschingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8069, Satzart 60",
+            "extract": "08326012 · Donaueschingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-furtwangen-im-schwarzwald",
+      "short": "Stadt Furtwangen im Schwarzwald",
+      "name": "Stadt Furtwangen im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8070, Satzart 60",
+          "extract": "08326017 · Furtwangen im Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Furtwangen im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8070, Satzart 60",
+            "extract": "08326017 · Furtwangen im Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-geisingen",
+      "short": "Stadt Geisingen",
+      "name": "Stadt Geisingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8105, Satzart 60",
+          "extract": "08327018 · Geisingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Geisingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8105, Satzart 60",
+            "extract": "08327018 · Geisingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-guetenbach",
+      "short": "Gemeinde Gütenbach",
+      "name": "Gemeinde Gütenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8071, Satzart 60",
+          "extract": "08326020 · Gütenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gütenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8071, Satzart 60",
+            "extract": "08326020 · Gütenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-huefingen",
+      "short": "Stadt Hüfingen",
+      "name": "Stadt Hüfingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8072, Satzart 60",
+          "extract": "08326027 · Hüfingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hüfingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8072, Satzart 60",
+            "extract": "08326027 · Hüfingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-koenigsfeld-im-schwarzwald",
+      "short": "Gemeinde Königsfeld im Schwarzwald",
+      "name": "Gemeinde Königsfeld im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8073, Satzart 60",
+          "extract": "08326031 · Königsfeld im Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Königsfeld im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8073, Satzart 60",
+            "extract": "08326031 · Königsfeld im Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-moenchweiler",
+      "short": "Gemeinde Mönchweiler",
+      "name": "Gemeinde Mönchweiler",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8074, Satzart 60",
+          "extract": "08326037 · Mönchweiler"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mönchweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8074, Satzart 60",
+            "extract": "08326037 · Mönchweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-niedereschach",
+      "short": "Gemeinde Niedereschach",
+      "name": "Gemeinde Niedereschach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8075, Satzart 60",
+          "extract": "08326041 · Niedereschach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Niedereschach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8075, Satzart 60",
+            "extract": "08326041 · Niedereschach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-st-georgen-im-schwarzwald",
+      "short": "Stadt St. Georgen im Schwarzwald",
+      "name": "Stadt St. Georgen im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8076, Satzart 60",
+          "extract": "08326052 · St. Georgen im Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "St. Georgen im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8076, Satzart 60",
+            "extract": "08326052 · St. Georgen im Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schoenwald-im-schwarzwald",
+      "short": "Gemeinde Schönwald im Schwarzwald",
+      "name": "Gemeinde Schönwald im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8077, Satzart 60",
+          "extract": "08326054 · Schönwald im Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönwald im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8077, Satzart 60",
+            "extract": "08326054 · Schönwald im Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schonach-im-schwarzwald",
+      "short": "Gemeinde Schonach im Schwarzwald",
+      "name": "Gemeinde Schonach im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8078, Satzart 60",
+          "extract": "08326055 · Schonach im Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schonach im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8078, Satzart 60",
+            "extract": "08326055 · Schonach im Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-triberg-im-schwarzwald",
+      "short": "Stadt Triberg im Schwarzwald",
+      "name": "Stadt Triberg im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8079, Satzart 60",
+          "extract": "08326060 · Triberg im Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Triberg im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8079, Satzart 60",
+            "extract": "08326060 · Triberg im Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-unterkirnach",
+      "short": "Gemeinde Unterkirnach",
+      "name": "Gemeinde Unterkirnach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8081, Satzart 60",
+          "extract": "08326065 · Unterkirnach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Unterkirnach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8081, Satzart 60",
+            "extract": "08326065 · Unterkirnach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-voehrenbach",
+      "short": "Stadt Vöhrenbach",
+      "name": "Stadt Vöhrenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8082, Satzart 60",
+          "extract": "08326068 · Vöhrenbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vöhrenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8082, Satzart 60",
+            "extract": "08326068 · Vöhrenbach, Stadt"
           }
         ]
       }
@@ -24871,9 +26601,15 @@
           "location": "PDF-S. 58",
           "extract": "Zweckverbandssparkasse der Stadt Pforzheim, des Enzkreises und des Landkreises Calw.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-p6-calw",
+          "location": "PDF-S. 8 · Übersicht Beteiligungen Stand 31.12.2022",
+          "extract": "Zweckverband Stadt- und Kreissparkasse Pforzheim Enzkreis Calw · 33,33 %",
+          "asOf": "2022-12-31"
         }
       ],
-      "open": "Individuelle Verbands- und Gewinnanteile noch nicht primär belegt."
+      "open": "Historisch publizierter Verbandsanteil 33,33 % (2022), keine aktuelle Satzung oder Gewinnregel belegt."
     },
     {
       "id": "sparkasse-pfullendorf-messkirch-mitglied-svbw",
@@ -26254,6 +27990,2797 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-offenburg-ortenau-mitglied-svbw",
+      "source": "sparkasse-offenburg-ortenau",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 86 · PDF-S. 2",
+            "extract": "Sparkasse Offenburg/Ortenau · Offenburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-offenburg-sparkasse-offenburg-ortenau",
+      "source": "stadt-offenburg",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-offenburg-mitglied-svbw",
+      "source": "stadt-offenburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-achern-sparkasse-offenburg-ortenau",
+      "source": "stadt-achern",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-achern-mitglied-svbw",
+      "source": "stadt-achern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ettenheim-sparkasse-offenburg-ortenau",
+      "source": "stadt-ettenheim",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-ettenheim-mitglied-svbw",
+      "source": "stadt-ettenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-lahr-schwarzwald-sparkasse-offenburg-ortenau",
+      "source": "stadt-lahr-schwarzwald",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-lahr-schwarzwald-mitglied-svbw",
+      "source": "stadt-lahr-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-mahlberg-sparkasse-offenburg-ortenau",
+      "source": "stadt-mahlberg",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-mahlberg-mitglied-svbw",
+      "source": "stadt-mahlberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-oberkirch-sparkasse-offenburg-ortenau",
+      "source": "stadt-oberkirch",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-oberkirch-mitglied-svbw",
+      "source": "stadt-oberkirch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-oppenau-sparkasse-offenburg-ortenau",
+      "source": "stadt-oppenau",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-oppenau-mitglied-svbw",
+      "source": "stadt-oppenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-renchen-sparkasse-offenburg-ortenau",
+      "source": "stadt-renchen",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "stadt-renchen-mitglied-svbw",
+      "source": "stadt-renchen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-appenweier-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-appenweier",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-appenweier-mitglied-svbw",
+      "source": "gemeinde-appenweier",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bad-peterstal-griesbach-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-bad-peterstal-griesbach",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-bad-peterstal-griesbach-mitglied-svbw",
+      "source": "gemeinde-bad-peterstal-griesbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-durbach-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-durbach",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-durbach-mitglied-svbw",
+      "source": "gemeinde-durbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-friesenheim-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-friesenheim-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-friesenheim-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-friesenheim-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hohberg-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-hohberg",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-hohberg-mitglied-svbw",
+      "source": "gemeinde-hohberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-kappel-grafenhausen",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-kappel-grafenhausen-mitglied-svbw",
+      "source": "gemeinde-kappel-grafenhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kappelrodeck-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-kappelrodeck",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-kappelrodeck-mitglied-svbw",
+      "source": "gemeinde-kappelrodeck",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-kippenheim",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-kippenheim-mitglied-svbw",
+      "source": "gemeinde-kippenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lautenbach-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-lautenbach",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-lautenbach-mitglied-svbw",
+      "source": "gemeinde-lautenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-meissenheim-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-meissenheim",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-meissenheim-mitglied-svbw",
+      "source": "gemeinde-meissenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neuried-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-neuried-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-neuried-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-neuried-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ortenberg-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-ortenberg-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-ortenberg-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-ortenberg-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ottenhoefen-im-schwarzwald-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-ottenhoefen-im-schwarzwald",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-ottenhoefen-im-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-ottenhoefen-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ringsheim-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-ringsheim",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-ringsheim-mitglied-svbw",
+      "source": "gemeinde-ringsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rust-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-rust",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-rust-mitglied-svbw",
+      "source": "gemeinde-rust",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sasbach-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-sasbach-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-sasbach-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-sasbach-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sasbachwalden-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-sasbachwalden",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-sasbachwalden-mitglied-svbw",
+      "source": "gemeinde-sasbachwalden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schuttertal-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-schuttertal",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-schuttertal-mitglied-svbw",
+      "source": "gemeinde-schuttertal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schutterwald-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-schutterwald",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-schutterwald-mitglied-svbw",
+      "source": "gemeinde-schutterwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schwanau-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-schwanau",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-schwanau-mitglied-svbw",
+      "source": "gemeinde-schwanau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-seebach-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-seebach-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-seebach-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-seebach-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-seelbach-ortenaukreis-sparkasse-offenburg-ortenau",
+      "source": "gemeinde-seelbach-ortenaukreis",
+      "target": "sparkasse-offenburg-ortenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Historischer Registertext, aktueller Originalbeleg und feste Gewinn-/Kapitalquote offen."
+    },
+    {
+      "id": "gemeinde-seelbach-ortenaukreis-mitglied-svbw",
+      "source": "gemeinde-seelbach-ortenaukreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-off-2023-wiedergabe",
+            "location": "Lagebericht 2023, 1. Grundlagen der Geschäftstätigkeit, Geschäftsmodell",
+            "extract": "Träger der Sparkasse sind die Städte Offenburg, Achern, Ettenheim, Lahr, Mahlberg, Oberkirch, Oppenau und Renchen sowie die Gemeinden Appenweier, Bad Peterstal-Griesbach, Durbach, Friesenheim, Hohberg, Kappel-Grafenhausen, Kappelrodeck, Kippenheim, Lautenbach, Meißenheim, Neuried, Ortenberg, Ottenhöfen, Ringsheim, Rust, Sasbach, Sasbachwalden, Schuttertal, Schutterwald, Schwanau, Seebach und Seelbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-rhein-neckar-nord-mitglied-svbw",
+      "source": "sparkasse-rhein-neckar-nord",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 81 · PDF-S. 2",
+            "extract": "Sparkasse Rhein Neckar Nord · Mannheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-edingen-neckarhausen-sparkasse-rhein-neckar-nord",
+      "source": "gemeinde-edingen-neckarhausen",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-edingen-neckarhausen-mitglied-svbw",
+      "source": "gemeinde-edingen-neckarhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-heddesheim-sparkasse-rhein-neckar-nord",
+      "source": "gemeinde-heddesheim",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-heddesheim-mitglied-svbw",
+      "source": "gemeinde-heddesheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-hemsbach-sparkasse-rhein-neckar-nord",
+      "source": "stadt-hemsbach",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-hemsbach-mitglied-svbw",
+      "source": "stadt-hemsbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hirschberg-an-der-bergstrasse-sparkasse-rhein-neckar-nord",
+      "source": "gemeinde-hirschberg-an-der-bergstrasse",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hirschberg-an-der-bergstrasse-mitglied-svbw",
+      "source": "gemeinde-hirschberg-an-der-bergstrasse",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ilvesheim-sparkasse-rhein-neckar-nord",
+      "source": "gemeinde-ilvesheim",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-ilvesheim-mitglied-svbw",
+      "source": "gemeinde-ilvesheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ladenburg-sparkasse-rhein-neckar-nord",
+      "source": "stadt-ladenburg",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-ladenburg-mitglied-svbw",
+      "source": "stadt-ladenburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-laudenbach-rhein-neckar-kreis-sparkasse-rhein-neckar-nord",
+      "source": "gemeinde-laudenbach-rhein-neckar-kreis",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-laudenbach-rhein-neckar-kreis-mitglied-svbw",
+      "source": "gemeinde-laudenbach-rhein-neckar-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-mannheim-sparkasse-rhein-neckar-nord",
+      "source": "stadt-mannheim",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-mannheim-mitglied-svbw",
+      "source": "stadt-mannheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-schriesheim-sparkasse-rhein-neckar-nord",
+      "source": "stadt-schriesheim",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-schriesheim-mitglied-svbw",
+      "source": "stadt-schriesheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-weinheim-sparkasse-rhein-neckar-nord",
+      "source": "stadt-weinheim",
+      "target": "sparkasse-rhein-neckar-nord",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          },
+          {
+            "source": "bw-p6-rnj",
+            "location": "PDF-S. 8",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-rn-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-weinheim-mitglied-svbw",
+      "source": "stadt-weinheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-rn-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Edingen-Neckarhausen, Heddesheim, Hemsbach, Hirschberg, Ilvesheim, Ladenburg, Laudenbach, Mannheim, Schriesheim und Weinheim."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-schwarzwald-baar-mitglied-svbw",
+      "source": "sparkasse-schwarzwald-baar",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 105 · PDF-S. 3",
+            "extract": "Sparkasse Schwarzwald-Baar · Villingen-Schwenningen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-villingen-schwenningen-sparkasse-schwarzwald-baar",
+      "source": "stadt-villingen-schwenningen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-villingen-schwenningen-mitglied-svbw",
+      "source": "stadt-villingen-schwenningen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-bad-duerrheim-sparkasse-schwarzwald-baar",
+      "source": "stadt-bad-duerrheim",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-bad-duerrheim-mitglied-svbw",
+      "source": "stadt-bad-duerrheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-blumberg-sparkasse-schwarzwald-baar",
+      "source": "stadt-blumberg",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-blumberg-mitglied-svbw",
+      "source": "stadt-blumberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-braeunlingen-sparkasse-schwarzwald-baar",
+      "source": "stadt-braeunlingen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-braeunlingen-mitglied-svbw",
+      "source": "stadt-braeunlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-brigachtal-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-brigachtal",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-brigachtal-mitglied-svbw",
+      "source": "gemeinde-brigachtal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dauchingen-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-dauchingen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-dauchingen-mitglied-svbw",
+      "source": "gemeinde-dauchingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-donaueschingen-sparkasse-schwarzwald-baar",
+      "source": "stadt-donaueschingen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-donaueschingen-mitglied-svbw",
+      "source": "stadt-donaueschingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-furtwangen-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "stadt-furtwangen-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-furtwangen-im-schwarzwald-mitglied-svbw",
+      "source": "stadt-furtwangen-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-geisingen-sparkasse-schwarzwald-baar",
+      "source": "stadt-geisingen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-geisingen-mitglied-svbw",
+      "source": "stadt-geisingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-guetenbach-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-guetenbach",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-guetenbach-mitglied-svbw",
+      "source": "gemeinde-guetenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-huefingen-sparkasse-schwarzwald-baar",
+      "source": "stadt-huefingen",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-huefingen-mitglied-svbw",
+      "source": "stadt-huefingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-koenigsfeld-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-koenigsfeld-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-koenigsfeld-im-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-koenigsfeld-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-moenchweiler-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-moenchweiler",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-moenchweiler-mitglied-svbw",
+      "source": "gemeinde-moenchweiler",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-niedereschach-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-niedereschach",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-niedereschach-mitglied-svbw",
+      "source": "gemeinde-niedereschach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-st-georgen-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "stadt-st-georgen-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-st-georgen-im-schwarzwald-mitglied-svbw",
+      "source": "stadt-st-georgen-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schoenwald-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-schoenwald-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schoenwald-im-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-schoenwald-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schonach-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-schonach-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schonach-im-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-schonach-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-triberg-im-schwarzwald-sparkasse-schwarzwald-baar",
+      "source": "stadt-triberg-im-schwarzwald",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-triberg-im-schwarzwald-mitglied-svbw",
+      "source": "stadt-triberg-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-unterkirnach-sparkasse-schwarzwald-baar",
+      "source": "gemeinde-unterkirnach",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-unterkirnach-mitglied-svbw",
+      "source": "gemeinde-unterkirnach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-voehrenbach-sparkasse-schwarzwald-baar",
+      "source": "stadt-voehrenbach",
+      "target": "sparkasse-schwarzwald-baar",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-sw-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-voehrenbach-mitglied-svbw",
+      "source": "stadt-voehrenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sw-satzung",
+            "location": "PDF-S. 1",
+            "extract": "Träger der Sparkasse sind folgende Städte und Gemeinden: Villingen-Schwenningen, Bad Dürrheim, Blumberg, Bräunlingen, Brigachtal, Dauchingen, Donaueschingen, Furtwangen, Geisingen, Gütenbach, Hüfingen, Königsfeld, Mönchweiler, Niedereschach, St. Georgen, Schönwald, Schonach, Triberg, Unterkirnach, Vöhrenbach."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-rhein-neckar-nord-vc-rhein-neckar",
+      "source": "sparkasse-rhein-neckar-nord",
+      "target": "vc-rhein-neckar",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Gesellschafterstruktur der VC RN:",
+            "extract": "Sparkasse Rhein Neckar Nord"
+          },
+          {
+            "source": "bw-p6-vc",
+            "location": "Venture Capital-Fonds Rhein-Neckar",
+            "extract": "An der VC RN haben sich mehrere regionale Sparkassen und Genossenschaftsbanken aus der Rhein-Neckar Region, darunter die Sparkassen Rhein-Neckar Nord und Vorderpfalz […] beteiligt."
+          }
+        ]
+      },
+      "open": "Einzelquote zum Stichtag nicht primär belegt; undatierte Primär-Webseiten."
     }
   ],
   "coverage": [
@@ -26264,7 +30791,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "39 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "42 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -26628,7 +31155,70 @@
         "gemeinde-frickingen",
         "gemeinde-heiligenberg",
         "gemeinde-immenstaad-am-bodensee",
-        "gemeinde-uhldingen-muehlhofen"
+        "gemeinde-uhldingen-muehlhofen",
+        "sparkasse-offenburg-ortenau",
+        "stadt-offenburg",
+        "stadt-achern",
+        "stadt-ettenheim",
+        "stadt-lahr-schwarzwald",
+        "stadt-mahlberg",
+        "stadt-oberkirch",
+        "stadt-oppenau",
+        "stadt-renchen",
+        "gemeinde-appenweier",
+        "gemeinde-bad-peterstal-griesbach",
+        "gemeinde-durbach",
+        "gemeinde-friesenheim-ortenaukreis",
+        "gemeinde-hohberg",
+        "gemeinde-kappel-grafenhausen",
+        "gemeinde-kappelrodeck",
+        "gemeinde-kippenheim",
+        "gemeinde-lautenbach",
+        "gemeinde-meissenheim",
+        "gemeinde-neuried-ortenaukreis",
+        "gemeinde-ortenberg-ortenaukreis",
+        "gemeinde-ottenhoefen-im-schwarzwald",
+        "gemeinde-ringsheim",
+        "gemeinde-rust",
+        "gemeinde-sasbach-ortenaukreis",
+        "gemeinde-sasbachwalden",
+        "gemeinde-schuttertal",
+        "gemeinde-schutterwald",
+        "gemeinde-schwanau",
+        "gemeinde-seebach-ortenaukreis",
+        "gemeinde-seelbach-ortenaukreis",
+        "sparkasse-rhein-neckar-nord",
+        "gemeinde-edingen-neckarhausen",
+        "gemeinde-heddesheim",
+        "stadt-hemsbach",
+        "gemeinde-hirschberg-an-der-bergstrasse",
+        "gemeinde-ilvesheim",
+        "stadt-ladenburg",
+        "gemeinde-laudenbach-rhein-neckar-kreis",
+        "stadt-mannheim",
+        "stadt-schriesheim",
+        "stadt-weinheim",
+        "sparkasse-schwarzwald-baar",
+        "stadt-villingen-schwenningen",
+        "stadt-bad-duerrheim",
+        "stadt-blumberg",
+        "stadt-braeunlingen",
+        "gemeinde-brigachtal",
+        "gemeinde-dauchingen",
+        "stadt-donaueschingen",
+        "stadt-furtwangen-im-schwarzwald",
+        "stadt-geisingen",
+        "gemeinde-guetenbach",
+        "stadt-huefingen",
+        "gemeinde-koenigsfeld-im-schwarzwald",
+        "gemeinde-moenchweiler",
+        "gemeinde-niedereschach",
+        "stadt-st-georgen-im-schwarzwald",
+        "gemeinde-schoenwald-im-schwarzwald",
+        "gemeinde-schonach-im-schwarzwald",
+        "stadt-triberg-im-schwarzwald",
+        "gemeinde-unterkirnach",
+        "stadt-voehrenbach"
       ],
       "evidence": [
         {

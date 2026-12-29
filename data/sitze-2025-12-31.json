@@ -76,6 +76,17 @@
       ]
     },
     {
+      "id": "Achern",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7972, Satzart 60",
+          "extract": "08317001 · Achern, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Adelsheim",
       "land": "bw",
       "evidence": [
@@ -351,6 +362,17 @@
       ]
     },
     {
+      "id": "Appenweier",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7973, Satzart 60",
+          "extract": "08317005 · Appenweier"
+        }
+      ]
+    },
+    {
       "id": "Arnsberg",
       "land": "nw",
       "evidence": [
@@ -538,6 +560,17 @@
       ]
     },
     {
+      "id": "Bad Dürrheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8065, Satzart 60",
+          "extract": "08326003 · Bad Dürrheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Ems",
       "land": "rp",
       "evidence": [
@@ -688,6 +721,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1232",
           "extract": "01 · 0 · 62 · 0004 · 004 · Bad Oldesloe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Peterstal-Griesbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7974, Satzart 60",
+          "extract": "08317008 · Bad Peterstal-Griesbach"
         }
       ]
     },
@@ -1368,6 +1412,17 @@
       ]
     },
     {
+      "id": "Blumberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8066, Satzart 60",
+          "extract": "08326005 · Blumberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bocholt",
       "land": "nw",
       "evidence": [
@@ -1643,6 +1698,17 @@
       ]
     },
     {
+      "id": "Brigachtal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8084, Satzart 60",
+          "extract": "08326075 · Brigachtal"
+        }
+      ]
+    },
+    {
       "id": "Brilon",
       "land": "nw",
       "evidence": [
@@ -1683,6 +1749,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10385, Satzart 60",
           "extract": "09376117 · Bruck i.d.OPf., M"
+        }
+      ]
+    },
+    {
+      "id": "Bräunlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8067, Satzart 60",
+          "extract": "08326006 · Bräunlingen, Stadt"
         }
       ]
     },
@@ -2110,6 +2187,17 @@
       ]
     },
     {
+      "id": "Dauchingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8068, Satzart 60",
+          "extract": "08326010 · Dauchingen"
+        }
+      ]
+    },
+    {
       "id": "Daun",
       "land": "rp",
       "evidence": [
@@ -2363,6 +2451,17 @@
       ]
     },
     {
+      "id": "Donaueschingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8069, Satzart 60",
+          "extract": "08326012 · Donaueschingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Donauwörth",
       "land": "by",
       "evidence": [
@@ -2484,6 +2583,17 @@
       ]
     },
     {
+      "id": "Durbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7977, Satzart 60",
+          "extract": "08317021 · Durbach"
+        }
+      ]
+    },
+    {
       "id": "Durmersheim",
       "land": "bw",
       "evidence": [
@@ -2579,6 +2689,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6728, Satzart 60",
           "extract": "07337020 · Edenkoben, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Edingen-Neckarhausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7731, Satzart 60",
+          "extract": "08226105 · Edingen-Neckarhausen"
         }
       ]
     },
@@ -3160,6 +3281,17 @@
       ]
     },
     {
+      "id": "Ettenheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7978, Satzart 60",
+          "extract": "08317026 · Ettenheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Ettlingen",
       "land": "bw",
       "evidence": [
@@ -3588,6 +3720,17 @@
       ]
     },
     {
+      "id": "Friesenheim (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7980, Satzart 60",
+          "extract": "08317031 · Friesenheim"
+        }
+      ]
+    },
+    {
       "id": "Fröndenberg/Ruhr",
       "land": "nw",
       "evidence": [
@@ -3617,6 +3760,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10154, Satzart 60",
           "extract": "09372126 · Furth im Wald, St"
+        }
+      ]
+    },
+    {
+      "id": "Furtwangen im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8070, Satzart 60",
+          "extract": "08326017 · Furtwangen im Schwarzwald, Stadt"
         }
       ]
     },
@@ -3738,6 +3892,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9296, Satzart 60",
           "extract": "09186122 · Geisenfeld, St"
+        }
+      ]
+    },
+    {
+      "id": "Geisingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8105, Satzart 60",
+          "extract": "08327018 · Geisingen, Stadt"
         }
       ]
     },
@@ -4363,6 +4528,17 @@
       ]
     },
     {
+      "id": "Gütenbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8071, Satzart 60",
+          "extract": "08326020 · Gütenbach"
+        }
+      ]
+    },
+    {
       "id": "Gütersloh",
       "land": "nw",
       "evidence": [
@@ -4682,6 +4858,17 @@
       ]
     },
     {
+      "id": "Heddesheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7691, Satzart 60",
+          "extract": "08226028 · Heddesheim"
+        }
+      ]
+    },
+    {
       "id": "Heide",
       "land": "sh",
       "evidence": [
@@ -4853,6 +5040,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3493",
           "extract": "05 · 9 · 62 · 0016 · 016 · Hemer, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Hemsbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7693, Satzart 60",
+          "extract": "08226031 · Hemsbach, Stadt"
         }
       ]
     },
@@ -5143,6 +5341,17 @@
       ]
     },
     {
+      "id": "Hirschberg an der Bergstraße",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7733, Satzart 60",
+          "extract": "08226107 · Hirschberg an der Bergstraße"
+        }
+      ]
+    },
+    {
       "id": "Hirschhorn (Neckar)",
       "land": "he",
       "evidence": [
@@ -5194,6 +5403,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7985, Satzart 60",
           "extract": "08317046 · Hofstetten"
+        }
+      ]
+    },
+    {
+      "id": "Hohberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7986, Satzart 60",
+          "extract": "08317047 · Hohberg"
         }
       ]
     },
@@ -5418,6 +5638,17 @@
       ]
     },
     {
+      "id": "Hüfingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8072, Satzart 60",
+          "extract": "08326027 · Hüfingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Hügelsheim",
       "land": "bw",
       "evidence": [
@@ -5513,6 +5744,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15613",
           "extract": "16 · 0 · 70 · 0029 · 029 · Ilmenau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ilvesheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7695, Satzart 60",
+          "extract": "08226036 · Ilvesheim"
         }
       ]
     },
@@ -5748,6 +5990,28 @@
       ]
     },
     {
+      "id": "Kappel-Grafenhausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8021, Satzart 60",
+          "extract": "08317152 · Kappel-Grafenhausen"
+        }
+      ]
+    },
+    {
+      "id": "Kappelrodeck",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7988, Satzart 60",
+          "extract": "08317056 · Kappelrodeck"
+        }
+      ]
+    },
+    {
       "id": "Karlsbad",
       "land": "bw",
       "evidence": [
@@ -5914,6 +6178,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3499",
           "extract": "05 · 9 · 62 · 0028 · 028 · Kierspe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kippenheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7990, Satzart 60",
+          "extract": "08317059 · Kippenheim"
         }
       ]
     },
@@ -6193,6 +6468,17 @@
       ]
     },
     {
+      "id": "Königsfeld im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8073, Satzart 60",
+          "extract": "08326031 · Königsfeld im Schwarzwald"
+        }
+      ]
+    },
+    {
       "id": "Köthen (Anhalt)",
       "land": "st",
       "evidence": [
@@ -6253,6 +6539,17 @@
       ]
     },
     {
+      "id": "Ladenburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7697, Satzart 60",
+          "extract": "08226038 · Ladenburg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Laer",
       "land": "nw",
       "evidence": [
@@ -6282,6 +6579,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4060",
           "extract": "06 · 5 · 32 · 0015 · 015 · Lahnau"
+        }
+      ]
+    },
+    {
+      "id": "Lahr/Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7991, Satzart 60",
+          "extract": "08317065 · Lahr/Schwarzwald, Stadt"
         }
       ]
     },
@@ -6451,6 +6759,17 @@
       ]
     },
     {
+      "id": "Laudenbach (Rhein-Neckar-Kreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7698, Satzart 60",
+          "extract": "08226040 · Laudenbach"
+        }
+      ]
+    },
+    {
       "id": "Lauenbrück",
       "land": "ni",
       "evidence": [
@@ -6513,6 +6832,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12090, Satzart 60",
           "extract": "09773144 · Lauingen (Donau), St"
+        }
+      ]
+    },
+    {
+      "id": "Lautenbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7992, Satzart 60",
+          "extract": "08317067 · Lautenbach"
         }
       ]
     },
@@ -7127,6 +7457,17 @@
       ]
     },
     {
+      "id": "Mahlberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7994, Satzart 60",
+          "extract": "08317073 · Mahlberg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Mainhausen",
       "land": "he",
       "evidence": [
@@ -7200,6 +7541,11 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7616",
           "extract": "08 · 2 · 22 · 0000 · 000 · Mannheim, Universitätsstadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7610, Satzart 60",
+          "extract": "08222000 · Mannheim, Universitätsstadt"
         }
       ]
     },
@@ -7409,6 +7755,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14626",
           "extract": "14 · 6 · 27 · 0140 · 140 · Meißen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Meißenheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7995, Satzart 60",
+          "extract": "08317075 · Meißenheim"
         }
       ]
     },
@@ -7794,6 +8151,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2769",
           "extract": "05 · 1 · 16 · 0000 · 000 · Mönchengladbach, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mönchweiler",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8074, Satzart 60",
+          "extract": "08326037 · Mönchweiler"
         }
       ]
     },
@@ -8282,6 +8650,17 @@
       ]
     },
     {
+      "id": "Neuried (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8020, Satzart 60",
+          "extract": "08317151 · Neuried"
+        }
+      ]
+    },
+    {
       "id": "Neuruppin",
       "land": "bb",
       "evidence": [
@@ -8366,6 +8745,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 5151, Satzart 60",
           "extract": "07138045 · Neuwied, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Niedereschach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8075, Satzart 60",
+          "extract": "08326041 · Niedereschach"
         }
       ]
     },
@@ -8535,6 +8925,17 @@
       ]
     },
     {
+      "id": "Oberkirch",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7999, Satzart 60",
+          "extract": "08317089 · Oberkirch, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Oberkotzau",
       "land": "by",
       "evidence": [
@@ -8667,6 +9068,17 @@
       ]
     },
     {
+      "id": "Offenburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8001, Satzart 60",
+          "extract": "08317096 · Offenburg, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Oftersheim",
       "land": "bw",
       "evidence": [
@@ -8744,6 +9156,17 @@
       ]
     },
     {
+      "id": "Oppenau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8003, Satzart 60",
+          "extract": "08317098 · Oppenau, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Oranienburg",
       "land": "bb",
       "evidence": [
@@ -8762,6 +9185,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8161, Satzart 60",
           "extract": "08335099 · Orsingen-Nenzingen"
+        }
+      ]
+    },
+    {
+      "id": "Ortenberg (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8004, Satzart 60",
+          "extract": "08317100 · Ortenberg"
         }
       ]
     },
@@ -8850,6 +9284,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11528, Satzart 60",
           "extract": "09673153 · Ostheim v.d.Rhön, St"
+        }
+      ]
+    },
+    {
+      "id": "Ottenhöfen im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8005, Satzart 60",
+          "extract": "08317102 · Ottenhöfen im Schwarzwald"
         }
       ]
     },
@@ -9601,6 +10046,17 @@
       ]
     },
     {
+      "id": "Renchen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8006, Satzart 60",
+          "extract": "08317110 · Renchen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Rendsburg",
       "land": "sh",
       "evidence": [
@@ -9793,6 +10249,17 @@
       ]
     },
     {
+      "id": "Ringsheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8007, Satzart 60",
+          "extract": "08317113 · Ringsheim"
+        }
+      ]
+    },
+    {
       "id": "Rinteln",
       "land": "ni",
       "evidence": [
@@ -9963,6 +10430,17 @@
       ]
     },
     {
+      "id": "Rust",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8008, Satzart 60",
+          "extract": "08317114 · Rust"
+        }
+      ]
+    },
+    {
       "id": "Rödermark",
       "land": "he",
       "evidence": [
@@ -10102,6 +10580,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15045",
           "extract": "15 · 0 · 87 · 0370 · 370 · Sangerhausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sasbach (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8009, Satzart 60",
+          "extract": "08317116 · Sasbach"
+        }
+      ]
+    },
+    {
+      "id": "Sasbachwalden",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8010, Satzart 60",
+          "extract": "08317118 · Sasbachwalden"
         }
       ]
     },
@@ -10282,6 +10782,28 @@
       ]
     },
     {
+      "id": "Schonach im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8078, Satzart 60",
+          "extract": "08326055 · Schonach im Schwarzwald"
+        }
+      ]
+    },
+    {
+      "id": "Schriesheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7717, Satzart 60",
+          "extract": "08226082 · Schriesheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schrobenhausen",
       "land": "by",
       "evidence": [
@@ -10289,6 +10811,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9273, Satzart 60",
           "extract": "09185158 · Schrobenhausen, St"
+        }
+      ]
+    },
+    {
+      "id": "Schuttertal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8011, Satzart 60",
+          "extract": "08317121 · Schuttertal"
+        }
+      ]
+    },
+    {
+      "id": "Schutterwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8012, Satzart 60",
+          "extract": "08317122 · Schutterwald"
         }
       ]
     },
@@ -10322,6 +10866,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4395",
           "extract": "06 · 6 · 34 · 0022 · 022 · Schwalmstadt, Konfirmationsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Schwanau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8019, Satzart 60",
+          "extract": "08317150 · Schwanau"
         }
       ]
     },
@@ -10491,6 +11046,17 @@
       ]
     },
     {
+      "id": "Schönwald im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8077, Satzart 60",
+          "extract": "08326054 · Schönwald im Schwarzwald"
+        }
+      ]
+    },
+    {
       "id": "Seckach",
       "land": "bw",
       "evidence": [
@@ -10498,6 +11064,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7642, Satzart 60",
           "extract": "08225091 · Seckach"
+        }
+      ]
+    },
+    {
+      "id": "Seebach (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8013, Satzart 60",
+          "extract": "08317126 · Seebach"
+        }
+      ]
+    },
+    {
+      "id": "Seelbach (Ortenaukreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8014, Satzart 60",
+          "extract": "08317127 · Seelbach"
         }
       ]
     },
@@ -10866,6 +11454,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3455",
           "extract": "05 · 9 · 54 · 0028 · 028 · Sprockhövel, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "St. Georgen im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8076, Satzart 60",
+          "extract": "08326052 · St. Georgen im Schwarzwald, Stadt"
         }
       ]
     },
@@ -11475,6 +12074,17 @@
       ]
     },
     {
+      "id": "Triberg im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8079, Satzart 60",
+          "extract": "08326060 · Triberg im Schwarzwald, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Trier",
       "land": "rp",
       "evidence": [
@@ -11617,6 +12227,17 @@
       ]
     },
     {
+      "id": "Unterkirnach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8081, Satzart 60",
+          "extract": "08326065 · Unterkirnach"
+        }
+      ]
+    },
+    {
       "id": "Vahlde",
       "land": "ni",
       "evidence": [
@@ -11705,6 +12326,17 @@
       ]
     },
     {
+      "id": "Villingen-Schwenningen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8083, Satzart 60",
+          "extract": "08326074 · Villingen-Schwenningen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Vilshofen an der Donau",
       "land": "by",
       "evidence": [
@@ -11767,6 +12399,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3156",
           "extract": "05 · 5 · 54 · 0068 · 068 · Vreden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vöhrenbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8082, Satzart 60",
+          "extract": "08326068 · Vöhrenbach, Stadt"
         }
       ]
     },
@@ -12201,6 +12844,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7554, Satzart 60",
           "extract": "08215090 · Weingarten (Baden)"
+        }
+      ]
+    },
+    {
+      "id": "Weinheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7723, Satzart 60",
+          "extract": "08226096 · Weinheim, Stadt"
         }
       ]
     },
