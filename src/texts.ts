@@ -626,6 +626,13 @@ function unfolding(wants: readonly Want[], board: Board): Given {
     );
     if (radius) signs.add([square(want, radius)], want.id);
   }
+  // A neighbor may still be a star, but its point is already a target.
+  // Reserve the same room as aroundSelection, independently of diameter.
+  const own = wants.filter(
+    ({ role }) => role === "chosen" || role === "neighbor",
+  );
+  const ownPoints = new Places<string>();
+  for (const want of own) ownPoints.add([square(want, 9)], want.id);
   const fromOrder = new Map(
     [...new Set([...from.labels.keys(), ...sky.map((w) => w.id)])].map(
       (id, i) => [id, i],
@@ -684,15 +691,24 @@ function unfolding(wants: readonly Want[], board: Board): Given {
         width: label.right - label.left,
         height: label.bottom - label.top,
       })(side);
-      const fits = (room: Label) =>
+      // The sky plan has no line rows. A plain name cannot intercept a
+      // center hit (touch.hit tests centers first), and its already assigned
+      // sky room must not disappear as the net begins to unfold. Rooms
+      // taken from the net, however, reserve every own point as usual.
+      const reserveOwn = plan === to || label.rows.some(({ line }) => line);
+      const clearsOwn = (room: Label) =>
+        !reserveOwn || !ownPoints.cover([room], (id) => id !== want.id);
+      const fitsRoom = (room: Label, atSide = side) =>
         board.inside(room) &&
         board.free(room) &&
         !signs.cover([room], (id) => id !== want.id) &&
         !way.some(
           ({ line, from, to }) =>
-            (side !== want.first || !touches(line, want.id)) &&
+            (atSide !== want.first || !touches(line, want.id)) &&
             crosses(from, to, room),
         );
+      const fits = (room: Label, atSide = side) =>
+        fitsRoom(room, atSide) && clearsOwn(room);
       const apart = Math.hypot(
         Math.max(label.left - want.x, 0, want.x - label.right),
         Math.max(label.top - want.y, 0, want.y - label.bottom),
@@ -703,6 +719,28 @@ function unfolding(wants: readonly Want[], board: Board): Given {
           ? label
           : undefined;
       let atSide = side;
+      // Do not lose a name merely because the interpolated room is now
+      // blocked by an own point; try the ordinary legal sides first.
+      if (
+        !room &&
+        !ground.net!.way &&
+        ((fitsRoom(box) && !clearsOwn(box)) ||
+          (apart >= radius && fitsRoom(label) && !clearsOwn(label)))
+      ) {
+        const at = labelAt(want, radius, {
+          lines: label.lines,
+          rows: label.rows,
+          width: label.right - label.left,
+          height: label.bottom - label.top,
+        });
+        for (const trySide of board.order(want, true)) {
+          const tryRoom = at(trySide);
+          if (!fits(tryRoom, trySide)) continue;
+          room = tryRoom;
+          atSide = trySide;
+          break;
+        }
+      }
       if (!room && want.role === "chosen" && !ground.net!.way) {
         for (const width of focusWidths) {
           const at = labelAt(
@@ -718,7 +756,7 @@ function unfolding(wants: readonly Want[], board: Board): Given {
             ]),
           ]) {
             const tryRoom = at(trySide);
-            if (fits(tryRoom)) {
+            if (fits(tryRoom, trySide)) {
               room = tryRoom;
               atSide = trySide;
               break;
@@ -737,6 +775,8 @@ function unfolding(wants: readonly Want[], board: Board): Given {
     const size = sizes.get(want.id)!;
     if (size > symbolFrom) board.take([square(want, size / 2)]);
   }
+  // A line figure, whether on the way or outside it, must not take a target.
+  for (const want of own) board.take([square(want, 9)]);
   return {
     symbols,
     shrunk: new Map(),

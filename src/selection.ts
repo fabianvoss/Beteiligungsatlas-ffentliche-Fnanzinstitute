@@ -171,6 +171,7 @@ export class Nets {
       space,
       { ...screen, foot },
       this.measure,
+      recorded,
     );
     const net = surroundingNet(
       institutions.map((n) => n.id),

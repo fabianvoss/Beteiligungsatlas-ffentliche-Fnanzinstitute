@@ -2,8 +2,15 @@ import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import { Picture, type Scene } from "../src/picture.ts";
 import { atlas } from "../src/model.ts";
-import { recordedLines } from "../src/surroundings.ts";
+import { recordedLines, stepLines } from "../src/surroundings.ts";
 import { plexWidth } from "./plex-widths.ts";
+import { placeTexts, type Ground, type Want } from "../src/texts.ts";
+import { hit, type Tappable } from "../src/touch.ts";
+import type { Line } from "../src/lines.ts";
+import { overlaps, square } from "../src/point.ts";
+import { rowBox } from "../src/lettering.ts";
+import { graph } from "./graphs.ts";
+import { letters } from "./letters.ts";
 
 const noop = () => {};
 const canvas = () =>
@@ -19,7 +26,7 @@ const surface = () => ({ getContext: canvas }) as unknown as HTMLCanvasElement;
 
 // The same public Picture interface as the browser, with nominal font widths
 // and a synchronous frame clock. No browser/animation timing claim.
-function pictureOf(t: TestContext, focus = "nordlb") {
+function pictureOf(t: TestContext, focus = "nordlb", way?: Line[]) {
   let queue: (() => void)[] = [];
   let now = performance.now();
   t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
@@ -67,12 +74,18 @@ function pictureOf(t: TestContext, focus = "nordlb") {
   const own = recorded.filter(
     ({ source, target }) => source === focus || target === focus,
   );
-  picture.show({ recorded, own, focus }, "opening");
+  picture.show(
+    { recorded, own, focus, way: way && { lines: way, foot: 80 } },
+    "opening",
+  );
   picture.resize(393, 566, 1);
   flush();
   const opening = picture.place();
   const at = (zoom: number) => {
-    picture.show({ recorded, own, focus }, { ...opening, zoom });
+    picture.show(
+      { recorded, own, focus, way: way && { lines: way, foot: 80 } },
+      { ...opening, zoom },
+    );
     flush();
     return scene;
   };
@@ -94,6 +107,28 @@ const names = (s: Scene) =>
     .filter((i) => i.name)
     .map((i) => i.id)
     .sort();
+
+function assertOwnCenters(
+  picture: Picture,
+  scene: Scene,
+  own: Set<string>,
+  zoom: number,
+) {
+  for (const point of scene.institutions.filter((i) => own.has(i.id)))
+    assert.deepEqual(
+      picture.hit(point),
+      { institution: point.id },
+      point.id + " at " + zoom,
+    );
+}
+function directIds(focus: string) {
+  return new Set([
+    focus,
+    ...recordedLines(atlas.graph)
+      .filter((l) => l.source === focus || l.target === focus)
+      .map((l) => (l.source === focus ? l.target : l.source)),
+  ]);
+}
 
 function sameNames(before: Scene, after: Scene) {
   assert.ok(names(before).length > 0);
@@ -186,6 +221,7 @@ test("Auch zwischen Himmel und Netz bleibt Platz für Zeichen und Namen", (t) =>
       hit && "institution" in hit && hit.institution === selected.id,
       "selected hit at " + zoom,
     );
+    assertOwnCenters(picture, scene, directIds("nordlb"), zoom);
   }
 });
 
@@ -208,6 +244,7 @@ test("Die SV Holding Stuttgart bleibt beim stufenweisen Heranzoomen auffindbar",
       hit && "institution" in hit && hit.institution === focus,
       "selected hit at " + zoom,
     );
+    assertOwnCenters(picture, scene(), directIds(focus), zoom);
   }
 });
 
@@ -239,4 +276,151 @@ test("Die Gesamtansicht vergibt wieder die normalen Plätze", (t) => {
   flush();
   assert.equal(scene().focus, undefined);
   sameNames(ordinary, scene());
+});
+
+const ownGraph = graph(["focus", "neighbor", "other", "fourth"], []);
+const measure = letters(ownGraph).measure;
+const emptyMemory = {
+  sides: new Map<string, number>(),
+  slots: new Map<string, number>(),
+};
+const ownWant = (
+  id: string,
+  x: number,
+  y: number,
+  more: Partial<Want> = {},
+): Want => ({
+  id,
+  x,
+  y,
+  degree: 1,
+  alpha: 1,
+  name: true,
+  size: 28,
+  rows: [],
+  sides: [2, 0, 1, 3, 4, 5, 6, 7],
+  role: "neighbor",
+  ...more,
+});
+const share: Line = {
+  id: "share",
+  source: "focus",
+  target: "neighbor",
+  kind: "Kapitalbeteiligung",
+  style: "recorded",
+  value: "25%",
+  name: "share",
+  share: 25,
+};
+function placeUnfolding(
+  wants: Want[],
+  part: number,
+  way = false,
+  open: Ground["open"] = [],
+) {
+  const screen = { width: 393, height: 566, foot: 0, narrow: true };
+  const sky = wants.map((w) => ({ ...w, role: undefined, size: 0, rows: [] }));
+  const ground: Ground = {
+    screen,
+    zoom: 2,
+    sparse: false,
+    open,
+    net: { way, figures: false },
+    unfolding: { sky, part },
+  };
+  const placed = placeTexts(wants, ground, emptyMemory, measure);
+  const items = wants.map((w) => ({
+    ...w,
+    size: placed.unfoldingSizes!.get(w.id)!,
+    rank: 0,
+    clear: 1,
+  }));
+  // Use the ordinary tap resolver, not a separate geometry oracle. No way
+  // override is needed: figure rows and loose figures are tested before it.
+  const frame: Tappable = {
+    screen,
+    institutions: new Map(ownGraph.institutions.map((i) => [i.id, i])),
+    shown: { recorded: [], own: [] },
+    lanes: new Map(),
+    camera: { x: 0, y: 0, k: 2 },
+    away: false,
+    active: false,
+    morph: part,
+    positions: new Map(items.map((i) => [i.id, i])),
+    items,
+    symbols: new Set(items.filter((i) => placed.symbols.has(i.id))),
+    labels: new Map(
+      items.flatMap((i) =>
+        placed.labels.has(i.id) ? [[i, placed.labels.get(i.id)!] as const] : [],
+      ),
+    ),
+    figures: placed.figures,
+    open,
+    sky: { fit: 1, degree: () => 1 },
+  };
+  return { placed, frame };
+}
+
+test("Eine Prozentzeile im Übergang darf keinen Stern der eigenen Auswahl abfangen", () => {
+  const wants = [
+    ownWant("focus", 200, 200, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 223.48119684495032, 173.34241929929703, {
+      rows: [{ text: "25%", line: share }],
+    }),
+    ownWant("other", 224.64824076741934, 187.12746704462916),
+    ownWant("fourth", 221.24653971754014, 170.68741688039154),
+  ];
+  const { placed, frame } = placeUnfolding(wants, 0.5029530201922171);
+  const tap = { x: 233.6, y: 186.8 };
+  assert.deepEqual(hit(frame, tap), { institution: "other" });
+  const label = placed.labels.get("neighbor");
+  assert.ok(label?.rows.length, "Die Prozentzeile findet einen anderen Platz");
+  assert.ok(!overlaps(rowBox(label, 0), square(wants[2], 9)));
+  for (const want of wants)
+    assert.deepEqual(hit(frame, want), { institution: want.id });
+});
+
+test("Auch eine Wegzahl darf im Übergang keinen eigenen Stern abfangen", () => {
+  const wants = [
+    ownWant("focus", 100, 200, { role: "chosen", size: 40 }),
+    ownWant("neighbor", 300, 200),
+    ownWant("fourth", 205, 228),
+    ownWant("other", 200, 208),
+  ];
+  const otherLine: Line = {
+    ...share,
+    id: "other-share",
+    source: "other",
+    target: "fourth",
+  };
+  const open = [
+    { line: share, from: wants[0], to: wants[1], own: true },
+    { line: otherLine, from: wants[3], to: wants[2], own: true },
+  ];
+  const { placed, frame } = placeUnfolding(wants, 0.55, true, open);
+  const figure = placed.figures.find((f) => f.line === share);
+  assert.ok(figure, "Die Wegzahl hat andernorts Platz");
+  assert.deepEqual(hit(frame, { x: 200, y: 206 }), { institution: "other" });
+  assert.ok(!overlaps(figure, square(wants[3], 9)));
+  for (const want of wants)
+    assert.deepEqual(hit(frame, want), { institution: want.id });
+});
+
+test("Auch Wegstationen bleiben beim Falten treffbar: Kreis Paderborn", (t) => {
+  const focus = "kreis-paderborn";
+  const stake = atlas
+    .assetsNet(focus, [])
+    .stakes.find((s) => s.target === "helaba");
+  assert.ok(stake);
+  const way = stepLines(stake.steps);
+  const own = new Set(way.flatMap((l) => [l.source, l.target]));
+  own.add(focus);
+  const { picture, at } = pictureOf(t, focus, way);
+  for (const zoom of [
+    1.65, 1.8, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.95,
+  ]) {
+    const scene = at(zoom);
+    assert.equal(scene.focus, focus);
+    assertOwnCenters(picture, scene, own, zoom);
+  }
 });

@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Graph } from "../src/atlas.ts";
-import { touches, type Line } from "../src/lines.ts";
+import { rowsOf, touches, type Line } from "../src/lines.ts";
 import { atlas, hyphenated } from "../src/model.ts";
 import { Lettering } from "../src/lettering.ts";
 import { placeTexts, type Want } from "../src/texts.ts";
@@ -13,9 +13,14 @@ import { plexWidth } from "./plex-widths.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, overlaps, type Point, type Rect } from "../src/point.ts";
 import { Nets, type Chosen, type Selection } from "../src/selection.ts";
-import { namedCircle, outwardSides } from "../src/selection-names.ts";
+import {
+  focusSides,
+  namedCircle,
+  outwardSides,
+} from "../src/selection-names.ts";
 import { membersOf, recordedLines, stepLines } from "../src/surroundings.ts";
 import { room, split } from "../src/circle.ts";
+import { clearChords } from "../src/circle-clearance.ts";
 import { graph, reversed } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
@@ -318,4 +323,142 @@ test("Das Wolkennetz mit hunderten Mitgliedern behält bis #174 seinen ursprüng
   const before = split(members, space);
   const after = namedCircle(id, members, own, sky, space, screen, measure);
   assert.deepEqual(after, before);
+});
+
+test("Verbundene Nachbarn stehen mit ihrer Linie frei neben der Auswahl", () => {
+  const id = "Öffentliche Sach Braunschweig";
+  const ni = "Land Niedersachsen",
+    bank = "NORD/LB",
+    verb = "SVN",
+    oev = "OEV";
+  const stock = graph(
+    [id, ni, bank, verb, oev],
+    [
+      [ni, id],
+      [verb, id],
+      [bank, id],
+      [id, oev],
+      [ni, bank],
+    ],
+  );
+  stock.institutions[1].kind = "Land";
+  stock.institutions[3].kind = "Verband";
+  stock.institutions[4].kind = "Gesellschaft";
+  stock.relationships.forEach((edge, i) => {
+    edge.bp = [625, 1250, 7500, 419, 912][i];
+  });
+  const lines = recordedLines(stock);
+  const own = lines.filter((line) => touches(line, id));
+  const measure = new Lettering(hyphenated, plexWidth);
+  const members = membersOf(stock, id, own);
+  for (const screen of [
+    { ...phone, height: 550 },
+    { ...laptop, height: 470 },
+  ]) {
+    const sky = new Skies(stock, measure).for(screen);
+    const space = room(screen.width, screen.height, members.length);
+    const before = split(members, space);
+    const { net } = new Nets(stock, measure).around(
+      { id, own, foot: 0 },
+      lines,
+      sky,
+      screen,
+    );
+    const a = net.get(ni)!,
+      b = net.get(bank)!;
+    const dx = b.x - a.x,
+      dy = b.y - a.y;
+    const t = Math.max(
+      0,
+      Math.min(1, -(a.x * dx + a.y * dy) / (dx * dx + dy * dy)),
+    );
+    assert.ok(
+      Math.hypot(a.x + t * dx, a.y + t * dy) > (screen.narrow ? 28 : 32),
+    );
+    assert.deepEqual(net.get(verb), before.get(verb));
+    assert.deepEqual(net.get(oev), before.get(oev));
+    const placed = (places: ReadonlyMap<string, Point>) => {
+      const shown = [
+        id,
+        ...[...members]
+          .sort((a, b) => (b.share ?? -1) - (a.share ?? -1))
+          .map((m) => m.id),
+      ];
+      const wants: Want[] = shown.map((name, i) => {
+        const p = i ? places.get(name)! : { x: 0, y: 0 };
+        return {
+          id: name,
+          x: p.x + screen.width / 2,
+          y: p.y + screen.height / 2,
+          role: i ? "neighbor" : "chosen",
+          size: i ? (screen.narrow ? 28 : 34) : screen.narrow ? 40 : 48,
+          alpha: 1,
+          degree: sky.degree(name),
+          name: true,
+          rows: i
+            ? own
+                .filter((line) => touches(line, name) && line.value)
+                .flatMap(rowsOf)
+            : [],
+          sides: i
+            ? outwardSides(p.x, p.y, screen.narrow)
+            : focusSides(id, new Map(places), measure, screen),
+        };
+      });
+      return placeTexts(
+        wants,
+        {
+          screen,
+          zoom: 5,
+          sparse: false,
+          open: [],
+          net: { way: false, figures: false },
+        },
+        { sides: new Map(), slots: new Map() },
+        measure,
+      );
+    };
+    const after = placed(net);
+    const previously = placed(before);
+    for (const symbol of previously.symbols)
+      assert.ok(after.symbols.has(symbol), symbol);
+    for (const [name, label] of previously.labels) {
+      const retained = after.labels.get(name);
+      assert.ok(retained, name);
+      assert.deepEqual(
+        retained.rows.map((r) => r.text),
+        label.rows.map((r) => r.text),
+      );
+    }
+    const hidden = new Nets(stock, measure).around(
+      { id, own, foot: 0 },
+      own,
+      sky,
+      screen,
+    );
+    for (const member of members)
+      assert.deepEqual(hidden.net.get(member.id), before.get(member.id));
+  }
+});
+
+// The line clears the selected disk before both moved endpoint disks do.
+test("Eine freiere Sehne bedrängt die Auswahl nicht mit ihrem Endsymbol", () => {
+  const before = new Map([
+    ["a", { x: 5, y: 35 }],
+    ["b", { x: -80, y: -30 }],
+  ]);
+  const chord = recordedLines(graph(["a", "b"], [["a", "b"]]));
+  const moved = clearChords(
+    before,
+    chord,
+    28,
+    15,
+    24,
+    { x: 100, y: 100 },
+    () => true,
+  );
+  assert.ok(
+    moved === before ||
+      [...moved.values()].every((p) => Math.hypot(p.x, p.y) >= 39),
+  );
 });
