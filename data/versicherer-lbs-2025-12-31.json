@@ -798,6 +798,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Rechtsschutzversicherer für Privat-, Firmen- und insbesondere kommunale Kunden",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Wir bieten Rechtsschutz und Dienstleistungen „Rund ums Recht“ für Privat- und Firmenkunden in der Bundesrepublik Deutschland an."
+          },
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Als Spezialist für die kommunale Rechtsschutzversicherung bieten wir den Städten und Gemeinden, Landkreisen, Zweckverbänden und sonstigen kommunalen Einrichtungen in Baden optimale Lösungen an."
+          }
+        ]
       }
     },
     {

@@ -333,6 +333,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-by-bl-gb-2025",
+      "title": "Geschäftsbericht 2025 der Bayern-Versicherung Lebensversicherung AG (Original im Lobbyregister)",
+      "publisher": "Bayern-Versicherung Lebensversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/62/d4/791826/VKB_GB25_BL.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sn-sls-gb-2025",
+      "title": "Geschäftsbericht 2025 der Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "publisher": "Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "url": "https://www.sv-sachsen.de/dam/jcr:c811eee9-b84a-4726-a367-a5cf179c0924/GB_SLS_Final_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sv-pojistovna-gb-2025",
+      "title": "Výroční zpráva 2025 – SV pojišťovna, a.s.",
+      "publisher": "SV pojišťovna, a.s.",
+      "url": "https://www.svpojistovna.cz/wp-content/uploads/2026/04/Vyrocni-zprava-2025-CJ.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -1393,6 +1426,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Erst- und Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 7",
+            "extract": "Gemäß Satzung der SAS betreibt die Gesellschaft das selbst abgeschlossene Versicherungsgeschäft und das übernommene Geschäft im Inland. Hauptgegenstand bildet dabei der Betrieb von Nichtlebensversicherungen."
+          }
+        ]
       }
     },
     {
@@ -1421,6 +1464,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Absicherung von Lebensrisiken",
+        "evidence": [
+          {
+            "source": "funktion-sn-sls-gb-2025",
+            "location": "PDF-S. 7",
+            "extract": "Die Sparkassen-Versicherung Sachsen Lebensversicherung AG bietet umfassende Lösungen zur Absicherung von Lebensrisiken sowie zur betrieblichen, privaten und geförderten Altersvorsorge an."
+          }
+        ]
       }
     },
     {
@@ -1446,6 +1499,16 @@
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Im Jahr 2021 erwarb die SVH 100% der Anteile an der SV pojišťovna a.s. Prag (SVP).",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebens- und Nichtlebensversicherer mit Unfall-, Sach- und Krankenversicherungen",
+        "evidence": [
+          {
+            "source": "funktion-sv-pojistovna-gb-2025",
+            "location": "PDF-S. 16",
+            "extract": "Společnost se specializuje na tyto druhy pojištění: životní, důchodové, životní pojištění spojené s investičním fondem, úrazové, pojištění při pobytu v nemocnici, pojištění léčebných výloh v zahraničí, zdravotní pojištění cizinců, pojištění domácnosti, pojištění nemovitostí, pojištění občanské odpovědnosti a pojištění prodloužené záruky."
           }
         ]
       }
@@ -1516,7 +1579,17 @@
           }
         ]
       },
-      "aliases": ["SVH", "SV Holding AG"]
+      "aliases": ["SVH", "SV Holding AG"],
+      "function": {
+        "value": "Leitung der regionalen SV Versicherungsgruppe und eigenes Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Hauptgegenstand der Gesellschaft ist neben dem Betrieb der Rückversicherung die Leitung der Versicherungsgruppe der Sparkassenorganisationen in Baden-Württemberg, Hessen, Thüringen und Teilen von Rheinland-Pfalz."
+          }
+        ]
+      }
     },
     {
       "id": "bayern-versicherung-leben",
@@ -1552,6 +1625,16 @@
             "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
             "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer für private, betriebliche und geförderte Altersvorsorge",
+        "evidence": [
+          {
+            "source": "funktion-by-bl-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Das Unternehmen bietet umfassende Lösungen zur privaten, betrieblichen und geförderten Altersvorsorge an."
           }
         ]
       }

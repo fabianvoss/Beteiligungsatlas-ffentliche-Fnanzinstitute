@@ -388,6 +388,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-sl-sf-gb-2025",
+      "title": "Geschäftsbericht 2025 der SAARLAND Feuerversicherung AG (Original im Lobbyregister)",
+      "publisher": "SAARLAND Feuerversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/64/05/791775/VKB_GB25_SF.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -1010,6 +1021,16 @@
             "location": "S. 3 (PDF-S. 6) · A.1.1",
             "extract": "Die SAARLAND Feuerversicherung mit Sitz in Saarbrücken gehört zum Konzern Versicherungskammer",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer vor allem im Saarland",
+        "evidence": [
+          {
+            "source": "funktion-sl-sf-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Der Schaden- und Unfallversicherer ist vorwiegend im Saarland tätig und nimmt dort eine führende Marktstellung ein."
           }
         ]
       }

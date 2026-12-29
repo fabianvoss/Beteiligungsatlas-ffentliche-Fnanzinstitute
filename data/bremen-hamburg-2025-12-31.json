@@ -1269,6 +1269,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer mit eigenem Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Geschäftstätigkeit der Provinzial Versicherung AG erstreckt sich auf das selbst abgeschlossene sowie das in Rückdeckung übernommene Schaden- und Unfallversicherungsgeschäft."
+          }
+        ]
       }
     },
     {

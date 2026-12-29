@@ -2272,6 +2272,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Norden, vermittelt Lebensversicherungen",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Die Provinzial Nord Brandkasse AG betreibt das Schaden- und Unfallversicherungsgeschäft."
+          },
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Das Geschäftsgebiet mit rund 6,4 Millionen Einwohnerinnen und Einwohnern umfasst die Bundesländer Schleswig-Holstein, Mecklenburg-Vorpommern und die Freie und Hansestadt Hamburg. Im Lebensversicherungsgeschäft ist die Provinzial Nord Brandkasse AG in ihrem Geschäftsgebiet vermittelnd für die Provinzial Lebensversicherung AG tätig."
+          }
+        ]
       }
     },
     {
@@ -2328,6 +2343,16 @@
             "location": "PDF-S. 76",
             "extract": "Das gezeichnete Kapital in Höhe von unverändert 150.000 Tsd. Euro ist wie im Vorjahr eingeteilt in 150.000 Tsd. Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Risikoabsicherung, auch Rückversicherung",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Die Geschäftstätigkeit erstreckt sich auf das selbst abgeschlossene sowie das in Rückdeckung übernommene Lebensversicherungsgeschäft. Unser Angebot umfasst die Produkte der privaten und betrieblichen Altersvorsorge sowie der Risikoabsicherung."
           }
         ]
       }
