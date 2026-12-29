@@ -1,0 +1,1001 @@
+{
+  "asOf": "2025-12-31",
+  "updated": "2026-12-29",
+  "scope": "Förderinstitute des Bundes und der Länder (#43), P1 KfW: Träger und Kapitalstruktur",
+  "gaps": "KfW: eigene Beteiligungen nach #1 werden in P1 gesondert abgeglichen; Rentenbank und Länderabgleich folgen.",
+  "sources": [
+    {
+      "id": "foerder-kfw-gesetz-2020",
+      "title": "Gesetz über die Kreditanstalt für Wiederaufbau (Fassung 19.06.2020)",
+      "publisher": "KfW · Bundesgesetz",
+      "url": "https://www.kfw.de/PDF/Download-Center/KfW-Gesetz/KfW-Gesetz-DE-EN.pdf",
+      "version": "2020-06-19",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2020-06-19",
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-he-2025",
+      "title": "Beteiligungsbericht des Landes Hessen 2025",
+      "publisher": "Hessisches Ministerium der Finanzen",
+      "url": "https://finanzen.hessen.de/sites/finanzen.hessen.de/files/2026-12/beteiligungsbericht_des_landes_hessen_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-finanzbericht-2025",
+      "title": "KfW Finanzbericht 2025",
+      "publisher": "Kreditanstalt für Wiederaufbau",
+      "url": "https://www.kfw.de/PDF/Download-Center/Finanzpublikationen/PDF-Dokumente-Berichte-etc/3_Finanzberichte/KfW-Finanzbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "foerder-kfw-ja-2025",
+      "title": "KfW Jahresabschluss 2025 (HGB)",
+      "publisher": "Kreditanstalt für Wiederaufbau",
+      "url": "https://www.kfw.de/PDF/Download-Center/Finanzpublikationen/PDF-Dokumente-Berichte-etc/2_Jahresabschluss-und-Lageberichte/Jahresabschluss-und-Lagebericht-2025_DE-EN.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    }
+  ],
+  "institutions": [
+    {
+      "id": "bund",
+      "short": "Bund",
+      "name": "Bundesrepublik Deutschland",
+      "kind": "Bund",
+      "aliases": [
+        "Bundesrepublik"
+      ],
+      "identity": [
+        {
+          "source": "foerder-kfw-he-2025",
+          "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+          "extract": "Bundesrepublik Deutschland · 3.000.000.000,00 · 80,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "entfällt"
+    },
+    {
+      "id": "kfw",
+      "short": "KfW",
+      "name": "Kreditanstalt für Wiederaufbau",
+      "kind": "Bank",
+      "aliases": [
+        "KfW Bankengruppe"
+      ],
+      "identity": [
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 1 Satz 1",
+          "extract": "Die Kreditanstalt für Wiederaufbau (Anstalt) ist eine Anstalt des öffentlichen Rechts."
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 1 Satz 1",
+            "extract": "Die Kreditanstalt für Wiederaufbau (Anstalt) ist eine Anstalt des öffentlichen Rechts."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 1 Satz 2",
+            "extract": "Sie hat ihren Sitz in Frankfurt am Main und kann eine Zweigniederlassung in Berlin und in Bonn errichten."
+          }
+        ]
+      },
+      "function": {
+        "value": "Förderbank des Bundes und der Länder",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 2 Abs. 1 Nr. 1",
+            "extract": "im staatlichen Auftrag Fördermaßnahmen, insbesondere Finanzierungen, in folgenden Bereichen durchzuführen:"
+          },
+          {
+            "source": "foerder-kfw-finanzbericht-2025",
+            "location": "PDF-S. 32 · Zusammengefasste Nachhaltigkeitserklärung",
+            "extract": "Die KfW als Mutterunternehmen ist eine Förderbank der Bundesrepublik Deutschland.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "basis": {
+        "value": "KfW-Gesetz (§§ 1, 2)",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 1 Satz 1",
+            "extract": "Die Kreditanstalt für Wiederaufbau (Anstalt) ist eine Anstalt des öffentlichen Rechts."
+          },
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 2 Abs. 1 Nr. 1",
+            "extract": "im staatlichen Auftrag Fördermaßnahmen, insbesondere Finanzierungen, in folgenden Bereichen durchzuführen:"
+          }
+        ]
+      },
+      "capital": {
+        "value": "375000000000",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 1",
+            "extract": "Das Grundkapital der Anstalt beträgt drei Milliarden siebenhundertfünfzig Millionen Euro."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Insgesamt · 3.750.000.000,00 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital (gezeichnet)",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 1",
+            "extract": "Das Grundkapital der Anstalt beträgt drei Milliarden siebenhundertfünfzig Millionen Euro."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 3 Satz 1",
+          "extract": "Die Anteile sind in Höhe von drei Milliarden dreihundert Millionen Euro einzuzahlen."
+        },
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 4",
+          "extract": "Der auf den Anteil des Bundes nach Absatz 3 eingezahlte Betrag von zwei Milliarden sechshundertvierzig Millionen Euro entfällt in Höhe von einer Milliarde zweiundachtzig Millionen achthundertsechsundsiebzigtausenddreihunderteinunddreißig Euro auf das ERP-Sondervermögen."
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 288 (PDF-S. 288) · Erläuterungen zur Konzernbilanz",
+          "extract": "Am Grundkapital der KfW sind der Bund zu 80 % und die Länder zu 20 % beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 288 (PDF-S. 288)",
+          "extract": "Gemäß § 10 Absatz 1 KfW-Gesetz findet eine Gewinnausschüttung nicht statt.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "he-kfw",
+      "source": "he",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Hessen · 60.177.857,42 · 1,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "6017785742",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Hessen · 60.177.857,42 · 1,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 160,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Hessen · 60.177.857,42 · 1,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bund-kfw",
+      "source": "bund",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Bundesrepublik Deutschland · 3.000.000.000,00 · 80,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "300000000000",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Bundesrepublik Deutschland · 3.000.000.000,00 · 80,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 8000,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Bundesrepublik Deutschland · 3.000.000.000,00 · 80,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Das ERP-Sondervermögen ist ein Teil des eingezahlten Bundesanteils, kein zusätzlicher Kapitalhalter.",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 4",
+            "extract": "Der auf den Anteil des Bundes nach Absatz 3 eingezahlte Betrag von zwei Milliarden sechshundertvierzig Millionen Euro entfällt in Höhe von einer Milliarde zweiundachtzig Millionen achthundertsechsundsiebzigtausenddreihunderteinunddreißig Euro auf das ERP-Sondervermögen."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 3 Satz 1",
+          "extract": "Die Anteile sind in Höhe von drei Milliarden dreihundert Millionen Euro einzuzahlen."
+        },
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 4",
+          "extract": "Der auf den Anteil des Bundes nach Absatz 3 eingezahlte Betrag von zwei Milliarden sechshundertvierzig Millionen Euro entfällt in Höhe von einer Milliarde zweiundachtzig Millionen achthundertsechsundsiebzigtausenddreihunderteinunddreißig Euro auf das ERP-Sondervermögen."
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 288 (PDF-S. 288)",
+          "extract": "Gemäß § 10 Absatz 1 KfW-Gesetz findet eine Gewinnausschüttung nicht statt.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "id": "nw-kfw",
+      "source": "nw",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Nordrhein-Westfalen · 156.272.779,68 · 4,17",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "15627277968",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Nordrhein-Westfalen · 156.272.779,68 · 4,17",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 417,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Nordrhein-Westfalen · 156.272.779,68 · 4,17",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-kfw",
+      "source": "by",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Bayern · 105.787.636,41 · 2,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "10578763641",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Bayern · 105.787.636,41 · 2,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 282,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Bayern · 105.787.636,41 · 2,82",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bw-kfw",
+      "source": "bw",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Baden-Württemberg · 91.311.948,63 · 2,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "9131194863",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Baden-Württemberg · 91.311.948,63 · 2,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 244,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Baden-Württemberg · 91.311.948,63 · 2,44",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ni-kfw",
+      "source": "ni",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Niedersachsen · 72.801.754,75 · 1,94",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "7280175475",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Niedersachsen · 72.801.754,75 · 1,94",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 194,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Niedersachsen · 72.801.754,75 · 1,94",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sn-kfw",
+      "source": "sn",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Sachsen · 40.192.899,48 · 1,07",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "4019289948",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Sachsen · 40.192.899,48 · 1,07",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 107,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Sachsen · 40.192.899,48 · 1,07",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp-kfw",
+      "source": "rp",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Rheinland-Pfalz · 36.165.859,70 · 0,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3616585970",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Rheinland-Pfalz · 36.165.859,70 · 0,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 96,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Rheinland-Pfalz · 36.165.859,70 · 0,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh-kfw",
+      "source": "hh",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie und Hansestadt Hamburg · 30.204.769,44 · 0,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "3020476944",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie und Hansestadt Hamburg · 30.204.769,44 · 0,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 81,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie und Hansestadt Hamburg · 30.204.769,44 · 0,81",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-kfw",
+      "source": "be",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Berlin · 29.498.980,83 · 0,79",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2949898083",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Berlin · 29.498.980,83 · 0,79",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 79,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Berlin · 29.498.980,83 · 0,79",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sh-kfw",
+      "source": "sh",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Schleswig-Holstein · 23.869.860,50 · 0,64",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2386986050",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Schleswig-Holstein · 23.869.860,50 · 0,64",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 64,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Schleswig-Holstein · 23.869.860,50 · 0,64",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "st-kfw",
+      "source": "st",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Sachsen-Anhalt · 22.497.448,86 · 0,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2249744886",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Sachsen-Anhalt · 22.497.448,86 · 0,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 60,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Sachsen-Anhalt · 22.497.448,86 · 0,60",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bb-kfw",
+      "source": "bb",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Brandenburg · 21.140.753,26 · 0,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2114075326",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Brandenburg · 21.140.753,26 · 0,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 56,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Brandenburg · 21.140.753,26 · 0,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "th-kfw",
+      "source": "th",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Thüringen · 20.169.457,36 · 0,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2016945736",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Thüringen · 20.169.457,36 · 0,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 54,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freistaat Thüringen · 20.169.457,36 · 0,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mv-kfw",
+      "source": "mv",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Mecklenburg-Vorpommern · 15.376.777,35 · 0,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1537677735",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Mecklenburg-Vorpommern · 15.376.777,35 · 0,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 41,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Mecklenburg-Vorpommern · 15.376.777,35 · 0,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hb-kfw",
+      "source": "hb",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie Hansestadt Bremen · 12.446.978,34 · 0,33",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1244697834",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie Hansestadt Bremen · 12.446.978,34 · 0,33",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 33,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Freie Hansestadt Bremen · 12.446.978,34 · 0,33",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sl-kfw",
+      "source": "sl",
+      "target": "kfw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "foerder-kfw-gesetz-2020",
+            "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+            "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+          },
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Saarland · 12.084.237,99 · 0,32",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1208423799",
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Saarland · 12.084.237,99 · 0,32",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 32,
+        "evidence": [
+          {
+            "source": "foerder-kfw-he-2025",
+            "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+            "extract": "Land Saarland · 12.084.237,99 · 0,32",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "region": "Bund",
+      "group": "KfW",
+      "relationship": "Rechtsträger, Förderauftrag und unmittelbare Träger/Kapitalgeber",
+      "status": "geprüft",
+      "checked": "2026-12-29",
+      "universe": "§§ 1 und 2 KfW-Gesetz und Beteiligungsbericht des Landes Hessen 2025, alle 17 Anteilseigner",
+      "reason": "Alle 17 Halter mit centgenauen Beträgen; 3,75 Mrd. EUR vollständig, davon Bund 3 Mrd. EUR und Länder 750 Mio. EUR. Eingezahltes Kapital und ERP-Sondervermögen nicht zusätzlich gerechnet; Ausschüttung gesetzlich ausgeschlossen.",
+      "institutions": [
+        "bund",
+        "kfw",
+        "he",
+        "nw",
+        "by",
+        "bw",
+        "ni",
+        "sn",
+        "rp",
+        "hh",
+        "be",
+        "sh",
+        "st",
+        "bb",
+        "th",
+        "mv",
+        "hb",
+        "sl"
+      ],
+      "evidence": [
+        {
+          "source": "foerder-kfw-gesetz-2020",
+          "location": "PDF-S. 4 · § 1 Abs. 2 Satz 2",
+          "extract": "Daran sind der Bund mit drei Milliarden Euro und die Länder mit siebenhundertfünfzig Millionen Euro beteiligt."
+        },
+        {
+          "source": "foerder-kfw-finanzbericht-2025",
+          "location": "S. 288 (PDF-S. 288) · Erläuterungen zur Konzernbilanz",
+          "extract": "Am Grundkapital der KfW sind der Bund zu 80 % und die Länder zu 20 % beteiligt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "foerder-kfw-he-2025",
+          "location": "S. 123 (PDF-S. 125) · Anteilseigner · Anteil am gezeichneten Kapital",
+          "extract": "Insgesamt · 3.750.000.000,00 · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ]
+    }
+  ]
+}
