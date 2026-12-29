@@ -154,6 +154,12 @@ Die eine Stelle, die im **Einzelbild** entscheidet, ob und wo ein Name oder eine
 **Zusage**:
 Die Seite eines Zeichens, an der die Anordnung der Karte schon vor dem Zeichnen Platz für den Namen gelassen hat.
 
+**Kamera**:
+Wohin die Karte blickt und wie nah. Sie weiß auch, woran ein Zoom sich festhält und ob die Auswahl gilt, **verlassen** oder aufgegeben ist.
+
+**Verlassen**:
+Die Auswahl durch Zoomen lösen. Im Himmel bleibt nur ihr Licht, und wer an ihr wieder heranzoomt, findet sie wieder. Nach „Gesamtansicht“ gilt dasselbe. Wird sie anders geschlossen, ist sie aufgegeben: Das Licht bleibt, Zoomen bringt sie nicht zurück.
+
 ### Nachweise und Zeitbezug
 
 **Fachliche Aussage**:
