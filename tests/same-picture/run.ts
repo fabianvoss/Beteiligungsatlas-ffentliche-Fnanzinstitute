@@ -10,6 +10,7 @@ import { build, type BuildOptions } from "esbuild";
 import type {} from "./page.ts";
 import { units, type Unit } from "./scenarios.ts";
 
+/** Of all scenarios, only those are played that have all words in their name. */
 const { values: options, positionals: words } = parseArgs({
   allowPositionals: true,
   options: {
@@ -116,16 +117,9 @@ await Promise.all(
   [...Array(pages).keys()].map(async (i) => {
     const page = i ? await open() : first;
     for (let unit; (unit = waiting.shift());) {
-      const since = performance.now();
       const outcome = await page.evaluate((unit) => window.compare(unit), unit);
       steps += outcome.steps;
       pictures += outcome.pictures;
-      if (process.env.TIMES)
-        console.log(
-          nameOf(unit),
-          Math.round(performance.now() - since),
-          outcome.pictures,
-        );
       const { found } = outcome;
       if (!found) continue;
       wrong++;

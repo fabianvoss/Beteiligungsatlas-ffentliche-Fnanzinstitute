@@ -20,6 +20,13 @@ const home = (stage: Stage): Step => [
   () => stage.show(stage.sky(), "home"),
 ];
 
+/**
+ * One of the few whose way has a name that finds no place at the upper edge and
+ * then all but touches the room of the next. If the data changes, it may not
+ * any more: another has to be looked for.
+ */
+const tight = "landkreis-mittelsachsen";
+
 const scenarios = {
   /** 1: Opens the sky and comes closer at several places, also turning back. */
   *Himmel(stage: Stage, { every, from }: Part): Steps {
@@ -39,6 +46,10 @@ const scenarios = {
       yield* zoom(on, [1.5, 1.5, 0.6, 1.8, 1.8, 1.8, 1.8]);
       yield drag(on, -120, 80);
       yield* zoom(stage.middle, [0.5, 0.5, 1.2, 0.5, 0.5, 0.4]);
+      // Beyond the edge of the sky, from where zooming out leads back.
+      yield* zoom(on, [1.6]);
+      yield drag(on, i % 2 ? 900 : -900, i % 3 ? 600 : -600);
+      yield* zoom(on, [0.9, 0.9, 1.2, 0.8]);
     }
   },
   /** 2: Opens nets, one after the other, and looks around there. */
@@ -63,12 +74,14 @@ const scenarios = {
   *Wege(stage: Stage, part: Part, view: View): Steps {
     const { middle, picture } = stage;
     const ids = stage.some(part);
+    if (!part.from) ids.unshift(tight);
     for (const [i, id] of ids.entries()) {
       const way = stage.way(id, view);
       if (!way) continue;
       const at = `Weg bei ${stage.who({ id })}`;
       yield [`${at}: Netz`, () => stage.show(stage.net(id, view)!, "home")];
       yield [at, () => stage.show(way, "home")];
+      yield drag(middle, 0, -45);
       yield* zoom({ x: middle.x * 0.8, y: middle.y * 0.9 }, [1.25, 1.4]);
       yield drag(middle, -40, 50);
       const place = picture.place();
@@ -222,6 +235,8 @@ const laptop = { width: 1264, height: 418 };
 /** All that is compared, or enough of it for a look in between. */
 export function units(all: boolean, count: number): Unit[] {
   const found: Unit[] = [];
+  const views: View[] = ["direct", "influence", "assets"];
+  const calculated = views.slice(1);
   const add = (
     scenario: Unit["scenario"],
     views: View[],
@@ -229,8 +244,10 @@ export function units(all: boolean, count: number): Unit[] {
     [every, parts]: [number, number],
     more: Partial<Setting> = {},
   ) => {
-    for (const size of [phone, laptop])
-      for (const view of views)
+    for (const [i, size] of [phone, laptop].entries())
+      for (const view of views) {
+        // In between, one of the calculated views each is enough.
+        if (!all && views.length > 1 && view === calculated[1 - i]) continue;
         for (let part = 0; part < parts; part++)
           found.push({
             scenario,
@@ -238,14 +255,14 @@ export function units(all: boolean, count: number): Unit[] {
             part: { every: every * parts, from: every * part },
             view,
           });
+      }
   };
-  const views: View[] = ["direct", "influence", "assets"];
-  const calculated = views.slice(1);
+  // The longest first, so that none is left alone at the end.
+  add("Bildschirm", ["direct"], all ? [120, 2] : [count, 1]);
   add("Himmel", ["direct"], all ? [1, 4] : [8, 1]);
   add("Auswahl", views, all ? [12, 4] : [200, 1]);
   add("Wege", calculated, all ? [12, 4] : [280, 1]);
-  add("Verlassen", views, all ? [40, 2] : [400, 1]);
-  add("Bildschirm", ["direct"], all ? [120, 2] : [600, 1]);
+  add("Verlassen", views, all ? [60, 2] : [400, 1]);
   for (const pace of [16, 90, 400])
     add("Bewegung", all ? views : ["influence"], [all ? 200 : 600, 1], {
       pace,

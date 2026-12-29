@@ -65,6 +65,8 @@ pnpm test
 
 `pnpm belege [Datendatei …]` gleicht die Belegauszüge mit den Originalen im Netz ab. Der Lauf braucht `pdftotext` und gehört nicht zur CI, siehe [Recherche](docs/agents/recherche.md#prüfungen-vor-dem-push).
 
+`pnpm vergleich` prüft beim Umbau des Kartencodes, ob die Karte noch dasselbe zeichnet wie auf `main`, siehe [„Bild gleich“ prüfen](docs/kartenvergleich.md).
+
 Bei einem Push auf `main` veröffentlicht GitHub Actions die geprüfte Datei über GitHub Pages (Quelle „GitHub Actions“). Für den Test der Veröffentlichung in einem frischen Browserkontext folgenden Aufruf verwenden.
 
 ```sh
