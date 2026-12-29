@@ -18,7 +18,7 @@ import {
   type ProfileData,
   type Connection,
 } from "./atlas.ts";
-import { categories, category, relationshipColors } from "./symbols.ts";
+import { categories, relationshipColors } from "./symbols.ts";
 import {
   associationFigure,
   associationLabel,
@@ -45,6 +45,8 @@ import { Capital } from "./capital.tsx";
 import { IndirectShares, ShareCalculation } from "./share-view.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
 import { WayCalculation } from "./way.tsx";
+
+const category = (id: string) => categories[atlas.profile(id).kind];
 
 function Connections({
   title,

@@ -1,6 +1,12 @@
 // How wide names are and where they break.
-const context = document.createElement("canvas").getContext("2d")!;
+import type { Label, Row } from "./frame.ts";
+import type { Block, Measure } from "./open-sky.ts";
+import type { Rect } from "./point.ts";
+
+/** Only made to measure, so that the rest works without a browser. */
+let context: CanvasRenderingContext2D | undefined;
 export function textWidth(text: string, font: string) {
+  context ??= document.createElement("canvas").getContext("2d")!;
   context.font = font;
   return context.measureText(text).width;
 }
@@ -9,23 +15,75 @@ export const nameFont = "500 12px Plex, Arial, sans-serif";
 export const figureFont = "400 11px Plex, Arial, sans-serif";
 /** The height of a line of a name and of a figure. */
 export const lineHeight = { name: 14, figure: 13 };
+/** Where the small text under a name stands. */
+export const rowBox = (label: Label, i: number): Rect => {
+  const top =
+    label.top + label.lines.length * lineHeight.name + i * lineHeight.figure;
+  return { ...label, top, bottom: top + lineHeight.figure };
+};
 
-export class Lettering {
-  private widths = new Map<string, number>();
+/** How wide a name may get in pixels before it breaks. */
+export const nameWidth = 92;
+
+/** Measures texts in the font of the map, as the browser draws them. */
+export class Lettering implements Measure {
+  /** The name of an institution, with soft hyphens. */
+  private name: (id: string) => string;
+  /** Every width that was ever told, by font and text. */
+  private widths = {
+    [nameFont]: new Map<string, number>(),
+    [figureFont]: new Map<string, number>(),
+  };
   private broken = new Map<string, string[]>();
 
-  /** Measures anew, once the font is there. */
-  forget() {
-    this.widths.clear();
-    this.broken.clear();
+  constructor(name: (id: string) => string) {
+    this.name = name;
   }
 
-  measure(text: string, font = nameFont) {
-    const key = font + text;
-    let width = this.widths.get(key);
+  /**
+   * Measures anew what it has told, as a font may have arrived. Only if this is
+   * true, some of it was wrong, and whatever was worked out from it is, too. What
+   * was never measured with that font can't be wrong.
+   */
+  remeasure() {
+    let changed = false;
+    for (const [font, widths] of Object.entries(this.widths))
+      for (const [text, before] of widths) {
+        const width = textWidth(text, font);
+        if (width === before) continue;
+        widths.set(text, width);
+        changed = true;
+      }
+    if (changed) this.broken.clear();
+    return changed;
+  }
+
+  block(id: string, rows: readonly Row[] = [], wrap = nameWidth): Block {
+    const lines = this.wrap(this.name(id), wrap);
+    const widths = [
+      ...lines.map((line) => this.measure(line)),
+      ...rows.map((row) => this.row(row)),
+    ];
+    return {
+      lines,
+      rows,
+      width: Math.max(...widths) + 4,
+      height: lines.length * lineHeight.name + rows.length * lineHeight.figure,
+    };
+  }
+  row({ text }: Row) {
+    return this.measure(text, figureFont);
+  }
+
+  private measure(
+    text: string,
+    font: typeof nameFont | typeof figureFont = nameFont,
+  ) {
+    const widths = this.widths[font];
+    let width = widths.get(text);
     if (width === undefined) {
       width = textWidth(text, font);
-      this.widths.set(key, width);
+      widths.set(text, width);
     }
     return width;
   }
@@ -34,7 +92,7 @@ export class Lettering {
    * A long name in as few lines as fit into the width, at most three, broken
    * behind spaces, hyphens and soft hyphens. No word is ever cut elsewhere.
    */
-  wrap(name: string, max: number): string[] {
+  private wrap(name: string, max: number): string[] {
     const key = max + name;
     let lines = this.broken.get(key);
     if (!lines) {

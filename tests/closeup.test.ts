@@ -4,7 +4,7 @@ import { closeUp, spots, type Body } from "../src/closeup.ts";
 import { atlas } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
-import { fullSize } from "../src/stars.ts";
+import { fullSize } from "../src/sizes.ts";
 import { graph, grown } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testMatch: "**/*.spec.ts",
+  // By default only those above five minutes are told.
+  reportSlowTests: { max: 10, threshold: 20_000 },
   use: {
     channel: process.env.CHROME_CHANNEL,
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },

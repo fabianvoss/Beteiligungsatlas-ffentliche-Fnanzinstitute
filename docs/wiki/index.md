@@ -21,6 +21,7 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 
 - [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), wie sich Fokus und Weg beim Herauszoomen lösen (#133), und wie Lesbarkeit geprüft wird; Erkunden ohne Auswahl bei fester Form (#143, #146)
 - [Architektur des Kartencodes](../research/kartencode.md): Befund vom 29.12.2026 vor dem Umbau, warum Namen fehlen, Fallen im Code (#153, ADR-0012)
+- [„Bild gleich“ prüfen](../kartenvergleich.md): Vergleich zweier Stände der Karte für den Umbau, Aufruf und Lesart der Meldungen (#165, 29.12.2026)
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
 - [Bedienung am Rechner](bedienung-am-rechner.md): Aufbau in zwei Zeilen und wie sich die Karte beim Zoomen verhält
 

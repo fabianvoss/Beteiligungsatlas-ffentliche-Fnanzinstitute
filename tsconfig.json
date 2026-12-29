@@ -4,6 +4,7 @@
     "module": "NodeNext",
     "jsx": "react-jsx",
     "strict": true,
+    "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "types": ["node"],

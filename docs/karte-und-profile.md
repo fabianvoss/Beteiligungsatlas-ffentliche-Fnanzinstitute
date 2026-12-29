@@ -35,7 +35,17 @@ Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch
 
 ## Anordnung
 
-Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Code: `src/sky.ts` (Lage im Himmel), `src/stars.ts` (vom Stern zum Symbol), `src/closeup.ts` (wie nah man herankommt und wo die Namen dann stehen), `src/spread.ts` (schafft Platz zwischen Nachbarn), `src/circle.ts` (Auswahl), `src/around.ts` (Umgebung), `src/surroundings.ts` (Linien und Nachbarn je Ansicht), `src/picture.ts` (Kamera und Zeichnung).
+Die Karte ist ein Bild mit einer Kamera: Herangehen, Verschieben und Auswählen führen fließend durch dasselbe Netz. Im Code hat jede Entscheidung ein Modul ([ADR-0012](adr/0012-module-der-karte.md)):
+
+- `src/open-sky.ts` entscheidet, wo jede Institution im Himmel steht, wie groß sie bei jedem Zoom ist und welche Seite für ihren Namen frei bleibt. Rechnet mit `sky.ts` (Lage), `stars.ts` (vom Stern zum Symbol), `closeup.ts` (wie nah man herankommt) und `spread.ts` (Platz zwischen Nachbarn).
+- `src/selection.ts` entscheidet, wo Nachbarn, Umgebung und Weg um die Auswahl stehen. Rechnet mit `circle.ts` (Kreis), `around.ts` (Umgebung) und `way-layout.ts` (Weg).
+- `src/camera.ts` entscheidet, wohin die Karte blickt, was beim Zoomen unter dem Finger bleibt und wann eine Auswahl verlassen oder wiedergefunden wird.
+- `src/texts.ts` entscheidet, ob und wo ein Name oder eine Zahl steht.
+- `src/paint.ts` entscheidet, wie das fertige Einzelbild aussieht und was darin ein- oder ausblendet.
+- `src/touch.ts` entscheidet, was ein Tipp trifft und welche Schaltflächen über der Karte liegen.
+- `src/picture.ts` ist der Ablauf: Es nimmt Eingaben an, führt Bildtakt und Übergänge, setzt aus allem das Einzelbild zusammen und sagt, wer einen Namen haben möchte.
+
+Was das Einzelbild enthält, steht in `src/frame.ts`, was eine Linie sagt, in `src/lines.ts`. Welche Linien und Nachbarn eine Ansicht zeigt, bestimmt `src/surroundings.ts`, wie breit ein Text ist, misst `src/lettering.ts`. Wie groß ein Zeichen ist und wie viel Platz es mit seinem Namen darunter braucht, sagt `src/sizes.ts`, das keine Daten lädt.
 
 ### Himmel
 
@@ -103,7 +113,7 @@ In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Inst
 - **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
 - **Verlassen.** Der Weg löst sich beim [Herauszoomen](#herauszoomen) wie der Fokus. Zurück kommt er, wo man an der ausgewählten Institution herangeht, auch nach „Gesamtansicht“, und mit „Zurück“. Eine andere Ansicht schließt den Weg.
 
-`tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/picture.ts` (Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
+`tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/selection.ts` (der Weg im Netz), `src/lines.ts` und `src/paint.ts` (Linien, Zahlen und Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
 
 „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Bei einem Eigentümer im Kreis nennt der Rechenweg zuerst die Zahl im Netz und warum sie unter seiner Quote liegt. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 

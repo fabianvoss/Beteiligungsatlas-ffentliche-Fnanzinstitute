@@ -9,7 +9,6 @@ import {
   HandHeart,
 } from "lucide-react";
 import { relationshipKinds, type RelationshipKind } from "./atlas.ts";
-import { atlas } from "./model.ts";
 
 export const categories = {
   Bank: { label: "Bank", Icon: Landmark, color: "#9ccdff" },
@@ -25,9 +24,9 @@ export const categories = {
   },
   Verband: { label: "Verband", Icon: UsersRound, color: "#ffd5a1" },
 };
-export function category(id: string) {
-  return categories[atlas.profile(id).kind];
-}
+
+/** How many times as wide as its symbol its tile is, to leave room for its glow. */
+export const glow = 1.5;
 
 /** The color of an arrow by what it stands for. */
 export const relationshipColors: Record<RelationshipKind, string> = {
