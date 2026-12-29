@@ -6,7 +6,6 @@ import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
 import { closeUp, sides, spots } from "./closeup.ts";
-import type { Screen } from "./open-sky.ts";
 import {
   byLength,
   center,
@@ -31,17 +30,15 @@ import {
   remote,
   tellsLines,
   visible,
-} from "./frame.ts";
-import type {
-  Camera,
-  Figure,
-  Frame,
-  Item,
-  Label,
-  Open,
-  Row,
-  Selection,
-  Shown,
+  type Camera,
+  type Figure,
+  type Frame,
+  type Item,
+  type Label,
+  type Open,
+  type Row,
+  type Selection,
+  type Shown,
 } from "./frame.ts";
 import {
   figureFont,
@@ -51,6 +48,7 @@ import {
   rowBox,
 } from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
+import type { Screen } from "./open-sky.ts";
 import {
   boxOf,
   direction,
