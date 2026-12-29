@@ -509,6 +509,94 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-da-unternehmensgruppe",
+      "title": "Unternehmensgruppe – Deutsche Assistance Versicherung AG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/ueber-uns/unternehmensgruppe.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-dr-swiss-offenlegung-2025",
+      "title": "Offenlegung – Versicherer (Public Disclosure), Bericht über die Finanzlage der DR Swiss 2025",
+      "publisher": "Deutsche Rückversicherung Schweiz AG",
+      "url": "https://www.drswiss.ch/fileadmin/user_upload/Offenlegung_Versicherer_-_Bericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-direkt-sfcr-2024",
+      "title": "Bericht über Solvabilität und Finanzlage 2024 GVV Direkt (Original in der Deutschen Nationalbibliothek)",
+      "publisher": "GVV Direktversicherung AG",
+      "url": "https://d-nb.info/136895233X/34",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-direkt-referenz",
+      "title": "GVV Direktversicherung AG – Referenzseite",
+      "publisher": "GVV Direktversicherung AG",
+      "url": "https://gvv-direkt.de/unternehmen/referenz/gvv-direktversicherung",
+      "version": "2026-09-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-kommunal-sfcr-2024",
+      "title": "Bericht über Solvabilität und Finanzlage 2024 GVV Kommunal (Original in der Deutschen Nationalbibliothek)",
+      "publisher": "GVV Kommunalversicherung VVaG",
+      "url": "https://d-nb.info/136903508X/34",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-neue-leben-leben-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Lebensversicherung AG",
+      "publisher": "neue leben Lebensversicherung AG",
+      "url": "https://www.neueleben.de/static/files/Unternehmen/NL-LV_Geschaeftsbericht_2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-neue-leben-unfall-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Unfallversicherung AG",
+      "publisher": "neue leben Unfallversicherung AG",
+      "url": "https://www.neueleben.de/static/files/Unternehmen/NL-UV_Geschaeftsbericht_2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ooev-gb-2025",
+      "title": "Geschäftsbericht 2025 der Oberösterreichischen Versicherung AG",
+      "publisher": "Oberösterreichische Versicherung AG",
+      "url": "https://www.versich.at/fileadmin/user_upload/Unternehmen/PDF/Geschaeftsberichte/OOEV_Geschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -735,6 +823,21 @@
             "location": "PDF-S. 42",
             "extract": "Das Grundkapital beträgt 78,4 Mio. EUR",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Erst- und Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Gesellschaft betreibt das selbst abgeschlossene und das in Rückdeckung übernommene Versicherungsgeschäft."
+          },
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 7",
+            "extract": "die BGV AG als Schaden- und Unfallversicherer"
           }
         ]
       }
@@ -1486,6 +1589,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer für Kommunen, kommunale Unternehmen und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-gvv-kommunal-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Kommunal ist ein regional tätiger Kommunalversicherer. Mitglieder sind Kommunen, kommunale Unternehmen, kommunale Sparkassen und sonstige kommunale Einrichtungen."
+          },
+          {
+            "source": "funktion-gvv-kommunal-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Kommunal zeichnet ausschließlich Risiken in der Schaden-/Unfallversicherung (mit Ausnahme der Kredit-/Kautionsversicherung und der Rechtsschutzversicherung) aus dem kommunalen Bereich beziehungsweise aus kommunaler Aufgabenstellung."
+          }
+        ]
       }
     },
     {
@@ -1528,6 +1646,16 @@
             "location": "PDF-S. 26",
             "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schutzbriefe und Hilfeleistungen für Kunden öffentlicher Versicherer und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-da-unternehmensgruppe",
+            "location": "Unternehmensgruppe · Deutsche Assistance Versicherung AG",
+            "extract": "Die Deutsche Assistance Versicherung AG bietet Schutzbrief-Versicherungen und verschiedene Assistance-Dienstleistungen für die Kundinnen und Kunden der öffentlichen Versicherer und Sparkassen."
           }
         ]
       }
@@ -1573,6 +1701,16 @@
             "location": "PDF-S. 3",
             "extract": "Die Deutsche Rückversicherung Schweiz AG mit Sitz in Zürich ist ein Unternehmen der Deutsche Rück Gruppe.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Rückversicherer für alle Versicherungssparten außer Leben und Kranken",
+        "evidence": [
+          {
+            "source": "funktion-dr-swiss-offenlegung-2025",
+            "location": "S. 6 (PDF-S. 7)",
+            "extract": "Die Deutsche Rück Schweiz AG zeichnet zurzeit Rückversicherungsgeschäft in allen Sparten ausser Leben und Kranken."
           }
         ]
       }
@@ -1665,6 +1803,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Regionaler Schaden-, Unfall- und Lebensversicherer mit Schwerpunkt Oberösterreich",
+        "evidence": [
+          {
+            "source": "funktion-ooev-gb-2025",
+            "location": "S. 42 (PDF-S. 22)",
+            "extract": "Die Oberösterreichische betreibt alle wesentlichen Sparten der Schaden- und Unfall- sowie der Lebensversicherung."
+          },
+          {
+            "source": "funktion-ooev-gb-2025",
+            "location": "S. 42 (PDF-S. 22)",
+            "extract": "schwerpunktmäßig am Kernmarkt Oberösterreich sowie in den angrenzenden Bundesländern Steiermark und Salzburg tätig."
+          }
+        ]
       }
     },
     {
@@ -1723,6 +1876,21 @@
             "location": "S. 60 (PDF-S. 61)",
             "extract": "Das Aktienkapital in Höhe von 6.000.000 Euro ist zu 100 % eingezahlt.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfall-Direktversicherer für Privatkunden, besonders im öffentlichen Dienst",
+        "evidence": [
+          {
+            "source": "funktion-gvv-direkt-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Direkt betreibt als serviceorientierter Direktversicherer das Privatkundengeschäft in der Schaden-/Unfall-Versicherung in Deutschland."
+          },
+          {
+            "source": "funktion-gvv-direkt-referenz",
+            "location": "Abschnitt GVV Direktversicherung AG",
+            "extract": "GVV Direktversicherung AG bietet schwerpunktmäßig Versicherungen für Beamte und Angestellte im öffentlichen Dienst und im öffentlichen Ehrenamt an."
           }
         ]
       }
@@ -2008,6 +2176,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Konzerninterner Rückversicherer zum Risikoausgleich der SV Versicherungsgruppe",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "S. 149 (PDF-S. 150)",
+            "extract": "Das Segment Rückversicherung enthält die SVR, die als Rückversicherungsunternehmen innerhalb des SV Konzerns tätig ist, um die Schwankungen des Versicherungsgeschäfts auszugleichen."
+          }
+        ]
       }
     },
     {
@@ -2106,6 +2284,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Absicherung von Lebensrisiken",
+        "evidence": [
+          {
+            "source": "funktion-neue-leben-leben-gb-2025",
+            "location": "S. 32 (PDF-S. 34)",
+            "extract": "Die neue leben Lebensversicherung AG bietet ihren Kunden lebensbegleitende und flexible Vorsorgekonzepte"
+          },
+          {
+            "source": "funktion-neue-leben-leben-gb-2025",
+            "location": "S. 32 (PDF-S. 34)",
+            "extract": "Einzel-Risikoversicherung […] Einzel-Rentenversicherung […] Berufsunfähigkeitsversicherung"
+          }
+        ]
       }
     },
     {
@@ -2171,6 +2364,26 @@
             "location": "S. 37 (PDF-S. 39)",
             "extract": "Das als „Gezeichnetes Kapital“ ausgewiesene Grundkapital von 4.500 (4.500) TEUR ist eingeteilt in 90.000 auf den Namen lautende Stückaktien à 50 EUR.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Unfall- und Arbeitslosigkeitsversicherer, auch im Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Die neue leben Unfallversicherung AG betreibt im selbst abgeschlossenen Versicherungsgeschäft die Versicherungszweige „Unfallversicherung“ sowie „Sonstige Versicherungen“."
+          },
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Innerhalb des Versicherungszweiges „Sonstige Versicherungen“ wird eine Arbeitslosigkeitsversicherung (ALV) angeboten."
+          },
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Im übernommenen Versicherungsgeschäft wird die Versicherungsart Einzel-Unfallversicherung und ALV betrieben."
           }
         ]
       }
@@ -2269,6 +2482,21 @@
             "location": "S. 38 (PDF-S. 39)",
             "extract": "Das gezeichnete Kapital der Gesellschaft beträgt unverändert zum Vorjahr 20.000.000 Euro und ist eingeteilt in 400.000 auf den Namen ausgestellte Aktien ohne Nennbetrag (Stückaktien) zu einem rechnerischen Wert von 50 Euro.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Pensionskasse für betriebliche Altersversorgung über die Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 13 (PDF-S. 14)",
+            "extract": "Die Sparkassen Pensionskasse AG legt als Einrichtung der betrieblichen Altersversorgung besonderen Wert auf Sicherheit und die Festigung ihrer Finanzkraft."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Landesdirektionen der regional tätigen öffentlichen Lebensversicherer und die S-PensionsManagement GmbH vermitteln über die Sparkassen bzw. die eigenen Vertriebe bundesweit die Produkte der Sparkassen Pensionskasse AG."
           }
         ]
       }

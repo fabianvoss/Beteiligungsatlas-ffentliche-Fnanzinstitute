@@ -1529,6 +1529,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Privater Kranken- und Pflegeversicherer mit Schwerpunkt Krankheitskostenvollversicherung",
+        "evidence": [
+          {
+            "source": "ao-kv-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Geschäftsgegenstand der ALTE OLDENBURGER ist das private Kranken- und Pflegeversicherungsgeschäft. Den Vertriebsschwerpunkt bildet dabei die Krankheitskostenvollversicherung."
+          }
+        ]
       }
     },
     {
@@ -1566,6 +1576,21 @@
             "location": "S. 17 · Lagebericht",
             "extract": "Der ALTE OLDENBURGER Krankenversicherung von 1927 V.V.a.G. hat seinen Firmensitz in der niedersächsischen Stadt Vechta.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Auslandsreisekrankenversicherer mit Beteiligungen an Krankenversicherern",
+        "evidence": [
+          {
+            "source": "ao-vvag-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Geschäftsgegenstand des ALTE OLDENBURGER Krankenversicherung von 1927 V.V.a.G. ist das private Auslandsreisekrankenversicherungsgeschäft"
+          },
+          {
+            "source": "ao-vvag-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Weiterer Unternehmenszweck des Vereins ist das Halten und Verwalten von Beteiligungen an Krankenversicherungsunternehmen."
           }
         ]
       }
