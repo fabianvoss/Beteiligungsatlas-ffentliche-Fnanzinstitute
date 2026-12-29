@@ -1179,14 +1179,12 @@
           {
             "source": "sn-bautzen-bb-2024",
             "location": "I Rechtliche Verhältnisse · PDF-S. 98",
-            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden",
-            "asOf": "2024-12-31"
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden"
           },
           {
             "source": "sn-bautzen-bb-2022",
             "location": "I Rechtliche Verhältnisse · PDF-S. 94",
-            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden",
-            "asOf": "2022-12-31"
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden"
           }
         ]
       }

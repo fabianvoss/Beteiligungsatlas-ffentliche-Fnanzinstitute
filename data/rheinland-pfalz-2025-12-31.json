@@ -1375,14 +1375,12 @@
           {
             "source": "rp-ried-2021",
             "location": "PDF-S. 1 · Sachdarstellung",
-            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim",
-            "asOf": "2021-04-09"
+            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim"
           },
           {
             "source": "rp-ried-2026",
             "location": "PDF-S. 1 · Sachdarstellung",
-            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim",
-            "asOf": "2026-03-26"
+            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim"
           }
         ]
       }
@@ -3094,8 +3092,7 @@
           {
             "source": "rp-tr-2025",
             "location": "S. 59 (PDF-S. 59) · Prüfung des Jahresabschlusses zum 31.12.2024",
-            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier",
-            "asOf": "2024-12-31"
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier"
           }
         ]
       }

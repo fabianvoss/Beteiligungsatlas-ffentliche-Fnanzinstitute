@@ -332,14 +332,12 @@
           {
             "source": "saarland-beteiligungsbericht-2022",
             "location": "S. 189 (PDF-S. 192) · B.8.3 · Tätigkeit und Gegenstand des Unternehmens",
-            "extract": "SRV GmbH & Co. KG mit Sitz in Saarbrücken (Holdingfunktion).",
-            "asOf": null
+            "extract": "SRV GmbH & Co. KG mit Sitz in Saarbrücken (Holdingfunktion)."
           },
           {
             "source": "rlp-beteiligungsbericht-2025",
             "location": "S. 163 (PDF-S. 164) · SRV GmbH & Co. KG · Allgemeine Angaben (Bestandsstichtag 30.09.2025)",
-            "extract": "Adresse: Europaallee 3, 66113 Saarbrücken",
-            "asOf": "2025-09-30"
+            "extract": "Adresse: Europaallee 3, 66113 Saarbrücken"
           }
         ]
       },
@@ -461,8 +459,7 @@
           {
             "source": "sitze-176-rlp-lt-2017",
             "location": "S. 18 (PDF-S. 18) · Antwort 92",
-            "extract": "SRV Beteiligungs-GmbH, Saarbrücken",
-            "asOf": "2017-07-13"
+            "extract": "SRV Beteiligungs-GmbH, Saarbrücken"
           }
         ]
       },
@@ -533,8 +530,7 @@
           {
             "source": "rlp-beteiligungsbericht-2025",
             "location": "S. 163 (PDF-S. 164) · Beteiligungsgesellschaften · Firma, Sitz und Gegenstand des Unternehmens (Bestandsstichtag 30.09.2025)",
-            "extract": "SRV Beteiligungskomplementärgesellschaft mbH · Sitz: Saarbrücken",
-            "asOf": "2025-09-30"
+            "extract": "SRV Beteiligungskomplementärgesellschaft mbH · Sitz: Saarbrücken"
           }
         ]
       },
@@ -593,14 +589,12 @@
           {
             "source": "regionalverband-saarbruecken-bericht-2023",
             "location": "S. 75 (PDF-S. 75) · Gesellschaft (Stand 31.12.2023)",
-            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken",
-            "asOf": "2023-12-31"
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken"
           },
           {
             "source": "sitze-176-rlp-lt-2017",
             "location": "S. 18 (PDF-S. 18) · Antwort 95",
-            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken",
-            "asOf": "2017-07-13"
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken"
           }
         ]
       },

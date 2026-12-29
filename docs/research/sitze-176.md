@@ -535,3 +535,49 @@ Verbleibende Fälle nach abschließender Belegprüfung (ID und Institution):
 - `zv-sparkasse-eschenbach-neustadt-vohenstrauss`: Zweckverband Vereinigte Sparkassen Eschenbach i.d.OPf. Neustadt a.d.Waldnaab Vohenstrauß
 
 Nächster sinnvoller Schritt ist die Einsicht in die zum Stichtag geltenden Satzungsurkunden beim jeweiligen Träger, bei dessen Mitgliedskörperschaften oder bei der zuständigen Rechtsaufsicht. Erst nach gesonderter Beauftragung können dazu gezielte Anfragen vorbereitet oder versandt werden. Im Rahmen dieser Recherche erfolgte keine Kontaktaufnahme; es wurden keine Sitzorte aus Bank-, Verwaltungs-, Kontakt- oder Tagungsanschriften abgeleitet.
+
+## Technischer Abschlussabgleich der Sitzbelege
+
+Die unabhängige Gesamtprüfung mit dem unveränderten aktiven Modell
+(`validateEvidenceTime`) ergab: Ein explizites `asOf` in einem operativen
+Belegfeld muss dem Snapshotdatum entsprechen; abweichende oder nullwertige
+Angaben werden abgelehnt. Die folgenden 16 Angaben wurden ausschließlich aus
+den neuen `seats.evidence`-Objekten entfernt. Sie werden nicht auf den
+31.12.2025 umdatiert. Dokumenttitel, Veröffentlichungs- und Versionsdaten,
+Fundstellen, Auszüge und die zuvor dokumentierten Nachweisgrenzen bleiben
+unverändert.
+
+| Institutions-ID                            | Belegquelle                                  | Entfernte Angabe |
+| ------------------------------------------ | -------------------------------------------- | ---------------- |
+| `zv-mbs`                                   | `sitz-zv-mbs-tf-mitgliedschaftsbericht-2017` | 2017-01-26       |
+| `zv-mbs`                                   | `sitz-zv-mbs-behoerdenverzeichnis-2025`      | 2025-12-15       |
+| `zv-mittelzentrum-ried`                    | `rp-ried-2021`                               | 2021-04-09       |
+| `zv-mittelzentrum-ried`                    | `rp-ried-2026`                               | 2026-03-26       |
+| `sparkasse-trier-beteiligungsgesellschaft` | `rp-tr-2025`                                 | 2024-12-31       |
+| `srv-kg`                                   | `saarland-beteiligungsbericht-2022`          | null             |
+| `srv-kg`                                   | `rlp-beteiligungsbericht-2025`               | 2025-09-30       |
+| `srv-beteiligungs-gmbh`                    | `sitze-176-rlp-lt-2017`                      | 2017-07-13       |
+| `srv-komplementaer`                        | `rlp-beteiligungsbericht-2025`               | 2025-09-30       |
+| `sparkassen-srv`                           | `regionalverband-saarbruecken-bericht-2023`  | 2023-12-31       |
+| `sparkassen-srv`                           | `sitze-176-rlp-lt-2017`                      | 2017-07-13       |
+| `zv-elbtal-westlausitz`                    | `sn-bautzen-bb-2024`                         | 2024-12-31       |
+| `zv-elbtal-westlausitz`                    | `sn-bautzen-bb-2022`                         | 2022-12-31       |
+| `deutsche-leasing-verwaltung`              | `verbund-dl-gb-2024-25`                      | 2025-09-30       |
+| `deutsche-leasing-ag`                      | `verbund-dl-gb-2024-25`                      | 2025-09-30       |
+| `deutsche-leasing-finance`                 | `verbund-dl-gb-2024-25`                      | 2025-09-30       |
+
+Die unabhängige Prüfung hat für diese elf Institutionen die Ortszuordnung
+weiterhin als hinreichend belegt beurteilt: MBS mit ausdrücklichem älterem Sitz
+und zeitnaher amtlicher Bestätigung, Mittelzentrum Ried mit identischem Sitz vor
+und nach dem Stichtag, Trier und die vier SRV-Rechtsträger mit amtlichen
+Publikationsmetadaten, Elbtal-Westlausitz mit zwei amtlichen Berichten und
+Bekanntmachung des neueren Berichts vor dem Stichtag sowie die drei DL-
+Rechtsträger mit dem unmittelbar vor dem Stichtag bilanzierten eigenen
+Jahresabschluss. Es wird damit keine taggenaue Sitzfeststellung aus einem
+abweichend datierten Dokument behauptet. Die datierten Nachweise bleiben in
+diesem Bericht jeweils ausdrücklich abgegrenzt.
+
+Die diagnostische unabhängige RAM-Prüfung mit exakt diesen 16 Entfernungen und
+ohne Änderung des Modells ergab 2.197 aktive Institutionen, 3.350 Beziehungen,
+27/27 neue Sitzzuordnungen zu jeweils einem Land und 5/5 bestandene Sitztests.
+Das Förderfragment #175 bleibt inaktiv.
