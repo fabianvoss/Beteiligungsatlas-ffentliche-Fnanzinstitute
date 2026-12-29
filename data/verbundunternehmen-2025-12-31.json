@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten, 17er Konsortenliste als Kontext; weitere Quoten, Kapitalbasis und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -428,6 +428,50 @@
       "publisher": "Hamburg Commercial Bank AG",
       "url": "https://www.hcob-bank.com/media/finanzbericht-2025/",
       "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-olb-finanzbericht-2025",
+      "title": "OLB Finanzbericht 2025",
+      "publisher": "Oldenburgische Landesbank AG",
+      "url": "https://internet.olb.de/cms-assets/8eSXg1Hn3NYCR598cGGLO/f3d0348c83a5808b4af8ec3522b40a1f/Finanzbericht_GESAMT_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-olb-impressum",
+      "title": "Impressum",
+      "publisher": "Oldenburgische Landesbank AG",
+      "url": "https://internet.olb.de/informationen/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-aka-annual-report-2025",
+      "title": "AKA Annual Report 2025",
+      "publisher": "AKA Ausfuhrkredit-Gesellschaft mbH",
+      "url": "https://www.akabank.de/fileadmin/user_upload/PDFs/Gesch%C3%A4ftsberichte/English/AKA_Annual-Report-2025_ENG.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-eks-profil",
+      "title": "EURO Kartensysteme – girocard Scheme Management",
+      "publisher": "EURO Kartensysteme GmbH",
+      "url": "https://www.eurokartensysteme.de/",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -3166,6 +3210,224 @@
         ]
       },
       "structure": "nicht erfasst"
+    },
+    {
+      "id": "euro-kartensysteme",
+      "short": "EURO Kartensysteme",
+      "name": "EURO Kartensysteme GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 17",
+          "extract": "EURO Kartensysteme GmbH, Frankfurt am Main 4) · 2,17 · 13.219 · 301",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "EURO Kartensysteme GmbH, Frankfurt am Main · 2.609.000,00 · 2,55 · 28.414,47 · 0,00 · 0,00 · 28.414,47 · 0,00 · 0,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 17",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main 4) · 2,17 · 13.219 · 301",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 17",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main 4) · 2,17 · 13.219 · 301",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinschaftsunternehmen für kartengestützten Zahlungsverkehr",
+        "evidence": [
+          {
+            "source": "verbund-eks-profil",
+            "location": "Wir denken Payment neu. GEMEINSAM. Mit dem Markt.",
+            "extract": "Als EURO Kartensysteme GmbH sind wir ein Gemeinschaftsunternehmen der deutschen Banken und Sparkassen, mit denen wir eng zusammenarbeiten."
+          }
+        ]
+      },
+      "capital": {
+        "value": "260900000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main · 2.609.000,00 · 2,55 · 28.414,47 · 0,00 · 0,00 · 28.414,47 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominalkapital",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main · 2.609.000,00 · 2,55 · 28.414,47 · 0,00 · 0,00 · 28.414,47 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "olb",
+      "short": "OLB",
+      "name": "Oldenburgische Landesbank AG",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "verbund-olb-impressum",
+          "location": "Anbieter",
+          "extract": "Oldenburgische Landesbank AG"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+          "extract": "Die OLB hält darüber hinaus Anteile von weniger als 20 % an Beteiligungen gemäß folgender Übersicht:",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "verbund-olb-impressum",
+            "location": "Anbieter",
+            "extract": "Oldenburgische Landesbank AG"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Oldenburg (Oldb)",
+        "evidence": [
+          {
+            "source": "verbund-olb-impressum",
+            "location": "Sitz der Gesellschaft",
+            "extract": "Sitz der Gesellschaft: Oldenburg (Oldb)"
+          }
+        ]
+      },
+      "structure": "nicht erfasst"
+    },
+    {
+      "id": "aka",
+      "short": "AKA",
+      "name": "AKA Ausfuhrkredit-Gesellschaft mbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 12",
+          "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,33 · 1,33 · EUR · 300.921.103,15 · 13.200.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 340 · Anteilsbesitz · Nr. 167 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "167 AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,14 · 1,14 · 300,9 · 13.200 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-aka-annual-report-2025",
+          "location": "S. 90 (PDF-S. 90) · Consortium members",
+          "extract": "Bayerische Landesbank, Munich · Commerzbank AG, Frankfurt am Main · DekaBank Deutsche Girozentrale, Frankfurt am Main · Deutsche Bank AG, Frankfurt am Main · Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe · DZ BANK AG Deutsche Zentral-Genossenschaftsbank, Frankfurt am Main · Hamburg Commercial Bank AG, Hamburg · IKB Deutsche Industriebank AG, Düsseldorf · ING-DiBa AG, Frankfurt am Main · KfW IPEX-Bank GmbH, Frankfurt am Main · Landesbank Baden-Württemberg, Stuttgart · Landesbank Hessen-Thüringen Girozentrale, Frankfurt am Main / Erfurt · Norddeutsche Landesbank Girozentrale, Magdeburg / Braunschweig / Hanover · ODDO BHF SE, Frankfurt am Main · Oldenburgische Landesbank AG, Oldenburg · Skandinaviska Enskilda Bank AB (SEB AB), Stockholm · UniCredit Bank GmbH, Munich"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 12",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,33 · 1,33 · EUR · 300.921.103,15 · 13.200.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 12",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,33 · 1,33 · EUR · 300.921.103,15 · 13.200.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "glb-verwaltung",
+      "short": "GLB Verwaltung",
+      "name": "GLB-Verwaltungs-GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 14",
+          "extract": "GLB-Verwaltungs-GmbH, Frankfurt am Main · 15,80 · 15,80 · EUR · 67.548,40 · 1.973,25",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 342 · Anteilsbesitz · Nr. 209 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "209 GLB-Verwaltungs-GmbH, Frankfurt am Main · 11,20 · 11,20 · 0,1 · 2 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "PDF-S. 50 · Fußnote 10",
+          "extract": "Einstufung als Beteiligung, da keine relevanten Entscheidungen mehr getroffen werden und Liquidation erwartet wird.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 342 · Anteilsbesitz · Nr. 209 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "209 GLB-Verwaltungs-GmbH, Frankfurt am Main · 11,20 · 11,20 · 0,1 · 2 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 342 · Anteilsbesitz · Nr. 209 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "209 GLB-Verwaltungs-GmbH, Frankfurt am Main · 11,20 · 11,20 · 0,1 · 2 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -5856,6 +6118,266 @@
           }
         ]
       }
+    },
+    {
+      "id": "bsk1818-euro-kartensysteme",
+      "source": "bsk1818",
+      "target": "euro-kartensysteme",
+      "quote": {
+        "value": 217,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Anteilsbesitz · Nr. 17",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main 4) · 2,17 · 13.219 · 301",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-euro-kartensysteme",
+      "source": "svb",
+      "target": "euro-kartensysteme",
+      "quote": {
+        "value": 255,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "EURO Kartensysteme GmbH, Frankfurt am Main · 2.609.000,00 · 2,55 · 28.414,47 · 0,00 · 0,00 · 28.414,47 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olb-euro-kartensysteme",
+      "source": "olb",
+      "target": "euro-kartensysteme",
+      "quote": {
+        "value": 151,
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+            "extract": "Euro Kartensysteme GmbH, Frankfurt am Main · 1,51 · 0,0 · 0,0 · 13,2 · 0,3",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+            "extract": "Die OLB hält darüber hinaus Anteile von weniger als 20 % an Beteiligungen gemäß folgender Übersicht:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hcob-aka",
+      "source": "hcob",
+      "target": "aka",
+      "quote": {
+        "value": 133,
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 12",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,33 · 1,33 · EUR · 300.921.103,15 · 13.200.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olb-aka",
+      "source": "olb",
+      "target": "aka",
+      "quote": {
+        "value": 42,
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 0,42 · 0,1 · 0,3 · 300,9 · 13,2",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+            "extract": "Die OLB hält darüber hinaus Anteile von weniger als 20 % an Beteiligungen gemäß folgender Übersicht:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-aka",
+      "source": "helaba",
+      "target": "aka",
+      "quote": {
+        "value": 114,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 340 · Anteilsbesitz · Nr. 167 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "167 AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,14 · 1,14 · 300,9 · 13.200 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-aka",
+      "source": "lbbw",
+      "target": "aka",
+      "quote": {
+        "value": 329,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 166",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mit beschränkter Haftung29 · Frankfurt am Main · 3,29 · EUR · 300.921,10 · 13.200,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-aka",
+      "source": "bayernlb",
+      "target": "aka",
+      "quote": {
+        "value": 720,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "PDF-S. 435 · Anteilsbesitz",
+            "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · direkt · 7,2 · 300.921 · 13.200",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "hcob-glb-ohg",
+      "source": "hcob",
+      "target": "glb-ohg",
+      "quote": {
+        "value": 1577,
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 13",
+            "extract": "GLB GmbH & Co. OHG, Frankfurt am Main · 15,77 · 15,77 · EUR · 2.682.718,53 · -67.288,70",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "HCOB ist unbeschränkt haftende Gesellschafterin.",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben",
+            "extract": "Die Hamburg Commercial Bank AG ist unbeschränkt haftende Gesellschafterin der GLB GmbH & Co. OHG, Frankfurt am Main.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hcob-glb-verwaltung",
+      "source": "hcob",
+      "target": "glb-verwaltung",
+      "quote": {
+        "value": 1580,
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 14",
+            "extract": "GLB-Verwaltungs-GmbH, Frankfurt am Main · 15,80 · 15,80 · EUR · 67.548,40 · 1.973,25",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-glb-verwaltung",
+      "source": "helaba",
+      "target": "glb-verwaltung",
+      "quote": {
+        "value": 1120,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 342 · Anteilsbesitz · Nr. 209 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "209 GLB-Verwaltungs-GmbH, Frankfurt am Main · 11,20 · 11,20 · 0,1 · 2 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-glb-verwaltung",
+      "source": "lbbw",
+      "target": "glb-verwaltung",
+      "quote": {
+        "value": 3000,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 187",
+            "extract": "GLB-Verwaltungs-GmbH10, 27 · Frankfurt am Main · 30,00 · EUR · 65,58 · 1,98",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-glb-verwaltung",
+      "source": "bayernlb",
+      "target": "glb-verwaltung",
+      "quote": {
+        "value": 620,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "PDF-S. 436 · Anteilsbesitz",
+            "extract": "GLB-Verwaltungs-GmbH, Frankfurt am Main · direkt · 6,2 · 66 · 2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "svb-regionalverbandsgesellschaft",
+      "source": "svb",
+      "target": "regionalverbandsgesellschaft",
+      "quote": {
+        "value": 1200,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Stammkapital I des SVB; keine Zusammenrechnung mit den anderen Stammkapitalklassen (#161).",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen des Sparkassenverbands /Stammkapital I (HH01)",
+            "extract": "Regionalverbandsgesellschaft der S-Finanzgruppe mbH, Neuhardenberg · 25.000,00 · 12,00 · 3.000,00 · 0,00 · 0,00 · 3.000,00 · 0,00 · 0,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -6704,6 +7226,81 @@
           "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
           "extract": "S-Communication Services GmbH · 100 %",
           "asOf": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Gemeinsame Zahlungsverkehrs- und Exportfinanzierungsgesellschaften",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "BSK, SVB, OLB, AKA, HCOB, Helaba, BayernLB und LBBW Berichte 2025",
+      "reason": "EURO Kartensysteme ist zentrales Gemeinschaftsunternehmen, AKA gemeinsames Exportfinanzierungsinstitut. Direkte 2025er Einzelquoten belegt; übrige Halter/Quoten nicht aus Konzern- oder historischen Angaben abgeleitet.",
+      "institutions": [
+        "euro-kartensysteme",
+        "aka",
+        "olb",
+        "hcob",
+        "bsk1818",
+        "svb",
+        "helaba",
+        "lbbw",
+        "bayernlb"
+      ],
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Anteilsbesitz · Nr. 17",
+          "extract": "EURO Kartensysteme GmbH, Frankfurt am Main 4) · 2,17 · 13.219 · 301",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+          "extract": "EURO Kartensysteme GmbH, Frankfurt am Main · 2.609.000,00 · 2,55 · 28.414,47 · 0,00 · 0,00 · 28.414,47 · 0,00 · 0,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+          "extract": "Euro Kartensysteme GmbH, Frankfurt am Main · 1,51 · 0,0 · 0,0 · 13,2 · 0,3",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-olb-finanzbericht-2025",
+          "location": "S. 159 (PDF-S. 159) · Beteiligungsübersicht",
+          "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 0,42 · 0,1 · 0,3 · 300,9 · 13,2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-hcob-finanzbericht-2025",
+          "location": "S. 276 (PDF-S. 276) · Anhang 2025 · Sonstige Angaben · Beteiligungen · Nr. 12",
+          "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,33 · 1,33 · EUR · 300.921.103,15 · 13.200.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 340 · Anteilsbesitz · Nr. 167 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "167 AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · 1,14 · 1,14 · 300,9 · 13.200 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 166",
+          "extract": "AKA Ausfuhrkredit-Gesellschaft mit beschränkter Haftung29 · Frankfurt am Main · 3,29 · EUR · 300.921,10 · 13.200,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "PDF-S. 435 · Anteilsbesitz",
+          "extract": "AKA Ausfuhrkredit-Gesellschaft mbH, Frankfurt am Main · direkt · 7,2 · 300.921 · 13.200",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-aka-annual-report-2025",
+          "location": "S. 90 (PDF-S. 90) · Consortium members",
+          "extract": "Bayerische Landesbank, Munich […] DekaBank Deutsche Girozentrale, Frankfurt am Main […] Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe […] Hamburg Commercial Bank AG, Hamburg […] Landesbank Baden-Württemberg, Stuttgart […] Landesbank Hessen-Thüringen Girozentrale, Frankfurt am Main / Erfurt […] Norddeutsche Landesbank Girozentrale, Magdeburg / Braunschweig / Hanover […] Oldenburgische Landesbank AG, Oldenburg"
         }
       ]
     }
