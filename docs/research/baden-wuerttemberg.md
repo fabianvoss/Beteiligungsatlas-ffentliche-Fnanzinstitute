@@ -1,6 +1,6 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Paket 4 erfasst (28/50), unabhängige Prüfung ausstehend; Grundgesamtheit vollständig abgeglichen; Pakete 1–3 unabhängig geprüft und eingearbeitet (21/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Pakete 1–4 unabhängig geprüft und eingearbeitet (28/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
@@ -29,13 +29,13 @@
 | 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | geprüft, eingearbeitet |
 | 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | geprüft, eingearbeitet |
 | 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | geprüft, eingearbeitet |
-| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | erfasst, Prüfung offen |
-| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | erfasst, Prüfung offen |
-| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | erfasst, Prüfung offen |
-| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | erfasst, Prüfung offen |
-| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | erfasst, Prüfung offen |
-| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | erfasst, Prüfung offen |
-| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | erfasst, Prüfung offen |
+| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | geprüft, eingearbeitet |
+| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | geprüft, eingearbeitet |
+| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | geprüft, eingearbeitet |
+| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | geprüft, eingearbeitet |
+| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | geprüft, eingearbeitet |
+| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | geprüft, eingearbeitet |
+| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | geprüft, eingearbeitet |
 | 5     |  184 | Sparkasse Hohenlohekreis                          | Künzelsau              |      5 | offen                  |
 | 5     |   25 | Sparkasse Karlsruhe                               | Karlsruhe              |      1 | offen                  |
 | 5     |  256 | Sparkasse Kinzigtal                               | Haslach i. K.          |      6 | offen                  |
@@ -135,7 +135,7 @@ Nächster Block: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanau
 
 **Nächste Übergabe: Paket 4** Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald. Paket 3 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
 
-## Paket 4 – Erfassung (unabhängige Prüfung offen)
+## Paket 4 – Erfassung
 
 - Bühl: [Jahresabschluss 2025](https://www.spk-buehl.de/content/dam/myif/sk-buehl/work/dokumente/pdf/Berichte/Jahresabschluss_2025.pdf?n=true), Anlage 2 S. 1 / PDF 23 (OCR) sechs unmittelbare Träger, Anlage 1 S. 17 / PDF 17 (OCR) SVBW 0,32 %, LBBW 0,02 %, SVB Nr. 9 14,58 %.
 - Engen-Gottmadingen: [Geschäftsbericht 2025](https://www.sparkasse-engo.de/content/dam/myif/spk-engen-gottmadingen/work/download/de/geschaeftsbericht.pdf?n=true), PDF 3 zehn unmittelbare Träger und Doppelsitz, PDF 47 SVBW 0,50 %, SVB Nr. 9 15,83 %.
@@ -153,3 +153,11 @@ Gezielte negative Suchen: Bank-Impressum und kommunale Satzungs-/RIS-/Gewinnvert
 Sieben 2025er Originalberichte geprüft, sieben SVBW-Gesamtquoten belegt. 121 unmittelbare kommunale Träger (auch unmittelbare SVBW-Mitglieder); 121 feste individuelle Gewinn-/Kapitalquoten offen; für Hochrhein der dynamische Gewinnschlüssel belegt. 1.746 GV100AD-Belege im gesamten gestapelten Bestand gegen Originalzeilen geprüft, null Abweichungen. Keine Teilaktivierung.
 
 **Nächster Block: Paket 5** Hohenlohekreis, Karlsruhe, Kinzigtal, Kraichgau, Lörrach-Rheinfelden, Markgräflerland, Neckartal-Odenwald.
+
+## Unabhängige Belegprüfung Paket 4
+
+- Alle 121 unmittelbaren kommunalen Trägerschaften und 128 neuen Mitgliedschaften (einschließlich sieben Sparkassen) bestätigt: Bühl 6, Engen-Gottmadingen 10, Freiburg-Nördlicher Breisgau 35, Hanauerland 4, Heidelberg 32, Hochrhein 20, Hochschwarzwald 14. Alle 1.746 GV100AD-Belege des gestapelten Bestands gegen die amtliche Originalzeile geprüft, keine Abweichung. Sechs Geschäftsberichte unabhängig erneut direkt heruntergeladen und byteidentisch bestätigt. Der erneute Freiburg-DNB-Abruf schlug fehl; die bereits heruntergeladene Original-PDF wurde unabhängig geprüft, die offizielle Bankseite bestätigt 35 Träger.
+- Alle sieben unaufgeschlüsselten SVBW-Kapitalquoten zum 31.12.2025 bestätigt: Bühl 0,32 % (PDF-S. 17/23, OCR), Engen-Gottmadingen 0,50 % (PDF-S. 47/3), Freiburg 3,34 % (PDF-S. 44/5), Hanauerland 0,70 % (PDF-S. 17/24), Heidelberg 3,93 % (PDF-S. 52/4), Hochrhein 1,38 % (PDF-S. 16/30), Hochschwarzwald 0,57 % (PDF-S. 18/27, OCR). Quellen-ID-Kollision berichtigt: Freiburger Originalbericht und ausschließlich seine Bezüge auf PDF-S. 5/44 heißen nun `bw-freiburg-2025`; Freudenstadt `bw-fre-2025` und seine Belege bleiben unverändert.
+- Hochrhein: Satzung gültig ab 18.09.2021, § 2 Abs. 3 und 7 koppeln Überschussabführung an dynamische Haftungsquote; keine feste Quote. Hanauerland: [amtlicher Kehl-Beteiligungsbericht 2023](https://www.kehl.de/site/Kehl/get/documents_E785665382/kehl/Dateien/Dokumente/Kehl/Amtliche%20Bekanntmachungen/Digitale%20Auslage%20Beteiligungsbericht%202023.pdf#page=122), PDF-S. 122, bestätigt historische Haftungsregel (Einwohnerzahl und Steuerkraft je zur Hälfte), keinen festen Gewinnanteil; Willstätt nennt Stimmrechte, keine Gewinnrechte. Keine belastbaren festen Einzelquoten bei den gezielten kommunalen und Satzungssuchen gefunden. Keine vollständige Register-, RIS- oder Amtsblattauswertung behauptet.
+
+**Nächste Übergabe: Paket 5** Hohenlohekreis, Karlsruhe, Kinzigtal, Kraichgau, Lörrach-Rheinfelden, Markgräflerland, Neckartal-Odenwald. Paket 4 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
