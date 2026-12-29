@@ -3088,6 +3088,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative und beschäftigungsintensive Vorhaben in der Region Trier",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · VRT",
+            "extract": "Die VRT Venture-Capital Region Trier Unternehmensbeteiligungsgesellschaft mbH unterstützt Unternehmen der Region Trier bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
+          }
+        ]
       }
     },
     {

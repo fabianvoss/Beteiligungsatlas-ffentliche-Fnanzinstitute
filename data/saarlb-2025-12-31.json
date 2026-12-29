@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "SaarLB, Träger und SRV-Gesellschaften",
   "gaps": "Der Kapitalabgleich der SaarLB und die Anteilsverteilung sowie die Gesellschaftsstellung bei SRV zum 31.12.2025 sind offen. Die Beteiligungsberichte nennen übereinstimmende Zahlen zum 30.09.2025 und 30.09.2026; die historischen Angaben sind separat dokumentiert. Die vollständige Satzungsfassung der SaarLB zum Stichtag war unter der bisherigen Fundstelle nicht mehr abrufbar; die Rechtsgrundlagen der Trägerschaft sind durch die genannten Quellen nachgewiesen.",
   "sources": [
@@ -132,6 +132,28 @@
       "url": "https://dokumente.landtag.rlp.de/landtag/drucksachen/3534-17.pdf#page=18",
       "version": "2017-07-13",
       "published": "2017-07-13",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sl-hrb-101981-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Saarbrücken HRB 101981, Abruf 29.12.2026 14:57",
+      "publisher": "Amtsgericht Saarbrücken",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sl-hrb-101982-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Saarbrücken HRB 101982, Abruf 29.12.2026 14:58",
+      "publisher": "Amtsgericht Saarbrücken",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
@@ -342,8 +364,19 @@
         ]
       },
       "function": {
-        "value": "Halten und Verwalten von Anteilen am Stammkapital der SaarLB",
-        "evidence": []
+        "value": "Hält und verwaltet Anteile am Stammkapital der SaarLB",
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 (PDF-S. 164) · Gegenstand des Unternehmens",
+            "extract": "Gegenstand des Unternehmens sind der Erwerb und die Verwaltung von Anteilen am Stammkapital der Landesbank Saar."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 165 (PDF-S. 166) · Weitere Entwicklungen",
+            "extract": "Aufgrund des auf das Halten der Beteiligung an der Landesbank Saar beschränkten Geschäftsbetriebs wird für die Gesellschaft ein Jahresüberschuss in Höhe der Vorjahre erwartet."
+          }
+        ]
       },
       "context": [
         {
@@ -464,8 +497,19 @@
         ]
       },
       "function": {
-        "value": "Beteiligungsgesellschaft der SRV GmbH & Co. KG, Kommanditistin",
-        "evidence": []
+        "value": "Hält und verwaltet Beteiligungen an den SRV-Gesellschaften; Kommanditistin der SRV GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "funktion-sl-hrb-101982-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb, das Halten und Verwalten von Beteiligungen, insbesondere die Beteiligung als Kommanditistin an einer Kommanditgesellschaft, die sich ihrerseits am Stammkapital der Landesbank Saar beteiligt sowie die Beteiligung an der SRV Beteiligungskomplementärgesellschaft mbH."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 (PDF-S. 164) · Kommanditisten",
+            "extract": "SRV Beteiligungsgesellschaft mbH · 13.750 · 55,0"
+          }
+        ]
       },
       "context": [
         {
@@ -536,7 +580,18 @@
       },
       "function": {
         "value": "Persönlich haftende Gesellschafterin und Geschäftsführung der SRV GmbH & Co. KG",
-        "evidence": []
+        "evidence": [
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 163 (PDF-S. 164) · Beteiligungsgesellschaften · SRV Beteiligungskomplementärgesellschaft mbH",
+            "extract": "Gegenstand des Unternehmens ist die Beteiligung als persönlich haftender Gesellschafter an der SRV GmbH & Co. KG."
+          },
+          {
+            "source": "rlp-beteiligungsbericht-2025",
+            "location": "S. 165 (PDF-S. 166) · Geschäftsführung · Hinweis",
+            "extract": "Die Geschäftsführung der Gesellschaft obliegt der Komplementärin SRV Beteiligungskomplementärgesellschaft mbH."
+          }
+        ]
       },
       "context": [
         {
@@ -617,7 +672,22 @@
           "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken",
           "asOf": "2023-12-31"
         }
-      ]
+      ],
+      "function": {
+        "value": "Verwaltet die Beteiligung an der SRV Beteiligungs-GmbH für den Sparkassenverband Saar",
+        "evidence": [
+          {
+            "source": "funktion-sl-hrb-101981-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb, das Halten und Verwalten von Beteiligungen, insbesondere die Beteiligung an der SRV Beteiligungs-GmbH mit Sitz in Saarbrücken."
+          },
+          {
+            "source": "regionalverband-saarbruecken-bericht-2023",
+            "location": "S. 75 (PDF-S. 75) · Beteiligungen (Stand 31.12.2023)",
+            "extract": "Sparkassen SRV Beteiligungsgesellschaft mbH, Saarbrücken · 100,00"
+          }
+        ]
+      }
     }
   ],
   "relationships": [
