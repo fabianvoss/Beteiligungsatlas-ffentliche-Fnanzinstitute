@@ -5,6 +5,7 @@ import {
   basisKinds,
   greater,
   half,
+  remember,
   sum,
   unsettled,
   type CapitalNet,
@@ -75,14 +76,6 @@ export type NetView = {
 };
 
 const unique = <T>(list: T[]) => [...new Set(list)];
-/** Works out each answer only once, because dense nets ask thousands of times. */
-function remembered<T>(answer: (id: string) => T) {
-  const known = new Map<string, T>();
-  return (id: string) => {
-    if (!known.has(id)) known.set(id, answer(id));
-    return known.get(id)!;
-  };
-}
 const proven = (shares: Share[]) =>
   sum(shares.filter((s) => s.state === "berechnet"));
 
@@ -101,6 +94,9 @@ export function netViews(core: ShareCore) {
     const principals = principalsOf(id);
     return principals.length === 1 ? principals[0] : undefined;
   }
+  /** Those who hold for an institution as trustees. */
+  const trusteesOf = (id: string) =>
+    trustees.filter((r) => r.source === id).map((r) => r.target);
   const isUnit = (id: string) =>
     profile(id).kind === "Unselbstständige Einheit";
 
@@ -170,48 +166,60 @@ export function netViews(core: ShareCore) {
     });
   }
 
-  const knownHolders = remembered(holdersOf);
+  const knownHolders = remember(holdersOf);
 
-  /** How the shares in one institution are attributed to those above it. */
-  function attribution(end: string, seenFromEnd: boolean) {
-    /**
-     * Behind a Regionalverband nothing is attributed further up. Only the
-     * shares in the Verband itself are, if it stands at the end.
-     */
+  /** Who stands above whom, and who controls whom with more than half. */
+  type Control = {
+    /** The holders whose shares count here. */
+    above(at: string): Holder[];
+    /** Everybody above an institution, itself included. */
+    ancestors(at: string): ReadonlySet<string>;
+    /** Everything that `who` controls anywhere, itself included. */
+    controls(who: string): ReadonlySet<string>;
+    /** Who else controls an institution. */
+    masters(at: string): readonly string[];
+  };
+  /**
+   * Worked out once and the same for every institution. Only a Regionalverband
+   * at the end has a Control of its own: Its holders count there and nowhere
+   * else, because behind a Regionalverband nothing is attributed further up.
+   * The parameter goes with this exception (ADR-0013).
+   */
+  const control = remember((regionalEnd: string): Control => {
     const above = (at: string) =>
-      core.isRegional(at) && at !== end ? [] : knownHolders(at);
-    const ancestors = remembered((at) => {
+      core.isRegional(at) && at !== regionalEnd ? [] : knownHolders(at);
+    const ancestors = remember((at) => {
       const ids = new Set([at]);
       for (const one of ids) for (const h of above(one)) ids.add(h.source);
       return ids;
     });
-    /** More than half, with what the controlled ones hold as well. */
-    function controlled(who: string, among: Set<string>) {
+    const controls = remember((who) => {
       const held = new Set([who]);
-      for (let grown = true; grown;) {
-        grown = false;
-        for (const at of among) {
+      // Whatever is added may tip what it holds itself, so the walk goes on there.
+      // Whoever has no votes for its majority has more than half (atlas.ts), so
+      // that nobody else can control there, whatever order the walk takes.
+      for (const one of held)
+        for (const at of [...core.below(one), ...trusteesOf(one)]) {
           if (held.has(at)) continue;
           const own = above(at).filter((h) => held.has(h.source));
           if (
             !own.some((h) => h.noVotingMajority) &&
             majority(own.map((h) => h.share))
-          ) {
+          )
             held.add(at);
-            grown = true;
-          }
         }
-      }
       return held;
-    }
-    const reaches = remembered((at) =>
-      remembered((who) => controlled(who, ancestors(at))),
+    });
+    const masters = remember((at) =>
+      [...ancestors(at)].filter((a) => a !== at && controls(a).has(at)),
     );
-    /** What `who` controls among all that stand above `at`, and `at` itself. */
-    const reach = (who: string, at: string) => reaches(at)(who);
-    /** Who else controls an institution. */
-    const masters = remembered((at) =>
-      [...ancestors(at)].filter((a) => a !== at && reach(a, at).has(at)),
+    return { above, ancestors, controls, masters };
+  });
+
+  /** How the shares in one institution are attributed to those above it. */
+  function attribution(end: string, seenFromEnd: boolean) {
+    const { above, ancestors, controls, masters } = control(
+      core.isRegional(end) ? end : "",
     );
     /** Who a direct holder's share counts for: whoever controls it and is not controlled. */
     function top(holder: string) {
@@ -219,12 +227,9 @@ export function netViews(core: ShareCore) {
       // Nobody holds shares in itself.
       const rulers = masters(holder).filter((a) => a !== end);
       // In a circle of control nobody stands above the others.
-      if (rulers.some((a) => reach(holder, holder).has(a))) return holder;
+      if (rulers.some((a) => controls(holder).has(a))) return holder;
       const tops = rulers.filter((a) =>
-        all.every(
-          (other) =>
-            !reach(other, holder).has(a) || reach(a, holder).has(other),
-        ),
+        all.every((other) => !controls(other).has(a) || controls(a).has(other)),
       );
       return tops.toSorted()[0] ?? holder;
     }
@@ -244,7 +249,8 @@ export function netViews(core: ShareCore) {
         const share = h.trustee ? null : h.share;
         const step = { from: h.source, to: at, share, id: h.id };
         if (h.source === from) return unknown ? [step] : [];
-        if (seen.has(h.source)) return [];
+        // Only where `from` stands above, so that no chain is followed in vain.
+        if (seen.has(h.source) || !ancestors(h.source).has(from)) return [];
         const before = openWays(
           from,
           h.source,
@@ -261,7 +267,7 @@ export function netViews(core: ShareCore) {
     };
     /** The institutions below `owner` on the way to a holder, the holder included. */
     function chain(owner: string, holder: string) {
-      const held = reach(owner, holder);
+      const held = controls(owner);
       return [...ancestors(holder)].filter((a) => a !== owner && held.has(a));
     }
     function line(
@@ -282,7 +288,7 @@ export function netViews(core: ShareCore) {
         ),
       );
       const open = openWays(source, end);
-      const held = reach(source, end);
+      const held = controls(source);
       const stepOf = (h: Holder, to: string): WayStep => ({
         from: h.source,
         to,
@@ -342,7 +348,7 @@ export function netViews(core: ShareCore) {
         },
       };
     }
-    return { above, reach, top, chain, line };
+    return { above, controls, top, chain, line };
   }
 
   function influenceNet(id: string): NetView {
@@ -370,14 +376,14 @@ export function netViews(core: ShareCore) {
     const reached = new Set([id]);
     for (const at of reached) {
       core.below(at).forEach((next) => reached.add(next));
-      for (const r of trustees) if (r.source === at) reached.add(r.target);
+      trusteesOf(at).forEach((trustee) => reached.add(trustee));
     }
     const passed = new Set<string>();
     const skippedBelow: string[] = [];
     for (const target of reached) {
       if (target === id) continue;
-      const { above, reach, chain, line } = attribution(target, false);
-      const held = reach(id, target);
+      const { above, controls, chain, line } = attribution(target, false);
+      const held = controls(id);
       const parts = above(target)
         .filter((row) => !row.trustee && held.has(row.source))
         .map((row) => ({
@@ -512,10 +518,7 @@ export function netViews(core: ShareCore) {
         }),
     );
     const held = group(
-      [
-        undefined,
-        ...trustees.filter((r) => r.source === id).map((r) => r.target),
-      ]
+      [undefined, ...trusteesOf(id)]
         .filter((trustee) => !trustee || principalOf(trustee) === id)
         .flatMap((trustee) =>
           capitalNet(trustee ?? id)

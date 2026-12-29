@@ -200,13 +200,27 @@ export type OwnPart = {
 export const hasOwn = ({ share }: OwnPart) =>
   share.state === "berechnet" && share.value.numerator > 0n;
 
-/** The same answer again without working it out twice. */
-function remember<T>(find: (id: string) => T) {
+/**
+ * The same answer again without working it out twice. Only for use within one
+ * calculation, never at the top of a module: The answers depend on its snapshot,
+ * its hidden kinds and its ends, and are to go with them.
+ */
+export function remember<T>(find: (id: string) => T) {
   const known = new Map<string, T>();
   return (id: string) => {
     if (!known.has(id)) known.set(id, find(id));
     return known.get(id)!;
   };
+}
+
+function indexBy(end: "source" | "target", connections: Connection[]) {
+  const index = new Map<string, Connection[]>();
+  for (const r of connections) {
+    const list = index.get(r[end]);
+    if (list) list.push(r);
+    else index.set(r[end], [r]);
+  }
+  return index;
 }
 
 /** More institutional connections than these are announced, not listed. */
@@ -298,15 +312,15 @@ export function capitalShares(
       : null;
   }
   /** Everybody in a circle with this institution, itself included. */
-  const circleOf = remember((id) => {
-    const down = reach(id, below);
-    return new Set([...reach(id, above)].filter((other) => down.has(other)));
-  });
+  const circleOf = remember(
+    (id): ReadonlySet<string> =>
+      new Set([...sourcesOf(id)].filter((other) => sourcesOf(other).has(id))),
+  );
   /** Whether a quote may already include another way of its holder, over the given institution if any. */
   const mayRepeat = (r: Connection, over?: string) =>
     !!combined(r) &&
-    stakes.some((other) => {
-      if (other === r || other.source !== r.source) return false;
+    investments(r.source).some((other) => {
+      if (other === r) return false;
       const reached = reach(other.target, below, r.source);
       return (
         reached.has(r.target) &&
@@ -328,7 +342,7 @@ export function capitalShares(
     const except = passed.filter((id) => circle.delete(id));
     circle.delete(source);
     if (circle.size < 2) return null;
-    const within = (next: typeof above) => (id: string) =>
+    const within = (next: Neighbors) => (id: string) =>
       next(id).filter((other) => circle.has(other));
     const up = reach(at, within(above));
     const ids = [...reach(at, within(below))].filter((id) => up.has(id));
@@ -473,6 +487,8 @@ export function capitalShares(
     target: string,
     visited: string[] = [],
   ): Connection[][] {
+    // Only where the source stands above, so that no chain is followed in vain.
+    if (!sourcesOf(target).has(source)) return [];
     return holdings(target).flatMap((r) =>
       r.source === source
         ? [[r]]
@@ -485,11 +501,12 @@ export function capitalShares(
     );
   }
   const stakes = connections.filter((r) => holdings(r.target).includes(r));
-  const investments = (id: string) => stakes.filter((r) => r.source === id);
+  const bySource = indexBy("source", stakes);
+  const investments = (id: string) => bySource.get(id) ?? [];
   /** Follow the stakes from an institution, itself included, without passing another one. */
   function reach(
     start: string,
-    next: (id: string) => string[],
+    next: Neighbors,
     ...stops: (string | undefined)[]
   ) {
     const ids = new Set([start]);
@@ -497,38 +514,41 @@ export function capitalShares(
       for (const other of next(id)) if (!stops.includes(other)) ids.add(other);
     return ids;
   }
-  const above = (id: string) => holdings(id).map((r) => r.source);
-  const below = (id: string) => investments(id).map((r) => r.target);
-  const upstream = (id: string, stop?: string) => reach(id, above, stop);
+  type Neighbors = (id: string) => readonly string[];
+  const above: Neighbors = remember((id) => holdings(id).map((r) => r.source));
+  const below: Neighbors = remember((id) =>
+    investments(id).map((r) => r.target),
+  );
+  /** Everybody above an institution, itself included. */
+  const sourcesOf = remember((id): ReadonlySet<string> => reach(id, above));
   /** The institutions connected with this one by a chain of stakes in either direction. */
   function capitalChains(id: string) {
-    const list = (next: typeof above) =>
-      [...reach(id, next)]
+    const list = (next: Neighbors) => {
+      const behind = next(id).map((neighbor) => ({
+        neighbor,
+        others: reach(neighbor, next, id),
+      }));
+      return [...reach(id, next)]
         .filter((other) => other !== id)
         .map((other) => ({
           id: other,
           /** Also or only connected through another Rechtsträger. */
-          indirect: next(id).some(
-            (neighbor) =>
-              neighbor !== other && reach(neighbor, next, id).has(other),
+          indirect: behind.some(
+            ({ neighbor, others }) => neighbor !== other && others.has(other),
           ),
         }));
+    };
     return { holders: list(above), investments: list(below) };
   }
   /** Circles among the institutions between source and target. */
   function circles(source: string, target: string) {
-    const holders = new Map(
-      [...upstream(target)].map((id) => [id, upstream(id)]),
-    );
-    const between = [...holders.keys()].filter((id) =>
-      holders.get(id)!.has(source),
+    const between = [...sourcesOf(target)].filter((id) =>
+      sourcesOf(id).has(source),
     );
     const found: string[][] = [];
     for (const id of between) {
       if (found.some((circle) => circle.includes(id))) continue;
-      const circle = between.filter(
-        (other) => holders.get(id)!.has(other) && holders.get(other)!.has(id),
-      );
+      const circle = between.filter((other) => circleOf(id).has(other));
       if (circle.length > 1) found.push(circle);
     }
     return found;
@@ -539,26 +559,19 @@ export function capitalShares(
     r.kinds.includes("Kapitalbeteiligung") ||
     (stakeIds.has(r.id) && r.kinds.includes(basisKinds[basisOf(r)]));
   const proven = connections.filter((r) => r.kind);
-  function provenBy(end: "source" | "target") {
-    const index = new Map<string, Connection[]>();
-    for (const r of proven) {
-      const list = index.get(r[end]);
-      if (list) list.push(r);
-      else index.set(r[end], [r]);
-    }
-    return index;
-  }
-  const outgoing = provenBy("source");
-  const incoming = provenBy("target");
+  const outgoing = indexBy("source", proven);
+  const incoming = indexBy("target", proven);
   const next = (id: string) => (outgoing.get(id) ?? []).map((r) => r.target);
   const previous = (id: string) =>
     (incoming.get(id) ?? []).map((r) => r.source);
+  /** From where proven relationships of any kind lead to an institution. */
+  const leadingTo = remember((id): ReadonlySet<string> => reach(id, previous));
   const trustees = hidden.includes("Treuhand")
     ? []
     : proven.filter((r) => r.kinds.includes("Treuhand"));
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function trusteesBetween(source: string, target: string) {
-    const leading = reach(target, previous);
+    const leading = leadingTo(target);
     return trustees.filter((r) => {
       if (!leading.has(r.target) || r.target === source) return false;
       if (r.source === target || r.target === target) return false;
@@ -571,7 +584,7 @@ export function capitalShares(
   }
   /** Shortest first. A chain that shares are calculated along is a path of its own. */
   function institutional(source: string, target: string) {
-    const leading = reach(target, previous);
+    const leading = leadingTo(target);
     const paths: Connection[][] = [];
     const queue: Connection[][] = [[]];
     for (const path of queue) {
@@ -806,7 +819,7 @@ export function capitalShares(
       /** Holders on these paths act for someone else, so the economic attribution is unsettled. */
       trusts: [...trusts].filter((r) => !beside(r)),
       /** Institutions whose own holders may still hide further paths. */
-      incomplete: [...upstream(target, source)].filter(
+      incomplete: [...reach(target, above, source)].filter(
         (id) =>
           !isSettled(id) &&
           ["teilweise", "nicht erfasst"].includes(profile(id).structure.status),
@@ -997,7 +1010,7 @@ export function capitalShares(
   const outside = (id: string, other: string) =>
     sum(
       holdings(id)
-        .filter((r) => !openReason(r, true) && !upstream(r.source).has(other))
+        .filter((r) => !openReason(r, true) && !sourcesOf(r.source).has(other))
         .map((r) => measure(r).share),
     );
   /**
