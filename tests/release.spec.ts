@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import { pathToFileURL } from "node:url";
+import { observedUrl } from "./observed-url.ts";
+import { anchor, star, stars, witness } from "./star-coordinates.ts";
 import { gap, type Point } from "../src/point.ts";
 import {
   back,
@@ -22,8 +23,6 @@ import { assetWay } from "./stock.ts";
 
 // Fokus und Weg lösen sich beim Herauszoomen nach derselben Regel (#133).
 
-const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-// Its star is large enough to be a button in the whole sky as well.
 const chosen = "Brandkasse Hannover";
 const selectedWay = assetWay(atlas, chosen, "VöV Rück", 8);
 const saarWay = assetWay(atlas, "Sparkasse Saarbrücken", "BBS Saarland", 8);
@@ -78,11 +77,11 @@ async function isWhole(page: Page, names: string[]) {
   });
 }
 /** Where the star of the selection stands. */
-const selection = async (page: Page) => (await places(page)).get(chosen)!;
+const selection = (page: Page) => star(page, chosen);
 /** An institution in the picture, as far from the selection as there is one. */
 async function faraway(page: Page) {
-  const all = await places(page);
-  const from = all.get(chosen)!;
+  const all = await stars(page);
+  const from = anchor(all, chosen);
   const { x, y, width, height } = (await net(page).boundingBox())!;
   const result = (await wayResult(page).count())
     ? await wayResult(page).boundingBox()
@@ -118,12 +117,13 @@ async function faraway(page: Page) {
   return { name, place };
 }
 test.beforeEach(async ({ page }) => {
+  await witness(page);
   // The screens the atlas is looked at most.
   await page.setViewportSize(
     phone(page) ? { width: 393, height: 663 } : { width: 1264, height: 585 },
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(await observedUrl());
 });
 
 for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
@@ -143,12 +143,12 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         if (far === "Halb") await expect(title(page)).toHaveText(chosen);
         else await isLeft(page);
         const { name, place } = await faraway(page);
-        const before = await places(page);
+        const before = await stars(page);
         const seen: number[] = [];
         let moved = false;
         for (let i = 0; i < 6; i++) {
           await steps(page, "in", 1, place);
-          const now = await places(page);
+          const now = await stars(page);
           moved ||= [...now].some(
             ([other, at]) =>
               other !== name &&
@@ -265,9 +265,9 @@ test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
   await openWay(page, "Vermögen", "Sparkasse Saarbrücken", saarWay.target);
   await expect(onWay(page)).toHaveCount(saarWay.members);
   await steps(page, "out", 4);
-  const all = await places(page);
-  const place = all.get("SRV GmbH & Co. KG")!;
-  expect(gap(place, all.get("Sparkasse Saarbrücken")!)).toBeGreaterThan(70);
+  const all = await stars(page);
+  const place = anchor(all, "SRV GmbH & Co. KG");
+  expect(gap(place, anchor(all, "Sparkasse Saarbrücken"))).toBeGreaterThan(70);
   await steps(page, "in", 6, place);
   await isLeft(page);
 });
@@ -292,7 +292,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
   await installClock(page);
-  await page.goto(url);
+  await page.goto(await observedUrl());
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await way.open(page);
   await steps(page, "out", 9);
@@ -313,7 +313,7 @@ test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen
   page,
 }) => {
   await installClock(page);
-  await page.goto(url);
+  await page.goto(await observedUrl());
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await focus.open(page);
   await freeze(page);
@@ -330,17 +330,17 @@ test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen
 test("Auch im kleinen Netz: anderswo gelöst, nach der Gesamtansicht wieder zu öffnen", async ({
   page,
 }) => {
-  await page.goto(`${url}?datenstand=nordlb-2025-12-31`);
+  await page.goto(`${await observedUrl()}?datenstand=nordlb-2025-12-31`);
   await choose(page, "SVN");
   await steps(page, "out", 2);
-  const all = await places(page);
-  const from = all.get("SVN")!;
+  const all = await stars(page);
+  const from = anchor(all, "SVN");
   const [place] = [...all.values()].sort((a, b) => gap(b, from) - gap(a, from));
   await steps(page, "in", 3, place);
   await isLeft(page);
   await page.getByRole("button", { name: /zur Startansicht$/ }).click();
   await settled(page);
-  await steps(page, "in", 4, (await places(page)).get("SVN")!);
+  await steps(page, "in", 4, await star(page, "SVN"));
   await expect(title(page)).toHaveText("SVN");
 });
 
@@ -351,7 +351,7 @@ test("Zur Startansicht aus einem Weg mit normaler Bewegung", async ({
     phone(page) ? { width: 375, height: 812 } : { width: 1264, height: 585 },
   );
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto(url);
+  await page.goto(await observedUrl());
   await way.open(page);
   await way.isOpen(page);
   await page.getByRole("button", { name: /zur Startansicht$/ }).click();
