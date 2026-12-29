@@ -143,8 +143,14 @@ export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {
  * pixels to a unit of it, as far as there is room.
  */
 function grow(stars: Star[], zoom: number, k: number, small: number) {
-  const hubs = smooth(Math.log(zoom / 1.15) / Math.log(1.9)),
-    others = smooth(Math.log(zoom / 1.7) / Math.log(2.2));
+  // Hubs get first claim on their full size before ordinary stars start.
+  // The collision and name-placement passes still limit each actual size.
+  const othersStart = 1.7,
+    hubsStart = 1.15;
+  const hubs = smooth(
+      Math.log(zoom / hubsStart) / Math.log(othersStart / hubsStart),
+    ),
+    others = smooth(Math.log(zoom / othersStart) / Math.log(2.2));
   // Every earlier star within reach can limit the next size. A fixed number
   // of closest stars misses larger symbols behind a crowd of small ones.
   // In screen pixels a cell covers the largest possible collision distance.

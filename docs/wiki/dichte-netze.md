@@ -87,3 +87,23 @@ Zurückgestellt sind eine Darstellung dichter Nachbarschaften, die Teil des Netz
 - **2026-12-29** ([#172](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/172)): Entscheidung des Projektinhabers: Eine wichtige Institution wird beim Heranzoomen erst zum Symbol, wenn ihr Name Platz hat. Dass dafür bei einzelnen Zoomstufen andere Namen wegfallen, ist angenommen (im vollen Vergleich 2.011 neue und 1.521 weggefallene von 165.230 Namen).
 
 - **2026-12-29** ([#157](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/157)): Die am 28.12. offen gebliebene Grenze 40 ist keine feste Grenze mehr. Domänen- und Browserprüfung der größten Nähe verwenden beide `closeUpZoomLimit(n) = 1,65 × √n` aus `tests/graphs.ts`, auf den tatsächlich geprüften Bestand bezogen. Bei 1.500 Institutionen beträgt die Grenze rund 64 statt zuvor 80. Das verändert weder die Karte noch ihre Zoomtiefe, sondern prüft dieselbe bestandsabhängige Obergrenze.
+
+- **2026-12-29, #191/#157:** Bei 2.197 Institutionen standen bei Zoom 7,878 die Zeichen von Brigachtal und Schriesheim mit 21,396 px Abstand und Durchmessern 34 bzw. 9,054 px übereinander. Die Liste der 16 nächstgelegenen schon gewachsenen Sterne konnte ein größeres Zeichen hinter kleineren übersehen. Beim Wachsen werden deshalb alle früheren Zeichen in erreichbaren Bildschirmzellen geprüft. Knotenpunkte erreichen ihre angestrebte volle Größe vor Beginn der übrigen Sterne; freier Platz und Namen begrenzen die tatsächlich erreichte Größe weiterhin. Im gewachsenen Stand von 3.296 Institutionen lag der Mittelwert der Knotenpunktgrößen bei Zoom 1,8 vorher bei 9,54 px, danach bei 10,13 px (übrige Sterne 0,028 px). Die 19 Sternprüfungen einschließlich der neuen Reproduktion bestehen am Vollbestand. Der Kartenvergleich muss die gewollten Wachstumsabweichungen noch im Browser bestätigen.
+- **2026-12-29, #157: Befund zur größten Nähe.** Die Domänenprüfung hatte die Namen auf höchstens 92 px Breite geschätzt, die wirklichen erlaubten Trennstellen und Anmerkungen nicht berücksichtigt und nur die Nähe ab der alle Namen Platz haben (`k / fit`) verglichen. Die Browserprüfung vergleicht dagegen die größte Kameranähe (`max(12, 1,25 * k / fit)`). Die Domänenprüfung nutzt nun dieselbe Umbruch- und Körperlogik der Karte, die nominalen Vorbreiten der eingebetteten Plex-Schrift und denselben Kamerafaktor. Kerning, Ligaturen und Ersatzschriften bleiben Sache des tatsächlichen Browserlaufs. Keine Änderung der vereinbarten Obergrenze `1,65 * sqrt(Anzahl)`.
+
+  Gemessene größte Nähe (Handy 393 × 566, Rechner 1264 × 418):
+
+  | Bestand                         | Handy | Rechner | Obergrenze |
+  | ------------------------------- | ----: | ------: | ---------: |
+  | 1.093 (`main`)                  | 34,84 |   30,64 |      54,55 |
+  | 1.178 (Rheinland-Pfalz, #158)   | 38,02 |   31,88 |      56,63 |
+  | 1.500 (gewachsen aus 1.093)     | 43,54 |   38,53 |      63,90 |
+  | 1.578 (Bayern, #160)            | 56,40 |   47,17 |      65,54 |
+  | 2.000 (gewachsen aus 1.093)     | 52,81 |   44,01 |      73,79 |
+  | 2.099 (Baden-Württemberg, #162) | 90,54 |   86,17 |      75,59 |
+  | 2.129 (Versicherer/LBS, #163)   | 88,76 |   87,57 |      76,13 |
+  | 2.197 (Verbund, #164)           | 94,97 |   90,63 |      77,34 |
+  | 2.747 (gewachsen aus 2.197)     | 91,83 |   92,04 |      86,48 |
+  | 3.296 (gewachsen aus 2.197)     | 95,14 |   79,12 |      94,73 |
+
+  Am Stand 2.197 behindern sich an der ermittelten unteren Grenze z. B. Hirschberg an der Bergstraße und Frickingen bzw. Meckesheim, am Rechner Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim und Kreissparkasse Kelheim; beim Stand 2.099 Moos und Hirschberg sowie Erlangen-Höchstadt-Herzogenaurach und Bad Tölz-Wolfratshausen. Die Werte hängen von den tatsächlichen Namenskörpern und der Anordnung ab, nicht nur von der Zahl. Versuche mit mehr Rückverfolgung bei der Seitenwahl, einem lokalen Nebenbedingungen-Löser, verteilten kleinen Verschiebungen und größeren Startabständen reichten nicht unter die Grenze bzw. verletzten die bestehenden Verschiebungsgrenzen. Beispiel: Startabstand 2,2 × 1,6 im Stand 2.099 verkleinert die Handy-Nähe auf 75,46, bewegt aber 1.278 Institutionen (mehr als die Hälfte) und maximal 6,48 Einheiten bei höchstens 5,79. Diese Variante wurde verworfen. Die strenge Prüfung bleibt am größten Bestand rot, bis die konkrete Namens-/Anordnungsursache gelöst oder eine neu begründete Obergrenze entschieden ist. Kein pauschales Heraufsetzen; #157/#191 bleiben offen.

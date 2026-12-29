@@ -29,6 +29,7 @@ export const nameWidth = 92;
 export class Lettering implements Measure {
   /** The name of an institution, with soft hyphens. */
   private name: (id: string) => string;
+  private readonly width: (text: string, font: string) => number;
   /** Every width that was ever told, by font and text. */
   private widths = {
     [nameFont]: new Map<string, number>(),
@@ -36,8 +37,12 @@ export class Lettering implements Measure {
   };
   private broken = new Map<string, string[]>();
 
-  constructor(name: (id: string) => string) {
+  constructor(
+    name: (id: string) => string,
+    width: (text: string, font: string) => number = textWidth,
+  ) {
     this.name = name;
+    this.width = width;
   }
 
   /**
@@ -49,7 +54,7 @@ export class Lettering implements Measure {
     let changed = false;
     for (const [font, widths] of Object.entries(this.widths))
       for (const [text, before] of widths) {
-        const width = textWidth(text, font);
+        const width = this.width(text, font);
         if (width === before) continue;
         widths.set(text, width);
         changed = true;
@@ -82,7 +87,7 @@ export class Lettering implements Measure {
     const widths = this.widths[font];
     let width = widths.get(text);
     if (width === undefined) {
-      width = textWidth(text, font);
+      width = this.width(text, font);
       widths.set(text, width);
     }
     return width;
