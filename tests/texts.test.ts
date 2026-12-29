@@ -336,18 +336,51 @@ test("Um eine Auswahl bekommt nur ein Zeichen, wer Platz hat, die Nachbarn zuers
   assert.deepEqual([...symbols], ["Mitte", "Ost"]);
 });
 
-test("Fehlt ein Name, macht ein anderer Nachbar ihm Platz", () => {
-  // Both only fit if the first one gives up the side it likes best.
+for (const [where, ground, role] of [
+  ["um eine Auswahl", { net }, "neighbor"],
+  ["im Himmel", {}, undefined],
+] as const)
+  test(`Fehlt ein Name, macht ein anderer ihm Platz: ${where}`, () => {
+    // Both only fit if the first one gives up the side it likes best.
+    const wants = [
+      want("Nord", 600, 200, { role, sides: [0, 1] }),
+      want("Ost", 675, 200, { role, sides: [1] }),
+    ];
+    const alone = place(wants.slice(0, 1), ground);
+    assert.equal(alone.memory.sides.get("Nord"), 0);
+    const placed = place(wants, ground);
+    assert.deepEqual(
+      ["Nord", "Ost"].map((id) => sideOf(placed, id)),
+      [1, 1],
+    );
+  });
+
+test("Zugesagte Namen stehen, bevor andere wählen", () => {
   const wants = [
-    want("Nord", 600, 200, { role: "neighbor", sides: [0, 1] }),
-    want("Ost", 675, 200, { role: "neighbor", sides: [1] }),
+    want("Nord", 600, 200, { sides: [0, 1] }),
+    want("Ost", 675, 200, { sides: [1], promised: 1 }),
   ];
-  assert.equal(place(wants.slice(0, 1), { net }).memory.sides.get("Nord"), 0);
-  const placed = place(wants, { net });
-  assert.deepEqual(
-    ["Nord", "Ost"].map((id) => sideOf(placed, id)),
-    [1, 1],
-  );
+  const placed = place(wants);
+  assert.equal(sideOf(placed, "Ost"), 1);
+  assert.equal(sideOf(placed, "Nord"), 1);
+});
+
+test("Die Planung nimmt nur eine Seite, die bis zur nächsten Stufe frei bleibt", () => {
+  const nord = want("Nord", 600, 200, { sides: [0, 1], size: 20 });
+  // Free right of it now, but a step closer the other symbol stands there.
+  const ost = want("Ost", 700, 200, { name: false, size: 20, degree: 9 });
+  const planned = (closer: number) =>
+    placeTexts(
+      [
+        { ...ost, promised: undefined, also: { x: 700, y: 200, size: closer } },
+        { ...nord, also: { x: 600, y: 200, size: 20 } },
+      ],
+      { zoom: 2, sparse: false, open: [], growing: true },
+      nowhere,
+      measure,
+    ).memory.sides.get("Nord");
+  assert.equal(planned(20), 0);
+  assert.equal(planned(150), 1);
 });
 
 test("Zugesagter Platz bleibt frei, bis der Name dort steht", () => {
